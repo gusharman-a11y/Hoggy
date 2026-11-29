@@ -377,5 +377,115 @@ module.exports = ({ lines, has, warn }) => {
       notes: 'Practical course in all methods of assisted vaginal birth (non-rotational and rotational), with lectures, hands-on workshops and small-group discussion toward the RCOG OSATS competencies.' });
   }
 
+  /* ================= University Hospitals Birmingham: course pages in the UHB Charity shop (hospitalcharity.org/products/...) ================= */
+  {
+    const H = 'https://hospitalcharity.org/products/', P = 'University Hospitals Birmingham NHS Foundation Trust (UHB)';
+    const used = new Set();
+    const put = (courseId, start, end, venue, src, quote, extra = {}) => { used.add(courseId);
+      sess({ id: slug(courseId, 'birmingham', start, 'uhb'), courseId, provider: P, city: 'Birmingham', region: 'UK', country: 'GB', venue, start, end, src, quote,
+        sourceKind: 'UHB Charity course booking page', ...extra }); };
+    /* Core Surgical Skills Programme, Section 3: "Future Dates" list, date then site */
+    let u = H + 'core-surgical-skills-programme-section-3';
+    if (need(u)) { const L = lines(u), f = L.indexOf('Future Dates');
+      const SITE = { BHH: 'Birmingham Heartlands Hospital', IMCEN: 'IMCEN, Queen Elizabeth Hospital Birmingham site' };
+      for (let i = f + 1; f > 0 && i < L.length - 1 && !/^Contact/.test(L[i]); i++) {
+        const m = L[i].match(/^(\d\d) (\w{3}) (20\d\d)$/); if (!m || !SITE[L[i + 1]]) continue;
+        const d = iso(m[3], mon(m[2]), m[1]);
+        put('uhb-core-surgical-skills-section-3', d, d, SITE[L[i + 1]], u, `Core Surgical Skills Programme - Section 3 | Future Dates | ${L[i]} | ${L[i + 1]}`,
+          { venueNote: `the page gives the site as "${L[i + 1]}"`, sessionNote: 'open to resident doctors involved in or interested in surgery (page)' }); } }
+    /* Surgical Sculpture Constructive Neck Course */
+    u = H + 'west-midlands-surgical-sculpture-constructive-neck-course';
+    if (need(u)) { const L = lines(u), v = L.find(l => /^ENT Sim Suite/.test(l));
+      for (const l of L) { const m = plain(l).match(/^\w+day (\d{1,2})(?:st|nd|rd|th)-\w+day (\d{1,2})(?:st|nd|rd|th) (\w+) (20\d\d)$/); if (!m || !v) continue;
+        put('uhb-constructive-neck-course', iso(m[4], mon(m[3]), m[1]), iso(m[4], mon(m[3]), m[2]), v, u, `${l} | ${v}`, { priceFrom: 50, currency: 'GBP', priceNote: 'page price "£50.00" (lowest booking option)' }); } }
+    /* LeNSS ophthalmology simulation */
+    u = H + 'lenss-leadership-non-technical-skills-simulation-human-factors-in-ophthalmology';
+    if (need(u)) { const L = lines(u), d = L.find(l => /^Date: /.test(l)), loc = L.find(l => /^Location: /.test(l));
+      const m = d && plain(d).match(/^Date: (\d{1,2})(?:st|nd|rd|th) (\w+) (20\d\d)$/);
+      if (m && loc) { const x = iso(m[3], mon(m[2]), m[1]); put('uhb-lenss-ophthalmology', x, x, loc.replace(/^Location: /, ''), u, `${d} | ${loc}`, { priceFrom: 261.97, currency: 'GBP', priceNote: 'page price "£261.97"' }); } }
+    /* RCOG Basic Practical Skills at Heartlands */
+    u = H + 'basic-practical-skills-course-bps';
+    if (need(u)) { const L = lines(u), d = L.find(l => /^Date: /.test(l)), loc = L.find(l => /^Location: /.test(l));
+      const m = d && plain(d).match(/^Date: (\d{1,2})(?:st|nd|rd|th) (\w+) (20\d\d)$/);
+      if (m && loc && L.some(l => /full one-day programme/.test(l))) { const x = iso(m[3], mon(m[2]), m[1]);
+        put('rcog-basic-practical-skills', x, x, loc.replace(/^Location: /, ''), u, `${d} | ${loc} | full one-day programme`, { priceFrom: 550, currency: 'GBP', priceNote: 'page price "£550.00"' }); } }
+    /* Queen Elizabeth echocardiography and POCUS course (FUSIC) */
+    u = H + 'queen-elizabeth-echocardiography-and-point-of-care-ultrasound-course-13th-14th-january-2027';
+    if (need(u)) { const L = lines(u), t = L.find(l => /^Queen Elizabeth Echocardiography and Point of Care Ultrasound Course \d.*20\d\d$/.test(l));
+      const m = t && plain(t).match(/(\d{1,2})(?:st|nd|rd|th)-(\d{1,2})(?:st|nd|rd|th) (\w+) (20\d\d)$/);
+      if (m) put('uhb-qe-echo-pocus', iso(m[4], mon(m[3]), m[1]), iso(m[4], mon(m[3]), m[2]), 'Queen Elizabeth Hospital Birmingham', u,
+        `${t} | Day 1 - Echocardiography (FUSIC Heart)`, { venueNote: 'the page names the course after Queen Elizabeth Hospital; no room given', priceFrom: 250, currency: 'GBP', priceNote: 'page price "£250.00"' }); }
+    /* Birmingham Neuro-Ophthalmology Afferent & Efferent course */
+    u = H + 'neuroopthbirm';
+    if (need(u)) { const L = lines(u), t = L.find(l => /^The Birmingham Afferent & Efferent Course /.test(l));
+      const m = t && plain(t).match(/(\d{1,2})(?:st|nd|rd|th) ?-\w+day (\d{1,2})(?:st|nd|rd|th) (\w+) (20\d\d)$/);
+      if (m) put('uhb-neuro-ophthalmology-afferent-efferent', iso(m[4], mon(m[3]), m[1]), iso(m[4], mon(m[3]), m[2]), null, u, t,
+        { venueNote: 'the page does not name the venue', priceFrom: 230, currency: 'GBP', priceNote: 'page price "£230" (Afferent day, doctors)' }); }
+    const uc = (id, name, len, notes, url) => { if (used.has(id)) course({ id, name, providers: [{ name: P, url: H + url, verified: true }], countries: ['GB'], typicalLength: len, notes }); };
+    uc('uhb-core-surgical-skills-section-3', 'Core Surgical Skills Programme, Section 3: surgical simulation day (UHB)', '1 day', 'Full-day high-fidelity simulation around six common surgical scenarios plus supervised skills stations, aligned to the core surgical curriculum.', 'core-surgical-skills-programme-section-3');
+    uc('uhb-constructive-neck-course', 'Surgical Sculpture Constructive Neck Course (UHB, head and neck simulation)', '2 days', 'Cadaver-free neck anatomy course: candidates build an anatomical model of the neck, taught by consultant surgeons.', 'west-midlands-surgical-sculpture-constructive-neck-course');
+    uc('uhb-lenss-ophthalmology', 'LeNSS: Leadership and Non-Technical Skills Simulation in Ophthalmology (UHB)', '1 day', 'High-fidelity simulation on leadership and non-technical skills in ophthalmology practice.', 'lenss-leadership-non-technical-skills-simulation-human-factors-in-ophthalmology');
+    uc('uhb-qe-echo-pocus', 'Queen Elizabeth Echocardiography and Point of Care Ultrasound Course (FUSIC Heart, Lung, Abdo, DVT; UHB)', '2 days', 'Day 1 focused echocardiography (FUSIC Heart); day 2 lung, abdominal and DVT ultrasound (FUSIC and FAMUS).', 'queen-elizabeth-echocardiography-and-point-of-care-ultrasound-course-13th-14th-january-2027');
+    uc('uhb-neuro-ophthalmology-afferent-efferent', 'Birmingham Neuro-Ophthalmology Afferent and Efferent Course (UHB)', '2 days', 'Two-day neuro-ophthalmology teaching course (afferent day, efferent day).', 'neuroopthbirm');
+  }
+
+  /* ================= Thames Valley Air Ambulance education centre: Tickettailor box office (the charity's own event list) ================= */
+  {
+    const u = 'https://www.tickettailor.com/events/thamesvalleyairambulance', P = 'Thames Valley Air Ambulance (education centre)';
+    if (need(u)) {
+      const L = lines(u), seen = new Set();
+      for (let i = 0; i < L.length - 1; i++) {
+        if (!/^(Thames Valley|TVAA) - Trauma Team Leader Course/.test(L[i])) continue;
+        const m = L[i + 1].match(/^\w{3} (\d{1,2}) (\w{3}) (20\d\d) [\d:]+ [AP]M - \w{3} (\d{1,2}) (\w{3}) (20\d\d) /); if (!m) continue;
+        const start = iso(m[3], mon(m[2]), m[1]), end = iso(m[6], mon(m[5]), m[4]); if (seen.has(start)) continue; seen.add(start);
+        const venue = L.find((l, j) => j > i && /Education Centre, HP14 3SX$/.test(l));
+        sess({ id: slug('tvaa-trauma-team-leader', 'stokenchurch', start), courseId: 'tvaa-trauma-team-leader', provider: P, city: 'Stokenchurch', region: 'UK', country: 'GB',
+          venue: venue || 'Thames Valley Air Ambulance Education Centre, HP14 3SX', venueNote: 'HP14 3SX is Stokenchurch, Buckinghamshire', start, end,
+          seatsStatus: L.slice(i + 2, i + 5).some(l => /waiting list/i.test(l)) ? 'waitlist' : null, src: u, quote: `${L[i]} | ${L[i + 1]}`,
+          sourceKind: "Thames Valley Air Ambulance's Tickettailor event list" });
+      }
+      if (seen.size) course({ id: 'tvaa-trauma-team-leader', name: 'Trauma Team Leader Course (Thames Valley Air Ambulance)',
+        providers: [{ name: P, url: u, verified: true }], countries: ['GB'], typicalLength: '2 days', notes: 'Two-day trauma team leadership course at the TVAA pre-hospital education centre.' });
+    }
+  }
+
+  /* ================= University of Auckland short courses (Canvas catalogue course pages; found from the site's sitemap) =================
+     EMAC at the Simulation Centre for Patient Safety (SCPS); suturing, perineal repair and OASIS workshops at the Auckland Clinical Skills Centre (ACSC). */
+  {
+    const B = 'https://shortcourses.auckland.ac.nz/courses/', P = 'Waipapa Taumata Rau, University of Auckland (short courses)';
+    const PAGES = [
+      ['effective-management-of-anaesthetic-crises-emac-march-2027', 'uoa-emac'], ['effective-management-of-anaesthetic-crises-emac-june-2027', 'uoa-emac'],
+      ['effective-management-of-anaesthetic-crises-emac-october-2027', 'uoa-emac'], ['effective-management-of-anaesthetic-crises-emac-november-2027', 'uoa-emac'],
+      ['effective-management-of-anaesthetic-crises-emac-december-2027', 'uoa-emac'],
+      ['suturing-course-wound-repair-2027', 'uoa-suturing-wound-repair'], ['suturing-course-wound-repair-may-2027', 'uoa-suturing-wound-repair'],
+      ['suturing-course-wound-repair-august-2027', 'uoa-suturing-wound-repair'],
+      ['perineal-repair-2027', 'uoa-perineal-repair'], ['perineal-repair-2027-june', 'uoa-perineal-repair'], ['perineal-repair-2027-august', 'uoa-perineal-repair'],
+      ['obstetric-anal-sphincter-injury-workshop-2027', 'uoa-oasis-workshop']
+    ];
+    const used = new Set();
+    for (const [pg, courseId] of PAGES) {
+      const u = B + pg; if (!need(u)) continue;
+      const L = lines(u), ti = L.findIndex(l => /2027/.test(l) && L[L.indexOf(l) - 1] === 'Course'); if (ti < 0) { warn('uoa: no title ' + u); continue; }
+      const d = L[ti + 1]; let m, start, end;
+      if ((m = d.match(/^(\d{1,2}) (\w{3}) (20\d\d) - (\d{1,2}) (\w{3}) (20\d\d)$/))) { start = iso(m[3], mon(m[2]), m[1]); end = iso(m[6], mon(m[5]), m[4]); }
+      else if ((m = d.match(/^(\d{1,2}) (\w{3}) (20\d\d)$/))) start = end = iso(m[3], mon(m[2]), m[1]);
+      else { warn('uoa: date not parsed ' + d); continue; }
+      if (!L.some(l => /^Modality ?: In-person/.test(l))) { warn('uoa: not in person ' + u); continue; }
+      const price = (L[ti + 3] || '').match(/^\$([\d,]+) Enrol$/), spots = (L[ti + 2] || '').match(/^Spots remaining: (\d+)$/);
+      const emac = courseId === 'uoa-emac';
+      used.add(courseId);
+      sess({ id: slug(courseId, 'auckland', start), courseId, provider: P, city: 'Auckland', region: 'Auckland', country: 'NZ',
+        venue: emac ? 'Simulation Centre for Patient Safety (SCPS), Grafton Campus, University of Auckland' : 'Auckland Clinical Skills Centre (ACSC), University of Auckland',
+        venueNote: emac ? 'EMAC runs at SCPS, Grafton (University of Auckland EMAC pages)' : 'the page refers enquiries to the ACSC; no room given',
+        start, end, priceFrom: price ? +price[1].replace(/,/g, '') : null, currency: 'NZD', priceNote: price ? `page price "$${price[1]}" (incl. GST)` : undefined,
+        seatsStatus: spots ? (+spots[1] > 0 ? 'open' : 'full') : null, src: u, quote: `${L[ti]} | ${d}`, sourceKind: 'University of Auckland short course page' });
+    }
+    const uc = (id, name, len, notes, url) => { if (used.has(id)) course({ id, name, providers: [{ name: P, url: B + url, verified: true }], countries: ['NZ'], typicalLength: len, notes }); };
+    uc('uoa-emac', 'EMAC: Effective Management of Anaesthetic Crises (Auckland SCPS)', '3 days', 'ANZCA EMAC course: simulation-based crisis management, non-technical and teamwork skills for anaesthetists, at the University of Auckland Simulation Centre for Patient Safety.', 'effective-management-of-anaesthetic-crises-emac-march-2027');
+    uc('uoa-suturing-wound-repair', 'Suturing Course: Wound Repair (Auckland Clinical Skills Centre)', '1 day', 'Hands-on suturing and wound repair workshop for doctors needing revision, junior doctors, nurses and midwives.', 'suturing-course-wound-repair-2027');
+    uc('uoa-perineal-repair', 'Perineal Repair workshop (Auckland Clinical Skills Centre)', '1 day', 'Workshop for doctors practising obstetrics who repair perineal tears; limited to 16, NZ trainees have priority.', 'perineal-repair-2027');
+    uc('uoa-oasis-workshop', 'Obstetric Anal Sphincter Injury (OASIS) Workshop (Auckland Clinical Skills Centre)', '1 day', 'One-day hands-on workshop on recognising and repairing obstetric anal sphincter injuries.', 'obstetric-anal-sphincter-injury-workshop-2027');
+  }
+
   return { courses, sessions };
 };
