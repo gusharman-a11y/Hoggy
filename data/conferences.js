@@ -3247,7 +3247,7 @@ window.HOGGY_CONFERENCES = [
  },
  {
   "dateStatus": "confirmed",
-  "sourceUrl": "https://www.bsge.org.uk/events/",
+  "sourceUrl": "https://www.bsge.org.uk/event/",
   "id": "bsge-endouk-360-mdt-2026",
   "name": "BSGE EndoUK 360 MDT Meeting 2026",
   "organiser": "British Society for Gynaecological Endoscopy",
@@ -3256,8 +3256,8 @@ window.HOGGY_CONFERENCES = [
   "country": "United Kingdom",
   "countryCode": "GB",
   "region": "Europe",
-  "lat": 52.49,
-  "lng": -1.89,
+  "lat": 52.4862,
+  "lng": -1.8904,
   "start": "2026-12-03",
   "end": "2026-12-04",
   "format": "In-person",
@@ -3268,8 +3268,11 @@ window.HOGGY_CONFERENCES = [
   "url": "https://www.bsge.org.uk/events/",
   "blurb": "Inaugural BSGE multidisciplinary team meeting on endometriosis, held in Birmingham.",
   "datesConfirmed": true,
-  "lastVerified": "2026-11-07",
-  "legacyConfirmed": true
+  "lastVerified": "2026-11-29",
+  "datesSourceUrl": "https://www.bsge.org.uk/event/",
+  "datesQuote": "INAUGURAL BSGE EndoUK 360 MDT meeting Start Date: 03/12/2026 End Date: 04/12/2026 Location: Hilton Birmingham Metropole",
+  "verifiedOn": "2026-11-29",
+  "provenance": "organiser-page"
  },
  {
   "id": "caep-aime-airway-course-diamond-valley-3-dec-2026",
@@ -7675,6 +7678,34 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "2026年12月12日（土） - 2026年12月13日（日）",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26"
+ },
+ {
+  "id": "254th-kinki-regional-meeting-of-the-japanese-society-of-internal-medicine-2026-1",
+  "name": "254th Kinki Regional Meeting of the Japanese Society of Internal Medicine",
+  "organiser": "The Japanese Society of Internal Medicine",
+  "specialty": "Internal Medicine",
+  "city": "Osaka",
+  "country": "Japan",
+  "countryCode": "JP",
+  "region": "Asia-Pacific",
+  "lat": 34.69,
+  "lng": 135.5,
+  "start": "2026-12-12",
+  "end": "2026-12-12",
+  "format": "Hybrid",
+  "cpdHours": 0,
+  "cpdBody": "",
+  "priceFrom": 0,
+  "attendees": 0,
+  "url": "https://www.naika.or.jp/events/kinki_chk/event-165446/",
+  "blurb": "One-day regional meeting of the Japanese Society of Internal Medicine (Kinki branch) at the Umeda Sky Building, Osaka, on site and online.",
+  "datesConfirmed": true,
+  "dateStatus": "confirmed",
+  "sourceUrl": "https://www.naika.or.jp/events/kinki_chk/event-165446/",
+  "datesSourceUrl": "https://www.naika.or.jp/events/kinki_chk/event-165446/",
+  "datesQuote": "開催日 2026年12月12日 (土) 主催会長 大阪医科薬科大学 内科学Ⅰ 今川 彰久 開催形式 ハイブリッド開催 現地会場 梅田スカイビル タワーウエスト",
+  "verifiedOn": "2026-11-29",
+  "lastVerified": "2026-11-29"
  },
  {
   "id": "282nd-kanto-koshinetsu-regional-meeting-of-the-japanese-circulatio-2026-12-12",
@@ -12351,7 +12382,7 @@ window.HOGGY_CONFERENCES = [
  },
  {
   "dateStatus": "confirmed",
-  "sourceUrl": "https://www.bsge.org.uk/events/",
+  "sourceUrl": "https://www.bsge.org.uk/event/",
   "id": "bsge-acn-2027",
   "name": "BSGE Ambulatory Care Network (ACN) 2027",
   "organiser": "British Society for Gynaecological Endoscopy",
@@ -12360,8 +12391,8 @@ window.HOGGY_CONFERENCES = [
   "country": "United Kingdom",
   "countryCode": "GB",
   "region": "Europe",
-  "lat": 52.48,
-  "lng": -1.9,
+  "lat": 52.4862,
+  "lng": -1.8904,
   "start": "2027-01-21",
   "end": "2027-01-22",
   "format": "In-person",
@@ -12372,8 +12403,11 @@ window.HOGGY_CONFERENCES = [
   "url": "https://www.bsge.org.uk/events/",
   "blurb": "BSGE Ambulatory Care Network meeting listed on the society events calendar, held in Birmingham.",
   "datesConfirmed": true,
-  "lastVerified": "2026-11-07",
-  "legacyConfirmed": true
+  "lastVerified": "2026-11-29",
+  "datesSourceUrl": "https://www.bsge.org.uk/event/",
+  "datesQuote": "BSGE Ambulatory Care Network (ACN) Start Date: 21/01/2027 End Date: 22/01/2027 Location: The Eastside Rooms",
+  "verifiedOn": "2026-11-29",
+  "provenance": "organiser-page"
  },
  {
   "id": "bsr-paediatric-trainees-annual-meeting-2027-2027-01-21",
@@ -16743,6 +16777,34 @@ window.HOGGY_CONFERENCES = [
   "lastVerified": "2026-11-25"
  },
  {
+  "id": "4th-hokkaido-venous-forum-japanese-society-of-phlebology-2027-01-31",
+  "name": "4th Hokkaido Venous Forum (Japanese Society of Phlebology)",
+  "organiser": "Japanese Society of Phlebology",
+  "specialty": "Vascular Surgery",
+  "city": "Sapporo",
+  "country": "Japan",
+  "countryCode": "JP",
+  "region": "Asia-Pacific",
+  "lat": 43.0619,
+  "lng": 141.3544,
+  "start": "2027-01-31",
+  "end": "2027-01-31",
+  "format": "In-person",
+  "cpdHours": 0,
+  "cpdBody": "",
+  "priceFrom": 0,
+  "attendees": 0,
+  "url": "https://js-phlebology.jp/?page_id=28",
+  "blurb": "One-day regional venous disease forum listed by the Japanese Society of Phlebology, at the Sapporo Education and Culture Hall.",
+  "datesConfirmed": true,
+  "dateStatus": "confirmed",
+  "sourceUrl": "https://js-phlebology.jp/?page_id=28",
+  "datesSourceUrl": "https://js-phlebology.jp/?page_id=28",
+  "datesQuote": "第4回 北海道静脈フォーラム 会期 2027年1月31日（日）",
+  "verifiedOn": "2026-11-29",
+  "lastVerified": "2026-11-29"
+ },
+ {
   "id": "caep-aime-clinical-cadaver-halifax-31-jan-2027",
   "name": "CAEP AIME Clinical Cadaver (Halifax, 31 Jan 2027)",
   "organiser": "Canadian Association of Emergency Physicians (CAEP)",
@@ -18157,8 +18219,8 @@ window.HOGGY_CONFERENCES = [
   "country": "Japan",
   "countryCode": "JP",
   "region": "Asia-Pacific",
-  "lat": 33.59,
-  "lng": 130.4,
+  "lat": 33.5901,
+  "lng": 130.4017,
   "start": "2027-02-05",
   "end": "2027-02-07",
   "format": "In-person",
@@ -18169,8 +18231,11 @@ window.HOGGY_CONFERENCES = [
   "url": "https://www.c-linkage.co.jp/jscm38/outline.html",
   "blurb": "Meeting organised by Japanese Society for Clinical Microbiology in Fukuoka, Japan.",
   "datesConfirmed": true,
-  "lastVerified": "2026-11-07",
-  "legacyConfirmed": true
+  "lastVerified": "2026-11-29",
+  "datesSourceUrl": "https://www.c-linkage.co.jp/jscm38/outline.html",
+  "datesQuote": "y テーマ Break a leg! さあ飛びだそう 会期 2027年2月5日(金) ～ 7日(日) 開催形式 現地開催 会場 福岡国際会議場 （〒812-0032福岡県福岡市博多区石城町2-1）",
+  "verifiedOn": "2026-11-29",
+  "provenance": "organiser-page"
  },
  {
   "id": "aapm-scc-midwinter-symposium-2027",
@@ -20647,8 +20712,11 @@ window.HOGGY_CONFERENCES = [
   "url": "https://www.jspen.or.jp/meeting/headquarters",
   "blurb": "Meeting organised by Japanese Society for Clinical Nutrition and Metabolism in Yokohama, Japan.",
   "datesConfirmed": true,
-  "lastVerified": "2026-11-07",
-  "legacyConfirmed": true
+  "lastVerified": "2026-11-29",
+  "datesSourceUrl": "https://www.jspen.or.jp/meeting/headquarters",
+  "datesQuote": "第42回 日本栄養治療学会学術集会 会期 2027年2月12日・13日 会場 横浜 パシフィコ横浜 ノース、アネックスホール、展示ホールCD 会長 森 直治 愛知医科大学 大学院医学",
+  "verifiedOn": "2026-11-29",
+  "provenance": "organiser-page"
  },
  {
   "id": "aana-amecra-slard-knee-and-shoulder-course-2027",
@@ -21522,7 +21590,7 @@ window.HOGGY_CONFERENCES = [
  },
  {
   "id": "240th-tohoku-regional-meeting-of-the-japanese-society-of-internal-2027-02-14",
-  "name": "240th Tohoku Regional Meeting of the Japanese Society of Internal Medicine",
+  "name": "261st Tokai Regional Meeting of the Japanese Society of Internal Medicine",
   "organiser": "The Japanese Society of Internal Medicine",
   "specialty": "Internal Medicine",
   "city": "Nagoya",
@@ -21539,7 +21607,7 @@ window.HOGGY_CONFERENCES = [
   "priceFrom": 0,
   "attendees": 0,
   "url": "https://www.naika.or.jp/events/tokai_chk/event-168996/",
-  "blurb": "The 240th Tohoku Regional Meeting of the Japanese Society of Internal Medicine, held in Nagoya.",
+  "blurb": "One-day in-person regional meeting of the Japanese Society of Internal Medicine (Tokai branch) at Wink Aichi, Nagoya.",
   "datesConfirmed": true,
   "dateStatus": "confirmed",
   "sourceUrl": "https://www.naika.or.jp/events/tokai_chk/event-168996/",
@@ -24327,6 +24395,34 @@ window.HOGGY_CONFERENCES = [
   "lastVerified": "2026-11-26"
  },
  {
+  "id": "240th-tohoku-regional-meeting-jsim-sendai-2027-02-20",
+  "name": "240th Tohoku Regional Meeting of the Japanese Society of Internal Medicine (Sendai)",
+  "organiser": "The Japanese Society of Internal Medicine",
+  "specialty": "Internal Medicine",
+  "city": "Sendai",
+  "country": "Japan",
+  "countryCode": "JP",
+  "region": "Asia-Pacific",
+  "lat": 38.27,
+  "lng": 140.87,
+  "start": "2027-02-20",
+  "end": "2027-02-20",
+  "format": "In-person",
+  "cpdHours": 0,
+  "cpdBody": "",
+  "priceFrom": 0,
+  "attendees": 0,
+  "url": "https://www.naika.or.jp/events/tohoku_chk/event-170334/",
+  "blurb": "One-day in-person regional meeting of the Japanese Society of Internal Medicine (Tohoku branch) at the Sendai International Center.",
+  "datesConfirmed": true,
+  "dateStatus": "confirmed",
+  "sourceUrl": "https://www.naika.or.jp/events/tohoku_chk/event-170334/",
+  "datesSourceUrl": "https://www.naika.or.jp/events/tohoku_chk/event-170334/",
+  "datesQuote": "第240回東北地方会 開催日 2027年2月20日 （土） 主催会長 東北大学大学院医学系研究科腎臓内科学分野 田中 哲洋",
+  "verifiedOn": "2026-11-29",
+  "lastVerified": "2026-11-29"
+ },
+ {
   "id": "31-brandenburger-gynakologentag-2027-2027-02-20",
   "name": "31. Brandenburger Gynäkologentag 2027",
   "organiser": "Berufsverband der Frauenärztinnen und Frauenärzte (BVF) Akademie",
@@ -24381,6 +24477,34 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "2027年2月20日（土曜日）8時50分開会 16時30分閉会予定",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26"
+ },
+ {
+  "id": "4th-tokai-regional-meeting-of-the-japanese-society-of-phlebology-2027-02-20",
+  "name": "4th Tokai Regional Meeting of the Japanese Society of Phlebology",
+  "organiser": "Japanese Society of Phlebology",
+  "specialty": "Vascular Surgery",
+  "city": "Tsu",
+  "country": "Japan",
+  "countryCode": "JP",
+  "region": "Asia-Pacific",
+  "lat": 34.7184,
+  "lng": 136.5058,
+  "start": "2027-02-20",
+  "end": "2027-02-20",
+  "format": "In-person",
+  "cpdHours": 0,
+  "cpdBody": "",
+  "priceFrom": 0,
+  "attendees": 0,
+  "url": "https://js-phlebology.jp/?page_id=28",
+  "blurb": "Half-day Tokai regional meeting on venous disease, listed by the Japanese Society of Phlebology, at the Mie Prefectural Education and Culture Hall in Tsu.",
+  "datesConfirmed": true,
+  "dateStatus": "confirmed",
+  "sourceUrl": "https://js-phlebology.jp/?page_id=28",
+  "datesSourceUrl": "https://js-phlebology.jp/?page_id=28",
+  "datesQuote": "第4回 東海静脈学会地方会学術集会 会期 2027年2月20日（土）13:30-17:30",
+  "verifiedOn": "2026-11-29",
+  "lastVerified": "2026-11-29"
  },
  {
   "id": "67th-kyushu-branch-meeting-of-the-japan-lung-cancer-society-2027-02-20",
@@ -24964,6 +25088,34 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "22. Februar 2027 - 26. Februar 2027 ICU Beginner Kurs 2027 Hamburg mehr lesen 17.",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26"
+ },
+ {
+  "id": "dgppn-kompaktkurs-facharzt-berlin-2027-02-22",
+  "name": "DGPPN Kompaktkurs Facharzt Psychiatrie und Psychotherapie (Berlin, Feb 2027)",
+  "organiser": "DGPPN Akademie (German Association for Psychiatry, Psychotherapy and Psychosomatics)",
+  "specialty": "Psychiatry",
+  "city": "Berlin",
+  "country": "Germany",
+  "countryCode": "DE",
+  "region": "Europe",
+  "lat": 52.52,
+  "lng": 13.405,
+  "start": "2027-02-22",
+  "end": "2027-02-26",
+  "format": "In-person",
+  "cpdHours": 0,
+  "cpdBody": "",
+  "priceFrom": 0,
+  "attendees": 0,
+  "url": "https://www.dgppnakademie.de/kompaktkurs-facharzt/",
+  "blurb": "Five-day in-person board-review course for the German specialist exam in psychiatry and psychotherapy, run by the DGPPN Akademie in Berlin.",
+  "datesConfirmed": true,
+  "dateStatus": "confirmed",
+  "sourceUrl": "https://www.dgppnakademie.de/kompaktkurs-facharzt/",
+  "datesSourceUrl": "https://www.dgppnakademie.de/kompaktkurs-facharzt/",
+  "datesQuote": "Auf einen Blick 22. bis 26. Februar 2027 Präsenz-Veranstaltung Deutscher Bauernverband, Claire-Waldoff-Str. 7, 10117 Berlin",
+  "verifiedOn": "2026-11-29",
+  "lastVerified": "2026-11-29"
  },
  {
   "dateStatus": "confirmed",
@@ -27302,6 +27454,34 @@ window.HOGGY_CONFERENCES = [
   "lastVerified": "2026-11-26"
  },
  {
+  "id": "rsm-urology-st3-mock-interview-course-2027",
+  "name": "RSM Urology ST3 Mock Interview Course 2027",
+  "organiser": "Royal Society of Medicine (Urology Section)",
+  "specialty": "Urology",
+  "city": "London",
+  "country": "United Kingdom",
+  "countryCode": "GB",
+  "region": "Europe",
+  "lat": 51.5252,
+  "lng": -0.1286,
+  "start": "2027-02-26",
+  "end": "2027-02-26",
+  "format": "Hybrid",
+  "cpdHours": 0,
+  "cpdBody": "",
+  "priceFrom": 0,
+  "attendees": 0,
+  "url": "https://www.rsm.ac.uk/events/urology/2026-27/urv07/",
+  "blurb": "One-day mock interview course for doctors applying for UK urology specialty training (ST3), at the RSM, 1 Wimpole Street, London, with online places.",
+  "datesConfirmed": true,
+  "dateStatus": "confirmed",
+  "sourceUrl": "https://www.rsm.ac.uk/events/urology/2026-27/urv07/",
+  "datesSourceUrl": "https://www.rsm.ac.uk/events/urology/2026-27/urv07/",
+  "datesQuote": "Date and time Fri 26 Feb 2027 from 9:00am to 5:00pm Location Royal Society of Medicine Organised by Urology",
+  "verifiedOn": "2026-11-29",
+  "lastVerified": "2026-11-29"
+ },
+ {
   "id": "alfred-nutrition-critically-ill-symposium-2027",
   "name": "The Alfred 7th International Nutrition in the Critically Ill Symposium",
   "organiser": "Alfred Health",
@@ -29245,8 +29425,11 @@ window.HOGGY_CONFERENCES = [
   "url": "https://www.jstct.or.jp/modules/meeting/index.php?content_id=1",
   "blurb": "Meeting organised by Japanese Society for Transplantation and Cellular Therapy in Yokohama, Japan.",
   "datesConfirmed": true,
-  "lastVerified": "2026-11-07",
-  "legacyConfirmed": true
+  "lastVerified": "2026-11-29",
+  "datesSourceUrl": "https://www.jstct.or.jp/modules/meeting/index.php?content_id=1",
+  "datesQuote": "第49回 日本造血・免疫細胞療法学会総会 [ 2027年（令和9年）] 会長 矢野 真吾（東京慈恵会医科大学 腫瘍・血液内科） 会期 2027年3月4日（木）・5日（金）・６日（土） 開催地 横浜市 会場 パシフィコ横浜 （〒220-0012 神奈川県横浜市西区みなとみら",
+  "verifiedOn": "2026-11-29",
+  "provenance": "organiser-page"
  },
  {
   "dateStatus": "confirmed",
@@ -29271,8 +29454,11 @@ window.HOGGY_CONFERENCES = [
   "url": "https://jscvs.or.jp/meeting/",
   "blurb": "Meeting organised by Japanese Society for Cardiovascular Surgery in Toyama, Japan.",
   "datesConfirmed": true,
-  "lastVerified": "2026-11-07",
-  "legacyConfirmed": true
+  "lastVerified": "2026-11-29",
+  "datesSourceUrl": "https://jscvs.or.jp/meeting/",
+  "datesQuote": "第57回日本心臓血管外科学会学術総会 会長 芳村 直樹（富山大学学術研究部医学系外科学（呼吸・循環・総合外科）講座 教授） 会期 2027年3月4日（木）～3月6日（土） 会場 富山国際会議場、ANAクラウンプラザホテル富山、富山市民プラザ ホームページ https:",
+  "verifiedOn": "2026-11-29",
+  "provenance": "organiser-page"
  },
  {
   "dateStatus": "confirmed",
@@ -30061,9 +30247,11 @@ window.HOGGY_CONFERENCES = [
   "url": "https://saoa.org.za/local-events/",
   "blurb": "Spine symposium listed on the SAOA local events calendar.",
   "datesConfirmed": true,
-  "lastVerified": "2026-11-09",
+  "lastVerified": "2026-11-29",
   "provenance": "organiser-page",
-  "legacyConfirmed": true
+  "datesSourceUrl": "https://saoa.org.za/local-events/",
+  "datesQuote": "Mar 2027 5-6 Mar : CTSS 2027 Cape Town Spine Symposium",
+  "verifiedOn": "2026-11-29"
  },
  {
   "id": "dgai-wissenschaftliche-arbeitstage-2027-2027-03-05",
@@ -30964,6 +31152,34 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Dallas, TX US March 6, 2027",
   "verifiedOn": "2026-11-25",
   "lastVerified": "2026-11-25"
+ },
+ {
+  "id": "261st-hokuriku-regional-meeting-of-the-japanese-society-of-internal-medicine-202",
+  "name": "261st Hokuriku Regional Meeting of the Japanese Society of Internal Medicine",
+  "organiser": "The Japanese Society of Internal Medicine",
+  "specialty": "Internal Medicine",
+  "city": "Kaga",
+  "country": "Japan",
+  "countryCode": "JP",
+  "region": "Asia-Pacific",
+  "lat": 36.3028,
+  "lng": 136.315,
+  "start": "2027-03-07",
+  "end": "2027-03-07",
+  "format": "Hybrid",
+  "cpdHours": 0,
+  "cpdBody": "",
+  "priceFrom": 0,
+  "attendees": 0,
+  "url": "https://www.naika.or.jp/events/hokuriku_chk/event-168170/",
+  "blurb": "One-day regional meeting of the Japanese Society of Internal Medicine (Hokuriku branch) at Kaga Medical Center, on site and online.",
+  "datesConfirmed": true,
+  "dateStatus": "confirmed",
+  "sourceUrl": "https://www.naika.or.jp/events/hokuriku_chk/event-168170/",
+  "datesSourceUrl": "https://www.naika.or.jp/events/hokuriku_chk/event-168170/",
+  "datesQuote": "開催日 2027年3月7日 (日) 主催会長 加賀市医療センター 川尻 剛照 開催形式 ハイブリッド開催(web参加と現地参加の併用)",
+  "verifiedOn": "2026-11-29",
+  "lastVerified": "2026-11-29"
  },
  {
   "dateStatus": "estimated",
@@ -34398,6 +34614,34 @@ window.HOGGY_CONFERENCES = [
   "lastVerified": "2026-11-26"
  },
  {
+  "id": "rcs-england-advanced-trauma-life-support-atls-provider-course-thornton-heath-15",
+  "name": "RCS England Advanced Trauma Life Support (ATLS) Provider Course (Thornton Heath, 15 Mar 2027)",
+  "organiser": "Royal College of Surgeons of England",
+  "specialty": "Emergency Medicine",
+  "city": "Thornton Heath",
+  "country": "United Kingdom",
+  "countryCode": "GB",
+  "region": "Europe",
+  "lat": 51.4002,
+  "lng": -0.1086,
+  "start": "2027-03-15",
+  "end": "2027-03-16",
+  "format": "In-person",
+  "cpdHours": 0,
+  "cpdBody": "",
+  "priceFrom": 0,
+  "attendees": 0,
+  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
+  "blurb": "Two-day ATLS provider course (11th edition) booked through the Royal College of Surgeons of England, at Thornton Heath.",
+  "datesConfirmed": true,
+  "dateStatus": "confirmed",
+  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
+  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
+  "datesQuote": "Mon 15 Mar 2027 - Tue 16 Mar 2027 View £950.00 View THORNTON HEATH, United Kingdom",
+  "verifiedOn": "2026-11-29",
+  "lastVerified": "2026-11-29"
+ },
+ {
   "id": "rcs-england-care-of-the-critically-ill-surgical-patient-ccrisp-provi-2027-03-15",
   "name": "RCS England Care of the Critically Ill Surgical Patient CCrISP Provider Course (London, 15 Mar 2027)",
   "organiser": "Royal College of Surgeons of England",
@@ -37215,6 +37459,34 @@ window.HOGGY_CONFERENCES = [
   "lastVerified": "2026-11-25"
  },
  {
+  "id": "203rd-kanto-koshinetsu-regional-meeting-of-the-japanese-association-for-thoracic",
+  "name": "203rd Kanto-Koshinetsu Regional Meeting of the Japanese Association for Thoracic Surgery",
+  "organiser": "The Japanese Association for Thoracic Surgery",
+  "specialty": "Cardiothoracic Surgery",
+  "city": "Tokyo",
+  "country": "Japan",
+  "countryCode": "JP",
+  "region": "Asia-Pacific",
+  "lat": 35.6894,
+  "lng": 139.6917,
+  "start": "2027-03-20",
+  "end": "2027-03-20",
+  "format": "In-person",
+  "cpdHours": 0,
+  "cpdBody": "",
+  "priceFrom": 0,
+  "attendees": 0,
+  "url": "https://www.jpats.org/seminar/local.html",
+  "blurb": "One-day Kanto-Koshinetsu regional meeting of the Japanese Association for Thoracic Surgery at the Toshi Center Hotel, Tokyo.",
+  "datesConfirmed": true,
+  "dateStatus": "confirmed",
+  "sourceUrl": "https://www.jpats.org/seminar/local.html",
+  "datesSourceUrl": "https://www.jpats.org/seminar/local.html",
+  "datesQuote": "第203回関東甲信越地方会 会期 2027年3月20日（土） 会場 都市センターホテル",
+  "verifiedOn": "2026-11-29",
+  "lastVerified": "2026-11-29"
+ },
+ {
   "id": "arganz-annual-meeting-2027",
   "name": "ARGANZ Annual Meeting 2027",
   "organiser": "Abdominal Radiology Group of Australia and New Zealand (ARGANZ)",
@@ -38522,8 +38794,11 @@ window.HOGGY_CONFERENCES = [
   "url": "https://www.jgca.jp/meeting/kaisaiyotei/",
   "blurb": "Meeting organised by Japanese Gastric Cancer Association in Yonago, Japan.",
   "datesConfirmed": true,
-  "lastVerified": "2026-11-07",
-  "legacyConfirmed": true
+  "lastVerified": "2026-11-29",
+  "datesSourceUrl": "https://www.jgca.jp/meeting/kaisaiyotei/",
+  "datesQuote": "第一外科）） 会 期 2027年3月25日（木）～27日（土） 会 場 米子コンベンションセンター、米子市文化ホール テーマ One for All, All f",
+  "verifiedOn": "2026-11-29",
+  "provenance": "organiser-page"
  },
  {
   "id": "emergences-2027-2027-03-25",
@@ -43040,8 +43315,11 @@ window.HOGGY_CONFERENCES = [
   "url": "https://www.naika.or.jp/info/next_lecture/",
   "blurb": "Meeting organised by Japanese Society of Internal Medicine in Osaka, Japan.",
   "datesConfirmed": true,
-  "lastVerified": "2026-11-07",
-  "legacyConfirmed": true
+  "lastVerified": "2026-11-29",
+  "datesSourceUrl": "https://www.naika.or.jp/info/next_lecture/",
+  "datesQuote": "Ⅱ．会 期：2027年4月9日（金）～11日（日）の3日間 Ⅲ．会 場：大阪府 大阪国際会議場 第125回日本内科学会総会・講演会 Ⅰ．会 長：南学",
+  "verifiedOn": "2026-11-29",
+  "provenance": "organiser-page"
  },
  {
   "id": "3rd-esur-female-pelvis-imaging-course-2027-2027-04-09",
@@ -45189,8 +45467,8 @@ window.HOGGY_CONFERENCES = [
   "country": "Japan",
   "countryCode": "JP",
   "region": "Asia-Pacific",
-  "lat": 35.68,
-  "lng": 139.76,
+  "lat": 35.6894,
+  "lng": 139.6917,
   "start": "2027-04-14",
   "end": "2027-04-16",
   "format": "In-person",
@@ -45201,8 +45479,11 @@ window.HOGGY_CONFERENCES = [
   "url": "https://gakkai.co.jp/jsprs70/",
   "blurb": "Meeting organised by Japan Society of Plastic and Reconstructive Surgery in Tokyo, Japan.",
   "datesConfirmed": true,
-  "lastVerified": "2026-11-07",
-  "legacyConfirmed": true
+  "lastVerified": "2026-11-29",
+  "datesSourceUrl": "https://gakkai.co.jp/jsprs70/",
+  "datesQuote": "第70回日本形成外科学会 総会・学術集会 会期 2027年4月14日（水）～16日（金） 会場 ホテルオークラ東京、ニッショーホール、虎ノ門ヒルズフォーラム 会長 貴志 和生 テーマ 以和",
+  "verifiedOn": "2026-11-29",
+  "provenance": "organiser-page"
  },
  {
   "dateStatus": "confirmed",
@@ -45764,8 +46045,11 @@ window.HOGGY_CONFERENCES = [
   "url": "https://www.j-endo.jp/modules/meeting/index.php?content_id=1",
   "blurb": "Meeting organised by Japan Endocrine Society in Naha, Japan.",
   "datesConfirmed": true,
-  "lastVerified": "2026-11-07",
-  "legacyConfirmed": true
+  "lastVerified": "2026-11-29",
+  "datesSourceUrl": "https://www.j-endo.jp/modules/meeting/index.php?content_id=1",
+  "datesQuote": "第100回日本内分泌学会学術総会 会期 2027年4月15日（木）～17日（土） 会場 那覇文化芸術劇場なはーと 他（沖縄県那覇市） 会長 益崎 裕章（琉球大学） 第101回日本内",
+  "verifiedOn": "2026-11-29",
+  "provenance": "organiser-page"
  },
  {
   "id": "13th-annual-a-practical-approach-to-surgical-pathology-2027",
@@ -45847,8 +46131,11 @@ window.HOGGY_CONFERENCES = [
   "url": "https://www.jsrt.or.jp/gmeeting/soukai83/",
   "blurb": "Meeting organised by Japanese Society of Radiological Technology in Yokohama, Japan.",
   "datesConfirmed": true,
-  "lastVerified": "2026-11-07",
-  "legacyConfirmed": true
+  "lastVerified": "2026-11-29",
+  "datesSourceUrl": "https://www.jsrt.or.jp/gmeeting/soukai83/",
+  "datesQuote": "第83回日本放射線技術学会総会学術大会 Qs in Radiology 大会長 對間 博之（神戸常盤大学） 会期 2027年4月15日（木）～18日（日） Web開催 4月19日（月）～ 5月13日（木）正午 会場 パシフィコ横浜（横浜市） お知らせ 2",
+  "verifiedOn": "2026-11-29",
+  "provenance": "organiser-page"
  },
  {
   "dateStatus": "confirmed",
@@ -46274,8 +46561,8 @@ window.HOGGY_CONFERENCES = [
   "country": "Japan",
   "countryCode": "JP",
   "region": "Asia-Pacific",
-  "lat": 34.69,
-  "lng": 135.2,
+  "lat": 34.6902,
+  "lng": 135.1954,
   "start": "2027-04-15",
   "end": "2027-04-17",
   "format": "In-person",
@@ -46286,9 +46573,11 @@ window.HOGGY_CONFERENCES = [
   "url": "https://www.urol.or.jp",
   "blurb": "Annual congress of the Japanese Urological Association.",
   "datesConfirmed": true,
-  "lastVerified": "2026-11-09",
+  "lastVerified": "2026-11-29",
   "provenance": "organiser-page",
-  "legacyConfirmed": true
+  "datesSourceUrl": "https://site2.convention.co.jp/jua2027/",
+  "datesQuote": "第114回日本泌尿器科学会総会【 2027年4月15日（木）〜17日（土） 神戸ポートピアホテル／神戸国際展示場 神戸国際会議場 】 HOME 大会長挨拶 開催概要・会場案内",
+  "verifiedOn": "2026-11-29"
  },
  {
   "id": "masterclass-in-resuscitation-simulation-dublin-apr-2027-2027-04-15",
@@ -46782,8 +47071,11 @@ window.HOGGY_CONFERENCES = [
   "url": "https://www.jse.gr.jp/contents/congress/congress.html",
   "blurb": "Meeting organised by Japanese Society of Echocardiography in Matsumoto, Japan.",
   "datesConfirmed": true,
-  "lastVerified": "2026-11-07",
-  "legacyConfirmed": true
+  "lastVerified": "2026-11-29",
+  "datesSourceUrl": "https://www.jse.gr.jp/contents/congress/congress.html",
+  "datesQuote": "第38回学術集会 会長 瀧聞 浄宏（長野県立こども病院 循環器小児科） 日程 2027年4月16日（金）～18日（日） 会場 ホテルブエナビスタ・アルピコプラザホテル（松本市） URL https://huddle-i",
+  "verifiedOn": "2026-11-29",
+  "provenance": "organiser-page"
  },
  {
   "id": "mayo-66th-mayo-clinic-dental-reviews-2027",
@@ -47020,8 +47312,8 @@ window.HOGGY_CONFERENCES = [
   "country": "Japan",
   "countryCode": "JP",
   "region": "Asia-Pacific",
-  "lat": 35.68,
-  "lng": 139.69,
+  "lat": 35.6894,
+  "lng": 139.6917,
   "start": "2027-04-16",
   "end": "2027-04-18",
   "format": "In-person",
@@ -47032,9 +47324,11 @@ window.HOGGY_CONFERENCES = [
   "url": "https://www.jrs.or.jp",
   "blurb": "Annual scientific meeting of the Japanese Respiratory Society.",
   "datesConfirmed": true,
-  "lastVerified": "2026-11-09",
+  "lastVerified": "2026-11-29",
   "provenance": "organiser-page",
-  "legacyConfirmed": true
+  "datesSourceUrl": "https://www.jrs.or.jp/meeting/academic/",
+  "datesQuote": "第67回日本呼吸器学会学術講演会 会長 西岡 安彦（徳島大学大学院医歯薬学研究部 呼吸器・膠原病内科学分野 教授） 会期 2027年4月16日（金曜日）～4月18日（日曜日） 会場 東京国際フォーラム URL https://www.jrs.or.jp/jrs6",
+  "verifiedOn": "2026-11-29"
  },
  {
   "id": "jcc-and-walker-cancer-centre-uro-oncology-forum-2027",
@@ -47087,9 +47381,11 @@ window.HOGGY_CONFERENCES = [
   "url": "https://www.circulation.or.kr/eng/",
   "blurb": "Spring conference of the Korean Society of Cardiology, listed for BEXCO Busan.",
   "datesConfirmed": true,
-  "lastVerified": "2026-11-09",
+  "lastVerified": "2026-11-29",
   "provenance": "organiser-page",
-  "legacyConfirmed": true
+  "datesSourceUrl": "https://www.circulation.or.kr/eng/",
+  "datesQuote": "2027 Annual Spring Scientific Conference of the KSC with Affiliated Cardiac Societies Date: 2027-04-16~2027-04-17 Venue: BEXCO, Busan",
+  "verifiedOn": "2026-11-29"
  },
  {
   "id": "musc-2027-annual-south-carolina-rheumatism-society-meeting",
@@ -47311,9 +47607,11 @@ window.HOGGY_CONFERENCES = [
   "url": "https://saoa.org.za/local-events/",
   "blurb": "Orthopaedic subspecialty meeting listed on the SAOA local events calendar.",
   "datesConfirmed": true,
-  "lastVerified": "2026-11-09",
+  "lastVerified": "2026-11-29",
   "provenance": "organiser-page",
-  "legacyConfirmed": true
+  "datesSourceUrl": "https://saoa.org.za/local-events/",
+  "datesQuote": "16 – 18 Apr : SASES 2027, Stellenbosch Western Cape",
+  "verifiedOn": "2026-11-29"
  },
  {
   "id": "sea-2027-spring-meeting",
@@ -48143,9 +48441,11 @@ window.HOGGY_CONFERENCES = [
   "url": "https://kma.co.ke/kma-conference",
   "blurb": "KMA annual scientific conference, Mombasa.",
   "datesConfirmed": true,
-  "lastVerified": "2026-11-09",
+  "lastVerified": "2026-11-29",
   "provenance": "organiser-page",
-  "legacyConfirmed": true
+  "datesSourceUrl": "https://kma.co.ke/kma-conference",
+  "datesQuote": "Event Starts On 20th - 23rd April, 2027",
+  "verifiedOn": "2026-11-29"
  },
  {
   "id": "dgvs-seminar-onkologische-gastroenterologie-2027-modul-1-dusseldorf-2027-04-20",
@@ -49510,6 +49810,34 @@ window.HOGGY_CONFERENCES = [
   "lastVerified": "2026-11-25"
  },
  {
+  "id": "dgppn-workshop-psyche-and-sport-2027",
+  "name": "DGPPN Workshop Psyche & Sport 2027",
+  "organiser": "DGPPN Akademie (German Association for Psychiatry, Psychotherapy and Psychosomatics)",
+  "specialty": "Psychiatry",
+  "city": "Berlin",
+  "country": "Germany",
+  "countryCode": "DE",
+  "region": "Europe",
+  "lat": 52.52,
+  "lng": 13.405,
+  "start": "2027-04-23",
+  "end": "2027-04-23",
+  "format": "In-person",
+  "cpdHours": 0,
+  "cpdBody": "",
+  "priceFrom": 0,
+  "attendees": 0,
+  "url": "https://www.dgppnakademie.de/psyche-sport/",
+  "blurb": "One-day DGPPN Akademie workshop on mental health in elite sport, in Berlin.",
+  "datesConfirmed": true,
+  "dateStatus": "confirmed",
+  "sourceUrl": "https://www.dgppnakademie.de/psyche-sport/",
+  "datesSourceUrl": "https://www.dgppnakademie.de/psyche-sport/",
+  "datesQuote": "Save the date! Der nächste Workshop findet am 23. April 2027 in Berlin statt.",
+  "verifiedOn": "2026-11-29",
+  "lastVerified": "2026-11-29"
+ },
+ {
   "id": "geburtshilfliches-anasthesiesymposium-2027-2027-04-23",
   "name": "Geburtshilfliches Anästhesiesymposium 2027",
   "organiser": "Deutsche Gesellschaft für Anästhesiologie und Intensivmedizin (DGAI)",
@@ -50396,9 +50724,11 @@ window.HOGGY_CONFERENCES = [
   "url": "https://www.ryumachi-jp.com",
   "blurb": "Annual meeting of the Japan College of Rheumatology.",
   "datesConfirmed": true,
-  "lastVerified": "2026-11-09",
+  "lastVerified": "2026-11-29",
   "provenance": "organiser-page",
-  "legacyConfirmed": true
+  "datesSourceUrl": "https://www.ryumachi-jp.com/meeting-education/shukai/",
+  "datesQuote": "第71回日本リウマチ学会総会・学術集会 2024年5月14日更新 会期 2027年 4月26日(月)～28日(水) 会場 パシフィコ横浜 会議センター、展示ホール 〒220-0012 横浜市西区みなとみらい1-1-",
+  "verifiedOn": "2026-11-29"
  },
  {
   "id": "mayo-beach-medicine-for-emergency-and-primary-care-2027",
@@ -50580,8 +50910,8 @@ window.HOGGY_CONFERENCES = [
   "country": "Japan",
   "countryCode": "JP",
   "region": "Asia-Pacific",
-  "lat": 34.69,
-  "lng": 135.5,
+  "lat": 35.0116,
+  "lng": 135.7681,
   "start": "2027-04-27",
   "end": "2027-04-29",
   "format": "In-person",
@@ -50592,9 +50922,11 @@ window.HOGGY_CONFERENCES = [
   "url": "https://www.jpeds.or.jp",
   "blurb": "Annual meeting of the Japan Pediatric Society.",
   "datesConfirmed": true,
-  "lastVerified": "2026-11-09",
+  "lastVerified": "2026-11-29",
   "provenance": "organiser-page",
-  "legacyConfirmed": true
+  "datesSourceUrl": "https://www.jpeds.or.jp/seminar/academic-meeting/20090.html",
+  "datesQuote": "第130回日本小児科学会学術集会 会頭：滝田 順子（京都大学大学院医学研究科 発達小児科学 教授） 会期：2027年4月27日（火）～29日（木・祝） 会場：国立京都国際会館 H P ： https://www.congre.co.jp/130j",
+  "verifiedOn": "2026-11-29"
  },
  {
   "id": "kqip-yorkshire-humber-qi-event-2027-missme-2027-04-27",
@@ -54291,9 +54623,11 @@ window.HOGGY_CONFERENCES = [
   "url": "https://saoa.org.za/local-events/",
   "blurb": "Orthopaedic subspecialty meeting at Sandton Convention Centre, listed on the SAOA calendar.",
   "datesConfirmed": true,
-  "lastVerified": "2026-11-09",
+  "lastVerified": "2026-11-29",
   "provenance": "organiser-page",
-  "legacyConfirmed": true
+  "datesSourceUrl": "https://saoa.org.za/local-events/",
+  "datesQuote": "6-8 May : SASS 2027, Johannesburg Sandton Convention Centre",
+  "verifiedOn": "2026-11-29"
  },
  {
   "dateStatus": "confirmed",
@@ -55883,9 +56217,11 @@ window.HOGGY_CONFERENCES = [
   "url": "https://www.jsicm.org",
   "blurb": "Annual congress of the Japanese Society of Intensive Care Medicine.",
   "datesConfirmed": true,
-  "lastVerified": "2026-11-09",
+  "lastVerified": "2026-11-29",
   "provenance": "organiser-page",
-  "legacyConfirmed": true
+  "datesSourceUrl": "https://www.jsicm.org/meeting/annual.html",
+  "datesQuote": "第54回日本集中治療医学会学術集会 会 期： 2027年5月12日（水）～ 5月14日（金） 会 場： 国立京都国際会館、ザ・プリンス京都宝ヶ池 会 長： 松田 直之 テーマ： 集中治療",
+  "verifiedOn": "2026-11-29"
  },
  {
   "id": "njme-2027-new-jersey-medical-expo",
@@ -58670,9 +59006,11 @@ window.HOGGY_CONFERENCES = [
   "url": "https://www.neurology-jp.org",
   "blurb": "Annual meeting of the Japanese Society of Neurology.",
   "datesConfirmed": true,
-  "lastVerified": "2026-11-09",
+  "lastVerified": "2026-11-29",
   "provenance": "organiser-page",
-  "legacyConfirmed": true
+  "datesSourceUrl": "https://www.neurology-jp.org/neuro2027/general/about.html",
+  "datesQuote": "大学脳研究所臨床神経学部門神経内科学分野 教授） 会 期： 2027年5月19日（水）～5月22日（土） 会 場： 朱鷺メッセ （新潟コンベンションセンター・ホテル日航新潟） 〒950-0078 新潟",
+  "verifiedOn": "2026-11-29"
  },
  {
   "id": "mayo-cv-foundations-in-cardiology-practice-2027",
@@ -59089,8 +59427,11 @@ window.HOGGY_CONFERENCES = [
   "url": "https://eadv.org/events/",
   "blurb": "EADV Symposium 2027 held in Dresden, Germany.",
   "datesConfirmed": true,
-  "lastVerified": "2026-11-07",
-  "legacyConfirmed": true
+  "lastVerified": "2026-11-29",
+  "datesSourceUrl": "https://eadv.org/events/",
+  "datesQuote": "EADV Symposium 2027 Dresden , 20 – 22 May",
+  "verifiedOn": "2026-11-29",
+  "provenance": "organiser-page"
  },
  {
   "dateStatus": "confirmed",
@@ -61291,8 +61632,11 @@ window.HOGGY_CONFERENCES = [
   "url": "https://jast-hp.org/meeting/coming/",
   "blurb": "Meeting organised by Japanese Association for the Surgery of Trauma in Izumo, Japan.",
   "datesConfirmed": true,
-  "lastVerified": "2026-11-07",
-  "legacyConfirmed": true
+  "lastVerified": "2026-11-29",
+  "datesSourceUrl": "https://jast-hp.org/meeting/coming/",
+  "datesQuote": "第41回日本外傷学会総会・学術集会 会期 2027年5月27日（木）、28日（金） 会場 ビッグハート出雲（〒693-0008 島根県出雲市駅南町１丁目５） パルメイトホール（〒69",
+  "verifiedOn": "2026-11-29",
+  "provenance": "organiser-page"
  },
  {
   "dateStatus": "confirmed",
@@ -61726,8 +62070,8 @@ window.HOGGY_CONFERENCES = [
   "country": "Japan",
   "countryCode": "JP",
   "region": "Asia-Pacific",
-  "lat": 35.68,
-  "lng": 139.76,
+  "lat": 35.6894,
+  "lng": 139.6917,
   "start": "2027-05-28",
   "end": "2027-05-30",
   "format": "In-person",
@@ -61738,8 +62082,11 @@ window.HOGGY_CONFERENCES = [
   "url": "https://www.congre.co.jp/jsdt2027/outline.html",
   "blurb": "Meeting organised by Japanese Society for Dialysis Therapy in Tokyo, Japan.",
   "datesConfirmed": true,
-  "lastVerified": "2026-11-07",
-  "legacyConfirmed": true
+  "lastVerified": "2026-11-29",
+  "datesSourceUrl": "https://www.congre.co.jp/jsdt2027/outline.html",
+  "datesQuote": "第72回日本透析医学会学術集会・総会 会期 2027年5月28日(金)～ 30日(日) テーマ 時代を生き抜くたくましい透析医療 会場 東京国際フォーラム、東京商工会議所、JPタワーホ",
+  "verifiedOn": "2026-11-29",
+  "provenance": "organiser-page"
  },
  {
   "id": "bc-rural-health-conference-2027-2027",
@@ -65248,8 +65595,11 @@ window.HOGGY_CONFERENCES = [
   "url": "https://site2.convention.co.jp/jsh63/",
   "blurb": "Meeting organised by Japan Society of Hepatology in Matsuyama, Japan.",
   "datesConfirmed": true,
-  "lastVerified": "2026-11-07",
-  "legacyConfirmed": true
+  "lastVerified": "2026-11-29",
+  "datesSourceUrl": "https://site2.convention.co.jp/jsh63/",
+  "datesQuote": "第63回日本肝臓学会総会 【 2027年6月10日（木）～11日（金） 愛媛県県民文化会館、他 】 HOME 会長あいさつ 開催概要 協賛募集のご案内 プログラム 海外招",
+  "verifiedOn": "2026-11-29",
+  "provenance": "organiser-page"
  },
  {
   "dateStatus": "confirmed",
@@ -65274,8 +65624,11 @@ window.HOGGY_CONFERENCES = [
   "url": "https://www.jarm.or.jp/member/meeting.html",
   "blurb": "Meeting organised by Japanese Association of Rehabilitation Medicine in Hakodate, Japan.",
   "datesConfirmed": true,
-  "lastVerified": "2026-11-07",
-  "legacyConfirmed": true
+  "lastVerified": "2026-11-29",
+  "datesSourceUrl": "https://www.jarm.or.jp/member/meeting.html",
+  "datesQuote": "第64回 会期 2027年6月10日（木）～13日（日） 会場 函館サーモン・まるなまホール、函館サーモン・まるなまアリーナ、花びしホテル テーマ 一隅を照",
+  "verifiedOn": "2026-11-29",
+  "provenance": "organiser-page"
  },
  {
   "id": "aclps-annual-meeting-2027",
@@ -65579,8 +65932,11 @@ window.HOGGY_CONFERENCES = [
   "url": "https://jscc.or.jp/academic-meeting/",
   "blurb": "Meeting organised by Japanese Society of Clinical Cytology in Miyagi, Japan.",
   "datesConfirmed": true,
-  "lastVerified": "2026-11-07",
-  "legacyConfirmed": true
+  "lastVerified": "2026-11-29",
+  "datesSourceUrl": "https://jscc.or.jp/academic-meeting/",
+  "datesQuote": "第68回（2027年）春期大会 期日：2027年6月11日～6月13日 大会長：横山 良仁 開催場所：宮城 第68回日本臨床細胞学会春期大会の詳細 第66回（2027年）秋期大会",
+  "verifiedOn": "2026-11-29",
+  "provenance": "organiser-page"
  },
  {
   "dateStatus": "confirmed",
@@ -65919,9 +66275,11 @@ window.HOGGY_CONFERENCES = [
   "url": "https://jsn.or.jp",
   "blurb": "Annual meeting of the Japanese Society of Nephrology.",
   "datesConfirmed": true,
-  "lastVerified": "2026-11-09",
+  "lastVerified": "2026-11-29",
   "provenance": "organiser-page",
-  "legacyConfirmed": true
+  "datesSourceUrl": "https://jsn.or.jp/medic/congress/2020/future.php",
+  "datesQuote": "第70回日本腎臓学会学術総会 会長：猪阪善隆・大阪大学腎臓内科学 教授 会期：2027年6月11日（金）～13日（日） 会場：神戸国際会議場・神戸国際展示場 連絡先：第70回日本腎臓学会学術総会運営事務局 TEL：03",
+  "verifiedOn": "2026-11-29"
  },
  {
   "id": "konferencja-asocjacji-niewydolnosci-serca-ptk-2027-2027-06-11",
@@ -67038,9 +67396,11 @@ window.HOGGY_CONFERENCES = [
   "url": "https://ior.usi.ch/events-news/19th-international-conference-on-malignant-lymphom-40457",
   "blurb": "Biennial 19th ICML on lymphoma at Palazzo dei Congressi, Lugano.",
   "datesConfirmed": true,
-  "lastVerified": "2026-11-09",
+  "lastVerified": "2026-11-29",
   "provenance": "organiser-page",
-  "legacyConfirmed": true
+  "datesSourceUrl": "https://ior.usi.ch/events-news/19th-international-conference-on-malignant-lymphom-40457",
+  "datesQuote": "Data d'inizio: 15 June 2027 Data di fine: 19 June 2027 Palazzo dei Congressi, Lugano",
+  "verifiedOn": "2026-11-29"
  },
  {
   "id": "bvou-landesveranstaltung-berlin-16-jun-2027-2027-06-16",
@@ -67858,6 +68218,34 @@ window.HOGGY_CONFERENCES = [
   "datesConfirmed": false
  },
  {
+  "id": "60th-kyushu-regional-meeting-of-the-japanese-association-for-thoracic-surgery-20",
+  "name": "60th Kyushu Regional Meeting of the Japanese Association for Thoracic Surgery",
+  "organiser": "The Japanese Association for Thoracic Surgery",
+  "specialty": "Cardiothoracic Surgery",
+  "city": "Naha",
+  "country": "Japan",
+  "countryCode": "JP",
+  "region": "Asia-Pacific",
+  "lat": 26.21,
+  "lng": 127.68,
+  "start": "2027-06-18",
+  "end": "2027-06-19",
+  "format": "In-person",
+  "cpdHours": 0,
+  "cpdBody": "",
+  "priceFrom": 0,
+  "attendees": 0,
+  "url": "https://www.jpats.org/seminar/local.html",
+  "blurb": "Two-day Kyushu regional meeting of the Japanese Association for Thoracic Surgery at the Okinawa Prefectural Municipal Hall, Naha.",
+  "datesConfirmed": true,
+  "dateStatus": "confirmed",
+  "sourceUrl": "https://www.jpats.org/seminar/local.html",
+  "datesSourceUrl": "https://www.jpats.org/seminar/local.html",
+  "datesQuote": "第60回九州地方会総会 会期 2027年6月18日（金）～19日（土） 会場 沖縄県市町村自治会館",
+  "verifiedOn": "2026-11-29",
+  "lastVerified": "2026-11-29"
+ },
+ {
   "dateStatus": "confirmed",
   "sourceUrl": "https://professional.diabetes.org/scientific-sessions",
   "id": "ada-scientific-sessions",
@@ -68021,9 +68409,11 @@ window.HOGGY_CONFERENCES = [
   "url": "https://www.jspm.ne.jp",
   "blurb": "Annual meeting of Japanese palliative care professionals.",
   "datesConfirmed": true,
-  "lastVerified": "2026-11-09",
+  "lastVerified": "2026-11-29",
   "provenance": "organiser-page",
-  "legacyConfirmed": true
+  "datesSourceUrl": "https://www.jspm.ne.jp/meetings/index.html",
+  "datesQuote": "第32回日本緩和医療学会学術大会のご案内 テーマ ：「エビデンスとナラティブを紡ぐ －緩和ケアのこれから－」 会 期：2027年6月18日（金）～19日（土） 会 場：福岡国際会議場・マリンメッセ福岡A館／B館 大会長：松本 禎久（がん研究会 有明病院） 運",
+  "verifiedOn": "2026-11-29"
  },
  {
   "id": "kinder-und-jugendarztetag-2027-2027-06-18",
@@ -68493,11 +68883,9 @@ window.HOGGY_CONFERENCES = [
   "attendees": 0,
   "url": "https://www.ilds.org/what-we-do/world-congress-of-dermatology/wcd2027/",
   "blurb": "ILDS World Congress of Dermatology at Expo Guadalajara, hosted with Mexican dermatology societies.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.ilds.org/what-we-do/world-congress-of-dermatology/wcd2027/",
-  "lastVerified": "2026-11-10",
-  "legacyConfirmed": true
+  "datesConfirmed": false,
+  "dateStatus": "estimated",
+  "sourceUrl": "https://www.ilds.org/what-we-do/world-congress-of-dermatology/wcd2027/"
  },
  {
   "dateStatus": "confirmed",
@@ -68525,6 +68913,34 @@ window.HOGGY_CONFERENCES = [
   "lastVerified": "2026-11-09",
   "provenance": "organiser-page",
   "legacyConfirmed": true
+ },
+ {
+  "id": "dgppn-kompaktkurs-facharzt-berlin-2027-06-21",
+  "name": "DGPPN Kompaktkurs Facharzt Psychiatrie und Psychotherapie (Berlin, Jun 2027)",
+  "organiser": "DGPPN Akademie (German Association for Psychiatry, Psychotherapy and Psychosomatics)",
+  "specialty": "Psychiatry",
+  "city": "Berlin",
+  "country": "Germany",
+  "countryCode": "DE",
+  "region": "Europe",
+  "lat": 52.52,
+  "lng": 13.405,
+  "start": "2027-06-21",
+  "end": "2027-06-25",
+  "format": "In-person",
+  "cpdHours": 0,
+  "cpdBody": "",
+  "priceFrom": 0,
+  "attendees": 0,
+  "url": "https://www.dgppnakademie.de/kompaktkurs-facharzt/",
+  "blurb": "Five-day in-person board-review course for the German specialist exam in psychiatry and psychotherapy, run by the DGPPN Akademie in Berlin.",
+  "datesConfirmed": true,
+  "dateStatus": "confirmed",
+  "sourceUrl": "https://www.dgppnakademie.de/kompaktkurs-facharzt/",
+  "datesSourceUrl": "https://www.dgppnakademie.de/kompaktkurs-facharzt/",
+  "datesQuote": "21. bis 25. Juni 2027 | Die Anmeldung öffnet am 01.03.2027",
+  "verifiedOn": "2026-11-29",
+  "lastVerified": "2026-11-29"
  },
  {
   "dateStatus": "confirmed",
@@ -69298,8 +69714,11 @@ window.HOGGY_CONFERENCES = [
   "url": "https://jspccs.jp/meeting/",
   "blurb": "Meeting organised by Japanese Society of Pediatric Cardiology and Cardiac Surgery in Karuizawa, Japan.",
   "datesConfirmed": true,
-  "lastVerified": "2026-11-07",
-  "legacyConfirmed": true
+  "lastVerified": "2026-11-29",
+  "datesSourceUrl": "https://jspccs.jp/meeting/",
+  "datesQuote": "第63回日本小児循環器学会総会・学術集会 会期： 2027年6月24日(木)～26日(土) 会場： 軽井沢プリンスホテルウエスト 会長： 笠原 真悟（岡山大学心臓血管外科） HP： http",
+  "verifiedOn": "2026-11-29",
+  "provenance": "organiser-page"
  },
  {
   "id": "asco-breakthrough-2027",
@@ -69580,9 +69999,11 @@ window.HOGGY_CONFERENCES = [
   "url": "https://www.jspn.or.jp",
   "blurb": "Annual congress of Japanese psychiatrists.",
   "datesConfirmed": true,
-  "lastVerified": "2026-11-09",
+  "lastVerified": "2026-11-29",
   "provenance": "organiser-page",
-  "legacyConfirmed": true
+  "datesSourceUrl": "https://www.jspn.or.jp/modules/meeting/index.php?content_id=328",
+  "datesQuote": "tric and Medical Practice. 会期 2027年6月24日（木）～26日（土） 会場 名古屋国際会議場【 ホームページ 】 〒456-0036愛知県名古屋市熱田区熱田西町1番1号",
+  "verifiedOn": "2026-11-29"
  },
  {
   "id": "mascc-isoo-annual-meeting-2027",
@@ -69929,8 +70350,8 @@ window.HOGGY_CONFERENCES = [
   "country": "Japan",
   "countryCode": "JP",
   "region": "Asia-Pacific",
-  "lat": 34.69,
-  "lng": 135.2,
+  "lat": 34.6902,
+  "lng": 135.1954,
   "start": "2027-06-25",
   "end": "2027-06-27",
   "format": "In-person",
@@ -69941,8 +70362,11 @@ window.HOGGY_CONFERENCES = [
   "url": "https://www.jscrs.org/index/page/id/28",
   "blurb": "Meeting organised by Japanese Society of Cataract and Refractive Surgery in Kobe, Japan.",
   "datesConfirmed": true,
-  "lastVerified": "2026-11-07",
-  "legacyConfirmed": true
+  "lastVerified": "2026-11-29",
+  "datesSourceUrl": "https://www.jscrs.org/index/page/id/28",
+  "datesQuote": "第42回 JSCRS学術総会 会期 2027年6月25日（金）～ 2027年6月27日（日） 会場 神戸国際会議場（神戸市） 会長 神谷 和孝（昭和医科大学 保健医療学部リハビ",
+  "verifiedOn": "2026-11-29",
+  "provenance": "organiser-page"
  },
  {
   "dateStatus": "confirmed",
@@ -70862,8 +71286,8 @@ window.HOGGY_CONFERENCES = [
   "country": "Japan",
   "countryCode": "JP",
   "region": "Asia-Pacific",
-  "lat": 35.68,
-  "lng": 139.76,
+  "lat": 35.6894,
+  "lng": 139.6917,
   "start": "2027-07-01",
   "end": "2027-07-02",
   "format": "In-person",
@@ -70874,8 +71298,11 @@ window.HOGGY_CONFERENCES = [
   "url": "https://www.esophagus.jp/private/society/",
   "blurb": "Meeting organised by Japan Esophageal Society in Tokyo, Japan.",
   "datesConfirmed": true,
-  "lastVerified": "2026-11-07",
-  "legacyConfirmed": true
+  "lastVerified": "2026-11-29",
+  "datesSourceUrl": "https://www.esophagus.jp/private/society/",
+  "datesQuote": "第81回 開催日 2027年7月1日（木）～2日（金） 会長 上野 正紀（虎の門病院 消化器外科） 開催地 東京 第82回 開催日 2028年5月30日（火",
+  "verifiedOn": "2026-11-29",
+  "provenance": "organiser-page"
  },
  {
   "id": "ae-masterkurs-hufte-besondere-herausforderungen-mit-live-op-munich-1-2027-07-01",
@@ -71670,8 +72097,8 @@ window.HOGGY_CONFERENCES = [
   "country": "Japan",
   "countryCode": "JP",
   "region": "Asia-Pacific",
-  "lat": 34.69,
-  "lng": 135.2,
+  "lat": 34.6902,
+  "lng": 135.1954,
   "start": "2027-07-08",
   "end": "2027-07-10",
   "format": "In-person",
@@ -71682,8 +72109,11 @@ window.HOGGY_CONFERENCES = [
   "url": "https://www.jspc.gr.jp/syukai/syukai",
   "blurb": "Meeting organised by Japan Society of Pain Clinicians in Kobe, Japan.",
   "datesConfirmed": true,
-  "lastVerified": "2026-11-07",
-  "legacyConfirmed": true
+  "lastVerified": "2026-11-29",
+  "datesSourceUrl": "https://www.jspc.gr.jp/syukai/syukai",
+  "datesQuote": "第61回学術集会 会期 2027年7月8日（木）～10日（土） 会場 神戸国際会議場・神戸商工会議所会館 会長 高雄 由美子 兵庫医科大学病院 ペインクリニック部",
+  "verifiedOn": "2026-11-29",
+  "provenance": "organiser-page"
  },
  {
   "dateStatus": "confirmed",
@@ -72734,8 +73164,8 @@ window.HOGGY_CONFERENCES = [
   "country": "Japan",
   "countryCode": "JP",
   "region": "Asia-Pacific",
-  "lat": 33.59,
-  "lng": 130.4,
+  "lat": 33.5901,
+  "lng": 130.4017,
   "start": "2027-07-13",
   "end": "2027-07-15",
   "format": "In-person",
@@ -72746,8 +73176,11 @@ window.HOGGY_CONFERENCES = [
   "url": "https://www.jsgct.jp/about/meeting/",
   "blurb": "Meeting organised by Japan Society of Gene and Cell Therapy in Fukuoka, Japan.",
   "datesConfirmed": true,
-  "lastVerified": "2026-11-07",
-  "legacyConfirmed": true
+  "lastVerified": "2026-11-29",
+  "datesSourceUrl": "https://www.jsgct.jp/about/meeting/",
+  "datesQuote": "第33回 日本遺伝子細胞治療学会学術集会 学術集会テーマ：遺伝子細胞治療の新たなステージ〜実用化から未来医療へ 会期：2027年7月13日(火)―15日(木）※12日は教育プログラム（福岡国際会議場） 会場：福岡国際会議場（開催地：福岡） 会長：池田 康博（",
+  "verifiedOn": "2026-11-29",
+  "provenance": "organiser-page"
  },
  {
   "id": "critical-care-the-team-approach-hollywood-beach-jul-2027-2027",
@@ -73466,8 +73899,11 @@ window.HOGGY_CONFERENCES = [
   "url": "https://www.jspnm.jp/modules/meeting/index.php?content_id=1",
   "blurb": "Meeting organised by Japan Society of Perinatal and Neonatal Medicine in Yokohama, Japan.",
   "datesConfirmed": true,
-  "lastVerified": "2026-11-07",
-  "legacyConfirmed": true
+  "lastVerified": "2026-11-29",
+  "datesSourceUrl": "https://www.jspnm.jp/modules/meeting/index.php?content_id=1",
+  "datesQuote": "第63回日本周産期・新生児医学会学術集会 テーマ 変わる周産期医療～変える未来～ 会期 2027年7月18日（日）～20日（火） 会場 パシフィコ横浜ノース 〒220-0012 神奈川県横浜市西区みなとみらい1-1-2 会長 森",
+  "verifiedOn": "2026-11-29",
+  "provenance": "organiser-page"
  },
  {
   "id": "aacr-molecular-biology-in-clinical-oncology-workshop-2027",
@@ -74048,6 +74484,34 @@ window.HOGGY_CONFERENCES = [
   "lastVerified": "2026-11-26"
  },
  {
+  "id": "rcs-england-advanced-trauma-life-support-atls-provider-course-chelmsford-22-jul",
+  "name": "RCS England Advanced Trauma Life Support (ATLS) Provider Course (Chelmsford, 22 Jul 2027)",
+  "organiser": "Royal College of Surgeons of England",
+  "specialty": "Emergency Medicine",
+  "city": "Chelmsford",
+  "country": "United Kingdom",
+  "countryCode": "GB",
+  "region": "Europe",
+  "lat": 51.7361,
+  "lng": 0.4798,
+  "start": "2027-07-22",
+  "end": "2027-07-23",
+  "format": "In-person",
+  "cpdHours": 0,
+  "cpdBody": "",
+  "priceFrom": 0,
+  "attendees": 0,
+  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
+  "blurb": "Two-day ATLS provider course (11th edition) booked through the Royal College of Surgeons of England, at Chelmsford.",
+  "datesConfirmed": true,
+  "dateStatus": "confirmed",
+  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
+  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
+  "datesQuote": "Thu 22 Jul 2027 - Fri 23 Jul 2027 View £925.00 View Greater London (Chelmsford), United Kingdom",
+  "verifiedOn": "2026-11-29",
+  "lastVerified": "2026-11-29"
+ },
+ {
   "dateStatus": "estimated",
   "sourceUrl": "https://www.rnzcgp.org.nz",
   "id": "rnzcgp-conference",
@@ -74146,8 +74610,11 @@ window.HOGGY_CONFERENCES = [
   "url": "https://www.sbh.org.br/",
   "blurb": "Held at IDOMED Campus Vista Carioca in Rio de Janeiro.",
   "datesConfirmed": true,
-  "lastVerified": "2026-11-07",
-  "legacyConfirmed": true
+  "lastVerified": "2026-11-29",
+  "datesSourceUrl": "https://www.sbh.org.br/arquivos/save-the-date-xxxv-congresso-da-sociedade-brasileira-de-hipertensao/",
+  "datesQuote": "Data: 22 a 24 de julho de 2027. Local: IDOMED – Campus Vista Carioca",
+  "verifiedOn": "2026-11-29",
+  "provenance": "organiser-page"
  },
  {
   "dateStatus": "confirmed",
@@ -77696,8 +78163,8 @@ window.HOGGY_CONFERENCES = [
   "country": "Japan",
   "countryCode": "JP",
   "region": "Asia-Pacific",
-  "lat": 33.59,
-  "lng": 130.4,
+  "lat": 33.5901,
+  "lng": 130.4017,
   "start": "2027-08-21",
   "end": "2027-08-22",
   "format": "In-person",
@@ -77708,8 +78175,11 @@ window.HOGGY_CONFERENCES = [
   "url": "https://www.jsnr.or.jp/meeting/",
   "blurb": "Meeting organised by Japan Society of Nursing Research in Fukuoka, Japan.",
   "datesConfirmed": true,
-  "lastVerified": "2026-11-07",
-  "legacyConfirmed": true
+  "lastVerified": "2026-11-29",
+  "datesSourceUrl": "https://www.jsnr.or.jp/meeting/",
+  "datesQuote": "インテーマ 看護職に刺さるエビデンスの実装スキーム 会 期 2027年8月21日（土）・22日（日） 開催形式 現地開催 福岡国際会議場 〒812-0032 福岡県福岡市博多区石城町2-1 交通アクセ",
+  "verifiedOn": "2026-11-29",
+  "provenance": "organiser-page"
  },
  {
   "id": "mayo-clinic-high-impact-endoscopy-a-hands-on-course-for-the-general-2027",
@@ -79051,6 +79521,34 @@ window.HOGGY_CONFERENCES = [
   "verifiedOn": "2026-11-18"
  },
  {
+  "id": "dgppn-kompaktkurs-facharzt-berlin-2027-08-30",
+  "name": "DGPPN Kompaktkurs Facharzt Psychiatrie und Psychotherapie (Berlin, Aug 2027)",
+  "organiser": "DGPPN Akademie (German Association for Psychiatry, Psychotherapy and Psychosomatics)",
+  "specialty": "Psychiatry",
+  "city": "Berlin",
+  "country": "Germany",
+  "countryCode": "DE",
+  "region": "Europe",
+  "lat": 52.52,
+  "lng": 13.405,
+  "start": "2027-08-30",
+  "end": "2027-09-03",
+  "format": "In-person",
+  "cpdHours": 0,
+  "cpdBody": "",
+  "priceFrom": 0,
+  "attendees": 0,
+  "url": "https://www.dgppnakademie.de/kompaktkurs-facharzt/",
+  "blurb": "Five-day in-person board-review course for the German specialist exam in psychiatry and psychotherapy, run by the DGPPN Akademie in Berlin.",
+  "datesConfirmed": true,
+  "dateStatus": "confirmed",
+  "sourceUrl": "https://www.dgppnakademie.de/kompaktkurs-facharzt/",
+  "datesSourceUrl": "https://www.dgppnakademie.de/kompaktkurs-facharzt/",
+  "datesQuote": "30. August bis 03. September 2027",
+  "verifiedOn": "2026-11-29",
+  "lastVerified": "2026-11-29"
+ },
+ {
   "id": "81st-annual-meeting-of-the-japanese-society-of-physical-fitness-an-2027-09-01",
   "name": "81st Annual Meeting of the Japanese Society of Physical Fitness and Sports Medicine",
   "organiser": "The Japanese Society of Physical Fitness and Sports Medicine",
@@ -80195,8 +80693,8 @@ window.HOGGY_CONFERENCES = [
   "country": "South Africa",
   "countryCode": "ZA",
   "region": "Africa",
-  "lat": -33.8886,
-  "lng": 18.5107,
+  "lat": -33.9249,
+  "lng": 18.4241,
   "start": "2027-09-06",
   "end": "2027-09-09",
   "format": "In-person",
@@ -80207,9 +80705,11 @@ window.HOGGY_CONFERENCES = [
   "url": "https://saoa.org.za/",
   "blurb": "Annual SAOA congress, Century City, Cape Town.",
   "datesConfirmed": true,
-  "lastVerified": "2026-11-09",
+  "lastVerified": "2026-11-29",
   "provenance": "organiser-page",
-  "legacyConfirmed": true
+  "datesSourceUrl": "https://saoa.org.za/local-events/",
+  "datesQuote": "6 – 9 Sept : SAOA 2027 Congress, Century City, Cape Town",
+  "verifiedOn": "2026-11-29"
  },
  {
   "id": "amped-wanaka-integrated-medical-conference-2027",
@@ -84441,8 +84941,8 @@ window.HOGGY_CONFERENCES = [
   "country": "Japan",
   "countryCode": "JP",
   "region": "Asia-Pacific",
-  "lat": 35.18,
-  "lng": 136.91,
+  "lat": 35.1814,
+  "lng": 136.9064,
   "start": "2027-09-18",
   "end": "2027-09-20",
   "format": "In-person",
@@ -84453,8 +84953,11 @@ window.HOGGY_CONFERENCES = [
   "url": "https://www.jsphcs.jp/event/",
   "blurb": "Meeting organised by Japanese Society of Pharmaceutical Health Care and Sciences in Nagoya, Japan.",
   "datesConfirmed": true,
-  "lastVerified": "2026-11-07",
-  "legacyConfirmed": true
+  "lastVerified": "2026-11-29",
+  "datesSourceUrl": "https://www.jsphcs.jp/event/",
+  "datesQuote": "第37回日本医療薬学会年会 開催日 2027年9月18日(土) 〜 20日(祝) 開催地 名古屋市 名古屋国際会議場 開催形態 現地・オンライン 受付前 開催前 第38回日本医",
+  "verifiedOn": "2026-11-29",
+  "provenance": "organiser-page"
  },
  {
   "id": "8th-kansai-branch-meeting-of-the-japan-society-of-pain-clinicians-2027-09-18",
@@ -86473,7 +86976,7 @@ window.HOGGY_CONFERENCES = [
  },
  {
   "dateStatus": "confirmed",
-  "sourceUrl": "https://jsn.or.jp/medic/congress/meeting/2020/future.php",
+  "sourceUrl": "https://jsn.or.jp/medic/congress/2020/future.php",
   "id": "jsn-57th-eastern-meeting-2027",
   "name": "57th Eastern Regional Meeting of the Japanese Society of Nephrology",
   "organiser": "Japanese Society of Nephrology",
@@ -86494,8 +86997,11 @@ window.HOGGY_CONFERENCES = [
   "url": "https://jsn.or.jp/medic/congress/meeting/2020/future.php",
   "blurb": "Meeting organised by Japanese Society of Nephrology in Takasaki, Japan.",
   "datesConfirmed": true,
-  "lastVerified": "2026-11-07",
-  "legacyConfirmed": true
+  "lastVerified": "2026-11-29",
+  "datesSourceUrl": "https://jsn.or.jp/medic/congress/2020/future.php",
+  "datesQuote": "第57回日本腎臓学会東部学術大会 会長：廣村桂樹・群馬大学腎臓・リウマチ内科学 教授 会期：2027年9月25日（土）・26日（日） 会場：Gメッセ群馬 連絡先：第57回日本腎臓学会東部学術大会運営事務局 株式会社メディカル東友コン",
+  "verifiedOn": "2026-11-29",
+  "provenance": "organiser-page"
  },
  {
   "id": "bdc-akademie-kindertraumatologie-fur-d-arzte-arztinnen-mainz-25-sep-2-2027-09-25",
@@ -87779,7 +88285,7 @@ window.HOGGY_CONFERENCES = [
  },
  {
   "dateStatus": "confirmed",
-  "sourceUrl": "https://jsn.or.jp/medic/congress/meeting/2020/future.php",
+  "sourceUrl": "https://jsn.or.jp/medic/congress/2020/future.php",
   "id": "jsn-57th-western-meeting-2027",
   "name": "57th Western Regional Meeting of the Japanese Society of Nephrology",
   "organiser": "Japanese Society of Nephrology",
@@ -87800,8 +88306,11 @@ window.HOGGY_CONFERENCES = [
   "url": "https://jsn.or.jp/medic/congress/meeting/2020/future.php",
   "blurb": "Meeting organised by Japanese Society of Nephrology in Kurume, Japan.",
   "datesConfirmed": true,
-  "lastVerified": "2026-11-07",
-  "legacyConfirmed": true
+  "lastVerified": "2026-11-29",
+  "datesSourceUrl": "https://jsn.or.jp/medic/congress/2020/future.php",
+  "datesQuote": "第57回日本腎臓学会西部学術大会 会長：深水 圭・久留米大学内科学講座腎臓内科学部門 教授 会期：2027年10月2日（土）・3日（日） 会場：久留米シティプラザ 連絡先：第57回日本腎臓学会西部学術大会運営事務局 株式会社メディカル東友",
+  "verifiedOn": "2026-11-29",
+  "provenance": "organiser-page"
  },
  {
   "id": "8th-tohoku-branch-meeting-of-the-japanese-society-for-palliative-m-2027-10-02",
@@ -89494,8 +90003,8 @@ window.HOGGY_CONFERENCES = [
   "country": "Japan",
   "countryCode": "JP",
   "region": "Asia-Pacific",
-  "lat": 34.69,
-  "lng": 135.2,
+  "lat": 34.6902,
+  "lng": 135.1954,
   "start": "2027-10-08",
   "end": "2027-10-09",
   "format": "In-person",
@@ -89506,8 +90015,11 @@ window.HOGGY_CONFERENCES = [
   "url": "https://www.jscp.gr.jp/act.html",
   "blurb": "Meeting organised by Japanese Society for Clinical Pathway in Kobe, Japan.",
   "datesConfirmed": true,
-  "lastVerified": "2026-11-07",
-  "legacyConfirmed": true
+  "lastVerified": "2026-11-29",
+  "datesSourceUrl": "https://www.jscp.gr.jp/act.html",
+  "datesQuote": "第27回日本クリニカルパス学会学術集会 会期： 2027年10月8日（金）・9日（土） ※会期が変更されました 会場： 神戸国際展示場、神戸ポートピアホテル 会長： 瀬戸山 博（ベリタス病",
+  "verifiedOn": "2026-11-29",
+  "provenance": "organiser-page"
  },
  {
   "id": "32-gynakologentag-mecklenburg-vorpommern-2027-2027-10-08",
@@ -89560,8 +90072,11 @@ window.HOGGY_CONFERENCES = [
   "url": "https://www.radiology.jp/meeting/meeting.html",
   "blurb": "Autumn clinical meeting of the Japan Radiological Society at Kyoto International Conference Hall.",
   "datesConfirmed": true,
-  "lastVerified": "2026-11-07",
-  "legacyConfirmed": true
+  "lastVerified": "2026-11-29",
+  "datesSourceUrl": "https://www.radiology.jp/meeting/meeting.html",
+  "datesQuote": "第63回日本医学放射線学会秋季臨床大会 会期：2027年10月8日 （ 金 ） ～10日 （ 日 ） 会場：国立京都国際会館（ 京都市 ） 大会長：中本 裕士（京都大学） 2028年 第",
+  "verifiedOn": "2026-11-29",
+  "provenance": "organiser-page"
  },
  {
   "dateStatus": "confirmed",
@@ -89960,8 +90475,11 @@ window.HOGGY_CONFERENCES = [
   "url": "https://www.jsnp.org/annual_meeting/future.php",
   "blurb": "Meeting organised by Japanese Society of Nephrology and Pharmacotherapy in Hiroshima, Japan.",
   "datesConfirmed": true,
-  "lastVerified": "2026-11-07",
-  "legacyConfirmed": true
+  "lastVerified": "2026-11-29",
+  "datesSourceUrl": "https://www.jsnp.org/annual_meeting/future.php",
+  "datesQuote": "第21回 学術集会・総会 大会長： 井上 智博 （あかね会 土谷総合病院 診療補助部 ） 日 時：2027年10月9日(土)・10月10日(日) 会 場：広島国際会議場 &laquo; 前のページに戻る 一般社団法人 日本腎臓病薬物療法学",
+  "verifiedOn": "2026-11-29",
+  "provenance": "organiser-page"
  },
  {
   "id": "9th-kansai-branch-meeting-of-the-japanese-society-for-palliative-m-2027-10-09",
@@ -91373,9 +91891,11 @@ window.HOGGY_CONFERENCES = [
   "url": "https://www.circulation.or.kr/eng/",
   "blurb": "Autumn scientific meeting of Korean cardiologists, listed for the Grand Walkerhill Seoul.",
   "datesConfirmed": true,
-  "lastVerified": "2026-11-09",
+  "lastVerified": "2026-11-29",
   "provenance": "organiser-page",
-  "legacyConfirmed": true
+  "datesSourceUrl": "https://www.circulation.or.kr/eng/",
+  "datesQuote": "KSC 2027 (The 71th Annual Scientific Meeting of the Korean Society of Cardiology) Date: 2027-10-14~2027-10-16 Venue: Grand Walkerhill Seoul",
+  "verifiedOn": "2026-11-29"
  },
  {
   "id": "mayo-meaning-and-medicine-2027",
@@ -91600,8 +92120,8 @@ window.HOGGY_CONFERENCES = [
   "country": "Japan",
   "countryCode": "JP",
   "region": "Asia-Pacific",
-  "lat": 35.6762,
-  "lng": 139.6503,
+  "lat": 35.6894,
+  "lng": 139.6917,
   "start": "2027-10-15",
   "end": "2027-10-17",
   "format": "In-person",
@@ -91612,8 +92132,11 @@ window.HOGGY_CONFERENCES = [
   "url": "https://www.jsaweb.jp/modules/meeting/index.php?content_id=2",
   "blurb": "Annual scientific meeting of the Japanese Society of Allergology, presided by Prof. Yasuhiro Gon of Nihon University.",
   "datesConfirmed": true,
-  "lastVerified": "2026-11-07",
-  "legacyConfirmed": true
+  "lastVerified": "2026-11-29",
+  "datesSourceUrl": "https://www.jsaweb.jp/modules/meeting/index.php?content_id=2",
+  "datesQuote": "第76回 2027年10月15日～17日 （東京） 權 寧博・日本大学 第75回 2026年10月15日～18日 （京都） 佐伯 秀久・日本医科大学 J",
+  "verifiedOn": "2026-11-29",
+  "provenance": "organiser-page"
  },
  {
   "id": "80th-annual-meeting-of-the-japan-society-of-neurovegetative-resear-2027-10-15",
@@ -95370,8 +95893,11 @@ window.HOGGY_CONFERENCES = [
   "url": "https://www.jarm.or.jp/member/meeting.html",
   "blurb": "Meeting organised by Japanese Association of Rehabilitation Medicine in Yokohama, Japan.",
   "datesConfirmed": true,
-  "lastVerified": "2026-11-07",
-  "legacyConfirmed": true
+  "lastVerified": "2026-11-29",
+  "datesSourceUrl": "https://www.jarm.or.jp/member/meeting.html",
+  "datesQuote": "第11回秋季 会期 2027年10月28日（木）～30日（土） 会場 パシフィコ横浜 会議センター テーマ Welcome to the New Era of R",
+  "verifiedOn": "2026-11-29",
+  "provenance": "organiser-page"
  },
  {
   "dateStatus": "confirmed",
@@ -98863,8 +99389,8 @@ window.HOGGY_CONFERENCES = [
   "country": "Japan",
   "countryCode": "JP",
   "region": "Asia-Pacific",
-  "lat": 33.59,
-  "lng": 130.4,
+  "lat": 33.5901,
+  "lng": 130.4017,
   "start": "2027-11-11",
   "end": "2027-11-13",
   "format": "In-person",
@@ -98875,8 +99401,11 @@ window.HOGGY_CONFERENCES = [
   "url": "https://www.jsao.org/meeting-seminar/annual-meeting/",
   "blurb": "Meeting organised by Japanese Society for Artificial Organs in Fukuoka, Japan.",
   "datesConfirmed": true,
-  "lastVerified": "2026-11-07",
-  "legacyConfirmed": true
+  "lastVerified": "2026-11-29",
+  "datesSourceUrl": "https://www.jsao.org/meeting-seminar/annual-meeting/",
+  "datesQuote": "第65回日本人工臓器学会大会 会期 2027年11月11日（木）〜13日（土） 会場 アクロス福岡 大会長 塩瀬 明 （九州大学大学院医学研究院循環器外科） 大会テーマ 人工臓器",
+  "verifiedOn": "2026-11-29",
+  "provenance": "organiser-page"
  },
  {
   "dateStatus": "confirmed",
@@ -99390,8 +99919,8 @@ window.HOGGY_CONFERENCES = [
   "country": "Japan",
   "countryCode": "JP",
   "region": "Asia-Pacific",
-  "lat": 33.59,
-  "lng": 130.4,
+  "lat": 33.5901,
+  "lng": 130.4017,
   "start": "2027-11-12",
   "end": "2027-11-14",
   "format": "In-person",
@@ -99402,8 +99931,11 @@ window.HOGGY_CONFERENCES = [
   "url": "https://www.congre.co.jp/49jsh2027/outline.html",
   "blurb": "Meeting organised by Japanese Society of Hypertension in Fukuoka, Japan.",
   "datesConfirmed": true,
-  "lastVerified": "2026-11-07",
-  "legacyConfirmed": true
+  "lastVerified": "2026-11-29",
+  "datesSourceUrl": "https://www.congre.co.jp/49jsh2027/outline.html",
+  "datesQuote": "第49回日本高血圧学会総会 テーマ 高血圧学は、転換期を超えて新時代の幕開けへ ― 生活習慣・予防・デジタルで切り拓く社会実装― 会 期 2027年11月12日（金）～14日（日） 会 長 三浦 伸一郎 福岡大学病院 病院長 福岡大学医学部心臓・血管内科学講座 主任教授 会 場",
+  "verifiedOn": "2026-11-29",
+  "provenance": "organiser-page"
  },
  {
   "dateStatus": "confirmed",
@@ -99732,6 +100264,34 @@ window.HOGGY_CONFERENCES = [
   "lastVerified": "2026-11-26"
  },
  {
+  "id": "205th-kanto-koshinetsu-regional-meeting-of-the-japanese-association-for-thoracic",
+  "name": "205th Kanto-Koshinetsu Regional Meeting of the Japanese Association for Thoracic Surgery",
+  "organiser": "The Japanese Association for Thoracic Surgery",
+  "specialty": "Cardiothoracic Surgery",
+  "city": "Tokyo",
+  "country": "Japan",
+  "countryCode": "JP",
+  "region": "Asia-Pacific",
+  "lat": 35.6894,
+  "lng": 139.6917,
+  "start": "2027-11-13",
+  "end": "2027-11-13",
+  "format": "In-person",
+  "cpdHours": 0,
+  "cpdBody": "",
+  "priceFrom": 0,
+  "attendees": 0,
+  "url": "https://www.jpats.org/seminar/local.html",
+  "blurb": "One-day Kanto-Koshinetsu regional meeting of the Japanese Association for Thoracic Surgery at the Toshi Center Hotel, Tokyo.",
+  "datesConfirmed": true,
+  "dateStatus": "confirmed",
+  "sourceUrl": "https://www.jpats.org/seminar/local.html",
+  "datesSourceUrl": "https://www.jpats.org/seminar/local.html",
+  "datesQuote": "第205回関東甲信越地方会 会期 2027年11月13日（土） 会場 都市センターホテル",
+  "verifiedOn": "2026-11-29",
+  "lastVerified": "2026-11-29"
+ },
+ {
   "id": "38th-annual-meeting-of-the-japanese-society-of-clinical-sports-med-2027-11-13",
   "name": "38th Annual Meeting of the Japanese Society of Clinical Sports Medicine",
   "organiser": "The Japanese Society of Clinical Sports Medicine",
@@ -99783,8 +100343,11 @@ window.HOGGY_CONFERENCES = [
   "url": "https://jscc.or.jp/academic-meeting/",
   "blurb": "Meeting organised by Japanese Society of Clinical Cytology in Iwate, Japan.",
   "datesConfirmed": true,
-  "lastVerified": "2026-11-07",
-  "legacyConfirmed": true
+  "lastVerified": "2026-11-29",
+  "datesSourceUrl": "https://jscc.or.jp/academic-meeting/",
+  "datesQuote": "第66回（2027年）秋期大会 期日：2027年11月13日～11月14日 大会長：板持 広明 開催場所：岩手 第66回日本臨床細胞学会秋期大会の詳細 第69回（2028年）春期大",
+  "verifiedOn": "2026-11-29",
+  "provenance": "organiser-page"
  },
  {
   "dateStatus": "estimated",
@@ -105662,8 +106225,11 @@ window.HOGGY_CONFERENCES = [
   "url": "https://www.jspen.or.jp/meeting/headquarters",
   "blurb": "Meeting organised by Japanese Society for Clinical Nutrition and Metabolism in Yokohama, Japan.",
   "datesConfirmed": true,
-  "lastVerified": "2026-11-07",
-  "legacyConfirmed": true
+  "lastVerified": "2026-11-29",
+  "datesSourceUrl": "https://www.jspen.or.jp/meeting/headquarters",
+  "datesQuote": "第43回 日本栄養治療学会学術集会 会期 2028年2月11日・12日 会場 横浜 パシフィコ横浜 ノース、アネックスホール、展示ホールCD 会長 廣野靖夫 福井大学医学部附属病院",
+  "verifiedOn": "2026-11-29",
+  "provenance": "organiser-page"
  },
  {
   "dateStatus": "estimated",
@@ -106705,6 +107271,34 @@ window.HOGGY_CONFERENCES = [
   "datesConfirmed": false
  },
  {
+  "id": "206th-kanto-koshinetsu-regional-meeting-of-the-japanese-association-for-thoracic",
+  "name": "206th Kanto-Koshinetsu Regional Meeting of the Japanese Association for Thoracic Surgery",
+  "organiser": "The Japanese Association for Thoracic Surgery",
+  "specialty": "Cardiothoracic Surgery",
+  "city": "Tokyo",
+  "country": "Japan",
+  "countryCode": "JP",
+  "region": "Asia-Pacific",
+  "lat": 35.6894,
+  "lng": 139.6917,
+  "start": "2028-03-04",
+  "end": "2028-03-04",
+  "format": "In-person",
+  "cpdHours": 0,
+  "cpdBody": "",
+  "priceFrom": 0,
+  "attendees": 0,
+  "url": "https://www.jpats.org/seminar/local.html",
+  "blurb": "One-day Kanto-Koshinetsu regional meeting of the Japanese Association for Thoracic Surgery at the Toshi Center Hotel, Tokyo.",
+  "datesConfirmed": true,
+  "dateStatus": "confirmed",
+  "sourceUrl": "https://www.jpats.org/seminar/local.html",
+  "datesSourceUrl": "https://www.jpats.org/seminar/local.html",
+  "datesQuote": "第206回関東甲信越地方会 会期 2028年3月4日（土） 会場 都市センターホテル",
+  "verifiedOn": "2026-11-29",
+  "lastVerified": "2026-11-29"
+ },
+ {
   "dateStatus": "estimated",
   "sourceUrl": "https://www.himss.org/",
   "id": "himss-global-health-conference-2028",
@@ -107416,8 +108010,11 @@ window.HOGGY_CONFERENCES = [
   "url": "https://www.jgca.jp/meeting/kaisaiyotei/",
   "blurb": "Meeting organised by Japanese Gastric Cancer Association in Utsunomiya, Japan.",
   "datesConfirmed": true,
-  "lastVerified": "2026-11-07",
-  "legacyConfirmed": true
+  "lastVerified": "2026-11-29",
+  "datesSourceUrl": "https://www.jgca.jp/meeting/kaisaiyotei/",
+  "datesQuote": "第100回日本胃癌学会総会 会 長 小嶋 一幸（獨協医科大学 上部消化管外科） 会 期 2028年3月15日（水）～17日（金） 会 場 ライトキューブ宇都宮 テーマ 積み重ねた研鑽、次世代の礎に A Legacy of Exc",
+  "verifiedOn": "2026-11-29",
+  "provenance": "organiser-page"
  },
  {
   "dateStatus": "confirmed",
@@ -109028,8 +109625,11 @@ window.HOGGY_CONFERENCES = [
   "url": "https://www.jse.gr.jp/contents/congress/congress.html",
   "blurb": "Meeting organised by Japanese Society of Echocardiography in Takamatsu, Japan.",
   "datesConfirmed": true,
-  "lastVerified": "2026-11-07",
-  "legacyConfirmed": true
+  "lastVerified": "2026-11-29",
+  "datesSourceUrl": "https://www.jse.gr.jp/contents/congress/congress.html",
+  "datesQuote": "第39回学術集会 会長 坂田 泰史（大阪大学大学院医学系研究科 循環器内科学） 日程 2028年4月7日（金）～9日（日） 会場 サンポートホール高松・かがわ国際会議場（高松市） 過去の学術集会 過去の学術集会抄録集は 会員",
+  "verifiedOn": "2026-11-29",
+  "provenance": "organiser-page"
  },
  {
   "id": "aap-asci-apsa-joint-meeting-2028",
@@ -109657,8 +110257,8 @@ window.HOGGY_CONFERENCES = [
   "country": "Japan",
   "countryCode": "JP",
   "region": "Asia-Pacific",
-  "lat": 35.68,
-  "lng": 139.76,
+  "lat": 35.6894,
+  "lng": 139.6917,
   "start": "2028-04-14",
   "end": "2028-04-16",
   "format": "In-person",
@@ -109669,8 +110269,11 @@ window.HOGGY_CONFERENCES = [
   "url": "https://www.naika.or.jp/info/next_lecture/",
   "blurb": "Meeting organised by Japanese Society of Internal Medicine in Tokyo, Japan.",
   "datesConfirmed": true,
-  "lastVerified": "2026-11-07",
-  "legacyConfirmed": true
+  "lastVerified": "2026-11-29",
+  "datesSourceUrl": "https://www.naika.or.jp/info/next_lecture/",
+  "datesQuote": "第125回日本内科学会総会・講演会 Ⅰ．会 長：南学 正臣（東京大学 腎臓内科学・内分泌内科 教授） 準備委員長:西 裕志（東京大学 腎臓内科学・内分泌内科 准教授） Ⅱ．会 期：2028年4月14日（金）～16日（日）の3日間 Ⅲ．会 場：東京都 東京国際フォーラム 一般社団法人 日本内科学会 学術集会運営委員会 カ",
+  "verifiedOn": "2026-11-29",
+  "provenance": "organiser-page"
  },
  {
   "dateStatus": "estimated",
@@ -109947,8 +110550,11 @@ window.HOGGY_CONFERENCES = [
   "url": "https://www.ryumachi-jp.com/meeting-education/shukai/",
   "blurb": "Meeting organised by Japan College of Rheumatology in Yokohama, Japan.",
   "datesConfirmed": true,
-  "lastVerified": "2026-11-07",
-  "legacyConfirmed": true
+  "lastVerified": "2026-11-29",
+  "datesSourceUrl": "https://www.ryumachi-jp.com/meeting-education/shukai/",
+  "datesQuote": "第72回日本リウマチ学会総会・学術集会 2025年5月21日更新 会期 2028年 4月20日(木)～22日(土) 会場 パシフィコ横浜 ノース、展示ホール 〒220-0012 横浜市西区みなとみらい1-1-1 T",
+  "verifiedOn": "2026-11-29",
+  "provenance": "organiser-page"
  },
  {
   "id": "american-surgical-association-148th-annual-meeting-2028",
@@ -110224,8 +110830,8 @@ window.HOGGY_CONFERENCES = [
   "country": "Japan",
   "countryCode": "JP",
   "region": "Asia-Pacific",
-  "lat": 37.92,
-  "lng": 139.04,
+  "lat": 37.9162,
+  "lng": 139.0364,
   "start": "2028-04-21",
   "end": "2028-04-23",
   "format": "In-person",
@@ -110236,8 +110842,11 @@ window.HOGGY_CONFERENCES = [
   "url": "https://www.jpeds.or.jp/seminar/academic-meeting/20090.html",
   "blurb": "Meeting organised by Japan Pediatric Society in Niigata, Japan.",
   "datesConfirmed": true,
-  "lastVerified": "2026-11-07",
-  "legacyConfirmed": true
+  "lastVerified": "2026-11-29",
+  "datesSourceUrl": "https://www.jpeds.or.jp/seminar/academic-meeting/20090.html",
+  "datesQuote": "第131回日本小児科学会学術集会 会頭：齋藤 昭彦（新潟大学小児科学講座 教授） 会期：2028年4月21日（金）～23日（日） 会場：朱鷺メッセ それ以降の学術集会予定 過去の学術集会 日本小児科学会学術集会初期研修医・医学部",
+  "verifiedOn": "2026-11-29",
+  "provenance": "organiser-page"
  },
  {
   "id": "68th-annual-meeting-of-the-japanese-respiratory-society-2028-04-21",
@@ -111100,8 +111709,8 @@ window.HOGGY_CONFERENCES = [
   "country": "Japan",
   "countryCode": "JP",
   "region": "Asia-Pacific",
-  "lat": 34.69,
-  "lng": 135.8,
+  "lat": 34.6851,
+  "lng": 135.8048,
   "start": "2028-04-27",
   "end": "2028-04-29",
   "format": "In-person",
@@ -111112,12 +111721,15 @@ window.HOGGY_CONFERENCES = [
   "url": "https://www.j-endo.jp/modules/meeting/index.php?content_id=1",
   "blurb": "Meeting organised by Japan Endocrine Society in Nara, Japan.",
   "datesConfirmed": true,
-  "lastVerified": "2026-11-07",
-  "legacyConfirmed": true
+  "lastVerified": "2026-11-29",
+  "datesSourceUrl": "https://www.j-endo.jp/modules/meeting/index.php?content_id=1",
+  "datesQuote": "第101回日本内分泌学会学術総会 会期 2028年4月27日（木）～29日（土） 会場 奈良県コンベンションセンター（奈良市） 会長 髙橋 裕（奈良県立医科大学） 一般社団法人 日",
+  "verifiedOn": "2026-11-29",
+  "provenance": "organiser-page"
  },
  {
   "dateStatus": "confirmed",
-  "sourceUrl": "https://www.jsge.or.jp/conference/honbu/soukai",
+  "sourceUrl": "https://www.jsge.or.jp/conference/honbu/soukai/",
   "id": "jsge-114th-general-meeting-2028",
   "name": "114th General Meeting of the Japanese Society of Gastroenterology",
   "organiser": "Japanese Society of Gastroenterology",
@@ -111126,8 +111738,8 @@ window.HOGGY_CONFERENCES = [
   "country": "Japan",
   "countryCode": "JP",
   "region": "Asia-Pacific",
-  "lat": 38.2682,
-  "lng": 140.8694,
+  "lat": 38.27,
+  "lng": 140.87,
   "start": "2028-04-27",
   "end": "2028-04-29",
   "format": "In-person",
@@ -111138,8 +111750,11 @@ window.HOGGY_CONFERENCES = [
   "url": "https://www.jsge.or.jp/conference/honbu/soukai",
   "blurb": "General meeting of the Japanese Society of Gastroenterology at Sendai International Center.",
   "datesConfirmed": true,
-  "lastVerified": "2026-11-07",
-  "legacyConfirmed": true
+  "lastVerified": "2026-11-29",
+  "datesSourceUrl": "https://www.jsge.or.jp/conference/honbu/soukai/",
+  "datesQuote": "第114回総会 会 長 正宗 淳（東北大学大学院医学系研究科消化器病態学分野） 会 期 2028年04月27日（木）－29日（土） 会 場 仙台国際センター 内 容 未定 第115回総会 会 長 日浅 陽一（愛媛大学大学院医学系研",
+  "verifiedOn": "2026-11-29",
+  "provenance": "organiser-page"
  },
  {
   "id": "asccp-comprehensive-colposcopy-course-portland-apr-2028",
@@ -112836,6 +113451,35 @@ window.HOGGY_CONFERENCES = [
   "lastVerified": "2026-11-26"
  },
  {
+  "dateStatus": "confirmed",
+  "sourceUrl": "https://www.jds.or.jp/modules/event/index.php?content_id=150",
+  "id": "jds-tokyo-2028-expected",
+  "name": "71st Annual Meeting of the Japan Diabetes Society 2028",
+  "organiser": "Japan Diabetes Society",
+  "specialty": "Endocrinology",
+  "city": "Tokyo",
+  "country": "Japan",
+  "countryCode": "JP",
+  "region": "Asia-Pacific",
+  "lat": 35.6894,
+  "lng": 139.6917,
+  "start": "2028-05-11",
+  "end": "2028-05-13",
+  "format": "In-person",
+  "cpdHours": 0,
+  "cpdBody": "",
+  "priceFrom": 0,
+  "attendees": 0,
+  "url": "https://www.jds.or.jp/",
+  "blurb": "Annual scientific meeting of the Japan Diabetes Society at the Tokyo International Forum.",
+  "datesConfirmed": true,
+  "datesSourceUrl": "https://www.jds.or.jp/modules/event/index.php?content_id=150",
+  "datesQuote": "第71回 年次学術集会 会期： 2028年 5月11日（木）-13日（土） ［予定］ 会長： 綿田 裕孝 （順天堂大学） 開催地： 東京 （東京国際フォーラム",
+  "verifiedOn": "2026-11-29",
+  "lastVerified": "2026-11-29",
+  "provenance": "organiser-page"
+ },
+ {
   "dateStatus": "estimated",
   "sourceUrl": "https://pro.aace.com/",
   "id": "aace-annual-meeting-2028",
@@ -114046,30 +114690,6 @@ window.HOGGY_CONFERENCES = [
  },
  {
   "dateStatus": "estimated",
-  "sourceUrl": "https://www.jds.or.jp/",
-  "id": "jds-tokyo-2028-expected",
-  "name": "Japan Diabetes Society Annual Scientific Meeting 2028",
-  "organiser": "Japan Diabetes Society",
-  "specialty": "Endocrinology",
-  "city": "Tokyo",
-  "country": "Japan",
-  "countryCode": "JP",
-  "region": "Asia-Pacific",
-  "lat": 35.68,
-  "lng": 139.69,
-  "start": "2028-05-22",
-  "end": "2028-05-24",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.jds.or.jp/",
-  "blurb": "Japan Diabetes Society Annual Scientific Meeting organised by Japan Diabetes Society, expected in Tokyo (host city is the usual venue and may rotate). Dates expected; not yet announced.",
-  "datesConfirmed": false
- },
- {
-  "dateStatus": "estimated",
   "sourceUrl": "https://www.ksn.or.kr/",
   "id": "ksn-seoul-2028-expected",
   "name": "Korean Society of Nephrology Annual Meeting 2028",
@@ -114571,8 +115191,11 @@ window.HOGGY_CONFERENCES = [
   "url": "https://www.esophagus.jp/private/society/",
   "blurb": "Meeting organised by Japan Esophageal Society in Sendai, Japan.",
   "datesConfirmed": true,
-  "lastVerified": "2026-11-07",
-  "legacyConfirmed": true
+  "lastVerified": "2026-11-29",
+  "datesSourceUrl": "https://www.esophagus.jp/private/society/",
+  "datesQuote": "第82回 開催日 2028年5月30日（火）～31日（水） 会長 亀井 尚（東北大学大学院医学系研究科 消化器外科学） 開催地 仙台 このページの一番上へ 学",
+  "verifiedOn": "2026-11-29",
+  "provenance": "organiser-page"
  },
  {
   "id": "critical-care-the-team-approach-anaheim-may-2028-2028",
@@ -114625,8 +115248,11 @@ window.HOGGY_CONFERENCES = [
   "url": "https://jast-hp.org/meeting/coming/",
   "blurb": "Meeting organised by Japanese Association for the Surgery of Trauma in Osaka, Japan.",
   "datesConfirmed": true,
-  "lastVerified": "2026-11-07",
-  "legacyConfirmed": true
+  "lastVerified": "2026-11-29",
+  "datesSourceUrl": "https://jast-hp.org/meeting/coming/",
+  "datesQuote": "第42回日本外傷学会総会・学術集会 会期 2028年5月31日（水）、6月1日（木） 会場 ナレッジキャピタルコングレコンベンションセンター 〒530-0011 大阪市北区大深町3-",
+  "verifiedOn": "2026-11-29",
+  "provenance": "organiser-page"
  },
  {
   "dateStatus": "estimated",
@@ -115731,8 +116357,11 @@ window.HOGGY_CONFERENCES = [
   "url": "https://www.jarm.or.jp/member/meeting.html",
   "blurb": "Meeting organised by Japanese Association of Rehabilitation Medicine in Chiba, Japan.",
   "datesConfirmed": true,
-  "lastVerified": "2026-11-07",
-  "legacyConfirmed": true
+  "lastVerified": "2026-11-29",
+  "datesSourceUrl": "https://www.jarm.or.jp/member/meeting.html",
+  "datesQuote": "第65回 会期 2028年6月8日（木）～11日（日） 会場 幕張メッセ国際会議場・イベントホール 会長 藤原 俊之（順天堂大学大学院 医学研究科 リハビ",
+  "verifiedOn": "2026-11-29",
+  "provenance": "organiser-page"
  },
  {
   "dateStatus": "estimated",
@@ -115805,12 +116434,15 @@ window.HOGGY_CONFERENCES = [
   "url": "https://jscc.or.jp/academic-meeting/",
   "blurb": "Meeting organised by Japanese Society of Clinical Cytology in Hokkaido, Japan.",
   "datesConfirmed": true,
-  "lastVerified": "2026-11-07",
-  "legacyConfirmed": true
+  "lastVerified": "2026-11-29",
+  "datesSourceUrl": "https://jscc.or.jp/academic-meeting/",
+  "datesQuote": "第69回（2028年）春期大会 期日：2028年6月9日〜6月11日 大会長：渡利 英道 開催場所：北海道 第69回日本臨床細胞学会春期大会の詳細（準備中） 第67回（2028",
+  "verifiedOn": "2026-11-29",
+  "provenance": "organiser-page"
  },
  {
   "dateStatus": "confirmed",
-  "sourceUrl": "https://jsn.or.jp/medic/congress/meeting/2020/future.php",
+  "sourceUrl": "https://jsn.or.jp/medic/congress/2020/future.php",
   "id": "jsn-71st-general-meeting-2028",
   "name": "71st General Meeting of the Japanese Society of Nephrology",
   "organiser": "Japanese Society of Nephrology",
@@ -115831,8 +116463,11 @@ window.HOGGY_CONFERENCES = [
   "url": "https://jsn.or.jp/medic/congress/meeting/2020/future.php",
   "blurb": "Meeting organised by Japanese Society of Nephrology in Yokohama, Japan.",
   "datesConfirmed": true,
-  "lastVerified": "2026-11-07",
-  "legacyConfirmed": true
+  "lastVerified": "2026-11-29",
+  "datesSourceUrl": "https://jsn.or.jp/medic/congress/2020/future.php",
+  "datesQuote": "第71回日本腎臓学会学術総会 会長：鈴木祐介・順天堂大学腎臓内科 教授 会期：2028年6月9日（金）～11日（日） 会場：パシフィコ横浜 会議センター 連絡先：第71回日本腎臓学会学術総会運営事務局 TEL：03-",
+  "verifiedOn": "2026-11-29",
+  "provenance": "organiser-page"
  },
  {
   "dateStatus": "confirmed",
@@ -116000,6 +116635,34 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Texas Family Medicine Symposium June 9 – 11, 2028 Signia by Hilton La Cantera Resort & Spa San Antonio, Texas",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26"
+ },
+ {
+  "id": "207th-kanto-koshinetsu-regional-meeting-of-the-japanese-association-for-thoracic",
+  "name": "207th Kanto-Koshinetsu Regional Meeting of the Japanese Association for Thoracic Surgery",
+  "organiser": "The Japanese Association for Thoracic Surgery",
+  "specialty": "Cardiothoracic Surgery",
+  "city": "Tokyo",
+  "country": "Japan",
+  "countryCode": "JP",
+  "region": "Asia-Pacific",
+  "lat": 35.6894,
+  "lng": 139.6917,
+  "start": "2028-06-10",
+  "end": "2028-06-10",
+  "format": "In-person",
+  "cpdHours": 0,
+  "cpdBody": "",
+  "priceFrom": 0,
+  "attendees": 0,
+  "url": "https://www.jpats.org/seminar/local.html",
+  "blurb": "One-day Kanto-Koshinetsu regional meeting of the Japanese Association for Thoracic Surgery at the Toshi Center Hotel, Tokyo.",
+  "datesConfirmed": true,
+  "dateStatus": "confirmed",
+  "sourceUrl": "https://www.jpats.org/seminar/local.html",
+  "datesSourceUrl": "https://www.jpats.org/seminar/local.html",
+  "datesQuote": "第207回関東甲信越地方会 会期 2028年6月10日（土） 会場 都市センターホテル",
+  "verifiedOn": "2026-11-29",
+  "lastVerified": "2026-11-29"
  },
  {
   "dateStatus": "estimated",
@@ -117673,8 +118336,11 @@ window.HOGGY_CONFERENCES = [
   "url": "https://www.jscrs.org/index/page/id/28",
   "blurb": "Meeting organised by Japanese Society of Cataract and Refractive Surgery in Yokohama, Japan.",
   "datesConfirmed": true,
-  "lastVerified": "2026-11-07",
-  "legacyConfirmed": true
+  "lastVerified": "2026-11-29",
+  "datesSourceUrl": "https://www.jscrs.org/index/page/id/28",
+  "datesQuote": "第43回 JSCRS学術総会 会期 2028年6月30日（金）～ 2028年7月2日（日） 会場 パシフィコ横浜（横浜市） 会長 鈴木 久晴 （善行すずき眼科/日本医科大学）",
+  "verifiedOn": "2026-11-29",
+  "provenance": "organiser-page"
  },
  {
   "dateStatus": "estimated",
@@ -117795,8 +118461,11 @@ window.HOGGY_CONFERENCES = [
   "url": "https://www.jsgct.jp/about/meeting/",
   "blurb": "Meeting organised by Japan Society of Gene and Cell Therapy in Osaka, Japan.",
   "datesConfirmed": true,
-  "lastVerified": "2026-11-07",
-  "legacyConfirmed": true
+  "lastVerified": "2026-11-29",
+  "datesSourceUrl": "https://www.jsgct.jp/about/meeting/",
+  "datesQuote": "第34回日本遺伝子細胞治療学会学術集会 学術集会テーマ：未定 会期：2028年7月6日(木)―8日(土）※5日は教育プログラム（グランキューブ大阪（大阪府立国際会議場）） 会場：グランキューブ大阪（開催地：",
+  "verifiedOn": "2026-11-29",
+  "provenance": "organiser-page"
  },
  {
   "dateStatus": "estimated",
@@ -123559,8 +124228,11 @@ window.HOGGY_CONFERENCES = [
   "url": "https://www.jscp.gr.jp/act.html",
   "blurb": "Meeting organised by Japanese Society for Clinical Pathway in Morioka, Japan.",
   "datesConfirmed": true,
-  "lastVerified": "2026-11-07",
-  "legacyConfirmed": true
+  "lastVerified": "2026-11-29",
+  "datesSourceUrl": "https://www.jscp.gr.jp/act.html",
+  "datesQuote": "第28回日本クリニカルパス学会学術集会 会期： 2028年10月13日（金）・14日（土） 会場： マリオス 盛岡地域交流センター、キオクシア アイーナ いわて県民情報交流センター 会長：",
+  "verifiedOn": "2026-11-29",
+  "provenance": "organiser-page"
  },
  {
   "dateStatus": "confirmed",
@@ -123573,8 +124245,8 @@ window.HOGGY_CONFERENCES = [
   "country": "Japan",
   "countryCode": "JP",
   "region": "Asia-Pacific",
-  "lat": 35.6762,
-  "lng": 139.6503,
+  "lat": 35.6894,
+  "lng": 139.6917,
   "start": "2028-10-13",
   "end": "2028-10-15",
   "format": "In-person",
@@ -123585,8 +124257,11 @@ window.HOGGY_CONFERENCES = [
   "url": "https://www.jsaweb.jp/modules/meeting/index.php?content_id=2",
   "blurb": "Annual scientific meeting of the Japanese Society of Allergology, presided by Prof. Hiroyuki Nagase of Teikyo University.",
   "datesConfirmed": true,
-  "lastVerified": "2026-11-07",
-  "legacyConfirmed": true
+  "lastVerified": "2026-11-29",
+  "datesSourceUrl": "https://www.jsaweb.jp/modules/meeting/index.php?content_id=2",
+  "datesQuote": "第77回 2028年10月13日～15日 （東京） 長瀬 洋之・帝京大学 第76回 2027年10月15日～17日 （東京） 權 寧博・日本大学 第75",
+  "verifiedOn": "2026-11-29",
+  "provenance": "organiser-page"
  },
  {
   "dateStatus": "confirmed",
@@ -123743,7 +124418,7 @@ window.HOGGY_CONFERENCES = [
  },
  {
   "dateStatus": "confirmed",
-  "sourceUrl": "https://jsn.or.jp/medic/congress/meeting/2020/future.php",
+  "sourceUrl": "https://jsn.or.jp/medic/congress/2020/future.php",
   "id": "jsn-58th-western-meeting-2028",
   "name": "58th Western Regional Meeting of the Japanese Society of Nephrology",
   "organiser": "Japanese Society of Nephrology",
@@ -123764,8 +124439,11 @@ window.HOGGY_CONFERENCES = [
   "url": "https://jsn.or.jp/medic/congress/meeting/2020/future.php",
   "blurb": "Meeting organised by Japanese Society of Nephrology in Osaka, Japan.",
   "datesConfirmed": true,
-  "lastVerified": "2026-11-07",
-  "legacyConfirmed": true
+  "lastVerified": "2026-11-29",
+  "datesSourceUrl": "https://jsn.or.jp/medic/congress/2020/future.php",
+  "datesQuote": "第58回日本腎臓学会西部学術大会 会長：有馬秀二・近畿大学医学部 腎臓内科 教授 会期：2028年10月14日（土）・15日（日） 会場：グランフロント大阪内 コングレコンベンションセンター 連絡先：第58回日本腎臓学会西部学術大",
+  "verifiedOn": "2026-11-29",
+  "provenance": "organiser-page"
  },
  {
   "dateStatus": "confirmed",
@@ -124987,8 +125665,8 @@ window.HOGGY_CONFERENCES = [
   "country": "Japan",
   "countryCode": "JP",
   "region": "Asia-Pacific",
-  "lat": 35.68,
-  "lng": 139.76,
+  "lat": 35.6894,
+  "lng": 139.6917,
   "start": "2028-10-20",
   "end": "2028-10-22",
   "format": "In-person",
@@ -124999,8 +125677,11 @@ window.HOGGY_CONFERENCES = [
   "url": "https://www.jshem.or.jp/meeting/anualmeeting/",
   "blurb": "Meeting organised by Japanese Society of Hematology in Tokyo, Japan.",
   "datesConfirmed": true,
-  "lastVerified": "2026-11-07",
-  "legacyConfirmed": true
+  "lastVerified": "2026-11-29",
+  "datesSourceUrl": "https://www.jshem.or.jp/meeting/anualmeeting/",
+  "datesQuote": "第90回日本血液学会学術集会 会期 2028年10月20日（金）～22日（日） 会場 東京国際フォーラム 会長 黒川 峰夫（東京大学) 第91回日本血液学会学術集会 会期 202",
+  "verifiedOn": "2026-11-29",
+  "provenance": "organiser-page"
  },
  {
   "dateStatus": "estimated",
@@ -125953,7 +126634,7 @@ window.HOGGY_CONFERENCES = [
  },
  {
   "dateStatus": "confirmed",
-  "sourceUrl": "https://jsn.or.jp/medic/congress/meeting/2020/future.php",
+  "sourceUrl": "https://jsn.or.jp/medic/congress/2020/future.php",
   "id": "jsn-58th-eastern-meeting-2028",
   "name": "58th Eastern Regional Meeting of the Japanese Society of Nephrology",
   "organiser": "Japanese Society of Nephrology",
@@ -125974,8 +126655,11 @@ window.HOGGY_CONFERENCES = [
   "url": "https://jsn.or.jp/medic/congress/meeting/2020/future.php",
   "blurb": "Meeting organised by Japanese Society of Nephrology in Sendai, Japan.",
   "datesConfirmed": true,
-  "lastVerified": "2026-11-07",
-  "legacyConfirmed": true
+  "lastVerified": "2026-11-29",
+  "datesSourceUrl": "https://jsn.or.jp/medic/congress/2020/future.php",
+  "datesQuote": "第58回日本腎臓学会東部学術大会 会長：今田恒夫・山形大学大学院医学系研究科 公衆衛生学・衛生学講座 教授 会期：2028年10月28日（土）・29日（日） 会場：仙台国際センター 連絡先：第58回日本腎臓学会東部学術大会運営事務局 株式会社メディカル東友",
+  "verifiedOn": "2026-11-29",
+  "provenance": "organiser-page"
  },
  {
   "dateStatus": "estimated",
@@ -126332,8 +127016,11 @@ window.HOGGY_CONFERENCES = [
   "url": "https://www.jarm.or.jp/member/meeting.html",
   "blurb": "Meeting organised by Japanese Association of Rehabilitation Medicine in Sendai, Japan.",
   "datesConfirmed": true,
-  "lastVerified": "2026-11-07",
-  "legacyConfirmed": true
+  "lastVerified": "2026-11-29",
+  "datesSourceUrl": "https://www.jarm.or.jp/member/meeting.html",
+  "datesQuote": "第12回秋季 会期 2028年11月2日（木）～4日（土） 会場 仙台国際センター 会長 海老原 覚 （東北大学大学院 医学系研究科 臨床障害学分野 教授） 第",
+  "verifiedOn": "2026-11-29",
+  "provenance": "organiser-page"
  },
  {
   "dateStatus": "confirmed",
@@ -127596,8 +128283,11 @@ window.HOGGY_CONFERENCES = [
   "url": "https://jscc.or.jp/academic-meeting/",
   "blurb": "Meeting organised by Japanese Society of Clinical Cytology in Kanagawa, Japan.",
   "datesConfirmed": true,
-  "lastVerified": "2026-11-07",
-  "legacyConfirmed": true
+  "lastVerified": "2026-11-29",
+  "datesSourceUrl": "https://jscc.or.jp/academic-meeting/",
+  "datesQuote": "第67回（2028年）秋期大会 期日：2028年11月11日～11月12日 大会長：田尻 琢磨 開催場所：神奈川 第67回日本臨床細胞学会秋期大会の詳細（準備中） 第70回（202",
+  "verifiedOn": "2026-11-29",
+  "provenance": "organiser-page"
  },
  {
   "dateStatus": "estimated",
