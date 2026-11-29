@@ -68,7 +68,7 @@ test('course page filters: state, city, month; soonest first; finished sessions 
 });
 
 test('sessions: inferred end dates and the ARC list are labelled honestly', () => {
-  const inf = SES.find(s => s.endInferred && s.start !== s.end) || SES.find(s => s.endInferred);
+  const inf = SES.find(s => s.endInferred && s.start !== s.end && !s.durationOptions) || SES.find(s => s.endInferred && !s.durationOptions);
   assert.match(HC.lengthLabel(inf), /\(inferred\)$/);
   assert.equal(HC.lengthLabel({ start: '2027-03-01', end: '2027-03-02', endInferred: false }), '2 days');
   assert.equal(HC.lengthLabel({ start: '2027-03-01', end: '2027-03-01', endInferred: true }), '1 day (inferred)');
