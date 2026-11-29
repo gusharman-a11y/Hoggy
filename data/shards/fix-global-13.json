@@ -1,0 +1,24 @@
+[
+ {
+  "id": "240th-tohoku-regional-meeting-of-the-japanese-society-of-internal-2027-02-14",
+  "set": {
+   "name": "261st Tokai Regional Meeting of the Japanese Society of Internal Medicine",
+   "blurb": "One-day in-person regional meeting of the Japanese Society of Internal Medicine (Tokai branch) at Wink Aichi, Nagoya."
+  },
+  "note": "global-13 2026-11-29: the cited naika.or.jp page (tokai_chk/event-168996) is the 261st Tokai regional meeting, 14 Feb 2027 at Wink Aichi, Nagoya; the row was named as the 240th Tohoku meeting, which is 20 Feb 2027 in Sendai (added as its own row)"
+ },
+ {
+  "id": "jds-tokyo-2028-expected",
+  "set": {
+   "name": "71st Annual Meeting of the Japan Diabetes Society 2028",
+   "blurb": "Annual scientific meeting of the Japan Diabetes Society at the Tokyo International Forum."
+  },
+  "note": "global-13 2026-11-29: name and blurb after the dates were confirmed"
+ },
+ {
+  "id": "oegk-jahrestagung-2027",
+  "remove": true,
+  "evidenceTo": "jahrestagung-der-okg-2027-2027-06-02",
+  "note": "global-13 2026-11-29: duplicate of jahrestagung-der-okg-2027-2027-06-02 (ÖKG Jahrestagung 2027, Salzburg, 2-5 Jun 2027 on atcardio.at/veranstaltungen); this estimate said 12 May"
+ }
+]

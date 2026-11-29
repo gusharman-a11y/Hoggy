@@ -122,7 +122,8 @@
   {"host": "herzmedizin.de", "path": "/fuer-aerzte-und-fachpersonal/dgk/kongresse", "for": ["dgk-jahrestagung-2027"], "note": "global-11: dgk.org/dgk-kongresse redirects here; herzmedizin.de is the DGK portal (read 27 Nov 2026)"},
   {"host": "degro-kongress.org", "for": ["degro-kongress-2027"], "note": "global-11: DEGRO congress site, linked from degro.org (read 27 Nov 2026)"},
   {"host": "dgnc-kongress.de", "for": ["dgnc-jahrestagung-2027"], "note": "global-11: DGNC annual meeting site, linked from dgnc.de (read 27 Nov 2026)"},
-  {"host": "dgsm-kongress.de", "for": ["dgsm-kongress-2027"], "note": "global-11: DGSM annual meeting site, linked from dgsm.de (read 27 Nov 2026)"}
+  {"host": "dgsm-kongress.de", "for": ["dgsm-kongress-2027"], "note": "global-11: DGSM annual meeting site, linked from dgsm.de (read 27 Nov 2026)"},
+  {"host": "jges.net", "path": "/event/", "for": ["jddw"], "note": "global-13: Japan Gastroenterological Endoscopy Society, one of the JDDW organising societies; its event page lists JDDW 2027 (read 29 Nov 2026)"}
  ],
  "aggregators": ["santetropicale.com", "10times.com", "allconferencealert.com", "conferenceindex.org", "conferencealerts.co.in", "conferenceseries.com", "docthub.com", "eventbrite.com", "eventbrite.com.au", "eventbrite.co.uk", "facebook.com", "instagram.com", "linkedin.com", "mdlinx.com", "medical.theconferencewebsite.com", "omicsonline.org", "twitter.com", "waset.org", "wikipedia.org", "x.com"]
 }
