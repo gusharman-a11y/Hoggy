@@ -1,0 +1,834 @@
+{
+ "generated": "2026-11-29",
+ "note": "Courses wave 13 (29 Nov 2026): course sessions read from providers' own pages (tools/courses/x10/courses13-build.js).",
+ "courses": [
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "rcpsg-basic-laparoscopic-skills",
+   "name": "Basic Laparoscopic Skills Course (RCPSG)",
+   "providers": [
+    {
+     "name": "Royal College of Physicians and Surgeons of Glasgow (RCPSG)",
+     "url": "https://rcpsg.ac.uk/education",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "GB"
+   ],
+   "typicalLength": "1 day",
+   "notes": "One-day course for junior doctors around core trainee 1 with an interest in general surgery, paediatric surgery, urology and gynaecology (RCPSG listing).",
+   "lastVerified": "2026-11-29"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "rcpsg-head-neck-dissection",
+   "name": "Head and Neck Dissection Course (RCPSG, Clinical Anatomy Skills Centre)",
+   "providers": [
+    {
+     "name": "Royal College of Physicians and Surgeons of Glasgow (RCPSG)",
+     "url": "https://rcpsg.ac.uk/education",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "GB"
+   ],
+   "typicalLength": "2 days",
+   "notes": "Cadaveric head and neck dissection course at the University of Glasgow Clinical Anatomy Skills Centre.",
+   "lastVerified": "2026-11-29"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "rcpsg-casting-orthopaedic-trainees",
+   "name": "Principles of Casting for Orthopaedic Trainees (RCPSG)",
+   "providers": [
+    {
+     "name": "Royal College of Physicians and Surgeons of Glasgow (RCPSG)",
+     "url": "https://rcpsg.ac.uk/education",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "GB"
+   ],
+   "typicalLength": "1 day",
+   "notes": "Practical casting course for orthopaedic trainees.",
+   "lastVerified": "2026-11-29"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "rcpsg-basic-orthopaedic-procedural-skills",
+   "name": "Basic Orthopaedic Procedural Skills Course (RCPSG)",
+   "providers": [
+    {
+     "name": "Royal College of Physicians and Surgeons of Glasgow (RCPSG)",
+     "url": "https://rcpsg.ac.uk/education",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "GB"
+   ],
+   "typicalLength": "1 day",
+   "notes": "Hands-on course in basic orthopaedic procedures.",
+   "lastVerified": "2026-11-29"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "rcpsg-gi-anastomosis",
+   "name": "GI Anastomosis Techniques Course (RCPSG)",
+   "providers": [
+    {
+     "name": "Royal College of Physicians and Surgeons of Glasgow (RCPSG)",
+     "url": "https://rcpsg.ac.uk/education",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "GB"
+   ],
+   "typicalLength": "1 day",
+   "notes": "One-day techniques course on the theory and practice of GI anastomosis.",
+   "lastVerified": "2026-11-29"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "rcpsg-vascular-anastomosis",
+   "name": "Vascular Anastomosis Techniques Course (RCPSG)",
+   "providers": [
+    {
+     "name": "Royal College of Physicians and Surgeons of Glasgow (RCPSG)",
+     "url": "https://rcpsg.ac.uk/education",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "GB"
+   ],
+   "typicalLength": "1 day",
+   "notes": "One-day techniques course on the theory and practice of vascular anastomosis.",
+   "lastVerified": "2026-11-29"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "rcpsg-basics-cadaver",
+   "name": "Basic Surgery Cadaver Skills (BaSICS), RCPSG",
+   "providers": [
+    {
+     "name": "Royal College of Physicians and Surgeons of Glasgow (RCPSG)",
+     "url": "https://rcpsg.ac.uk/education",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "GB"
+   ],
+   "typicalLength": "2 days",
+   "notes": "Cadaveric course for CT1/ST2 trainees covering ISCP curriculum areas needed for entry to ST3; a Basic Surgical Skills course comes first.",
+   "lastVerified": "2026-11-29"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "rcpsg-asics-cadaver",
+   "name": "Advanced Surgery Cadaver Skills (ASiCS), RCPSG",
+   "providers": [
+    {
+     "name": "Royal College of Physicians and Surgeons of Glasgow (RCPSG)",
+     "url": "https://rcpsg.ac.uk/education",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "GB"
+   ],
+   "typicalLength": "2 days",
+   "notes": "Advanced cadaveric surgical skills course at the Clinical Anatomy Skills Centre, University of Glasgow.",
+   "lastVerified": "2026-11-29"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "impact-acute-medicine",
+   "name": "IMPACT (Ill Medical Patients' Acute Care and Treatment)",
+   "providers": [
+    {
+     "name": "Royal College of Physicians and Surgeons of Glasgow (RCPSG)",
+     "url": "https://rcpsg.ac.uk/education",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "GB"
+   ],
+   "typicalLength": "2 days",
+   "notes": "Two-day course on the principles and practice of acute medical care (RCPSG listing).",
+   "lastVerified": "2026-11-29"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "rcpsg-procedural-skills-medical-trainees",
+   "name": "Procedural Skills for Medical Trainees (RCPSG)",
+   "providers": [
+    {
+     "name": "Royal College of Physicians and Surgeons of Glasgow (RCPSG)",
+     "url": "https://rcpsg.ac.uk/education",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "GB"
+   ],
+   "typicalLength": "1 day",
+   "notes": "Practical procedures day for internal medicine trainees.",
+   "lastVerified": "2026-11-29"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "rcpsg-advanced-ear-dissection",
+   "name": "Advanced Ear Surgery Dissection Course (RCPSG)",
+   "providers": [
+    {
+     "name": "Royal College of Physicians and Surgeons of Glasgow (RCPSG)",
+     "url": "https://rcpsg.ac.uk/education",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "GB"
+   ],
+   "typicalLength": "2 days",
+   "notes": "Temporal bone and ear surgery dissection course at the Clinical Anatomy Skills Centre, Glasgow.",
+   "lastVerified": "2026-11-29"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "rcgp-minor-surgery-entry",
+   "name": "RCGP Minor Surgery Skills: Entry Level (includes DOPS)",
+   "providers": [
+    {
+     "name": "Royal College of General Practitioners (RCGP)",
+     "url": "https://www.rcgp.org.uk/learning-resources/courses-and-events/minor-surgery",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "GB"
+   ],
+   "typicalLength": "2 days",
+   "formatEvidence": {
+    "sourceUrl": "https://www.rcgp.org.uk/learning-resources/courses-and-events/minor-surgery",
+    "quote": "This two day beginners course is a mixture of theoretical and practical sessions and is intended for all GPs who wish to carry out Minor Surgery in their practices.",
+    "lastVerified": "2026-11-29"
+   },
+   "notes": "Two-day hands-on minor surgery course for GPs on models and simulated tissue, with the Direct Observation of Procedural Skills (DOPS) assessment. The RCGP's joint injection and refresher days are not included: the listing gives no length for them.",
+   "lastVerified": "2026-11-29"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "uhcw-airway-management-anaesthetists",
+   "name": "Airway Management for Anaesthetists (UHCW Coventry)",
+   "providers": [
+    {
+     "name": "University Hospitals Coventry and Warwickshire NHS Trust (UHCW)",
+     "url": "https://uhmeded.uhcw.nhs.uk/Courses/Anaesthetics",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "GB"
+   ],
+   "typicalLength": "1 day",
+   "notes": "Ten 30-minute hands-on airway workshops for anaesthetists, maximum four candidates each.",
+   "lastVerified": "2026-11-29"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "uhcw-adult-transfer",
+   "name": "Coventry Adult Transfer course (UHCW)",
+   "providers": [
+    {
+     "name": "University Hospitals Coventry and Warwickshire NHS Trust (UHCW)",
+     "url": "https://uhmeded.uhcw.nhs.uk/Courses/Anaesthetics",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "GB"
+   ],
+   "typicalLength": "1 day",
+   "notes": "Course on the safe transfer of critically ill adults.",
+   "lastVerified": "2026-11-29"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "uhcw-bronchoscopy",
+   "name": "Coventry Bronchoscopy Course (UHCW)",
+   "providers": [
+    {
+     "name": "University Hospitals Coventry and Warwickshire NHS Trust (UHCW)",
+     "url": "https://uhmeded.uhcw.nhs.uk/Courses/Anaesthetics",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "GB"
+   ],
+   "typicalLength": "1 day",
+   "notes": "Indications and complications of bronchoscopy, with hands-on practice.",
+   "lastVerified": "2026-11-29"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "uhcw-neurosim",
+   "name": "Coventry Neurosim: MDT Approach to Neuro Emergencies (UHCW)",
+   "providers": [
+    {
+     "name": "University Hospitals Coventry and Warwickshire NHS Trust (UHCW)",
+     "url": "https://uhmeded.uhcw.nhs.uk/Courses/Anaesthetics",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "GB"
+   ],
+   "typicalLength": "1 day",
+   "notes": "Full-day course of lectures, practical stations and high-fidelity simulation on managing neurosurgical patients.",
+   "lastVerified": "2026-11-29"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "uhcw-periop-icu-ultrasound",
+   "name": "Coventry Perioperative & Intensive Care Ultrasound (UHCW)",
+   "providers": [
+    {
+     "name": "University Hospitals Coventry and Warwickshire NHS Trust (UHCW)",
+     "url": "https://uhmeded.uhcw.nhs.uk/Courses/Anaesthetics",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "GB"
+   ],
+   "typicalLength": "1 day",
+   "notes": "Introduction to point-of-care ultrasound topics for perioperative and intensive care doctors.",
+   "lastVerified": "2026-11-29"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "uhcw-human-factors-airway",
+   "name": "Human Factors & Patient Safety in Airway Management (SMART, UHCW)",
+   "providers": [
+    {
+     "name": "University Hospitals Coventry and Warwickshire NHS Trust (UHCW)",
+     "url": "https://uhmeded.uhcw.nhs.uk/Courses/Anaesthetics",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "GB"
+   ],
+   "typicalLength": "1 day",
+   "notes": "One-day simulation course on human factors in airway management.",
+   "lastVerified": "2026-11-29"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "uhcw-paediatric-emergencies-anaesthesia",
+   "name": "PEA: Paediatric Emergencies in Anaesthesia (UHCW simulation)",
+   "providers": [
+    {
+     "name": "University Hospitals Coventry and Warwickshire NHS Trust (UHCW)",
+     "url": "https://uhmeded.uhcw.nhs.uk/Courses/Anaesthetics",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "GB"
+   ],
+   "typicalLength": "1 day",
+   "notes": "Simulation course on common and rare emergencies in paediatric anaesthesia.",
+   "lastVerified": "2026-11-29"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "rcophth-migs",
+   "name": "Minimally Invasive Glaucoma Surgery (MIGS) skills course (RCOphth)",
+   "providers": [
+    {
+     "name": "The Royal College of Ophthalmologists (RCOphth)",
+     "url": "https://www.rcophth.ac.uk/events-courses/",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "GB"
+   ],
+   "typicalLength": "1 day",
+   "notes": "Hands-on MIGS training with a range of devices, led by UK glaucoma surgeons.",
+   "lastVerified": "2026-11-29"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "rcophth-cataract-complications-simulation",
+   "name": "Human Factors in Action: cataract surgery complication simulation (RCOphth)",
+   "providers": [
+    {
+     "name": "The Royal College of Ophthalmologists (RCOphth)",
+     "url": "https://www.rcophth.ac.uk/events-courses/",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "GB"
+   ],
+   "typicalLength": "1 day",
+   "notes": "Simulation course on technical and human-factors skills in managing cataract surgery complications.",
+   "lastVerified": "2026-11-29"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "rcophth-glaucoma-simulated-surgery",
+   "name": "Glaucoma simulated surgery skills: trabeculectomy (RCOphth)",
+   "providers": [
+    {
+     "name": "The Royal College of Ophthalmologists (RCOphth)",
+     "url": "https://www.rcophth.ac.uk/events-courses/",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "GB"
+   ],
+   "typicalLength": "1 day",
+   "notes": "One-day trabeculectomy simulation course (Moorfields Safe Surgery technique, scleral flap, sclerostomy, suturing).",
+   "lastVerified": "2026-11-29"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "rcophth-msics",
+   "name": "Manual Small Incision Cataract Surgery simulation course (RCOphth)",
+   "providers": [
+    {
+     "name": "The Royal College of Ophthalmologists (RCOphth)",
+     "url": "https://www.rcophth.ac.uk/events-courses/",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "GB"
+   ],
+   "typicalLength": "1 day",
+   "notes": "One-day blended simulation course in manual small-incision cataract surgery for OST3+, SAS doctors and consultants.",
+   "lastVerified": "2026-11-29"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "mtw-heat",
+   "name": "HEAT: High-Fidelity Emergency Airway Training (Maidstone and Tunbridge Wells)",
+   "providers": [
+    {
+     "name": "Maidstone and Tunbridge Wells NHS Trust (simulation team)",
+     "url": "https://me.mtw.nhs.uk/programmes/simulation/courses/",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "GB"
+   ],
+   "typicalLength": "1 day",
+   "notes": "High-fidelity simulation day on emergency airway management.",
+   "lastVerified": "2026-11-29"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "mtw-trauma-simulation",
+   "name": "Trauma Simulation Day (Maidstone and Tunbridge Wells)",
+   "providers": [
+    {
+     "name": "Maidstone and Tunbridge Wells NHS Trust (simulation team)",
+     "url": "https://me.mtw.nhs.uk/programmes/simulation/courses/",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "GB"
+   ],
+   "typicalLength": "1 day",
+   "notes": "Simulation day on trauma management.",
+   "lastVerified": "2026-11-29"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "mtw-transfer-simulation",
+   "name": "Transfer Simulation Day (Maidstone and Tunbridge Wells)",
+   "providers": [
+    {
+     "name": "Maidstone and Tunbridge Wells NHS Trust (simulation team)",
+     "url": "https://me.mtw.nhs.uk/programmes/simulation/courses/",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "GB"
+   ],
+   "typicalLength": "1 day",
+   "notes": "Simulation day on the transfer of critically ill patients.",
+   "lastVerified": "2026-11-29"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "mtw-neonatal-simulation",
+   "name": "Neonatal Simulation (Maidstone and Tunbridge Wells)",
+   "providers": [
+    {
+     "name": "Maidstone and Tunbridge Wells NHS Trust (simulation team)",
+     "url": "https://me.mtw.nhs.uk/programmes/simulation/courses/",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "GB"
+   ],
+   "typicalLength": "1 day",
+   "notes": "Neonatal emergency simulation training.",
+   "lastVerified": "2026-11-29"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "mepa",
+   "name": "MEPA: Managing Emergencies in Paediatric Anaesthesia (for trainees)",
+   "providers": [
+    {
+     "name": "Great Ormond Street Hospital Clinical Simulation Centre",
+     "url": "https://www.gosh.nhs.uk/learning/gosh-learning-academy/education-and-training/clinical-simulation-centre/clinical-simulation-centre-courses-and-events/",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "GB"
+   ],
+   "typicalLength": "1 day",
+   "notes": "One-day simulation course on paediatric anaesthesia emergencies, designed by paediatric anaesthetists internationally.",
+   "lastVerified": "2026-11-29"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "gosh-neonatal-airway",
+   "name": "Neonatal Airway Training Course (GOSH)",
+   "providers": [
+    {
+     "name": "Great Ormond Street Hospital Clinical Simulation Centre",
+     "url": "https://www.gosh.nhs.uk/learning/gosh-learning-academy/education-and-training/clinical-simulation-centre/clinical-simulation-centre-courses-and-events/",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "GB"
+   ],
+   "typicalLength": "1 day",
+   "notes": "One-day RCoA CPD-approved course on managing artificial neonatal airways.",
+   "lastVerified": "2026-11-29"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "gosh-emergencies-general-paediatrics",
+   "name": "Emergencies in General Paediatrics (GOSH simulation)",
+   "providers": [
+    {
+     "name": "Great Ormond Street Hospital Clinical Simulation Centre",
+     "url": "https://www.gosh.nhs.uk/learning/gosh-learning-academy/education-and-training/clinical-simulation-centre/clinical-simulation-centre-courses-and-events/",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "GB"
+   ],
+   "typicalLength": "1 day",
+   "notes": "Immersive simulation course on common paediatric emergencies and their human factors.",
+   "lastVerified": "2026-11-29"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "cats-cast",
+   "name": "CAST: CATS Stabilisation and Transport Course",
+   "providers": [
+    {
+     "name": "Great Ormond Street Hospital Clinical Simulation Centre",
+     "url": "https://www.gosh.nhs.uk/learning/gosh-learning-academy/education-and-training/clinical-simulation-centre/clinical-simulation-centre-courses-and-events/",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "GB"
+   ],
+   "typicalLength": "1 day",
+   "notes": "Resuscitation and stabilisation of the critically ill child, with five high-fidelity simulations (CATS / GOSH).",
+   "lastVerified": "2026-11-29"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "gosh-picu-airway",
+   "name": "Paediatric Intensive Care Airway Course (GOSH)",
+   "providers": [
+    {
+     "name": "Great Ormond Street Hospital Clinical Simulation Centre",
+     "url": "https://www.gosh.nhs.uk/learning/gosh-learning-academy/education-and-training/clinical-simulation-centre/clinical-simulation-centre-courses-and-events/",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "GB"
+   ],
+   "typicalLength": "1 day",
+   "notes": "Course on difficult airway management in paediatric intensive care.",
+   "lastVerified": "2026-11-29"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "cam-emergency-urology",
+   "name": "Cambridge Emergency Urology Course",
+   "providers": [
+    {
+     "name": "Cambridge Postgraduate Medical Centre (Cambridge University Hospitals)",
+     "url": "https://cam-pgmc.ac.uk/courses",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "GB"
+   ],
+   "typicalLength": "1 day",
+   "notes": "One-day emergency urology course at the Clinical School, Addenbrooke's.",
+   "lastVerified": "2026-11-29"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "cam-save",
+   "name": "SAVE: Simulator Airway Ventilation Emergency course (Cambridge)",
+   "providers": [
+    {
+     "name": "Cambridge Postgraduate Medical Centre (Cambridge University Hospitals)",
+     "url": "https://cam-pgmc.ac.uk/courses",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "GB"
+   ],
+   "typicalLength": "1 day",
+   "notes": "Simulation course on airway and ventilation emergencies.",
+   "lastVerified": "2026-11-29"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "alert-course",
+   "name": "ALERT (Acute Life-threatening Events Recognition and Treatment)",
+   "providers": [
+    {
+     "name": "Cambridge Postgraduate Medical Centre (Cambridge University Hospitals)",
+     "url": "https://cam-pgmc.ac.uk/courses",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "GB"
+   ],
+   "typicalLength": "1 day",
+   "notes": "One-day course on recognising and treating the acutely deteriorating adult.",
+   "lastVerified": "2026-11-29"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "cam-comets",
+   "name": "COMETS simulation course (Cambridge)",
+   "providers": [
+    {
+     "name": "Cambridge Postgraduate Medical Centre (Cambridge University Hospitals)",
+     "url": "https://cam-pgmc.ac.uk/courses",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "GB"
+   ],
+   "typicalLength": "1 day",
+   "notes": "Simulation course run by the Cambridge simulation centre.",
+   "lastVerified": "2026-11-29"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "cam-neonatal-magic",
+   "name": "Neonatal MAGIC: Managing Ill Children simulation (Cambridge)",
+   "providers": [
+    {
+     "name": "Cambridge Postgraduate Medical Centre (Cambridge University Hospitals)",
+     "url": "https://cam-pgmc.ac.uk/courses",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "GB"
+   ],
+   "typicalLength": "1 day",
+   "notes": "Neonatal emergency simulation day.",
+   "lastVerified": "2026-11-29"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "cam-paediatric-magic",
+   "name": "Paediatric MAGIC: Managing Ill Children simulation (Cambridge)",
+   "providers": [
+    {
+     "name": "Cambridge Postgraduate Medical Centre (Cambridge University Hospitals)",
+     "url": "https://cam-pgmc.ac.uk/courses",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "GB"
+   ],
+   "typicalLength": "1 day",
+   "notes": "Paediatric emergency simulation day.",
+   "lastVerified": "2026-11-29"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "cam-anastomosis-masterclass",
+   "name": "Masterclass in Anastomosis (Cambridge Surgical Training Centre)",
+   "providers": [
+    {
+     "name": "Cambridge Postgraduate Medical Centre (Cambridge University Hospitals)",
+     "url": "https://cam-pgmc.ac.uk/courses",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "GB"
+   ],
+   "typicalLength": "4 days",
+   "notes": "Multi-day anastomosis masterclass at the Cambridge Surgical Training Centre.",
+   "lastVerified": "2026-11-29"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "rcog-basic-practical-skills",
+   "name": "RCOG Basic Practical Skills in Obstetrics and Gynaecology",
+   "providers": [
+    {
+     "name": "Royal College of Obstetricians and Gynaecologists (RCOG)",
+     "url": "https://www.rcog.org.uk/upcoming-events-and-courses/",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "GB",
+    "IN"
+   ],
+   "typicalLength": "1 day (some centres run 2 days)",
+   "notes": "Hands-on course for ST1–2 trainees: instrument handling, knots and suturing, hysteroscopy, perineal repair, laparoscopy, opening and closing the abdomen; needed for progression to ST3.",
+   "lastVerified": "2026-11-29"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "rcog-robust",
+   "name": "RCOG Assisted Birth Simulation Training (ROBuST)",
+   "providers": [
+    {
+     "name": "Royal College of Obstetricians and Gynaecologists (RCOG)",
+     "url": "https://www.rcog.org.uk/upcoming-events-and-courses/",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "GB",
+    "IN",
+    "AE"
+   ],
+   "typicalLength": "1 day",
+   "notes": "Practical course in all methods of assisted vaginal birth (non-rotational and rotational), with lectures, hands-on workshops and small-group discussion toward the RCOG OSATS competencies.",
+   "lastVerified": "2026-11-29"
+  }
+ ]
+}
