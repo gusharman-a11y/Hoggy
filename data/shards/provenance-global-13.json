@@ -1248,6 +1248,22 @@
   "note": "global-13 2026-11-29: JDS event list: 71st annual meeting 11-13 May 2028 (planned), Tokyo International Forum (was 22 May, estimated)"
  },
  {
+  "id": "jddw",
+  "verified": true,
+  "start": "2027-10-28",
+  "end": "2027-10-30",
+  "sourceUrl": "https://www.jges.net/event/2026-111510",
+  "datesSourceUrl": "https://www.jges.net/event/2026-111510",
+  "datesQuote": "会期 2027年10月28日（木）～10月30日（土） 会場 神⼾",
+  "verifiedOn": "2026-11-29",
+  "city": "Kobe",
+  "country": "Japan",
+  "countryCode": "JP",
+  "lat": 34.6902,
+  "lng": 135.1954,
+  "note": "global-13 2026-11-29: JGES event page: 114th JGES general meeting at JDDW 2027, Kobe, 28-30 Oct 2027 (same dates)"
+ },
+ {
   "id": "cairo-retina-meeting",
   "verified": true,
   "start": "2027-01-14",

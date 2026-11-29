@@ -14,5 +14,11 @@
    "blurb": "Annual scientific meeting of the Japan Diabetes Society at the Tokyo International Forum."
   },
   "note": "global-13 2026-11-29: name and blurb after the dates were confirmed"
+ },
+ {
+  "id": "oegk-jahrestagung-2027",
+  "remove": true,
+  "evidenceTo": "jahrestagung-der-okg-2027-2027-06-02",
+  "note": "global-13 2026-11-29: duplicate of jahrestagung-der-okg-2027-2027-06-02 (ÖKG Jahrestagung 2027, Salzburg, 2-5 Jun 2027 on atcardio.at/veranstaltungen); this estimate said 12 May"
  }
 ]
