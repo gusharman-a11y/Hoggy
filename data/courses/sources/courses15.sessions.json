@@ -12927,33 +12927,6 @@
   },
   {
    "variant": "full",
-   "venue": "Universitätsklinikum des Saarlandes, Kirrberger Str. 100, 66421 Homburg",
-   "endInferred": false,
-   "priceFrom": 2690,
-   "currency": "EUR",
-   "seatsStatus": "open",
-   "bookingUrl": "https://kurse.auc-online.de/terminuebersicht.html",
-   "id": "auc-act-homburg-2027-03-04",
-   "courseId": "auc-act",
-   "provider": "AUC - Akademie der Unfallchirurgie (German Trauma Society academy)",
-   "city": "Homburg",
-   "region": "DE",
-   "country": "DE",
-   "start": "2027-03-04",
-   "end": "2027-03-06",
-   "priceNote": "course fee on the overview: 2.690,- EUR (VAT-free)",
-   "availabilityText": "1 freier Platz",
-   "languages": [
-    "German"
-   ],
-   "sourceUrl": "https://kurse.auc-online.de/terminuebersicht.html",
-   "datesQuote": "ACT! - Acute Care in Trauma | Für die Chirurgie | 04. - 06.03.2027 | Homburg",
-   "sourceKind": "AUC course overview (Terminübersicht: course, places, dates, city, fee, venue)",
-   "lastVerified": "2026-11-30",
-   "datesConfirmed": true
-  },
-  {
-   "variant": "full",
    "venue": "BG Klinik Ludwigshafen, Bereich Forschung und Lehre, 9. Etage, Ludwig-Guttmann-Straße 13, 67071 Ludwigshafen",
    "endInferred": false,
    "priceFrom": 1280,
@@ -12996,7 +12969,7 @@
    "start": "2027-04-05",
    "end": "2027-04-06",
    "priceNote": "course fee on the overview: 1.950,- EUR (VAT-free)",
-   "availabilityText": "7 freie Plätze",
+   "availabilityText": "6 freie Plätze",
    "languages": [
     "German"
    ],
@@ -13023,7 +12996,7 @@
    "start": "2027-05-22",
    "end": "2027-05-23",
    "priceNote": "course fee on the overview: 1.280,- EUR (VAT-free)",
-   "availabilityText": "19 freie Plätze",
+   "availabilityText": "18 freie Plätze",
    "languages": [
     "German"
    ],
@@ -13265,7 +13238,7 @@
    "start": "2027-11-13",
    "end": "2027-11-13",
    "priceNote": "course fee on the overview: 1.250,- EUR (VAT-free)",
-   "availabilityText": "6 freie Plätze",
+   "availabilityText": "5 freie Plätze",
    "languages": [
     "German"
    ],

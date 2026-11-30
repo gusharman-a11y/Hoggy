@@ -8774,32 +8774,6 @@
    "cpdHours": 0,
    "verified": true,
    "cpdNote": "check provider",
-   "id": "auc-act",
-   "name": "ACT! Acute Care in Trauma (AUC)",
-   "certifyingBody": "AUC - Akademie der Unfallchirurgie GmbH (Deutsche Gesellschaft für Unfallchirurgie)",
-   "providers": [
-    {
-     "name": "AUC - Akademie der Unfallchirurgie",
-     "url": "https://kurse.auc-online.de/",
-     "calendar": "https://kurse.auc-online.de/terminuebersicht.html",
-     "verified": true
-    }
-   ],
-   "countries": [
-    "DE"
-   ],
-   "typicalLength": "3 days",
-   "relatedCourses": [
-    "atls-acs"
-   ],
-   "notes": "Three-day AUC course for surgeons (\"Für die Chirurgie\") on the surgical care of the severely injured. Dates, city, fee and venue from the AUC course overview; taught in German.",
-   "lastVerified": "2026-11-30",
-   "fromSource": "courses15"
-  },
-  {
-   "cpdHours": 0,
-   "verified": true,
-   "cpdNote": "check provider",
    "id": "auc-txt",
    "name": "TXT: thoracic trauma course with wet lab (AUC)",
    "certifyingBody": "AUC - Akademie der Unfallchirurgie GmbH (Deutsche Gesellschaft für Unfallchirurgie)",
