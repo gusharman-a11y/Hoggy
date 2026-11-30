@@ -7908,12 +7908,19 @@
      "url": "https://kurse.auc-online.de/",
      "calendar": "https://kurse.auc-online.de/terminuebersicht.html",
      "verified": true
+    },
+    {
+     "name": "ATLS Sverige",
+     "url": "https://atls.se/",
+     "calendar": "https://atls.se/grundkurser/",
+     "verified": true
     }
    ],
    "countries": [
     "AT",
     "DE",
     "IE",
+    "SE",
     "US"
    ],
    "typicalLength": "2 days",
