@@ -23,7 +23,8 @@ test('adapter: placeholders and schema-qualified table names', () => {
   const src = fs.readFileSync(path.join(ROOT, 'server.js'), 'utf8') + fs.readFileSync(path.join(ROOT, 'lib', 'ingest.js'), 'utf8') + fs.readFileSync(path.join(ROOT, 'lib', 'hospital-api.js'), 'utf8');
   const used = new Set([...src.matchAll(/\b(?:FROM|JOIN|INTO|UPDATE)\s+([a-z_][a-z0-9_]*)\b(?!\s*\.)/g)].map(m => m[1]));
   const { TABLES } = require('../lib/db.js');
-  for (const t of used) if (!['reviews_v1', 'set'].includes(t)) assert.ok(TABLES.includes(t), 'adapter does not qualify table ' + t);
+  /* `v` is the seed's batched-update CTE (WITH v(...) AS (VALUES ...)), not a table: it must stay unqualified */
+  for (const t of used) if (!['reviews_v1', 'set', 'v'].includes(t)) assert.ok(TABLES.includes(t), 'adapter does not qualify table ' + t);
   assert.match(JSON.parse(fs.readFileSync(path.join(ROOT, 'vercel.json'), 'utf8')).functions['api/index.js'].includeFiles, /db\/\*\*/, 'the schema file ships to Vercel');
   /* the schema file creates every table the server uses */
   for (const t of TABLES.filter(x => !['proofs', 'reviews_v1'].includes(x))) assert.match(INIT + STEP2 + STEP3 + STEP4, new RegExp(`CREATE TABLE IF NOT EXISTS hoggy\\.${t}\\(`), 'missing in db/postgres/*.sql: ' + t);

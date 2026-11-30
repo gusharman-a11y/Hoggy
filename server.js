@@ -164,11 +164,19 @@ async function seedConferences() {
     for (const c of ctx.window.HOGGY_CONFERENCES) {
       const js = JSON.stringify(c), h = crypto.createHash('sha1').update(js).digest('hex'), row = have.get(c.id);
       if (!row) ins.push([c.id, js, t0, h]);
-      else if (row.source === 'curated' && row.seedhash !== h) upd.push([js, h, t0, c.id]);
+      else if (row.source === 'curated' && row.seedhash !== h) upd.push([c.id, js, h]);
     }
+    /* Inserts and updates go 100 rows per statement: one statement per row meant hundreds of round trips to the database
+       (Vercel US to Supabase Sydney), which ran past the 30 s function limit after a big data merge, so the seed never
+       committed and every cold start timed out until one got lucky. */
     await db.tx(async t => {
       for (let i = 0; i < ins.length; i += 100) { const ch = ins.slice(i, i + 100); await t.run(`INSERT INTO conferences(id,json,status,source,updated,checked,seedhash) VALUES ${ch.map(() => "(?,?,'published','curated',?,0,?)").join(',')} ON CONFLICT(id) DO NOTHING`, ...ch.flat()); }
-      for (const u of upd) await t.run("UPDATE conferences SET json=?, seedhash=?, updated=? WHERE id=? AND source='curated'", ...u);
+      for (let i = 0; i < upd.length; i += 100) {
+        const ch = upd.slice(i, i + 100);
+        await t.run(`WITH v(id,json,seedhash) AS (VALUES ${ch.map(() => '(?,?,?)').join(',')})
+          UPDATE conferences SET json=(SELECT v.json FROM v WHERE v.id=conferences.id), seedhash=(SELECT v.seedhash FROM v WHERE v.id=conferences.id), updated=?
+          WHERE source='curated' AND id IN (SELECT id FROM v)`, ...ch.flat(), t0);
+      }
       await setMeta(t, 'conf_seed_hash', fileHash);
     });
     if (ins.length || upd.length) console.log(`seed: ${ins.length} new, ${upd.length} updated conferences`);
