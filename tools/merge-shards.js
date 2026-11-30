@@ -7,10 +7,15 @@
    organiser's domain, or with legacyConfirmed (confirmed before the rule, quote not stored yet). Any other confirmed row is
    downgraded to an estimate with estimateReason; its data (dates, evidence fields) is kept.
    --migrate-legacy: one-off (run 17 Nov 2026): marks every confirmed row without evidence fields legacyConfirmed. Refuses to
-   run again once any row carries the flag, so it can never re-legacy a row that lost its confirmation. */
+   run again once any row carries the flag, so it can never re-legacy a row that lost its confirmation.
+   dedupe-2026-12 (tools/course-dupes.js): a course date's home is data/courses/sessions.json. A new row that matches a course
+   session (same start, country, city and course-name tokens) is listed as a warning; --fail-on-course-dupes makes it an
+   error (exit 1, nothing written). Fix entries may carry duplicateOfSession (the session a removed row duplicated) and
+   set.kind ("course" | "conference"; no kind means "conference"). */
 const fs = require('node:fs'), path = require('node:path'), vm = require('node:vm');
 const argv = process.argv.slice(2), opt = k => { const i = argv.indexOf(k); return i >= 0 ? argv[i + 1] : null; };
-const root = path.resolve(opt('--root') || path.join(__dirname, '..')), dry = argv.includes('--dry'), MIGRATE = argv.includes('--migrate-legacy');
+const root = path.resolve(opt('--root') || path.join(__dirname, '..')), dry = argv.includes('--dry'), MIGRATE = argv.includes('--migrate-legacy'), FAIL_COURSE_DUPES = argv.includes('--fail-on-course-dupes');
+const CD = require('./course-dupes'), courseIndex = CD.buildIndex(CD.loadCourses(root));
 const { evidenceProblem, hasAnyEvidence } = require('./evidence');
 const { pickDestination, hasDestinationFields } = require('./destination-fields'); // optional tags / schedule / organiserType / accreditation / audience
 const mainFile = path.join(root, 'data', 'conferences.js'), shardDir = path.join(root, 'data', 'shards');
@@ -64,7 +69,7 @@ if (MIGRATE) for (const c of base) if (c.datesConfirmed !== false && !hasAnyEvid
 const wasLegacy = new Set(base.filter(c => c.legacyConfirmed).map(c => c.id));
 const out = base.map(c => { const r = { ...c, dateStatus: c.dateStatus || (c.datesConfirmed === false ? 'estimated' : 'confirmed'), sourceUrl: c.sourceUrl || c.url }; if (r.lastVerified === '2026-11-06' && !r.provenance) delete r.lastVerified; return r; }), seenId = new Set(out.map(c => c.id)), seenKey = new Set(out.map(c => norm(c.name) + c.start.slice(0, 4)));
 for (const c of out) seenUrlDate.add(c);
-const stats = { added: 0, dupId: 0, dupName: 0, invalid: 0 }, rejects = [];
+const stats = { added: 0, dupId: 0, dupName: 0, invalid: 0 }, rejects = [], addedIds = new Set();
 const dest = { rows: 0, provenance: 0, dropped: [] }; /* destination fields: carried when valid, left out (and listed) when not; never a reason to reject a row */
 const shardFiles = fs.existsSync(shardDir) ? fs.readdirSync(shardDir).filter(x => x.endsWith('.json') && x !== 'holidays.json') : [];
 for (const f of shardFiles.filter(x => !x.startsWith('provenance-') && !x.startsWith('cpd-') && !x.startsWith('fix-'))) {
@@ -81,7 +86,7 @@ for (const f of shardFiles.filter(x => !x.startsWith('provenance-') && !x.starts
     seenId.add(c.id); seenKey.add(key); seenUrlDate.add(c);
     out.push({ id: c.id, name: c.name, organiser: c.organiser, specialty: c.specialty, city: c.city, country: c.country, countryCode: c.countryCode, region: c.region, lat: +c.lat || 0, lng: +c.lng || 0, start: c.start, end: c.end, format: c.format, cpdHours: c.cpdHours, cpdBody: c.cpdBody || '', priceFrom: +c.priceFrom || 0, attendees: +c.attendees || 0, url: c.url, blurb: String(c.blurb).slice(0, 240), datesConfirmed: c.datesConfirmed === true, dateStatus: c.datesConfirmed === true ? 'confirmed' : 'estimated', sourceUrl: c.sourceUrl || c.url, ...pick(c, EVIDENCE_KEYS), ...pickDestination(c, dest.dropped), ...(c.lastVerified || (c.datesConfirmed === true && c.sourceUrl && c.sourceUrl !== c.url) ? { lastVerified: c.lastVerified || TODAY } : {}) });
     if (hasDestinationFields(c)) dest.rows++;
-    stats.added++;
+    stats.added++; addedIds.add(c.id);
   }
 }
 /* normalisation: never present guesses as facts */
@@ -138,8 +143,8 @@ for (const f of shardFiles.filter(x => x.startsWith('cpd-'))) {
    the merge's own base. Entry: { id, note, remove?: true, evidenceTo?: id, set?: { specialty|name|organiser|blurb }, strip?: [fields],
    estimateReason? }. remove drops the row (a shard re-adding it is dropped again); evidenceTo first moves its B30 evidence (dates,
    place, quote) onto the row that is kept; strip zeroes unsourced figures; set fields are checked (specialty must be canonical). */
-const SET_OK = new Set(['specialty', 'name', 'organiser', 'blurb', 'lat', 'lng']) /* lat/lng (wave 2): map-pin fixes, numbers in range */, STRIP_OK = new Set(['attendees', 'priceFrom', 'cpdBody', 'cpdHours']);
-const fixStats = { removed: 0, evidenceMoved: 0, set: 0, stripped: 0, missing: [] };
+const SET_OK = new Set(['specialty', 'name', 'organiser', 'blurb', 'lat', 'lng', 'kind']) /* lat/lng (wave 2): map-pin fixes, numbers in range; kind (dedupe-2026-12) */, STRIP_OK = new Set(['attendees', 'priceFrom', 'cpdBody', 'cpdHours']);
+const fixStats = { removed: 0, evidenceMoved: 0, set: 0, stripped: 0, missing: [] }, sessionGone = [];
 for (const f of shardFiles.filter(x => x.startsWith('fix-'))) {
   let arr; try { arr = JSON.parse(fs.readFileSync(path.join(shardDir, f), 'utf8')); } catch (e) { console.error(f, 'unparseable'); process.exit(1); }
   for (const e of arr) {
@@ -149,10 +154,12 @@ for (const f of shardFiles.filter(x => x.startsWith('fix-'))) {
       if (!SET_OK.has(k)) { console.error(`FAIL: ${f} ${e.id}: cannot set ${k}`); process.exit(1); }
       if (k === 'specialty' && !CANON.has(v)) { console.error(`FAIL: ${f} ${e.id}: specialty "${v}" is not canonical`); process.exit(1); }
       if ((k === 'lat' || k === 'lng') && !(typeof v === 'number' && Math.abs(v) <= (k === 'lat' ? 90 : 180))) { console.error(`FAIL: ${f} ${e.id}: ${k} must be a number in range`); process.exit(1); }
+      if (k === 'kind' && !CD.KINDS.has(v)) { console.error(`FAIL: ${f} ${e.id}: kind must be "conference" or "course"`); process.exit(1); }
       row[k] = v; fixStats.set++;
     }
     for (const k of e.strip || []) { if (!STRIP_OK.has(k)) { console.error(`FAIL: ${f} ${e.id}: cannot strip ${k}`); process.exit(1); } row[k] = k === 'cpdBody' ? '' : 0; if (k.startsWith('cpd')) delete row.cpdVerified; fixStats.stripped++; }
     if (e.estimateReason && row.datesConfirmed === false) row.estimateReason = String(e.estimateReason).slice(0, 300);
+    if (e.duplicateOfSession && !courseIndex.byId.has(e.duplicateOfSession)) sessionGone.push(`${f}: ${e.id} -> ${e.duplicateOfSession}`);
     if (e.remove) {
       const to = e.evidenceTo && out.find(c => c.id === e.evidenceTo);
       if (e.evidenceTo && !to) fixStats.missing.push(`${f}: evidenceTo ${e.evidenceTo}`);
@@ -166,6 +173,12 @@ for (const f of shardFiles.filter(x => x.startsWith('fix-'))) {
 }
 console.log('fixes', JSON.stringify({ ...fixStats, missing: fixStats.missing.length }));
 if (fixStats.missing.length) console.log('fix entries whose row is not there:\n  ' + fixStats.missing.join('\n  '));
+if (sessionGone.length) console.log('WARN: duplicateOfSession not in data/courses/sessions.json (row stays removed; check the course data):\n  ' + sessionGone.slice(0, 40).join('\n  '));
+/* guard: a new row that is a course session already held in data/courses/sessions.json would count that date twice */
+const courseDupes = [];
+for (const c of out) if (addedIds.has(c.id)) { const m = CD.sessionMatch(c, courseIndex); if (m) courseDupes.push(`${c.id} = course session ${m.session.id} (score ${m.score})`); }
+if (courseDupes.length) console.log(`${FAIL_COURSE_DUPES ? 'FAIL' : 'WARN'}: ${courseDupes.length} new row(s) match a course session (add a fix entry with remove + duplicateOfSession):\n  ` + courseDupes.slice(0, 40).join('\n  '));
+if (courseDupes.length && FAIL_COURSE_DUPES) process.exit(1);
 /* B30 evidence rule, last so it sees every change above */
 const ev = { confirmedWithEvidence: 0, legacy: 0, downgraded: 0 }, downgrades = [];
 for (const c of out) {
