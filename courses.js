@@ -110,8 +110,10 @@ function courseSummary(sessions, today) {
     const keys = ['*'].concat(langsOf(s).length ? langsOf(s) : ['']);
     const where = s.city ? s.city + ((s.country === 'AU' || s.country === 'NZ') && s.region ? ', ' + s.region : '') : '';
     for (const l of keys) { const k = s.country + '|' + l, b = o.by[k] || (o.by[k] = [s.country, l, 0, s.start, where]); b[2]++; if (s.start < b[3]) { b[3] = s.start; b[4] = where; } }
+    if (where) (o.at || (o.at = new Set())).add(where);
   }
-  for (const id in out) out[id].by = Object.values(out[id].by);
+  /* places: every city with a session ("Brisbane, QLD"), for search ("APLS Brisbane") */
+  for (const id in out) { out[id].by = Object.values(out[id].by); out[id].places = [...(out[id].at || [])].sort(); delete out[id].at; }
   return out;
 }
 /* sessions of one course summary that match a place and language: { n, next, city } (city: where the next one is) */
@@ -206,9 +208,15 @@ function nearSessions(sessions, courseId, region, today, n, country) {
   return here.length ? { list: here.slice(0, n || 3), local: true } : { list: (home.length ? home : all).slice(0, n || 3), local: false };
 }
 /* course types matching a search (name, short name, NZ equivalent) */
-function searchCourses(cat, q) {
-  q = String(q || '').trim().toLowerCase(); if (q.length < 2) return [];
-  return ((cat && cat.courses) || []).filter(c => [c.name, shortName(c), equivalentLabel(cat, c)].join(' ').toLowerCase().includes(q));
+/* courses matching every word typed (lib/search.js): name, short name, certifying body, providers, countries and, with the
+   summary, the cities that have sessions. Closest match first. */
+const searchLib = () => typeof require === 'function' ? require('./lib/search.js') : root.HoggySearch;
+function searchCourses(cat, q, summary, opts) {
+  q = String(q || '').trim(); if (q.length < 2) return [];
+  const HS = searchLib(), L = (cat && cat.courses) || [];
+  if (!HS) { q = q.toLowerCase(); return L.filter(c => [c.name, shortName(c), equivalentLabel(cat, c)].join(' ').toLowerCase().includes(q)); }
+  return HS.searchCourses(L, q, c => ({ name: c.name, short: shortName(c), equivalent: equivalentLabel(cat, c), body: [bodyLabel(c.id), c.certifyingBody || ''].join(' '),
+    providers: (c.providers || []).map(p => p.name), codes: c.countries || [], countries: (c.countries || []).map(countryName), places: (summary && summary[c.id] && summary[c.id].places) || [] }), opts);
 }
 const api = { COUNTRY, countryName, countryCodeOf, WORLD, worldOf, inPlace, placeLabel, langsOf, langOk, languageLabel, courseSummary, countFor, languagesIn, countriesIn, courseTotals, FAMILIES, familyOf, bodyLabel, recognitionOf, relevanceOf, ARC_LIST, STATES_AU, STATUS_LABEL, VARIANT_LABEL, addMonths, addYears, daysBetween, validityOf, expiryFor, certStatus, needsAttention, shortName, courseById, equivalentLabel, isArcList, lengthLabel, upcomingSessions, filterSessions, filterOptions, sessionEvent, planTrip, regionOf, nearSessions, searchCourses };
 if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.HoggyCourses = api;

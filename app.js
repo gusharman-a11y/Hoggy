@@ -87,7 +87,7 @@ const range = c => { if (c.datesConfirmed === false) return 'Usually ' + new Dat
 const money = (n, cur) => { try { return new Intl.NumberFormat('en-AU', { style: 'currency', currency: cur || S.profile.currency, maximumFractionDigits: 2 }).format(n || 0); } catch (e) { return (cur || '') + ' ' + (n || 0).toFixed(2); } };
 const hash = s => { let h = 2166136261; for (const c of String(s)) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; };
 /* courses (data/courses via /api/courses): catalogue, upcoming sessions, and course sessions in trips (CEV: id -> event) */
-const HC = window.HoggyCourses;
+const HC = window.HoggyCourses, HSR = window.HoggySearch;
 const COURSES = { cat: null, summary: {}, sessions: [], have: new Set(), full: false, loaded: false, pending: new Map() };
 const CEV = new Map();
 const byId = id => CONFS.find(c => c.id === id) || CEV.get(id);
@@ -556,7 +556,7 @@ const VIEWS = {
     <div class="scrim m" data-act="filtersclose"></div>
     <section id="browse" aria-labelledby="brH"><div class="section"><h2 id="brH">Browse by specialty</h2><button type="button" class="linkbtn tile-more" data-act="browseall" aria-expanded="${UI.browseAll}">${UI.browseAll ? 'Show fewer' : 'Show all'}</button></div><div class="tiles">${browseTiles()}</div></section>
     <section id="topList" class="toplist" aria-labelledby="topH" hidden></section>
-    <div class="section"><h2 id="resH">Conferences</h2><span class="count" id="count" role="status"></span></div><div class="grid" id="results" aria-labelledby="resH"></div>`;
+    <div class="section"><h2 id="resH">Conferences</h2><span class="count" id="count" role="status"></span></div><p class="note qnote" id="qnote" hidden></p><div class="grid" id="results" aria-labelledby="resH"></div>`;
   },
   wallet() {
     const p = S.profile, cap = S.receipts.filter(r => r.status === 'captured'), unclaimed = cap.reduce((a, r) => a + homeAmt(r), 0), pending = S.receipts.filter(r => r.status === 'claimed').reduce((a, r) => a + homeAmt(r), 0);
@@ -829,7 +829,7 @@ function courseListView() {
     ${sel('cPlace', 'Country or region', placeOpts.map(([v, l]) => `<option value="${esc(v)}" ${v === place ? 'selected' : ''}>${esc(l)}</option>`).join(''))}
     ${sel('cListLang', 'Language', `<option value="en" ${lang === 'en' ? 'selected' : ''}>English (or not stated)</option><option value="any" ${lang === 'any' ? 'selected' : ''}>Any language</option>${langs.map(l => `<option value="${esc(l)}" ${l === lang ? 'selected' : ''}>Taught in ${esc(l)}</option>`).join('')}`)}</div>
     <div class="fsheet-foot"><button type="button" class="btn primary" data-act="filtersclose">Show courses</button></div></div></div><div class="scrim" data-act="filtersclose"></div>`;
-  const match = c => !q || [c.name, HC.shortName(c), HC.bodyLabel(c.id), c.certifyingBody || '', ...(c.providers || []).map(p => p.name)].join(' ').toLowerCase().includes(q);
+  const hits = q ? new Set(HC.searchCourses(COURSES.cat, q, COURSES.summary, { country: S.profile.country }).map(c => c.id)) : null, match = c => !hits || hits.has(c.id);
   const inFam = new Set([].concat(...HC.FAMILIES.map(f => f.members.map(m => m[0]))));
   const here = c => HC.countFor(COURSES.summary[c.id], place, lang).n;
   const fams = HC.FAMILIES.filter(f => f.members.some(([id]) => { const c = courseOf(id); return c && match(c); })).map(f => familyPanel(f, place, lang, '')).join('');
@@ -992,8 +992,7 @@ function searchSheet() {
 }
 function results() {
   let L = upcoming();
-  const q = UI.q.trim().toLowerCase();
-  if (q) L = L.filter(c => [c.name, c.city, c.country, c.organiser, c.specialty, c.blurb].join(' ').toLowerCase().includes(q));
+  const q = UI.q.trim();
   if (UI.spec !== 'All') L = L.filter(c => c.specialty === UI.spec);
   if (UI.region) L = L.filter(c => inRegion(c, UI.region));
   if (UI.city) L = L.filter(c => c.city === UI.city);
@@ -1010,15 +1009,30 @@ function results() {
   }
   const cardOf = c => { const x = TM && TM.get(c.id); return card(c, x ? (x.matches.length ? x.matches : UI.do === 'ski' ? 'Ski resort' : UI.do === 'beach' ? 'Beach resort' : 'Family-friendly venue') : null); };
   const srt = { date: (a, b) => a.start.localeCompare(b.start), rating: (a, b) => (rating(b) || 0) - (rating(a) || 0), cpd: (a, b) => (b.cpdVerified ? b.cpdHours : 0) - (a.cpdVerified ? a.cpdHours : 0), price: (a, b) => (figPrice(a) || Infinity) - (figPrice(b) || Infinity) || a.start.localeCompare(b.start), match: (a, b) => matchScore(b) - matchScore(a) };
-  L.sort(srt[UI.sort]);
+  /* search (lib/search.js): every word must match a field; closest match first unless another sort is chosen. Nothing at all:
+     the weakest word is dropped and the rest shown, unless a course matched every word. */
+  let cm = [], shown = '', score = null;
+  if (q) {
+    const o = { country: S.profile.country, specialty: S.profile.specialty }, r = HSR.search(L, q, o);
+    score = new Map(r.rows.map((c, i) => [c, r.scores[i]]));
+    cm = COURSES.cat ? HC.searchCourses(COURSES.cat, q, COURSES.summary, o) : [];
+    if (r.exact) L = r.rows;
+    else if (cm.length) L = [];
+    else { L = r.rows; shown = r.used.join(' '); if (COURSES.cat) cm = HC.searchCourses(COURSES.cat, shown, COURSES.summary, o); }
+    if (UI.sort !== 'date') L.sort(srt[UI.sort]);
+  } else L.sort(srt[UI.sort]);
   drawTopList();
-  const cm = q && COURSES.cat ? HC.searchCourses(COURSES.cat, q) : [];
   if (!$('#results')) return;
+  const qn = $('#qnote'); if (qn) { qn.hidden = !shown; qn.textContent = shown ? `No exact match. Showing: ${shown}` : ''; }
   $('#count').textContent = `${L.length.toLocaleString('en-AU')} result${L.length === 1 ? '' : 's'}${cm.length ? ' · ' + plural(cm.length, 'course') : ''}${TM ? ` · ${HT.interestOf(UI.do).label.toLowerCase()} within 3 days` : ''}`;
   const nf = [UI.region || UI.country || UI.city, UI.month !== '', UI.hol, UI.cpd, UI.confirmed, UI.sort !== 'date', UI.spec !== 'All'].filter(Boolean).length, fn = $('#fN'), show = `Show ${L.length.toLocaleString('en-AU')} result${L.length === 1 ? '' : 's'}`; if (fn) { fn.hidden = !nf; fn.textContent = nf; } for (const b of [$('#fShow'), $('#sShow')]) if (b) b.textContent = show;
   const br = $('#browse'); if (br) br.hidden = filtersOn() || UI.sort !== 'date';
   if (MOTION) MOTION.scan($('#results'));
-  $('#results').innerHTML = cm.map(c => courseCard(c)).join('') + L.slice(0, UI.limit).map(cardOf).join('') + (L.length > UI.limit ? `<div class="more-row"><button class="btn" data-act="more">Show ${L.length - UI.limit} more</button></div>` : '') || (cm.length ? '' : `<div class="empty wide"><h2>No conferences match</h2><p style="margin-top:16px"><button class="btn primary" data-act="clearfilters">Clear filters</button></p></div>`);
+  /* a search lists courses among the conferences by how well each matched; a conference that matched better comes first */
+  const page = L.slice(0, UI.limit), mixed = [];
+  if (score && UI.sort === 'date') { let j = 0; for (const c of page) { while (j < cm.length && (cm.scores ? cm.scores[j] : 0) > (score.get(c) || 0)) mixed.push(courseCard(cm[j++])); mixed.push(cardOf(c)); } while (j < cm.length) mixed.push(courseCard(cm[j++])); }
+  else mixed.push(...cm.map(c => courseCard(c)), ...page.map(cardOf));
+  $('#results').innerHTML = mixed.join('') + (L.length > UI.limit ? `<div class="more-row"><button class="btn" data-act="more">Show ${L.length - UI.limit} more</button></div>` : '') || (cm.length ? '' : `<div class="empty wide"><h2>No conferences match</h2><p style="margin-top:16px"><button class="btn primary" data-act="clearfilters">Clear filters</button></p></div>`);
 }
 const AFTER = {
   home() { if ($('#tripShelf')) loadExp().then(ok => { if (ok && route() === 'home') fillTripShelf(); }); },
