@@ -3525,6 +3525,147 @@
    "relatedCourses": [],
    "notes": "An AO Foundation (AO Sports) course for orthopaedic surgeons (sports injuries); AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Sports's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
    "lastVerified": "2026-11-30"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "oegum-vienna-abdominal-basic",
+   "name": "Abdominal ultrasound basic course (ÖGUM guideline), Vienna",
+   "certifyingBody": "Österreichische Gesellschaft für Ultraschall in der Medizin (ÖGUM) guideline",
+   "providers": [
+    {
+     "name": "Ultraschallkurse Wien",
+     "url": "https://www.ultraschallkurse-wien.at/kurse/grundkurs-abdomenultraschall/",
+     "calendar": "https://www.oegum.at/",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "AT"
+   ],
+   "typicalLength": "2 days",
+   "formatEvidence": {
+    "sourceUrl": "https://www.ultraschallkurse-wien.at/kurse/grundkurs-abdomenultraschall/",
+    "quote": "für Ärzte:innen in Ausbildung: € 725,00",
+    "lastVerified": "2026-11-30"
+   },
+   "relatedCourses": [],
+   "notes": "Hands-on ultrasound course in Vienna run to ÖGUM guidelines, listed in the ÖGUM course calendar. The organiser's page gives a reduced fee for doctors in training (Ärzt:innen in Ausbildung) and says the course can be submitted for ÖGUM and Austrian Medical Chamber (ÖÄK) certification. Taught in German.",
+   "lastVerified": "2026-11-30"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "oegum-vienna-vascular-basic",
+   "name": "Vascular ultrasound basic course \"All in\" (ÖGUM guideline), Vienna",
+   "certifyingBody": "Österreichische Gesellschaft für Ultraschall in der Medizin (ÖGUM) guideline",
+   "providers": [
+    {
+     "name": "Ultraschallkurse Wien",
+     "url": "https://www.ultraschallkurse-wien.at/kurse/grundkurs-gefaessultraschall/",
+     "calendar": "https://www.oegum.at/",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "AT"
+   ],
+   "typicalLength": "2 days",
+   "formatEvidence": {
+    "sourceUrl": "https://www.ultraschallkurse-wien.at/kurse/grundkurs-gefaessultraschall/",
+    "quote": "für Ärzte:innen in Ausbildung: € 779,00",
+    "lastVerified": "2026-11-30"
+   },
+   "relatedCourses": [],
+   "notes": "Hands-on ultrasound course in Vienna run to ÖGUM guidelines, listed in the ÖGUM course calendar. The organiser's page gives a reduced fee for doctors in training (Ärzt:innen in Ausbildung) and says the course can be submitted for ÖGUM and Austrian Medical Chamber (ÖÄK) certification. Taught in German.",
+   "lastVerified": "2026-11-30"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "oegum-vienna-carotid-dvt",
+   "name": "Vascular ultrasound basic course: carotid and deep vein thrombosis (ÖGUM guideline), Vienna",
+   "certifyingBody": "Österreichische Gesellschaft für Ultraschall in der Medizin (ÖGUM) guideline",
+   "providers": [
+    {
+     "name": "Ultraschallkurse Wien",
+     "url": "https://www.ultraschallkurse-wien.at/kurse/grundkurs-gefaessultraschall-carotis-tvt/",
+     "calendar": "https://www.oegum.at/",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "AT"
+   ],
+   "typicalLength": "2 days",
+   "formatEvidence": {
+    "sourceUrl": "https://www.ultraschallkurse-wien.at/kurse/grundkurs-gefaessultraschall-carotis-tvt/",
+    "quote": "für Ärzte:innen in Ausbildung: € 779,00",
+    "lastVerified": "2026-11-30"
+   },
+   "relatedCourses": [],
+   "notes": "Hands-on ultrasound course in Vienna run to ÖGUM guidelines, listed in the ÖGUM course calendar. The organiser's page gives a reduced fee for doctors in training (Ärzt:innen in Ausbildung) and says the course can be submitted for ÖGUM and Austrian Medical Chamber (ÖÄK) certification. Taught in German.",
+   "lastVerified": "2026-11-30"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "oegum-vienna-efast",
+   "name": "Emergency ultrasound (eFAST) course (ÖGUM guideline), Vienna",
+   "certifyingBody": "Österreichische Gesellschaft für Ultraschall in der Medizin (ÖGUM) guideline",
+   "providers": [
+    {
+     "name": "Ultraschallkurse Wien",
+     "url": "https://www.ultraschallkurse-wien.at/kurse/notfallsonographie-efast/",
+     "calendar": "https://www.oegum.at/",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "AT"
+   ],
+   "typicalLength": "1 day",
+   "formatEvidence": {
+    "sourceUrl": "https://www.ultraschallkurse-wien.at/kurse/notfallsonographie-efast/",
+    "quote": "für Ärzte:innen in Ausbildung: € 405,00",
+    "lastVerified": "2026-11-30"
+   },
+   "relatedCourses": [],
+   "notes": "Hands-on ultrasound course in Vienna run to ÖGUM guidelines, listed in the ÖGUM course calendar. The organiser's page gives a reduced fee for doctors in training (Ärzt:innen in Ausbildung) and says the course can be submitted for ÖGUM and Austrian Medical Chamber (ÖÄK) certification. Taught in German.",
+   "lastVerified": "2026-11-30"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "abls",
+   "name": "Advanced Burn Life Support (ABLS) Live, American Burn Association",
+   "certifyingBody": "American Burn Association",
+   "providers": [
+    {
+     "name": "ABLS Live course sites (hospitals and burn centres) approved by the American Burn Association",
+     "url": "https://www.ameriburn.org/burn-care-team/education/advance-career/abls",
+     "calendar": "https://www.ameriburn.org/events?category=abls",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "CA",
+    "US"
+   ],
+   "typicalLength": "1 day (some sites run it over two days)",
+   "formatEvidence": {
+    "sourceUrl": "https://www.ameriburn.org/burn-care-team/education/advance-career/abls",
+    "quote": "Physicians and nurses may also earn continuing education credit.",
+    "lastVerified": "2026-11-30"
+   },
+   "relatedCourses": [],
+   "notes": "The American Burn Association's course on emergency burn care in the first 24 hours, taught in person (ABLS Live). ABA's page lists emergency physicians among the audience. Dates and places from the ABA course list; registration is through the coordinator named on each course page. Instructor courses are not included.",
+   "lastVerified": "2026-11-30"
   }
  ]
 }

@@ -12,7 +12,11 @@
        AO Trauma, AO Spine, AO Recon, AO CMF and AO Sports (aof-p-001.sitecorecontenthub.cloud/api/public/content/asset-...). Each
        row: dates, language, city and country, title. Courses only (titles with Course / Curso / Kurs / Cours / Corso); seminars,
        symposia, webinars, online and hospital-based events, ORP (operating room personnel) and student courses are left out, as
-       are rows whose city is "TBC" / "To be defined". */
+       are rows whose city is "TBC" / "To be defined".
+     Ultraschallkurse Wien (www.ultraschallkurse-wien.at/kurse/...): ÖGUM-guideline ultrasound courses in Vienna, one page per
+       course with its dates and fees (the ÖGUM calendar lists them; the dates are taken from the organiser's own pages).
+     American Burn Association ABLS course list (www.ameriburn.org/events?category=abls, all pages): Advanced Burn Life Support
+       Live (one-day instructor-led) courses, title with city and the date line. */
 const fs = require('node:fs'), path = require('node:path');
 const iso = (y, m, d) => `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
 const slug = (...p) => p.filter(Boolean).join('-').toLowerCase().replace(/ß/g, 'ss').replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 90).replace(/-+$/, '');
@@ -35,7 +39,7 @@ const COUNTRY = (() => {
 })();
 const US_STATES = new Set('AL AK AZ AR CA CO CT DE FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY DC'.split(' '));
 
-module.exports = ({ has, html, warn }) => {
+module.exports = ({ has, html, lines, warn }) => {
   const courses = [], sessions = [];
   const ROOT = path.join(__dirname, '..', '..', '..');
   const held = new Set();
@@ -207,6 +211,72 @@ module.exports = ({ has, html, warn }) => {
         formatEvidence: { sourceUrl: D.page, quote: D.quote }, relatedCourses: [],
         notes: `An AO Foundation (${D.name}) course for ${D.who}; AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from ${D.name}'s regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.` });
     }
+  }
+
+  /* ================= Ultraschallkurse Wien (ÖGUM-guideline ultrasound courses) ================= */
+  {
+    const MO = { 'jänner': 1, januar: 1, februar: 2, 'märz': 3, april: 4, mai: 5, juni: 6, juli: 7, august: 8, september: 9, oktober: 10, november: 11, dezember: 12 };
+    const B = 'https://www.ultraschallkurse-wien.at/kurse/';
+    const PAGES = {
+      'grundkurs-abdomenultraschall/': ['oegum-vienna-abdominal-basic', 'Abdominal ultrasound basic course (ÖGUM guideline), Vienna', '2 days'],
+      'grundkurs-gefaessultraschall/': ['oegum-vienna-vascular-basic', 'Vascular ultrasound basic course "All in" (ÖGUM guideline), Vienna', '2 days'],
+      'grundkurs-gefaessultraschall-carotis-tvt/': ['oegum-vienna-carotid-dvt', 'Vascular ultrasound basic course: carotid and deep vein thrombosis (ÖGUM guideline), Vienna', '2 days'],
+      'notfallsonographie-efast/': ['oegum-vienna-efast', 'Emergency ultrasound (eFAST) course (ÖGUM guideline), Vienna', '1 day']
+    };
+    for (const [pth, [id, name, len]] of Object.entries(PAGES)) {
+      const u = B + pth; if (!need(u)) continue;
+      const L = lines(u);
+      const fee = L.find(x => /^€ [\d.]+,00$/.test(x)), feeT = L.find(x => /^für Ärzte:innen in Ausbildung: € [\d.]+,00$/.test(x));
+      const audience = L.find(x => /entspricht den Richtlinien der Österreichischen Gesellschaft für Ultraschall in der Medizin/.test(x));
+      let n = 0;
+      for (const x of L) {
+        const m = x.match(/^(\d{1,2})\.(?: & (\d{1,2})\.)? (Jänner|Januar|Februar|März|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember) (20\d\d) in (Wien)$/);
+        if (!m) continue;
+        const start = iso(m[4], MO[m[3].toLowerCase()], m[1]), end = iso(m[4], MO[m[3].toLowerCase()], m[2] || m[1]);
+        const lo = feeT ? +feeT.match(/€ ([\d.]+),00/)[1].replace('.', '') : null;
+        sess({ id: slug(id, start), courseId: id, provider: 'Ultraschallkurse Wien', city: 'Vienna', region: 'Vienna', country: 'AT', start, end,
+          languages: ['German'], ...(lo ? { priceFrom: lo, currency: 'EUR', priceNote: `doctors in training ${feeT.replace(/^für Ärzte:innen in Ausbildung: /, '')}; full fee ${fee}` } : {}),
+          src: u, quote: [x, fee, feeT].filter(Boolean).join(' | '), sourceKind: 'organiser\'s course page (dates, fees)' });
+        n++;
+      }
+      if (n && used(id)) course({ id, name, certifyingBody: 'Österreichische Gesellschaft für Ultraschall in der Medizin (ÖGUM) guideline',
+        providers: [{ name: 'Ultraschallkurse Wien', url: u, calendar: 'https://www.oegum.at/', verified: true }], countries: ['AT'], typicalLength: len,
+        formatEvidence: { sourceUrl: u, quote: feeT || audience }, relatedCourses: [],
+        notes: 'Hands-on ultrasound course in Vienna run to ÖGUM guidelines, listed in the ÖGUM course calendar. The organiser\'s page gives a reduced fee for doctors in training (Ärzt:innen in Ausbildung) and says the course can be submitted for ÖGUM and Austrian Medical Chamber (ÖÄK) certification. Taught in German.' });
+    }
+  }
+
+  /* ================= American Burn Association: ABLS Live courses ================= */
+  {
+    const LIST = n => n === 1 ? 'https://www.ameriburn.org/events?category=abls' : `https://www.ameriburn.org/events?page=${n}&category=abls`;
+    const PAGE = 'https://www.ameriburn.org/burn-care-team/education/advance-career/abls';
+    const ST = { alabama: 'AL', alaska: 'AK', arizona: 'AZ', arkansas: 'AR', california: 'CA', colorado: 'CO', connecticut: 'CT', delaware: 'DE', florida: 'FL', georgia: 'GA', hawaii: 'HI', idaho: 'ID', illinois: 'IL', indiana: 'IN', iowa: 'IA', kansas: 'KS', kentucky: 'KY', louisiana: 'LA', maine: 'ME', maryland: 'MD', massachusetts: 'MA', michigan: 'MI', minnesota: 'MN', mississippi: 'MS', missouri: 'MO', montana: 'MT', nebraska: 'NE', nevada: 'NV', 'new hampshire': 'NH', 'new jersey': 'NJ', 'new mexico': 'NM', 'new york': 'NY', 'north carolina': 'NC', 'north dakota': 'ND', ohio: 'OH', oklahoma: 'OK', oregon: 'OR', pennsylvania: 'PA', 'rhode island': 'RI', 'south carolina': 'SC', 'south dakota': 'SD', tennessee: 'TN', texas: 'TX', utah: 'UT', vermont: 'VT', virginia: 'VA', washington: 'WA', 'west virginia': 'WV', wisconsin: 'WI', wyoming: 'WY' };
+    const MONTHS = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december'];
+    for (let n = 1; n <= 40; n++) {
+      const u = LIST(n); if (!has(u)) continue;
+      const L = lines(u);
+      for (let i = 0; i < L.length; i++) {
+        const t = L[i].match(/^Advanced Burn Life Support ?® \(ABLS\) Live\s*[–-]\s*(.+?),?\s+\d{1,2}\.\d{1,2}\.20\d\d$/);
+        if (!t) continue;
+        const dl = L.slice(i + 1, i + 4).find(x => /^Date: /.test(x)); if (!dl) { warn('abls: no date line for ' + L[i]); continue; }
+        const dm = dl.match(/^Date: ([A-Z][a-z]+) (\d{1,2})(?: - (\d{1,2}))?, (20\d\d)$/); if (!dm) { warn('abls: date not read ' + dl); continue; }
+        const start = iso(dm[4], MONTHS.indexOf(dm[1].toLowerCase()) + 1, dm[2]), end = iso(dm[4], MONTHS.indexOf(dm[1].toLowerCase()) + 1, dm[3] || dm[2]);
+        const parts = t[1].split(/\s*,\s*/);
+        if (parts.length < 2) { warn('abls: place not read ' + t[1]); continue; }
+        const last = parts[parts.length - 1], CA_PROV = new Set(['AB', 'BC', 'MB', 'NB', 'NL', 'NS', 'ON', 'PE', 'QC', 'SK']);
+        const stc = US_STATES.has(last.toUpperCase()) ? last.toUpperCase() : ST[last.toLowerCase()] || (CA_PROV.has(last) ? last : null);
+        let cc = stc ? (CA_PROV.has(stc) ? 'CA' : 'US') : (COUNTRY.get(last.toLowerCase()) || null);
+        if (!cc) { warn('abls: place not mapped ' + t[1]); continue; }
+        const city = parts[0];
+        sess({ id: slug('abls', city, start), courseId: 'abls', provider: 'American Burn Association (ABLS Live course site)', city, region: stc || cc, country: cc, start, end,
+          src: u, quote: `${L[i]} | ${dl}`, sourceKind: 'American Burn Association ABLS course list (title with place, date line)', sourceRef: 'aba:' + slug(t[1], start),
+          bookingUrlNote: 'ABA course list; each course page names its coordinator for registration' });
+      }
+    }
+    if (used('abls')) course({ id: 'abls', name: 'Advanced Burn Life Support (ABLS) Live, American Burn Association', certifyingBody: 'American Burn Association',
+      providers: [{ name: 'ABLS Live course sites (hospitals and burn centres) approved by the American Burn Association', url: PAGE, calendar: LIST(1), verified: true }],
+      countries: countries('abls'), typicalLength: '1 day (some sites run it over two days)', formatEvidence: { sourceUrl: PAGE, quote: 'Physicians and nurses may also earn continuing education credit.' }, relatedCourses: [],
+      notes: 'The American Burn Association\'s course on emergency burn care in the first 24 hours, taught in person (ABLS Live). ABA\'s page lists emergency physicians among the audience. Dates and places from the ABA course list; registration is through the coordinator named on each course page. Instructor courses are not included.' });
   }
 
   return { courses, sessions };
