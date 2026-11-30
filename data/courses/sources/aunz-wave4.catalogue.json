@@ -29,7 +29,9 @@
     }
    ],
    "countries": [
-    "AU"
+    "AU",
+    "HK",
+    "SG"
    ],
    "format": "Two-day course on the essentials of intensive care for junior doctors: lectures, skill stations (airway, mechanical ventilation, shock, trauma) and tutorials.",
    "formatEvidence": {

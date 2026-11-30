@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-29",
+ "generated": "2026-11-30",
  "note": "Facts only from provider/course-owner pages read on lastVerified, each with sourceUrl + quote. null = not published or not readable this run. cpdHours 0 = check provider.",
  "courses": [
   {
@@ -6042,7 +6042,9 @@
     }
    ],
    "countries": [
-    "AU"
+    "AU",
+    "HK",
+    "SG"
    ],
    "format": "Two-day course on the essentials of intensive care for junior doctors: lectures, skill stations (airway, mechanical ventilation, shock, trauma) and tutorials.",
    "formatEvidence": {
@@ -7778,6 +7780,237 @@
    "notes": "One-day hands-on workshop on recognising and repairing obstetric anal sphincter injuries.",
    "lastVerified": "2026-11-29",
    "fromSource": "courses13"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "phtls",
+   "name": "Prehospital Trauma Life Support (PHTLS), NAEMT",
+   "certifyingBody": "National Association of Emergency Medical Technicians (NAEMT)",
+   "providers": [
+    {
+     "name": "NAEMT; delivered by NAEMT-authorised training centers",
+     "url": "https://www.naemt.org/education/trauma-education/phtls",
+     "calendar": "https://www.naemt.org/education/CourseDirectory",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "AE",
+    "AR",
+    "AU",
+    "BE",
+    "BO",
+    "BR",
+    "CA",
+    "CH",
+    "CL",
+    "CY",
+    "DK",
+    "ES",
+    "FR",
+    "GB",
+    "GR",
+    "HN",
+    "IN",
+    "IT",
+    "JP",
+    "KE",
+    "KR",
+    "MD",
+    "MX",
+    "MY",
+    "PE",
+    "PL",
+    "PT",
+    "SA",
+    "TT",
+    "US",
+    "UY"
+   ],
+   "typicalLength": "2 days (hybrid: online modules + in-person days; refresher: 1 day)",
+   "variants": {
+    "full": "10th Edition Provider (two days in person)",
+    "hybrid": "10th Edition Hybrid Provider (online modules, then in-person skills)",
+    "refresher": "10th Edition Refresher"
+   },
+   "relatedCourses": [
+    "atls",
+    "atls-acs",
+    "erc-etc"
+   ],
+   "notes": "NAEMT's prehospital trauma course for EMS practitioners, nurses, physician assistants and physicians. Dates, city and training center from each course's NAEMT directory page; only courses marked \"Open to the public: Yes\" are listed. First-responder and instructor courses are not included.",
+   "lastVerified": "2026-11-30",
+   "fromSource": "courses14"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "amls",
+   "name": "Advanced Medical Life Support (AMLS), NAEMT",
+   "certifyingBody": "National Association of Emergency Medical Technicians (NAEMT)",
+   "providers": [
+    {
+     "name": "NAEMT; delivered by NAEMT-authorised training centers",
+     "url": "https://www.naemt.org/education/medical-education/amls",
+     "calendar": "https://www.naemt.org/education/CourseDirectory",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "AR",
+    "BE",
+    "BR",
+    "CH",
+    "DK",
+    "FR",
+    "HN",
+    "IT",
+    "JP",
+    "KR",
+    "MX",
+    "PL",
+    "SE",
+    "US"
+   ],
+   "typicalLength": "2 days (hybrid: online modules + in-person day; refresher: 1 day)",
+   "variants": {
+    "full": "Provider course",
+    "hybrid": "Hybrid Provider (online modules, then in-person skills)",
+    "refresher": "Refresher"
+   },
+   "notes": "NAEMT's assessment-based course on medical emergencies (EMS practitioners, nurses, physician assistants, physicians). Dates, city and training center from each course's NAEMT directory page; only courses open to the public are listed; instructor courses are not included.",
+   "lastVerified": "2026-11-30",
+   "fromSource": "courses14"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "atls-acs",
+   "name": "Advanced Trauma Life Support (ATLS), American College of Surgeons programme (outside the UK)",
+   "certifyingBody": "American College of Surgeons Committee on Trauma",
+   "providers": [
+    {
+     "name": "RCSI (ATLS Ireland)",
+     "url": "https://www.rcsi.com/online/find-a-course/cpd/a/d/advanced-trauma-life-support-provider-04-dublin",
+     "verified": true
+    },
+    {
+     "name": "South Dakota Department of Health (SD Trauma Education)",
+     "url": "https://doh.sd.gov/healthcare-professionals/ems-trauma/trauma-system/trauma-education-symposiums/",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "IE",
+    "US"
+   ],
+   "typicalLength": "2 days",
+   "formatEvidence": {
+    "sourceUrl": "https://www.rcsi.com/online/find-a-course/cpd/a/d/advanced-trauma-life-support-provider-04-dublin",
+    "quote": "You will receive the ATLS Provider course manual and access to the ATLS learning platform where 13 one-hour modules must be completed prior to being allowed attend the two-day face-to-face course.",
+    "lastVerified": "2026-11-30"
+   },
+   "relatedCourses": [
+    "atls",
+    "emst"
+   ],
+   "notes": "The ACS ATLS provider course as run by national chapters and course sites outside the UK (UK courses are under \"atls\", run by RCS England / RCSEd). RCSI says applicants must practise in Ireland and be registered with the Medical Council of Ireland.",
+   "lastVerified": "2026-11-30",
+   "fromSource": "courses14"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "aha-acls",
+   "name": "Advanced Cardiovascular Life Support (ACLS), American Heart Association",
+   "certifyingBody": "American Heart Association",
+   "providers": [
+    {
+     "name": "AHA training centres (Hospital Authority Hong Kong AETC; University of Toledo)",
+     "url": "https://hkec.ha.org.hk/rtskh/AETC/course/aha",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "HK",
+    "US"
+   ],
+   "typicalLength": "1–2 days (renewal: 1 day or less)",
+   "variants": {
+    "full": "ACLS Provider",
+    "renewal": "ACLS Renewal (current ACLS card needed)"
+   },
+   "relatedCourses": [
+    "als2",
+    "rcuk-als",
+    "erc-als",
+    "nz-acls"
+   ],
+   "notes": "AHA instructor-led ACLS classes listed with dates by the training centre. HeartCode skills-check-only slots are not included.",
+   "lastVerified": "2026-11-30",
+   "fromSource": "courses14"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "aha-pals",
+   "name": "Pediatric Advanced Life Support (PALS), American Heart Association (training-centre classes)",
+   "certifyingBody": "American Heart Association",
+   "providers": [
+    {
+     "name": "AHA training centres (Hospital Authority Hong Kong AETC; University of Toledo)",
+     "url": "https://hkec.ha.org.hk/rtskh/AETC/course/aha",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "HK",
+    "US"
+   ],
+   "typicalLength": "1–2 days (renewal: 1 day or less)",
+   "variants": {
+    "full": "PALS Provider",
+    "renewal": "PALS Renewal (current PALS card needed)"
+   },
+   "relatedCourses": [
+    "pals",
+    "apls",
+    "rcuk-epals",
+    "erc-epals"
+   ],
+   "notes": "AHA instructor-led PALS classes listed with dates by the training centre (HK, US). The core \"pals\" entry (AU/NZ, AHA site blocked) is kept separate and unverified.",
+   "lastVerified": "2026-11-30",
+   "fromSource": "courses14"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "famus",
+   "name": "FAMUS: Focused Acute Medicine Ultrasound (SAM-approved courses)",
+   "certifyingBody": "Society for Acute Medicine (SAM)",
+   "providers": [
+    {
+     "name": "Society for Acute Medicine; courses run by approved course centres",
+     "url": "https://www.acutemedicine.org.uk/famus/courses/",
+     "calendar": "https://www.acutemedicine.org.uk/famus/courses/",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "GB",
+    "IE"
+   ],
+   "typicalLength": "1–3 days",
+   "notes": "Point-of-care ultrasound courses approved for the FAMUS accreditation pathway (SAM says attendance at a FAMUS-approved course is strongly recommended). Some runs are combined with FUSIC or RCEM POCUS; the variant is the course name on the listing.",
+   "lastVerified": "2026-11-30",
+   "fromSource": "courses14"
   },
   {
    "id": "emugs-pocus-fundamentals-egls",
