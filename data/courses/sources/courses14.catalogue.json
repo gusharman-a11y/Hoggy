@@ -121,9 +121,17 @@
      "name": "South Dakota Department of Health (SD Trauma Education)",
      "url": "https://doh.sd.gov/healthcare-professionals/ems-trauma/trauma-system/trauma-education-symposiums/",
      "verified": true
+    },
+    {
+     "name": "AUC - Akademie der Unfallchirurgie (ATLS Germany)",
+     "url": "https://kurse.auc-online.de/",
+     "calendar": "https://kurse.auc-online.de/terminuebersicht.html",
+     "verified": true
     }
    ],
    "countries": [
+    "AT",
+    "DE",
     "IE",
     "US"
    ],
@@ -137,7 +145,7 @@
     "atls",
     "emst"
    ],
-   "notes": "The ACS ATLS provider course as run by national chapters and course sites outside the UK (UK courses are under \"atls\", run by RCS England / RCSEd). RCSI says applicants must practise in Ireland and be registered with the Medical Council of Ireland.",
+   "notes": "The ACS ATLS provider course as run by national chapters and course sites outside the UK (UK courses are under \"atls\", run by RCS England / RCSEd). RCSI says applicants must practise in Ireland and be registered with the Medical Council of Ireland. AUC (ATLS Germany) describes its provider course as \"Schockraummanagement für Ärzte aller Fachrichtungen\" (for doctors of all specialties).",
    "lastVerified": "2026-11-30"
   },
   {

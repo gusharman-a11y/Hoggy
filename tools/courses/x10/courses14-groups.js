@@ -15,7 +15,8 @@
      South Dakota Department of Health trauma education page (2027 ATLS courses).
      Hospital Authority Hong Kong A&E Training Centre AHA course page (ACLS, ACLS renewal, PALS).
      University of Toledo life support training course listing (ACLS, PALS).
-     Society for Acute Medicine FAMUS course listing and its course pages. */
+     Society for Acute Medicine FAMUS course listing and its course pages.
+     Added in courses wave 15: the AUC - Akademie der Unfallchirurgie course overview (ATLS provider courses in Germany and Austria). */
 const fs = require('node:fs'), path = require('node:path');
 const MON = { jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6, jul: 7, aug: 8, sep: 9, oct: 10, nov: 11, dec: 12 };
 const iso = (y, m, d) => `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
@@ -145,12 +146,36 @@ module.exports = ({ lines, has, html, warn }) => {
           quote: `2027 ATLS Courses | ${L[i]} | Providers: $875.00`, sourceKind: 'South Dakota Department of Health trauma education page (2027 ATLS courses)' });
       }
     }
+    /* courses wave 15: AUC - Akademie der Unfallchirurgie (ATLS Germany / Austria) course overview, "Providerkurs ATLS®" blocks:
+       title | subtitle | places | "09. - 10.01.2027" | city | fee; venue from the "Ort:" lines that follow */
+    const AUC = 'https://kurse.auc-online.de/terminuebersicht.html';
+    if (has(AUC)) {
+      const L = lines(AUC);
+      for (let i = 0; i < L.length; i++) {
+        const dm = L[i].match(/^(\d\d)\. - (\d\d)\.(\d\d)\.(20\d\d)$/); if (!dm) continue;
+        let j = i - 1; const placesLine = /frei|Platz|Plätze|ausgebucht|Warteliste/i.test(L[j]) ? L[j--] : null;
+        if (!/^Providerkurs ATLS® - Advanced Trauma Life Support$/.test(L[j - 1])) continue;
+        const city = L[i + 1], price = (L[i + 2] || '').match(/^([\d.]+),- EUR$/);
+        const start = iso(dm[4], dm[3], dm[1]), end = iso(dm[4], dm[3], dm[2]);
+        const k = L.indexOf('Ort:', i), stop = L.indexOf('Weitere Informationen', i);
+        let venue = null;
+        if (k > 0 && (stop < 0 || k < stop)) { const V = []; for (let q = k + 1; q < k + 6 && !/:$/.test(L[q]) && !/^(Deutschland|Österreich|Weitere Informationen)$/.test(L[q]); q++) V.push(L[q].replace(/,\s*$/, '')); venue = V.join(', ') || null; }
+        const cc = /Salzburg|Wien|Graz|Innsbruck|Linz|Klagenfurt/.test(city) ? 'AT' : 'DE';
+        atlsUsed.push(cc);
+        sess({ id: slug('atls-acs', cc, city, start, 'auc'), courseId: 'atls-acs', provider: 'AUC - Akademie der Unfallchirurgie (ATLS Germany)', city, region: cc, country: cc,
+          venue, ...(venue ? {} : { venueNote: 'the overview names the city, not the venue' }), start, end,
+          priceFrom: price ? +price[1].replace(/\./g, '') : null, currency: 'EUR', priceNote: price ? `course fee on the overview: ${L[i + 2]} (VAT-free)` : undefined,
+          seatsStatus: placesLine && /frei/.test(placesLine) ? 'open' : placesLine && /ausgebucht/i.test(placesLine) ? 'full' : null, ...(placesLine ? { availabilityText: placesLine } : {}),
+          src: AUC, quote: `${L[j - 1]} | ${L[j]} | ${L[i]} | ${city}`, sourceKind: 'AUC course overview (Terminübersicht: course, places, dates, city, fee, venue)' });
+      }
+    }
     if (atlsUsed.length) course({ id: 'atls-acs', name: 'Advanced Trauma Life Support (ATLS), American College of Surgeons programme (outside the UK)', certifyingBody: 'American College of Surgeons Committee on Trauma',
       providers: [{ name: 'RCSI (ATLS Ireland)', url: 'https://www.rcsi.com/online/find-a-course/cpd/a/d/advanced-trauma-life-support-provider-04-dublin', verified: true },
-        { name: 'South Dakota Department of Health (SD Trauma Education)', url: SDU, verified: true }],
+        { name: 'South Dakota Department of Health (SD Trauma Education)', url: SDU, verified: true },
+        ...(atlsUsed.some(c => c === 'DE' || c === 'AT') ? [{ name: 'AUC - Akademie der Unfallchirurgie (ATLS Germany)', url: 'https://kurse.auc-online.de/', calendar: AUC, verified: true }] : [])],
       countries: [...new Set(atlsUsed)].sort(), typicalLength: '2 days',
       formatEvidence: { sourceUrl: 'https://www.rcsi.com/online/find-a-course/cpd/a/d/advanced-trauma-life-support-provider-04-dublin', quote: 'You will receive the ATLS Provider course manual and access to the ATLS learning platform where 13 one-hour modules must be completed prior to being allowed attend the two-day face-to-face course.' },
-      relatedCourses: ['atls', 'emst'], notes: 'The ACS ATLS provider course as run by national chapters and course sites outside the UK (UK courses are under "atls", run by RCS England / RCSEd). RCSI says applicants must practise in Ireland and be registered with the Medical Council of Ireland.' });
+      relatedCourses: ['atls', 'emst'], notes: 'The ACS ATLS provider course as run by national chapters and course sites outside the UK (UK courses are under "atls", run by RCS England / RCSEd). RCSI says applicants must practise in Ireland and be registered with the Medical Council of Ireland. AUC (ATLS Germany) describes its provider course as "Schockraummanagement für Ärzte aller Fachrichtungen" (for doctors of all specialties).' });
   }
 
   /* ================= Hospital Authority Hong Kong, A&E Training Centre (AHA courses) ================= */

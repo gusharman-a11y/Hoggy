@@ -39,3 +39,17 @@ test('a redirect to another host is refused when that host\'s robots.txt disallo
   const c = makeClient({ gapMs: 0, fetchImpl });
   await require('node:assert').rejects(() => c.get('https://a.example/x'), e => e.code === 'robots');
 });
+
+test('wave 15: the body is decoded by its declared charset (Shift-JIS from the header or a meta tag); UTF-8 stays as it was', async () => {
+  const sjis = Buffer.from([0x93, 0xfa, 0x96, 0x7b]); /* 日本 in Shift-JIS */
+  const fetchImpl = async u => {
+    if (u.endsWith('/robots.txt')) return new Response('');
+    if (u.endsWith('/hdr')) return new Response(sjis, { headers: { 'content-type': 'text/html; charset=Shift_JIS' } });
+    if (u.endsWith('/meta')) return new Response(Buffer.concat([Buffer.from('<meta http-equiv="Content-Type" content="text/html; charset=x-sjis">'), sjis]), { headers: { 'content-type': 'text/html' } });
+    return new Response('Größe 日本', { headers: { 'content-type': 'text/html; charset=utf-8' } });
+  };
+  const c = makeClient({ gapMs: 0, fetchImpl });
+  assert.equal(await c.get('https://j.example/hdr'), '日本');
+  assert.ok((await c.get('https://j.example/meta')).endsWith('日本'));
+  assert.equal(await c.get('https://j.example/utf8'), 'Größe 日本');
+});
