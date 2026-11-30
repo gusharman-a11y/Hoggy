@@ -1,0 +1,58 @@
+[
+ {
+  "id": "jsnm-tokyo-2027-expected",
+  "set": {
+   "name": "67th Annual Meeting of the Japanese Society of Nuclear Medicine 2027",
+   "blurb": "Annual scientific meeting of the Japanese Society of Nuclear Medicine at Omiya Sonic City in Saitama."
+  },
+  "note": "global-14 2026-11-30: name and blurb after the dates were confirmed"
+ },
+ {
+  "id": "congreso-colombiano-de-ortopedia-y-traumatologia-2027",
+  "set": {
+   "name": "72° Congreso Nacional SCCOT 2027",
+   "blurb": "72nd national congress of the Colombian Society of Orthopaedic Surgery and Traumatology in Cartagena."
+  },
+  "note": "global-14 2026-11-30: name and blurb after the dates were confirmed"
+ },
+ {
+  "id": "sba-cba-anestesiologia-2027",
+  "set": {
+   "name": "72º Congresso Brasileiro de Anestesiologia (CBA) 2027",
+   "blurb": "72nd Brazilian Congress of Anaesthesiology of the Brazilian Society of Anaesthesiology at the Centro Sul convention centre in Florianópolis."
+  },
+  "note": "global-14 2026-11-30: name and blurb after the dates were confirmed"
+ },
+ {
+  "id": "congreso-colombiano-de-anestesiologia-y-reanimacion-2027",
+  "set": {
+   "name": "XXXVII Congreso Colombiano de Anestesiología y Reanimación 2027",
+   "blurb": "37th Colombian congress of anaesthesiology and resuscitation of S.C.A.R.E. at the Valle del Pacífico events centre in Cali."
+  },
+  "note": "global-14 2026-11-30: name and blurb after the dates were confirmed"
+ },
+ {
+  "id": "congreso-chileno-de-psiquiatria-y-neurologia-sonepsyn-2027",
+  "set": {
+   "name": "LXXXII Congreso SONEPSYN 2027",
+   "blurb": "82nd congress of the Society of Neurology, Psychiatry and Neurosurgery of Chile in Pucón."
+  },
+  "note": "global-14 2026-11-30: name and blurb after the dates were confirmed"
+ },
+ {
+  "id": "congreso-colombiano-de-reumatologia-2027",
+  "set": {
+   "name": "XXI Congreso Colombiano de Reumatología 2027",
+   "blurb": "21st Colombian congress of rheumatology, with the 12th paediatric rheumatology congress, of Asoreuma in Santa Marta."
+  },
+  "note": "global-14 2026-11-30: name and blurb after the dates were confirmed"
+ },
+ {
+  "id": "bapen-annual-conference-2027",
+  "set": {
+   "name": "BAPEN Annual Conference 2027",
+   "blurb": "Annual conference of the British Association for Parenteral and Enteral Nutrition at the ICC Belfast."
+  },
+  "note": "global-14 2026-11-30: name and blurb after the dates were confirmed"
+ }
+]
