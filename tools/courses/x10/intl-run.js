@@ -1,6 +1,6 @@
 'use strict';
 /* x10 "intl" desk: UK & international course sessions.
-   node tools/courses/x10/intl-run.js [--today YYYY-MM-DD] [--out data/courses/sources/intl.sessions.json] [--from DIR] [--save DIR] [--only rcuk,erc,rcseng,rcsed]
+   node tools/courses/x10/intl-run.js [--today YYYY-MM-DD] [--out data/courses/sources/intl.sessions.json] [--from DIR] [--save DIR] [--only rcuk,erc,rcseng,rcsed,centres]
      --from DIR  build from DIR/<source>.out.json saved by an earlier --save run (no network)
      --save DIR  keep each source's raw parser output as DIR/<source>.out.json
    Sources (all the course owner's own pages, read politely: generic UA, robots.txt, >=3 s per host, https only):
@@ -8,6 +8,8 @@
      erc    cosy.erc.edu public course calendar (search form, list view)   (tools/courses/x10/intl-erc.js)
      rcseng www.rcseng.ac.uk course list JSON + course pages                (tools/courses/x10/intl-rcseng.js)
      rcsed  services.rcsed.ac.uk course listing + course pages              (tools/courses/x10/intl-rcsed.js)
+     centres  course centres' own date lists for intl-owned types: RUH Bath, RCPSG, Cambridge PGMC (tools/courses/x10/intl-centres.js);
+            a centre row is dropped when the RCUK / RCS England / RCSEd rows already hold that course, variant, start and town
    Post-processing: RCSEd titles -> course ids (unlisted titles dropped), finished / >3 years ahead / >14-day rows dropped,
    ids made unique, sorted by start. Writes { generated, note, sessions } in the same shape as data/courses/sessions.json. */
 const fs = require('node:fs'), path = require('node:path');
@@ -16,7 +18,7 @@ const arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? proces
 const today = arg('--today', new Date().toISOString().slice(0, 10));
 const out = path.resolve(ROOT, arg('--out', 'data/courses/sources/intl.sessions.json'));
 const from = arg('--from'), save = arg('--save');
-const only = new Set((arg('--only', 'rcuk,erc,rcseng,rcsed')).split(','));
+const only = new Set((arg('--only', 'rcuk,erc,rcseng,rcsed,centres')).split(','));
 const log = m => process.stderr.write(m + '\n');
 
 /* RCSEd course titles -> catalogue ids. Titles not listed (conferences/symposia, dental, leadership, trainer development,
@@ -70,14 +72,21 @@ async function main() {
     if (only.has('erc')) res.erc = await require('./intl-erc').fetchAll({ today, log });
     if (only.has('rcseng')) res.rcseng = await require('./intl-rcseng').fetchAll(makeClient({ log }), { today, log });
     if (only.has('rcsed')) res.rcsed = await require('./intl-rcsed').fetchAll(makeClient({ log }), { today, log });
+    if (only.has('centres')) res.centres = await require('./intl-centres').fetchAll(makeClient({ log }), { today, log });
     if (save) { fs.mkdirSync(save, { recursive: true }); for (const k in res) fs.writeFileSync(path.join(save, k + '.out.json'), JSON.stringify(res[k], null, 1)); }
-  } else for (const k of only) res[k] = load(k);
+  } else for (const k of only) if (fs.existsSync(path.join(from, k + '.out.json'))) res[k] = load(k);
 
   let all = [];
   for (const k of Object.keys(res)) {
     let s = res[k].sessions || [];
     if (k === 'rcsed') { const p = postRcsed(s); s = p.kept; report.rcsedDropped = p.dropped; }
+    if (k === 'centres') continue;
     report[k] = s.length; all.push(...s);
+  }
+  /* centre rows last: the course owner's own list wins on the same course, variant, start and town */
+  if (res.centres) {
+    const d = require('./intl-centres').dropHeld(res.centres.sessions || [], all);
+    report.centres = d.kept.length; report.centresHeldByOwner = d.dropped.length; all.push(...d.kept);
   }
   const max = String(+today.slice(0, 4) + 3) + today.slice(4);
   const drop = { finished: 0, tooFarAhead: 0, tooLong: 0 };
@@ -103,7 +112,7 @@ async function main() {
   all.sort((a, b) => a.start.localeCompare(b.start) || a.courseId.localeCompare(b.courseId) || a.id.localeCompare(b.id));
   const doc = {
     generated: today,
-    note: 'x10 intl desk. Only sessions read from the course owner\'s own page/feed on lastVerified (RCUK course pages, ERC CoSy calendar, RCS England, RCSEd). endInferred=true: the source printed only a start date; end = start + (course length stated on the same course page - 1), see endNote. Prices are in the source currency (GBP, EUR, CHF, ...). Organiser personal contact details are not copied.',
+    note: 'x10 intl desk. Only sessions read from the course owner\'s own page/feed on lastVerified (RCUK course pages, ERC CoSy calendar, RCS England, RCSEd, and course centres\' own date lists for these course types: RUH Bath, RCPSG, Cambridge PGMC). endInferred=true: the source printed only a start date; end = start + (course length stated on the same course page - 1), see endNote. Prices are in the source currency (GBP, EUR, CHF, ...). Organiser personal contact details are not copied.',
     sessions: all
   };
   fs.mkdirSync(path.dirname(out), { recursive: true });

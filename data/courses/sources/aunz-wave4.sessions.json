@@ -1,6 +1,6 @@
 {
  "generated": "2026-11-25",
- "note": "Data wave 4 (25 Nov 2026): sessions read on the provider's own course or booking page on lastVerified; each datesQuote was checked against the saved page text. Wave 5 (25 Nov 2026): BASIC at Campbelltown added from the hospital's own events page; the 7 Health NZ Hawke's Bay sessions were removed because www.healthnz.govt.nz/robots.txt disallows all agents except named search engines (the page was reached through a redirect from hawkesbay.health.nz).",
+ "note": "Data wave 4 (25 Nov 2026): sessions read on the provider's own course or booking page on lastVerified; each datesQuote was checked against the saved page text. Wave 5 (25 Nov 2026): BASIC at Campbelltown added from the hospital's own events page; the 7 Health NZ Hawke's Bay sessions were removed because www.healthnz.govt.nz/robots.txt disallows all agents except named search engines (the page was reached through a redirect from hawkesbay.health.nz). Courses wave 14 (30 Nov 2026): three more BASIC runs from the same CUHK registration list (Hong Kong, Changi Singapore, Calvary Mater Newcastle October 2027), which courses wave 13 read but could not add because this source owns basic-icu.",
  "sessions": [
   {
    "id": "basic-icu-wa-bunbury-2027-02-18-bunbury",
@@ -260,6 +260,70 @@
    "datesConfirmed": true,
    "sourceKind": "Campbelltown Hospital's own events page (SWSLHD), course runner's own listing",
    "note": "added in data wave 5 (25 Nov 2026)"
+  },
+  {
+   "id": "basic-icu-hk-hong-kong-2026-12-15-cuhk",
+   "courseId": "basic-icu",
+   "variant": "full",
+   "provider": "BASIC collaboration, Hong Kong (CUHK)",
+   "city": "Hong Kong",
+   "region": "HK",
+   "country": "HK",
+   "start": "2026-12-15",
+   "end": "2026-12-16",
+   "venue": null,
+   "priceFrom": null,
+   "currency": null,
+   "seatsStatus": "open",
+   "bookingUrl": "https://www.aic.cuhk.edu.hk/basic/registration.php",
+   "sourceUrl": "https://www.aic.cuhk.edu.hk/basic/registration.php",
+   "datesQuote": "Hong Kong, Provider course (2 days), 15/12/2026 - 16/12/2026",
+   "lastVerified": "2026-11-30",
+   "datesConfirmed": true,
+   "sourceKind": "BASIC course collaboration registration page (CUHK), course runner listed with dates",
+   "venueNote": "the list names Hong Kong, not the venue"
+  },
+  {
+   "id": "basic-icu-sg-singapore-2027-02-18-changi",
+   "courseId": "basic-icu",
+   "variant": "full",
+   "provider": "Changi Simulation Institute, Changi General Hospital",
+   "city": "Singapore",
+   "region": "SG",
+   "country": "SG",
+   "start": "2027-02-18",
+   "end": "2027-02-19",
+   "venue": "Changi Simulation Institute, Changi General Hospital",
+   "priceFrom": null,
+   "currency": null,
+   "seatsStatus": "open",
+   "bookingUrl": "https://www.aic.cuhk.edu.hk/basic/registration.php",
+   "sourceUrl": "https://www.aic.cuhk.edu.hk/basic/registration.php",
+   "datesQuote": "Changi Simulation Institute, Changi General Hospital, 18/02/2027 - 19/02/2027",
+   "lastVerified": "2026-11-30",
+   "datesConfirmed": true,
+   "sourceKind": "BASIC course collaboration registration page (CUHK), course runner listed with dates"
+  },
+  {
+   "id": "basic-icu-nsw-newcastle-2027-10-14-calvary-mater",
+   "courseId": "basic-icu",
+   "variant": "full",
+   "provider": "Calvary Mater Newcastle",
+   "city": "Newcastle",
+   "region": "NSW",
+   "country": "AU",
+   "start": "2027-10-14",
+   "end": "2027-10-15",
+   "venue": "Calvary Mater Newcastle",
+   "priceFrom": null,
+   "currency": null,
+   "seatsStatus": "open",
+   "bookingUrl": "https://www.aic.cuhk.edu.hk/basic/registration.php",
+   "sourceUrl": "https://www.aic.cuhk.edu.hk/basic/registration.php",
+   "datesQuote": "Newcastle ,Calvary Mater Newcastle, NSW , 14/10/2027 - 15/10/2027",
+   "lastVerified": "2026-11-30",
+   "datesConfirmed": true,
+   "sourceKind": "BASIC course collaboration registration page (CUHK), course runner listed with dates"
   }
  ]
 }

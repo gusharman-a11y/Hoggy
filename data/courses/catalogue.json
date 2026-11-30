@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-29",
+ "generated": "2026-11-30",
  "note": "Facts only from provider/course-owner pages read on lastVerified, each with sourceUrl + quote. null = not published or not readable this run. cpdHours 0 = check provider.",
  "courses": [
   {
@@ -6042,7 +6042,9 @@
     }
    ],
    "countries": [
-    "AU"
+    "AU",
+    "HK",
+    "SG"
    ],
    "format": "Two-day course on the essentials of intensive care for junior doctors: lectures, skill stations (airway, mechanical ventilation, shock, trauma) and tutorials.",
    "formatEvidence": {
