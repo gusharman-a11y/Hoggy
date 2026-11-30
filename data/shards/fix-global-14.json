@@ -54,5 +54,37 @@
    "blurb": "Annual conference of the British Association for Parenteral and Enteral Nutrition at the ICC Belfast."
   },
   "note": "global-14 2026-11-30: name and blurb after the dates were confirmed"
+ },
+ {
+  "id": "nacct-annual-meeting-2027",
+  "set": {
+   "name": "NACCT 2027 (North American Congress of Clinical Toxicology)",
+   "blurb": "Annual North American Congress of Clinical Toxicology of the American Academy of Clinical Toxicology in Charlotte, North Carolina."
+  },
+  "note": "global-14 2026-11-30: name and blurb after the dates were confirmed"
+ },
+ {
+  "id": "divi-kongress-2027",
+  "set": {
+   "name": "DIVI27: 27. Kongress der DIVI 2027",
+   "blurb": "27th congress of the German Interdisciplinary Association for Intensive and Emergency Medicine at the Congress Center Hamburg."
+  },
+  "note": "global-14 2026-11-30: name and blurb after the dates were confirmed"
+ },
+ {
+  "id": "sfar-congres-2027",
+  "set": {
+   "name": "SFAR Le Congrès 2027",
+   "blurb": "Annual congress of the French Society of Anaesthesia and Intensive Care Medicine at the Palais des Congrès in Paris."
+  },
+  "note": "global-14 2026-11-30: name and blurb after the dates were confirmed"
+ },
+ {
+  "id": "aedv-congreso-2027",
+  "set": {
+   "name": "54 Congreso Nacional de Dermatología y Venereología (AEDV) 2027",
+   "blurb": "54th national congress of the Spanish Academy of Dermatology and Venereology at the Seville congress and exhibition centre."
+  },
+  "note": "global-14 2026-11-30: name and blurb after the dates were confirmed"
  }
 ]
