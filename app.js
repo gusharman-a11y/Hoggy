@@ -69,7 +69,7 @@ const OWNER = 'hoggy.owner';
 const getOwner = () => { try { return localStorage.getItem(OWNER) || ''; } catch (e) { return ''; } };
 const setOwner = v => { try { v ? localStorage.setItem(OWNER, String(v)) : localStorage.removeItem(OWNER); } catch (e) { } };
 let S = (() => { try { const v = JSON.parse(localStorage.getItem(KEY)); if (v && v.profile) { const d = defaults(); return { ...d, ...v, profile: { ...d.profile, ...v.profile, caps: { ...d.profile.caps, ...(v.profile.caps || {}) } } }; } } catch (e) {} return defaults(); })();
-const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { toast('Storage full. Export your data'); } scheduleSync(); };
+const save = () => { ensureTags(); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { toast('Storage full. Export your data'); } scheduleSync(); };
 /* IndexedDB for receipt files */
 const DB = { db: null,
   open() { return this.db || (this.db = new Promise((res, rej) => { const r = indexedDB.open('hoggy-files', 1); r.onupgradeneeded = () => r.result.createObjectStore('f'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); })); },
@@ -102,7 +102,11 @@ const safeUrl = u => { try { const x = new URL(u); return x.protocol === 'https:
 
 /* ---------- reviews: per conference series (every edition), from the Hoggy server ---------- */
 const DIM_LABELS = [['content', 'Content & speakers'], ['networking', 'Networking'], ['venue', 'Venue & organisation'], ['value', 'Value for money'], ['cpd', 'CPD worth']];
-const NET = { online: false, user: null, rev: 0, ratings: {}, reviews: {}, mine: [], busy: false, top: {}, cov: {} };
+const NET = { online: false, user: null, rev: 0, ratings: {}, reviews: {}, mine: [], busy: false, top: {}, cov: {}, mail: { live: false } };
+/* The forwarding address: only when the server says inbound mail works (/api/me mail.live, HOGGY_MAIL_LIVE). Every page reads
+   it through fwdAddr(), so nothing shows an address that may reach nobody (itinerary spec 5.10 row 1). */
+const mailLive = () => !!(NET.mail && NET.mail.live);
+const fwdAddr = () => mailLive() && NET.user ? NET.user.inbox || '' : '';
 const SKEYS = new WeakMap(); /* computed once per conference object */
 const skey = c => { let k = SKEYS.get(c); if (!k) { k = window.HoggySeries ? window.HoggySeries.seriesKey(c) : c.id; SKEYS.set(c, k); } return k; };
 const editionsOf = key => CONFS.filter(c => skey(c) === key).sort((a, b) => a.start.localeCompare(b.start));
@@ -310,6 +314,19 @@ function card(c, trip, size = 'card') {
    lib/experiences.js matches places and dates; lib/trip.js holds the plan and the split; data/experiences/experiences.json
    loads after the first paint (about 290 KB) and everything here renders without it until it arrives. */
 const HT = window.HoggyTrip, HX = window.HoggyExperiences;
+/* every trip carries a tag (lib/trip.js tripTag: "csanz27"), unique among this user's trips; trips made before tags existed,
+   or two devices' trips merged with the same tag, get one here. true when anything changed. */
+function ensureTags() {
+  const T = window.HoggyTrip; if (!T || !T.tripTag) return false;
+  const seen = new Set(); let n = 0;
+  for (const t of S.trips) {
+    if (T.validTag(t.tag) && !seen.has(t.tag)) { seen.add(t.tag); continue; }
+    const c = ofTrip(t); if (!c) continue; /* its conference or course is not loaded yet: tagged on a later save */
+    const taken = new Set([...seen, ...S.trips.filter(x => x !== t && T.validTag(x.tag)).map(x => x.tag)]);
+    t.tag = T.tripTag(c, taken); seen.add(t.tag); n++;
+  }
+  return n > 0;
+}
 const EXP = { list: null, loading: null, cache: new Map() };
 function loadExp() {
   if (EXP.list) return Promise.resolve(EXP.list);
@@ -506,7 +523,7 @@ const VIEWS = {
     const steps = [
       ['search', 'Find', 'Confirmed and estimated dates, labelled.'],
       ['plane', 'Plan', 'Flights and hotels, prefilled.'],
-      ['receipt', 'Snap receipts', 'Photo, PDF or forwarded email.'],
+      ['receipt', 'Snap receipts', mailLive() ? 'Photo, PDF or forwarded email.' : 'Photo or PDF.'],
       ['claim', 'Claim', 'A claim-ready pack. CPD logged.']];
     const how = `<section class="how" id="how" tabindex="-1" aria-labelledby="howH"><div class="section"><h2 id="howH">How it works</h2></div>
       <ol class="steps">${steps.map(([ic, t, d], i) => `<li class="step"><span class="step-n" aria-hidden="true">0${i + 1}</span>${vis[i]}<h3>${t}</h3><p>${d}</p></li>`).join('')}</ol></section>`;
@@ -572,14 +589,14 @@ const VIEWS = {
       `<p class="note">You book with Google Flights and Booking.com.</p>`;
   },
   receipts() {
-    const rs = S.receipts.slice().sort((a, b) => (b.created || 0) - (a.created || 0)), addr = NET.user ? NET.user.inbox : '';
+    const rs = S.receipts.slice().sort((a, b) => (b.created || 0) - (a.created || 0)), addr = fwdAddr();
     return `<div class="page-head"><div><h1>Receipts</h1></div><div class="row head-acts">${snapBtn('', true)}<button class="btn" data-act="addreceipt">${icon('plus')} Add receipt</button></div></div>${walletNav('receipts')}
     <div class="cols"><div>
       <div class="drop" id="drop"><p style="color:var(--text);font-weight:700;font-size:17px">Drop receipts here</p><p style="margin-top:4px">PDF, JPG or PNG</p><p style="margin-top:14px"><button class="btn" data-act="addreceipt">Choose files</button></p></div>
       <div class="panel"><h2>${rs.length} receipt${rs.length === 1 ? '' : 's'}</h2>${rs.length ? `<div class="list">${rs.map(r => { const iss = receiptIssues(r), bad = iss.filter(i => i.lvl === 'bad').length, trip = S.trips.find(t => t.id === r.tripId);
         const tf = taxHtml(r, 2);
         return `<div class="li rc"><div class="thumb" data-file="${esc(r.fileKey || '')}">${icon('file')}</div><div class="grow"><div class="t">${esc(r.vendor || 'Unnamed')}</div><div class="s">${esc(r.category)} · ${esc(r.date ? fmtD(r.date) : 'no date')}${trip ? ' · ' + esc(ofTrip(trip).name) : ''}</div>${iss.slice(0, 2).map(i => `<div class="check ${i.lvl}">${i.lvl === 'bad' ? '✕' : '!'} ${esc(i.t)}</div>`).join('')}</div><div class="rc-amt" style="text-align:right"><div class="amt">${money(r.amount, r.currency)}</div><span class="status ${esc(r.status)}">${esc(r.status === 'captured' ? (bad ? 'Needs info' : 'Ready') : r.status)}</span></div>${r.fileKey ? `<button class="icon-btn" data-act="openfile" data-id="${esc(r.id)}" aria-label="Download receipt file" title="Download receipt file">${icon('file')}</button>` : ''}<button class="icon-btn" data-act="editreceipt" data-id="${esc(r.id)}" aria-label="Edit receipt">${icon('gear')}</button>${tf ? `<div class="li-flags">${tf}</div>` : ''}</div>`; }).join('')}</div>` : `<div class="empty"><h2>No receipts yet</h2><p style="margin-top:16px"><button class="btn primary" data-act="addreceipt">Add receipt</button></p></div>`}</div></div>
-    <div><div class="panel"><h2>Forwarding address</h2>${addr ? `<div class="copybox"><span style="flex:1">${esc(addr)}</span><button class="icon-btn" data-act="copy" data-v="${esc(addr)}" aria-label="Copy address">${icon('copy')}</button></div><p class="note">Forward booking emails here.</p><p style="margin-top:10px"><button class="btn sm" data-act="checkinbox">Check inbox</button></p>` : `<p style="color:var(--muted)">${NET.online ? 'Sign in to get one.' : (NET.trouble ? 'Can\u2019t connect. Add receipts as files.' : 'Needs an account.')}</p>${NET.online ? '<p style="margin-top:10px"><button class="btn sm primary" data-act="signin">Sign in</button></p>' : ''}`}</div></div></div>`;
+    <div>${!mailLive() ? '<div class="panel"><h2>Email import</h2><p style="color:var(--muted)">Coming soon</p></div>' : `<div class="panel"><h2>Forwarding address</h2>${addr ? `<div class="copybox"><span style="flex:1">${esc(addr)}</span><button class="icon-btn" data-act="copy" data-v="${esc(addr)}" aria-label="Copy address">${icon('copy')}</button></div><p class="note">Forward booking emails here.</p><p style="margin-top:10px"><button class="btn sm" data-act="checkinbox">Check inbox</button></p>` : `<p style="color:var(--muted)">${NET.online ? 'Sign in to get one.' : (NET.trouble ? 'Can\u2019t connect. Add receipts as files.' : 'Needs an account.')}</p>${NET.online ? '<p style="margin-top:10px"><button class="btn sm primary" data-act="signin">Sign in</button></p>' : ''}`}</div>`}</div></div>`;
   },
   claims() {
     const ts = S.trips.filter(t => S.receipts.some(r => r.tripId === t.id));
@@ -1719,8 +1736,9 @@ async function boot0() {
   await loadConferences();
   const me = await api('/api/me');
   if (me.error) { NET.online = false; if (me.status >= 500) noteTrouble(true); renderAcct(); syncFiles(); bgRender(); return; }
-  NET.online = true; NET.user = me.user; noteTrouble(false); await Promise.all([loadRatings(), loadTop('')]);
+  NET.online = true; NET.user = me.user; NET.mail = me.mail || { live: false }; noteTrouble(false); await Promise.all([loadRatings(), loadTop('')]);
   if (NET.user) { await pullState(); await pullInbox(); await loadMine(); await loadHosp(); }
+  if (ensureTags()) save();
   if (!NET.timer) NET.timer = setInterval(() => { if (NET.user) { pullInbox(); refreshHosp(); } }, 60000);
   syncFiles();
   NET.booted = true; openReviewLink();

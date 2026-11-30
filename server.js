@@ -35,6 +35,9 @@ const PORT = +process.env.PORT || 8123;
 const HOST = process.env.HOST || '127.0.0.1';
 const DATA = process.env.HOGGY_DATA || (ON_VERCEL ? '/tmp/hoggy-data' : path.join(__dirname, 'data-store'));
 const MAIL_DOMAIN = process.env.HOGGY_MAIL_DOMAIN || 'receipts.hoggy.app';
+/* The forwarding address is shown in the app only when HOGGY_MAIL_LIVE=1, which is set once a test email has made the round
+   trip (decision D5). Until then the app says "Email import: coming soon" (itinerary spec 5.10 row 1). */
+const MAIL_LIVE = process.env.HOGGY_MAIL_LIVE === '1';
 const LOOPBACK = !ON_VERCEL && ['127.0.0.1', 'localhost', '::1'].includes(HOST);
 const SECURE = process.env.HOGGY_INSECURE_COOKIES !== '1' && !LOOPBACK;
 const TRUST_PROXY = ON_VERCEL || process.env.HOGGY_TRUST_PROXY === '1';
@@ -458,7 +461,7 @@ async function api(req, res, url) {
 
   let mm0;
   const u = await userOf(req);
-  if (p === '/api/me' && m === 'GET') return json(res, 200, { user: u ? pub(u) : null });
+  if (p === '/api/me' && m === 'GET') return json(res, 200, { user: u ? pub(u) : null, mail: { live: MAIL_LIVE } });
   if (!u) return err(res, 401, 'sign in required');
 
   if (p.startsWith('/api/admin/')) {
@@ -902,6 +905,6 @@ whenReady().catch(e => console.error('startup failed (will retry on the next req
 const server = http.createServer(handler);
 if (require.main === module) server.listen(PORT, HOST, () => {
   console.log(`Hoggy running at http://${HOST}:${PORT} (${PG ? `postgres, schema ${db.schema}` : 'sqlite ' + path.join(DATA, 'hoggy.db')})`);
-  console.log(`Inbound email webhook: POST /api/inbound/email with header X-Hoggy-Secret (${process.env.HOGGY_INBOUND_SECRET ? 'HOGGY_INBOUND_SECRET' : PG ? 'meta.inbound_secret in the database' : 'see ' + secretFile}); mail domain ${MAIL_DOMAIN}`);
+  console.log(`Inbound email webhook: POST /api/inbound/email with header X-Hoggy-Secret (${process.env.HOGGY_INBOUND_SECRET ? 'HOGGY_INBOUND_SECRET' : PG ? 'meta.inbound_secret in the database' : 'see ' + secretFile}); mail domain ${MAIL_DOMAIN}${MAIL_LIVE ? '' : ' (address hidden in the app: HOGGY_MAIL_LIVE is not 1)'}`);
 });
 module.exports = { handler, server, ready: whenReady, db };
