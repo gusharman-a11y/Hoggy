@@ -7,6 +7,8 @@
      ruh     ruh.nhs.uk ALS_course.asp "Course dates, costs and availability" table (Royal United Hospitals Bath): e-ALS, NLS, ATLS
      rcpsg   rcpsg.ac.uk/education listing (title, blurb, date, venue, "Find out more"), 10 pages sorted soonest: BSS, CCrISP
      cpgmc   cam-pgmc.ac.uk/courses listing (status, title, date, venue, price), 6 pages: BSS, CCrISP
+     rcsi    RCSI "find a course" CPD pages (one page per run, "Next start date"), listed in www.rcsi.com/online/sitemap.xml: BSS, CCrISP
+             (courses wave 14; RCSI's ATLS pages are read by courses14-groups.js under atls-acs, since intl's atls id is the UK course)
    Only rows with a date the page states are kept. intl-run.js drops a centre row when the RCUK, RCS England or RCSEd list
    already holds the same course, variant, start and town (the course owner's row wins). Rows for course types another
    source owns (APLS is a core id; courses13 keeps it) and Cambridge's ALS dates (RCUK lists Addenbrooke's ALS itself) are not
@@ -108,11 +110,45 @@ function parseCpgmc(html, { today, pageUrl }) {
   return { sessions, skipped };
 }
 
+/* RCSI course page: title "Basic Surgical Skills (Dublin)", price "€750", "Next start date" then "25/26 February 2027" */
+const RCSI_SITEMAP = 'https://www.rcsi.com/online/sitemap.xml';
+const RCSI_P = 'RCSI University of Medicine and Health Sciences (Royal College of Surgeons in Ireland)';
+const RCSI_T = [[/\/basic-surgical-skills-[^/]+$/, 'bss'], [/\/care-of-the-critically-ill-surgical-patient-[^/]+$/, 'ccrisp']];
+function rcsiDates(d) {
+  const s = String(d).replace(/[–—]/g, '-').replace(/\s*([/-])\s*/g, '$1').trim();
+  let m;
+  if ((m = s.match(/^(\d{1,2})[/-](\d{1,2}) ([A-Za-z]+) (20\d\d)$/)) && mon(m[3])) return [iso(m[4], mon(m[3]), m[1]), iso(m[4], mon(m[3]), m[2])];
+  if ((m = s.match(/^(\d{1,2}) ([A-Za-z]+) (20\d\d)$/)) && mon(m[2])) { const x = iso(m[3], mon(m[2]), m[1]); return [x, x]; }
+  return null;
+}
+function parseRcsi(html, { today, pageUrl }) {
+  const L = linesOf(html), sessions = [], skipped = [];
+  const i = L.indexOf('Next start date'), title = (String(html).match(/<title>([^<]*?)\s*-\s*RCSI/) || [])[1] || '';
+  if (i < 0 || !title) return { sessions, skipped: [{ reason: 'no start date line', pageUrl }], title };
+  const d = L[i + 1], r = rcsiDates(d);
+  if (!r || !r.every(okDate) || r[1] < r[0]) return { sessions, skipped: [{ reason: 'no exact date', date: d, pageUrl }], title };
+  const t = RCSI_T.find(([re]) => re.test(pageUrl));
+  const city = (title.match(/\(([^)]+)\)\s*$/) || title.match(/\)\s+([A-Z][a-z]+)$/) || [])[1];
+  const where = L.find(x => /course takes place at /.test(x)), venue = where ? where.replace(/^.*course takes place at\s+(the\s+)?/, '').replace(/\s*\.$/, '').trim() : null;
+  const fee = L.slice(0, i).map(x => x.match(/^€([\d,]+)$/)).find(Boolean);
+  if (!t || !city || r[1] < today) return { sessions, skipped: t && city ? [] : [{ reason: 'not mapped', title, pageUrl }], title, dates: r, city, venue, dateLine: d };
+  sessions.push(base({
+    id: slug(t[1], city, r[0], 'rcsi'), courseId: t[1], provider: RCSI_P, city: city === 'Tallaght' ? 'Dublin' : city, region: 'IE', country: 'IE',
+    venue: venue || null, ...(venue ? {} : { venueNote: 'the page names the city, not the venue' }), start: r[0], end: r[1],
+    priceFrom: fee ? +fee[1].replace(/,/g, '') : null, currency: fee ? 'EUR' : null, ...(fee ? { priceNote: `course fee on the page ("${fee[0]}")` } : {}),
+    bookingUrl: pageUrl, sourceUrl: pageUrl, datesQuote: `${title} | Next start date | ${d}`, sourceKind: 'RCSI course page ("Next start date")'
+  }, today));
+  return { sessions, skipped, title, dates: r, city, venue, dateLine: d };
+}
+const rcsiPages = xml => [...new Set((String(xml).match(/<loc>[^<]+<\/loc>/g) || []).map(x => x.slice(5, -6)))].filter(u => RCSI_T.some(([re]) => re.test(u)));
+
 const PAGES = [[RUH_URL, parseRuh], ...RCPSG_PAGES.map(u => [u, parseRcpsg]), ...CPGMC_PAGES.map(u => [u, parseCpgmc])];
 
 async function fetchAll(client, { today, log = () => {} } = {}) {
   const sessions = [], skipped = [], blocked = [], seen = new Set();
-  for (const [u, parse] of PAGES) {
+  let pages = PAGES;
+  try { pages = PAGES.concat(rcsiPages(await client.get(RCSI_SITEMAP)).map(u => [u, parseRcsi])); } catch (e) { blocked.push({ url: RCSI_SITEMAP, error: e.message }); }
+  for (const [u, parse] of pages) {
     let html;
     try { html = await client.get(u); } catch (e) { blocked.push({ url: u, error: e.message }); log(`centres ${u}: ${e.message}`); continue; }
     const r = parse(html, { today, pageUrl: u });
@@ -131,4 +167,4 @@ function dropHeld(centreRows, ownerRows) {
   return { kept, dropped };
 }
 
-module.exports = { parseRuh, parseRcpsg, parseCpgmc, fetchAll, dropHeld, PAGES };
+module.exports = { parseRuh, parseRcpsg, parseCpgmc, parseRcsi, rcsiDates, rcsiPages, fetchAll, dropHeld, PAGES };

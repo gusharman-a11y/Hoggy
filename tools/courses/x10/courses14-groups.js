@@ -1,0 +1,245 @@
+'use strict';
+/* Courses wave 14 (30 Nov 2026): the hand-read rows for tools/courses/x10/courses14-build.js.
+   ({ lines, pageText, has, html, today, warn }) => { courses, sessions }
+   Same rules as courses wave 13: every date is read from the course owner's or the course centre's own page (never an
+   aggregator); the build drops any row whose quote is not on its cached page; fees only where the page states them; CPD is
+   "check provider"; online-only events, exam preparation, instructor courses, skills-check-only slots and courses that are not
+   open to the public (NAEMT "Open to the public: No", "Private, by invitation only") are left out; a session another source
+   already holds (same course, start and city) is not repeated, and course ids another source owns are not used.
+   Pages:
+     NAEMT course directory detail pages (www.naemt.org/education/CourseDirectory?mode=Details&coursenumber=...): PHTLS and AMLS,
+       open to the public only. The course numbers (tools/courses/x10/courses14-naemt.txt) come from paging the directory with
+       tools/courses/x10/courses14-naemt-list.js; each row is built from its own detail page. Coordinator names, phones and e-mails are
+       not copied; the provider is the NAEMT training center named on the page.
+     RCSI ATLS pages (one page per run, "Next start date"), from www.rcsi.com/online/sitemap.xml.
+     South Dakota Department of Health trauma education page (2027 ATLS courses).
+     Hospital Authority Hong Kong A&E Training Centre AHA course page (ACLS, ACLS renewal, PALS).
+     University of Toledo life support training course listing (ACLS, PALS).
+     Society for Acute Medicine FAMUS course listing and its course pages. */
+const fs = require('node:fs'), path = require('node:path');
+const MON = { jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6, jul: 7, aug: 8, sep: 9, oct: 10, nov: 11, dec: 12 };
+const iso = (y, m, d) => `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+const mon = s => MON[String(s).slice(0, 3).toLowerCase()];
+const slug = (...p) => p.filter(Boolean).join('-').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 90).replace(/-+$/, '');
+const okDate = d => typeof d === 'string' && /^\d{4}-\d\d-\d\d$/.test(d) && new Date(d + 'T00:00:00Z').toISOString().slice(0, 10) === d;
+const title = s => String(s).toLowerCase().replace(/(^|[\s'-])([a-z])/g, (m, a, b) => a + b.toUpperCase());
+
+/* NAEMT country names -> ISO; US state codes stay as region */
+const NAEMT_CC = { USA: 'US', 'UNITED KINGDOM': 'GB', SPAIN: 'ES', MEXICO: 'MX', BELGIUM: 'BE', ARGENTINA: 'AR', 'SAUDI ARABIA': 'SA', BOLIVIA: 'BO', PERU: 'PE', CHILE: 'CL', DENMARK: 'DK', 'UNITED ARAB EMIRATES': 'AE', 'TRINIDAD AND TOBAGO': 'TT', 'TRINIDAD & TOBAGO': 'TT', GREECE: 'GR', PORTUGAL: 'PT', INDIA: 'IN', JAPAN: 'JP', MOLDOVA: 'MD', AUSTRALIA: 'AU', CANADA: 'CA', 'EL SALVADOR': 'SV', POLAND: 'PL', SWITZERLAND: 'CH', KENYA: 'KE', 'KOREA, SOUTH': 'KR', ITALY: 'IT', FRANCE: 'FR', COLOMBIA: 'CO', ECUADOR: 'EC', GERMANY: 'DE', NETHERLANDS: 'NL', IRELAND: 'IE', ISRAEL: 'IL', 'COSTA RICA': 'CR', 'DOMINICAN REPUBLIC': 'DO', GUATEMALA: 'GT', HONDURAS: 'HN', PANAMA: 'PA', PARAGUAY: 'PY', URUGUAY: 'UY', VENEZUELA: 'VE', BRAZIL: 'BR', NORWAY: 'NO', SWEDEN: 'SE', AUSTRIA: 'AT', 'SOUTH AFRICA': 'ZA', SINGAPORE: 'SG', MALAYSIA: 'MY', PHILIPPINES: 'PH', THAILAND: 'TH', TAIWAN: 'TW', 'HONG KONG': 'HK', CHINA: 'CN', QATAR: 'QA', KUWAIT: 'KW', OMAN: 'OM', BAHRAIN: 'BH', JORDAN: 'JO', LEBANON: 'LB', EGYPT: 'EG', TURKEY: 'TR', ROMANIA: 'RO', SERBIA: 'RS', SLOVENIA: 'SI', SLOVAKIA: 'SK', 'CZECH REPUBLIC': 'CZ', LITHUANIA: 'LT', LATVIA: 'LV', ESTONIA: 'EE', CYPRUS: 'CY', MALTA: 'MT', LUXEMBOURG: 'LU', ICELAND: 'IS', FINLAND: 'FI', NIGERIA: 'NG', GHANA: 'GH', INDONESIA: 'ID', MONGOLIA: 'MN', ARMENIA: 'AM', GEORGIA: 'GE', KAZAKHSTAN: 'KZ', UKRAINE: 'UA', 'NEW ZEALAND': 'NZ' };
+
+module.exports = ({ lines, has, html, warn }) => {
+  const courses = [], sessions = [];
+  const ROOT = path.join(__dirname, '..', '..', '..');
+  const held = new Set();
+  for (const s of JSON.parse(fs.readFileSync(path.join(ROOT, 'data/courses/sessions.json'), 'utf8')).sessions) {
+    if (s.fromSource === 'courses14') continue;
+    held.add([s.courseId, s.start, String(s.city).toLowerCase()].join('|'));
+  }
+  const SD = path.join(ROOT, 'data/courses/sources'), owned = new Set();
+  for (const f of fs.readdirSync(SD)) if (/\.catalogue\.json$/.test(f) && f !== 'courses14.catalogue.json')
+    for (const c of JSON.parse(fs.readFileSync(path.join(SD, f), 'utf8')).courses || []) owned.add(c.id);
+  const ids = new Set();
+  const sess = (o) => {
+    if (owned.has(o.courseId)) { warn(`course owned by another source, left out: ${o.courseId} ${o.start} ${o.city}`); return; }
+    if (!okDate(o.start) || !okDate(o.end || o.start) || (o.end || o.start) < o.start) { warn(`${o.id}: bad dates ${o.start} ${o.end}`); return; }
+    if (held.has([o.courseId, o.start, String(o.city).toLowerCase()].join('|'))) { warn(`held already: ${o.courseId} ${o.start} ${o.city}`); return; }
+    let id = o.id, n = 2; while (ids.has(id)) id = `${o.id}-${n++}`; ids.add(id);
+    sessions.push({
+      id, courseId: o.courseId, variant: o.variant || 'full', provider: o.provider, city: o.city, region: o.region, country: o.country,
+      venue: o.venue || null, ...(o.venueNote ? { venueNote: o.venueNote } : {}), start: o.start, end: o.end || o.start, endInferred: !!o.endInferred,
+      ...(o.endNote ? { endNote: o.endNote } : {}),
+      priceFrom: o.priceFrom || null, currency: o.priceFrom ? o.currency : null, ...(o.priceFrom && o.priceNote ? { priceNote: o.priceNote } : {}),
+      seatsStatus: o.seatsStatus || null, ...(o.availabilityText ? { availabilityText: o.availabilityText } : {}),
+      bookingUrl: o.bookingUrl || o.src, ...(o.bookingUrlNote ? { bookingUrlNote: o.bookingUrlNote } : {}), sourceUrl: o.src, datesQuote: o.quote, sourceKind: o.sourceKind,
+      ...(o.sourceRef ? { sourceRef: o.sourceRef } : {}), ...(o.sessionNote ? { sessionNote: o.sessionNote } : {})
+    });
+  };
+  const course = (o) => courses.push({ cpdHours: 0, verified: true, cpdNote: 'check provider', ...o });
+  const need = u => { if (!has(u)) { warn('not cached ' + u); return false; } return true; };
+
+  /* ================= NAEMT course directory: PHTLS and AMLS detail pages ================= */
+  {
+    const D = 'https://www.naemt.org/education/CourseDirectory';
+    const urls = fs.readFileSync(path.join(__dirname, 'courses14-naemt.txt'), 'utf8').split('\n').map(s => s.trim()).filter(s => s && !s.startsWith('#'))
+      .map(n => `${D}?mode=Details&coursenumber=${n}`);
+    const TYPES = { /* NAEMT program + course type -> course id, variant */
+      'PHTLS|10th Edition Provider': ['phtls', 'full'], 'PHTLS|10th Edition Hybrid Provider': ['phtls', 'hybrid'], 'PHTLS|10th Edition Refresher': ['phtls', 'refresher'],
+      'AMLS|4th Edition Provider': ['amls', 'full'], 'AMLS|3rd Edition Provider': ['amls', 'full'], 'AMLS|4th Edition Hybrid Provider': ['amls', 'hybrid'], 'AMLS|4th Edition Refresher': ['amls', 'refresher']
+    };
+    const used = new Set();
+    for (const u of urls) {
+      if (!need(u)) continue;
+      const L = lines(u), v = k => { const i = L.indexOf(k), x = i >= 0 ? L[i + 1] : null; return x && !/:$/.test(x) && !/^(N\/A|NPA|\.|-)$/i.test(x) ? x : null; };
+      const pub = v('Open to the public:'), prog = v('Program Type:'), type = v('Course Type:'), num = v('Course Number:');
+      const sd = v('Start Date:'), ed = v('End Date:'), tc = v('Training Center Name:'), fac = v('Facility Name:'), addr = v('Facility Address:');
+      const city = v('Facility City:'), state = v('Facility State:'), ctry = v('Facility Country:');
+      if (pub !== 'Yes') { warn(`naemt ${num}: not open to the public`); continue; }
+      const t = TYPES[`${prog}|${type}`]; if (!t) { warn(`naemt ${num}: type not kept: ${prog} ${type}`); continue; }
+      const dm = s => { const m = String(s).match(/^(\d\d)-(\d\d)-(20\d\d)$/); return m ? iso(m[3], m[1], m[2]) : null; };
+      const start = dm(sd), end = dm(ed), cc = NAEMT_CC[String(ctry).toUpperCase()];
+      if (!start || !end) { warn(`naemt ${num}: dates not read ${sd} ${ed}`); continue; }
+      if (!cc) { warn(`naemt ${num}: country not mapped ${ctry}`); continue; }
+      if (!city || !tc) { warn(`naemt ${num}: no city or training center`); continue; }
+      if ((Date.parse(end) - Date.parse(start)) / 864e5 > 14) { warn(`naemt ${num}: spans more than 14 days`); continue; }
+      const cityT = /[a-z]/.test(city) && /[A-Z]/.test(city) ? city.trim() : title(city.trim());
+      const region = cc === 'US' || cc === 'CA' || cc === 'AU' ? (state || cc) : cc;
+      const venue = [...new Set([fac, addr, cityT, state && state !== city ? state : null].filter(x => x && !/^[.,\s]*$/.test(x)).map(x => x.replace(/[,\s]+$/, '')))].join(', ');
+      used.add(t[0]);
+      sess({
+        id: slug(t[0], t[1] === 'full' ? null : t[1], cc, cityT, start, 'naemt'), courseId: t[0], variant: t[1], provider: tc, city: cityT, region, country: cc,
+        venue, start, end, seatsStatus: 'open', src: u, bookingUrl: u, bookingUrlNote: 'NAEMT sign-up form on the same page goes to the course coordinator',
+        quote: `${prog} | ${type} | Course Number: | ${num} | Start Date: | ${sd} | End Date: | ${ed} | Facility City: | ${city}`,
+        sourceKind: 'NAEMT course directory, course details page (training center, facility, dates)', sourceRef: 'naemt:' + num,
+        ...((Date.parse(end) - Date.parse(start)) / 864e5 > 3 ? { sessionNote: `NAEMT gives a start and an end date ${(Date.parse(end) - Date.parse(start)) / 864e5} days apart; the class may meet on some of these days only${t[1] === 'hybrid' ? ' (hybrid: online modules first)' : ''}` }
+          : t[1] === 'hybrid' ? { sessionNote: 'hybrid course: online modules first, then the in-person skills days on these dates' } : {})
+      });
+    }
+    if (used.has('phtls')) course({ id: 'phtls', name: 'Prehospital Trauma Life Support (PHTLS), NAEMT', certifyingBody: 'National Association of Emergency Medical Technicians (NAEMT)',
+      providers: [{ name: 'NAEMT; delivered by NAEMT-authorised training centers', url: 'https://www.naemt.org/education/trauma-education/phtls', calendar: D, verified: true }],
+      countries: [...new Set(sessions.filter(s => s.courseId === 'phtls').map(s => s.country))].sort(), typicalLength: '2 days (hybrid: online modules + in-person days; refresher: 1 day)',
+      variants: { full: '10th Edition Provider (two days in person)', hybrid: '10th Edition Hybrid Provider (online modules, then in-person skills)', refresher: '10th Edition Refresher' },
+      relatedCourses: ['atls', 'atls-acs', 'erc-etc'],
+      notes: 'NAEMT\'s prehospital trauma course for EMS practitioners, nurses, physician assistants and physicians. Dates, city and training center from each course\'s NAEMT directory page; only courses marked "Open to the public: Yes" are listed. First-responder and instructor courses are not included.' });
+    if (used.has('amls')) course({ id: 'amls', name: 'Advanced Medical Life Support (AMLS), NAEMT', certifyingBody: 'National Association of Emergency Medical Technicians (NAEMT)',
+      providers: [{ name: 'NAEMT; delivered by NAEMT-authorised training centers', url: 'https://www.naemt.org/education/medical-education/amls', calendar: D, verified: true }],
+      countries: [...new Set(sessions.filter(s => s.courseId === 'amls').map(s => s.country))].sort(), typicalLength: '2 days (hybrid: online modules + in-person day; refresher: 1 day)',
+      variants: { full: 'Provider course', hybrid: 'Hybrid Provider (online modules, then in-person skills)', refresher: 'Refresher' },
+      notes: 'NAEMT\'s assessment-based course on medical emergencies (EMS practitioners, nurses, physician assistants, physicians). Dates, city and training center from each course\'s NAEMT directory page; only courses open to the public are listed; instructor courses are not included.' });
+  }
+
+  /* ================= ATLS outside the UK (American College of Surgeons programme) ================= */
+  const atlsUsed = [];
+  {
+    /* RCSI (ATLS Ireland): one page per run; city from the title, or from the venue line when the title and venue disagree */
+    const S = 'https://www.rcsi.com/online/sitemap.xml';
+    const urls = has(S) ? [...new Set((html(S).match(/<loc>[^<]+<\/loc>/g) || []).map(x => x.slice(5, -6)))].filter(u => /advanced-trauma-life-support-provider-/.test(u)) : [];
+    const { rcsiDates } = require('./intl-centres');
+    for (const u of urls) {
+      if (!need(u)) continue;
+      const L = lines(u), i = L.indexOf('Next start date'); if (i < 0) continue;
+      const d = L[i + 1], r = rcsiDates(d); if (!r) { warn(`rcsi atls: no exact date "${d}" ${u}`); continue; }
+      const t = (html(u).match(/<title>([^<]*?)\s*-\s*RCSI/) || [])[1] || '';
+      const where = L.find(x => /course takes place at /.test(x)) || '';
+      const venue = where ? where.replace(/^.*course takes place at\s+(the\s+)?/, '').replace(/\s*\.$/, '').trim() : null;
+      const tcity = (t.match(/\)\s+([A-Z][a-z]+)$/) || [])[1];
+      const towns = ['Galway', 'Cork', 'Sligo', 'Limerick', 'Kilkenny', 'Drogheda', 'Dublin'];
+      const vcity = towns.find(x => venue && venue.includes(x));
+      const city = vcity || tcity; if (!city) { warn('rcsi atls: no city ' + u); continue; }
+      atlsUsed.push('IE');
+      sess({ id: slug('atls-acs', 'ie', city, r[0], 'rcsi'), courseId: 'atls-acs', provider: 'RCSI University of Medicine and Health Sciences (ATLS Ireland)', city, region: 'IE', country: 'IE',
+        venue, ...(vcity && tcity && vcity !== tcity ? { cityNote: `page title says ${tcity}; the venue line names ${vcity}` } : {}),
+        start: r[0], end: r[1], src: u, quote: `${t} | Next start date | ${d}${where ? ' | ' + where.slice(0, 90) : ''}`, sourceKind: 'RCSI course page ("Next start date")' });
+    }
+    /* South Dakota DOH: "February 23-24, 2027 – Sioux Falls" */
+    const SDU = 'https://doh.sd.gov/healthcare-professionals/ems-trauma/trauma-system/trauma-education-symposiums/';
+    if (need(SDU)) {
+      const L = lines(SDU), a = L.indexOf('2027 ATLS Courses');
+      for (let i = a + 1; a >= 0 && i < L.length && i < a + 20; i++) {
+        const m = L[i].replace(/[‐-―−]/g, '-').match(/^([A-Z][a-z]+) (\d{1,2})-(\d{1,2}), (20\d\d) ?- ?([A-Z][A-Za-z ]+?)(?:, SD)?( \| FULL)?$/); if (!m) continue;
+        if (/^FULL$/i.test(m[5].trim())) { warn('sd atls: no city on the line ' + L[i]); continue; }
+        const start = iso(m[4], mon(m[1]), m[2]), end = iso(m[4], mon(m[1]), m[3]), full = !!m[6] || L[i + 1] === 'FULL';
+        atlsUsed.push('US');
+        sess({ id: slug('atls-acs', 'us-sd', m[5], start), courseId: 'atls-acs', provider: 'South Dakota Department of Health, SD Trauma Education', city: m[5].trim(), region: 'SD', country: 'US',
+          venueNote: 'the page names the city, not the venue', start, end, seatsStatus: full ? 'full' : null, priceFrom: 875, currency: 'USD', priceNote: 'provider fee on the page ("Providers: $875.00"); audit $325',
+          src: SDU, bookingUrlNote: 'register by e-mail to SD Trauma Education (the page says registrations are e-mailed 12 weeks before each course)',
+          quote: `2027 ATLS Courses | ${L[i]} | Providers: $875.00`, sourceKind: 'South Dakota Department of Health trauma education page (2027 ATLS courses)' });
+      }
+    }
+    if (atlsUsed.length) course({ id: 'atls-acs', name: 'Advanced Trauma Life Support (ATLS), American College of Surgeons programme (outside the UK)', certifyingBody: 'American College of Surgeons Committee on Trauma',
+      providers: [{ name: 'RCSI (ATLS Ireland)', url: 'https://www.rcsi.com/online/find-a-course/cpd/a/d/advanced-trauma-life-support-provider-04-dublin', verified: true },
+        { name: 'South Dakota Department of Health (SD Trauma Education)', url: SDU, verified: true }],
+      countries: [...new Set(atlsUsed)].sort(), typicalLength: '2 days',
+      formatEvidence: { sourceUrl: 'https://www.rcsi.com/online/find-a-course/cpd/a/d/advanced-trauma-life-support-provider-04-dublin', quote: 'You will receive the ATLS Provider course manual and access to the ATLS learning platform where 13 one-hour modules must be completed prior to being allowed attend the two-day face-to-face course.' },
+      relatedCourses: ['atls', 'emst'], notes: 'The ACS ATLS provider course as run by national chapters and course sites outside the UK (UK courses are under "atls", run by RCS England / RCSEd). RCSI says applicants must practise in Ireland and be registered with the Medical Council of Ireland.' });
+  }
+
+  /* ================= Hospital Authority Hong Kong, A&E Training Centre (AHA courses) ================= */
+  {
+    const u = 'https://hkec.ha.org.hk/rtskh/AETC/course/aha', P = 'Accident & Emergency Training Centre, Hospital Authority Hong Kong (AETC)';
+    const BLOCKS = [['ACLS Provider course (2 Days)', 'aha-acls', 'full'], ['PALS Provider course (2 Days)', 'aha-pals', 'full'], ['ACLS Renewal course (1 Day)', 'aha-acls', 'renewal']];
+    if (need(u)) {
+      const L = lines(u);
+      for (const [hdr, cid, variant] of BLOCKS) {
+        const a = L.indexOf(hdr); if (a < 0) continue;
+        for (let i = a + 1; i < L.length - 2; i++) {
+          if (/^(Pediatric Advanced Life Support|AHA Advanced Stroke|Advanced Cardiovascular Life Support Renewal|ABOUT US)/.test(L[i])) break;
+          const s = L[i].replace(/&\s*(\d)/g, '& $1');
+          let m, start, end;
+          if ((m = s.match(/^(\d{1,2}) & (\d{1,2}) ([A-Za-z]{3}) (20\d\d)\b/))) { start = iso(m[4], mon(m[3]), m[1]); end = iso(m[4], mon(m[3]), m[2]); }
+          else if ((m = s.match(/^(\d{1,2}) ([A-Za-z]{3}) & (\d{1,2}) ([A-Za-z]{3}) (20\d\d)\b/))) { start = iso(m[5], mon(m[2]), m[1]); end = iso(m[5], mon(m[4]), m[3]); }
+          else if ((m = s.match(/^(\d{1,2}) ([A-Za-z]{3}) (20\d\d) [A-Z]{3}\b/))) { start = end = iso(m[3], mon(m[2]), m[1]); }
+          else continue;
+          const st = L[i + 2], seats = /Full/i.test(st) ? 'full' : /Closed/i.test(st) ? 'closed' : /Open|Left/i.test(st) ? 'open' : null;
+          sess({ id: slug(cid, variant === 'full' ? null : variant, 'hong-kong', start, 'aetc'), courseId: cid, variant, provider: P, city: 'Hong Kong', region: 'HK', country: 'HK',
+            venue: "3/F Tang Shiu Kin Hospital Community Ambulatory Care Centre, 282 Queen's Road East, Wan Chai, Hong Kong", start, end, seatsStatus: seats, availabilityText: st,
+            ...(end !== start && (Date.parse(end) - Date.parse(start)) / 864e5 > 1 ? { sessionNote: `two course days, not consecutive: "${L[i]}"` } : {}),
+            src: u, quote: `${hdr} | ${L[i]} | ${L[i + 1]} | ${st}`, sourceKind: 'Hospital Authority A&E Training Centre AHA course page (dates, time, enrolment status)' });
+        }
+      }
+    }
+  }
+
+  /* ================= University of Toledo life support training: course listing ================= */
+  {
+    const u = 'https://www.utoledo.edu/lifesupport/';
+    const T = { 'ACLS Full Provider': ['aha-acls', 'full'], 'ACLS Renewal Course': ['aha-acls', 'renewal'], 'PALS Full Provider': ['aha-pals', 'full'], 'PALS Renewal': ['aha-pals', 'renewal'] };
+    if (need(u)) {
+      const L = lines(u), a = L.indexOf('Course Listing');
+      for (let i = a + 1; a >= 0 && i < L.length - 3; i++) {
+        const t = T[L[i]]; if (!t) continue;
+        const m = L[i + 1].match(/^(\d\d)\/(\d\d)\/(\d\d)$/); if (!m) continue;
+        const start = iso('20' + m[3], m[1], m[2]), op = L[i + 3];
+        sess({ id: slug(t[0], t[1] === 'full' ? null : t[1], 'toledo', start, 'utoledo'), courseId: t[0], variant: t[1], provider: 'University of Toledo, Life Support Training (Health Science Campus)',
+          city: 'Toledo', region: 'OH', country: 'US', venue: 'Health Science Campus, University of Toledo', venueNote: 'the listing names the Health Science Campus; the city is in the page footer',
+          start, end: start, seatsStatus: /^Closed$/i.test(op) ? 'closed' : /^\d+$/.test(op) ? (+op > 0 ? 'open' : 'full') : null, ...(/^\d+$/.test(op) ? { availabilityText: `Openings: ${op}` } : {}),
+          src: u, quote: `${L[i]} | ${L[i + 1]} | ${L[i + 2]} | Toledo, OH 43606-3390`, sourceKind: 'University of Toledo life support training course listing' });
+      }
+    }
+  }
+  if (sessions.some(s => s.courseId === 'aha-acls')) course({ id: 'aha-acls', name: 'Advanced Cardiovascular Life Support (ACLS), American Heart Association', certifyingBody: 'American Heart Association',
+    providers: [{ name: 'AHA training centres (Hospital Authority Hong Kong AETC; University of Toledo)', url: 'https://hkec.ha.org.hk/rtskh/AETC/course/aha', verified: true }],
+    countries: [...new Set(sessions.filter(s => s.courseId === 'aha-acls').map(s => s.country))].sort(), typicalLength: '1–2 days (renewal: 1 day or less)',
+    variants: { full: 'ACLS Provider', renewal: 'ACLS Renewal (current ACLS card needed)' }, relatedCourses: ['als2', 'rcuk-als', 'erc-als', 'nz-acls'],
+    notes: 'AHA instructor-led ACLS classes listed with dates by the training centre. HeartCode skills-check-only slots are not included.' });
+
+  if (sessions.some(s => s.courseId === 'aha-pals')) course({ id: 'aha-pals', name: 'Pediatric Advanced Life Support (PALS), American Heart Association (training-centre classes)', certifyingBody: 'American Heart Association',
+    providers: [{ name: 'AHA training centres (Hospital Authority Hong Kong AETC; University of Toledo)', url: 'https://hkec.ha.org.hk/rtskh/AETC/course/aha', verified: true }],
+    countries: [...new Set(sessions.filter(s => s.courseId === 'aha-pals').map(s => s.country))].sort(), typicalLength: '1–2 days (renewal: 1 day or less)',
+    variants: { full: 'PALS Provider', renewal: 'PALS Renewal (current PALS card needed)' }, relatedCourses: ['pals', 'apls', 'rcuk-epals', 'erc-epals'],
+    notes: 'AHA instructor-led PALS classes listed with dates by the training centre (HK, US). The core "pals" entry (AU/NZ, AHA site blocked) is kept separate and unverified.' });
+
+  /* ================= Society for Acute Medicine: FAMUS courses (listing + course pages) ================= */
+  {
+    const LU = 'https://www.acutemedicine.org.uk/famus/courses/';
+    if (need(LU)) {
+      const L = lines(LU), a = L.findIndex(x => /^\d+ courses found$/.test(x));
+      const links = [...html(LU).slice(html(LU).indexOf('courses found')).matchAll(/href="([^"]+)"[^>]*>\s*Course details/g)].map(m => m[1]);
+      let k = 0;
+      for (let i = a + 1; a >= 0 && i < L.length - 6; i++) {
+        if (!/^Course details/.test(L[i])) continue;
+        /* block: day | Mon | year | kind | title | place | [price] [price] | Course details */
+        let j = i - 1; const price = []; while (/^£/.test(L[j])) price.unshift(L[j--]);
+        const place = L[j], name = L[j - 1], kind = L[j - 2], yr = L[j - 3], mo = L[j - 4], day = L[j - 5];
+        const link = links[k++];
+        const dm = String(day).replace(/[–—]/g, '-').match(/^(\d{1,2})(?:-(\d{1,2}))?$/);
+        if (!dm || !mon(mo) || !/^20\d\d$/.test(yr)) { warn('famus: block not read ' + [day, mo, yr, name].join(' ')); continue; }
+        if (/^Ireland$/.test(place)) { warn('famus: no city (Ireland) ' + name); continue; }
+        const start = iso(yr, mon(mo), dm[1]), end = iso(yr, mon(mo), dm[2] || dm[1]);
+        const D = link && has(link) ? lines(link) : [], venueLine = D.find(x => /^Venue: /.test(x)), costLine = D.find(x => /^Cost: /.test(x));
+        const city = place.replace(/ & online$/, '');
+        const IE = /Dublin/.test(place);
+        sess({ id: slug('famus', slug(name), city, start), courseId: 'famus', variant: slug(name), provider: 'FAMUS-approved course centre (listed by the Society for Acute Medicine)',
+          city, region: IE ? 'IE' : 'UK', country: IE ? 'IE' : 'GB', venue: venueLine ? venueLine.replace(/^Venue: /, '') : null, ...(venueLine ? {} : { venueNote: 'the listing names the place, not the venue' }),
+          start, end, priceFrom: price.length ? +price[0].replace(/[£,]/g, '') : null, currency: 'GBP', priceNote: price.length ? `listing price${price.length > 1 ? 's' : ''} ${price.join(' / ')}` : undefined,
+          ...(/online/.test(place) ? { sessionNote: 'listed as "' + place + '": part of the course is online' } : {}),
+          bookingUrl: link || LU, src: LU, quote: [day, mo, yr, kind, name, place].join(' | '), sourceKind: 'Society for Acute Medicine FAMUS course listing',
+          ...(costLine && !price.length ? { availabilityText: costLine } : {}) });
+      }
+    }
+    if (sessions.some(s => s.courseId === 'famus')) course({ id: 'famus', name: 'FAMUS: Focused Acute Medicine Ultrasound (SAM-approved courses)', certifyingBody: 'Society for Acute Medicine (SAM)',
+      providers: [{ name: 'Society for Acute Medicine; courses run by approved course centres', url: LU, calendar: LU, verified: true }], countries: ['GB', 'IE'], typicalLength: '1–3 days',
+      notes: 'Point-of-care ultrasound courses approved for the FAMUS accreditation pathway (SAM says attendance at a FAMUS-approved course is strongly recommended). Some runs are combined with FUSIC or RCEM POCUS; the variant is the course name on the listing.' });
+  }
+
+  return { courses, sessions };
+};
