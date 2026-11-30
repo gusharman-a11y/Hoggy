@@ -1,0 +1,29 @@
+[
+ {
+  "id": "dog-kongress-2027",
+  "verified": true,
+  "start": "2027-09-30",
+  "end": "2027-10-03",
+  "sourceUrl": "https://dog.org/veranstaltungen/dog-kongress/dog-2027-vom-30-september-bis-zum-3-oktober-2027",
+  "datesSourceUrl": "https://dog.org/veranstaltungen/dog-kongress/dog-2027-vom-30-september-bis-zum-3-oktober-2027",
+  "datesQuote": "Die DOG 2027 findet vom 30. September bis zum 3. Oktober 2027 im Estrel Berlin statt.",
+  "verifiedOn": "2026-11-30",
+  "note": "global-15 2026-11-30: organiser's page gives 2027-09-30 to 2027-10-03 in Berlin (was an estimate: 22/09)"
+ },
+ {
+  "id": "spmi-congresso-2027",
+  "verified": true,
+  "start": "2027-05-20",
+  "end": "2027-05-22",
+  "sourceUrl": "https://www.spmi.pt/congresso-nacional-de-medicina-interna-fecha-portas-e-abre-caminho-para-2027/",
+  "datesSourceUrl": "https://www.spmi.pt/congresso-nacional-de-medicina-interna-fecha-portas-e-abre-caminho-para-2027/",
+  "datesQuote": "o 33.º Congresso Nacional de Medicina Interna terá lugar entre 20 e 22 de maio de 2027, no Centro de Congressos de Lagoa",
+  "verifiedOn": "2026-11-30",
+  "city": "Lagoa",
+  "country": "Portugal",
+  "countryCode": "PT",
+  "lat": 37.1333,
+  "lng": -8.45,
+  "note": "global-15 2026-11-30: organiser's page gives 2027-05-20 to 2027-05-22 in Lagoa (was an estimate: 20/10, Vilamoura)"
+ }
+]

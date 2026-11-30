@@ -1,0 +1,18 @@
+[
+ {
+  "id": "dog-kongress-2027",
+  "set": {
+   "name": "DOG Kongress 2027",
+   "blurb": "Annual congress of the German Ophthalmological Society (DOG) at the Estrel in Berlin."
+  },
+  "note": "global-15 2026-11-30: name and blurb after the dates were confirmed"
+ },
+ {
+  "id": "spmi-congresso-2027",
+  "set": {
+   "name": "33.º Congresso Nacional de Medicina Interna 2027",
+   "blurb": "33rd national congress of the Portuguese Society of Internal Medicine (SPMI) at the Lagoa congress centre in the Algarve."
+  },
+  "note": "global-15 2026-11-30: name and blurb after the dates were confirmed"
+ }
+]
