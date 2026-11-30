@@ -9266,6 +9266,3652 @@
    "fromSource": "courses15"
   },
   {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "ao-trauma-basic-principles",
+   "name": "AO Trauma course: Basic Principles of Fracture Management",
+   "certifyingBody": "AO Foundation",
+   "providers": [
+    {
+     "name": "AO Trauma (AO Foundation) and its regional and national chapters",
+     "url": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+     "calendar": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "AE",
+    "BR",
+    "CA",
+    "CH",
+    "CL",
+    "DE",
+    "DK",
+    "EG",
+    "ES",
+    "FI",
+    "GB",
+    "IE",
+    "IQ",
+    "JO",
+    "KE",
+    "LV",
+    "NG",
+    "NL",
+    "PK",
+    "PT",
+    "QA",
+    "SA",
+    "SE",
+    "TR",
+    "UA",
+    "US",
+    "UY",
+    "ZA"
+   ],
+   "typicalLength": "1–5 days (see each session)",
+   "formatEvidence": {
+    "sourceUrl": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+    "quote": "AO Trauma provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
+    "lastVerified": "2026-11-30"
+   },
+   "relatedCourses": [],
+   "notes": "An AO Foundation (AO Trauma) course for orthopaedic trauma surgeons; AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Trauma's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
+   "lastVerified": "2026-11-30",
+   "fromSource": "courses17"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "ao-trauma-advanced-principles",
+   "name": "AO Trauma course: Advanced Principles of Fracture Management",
+   "certifyingBody": "AO Foundation",
+   "providers": [
+    {
+     "name": "AO Trauma (AO Foundation) and its regional and national chapters",
+     "url": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+     "calendar": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "AE",
+    "CH",
+    "CL",
+    "DE",
+    "EG",
+    "ES",
+    "GB",
+    "IT",
+    "JO",
+    "KW",
+    "LB",
+    "OM",
+    "RS",
+    "SA",
+    "SE",
+    "TN",
+    "TR",
+    "UA",
+    "US",
+    "UY"
+   ],
+   "typicalLength": "1–5 days (see each session)",
+   "formatEvidence": {
+    "sourceUrl": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+    "quote": "AO Trauma provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
+    "lastVerified": "2026-11-30"
+   },
+   "relatedCourses": [],
+   "notes": "An AO Foundation (AO Trauma) course for orthopaedic trauma surgeons; AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Trauma's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
+   "lastVerified": "2026-11-30",
+   "fromSource": "courses17"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "ao-trauma-managing-pediatric-fractures",
+   "name": "AO Trauma course: Managing Pediatric Fractures",
+   "certifyingBody": "AO Foundation",
+   "providers": [
+    {
+     "name": "AO Trauma (AO Foundation) and its regional and national chapters",
+     "url": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+     "calendar": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "CH",
+    "GB"
+   ],
+   "typicalLength": "1–5 days (see each session)",
+   "formatEvidence": {
+    "sourceUrl": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+    "quote": "AO Trauma provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
+    "lastVerified": "2026-11-30"
+   },
+   "relatedCourses": [],
+   "notes": "An AO Foundation (AO Trauma) course for orthopaedic trauma surgeons; AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Trauma's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
+   "lastVerified": "2026-11-30",
+   "fromSource": "courses17"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "ao-trauma-pelvic-and-acetabular-fracture-management",
+   "name": "AO Trauma course: Pelvic and Acetabular Fracture Management (with anatomical specimens)",
+   "certifyingBody": "AO Foundation",
+   "providers": [
+    {
+     "name": "AO Trauma (AO Foundation) and its regional and national chapters",
+     "url": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+     "calendar": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "CH",
+    "CZ",
+    "EG",
+    "US"
+   ],
+   "typicalLength": "1–5 days (see each session)",
+   "formatEvidence": {
+    "sourceUrl": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+    "quote": "AO Trauma provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
+    "lastVerified": "2026-11-30"
+   },
+   "relatedCourses": [],
+   "notes": "An AO Foundation (AO Trauma) course for orthopaedic trauma surgeons; AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Trauma's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
+   "lastVerified": "2026-11-30",
+   "fromSource": "courses17"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "ao-trauma-current-concepts-upper-extremity-i-shoulder-to-elbow",
+   "name": "AO Trauma course: Current Concepts—Upper Extremity I (Shoulder to Elbow) (with anatomical specimens)",
+   "certifyingBody": "AO Foundation",
+   "providers": [
+    {
+     "name": "AO Trauma (AO Foundation) and its regional and national chapters",
+     "url": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+     "calendar": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "CH"
+   ],
+   "typicalLength": "1–5 days (see each session)",
+   "formatEvidence": {
+    "sourceUrl": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+    "quote": "AO Trauma provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
+    "lastVerified": "2026-11-30"
+   },
+   "relatedCourses": [],
+   "notes": "An AO Foundation (AO Trauma) course for orthopaedic trauma surgeons; AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Trauma's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
+   "lastVerified": "2026-11-30",
+   "fromSource": "courses17"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "ao-trauma-german-masters-course-english-speaking",
+   "name": "AO Trauma course: German Masters Course (English speaking) (with anatomical specimens)",
+   "certifyingBody": "AO Foundation",
+   "providers": [
+    {
+     "name": "AO Trauma (AO Foundation) and its regional and national chapters",
+     "url": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+     "calendar": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "CH"
+   ],
+   "typicalLength": "1–5 days (see each session)",
+   "formatEvidence": {
+    "sourceUrl": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+    "quote": "AO Trauma provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
+    "lastVerified": "2026-11-30"
+   },
+   "relatedCourses": [],
+   "notes": "An AO Foundation (AO Trauma) course for orthopaedic trauma surgeons; AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Trauma's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
+   "lastVerified": "2026-11-30",
+   "fromSource": "courses17"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "ao-trauma-current-concepts-lower-extremity-ii-tibial-plateau-to-pilon",
+   "name": "AO Trauma course: Current Concepts—Lower Extremity II (Tibial Plateau to Pilon) (with anatomical specimens)",
+   "certifyingBody": "AO Foundation",
+   "providers": [
+    {
+     "name": "AO Trauma (AO Foundation) and its regional and national chapters",
+     "url": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+     "calendar": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "CH"
+   ],
+   "typicalLength": "1–5 days (see each session)",
+   "formatEvidence": {
+    "sourceUrl": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+    "quote": "AO Trauma provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
+    "lastVerified": "2026-11-30"
+   },
+   "relatedCourses": [],
+   "notes": "An AO Foundation (AO Trauma) course for orthopaedic trauma surgeons; AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Trauma's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
+   "lastVerified": "2026-11-30",
+   "fromSource": "courses17"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "ao-trauma-current-concepts-lower-extremity-i-femur",
+   "name": "AO Trauma course: Current Concepts—Lower Extremity I (Femur) (with anatomical specimens)",
+   "certifyingBody": "AO Foundation",
+   "providers": [
+    {
+     "name": "AO Trauma (AO Foundation) and its regional and national chapters",
+     "url": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+     "calendar": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "CH"
+   ],
+   "typicalLength": "1–5 days (see each session)",
+   "formatEvidence": {
+    "sourceUrl": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+    "quote": "AO Trauma provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
+    "lastVerified": "2026-11-30"
+   },
+   "relatedCourses": [],
+   "notes": "An AO Foundation (AO Trauma) course for orthopaedic trauma surgeons; AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Trauma's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
+   "lastVerified": "2026-11-30",
+   "fromSource": "courses17"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "ao-trauma-current-concepts-upper-extremity-ii-elbow-to-wrist",
+   "name": "AO Trauma course: Current Concepts—Upper Extremity II (Elbow to Wrist) (with anatomical specimens)",
+   "certifyingBody": "AO Foundation",
+   "providers": [
+    {
+     "name": "AO Trauma (AO Foundation) and its regional and national chapters",
+     "url": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+     "calendar": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "CH"
+   ],
+   "typicalLength": "1–5 days (see each session)",
+   "formatEvidence": {
+    "sourceUrl": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+    "quote": "AO Trauma provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
+    "lastVerified": "2026-11-30"
+   },
+   "relatedCourses": [],
+   "notes": "An AO Foundation (AO Trauma) course for orthopaedic trauma surgeons; AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Trauma's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
+   "lastVerified": "2026-11-30",
+   "fromSource": "courses17"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "ao-trauma-introductory",
+   "name": "AO Trauma course: Introductory Course to Fracture Management",
+   "certifyingBody": "AO Foundation",
+   "providers": [
+    {
+     "name": "AO Trauma (AO Foundation) and its regional and national chapters",
+     "url": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+     "calendar": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "GB",
+    "IE",
+    "SA"
+   ],
+   "typicalLength": "1–5 days (see each session)",
+   "formatEvidence": {
+    "sourceUrl": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+    "quote": "AO Trauma provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
+    "lastVerified": "2026-11-30"
+   },
+   "relatedCourses": [],
+   "notes": "An AO Foundation (AO Trauma) course for orthopaedic trauma surgeons; AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Trauma's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
+   "lastVerified": "2026-11-30",
+   "fromSource": "courses17"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "ao-trauma-management-of-tibial-plateau-and-pilon-fractures",
+   "name": "AO Trauma course: Management of Tibial Plateau and Pilon Fractures (with anatomical specimens)",
+   "certifyingBody": "AO Foundation",
+   "providers": [
+    {
+     "name": "AO Trauma (AO Foundation) and its regional and national chapters",
+     "url": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+     "calendar": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "NL"
+   ],
+   "typicalLength": "1–5 days (see each session)",
+   "formatEvidence": {
+    "sourceUrl": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+    "quote": "AO Trauma provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
+    "lastVerified": "2026-11-30"
+   },
+   "relatedCourses": [],
+   "notes": "An AO Foundation (AO Trauma) course for orthopaedic trauma surgeons; AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Trauma's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
+   "lastVerified": "2026-11-30",
+   "fromSource": "courses17"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "ao-trauma-foot-and-ankle-trauma-and-posttraumatic-conditions",
+   "name": "AO Trauma course: Foot and Ankle Trauma and Posttraumatic Conditions (with anatomical specimens)",
+   "certifyingBody": "AO Foundation",
+   "providers": [
+    {
+     "name": "AO Trauma (AO Foundation) and its regional and national chapters",
+     "url": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+     "calendar": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "FI"
+   ],
+   "typicalLength": "1–5 days (see each session)",
+   "formatEvidence": {
+    "sourceUrl": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+    "quote": "AO Trauma provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
+    "lastVerified": "2026-11-30"
+   },
+   "relatedCourses": [],
+   "notes": "An AO Foundation (AO Trauma) course for orthopaedic trauma surgeons; AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Trauma's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
+   "lastVerified": "2026-11-30",
+   "fromSource": "courses17"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "ao-trauma-prinzipien-der-operativen-zugangswege-in-unfallchirurgie-und",
+   "name": "AO Trauma course: Prinzipien der operativen Zugangswege in Unfallchirurgie und Orthopädie (with anatomical specimens)",
+   "certifyingBody": "AO Foundation",
+   "providers": [
+    {
+     "name": "AO Trauma (AO Foundation) and its regional and national chapters",
+     "url": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+     "calendar": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "AT"
+   ],
+   "typicalLength": "1–5 days (see each session)",
+   "formatEvidence": {
+    "sourceUrl": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+    "quote": "AO Trauma provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
+    "lastVerified": "2026-11-30"
+   },
+   "relatedCourses": [],
+   "notes": "An AO Foundation (AO Trauma) course for orthopaedic trauma surgeons; AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Trauma's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
+   "lastVerified": "2026-11-30",
+   "fromSource": "courses17"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "ao-trauma-management-of-hand-and-wrist-fractures",
+   "name": "AO Trauma course: Management of Hand and Wrist Fractures (with anatomical specimens)",
+   "certifyingBody": "AO Foundation",
+   "providers": [
+    {
+     "name": "AO Trauma (AO Foundation) and its regional and national chapters",
+     "url": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+     "calendar": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "ES"
+   ],
+   "typicalLength": "1–5 days (see each session)",
+   "formatEvidence": {
+    "sourceUrl": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+    "quote": "AO Trauma provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
+    "lastVerified": "2026-11-30"
+   },
+   "relatedCourses": [],
+   "notes": "An AO Foundation (AO Trauma) course for orthopaedic trauma surgeons; AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Trauma's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
+   "lastVerified": "2026-11-30",
+   "fromSource": "courses17"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "ao-trauma-handkurs",
+   "name": "AO Trauma course: Handkurs (with anatomical specimens)",
+   "certifyingBody": "AO Foundation",
+   "providers": [
+    {
+     "name": "AO Trauma (AO Foundation) and its regional and national chapters",
+     "url": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+     "calendar": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "DE"
+   ],
+   "typicalLength": "1–5 days (see each session)",
+   "formatEvidence": {
+    "sourceUrl": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+    "quote": "AO Trauma provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
+    "lastVerified": "2026-11-30"
+   },
+   "relatedCourses": [],
+   "notes": "An AO Foundation (AO Trauma) course for orthopaedic trauma surgeons; AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Trauma's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
+   "lastVerified": "2026-11-30",
+   "fromSource": "courses17"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "ao-trauma-schulter",
+   "name": "AO Trauma course: Schulter (with anatomical specimens)",
+   "certifyingBody": "AO Foundation",
+   "providers": [
+    {
+     "name": "AO Trauma (AO Foundation) and its regional and national chapters",
+     "url": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+     "calendar": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "DE"
+   ],
+   "typicalLength": "1–5 days (see each session)",
+   "formatEvidence": {
+    "sourceUrl": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+    "quote": "AO Trauma provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
+    "lastVerified": "2026-11-30"
+   },
+   "relatedCourses": [],
+   "notes": "An AO Foundation (AO Trauma) course for orthopaedic trauma surgeons; AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Trauma's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
+   "lastVerified": "2026-11-30",
+   "fromSource": "courses17"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "ao-trauma-handgelenkkurs",
+   "name": "AO Trauma course: Handgelenkkurs (with anatomical specimens)",
+   "certifyingBody": "AO Foundation",
+   "providers": [
+    {
+     "name": "AO Trauma (AO Foundation) and its regional and national chapters",
+     "url": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+     "calendar": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "DE"
+   ],
+   "typicalLength": "1–5 days (see each session)",
+   "formatEvidence": {
+    "sourceUrl": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+    "quote": "AO Trauma provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
+    "lastVerified": "2026-11-30"
+   },
+   "relatedCourses": [],
+   "notes": "An AO Foundation (AO Trauma) course for orthopaedic trauma surgeons; AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Trauma's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
+   "lastVerified": "2026-11-30",
+   "fromSource": "courses17"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "ao-trauma-current-concepts-lower-extremity-i-femur-to-patella",
+   "name": "AO Trauma course: Current Concepts—Lower Extremity I (Femur to Patella) (with anatomical specimens)",
+   "certifyingBody": "AO Foundation",
+   "providers": [
+    {
+     "name": "AO Trauma (AO Foundation) and its regional and national chapters",
+     "url": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+     "calendar": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "IT"
+   ],
+   "typicalLength": "1–5 days (see each session)",
+   "formatEvidence": {
+    "sourceUrl": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+    "quote": "AO Trauma provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
+    "lastVerified": "2026-11-30"
+   },
+   "relatedCourses": [],
+   "notes": "An AO Foundation (AO Trauma) course for orthopaedic trauma surgeons; AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Trauma's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
+   "lastVerified": "2026-11-30",
+   "fromSource": "courses17"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "ao-trauma-current-concepts-lower-extremity-ii-patella-to-pilon",
+   "name": "AO Trauma course: Current Concepts—Lower Extremity II (Patella to Pilon) (with anatomical specimens)",
+   "certifyingBody": "AO Foundation",
+   "providers": [
+    {
+     "name": "AO Trauma (AO Foundation) and its regional and national chapters",
+     "url": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+     "calendar": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "IT"
+   ],
+   "typicalLength": "1–5 days (see each session)",
+   "formatEvidence": {
+    "sourceUrl": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+    "quote": "AO Trauma provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
+    "lastVerified": "2026-11-30"
+   },
+   "relatedCourses": [],
+   "notes": "An AO Foundation (AO Trauma) course for orthopaedic trauma surgeons; AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Trauma's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
+   "lastVerified": "2026-11-30",
+   "fromSource": "courses17"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "ao-trauma-foot-and-ankle-trauma-and-reconstruction",
+   "name": "AO Trauma course: Foot and Ankle Trauma and Reconstruction (with anatomical specimens)",
+   "certifyingBody": "AO Foundation",
+   "providers": [
+    {
+     "name": "AO Trauma (AO Foundation) and its regional and national chapters",
+     "url": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+     "calendar": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "GB",
+    "JO"
+   ],
+   "typicalLength": "1–5 days (see each session)",
+   "formatEvidence": {
+    "sourceUrl": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+    "quote": "AO Trauma provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
+    "lastVerified": "2026-11-30"
+   },
+   "relatedCourses": [],
+   "notes": "An AO Foundation (AO Trauma) course for orthopaedic trauma surgeons; AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Trauma's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
+   "lastVerified": "2026-11-30",
+   "fromSource": "courses17"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "ao-trauma-intensiv-workshop-das-1x1-der-osteosynthese",
+   "name": "AO Trauma course: Intensiv-Workshop: Das 1x1 der Osteosynthese",
+   "certifyingBody": "AO Foundation",
+   "providers": [
+    {
+     "name": "AO Trauma (AO Foundation) and its regional and national chapters",
+     "url": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+     "calendar": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "DE"
+   ],
+   "typicalLength": "1–5 days (see each session)",
+   "formatEvidence": {
+    "sourceUrl": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+    "quote": "AO Trauma provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
+    "lastVerified": "2026-11-30"
+   },
+   "relatedCourses": [],
+   "notes": "An AO Foundation (AO Trauma) course for orthopaedic trauma surgeons; AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Trauma's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
+   "lastVerified": "2026-11-30",
+   "fromSource": "courses17"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "ao-trauma-young-academy-switzerland",
+   "name": "AO Trauma course: Young Academy Switzerland",
+   "certifyingBody": "AO Foundation",
+   "providers": [
+    {
+     "name": "AO Trauma (AO Foundation) and its regional and national chapters",
+     "url": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+     "calendar": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "CH"
+   ],
+   "typicalLength": "1–5 days (see each session)",
+   "formatEvidence": {
+    "sourceUrl": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+    "quote": "AO Trauma provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
+    "lastVerified": "2026-11-30"
+   },
+   "relatedCourses": [],
+   "notes": "An AO Foundation (AO Trauma) course for orthopaedic trauma surgeons; AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Trauma's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
+   "lastVerified": "2026-11-30",
+   "fromSource": "courses17"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "ao-trauma-thorax",
+   "name": "AO Trauma course: Thorax (with anatomical specimens)",
+   "certifyingBody": "AO Foundation",
+   "providers": [
+    {
+     "name": "AO Trauma (AO Foundation) and its regional and national chapters",
+     "url": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+     "calendar": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "DE"
+   ],
+   "typicalLength": "1–5 days (see each session)",
+   "formatEvidence": {
+    "sourceUrl": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+    "quote": "AO Trauma provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
+    "lastVerified": "2026-11-30"
+   },
+   "relatedCourses": [],
+   "notes": "An AO Foundation (AO Trauma) course for orthopaedic trauma surgeons; AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Trauma's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
+   "lastVerified": "2026-11-30",
+   "fromSource": "courses17"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "ao-trauma-grundlagen-der-becken-und-acetabulumchirurgie",
+   "name": "AO Trauma course: Grundlagen der Becken- und Acetabulumchirurgie (with anatomical specimens)",
+   "certifyingBody": "AO Foundation",
+   "providers": [
+    {
+     "name": "AO Trauma (AO Foundation) and its regional and national chapters",
+     "url": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+     "calendar": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "DE"
+   ],
+   "typicalLength": "1–5 days (see each session)",
+   "formatEvidence": {
+    "sourceUrl": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+    "quote": "AO Trauma provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
+    "lastVerified": "2026-11-30"
+   },
+   "relatedCourses": [],
+   "notes": "An AO Foundation (AO Trauma) course for orthopaedic trauma surgeons; AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Trauma's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
+   "lastVerified": "2026-11-30",
+   "fromSource": "courses17"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "ao-trauma-foot-and-ankle",
+   "name": "AO Trauma course: Foot and Ankle (with anatomical specimens)",
+   "certifyingBody": "AO Foundation",
+   "providers": [
+    {
+     "name": "AO Trauma (AO Foundation) and its regional and national chapters",
+     "url": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+     "calendar": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "CZ"
+   ],
+   "typicalLength": "1–5 days (see each session)",
+   "formatEvidence": {
+    "sourceUrl": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+    "quote": "AO Trauma provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
+    "lastVerified": "2026-11-30"
+   },
+   "relatedCourses": [],
+   "notes": "An AO Foundation (AO Trauma) course for orthopaedic trauma surgeons; AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Trauma's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
+   "lastVerified": "2026-11-30",
+   "fromSource": "courses17"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "ao-trauma-hand-and-wrist",
+   "name": "AO Trauma course: Hand and Wrist (with anatomical specimens)",
+   "certifyingBody": "AO Foundation",
+   "providers": [
+    {
+     "name": "AO Trauma (AO Foundation) and its regional and national chapters",
+     "url": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+     "calendar": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "AE",
+    "CZ"
+   ],
+   "typicalLength": "1–5 days (see each session)",
+   "formatEvidence": {
+    "sourceUrl": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+    "quote": "AO Trauma provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
+    "lastVerified": "2026-11-30"
+   },
+   "relatedCourses": [],
+   "notes": "An AO Foundation (AO Trauma) course for orthopaedic trauma surgeons; AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Trauma's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
+   "lastVerified": "2026-11-30",
+   "fromSource": "courses17"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "ao-trauma-ellbogen",
+   "name": "AO Trauma course: Ellbogen (with anatomical specimens)",
+   "certifyingBody": "AO Foundation",
+   "providers": [
+    {
+     "name": "AO Trauma (AO Foundation) and its regional and national chapters",
+     "url": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+     "calendar": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "AT"
+   ],
+   "typicalLength": "1–5 days (see each session)",
+   "formatEvidence": {
+    "sourceUrl": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+    "quote": "AO Trauma provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
+    "lastVerified": "2026-11-30"
+   },
+   "relatedCourses": [],
+   "notes": "An AO Foundation (AO Trauma) course for orthopaedic trauma surgeons; AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Trauma's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
+   "lastVerified": "2026-11-30",
+   "fromSource": "courses17"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "ao-trauma-3d-osteotomies-for-posttraumatic-deformities-virtual-plannin",
+   "name": "AO Trauma course: 3D Osteotomies for Posttraumatic Deformities: Virtual Planning (with anatomical specimens)",
+   "certifyingBody": "AO Foundation",
+   "providers": [
+    {
+     "name": "AO Trauma (AO Foundation) and its regional and national chapters",
+     "url": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+     "calendar": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "NL"
+   ],
+   "typicalLength": "1–5 days (see each session)",
+   "formatEvidence": {
+    "sourceUrl": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+    "quote": "AO Trauma provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
+    "lastVerified": "2026-11-30"
+   },
+   "relatedCourses": [],
+   "notes": "An AO Foundation (AO Trauma) course for orthopaedic trauma surgeons; AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Trauma's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
+   "lastVerified": "2026-11-30",
+   "fromSource": "courses17"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "ao-trauma-complications-in-hand-and-wrist-surgery",
+   "name": "AO Trauma course: Complications in Hand and Wrist Surgery (with anatomical specimens)",
+   "certifyingBody": "AO Foundation",
+   "providers": [
+    {
+     "name": "AO Trauma (AO Foundation) and its regional and national chapters",
+     "url": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+     "calendar": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "NL"
+   ],
+   "typicalLength": "1–5 days (see each session)",
+   "formatEvidence": {
+    "sourceUrl": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+    "quote": "AO Trauma provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
+    "lastVerified": "2026-11-30"
+   },
+   "relatedCourses": [],
+   "notes": "An AO Foundation (AO Trauma) course for orthopaedic trauma surgeons; AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Trauma's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
+   "lastVerified": "2026-11-30",
+   "fromSource": "courses17"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "ao-trauma-frakturen-rund-ums-knie",
+   "name": "AO Trauma course: Frakturen rund ums Knie (with anatomical specimens)",
+   "certifyingBody": "AO Foundation",
+   "providers": [
+    {
+     "name": "AO Trauma (AO Foundation) and its regional and national chapters",
+     "url": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+     "calendar": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "DE"
+   ],
+   "typicalLength": "1–5 days (see each session)",
+   "formatEvidence": {
+    "sourceUrl": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+    "quote": "AO Trauma provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
+    "lastVerified": "2026-11-30"
+   },
+   "relatedCourses": [],
+   "notes": "An AO Foundation (AO Trauma) course for orthopaedic trauma surgeons; AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Trauma's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
+   "lastVerified": "2026-11-30",
+   "fromSource": "courses17"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "ao-trauma-principles-of-surgical-approaches-in-trauma-and-orthopedic-s",
+   "name": "AO Trauma course: Principles of Surgical Approaches in Trauma and Orthopedic Surgery (with anatomical specimens)",
+   "certifyingBody": "AO Foundation",
+   "providers": [
+    {
+     "name": "AO Trauma (AO Foundation) and its regional and national chapters",
+     "url": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+     "calendar": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "AT"
+   ],
+   "typicalLength": "1–5 days (see each session)",
+   "formatEvidence": {
+    "sourceUrl": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+    "quote": "AO Trauma provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
+    "lastVerified": "2026-11-30"
+   },
+   "relatedCourses": [],
+   "notes": "An AO Foundation (AO Trauma) course for orthopaedic trauma surgeons; AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Trauma's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
+   "lastVerified": "2026-11-30",
+   "fromSource": "courses17"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "ao-trauma-treatment-strategies-for-pelvic-and-acetabular-fractures",
+   "name": "AO Trauma course: Treatment Strategies for Pelvic and Acetabular Fractures (with anatomical specimens)",
+   "certifyingBody": "AO Foundation",
+   "providers": [
+    {
+     "name": "AO Trauma (AO Foundation) and its regional and national chapters",
+     "url": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+     "calendar": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "AT"
+   ],
+   "typicalLength": "1–5 days (see each session)",
+   "formatEvidence": {
+    "sourceUrl": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+    "quote": "AO Trauma provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
+    "lastVerified": "2026-11-30"
+   },
+   "relatedCourses": [],
+   "notes": "An AO Foundation (AO Trauma) course for orthopaedic trauma surgeons; AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Trauma's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
+   "lastVerified": "2026-11-30",
+   "fromSource": "courses17"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "ao-trauma-hands-on-intraoperative-imaging",
+   "name": "AO Trauma course: Hands–on Intraoperative Imaging (with anatomical specimens)",
+   "certifyingBody": "AO Foundation",
+   "providers": [
+    {
+     "name": "AO Trauma (AO Foundation) and its regional and national chapters",
+     "url": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+     "calendar": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "DE"
+   ],
+   "typicalLength": "1–5 days (see each session)",
+   "formatEvidence": {
+    "sourceUrl": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+    "quote": "AO Trauma provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
+    "lastVerified": "2026-11-30"
+   },
+   "relatedCourses": [],
+   "notes": "An AO Foundation (AO Trauma) course for orthopaedic trauma surgeons; AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Trauma's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
+   "lastVerified": "2026-11-30",
+   "fromSource": "courses17"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "ao-trauma-grundlagen-der-kindertraumatologie",
+   "name": "AO Trauma course: Grundlagen der Kindertraumatologie",
+   "certifyingBody": "AO Foundation",
+   "providers": [
+    {
+     "name": "AO Trauma (AO Foundation) and its regional and national chapters",
+     "url": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+     "calendar": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "DE"
+   ],
+   "typicalLength": "1–5 days (see each session)",
+   "formatEvidence": {
+    "sourceUrl": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+    "quote": "AO Trauma provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
+    "lastVerified": "2026-11-30"
+   },
+   "relatedCourses": [],
+   "notes": "An AO Foundation (AO Trauma) course for orthopaedic trauma surgeons; AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Trauma's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
+   "lastVerified": "2026-11-30",
+   "fromSource": "courses17"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "ao-trauma-approaches-and-fracture-care-in-practice",
+   "name": "AO Trauma course: Approaches and Fracture Care in Practice (with anatomical specimens)",
+   "certifyingBody": "AO Foundation",
+   "providers": [
+    {
+     "name": "AO Trauma (AO Foundation) and its regional and national chapters",
+     "url": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+     "calendar": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "NL"
+   ],
+   "typicalLength": "1–5 days (see each session)",
+   "formatEvidence": {
+    "sourceUrl": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+    "quote": "AO Trauma provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
+    "lastVerified": "2026-11-30"
+   },
+   "relatedCourses": [],
+   "notes": "An AO Foundation (AO Trauma) course for orthopaedic trauma surgeons; AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Trauma's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
+   "lastVerified": "2026-11-30",
+   "fromSource": "courses17"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "ao-trauma-alterstraumatologie",
+   "name": "AO Trauma course: Alterstraumatologie",
+   "certifyingBody": "AO Foundation",
+   "providers": [
+    {
+     "name": "AO Trauma (AO Foundation) and its regional and national chapters",
+     "url": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+     "calendar": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "DE"
+   ],
+   "typicalLength": "1–5 days (see each session)",
+   "formatEvidence": {
+    "sourceUrl": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+    "quote": "AO Trauma provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
+    "lastVerified": "2026-11-30"
+   },
+   "relatedCourses": [],
+   "notes": "An AO Foundation (AO Trauma) course for orthopaedic trauma surgeons; AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Trauma's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
+   "lastVerified": "2026-11-30",
+   "fromSource": "courses17"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "ao-trauma-pelvic-fractures",
+   "name": "AO Trauma course: Pelvic Fractures",
+   "certifyingBody": "AO Foundation",
+   "providers": [
+    {
+     "name": "AO Trauma (AO Foundation) and its regional and national chapters",
+     "url": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+     "calendar": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "ZA"
+   ],
+   "typicalLength": "1–5 days (see each session)",
+   "formatEvidence": {
+    "sourceUrl": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+    "quote": "AO Trauma provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
+    "lastVerified": "2026-11-30"
+   },
+   "relatedCourses": [],
+   "notes": "An AO Foundation (AO Trauma) course for orthopaedic trauma surgeons; AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Trauma's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
+   "lastVerified": "2026-11-30",
+   "fromSource": "courses17"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "ao-trauma-advanced-surgical-techniques-in-orthogeriatric-patients",
+   "name": "AO Trauma course: Advanced Surgical Techniques in Orthogeriatric Patients (with anatomical specimens)",
+   "certifyingBody": "AO Foundation",
+   "providers": [
+    {
+     "name": "AO Trauma (AO Foundation) and its regional and national chapters",
+     "url": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+     "calendar": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "ES"
+   ],
+   "typicalLength": "1–5 days (see each session)",
+   "formatEvidence": {
+    "sourceUrl": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+    "quote": "AO Trauma provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
+    "lastVerified": "2026-11-30"
+   },
+   "relatedCourses": [],
+   "notes": "An AO Foundation (AO Trauma) course for orthopaedic trauma surgeons; AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Trauma's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
+   "lastVerified": "2026-11-30",
+   "fromSource": "courses17"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "ao-trauma-fellows-cadaver",
+   "name": "AO Trauma course: Fellows Cadaver (with anatomical specimens)",
+   "certifyingBody": "AO Foundation",
+   "providers": [
+    {
+     "name": "AO Trauma (AO Foundation) and its regional and national chapters",
+     "url": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+     "calendar": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "US"
+   ],
+   "typicalLength": "1–5 days (see each session)",
+   "formatEvidence": {
+    "sourceUrl": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+    "quote": "AO Trauma provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
+    "lastVerified": "2026-11-30"
+   },
+   "relatedCourses": [],
+   "notes": "An AO Foundation (AO Trauma) course for orthopaedic trauma surgeons; AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Trauma's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
+   "lastVerified": "2026-11-30",
+   "fromSource": "courses17"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "ao-trauma-soft-tissue",
+   "name": "AO Trauma course: Soft Tissue",
+   "certifyingBody": "AO Foundation",
+   "providers": [
+    {
+     "name": "AO Trauma (AO Foundation) and its regional and national chapters",
+     "url": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+     "calendar": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "US"
+   ],
+   "typicalLength": "1–5 days (see each session)",
+   "formatEvidence": {
+    "sourceUrl": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+    "quote": "AO Trauma provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
+    "lastVerified": "2026-11-30"
+   },
+   "relatedCourses": [],
+   "notes": "An AO Foundation (AO Trauma) course for orthopaedic trauma surgeons; AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Trauma's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
+   "lastVerified": "2026-11-30",
+   "fromSource": "courses17"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "ao-trauma-call-course",
+   "name": "AO Trauma course: Call Course",
+   "certifyingBody": "AO Foundation",
+   "providers": [
+    {
+     "name": "AO Trauma (AO Foundation) and its regional and national chapters",
+     "url": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+     "calendar": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "US"
+   ],
+   "typicalLength": "1–5 days (see each session)",
+   "formatEvidence": {
+    "sourceUrl": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+    "quote": "AO Trauma provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
+    "lastVerified": "2026-11-30"
+   },
+   "relatedCourses": [],
+   "notes": "An AO Foundation (AO Trauma) course for orthopaedic trauma surgeons; AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Trauma's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
+   "lastVerified": "2026-11-30",
+   "fromSource": "courses17"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "ao-trauma-hip-course",
+   "name": "AO Trauma course: Hip Course",
+   "certifyingBody": "AO Foundation",
+   "providers": [
+    {
+     "name": "AO Trauma (AO Foundation) and its regional and national chapters",
+     "url": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+     "calendar": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "US"
+   ],
+   "typicalLength": "1–5 days (see each session)",
+   "formatEvidence": {
+    "sourceUrl": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+    "quote": "AO Trauma provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
+    "lastVerified": "2026-11-30"
+   },
+   "relatedCourses": [],
+   "notes": "An AO Foundation (AO Trauma) course for orthopaedic trauma surgeons; AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Trauma's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
+   "lastVerified": "2026-11-30",
+   "fromSource": "courses17"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "ao-trauma-hand-fellows",
+   "name": "AO Trauma course: Hand: Fellows",
+   "certifyingBody": "AO Foundation",
+   "providers": [
+    {
+     "name": "AO Trauma (AO Foundation) and its regional and national chapters",
+     "url": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+     "calendar": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "US"
+   ],
+   "typicalLength": "1–5 days (see each session)",
+   "formatEvidence": {
+    "sourceUrl": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+    "quote": "AO Trauma provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
+    "lastVerified": "2026-11-30"
+   },
+   "relatedCourses": [],
+   "notes": "An AO Foundation (AO Trauma) course for orthopaedic trauma surgeons; AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Trauma's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
+   "lastVerified": "2026-11-30",
+   "fromSource": "courses17"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "ao-trauma-osteotomy-lower-extremity-deformity-and-nonunion",
+   "name": "AO Trauma course: Osteotomy (Lower Extremity Deformity and Nonunion)",
+   "certifyingBody": "AO Foundation",
+   "providers": [
+    {
+     "name": "AO Trauma (AO Foundation) and its regional and national chapters",
+     "url": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+     "calendar": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "US"
+   ],
+   "typicalLength": "1–5 days (see each session)",
+   "formatEvidence": {
+    "sourceUrl": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+    "quote": "AO Trauma provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
+    "lastVerified": "2026-11-30"
+   },
+   "relatedCourses": [],
+   "notes": "An AO Foundation (AO Trauma) course for orthopaedic trauma surgeons; AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Trauma's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
+   "lastVerified": "2026-11-30",
+   "fromSource": "courses17"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "ao-trauma-management-of-acute-pelvic-ring-risruptions-and-acetabular-f",
+   "name": "AO Trauma course: Management of Acute Pelvic Ring Risruptions and Acetabular Fractures (with anatomical specimens)",
+   "certifyingBody": "AO Foundation",
+   "providers": [
+    {
+     "name": "AO Trauma (AO Foundation) and its regional and national chapters",
+     "url": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+     "calendar": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "CH"
+   ],
+   "typicalLength": "1–5 days (see each session)",
+   "formatEvidence": {
+    "sourceUrl": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+    "quote": "AO Trauma provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
+    "lastVerified": "2026-11-30"
+   },
+   "relatedCourses": [],
+   "notes": "An AO Foundation (AO Trauma) course for orthopaedic trauma surgeons; AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Trauma's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
+   "lastVerified": "2026-11-30",
+   "fromSource": "courses17"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "ao-trauma-german-masters",
+   "name": "AO Trauma course: German Masters (with anatomical specimens)",
+   "certifyingBody": "AO Foundation",
+   "providers": [
+    {
+     "name": "AO Trauma (AO Foundation) and its regional and national chapters",
+     "url": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+     "calendar": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "CH"
+   ],
+   "typicalLength": "1–5 days (see each session)",
+   "formatEvidence": {
+    "sourceUrl": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+    "quote": "AO Trauma provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
+    "lastVerified": "2026-11-30"
+   },
+   "relatedCourses": [],
+   "notes": "An AO Foundation (AO Trauma) course for orthopaedic trauma surgeons; AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Trauma's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
+   "lastVerified": "2026-11-30",
+   "fromSource": "courses17"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "ao-trauma-comprehensive-shoulder-to-elbow-trauma-including-the-sternoc",
+   "name": "AO Trauma course: Comprehensive Shoulder to Elbow Trauma including the Sternoclavicular Joint: From Decision Making to Surgical Success (with anatomical specimens)",
+   "certifyingBody": "AO Foundation",
+   "providers": [
+    {
+     "name": "AO Trauma (AO Foundation) and its regional and national chapters",
+     "url": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+     "calendar": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "CH"
+   ],
+   "typicalLength": "1–5 days (see each session)",
+   "formatEvidence": {
+    "sourceUrl": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+    "quote": "AO Trauma provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
+    "lastVerified": "2026-11-30"
+   },
+   "relatedCourses": [],
+   "notes": "An AO Foundation (AO Trauma) course for orthopaedic trauma surgeons; AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Trauma's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
+   "lastVerified": "2026-11-30",
+   "fromSource": "courses17"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "ao-trauma-tibial-plateau-to-pilon-advanced-techniques-for-complex-frac",
+   "name": "AO Trauma course: Tibial Plateau to Pilon: Advanced Techniques for Complex Fractures (with anatomical specimens)",
+   "certifyingBody": "AO Foundation",
+   "providers": [
+    {
+     "name": "AO Trauma (AO Foundation) and its regional and national chapters",
+     "url": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+     "calendar": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "CH"
+   ],
+   "typicalLength": "1–5 days (see each session)",
+   "formatEvidence": {
+    "sourceUrl": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+    "quote": "AO Trauma provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
+    "lastVerified": "2026-11-30"
+   },
+   "relatedCourses": [],
+   "notes": "An AO Foundation (AO Trauma) course for orthopaedic trauma surgeons; AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Trauma's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
+   "lastVerified": "2026-11-30",
+   "fromSource": "courses17"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "ao-trauma-complex-femoral-patellar-fractures-reduction-fixation-strate",
+   "name": "AO Trauma course: Complex femoral & patellar fractures—Reduction & fixation strategy (with anatomical specimens)",
+   "certifyingBody": "AO Foundation",
+   "providers": [
+    {
+     "name": "AO Trauma (AO Foundation) and its regional and national chapters",
+     "url": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+     "calendar": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "CH"
+   ],
+   "typicalLength": "1–5 days (see each session)",
+   "formatEvidence": {
+    "sourceUrl": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+    "quote": "AO Trauma provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
+    "lastVerified": "2026-11-30"
+   },
+   "relatedCourses": [],
+   "notes": "An AO Foundation (AO Trauma) course for orthopaedic trauma surgeons; AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Trauma's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
+   "lastVerified": "2026-11-30",
+   "fromSource": "courses17"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "ao-trauma-elbow-to-wrist-mastering-challenging-and-complex-injury-patt",
+   "name": "AO Trauma course: Elbow to Wrist: Mastering challenging and complex injury patterns (with anatomical specimens)",
+   "certifyingBody": "AO Foundation",
+   "providers": [
+    {
+     "name": "AO Trauma (AO Foundation) and its regional and national chapters",
+     "url": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+     "calendar": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "CH"
+   ],
+   "typicalLength": "1–5 days (see each session)",
+   "formatEvidence": {
+    "sourceUrl": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+    "quote": "AO Trauma provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
+    "lastVerified": "2026-11-30"
+   },
+   "relatedCourses": [],
+   "notes": "An AO Foundation (AO Trauma) course for orthopaedic trauma surgeons; AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Trauma's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
+   "lastVerified": "2026-11-30",
+   "fromSource": "courses17"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "ao-trauma-surgical-approach-upper-extremity",
+   "name": "AO Trauma course: Surgical Approach Upper Extremity (with anatomical specimens)",
+   "certifyingBody": "AO Foundation",
+   "providers": [
+    {
+     "name": "AO Trauma (AO Foundation) and its regional and national chapters",
+     "url": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+     "calendar": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "SA"
+   ],
+   "typicalLength": "1–5 days (see each session)",
+   "formatEvidence": {
+    "sourceUrl": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+    "quote": "AO Trauma provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
+    "lastVerified": "2026-11-30"
+   },
+   "relatedCourses": [],
+   "notes": "An AO Foundation (AO Trauma) course for orthopaedic trauma surgeons; AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Trauma's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
+   "lastVerified": "2026-11-30",
+   "fromSource": "courses17"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "ao-trauma-advanced-knee-deformities",
+   "name": "AO Trauma course: Advanced Knee Deformities (with anatomical specimens)",
+   "certifyingBody": "AO Foundation",
+   "providers": [
+    {
+     "name": "AO Trauma (AO Foundation) and its regional and national chapters",
+     "url": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+     "calendar": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "KW"
+   ],
+   "typicalLength": "1–5 days (see each session)",
+   "formatEvidence": {
+    "sourceUrl": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+    "quote": "AO Trauma provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
+    "lastVerified": "2026-11-30"
+   },
+   "relatedCourses": [],
+   "notes": "An AO Foundation (AO Trauma) course for orthopaedic trauma surgeons; AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Trauma's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
+   "lastVerified": "2026-11-30",
+   "fromSource": "courses17"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "ao-trauma-lower-extremity-approaches",
+   "name": "AO Trauma course: Lower Extremity Approaches (with anatomical specimens)",
+   "certifyingBody": "AO Foundation",
+   "providers": [
+    {
+     "name": "AO Trauma (AO Foundation) and its regional and national chapters",
+     "url": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+     "calendar": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "EG"
+   ],
+   "typicalLength": "1–5 days (see each session)",
+   "formatEvidence": {
+    "sourceUrl": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+    "quote": "AO Trauma provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
+    "lastVerified": "2026-11-30"
+   },
+   "relatedCourses": [],
+   "notes": "An AO Foundation (AO Trauma) course for orthopaedic trauma surgeons; AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Trauma's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
+   "lastVerified": "2026-11-30",
+   "fromSource": "courses17"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "ao-trauma-hip-fractures",
+   "name": "AO Trauma course: Hip fractures (with anatomical specimens)",
+   "certifyingBody": "AO Foundation",
+   "providers": [
+    {
+     "name": "AO Trauma (AO Foundation) and its regional and national chapters",
+     "url": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+     "calendar": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "AE"
+   ],
+   "typicalLength": "1–5 days (see each session)",
+   "formatEvidence": {
+    "sourceUrl": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+    "quote": "AO Trauma provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
+    "lastVerified": "2026-11-30"
+   },
+   "relatedCourses": [],
+   "notes": "An AO Foundation (AO Trauma) course for orthopaedic trauma surgeons; AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Trauma's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
+   "lastVerified": "2026-11-30",
+   "fromSource": "courses17"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "ao-trauma-shoulder-and-elbow",
+   "name": "AO Trauma course: Shoulder and Elbow (with anatomical specimens)",
+   "certifyingBody": "AO Foundation",
+   "providers": [
+    {
+     "name": "AO Trauma (AO Foundation) and its regional and national chapters",
+     "url": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+     "calendar": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "AE"
+   ],
+   "typicalLength": "1–5 days (see each session)",
+   "formatEvidence": {
+    "sourceUrl": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+    "quote": "AO Trauma provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
+    "lastVerified": "2026-11-30"
+   },
+   "relatedCourses": [],
+   "notes": "An AO Foundation (AO Trauma) course for orthopaedic trauma surgeons; AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Trauma's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
+   "lastVerified": "2026-11-30",
+   "fromSource": "courses17"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "ao-spine-fundamental-techniques-in-spine-surgery",
+   "name": "AO Spine course: Fundamental Techniques in Spine Surgery",
+   "certifyingBody": "AO Foundation",
+   "providers": [
+    {
+     "name": "AO Spine (AO Foundation) and its regional and national chapters",
+     "url": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
+     "calendar": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "CH"
+   ],
+   "typicalLength": "1–5 days (see each session)",
+   "formatEvidence": {
+    "sourceUrl": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
+    "quote": "AO Spine provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
+    "lastVerified": "2026-11-30"
+   },
+   "relatedCourses": [],
+   "notes": "An AO Foundation (AO Spine) course for spine surgeons (orthopaedic and neurosurgical); AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Spine's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
+   "lastVerified": "2026-11-30",
+   "fromSource": "courses17"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "ao-spine-degenerative-lumbar-spine-from-mis-fusion-to-complex-deformit",
+   "name": "AO Spine course: Degenerative Lumbar Spine: From MIS Fusion to Complex Deformity and Revision (with anatomical specimens)",
+   "certifyingBody": "AO Foundation",
+   "providers": [
+    {
+     "name": "AO Spine (AO Foundation) and its regional and national chapters",
+     "url": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
+     "calendar": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "CH"
+   ],
+   "typicalLength": "1–5 days (see each session)",
+   "formatEvidence": {
+    "sourceUrl": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
+    "quote": "AO Spine provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
+    "lastVerified": "2026-11-30"
+   },
+   "relatedCourses": [],
+   "notes": "An AO Foundation (AO Spine) course for spine surgeons (orthopaedic and neurosurgical); AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Spine's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
+   "lastVerified": "2026-11-30",
+   "fromSource": "courses17"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "ao-spine-cervical-spine-dealing-with-complex-revision-and-deformity-pr",
+   "name": "AO Spine course: Cervical Spine: Dealing with Complex, Revision and Deformity Problems (with anatomical specimens)",
+   "certifyingBody": "AO Foundation",
+   "providers": [
+    {
+     "name": "AO Spine (AO Foundation) and its regional and national chapters",
+     "url": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
+     "calendar": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "CH"
+   ],
+   "typicalLength": "1–5 days (see each session)",
+   "formatEvidence": {
+    "sourceUrl": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
+    "quote": "AO Spine provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
+    "lastVerified": "2026-11-30"
+   },
+   "relatedCourses": [],
+   "notes": "An AO Foundation (AO Spine) course for spine surgeons (orthopaedic and neurosurgical); AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Spine's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
+   "lastVerified": "2026-11-30",
+   "fromSource": "courses17"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "ao-spine-deformity-advanced-techniques-and-complex-cases",
+   "name": "AO Spine course: Deformity: Advanced Techniques and Complex Cases (with anatomical specimens)",
+   "certifyingBody": "AO Foundation",
+   "providers": [
+    {
+     "name": "AO Spine (AO Foundation) and its regional and national chapters",
+     "url": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
+     "calendar": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "BR",
+    "EG",
+    "HK",
+    "SA"
+   ],
+   "typicalLength": "1–5 days (see each session)",
+   "formatEvidence": {
+    "sourceUrl": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
+    "quote": "AO Spine provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
+    "lastVerified": "2026-11-30"
+   },
+   "relatedCourses": [],
+   "notes": "An AO Foundation (AO Spine) course for spine surgeons (orthopaedic and neurosurgical); AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Spine's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
+   "lastVerified": "2026-11-30",
+   "fromSource": "courses17"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "ao-spine-posterior-cervical-spine-stabilisation-decompression-and-corr",
+   "name": "AO Spine course: Posterior Cervical Spine Stabilisation, Decompression and Correction of Deformity",
+   "certifyingBody": "AO Foundation",
+   "providers": [
+    {
+     "name": "AO Spine (AO Foundation) and its regional and national chapters",
+     "url": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
+     "calendar": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "FI"
+   ],
+   "typicalLength": "1–5 days (see each session)",
+   "formatEvidence": {
+    "sourceUrl": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
+    "quote": "AO Spine provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
+    "lastVerified": "2026-11-30"
+   },
+   "relatedCourses": [],
+   "notes": "An AO Foundation (AO Spine) course for spine surgeons (orthopaedic and neurosurgical); AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Spine's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
+   "lastVerified": "2026-11-30",
+   "fromSource": "courses17"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "ao-spine-deformity-key-concepts-and-techniques",
+   "name": "AO Spine course: Deformity: Key Concepts and Techniques",
+   "certifyingBody": "AO Foundation",
+   "providers": [
+    {
+     "name": "AO Spine (AO Foundation) and its regional and national chapters",
+     "url": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
+     "calendar": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "ES",
+    "TR"
+   ],
+   "typicalLength": "1–5 days (see each session)",
+   "formatEvidence": {
+    "sourceUrl": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
+    "quote": "AO Spine provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
+    "lastVerified": "2026-11-30"
+   },
+   "relatedCourses": [],
+   "notes": "An AO Foundation (AO Spine) course for spine surgeons (orthopaedic and neurosurgical); AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Spine's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
+   "lastVerified": "2026-11-30",
+   "fromSource": "courses17"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "ao-spine-axial-skeleton-injuries",
+   "name": "AO Spine course: Axial Skeleton Injuries",
+   "certifyingBody": "AO Foundation",
+   "providers": [
+    {
+     "name": "AO Spine (AO Foundation) and its regional and national chapters",
+     "url": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
+     "calendar": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "DE"
+   ],
+   "typicalLength": "1–5 days (see each session)",
+   "formatEvidence": {
+    "sourceUrl": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
+    "quote": "AO Spine provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
+    "lastVerified": "2026-11-30"
+   },
+   "relatedCourses": [],
+   "notes": "An AO Foundation (AO Spine) course for spine surgeons (orthopaedic and neurosurgical); AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Spine's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
+   "lastVerified": "2026-11-30",
+   "fromSource": "courses17"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "ao-spine-spinal-trauma-key-concepts-and-techniques",
+   "name": "AO Spine course: Spinal Trauma: Key Concepts and Techniques",
+   "certifyingBody": "AO Foundation",
+   "providers": [
+    {
+     "name": "AO Spine (AO Foundation) and its regional and national chapters",
+     "url": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
+     "calendar": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "GB",
+    "IT",
+    "PL"
+   ],
+   "typicalLength": "1–5 days (see each session)",
+   "formatEvidence": {
+    "sourceUrl": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
+    "quote": "AO Spine provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
+    "lastVerified": "2026-11-30"
+   },
+   "relatedCourses": [],
+   "notes": "An AO Foundation (AO Spine) course for spine surgeons (orthopaedic and neurosurgical); AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Spine's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
+   "lastVerified": "2026-11-30",
+   "fromSource": "courses17"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "ao-spine-the-basics-of-spine-surgery",
+   "name": "AO Spine course: The Basics of Spine Surgery",
+   "certifyingBody": "AO Foundation",
+   "providers": [
+    {
+     "name": "AO Spine (AO Foundation) and its regional and national chapters",
+     "url": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
+     "calendar": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "SI"
+   ],
+   "typicalLength": "1–5 days (see each session)",
+   "formatEvidence": {
+    "sourceUrl": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
+    "quote": "AO Spine provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
+    "lastVerified": "2026-11-30"
+   },
+   "relatedCourses": [],
+   "notes": "An AO Foundation (AO Spine) course for spine surgeons (orthopaedic and neurosurgical); AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Spine's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
+   "lastVerified": "2026-11-30",
+   "fromSource": "courses17"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "ao-spine-endoscopia-spinale",
+   "name": "AO Spine course: Endoscopia spinale",
+   "certifyingBody": "AO Foundation",
+   "providers": [
+    {
+     "name": "AO Spine (AO Foundation) and its regional and national chapters",
+     "url": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
+     "calendar": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "IT"
+   ],
+   "typicalLength": "1–5 days (see each session)",
+   "formatEvidence": {
+    "sourceUrl": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
+    "quote": "AO Spine provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
+    "lastVerified": "2026-11-30"
+   },
+   "relatedCourses": [],
+   "notes": "An AO Foundation (AO Spine) course for spine surgeons (orthopaedic and neurosurgical); AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Spine's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
+   "lastVerified": "2026-11-30",
+   "fromSource": "courses17"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "ao-spine-spinal-trauma-advanced-techniques-and-complex-cases",
+   "name": "AO Spine course: Spinal Trauma: Advanced Techniques and Complex Cases (with anatomical specimens)",
+   "certifyingBody": "AO Foundation",
+   "providers": [
+    {
+     "name": "AO Spine (AO Foundation) and its regional and national chapters",
+     "url": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
+     "calendar": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "GB",
+    "IT",
+    "NL"
+   ],
+   "typicalLength": "1–5 days (see each session)",
+   "formatEvidence": {
+    "sourceUrl": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
+    "quote": "AO Spine provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
+    "lastVerified": "2026-11-30"
+   },
+   "relatedCourses": [],
+   "notes": "An AO Foundation (AO Spine) course for spine surgeons (orthopaedic and neurosurgical); AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Spine's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
+   "lastVerified": "2026-11-30",
+   "fromSource": "courses17"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "ao-spine-degeneration-and-trauma-decision-training-hands-on-and-compli",
+   "name": "AO Spine course: Degeneration and Trauma: Decision Training, Hands-on and Complication Management",
+   "certifyingBody": "AO Foundation",
+   "providers": [
+    {
+     "name": "AO Spine (AO Foundation) and its regional and national chapters",
+     "url": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
+     "calendar": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "AT"
+   ],
+   "typicalLength": "1–5 days (see each session)",
+   "formatEvidence": {
+    "sourceUrl": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
+    "quote": "AO Spine provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
+    "lastVerified": "2026-11-30"
+   },
+   "relatedCourses": [],
+   "notes": "An AO Foundation (AO Spine) course for spine surgeons (orthopaedic and neurosurgical); AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Spine's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
+   "lastVerified": "2026-11-30",
+   "fromSource": "courses17"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "ao-spine-decompression-and-instrumentation-of-the-spine",
+   "name": "AO Spine course: Decompression and Instrumentation of the Spine",
+   "certifyingBody": "AO Foundation",
+   "providers": [
+    {
+     "name": "AO Spine (AO Foundation) and its regional and national chapters",
+     "url": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
+     "calendar": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "NL"
+   ],
+   "typicalLength": "1–5 days (see each session)",
+   "formatEvidence": {
+    "sourceUrl": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
+    "quote": "AO Spine provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
+    "lastVerified": "2026-11-30"
+   },
+   "relatedCourses": [],
+   "notes": "An AO Foundation (AO Spine) course for spine surgeons (orthopaedic and neurosurgical); AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Spine's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
+   "lastVerified": "2026-11-30",
+   "fromSource": "courses17"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "ao-spine-from-freehand-to-robotics",
+   "name": "AO Spine course: From Freehand to Robotics",
+   "certifyingBody": "AO Foundation",
+   "providers": [
+    {
+     "name": "AO Spine (AO Foundation) and its regional and national chapters",
+     "url": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
+     "calendar": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "CH"
+   ],
+   "typicalLength": "1–5 days (see each session)",
+   "formatEvidence": {
+    "sourceUrl": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
+    "quote": "AO Spine provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
+    "lastVerified": "2026-11-30"
+   },
+   "relatedCourses": [],
+   "notes": "An AO Foundation (AO Spine) course for spine surgeons (orthopaedic and neurosurgical); AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Spine's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
+   "lastVerified": "2026-11-30",
+   "fromSource": "courses17"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "ao-spine-spinal-tumors",
+   "name": "AO Spine course: Spinal Tumors",
+   "certifyingBody": "AO Foundation",
+   "providers": [
+    {
+     "name": "AO Spine (AO Foundation) and its regional and national chapters",
+     "url": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
+     "calendar": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "DE"
+   ],
+   "typicalLength": "1–5 days (see each session)",
+   "formatEvidence": {
+    "sourceUrl": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
+    "quote": "AO Spine provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
+    "lastVerified": "2026-11-30"
+   },
+   "relatedCourses": [],
+   "notes": "An AO Foundation (AO Spine) course for spine surgeons (orthopaedic and neurosurgical); AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Spine's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
+   "lastVerified": "2026-11-30",
+   "fromSource": "courses17"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "ao-spine-degeneration-key-concepts-and-techniques",
+   "name": "AO Spine course: Degeneration: Key Concepts and Techniques (with anatomical specimens)",
+   "certifyingBody": "AO Foundation",
+   "providers": [
+    {
+     "name": "AO Spine (AO Foundation) and its regional and national chapters",
+     "url": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
+     "calendar": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "PT"
+   ],
+   "typicalLength": "1–5 days (see each session)",
+   "formatEvidence": {
+    "sourceUrl": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
+    "quote": "AO Spine provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
+    "lastVerified": "2026-11-30"
+   },
+   "relatedCourses": [],
+   "notes": "An AO Foundation (AO Spine) course for spine surgeons (orthopaedic and neurosurgical); AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Spine's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
+   "lastVerified": "2026-11-30",
+   "fromSource": "courses17"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "ao-spine-trauma-and-degenerative-lumbar-and-cervical",
+   "name": "AO Spine course: Trauma and Degenerative (Lumbar and Cervical)",
+   "certifyingBody": "AO Foundation",
+   "providers": [
+    {
+     "name": "AO Spine (AO Foundation) and its regional and national chapters",
+     "url": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
+     "calendar": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "IL"
+   ],
+   "typicalLength": "1–5 days (see each session)",
+   "formatEvidence": {
+    "sourceUrl": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
+    "quote": "AO Spine provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
+    "lastVerified": "2026-11-30"
+   },
+   "relatedCourses": [],
+   "notes": "An AO Foundation (AO Spine) course for spine surgeons (orthopaedic and neurosurgical); AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Spine's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
+   "lastVerified": "2026-11-30",
+   "fromSource": "courses17"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "ao-spine-degeneration-advanced-techniques-and-complex-cases",
+   "name": "AO Spine course: Degeneration: Advanced Techniques and Complex Cases (with anatomical specimens)",
+   "certifyingBody": "AO Foundation",
+   "providers": [
+    {
+     "name": "AO Spine (AO Foundation) and its regional and national chapters",
+     "url": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
+     "calendar": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "CH"
+   ],
+   "typicalLength": "1–5 days (see each session)",
+   "formatEvidence": {
+    "sourceUrl": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
+    "quote": "AO Spine provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
+    "lastVerified": "2026-11-30"
+   },
+   "relatedCourses": [],
+   "notes": "An AO Foundation (AO Spine) course for spine surgeons (orthopaedic and neurosurgical); AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Spine's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
+   "lastVerified": "2026-11-30",
+   "fromSource": "courses17"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "ao-spine-anterior-spine-surgery-and-approaches",
+   "name": "AO Spine course: Anterior Spine Surgery and Approaches",
+   "certifyingBody": "AO Foundation",
+   "providers": [
+    {
+     "name": "AO Spine (AO Foundation) and its regional and national chapters",
+     "url": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
+     "calendar": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "AT"
+   ],
+   "typicalLength": "1–5 days (see each session)",
+   "formatEvidence": {
+    "sourceUrl": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
+    "quote": "AO Spine provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
+    "lastVerified": "2026-11-30"
+   },
+   "relatedCourses": [],
+   "notes": "An AO Foundation (AO Spine) course for spine surgeons (orthopaedic and neurosurgical); AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Spine's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
+   "lastVerified": "2026-11-30",
+   "fromSource": "courses17"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "ao-spine-what-happens-beyond-the-keyhole-miss",
+   "name": "AO Spine course: What Happens Beyond the Keyhole - MISS",
+   "certifyingBody": "AO Foundation",
+   "providers": [
+    {
+     "name": "AO Spine (AO Foundation) and its regional and national chapters",
+     "url": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
+     "calendar": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "HU"
+   ],
+   "typicalLength": "1–5 days (see each session)",
+   "formatEvidence": {
+    "sourceUrl": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
+    "quote": "AO Spine provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
+    "lastVerified": "2026-11-30"
+   },
+   "relatedCourses": [],
+   "notes": "An AO Foundation (AO Spine) course for spine surgeons (orthopaedic and neurosurgical); AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Spine's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
+   "lastVerified": "2026-11-30",
+   "fromSource": "courses17"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "ao-spine-advanced-miss-techniques",
+   "name": "AO Spine course: Advanced MISS Techniques (with anatomical specimens)",
+   "certifyingBody": "AO Foundation",
+   "providers": [
+    {
+     "name": "AO Spine (AO Foundation) and its regional and national chapters",
+     "url": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
+     "calendar": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "QA",
+    "ZA"
+   ],
+   "typicalLength": "1–5 days (see each session)",
+   "formatEvidence": {
+    "sourceUrl": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
+    "quote": "AO Spine provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
+    "lastVerified": "2026-11-30"
+   },
+   "relatedCourses": [],
+   "notes": "An AO Foundation (AO Spine) course for spine surgeons (orthopaedic and neurosurgical); AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Spine's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
+   "lastVerified": "2026-11-30",
+   "fromSource": "courses17"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "ao-spine-anterior-and-posterior-approaches-to-the-cervical-spine-techn",
+   "name": "AO Spine course: Anterior and posterior approaches to the cervical spine: Technique, anatomy and complications",
+   "certifyingBody": "AO Foundation",
+   "providers": [
+    {
+     "name": "AO Spine (AO Foundation) and its regional and national chapters",
+     "url": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
+     "calendar": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "IT"
+   ],
+   "typicalLength": "1–5 days (see each session)",
+   "formatEvidence": {
+    "sourceUrl": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
+    "quote": "AO Spine provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
+    "lastVerified": "2026-11-30"
+   },
+   "relatedCourses": [],
+   "notes": "An AO Foundation (AO Spine) course for spine surgeons (orthopaedic and neurosurgical); AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Spine's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
+   "lastVerified": "2026-11-30",
+   "fromSource": "courses17"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "ao-spine-future-spine-surgery-navigation-robotic-imaging",
+   "name": "AO Spine course: Future Spine Surgery, Navigation Robotic, Imaging",
+   "certifyingBody": "AO Foundation",
+   "providers": [
+    {
+     "name": "AO Spine (AO Foundation) and its regional and national chapters",
+     "url": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
+     "calendar": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "DE"
+   ],
+   "typicalLength": "1–5 days (see each session)",
+   "formatEvidence": {
+    "sourceUrl": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
+    "quote": "AO Spine provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
+    "lastVerified": "2026-11-30"
+   },
+   "relatedCourses": [],
+   "notes": "An AO Foundation (AO Spine) course for spine surgeons (orthopaedic and neurosurgical); AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Spine's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
+   "lastVerified": "2026-11-30",
+   "fromSource": "courses17"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "ao-spine-principles-treatment-spinal-disorders",
+   "name": "AO Spine course: Principles and Treatment of Spinal Disorders",
+   "certifyingBody": "AO Foundation",
+   "providers": [
+    {
+     "name": "AO Spine (AO Foundation) and its regional and national chapters",
+     "url": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
+     "calendar": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "US"
+   ],
+   "typicalLength": "1–5 days (see each session)",
+   "formatEvidence": {
+    "sourceUrl": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
+    "quote": "AO Spine provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
+    "lastVerified": "2026-11-30"
+   },
+   "relatedCourses": [],
+   "notes": "An AO Foundation (AO Spine) course for spine surgeons (orthopaedic and neurosurgical); AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Spine's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
+   "lastVerified": "2026-11-30",
+   "fromSource": "courses17"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "ao-spine-robotics-course",
+   "name": "AO Spine course: Robotics Course",
+   "certifyingBody": "AO Foundation",
+   "providers": [
+    {
+     "name": "AO Spine (AO Foundation) and its regional and national chapters",
+     "url": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
+     "calendar": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "US"
+   ],
+   "typicalLength": "1–5 days (see each session)",
+   "formatEvidence": {
+    "sourceUrl": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
+    "quote": "AO Spine provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
+    "lastVerified": "2026-11-30"
+   },
+   "relatedCourses": [],
+   "notes": "An AO Foundation (AO Spine) course for spine surgeons (orthopaedic and neurosurgical); AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Spine's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
+   "lastVerified": "2026-11-30",
+   "fromSource": "courses17"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "ao-spine-controversies-in-complex-spinal-surgery-for-fellows-with-prac",
+   "name": "AO Spine course: Controversies in Complex Spinal Surgery for Fellows with Practice Essentials",
+   "certifyingBody": "AO Foundation",
+   "providers": [
+    {
+     "name": "AO Spine (AO Foundation) and its regional and national chapters",
+     "url": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
+     "calendar": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "US"
+   ],
+   "typicalLength": "1–5 days (see each session)",
+   "formatEvidence": {
+    "sourceUrl": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
+    "quote": "AO Spine provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
+    "lastVerified": "2026-11-30"
+   },
+   "relatedCourses": [],
+   "notes": "An AO Foundation (AO Spine) course for spine surgeons (orthopaedic and neurosurgical); AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Spine's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
+   "lastVerified": "2026-11-30",
+   "fromSource": "courses17"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "ao-spine-managing-complications-clinically-ethically-and-legally",
+   "name": "AO Spine course: Managing Complications: Clinically, Ethically, and Legally",
+   "certifyingBody": "AO Foundation",
+   "providers": [
+    {
+     "name": "AO Spine (AO Foundation) and its regional and national chapters",
+     "url": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
+     "calendar": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "US"
+   ],
+   "typicalLength": "1–5 days (see each session)",
+   "formatEvidence": {
+    "sourceUrl": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
+    "quote": "AO Spine provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
+    "lastVerified": "2026-11-30"
+   },
+   "relatedCourses": [],
+   "notes": "An AO Foundation (AO Spine) course for spine surgeons (orthopaedic and neurosurgical); AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Spine's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
+   "lastVerified": "2026-11-30",
+   "fromSource": "courses17"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "ao-spine-lumbar-spine-endoscopy",
+   "name": "AO Spine course: Lumbar Spine Endoscopy",
+   "certifyingBody": "AO Foundation",
+   "providers": [
+    {
+     "name": "AO Spine (AO Foundation) and its regional and national chapters",
+     "url": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
+     "calendar": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "JO"
+   ],
+   "typicalLength": "1–5 days (see each session)",
+   "formatEvidence": {
+    "sourceUrl": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
+    "quote": "AO Spine provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
+    "lastVerified": "2026-11-30"
+   },
+   "relatedCourses": [],
+   "notes": "An AO Foundation (AO Spine) course for spine surgeons (orthopaedic and neurosurgical); AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Spine's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
+   "lastVerified": "2026-11-30",
+   "fromSource": "courses17"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "ao-spine-thoracolumbar-spine-trauma",
+   "name": "AO Spine course: Thoracolumbar Spine Trauma",
+   "certifyingBody": "AO Foundation",
+   "providers": [
+    {
+     "name": "AO Spine (AO Foundation) and its regional and national chapters",
+     "url": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
+     "calendar": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "NG"
+   ],
+   "typicalLength": "1–5 days (see each session)",
+   "formatEvidence": {
+    "sourceUrl": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
+    "quote": "AO Spine provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
+    "lastVerified": "2026-11-30"
+   },
+   "relatedCourses": [],
+   "notes": "An AO Foundation (AO Spine) course for spine surgeons (orthopaedic and neurosurgical); AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Spine's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
+   "lastVerified": "2026-11-30",
+   "fromSource": "courses17"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "ao-spine-degenerative-curriculum",
+   "name": "AO Spine course: Degenerative Curriculum",
+   "certifyingBody": "AO Foundation",
+   "providers": [
+    {
+     "name": "AO Spine (AO Foundation) and its regional and national chapters",
+     "url": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
+     "calendar": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "AE"
+   ],
+   "typicalLength": "1–5 days (see each session)",
+   "formatEvidence": {
+    "sourceUrl": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
+    "quote": "AO Spine provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
+    "lastVerified": "2026-11-30"
+   },
+   "relatedCourses": [],
+   "notes": "An AO Foundation (AO Spine) course for spine surgeons (orthopaedic and neurosurgical); AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Spine's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
+   "lastVerified": "2026-11-30",
+   "fromSource": "courses17"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "ao-spine-degenerative-lumbar-disease",
+   "name": "AO Spine course: Degenerative Lumbar Disease",
+   "certifyingBody": "AO Foundation",
+   "providers": [
+    {
+     "name": "AO Spine (AO Foundation) and its regional and national chapters",
+     "url": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
+     "calendar": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "IQ"
+   ],
+   "typicalLength": "1–5 days (see each session)",
+   "formatEvidence": {
+    "sourceUrl": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
+    "quote": "AO Spine provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
+    "lastVerified": "2026-11-30"
+   },
+   "relatedCourses": [],
+   "notes": "An AO Foundation (AO Spine) course for spine surgeons (orthopaedic and neurosurgical); AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Spine's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
+   "lastVerified": "2026-11-30",
+   "fromSource": "courses17"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "ao-spine-spine-trauma",
+   "name": "AO Spine course: Spine Trauma",
+   "certifyingBody": "AO Foundation",
+   "providers": [
+    {
+     "name": "AO Spine (AO Foundation) and its regional and national chapters",
+     "url": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
+     "calendar": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "PK"
+   ],
+   "typicalLength": "1–5 days (see each session)",
+   "formatEvidence": {
+    "sourceUrl": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
+    "quote": "AO Spine provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
+    "lastVerified": "2026-11-30"
+   },
+   "relatedCourses": [],
+   "notes": "An AO Foundation (AO Spine) course for spine surgeons (orthopaedic and neurosurgical); AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Spine's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
+   "lastVerified": "2026-11-30",
+   "fromSource": "courses17"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "ao-spine-endoscopia-monoportal-en-columna-lumbosacra",
+   "name": "AO Spine course: Endoscopia Monoportal en Columna Lumbosacra",
+   "certifyingBody": "AO Foundation",
+   "providers": [
+    {
+     "name": "AO Spine (AO Foundation) and its regional and national chapters",
+     "url": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
+     "calendar": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "CO"
+   ],
+   "typicalLength": "1–5 days (see each session)",
+   "formatEvidence": {
+    "sourceUrl": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
+    "quote": "AO Spine provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
+    "lastVerified": "2026-11-30"
+   },
+   "relatedCourses": [],
+   "notes": "An AO Foundation (AO Spine) course for spine surgeons (orthopaedic and neurosurgical); AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Spine's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
+   "lastVerified": "2026-11-30",
+   "fromSource": "courses17"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "ao-spine-tips-of-minimally-invasive-surgery-techniques-of-the-lumbar-s",
+   "name": "AO Spine course: Tips of minimally invasive surgery techniques of the lumbar spine",
+   "certifyingBody": "AO Foundation",
+   "providers": [
+    {
+     "name": "AO Spine (AO Foundation) and its regional and national chapters",
+     "url": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
+     "calendar": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "CO"
+   ],
+   "typicalLength": "1–5 days (see each session)",
+   "formatEvidence": {
+    "sourceUrl": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
+    "quote": "AO Spine provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
+    "lastVerified": "2026-11-30"
+   },
+   "relatedCourses": [],
+   "notes": "An AO Foundation (AO Spine) course for spine surgeons (orthopaedic and neurosurgical); AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Spine's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
+   "lastVerified": "2026-11-30",
+   "fromSource": "courses17"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "ao-spine-acessos-anterolaterais-navegacao-e-robotica",
+   "name": "AO Spine course: Acessos Anterolaterais, Navegação e Robótica",
+   "certifyingBody": "AO Foundation",
+   "providers": [
+    {
+     "name": "AO Spine (AO Foundation) and its regional and national chapters",
+     "url": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
+     "calendar": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "BR"
+   ],
+   "typicalLength": "1–5 days (see each session)",
+   "formatEvidence": {
+    "sourceUrl": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
+    "quote": "AO Spine provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
+    "lastVerified": "2026-11-30"
+   },
+   "relatedCourses": [],
+   "notes": "An AO Foundation (AO Spine) course for spine surgeons (orthopaedic and neurosurgical); AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Spine's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
+   "lastVerified": "2026-11-30",
+   "fromSource": "courses17"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "ao-spine-spinal-endoscopy",
+   "name": "AO Spine course: Spinal Endoscopy",
+   "certifyingBody": "AO Foundation",
+   "providers": [
+    {
+     "name": "AO Spine (AO Foundation) and its regional and national chapters",
+     "url": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
+     "calendar": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "MX"
+   ],
+   "typicalLength": "1–5 days (see each session)",
+   "formatEvidence": {
+    "sourceUrl": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
+    "quote": "AO Spine provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
+    "lastVerified": "2026-11-30"
+   },
+   "relatedCourses": [],
+   "notes": "An AO Foundation (AO Spine) course for spine surgeons (orthopaedic and neurosurgical); AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Spine's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
+   "lastVerified": "2026-11-30",
+   "fromSource": "courses17"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "ao-spine-basic-principles",
+   "name": "AO Spine course: Basic Principles",
+   "certifyingBody": "AO Foundation",
+   "providers": [
+    {
+     "name": "AO Spine (AO Foundation) and its regional and national chapters",
+     "url": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
+     "calendar": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "BR",
+    "CO"
+   ],
+   "typicalLength": "1–5 days (see each session)",
+   "formatEvidence": {
+    "sourceUrl": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
+    "quote": "AO Spine provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
+    "lastVerified": "2026-11-30"
+   },
+   "relatedCourses": [],
+   "notes": "An AO Foundation (AO Spine) course for spine surgeons (orthopaedic and neurosurgical); AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Spine's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
+   "lastVerified": "2026-11-30",
+   "fromSource": "courses17"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "ao-spine-tecnicas-avanzadas-en-correccion-de-deformidades",
+   "name": "AO Spine course: Técnicas avanzadas en corrección de deformidades (with anatomical specimens)",
+   "certifyingBody": "AO Foundation",
+   "providers": [
+    {
+     "name": "AO Spine (AO Foundation) and its regional and national chapters",
+     "url": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
+     "calendar": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "CL"
+   ],
+   "typicalLength": "1–5 days (see each session)",
+   "formatEvidence": {
+    "sourceUrl": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
+    "quote": "AO Spine provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
+    "lastVerified": "2026-11-30"
+   },
+   "relatedCourses": [],
+   "notes": "An AO Foundation (AO Spine) course for spine surgeons (orthopaedic and neurosurgical); AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Spine's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
+   "lastVerified": "2026-11-30",
+   "fromSource": "courses17"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "ao-spine-conceptos-clave-y-tecnicas-miss-en-cirugia-de-la-columna-lumb",
+   "name": "AO Spine course: Conceptos Clave y Técnicas MISS en Cirugía de la Columna Lumbar (with anatomical specimens)",
+   "certifyingBody": "AO Foundation",
+   "providers": [
+    {
+     "name": "AO Spine (AO Foundation) and its regional and national chapters",
+     "url": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
+     "calendar": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "US"
+   ],
+   "typicalLength": "1–5 days (see each session)",
+   "formatEvidence": {
+    "sourceUrl": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
+    "quote": "AO Spine provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
+    "lastVerified": "2026-11-30"
+   },
+   "relatedCourses": [],
+   "notes": "An AO Foundation (AO Spine) course for spine surgeons (orthopaedic and neurosurgical); AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Spine's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
+   "lastVerified": "2026-11-30",
+   "fromSource": "courses17"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "ao-spine-tecnicas-avanzadas-miss",
+   "name": "AO Spine course: Técnicas Avanzadas MISS (with anatomical specimens)",
+   "certifyingBody": "AO Foundation",
+   "providers": [
+    {
+     "name": "AO Spine (AO Foundation) and its regional and national chapters",
+     "url": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
+     "calendar": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "US"
+   ],
+   "typicalLength": "1–5 days (see each session)",
+   "formatEvidence": {
+    "sourceUrl": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
+    "quote": "AO Spine provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
+    "lastVerified": "2026-11-30"
+   },
+   "relatedCourses": [],
+   "notes": "An AO Foundation (AO Spine) course for spine surgeons (orthopaedic and neurosurgical); AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Spine's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
+   "lastVerified": "2026-11-30",
+   "fromSource": "courses17"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "ao-spine-deformidades-tecnicas-avanzadas-y-casos-complejos",
+   "name": "AO Spine course: Deformidades: Técnicas Avanzadas y Casos Complejos (with anatomical specimens)",
+   "certifyingBody": "AO Foundation",
+   "providers": [
+    {
+     "name": "AO Spine (AO Foundation) and its regional and national chapters",
+     "url": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
+     "calendar": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "US"
+   ],
+   "typicalLength": "1–5 days (see each session)",
+   "formatEvidence": {
+    "sourceUrl": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
+    "quote": "AO Spine provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
+    "lastVerified": "2026-11-30"
+   },
+   "relatedCourses": [],
+   "notes": "An AO Foundation (AO Spine) course for spine surgeons (orthopaedic and neurosurgical); AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Spine's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
+   "lastVerified": "2026-11-30",
+   "fromSource": "courses17"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "ao-spine-conceptos-actuales-sobre-las-resecciones-oncologicas",
+   "name": "AO Spine course: Conceptos Actuales sobre las Resecciones Oncológicas (with anatomical specimens)",
+   "certifyingBody": "AO Foundation",
+   "providers": [
+    {
+     "name": "AO Spine (AO Foundation) and its regional and national chapters",
+     "url": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
+     "calendar": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "US"
+   ],
+   "typicalLength": "1–5 days (see each session)",
+   "formatEvidence": {
+    "sourceUrl": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
+    "quote": "AO Spine provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
+    "lastVerified": "2026-11-30"
+   },
+   "relatedCourses": [],
+   "notes": "An AO Foundation (AO Spine) course for spine surgeons (orthopaedic and neurosurgical); AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Spine's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
+   "lastVerified": "2026-11-30",
+   "fromSource": "courses17"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "ao-spine-tecnicas-de-cirugia-tubular-del-miss",
+   "name": "AO Spine course: Técnicas de cirugía tubular del MISS",
+   "certifyingBody": "AO Foundation",
+   "providers": [
+    {
+     "name": "AO Spine (AO Foundation) and its regional and national chapters",
+     "url": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
+     "calendar": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "CL"
+   ],
+   "typicalLength": "1–5 days (see each session)",
+   "formatEvidence": {
+    "sourceUrl": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
+    "quote": "AO Spine provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
+    "lastVerified": "2026-11-30"
+   },
+   "relatedCourses": [],
+   "notes": "An AO Foundation (AO Spine) course for spine surgeons (orthopaedic and neurosurgical); AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Spine's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
+   "lastVerified": "2026-11-30",
+   "fromSource": "courses17"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "ao-recon-principles-hip-knee-arthroplasty",
+   "name": "AO Recon course: Principles of Total Hip and Knee Arthroplasty",
+   "certifyingBody": "AO Foundation",
+   "providers": [
+    {
+     "name": "AO Recon (AO Foundation) and its regional and national chapters",
+     "url": "https://www.aofoundation.org/recon/education/course-calendars",
+     "calendar": "https://www.aofoundation.org/recon/education/course-calendars",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "AU",
+    "BR",
+    "CL",
+    "DE",
+    "GB",
+    "HR",
+    "KR",
+    "KW",
+    "MX",
+    "MY",
+    "RS",
+    "SA",
+    "TW"
+   ],
+   "typicalLength": "1–5 days (see each session)",
+   "formatEvidence": {
+    "sourceUrl": "https://www.aofoundation.org/recon/education/course-calendars",
+    "quote": "AO Recon provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
+    "lastVerified": "2026-11-30"
+   },
+   "relatedCourses": [],
+   "notes": "An AO Foundation (AO Recon) course for orthopaedic surgeons (hip and knee arthroplasty); AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Recon's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
+   "lastVerified": "2026-11-30",
+   "fromSource": "courses17"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "ao-recon-complex-hip-knee-arthroplasty",
+   "name": "AO Recon course: Complex Total Hip and Knee Arthroplasty (with anatomical specimens)",
+   "certifyingBody": "AO Foundation",
+   "providers": [
+    {
+     "name": "AO Recon (AO Foundation) and its regional and national chapters",
+     "url": "https://www.aofoundation.org/recon/education/course-calendars",
+     "calendar": "https://www.aofoundation.org/recon/education/course-calendars",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "AR",
+    "CO",
+    "DE",
+    "EG",
+    "ES",
+    "GR",
+    "HU",
+    "ID",
+    "IT",
+    "MX",
+    "NL",
+    "SA",
+    "US",
+    "ZA"
+   ],
+   "typicalLength": "1–5 days (see each session)",
+   "formatEvidence": {
+    "sourceUrl": "https://www.aofoundation.org/recon/education/course-calendars",
+    "quote": "AO Recon provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
+    "lastVerified": "2026-11-30"
+   },
+   "relatedCourses": [],
+   "notes": "An AO Foundation (AO Recon) course for orthopaedic surgeons (hip and knee arthroplasty); AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Recon's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
+   "lastVerified": "2026-11-30",
+   "fromSource": "courses17"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "ao-trauma-comprehensive-periprosthetic-fracture-mngt-of-the-hip-and-kn",
+   "name": "AO Trauma course: Comprehensive Periprosthetic Fracture Mngt of the Hip and Knee",
+   "certifyingBody": "AO Foundation",
+   "providers": [
+    {
+     "name": "AO Trauma (AO Foundation) and its regional and national chapters",
+     "url": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+     "calendar": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "HK"
+   ],
+   "typicalLength": "1–5 days (see each session)",
+   "formatEvidence": {
+    "sourceUrl": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+    "quote": "AO Trauma provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
+    "lastVerified": "2026-11-30"
+   },
+   "relatedCourses": [],
+   "notes": "An AO Foundation (AO Trauma) course for orthopaedic trauma surgeons; AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Trauma's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
+   "lastVerified": "2026-11-30",
+   "fromSource": "courses17"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "ao-trauma-fracture-arthroplasty-of-the-shoulder",
+   "name": "AO Trauma course: Fracture Arthroplasty of the Shoulder (with anatomical specimens)",
+   "certifyingBody": "AO Foundation",
+   "providers": [
+    {
+     "name": "AO Trauma (AO Foundation) and its regional and national chapters",
+     "url": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+     "calendar": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "ES"
+   ],
+   "typicalLength": "1–5 days (see each session)",
+   "formatEvidence": {
+    "sourceUrl": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
+    "quote": "AO Trauma provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
+    "lastVerified": "2026-11-30"
+   },
+   "relatedCourses": [],
+   "notes": "An AO Foundation (AO Trauma) course for orthopaedic trauma surgeons; AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Trauma's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
+   "lastVerified": "2026-11-30",
+   "fromSource": "courses17"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "ao-recon-comprehensive-periprosthetic-management-of-hip-and-knee",
+   "name": "AO Recon course: Comprehensive Periprosthetic Management of Hip and Knee",
+   "certifyingBody": "AO Foundation",
+   "providers": [
+    {
+     "name": "AO Recon (AO Foundation) and its regional and national chapters",
+     "url": "https://www.aofoundation.org/recon/education/course-calendars",
+     "calendar": "https://www.aofoundation.org/recon/education/course-calendars",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "US"
+   ],
+   "typicalLength": "1–5 days (see each session)",
+   "formatEvidence": {
+    "sourceUrl": "https://www.aofoundation.org/recon/education/course-calendars",
+    "quote": "AO Recon provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
+    "lastVerified": "2026-11-30"
+   },
+   "relatedCourses": [],
+   "notes": "An AO Foundation (AO Recon) course for orthopaedic surgeons (hip and knee arthroplasty); AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Recon's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
+   "lastVerified": "2026-11-30",
+   "fromSource": "courses17"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "ao-recon-comprehensive-periprosthetic-fracture-management",
+   "name": "AO Recon course: Comprehensive Periprosthetic Fracture Management (with anatomical specimens)",
+   "certifyingBody": "AO Foundation",
+   "providers": [
+    {
+     "name": "AO Recon (AO Foundation) and its regional and national chapters",
+     "url": "https://www.aofoundation.org/recon/education/course-calendars",
+     "calendar": "https://www.aofoundation.org/recon/education/course-calendars",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "US"
+   ],
+   "typicalLength": "1–5 days (see each session)",
+   "formatEvidence": {
+    "sourceUrl": "https://www.aofoundation.org/recon/education/course-calendars",
+    "quote": "AO Recon provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
+    "lastVerified": "2026-11-30"
+   },
+   "relatedCourses": [],
+   "notes": "An AO Foundation (AO Recon) course for orthopaedic surgeons (hip and knee arthroplasty); AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Recon's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
+   "lastVerified": "2026-11-30",
+   "fromSource": "courses17"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "ao-recon-complex-hip-arthroplasty",
+   "name": "AO Recon course: Complex Total Hip Arthroplasty (with anatomical specimens)",
+   "certifyingBody": "AO Foundation",
+   "providers": [
+    {
+     "name": "AO Recon (AO Foundation) and its regional and national chapters",
+     "url": "https://www.aofoundation.org/recon/education/course-calendars",
+     "calendar": "https://www.aofoundation.org/recon/education/course-calendars",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "AE",
+    "BR",
+    "US"
+   ],
+   "typicalLength": "1–5 days (see each session)",
+   "formatEvidence": {
+    "sourceUrl": "https://www.aofoundation.org/recon/education/course-calendars",
+    "quote": "AO Recon provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
+    "lastVerified": "2026-11-30"
+   },
+   "relatedCourses": [],
+   "notes": "An AO Foundation (AO Recon) course for orthopaedic surgeons (hip and knee arthroplasty); AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Recon's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
+   "lastVerified": "2026-11-30",
+   "fromSource": "courses17"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "ao-recon-complex-knee-arthroplasty",
+   "name": "AO Recon course: Complex Total Knee Arthroplasty (with anatomical specimens)",
+   "certifyingBody": "AO Foundation",
+   "providers": [
+    {
+     "name": "AO Recon (AO Foundation) and its regional and national chapters",
+     "url": "https://www.aofoundation.org/recon/education/course-calendars",
+     "calendar": "https://www.aofoundation.org/recon/education/course-calendars",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "AE",
+    "BR",
+    "JO",
+    "LB",
+    "US"
+   ],
+   "typicalLength": "1–5 days (see each session)",
+   "formatEvidence": {
+    "sourceUrl": "https://www.aofoundation.org/recon/education/course-calendars",
+    "quote": "AO Recon provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
+    "lastVerified": "2026-11-30"
+   },
+   "relatedCourses": [],
+   "notes": "An AO Foundation (AO Recon) course for orthopaedic surgeons (hip and knee arthroplasty); AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Recon's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
+   "lastVerified": "2026-11-30",
+   "fromSource": "courses17"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "ao-cmf-tmj-surgery",
+   "name": "AO CMF course: TMJ Surgery (with anatomical specimens)",
+   "certifyingBody": "AO Foundation",
+   "providers": [
+    {
+     "name": "AO CMF (AO Foundation) and its regional and national chapters",
+     "url": "https://www.aofoundation.org/cmf/education/AO-CMF-course-calendars",
+     "calendar": "https://www.aofoundation.org/cmf/education/AO-CMF-course-calendars",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "AE",
+    "NL"
+   ],
+   "typicalLength": "1–5 days (see each session)",
+   "formatEvidence": {
+    "sourceUrl": "https://www.aofoundation.org/cmf/education/AO-CMF-course-calendars",
+    "quote": "AO CMF provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
+    "lastVerified": "2026-11-30"
+   },
+   "relatedCourses": [],
+   "notes": "An AO Foundation (AO CMF) course for craniomaxillofacial, oral and maxillofacial, plastic and ENT surgeons; AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO CMF's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
+   "lastVerified": "2026-11-30",
+   "fromSource": "courses17"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "ao-cmf-management-facial-trauma",
+   "name": "AO CMF course: Management of Facial Trauma (with anatomical specimens)",
+   "certifyingBody": "AO Foundation",
+   "providers": [
+    {
+     "name": "AO CMF (AO Foundation) and its regional and national chapters",
+     "url": "https://www.aofoundation.org/cmf/education/AO-CMF-course-calendars",
+     "calendar": "https://www.aofoundation.org/cmf/education/AO-CMF-course-calendars",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "CZ",
+    "DE",
+    "ES",
+    "FR",
+    "GB",
+    "IL",
+    "IT",
+    "PT",
+    "US",
+    "ZA"
+   ],
+   "typicalLength": "1–5 days (see each session)",
+   "formatEvidence": {
+    "sourceUrl": "https://www.aofoundation.org/cmf/education/AO-CMF-course-calendars",
+    "quote": "AO CMF provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
+    "lastVerified": "2026-11-30"
+   },
+   "relatedCourses": [],
+   "notes": "An AO Foundation (AO CMF) course for craniomaxillofacial, oral and maxillofacial, plastic and ENT surgeons; AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO CMF's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
+   "lastVerified": "2026-11-30",
+   "fromSource": "courses17"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "ao-cmf-orthognathic-management-of-facial-deformities",
+   "name": "AO CMF course: Orthognathic Management of Facial Deformities",
+   "certifyingBody": "AO Foundation",
+   "providers": [
+    {
+     "name": "AO CMF (AO Foundation) and its regional and national chapters",
+     "url": "https://www.aofoundation.org/cmf/education/AO-CMF-course-calendars",
+     "calendar": "https://www.aofoundation.org/cmf/education/AO-CMF-course-calendars",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "DE",
+    "FR",
+    "GB"
+   ],
+   "typicalLength": "1–5 days (see each session)",
+   "formatEvidence": {
+    "sourceUrl": "https://www.aofoundation.org/cmf/education/AO-CMF-course-calendars",
+    "quote": "AO CMF provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
+    "lastVerified": "2026-11-30"
+   },
+   "relatedCourses": [],
+   "notes": "An AO Foundation (AO CMF) course for craniomaxillofacial, oral and maxillofacial, plastic and ENT surgeons; AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO CMF's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
+   "lastVerified": "2026-11-30",
+   "fromSource": "courses17"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "ao-cmf-contemporary-master-techniques-in-orthognathic-surgery-planning",
+   "name": "AO CMF course: Contemporary Master Techniques in Orthognathic Surgery, Planning",
+   "certifyingBody": "AO Foundation",
+   "providers": [
+    {
+     "name": "AO CMF (AO Foundation) and its regional and national chapters",
+     "url": "https://www.aofoundation.org/cmf/education/AO-CMF-course-calendars",
+     "calendar": "https://www.aofoundation.org/cmf/education/AO-CMF-course-calendars",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "CH"
+   ],
+   "typicalLength": "1–5 days (see each session)",
+   "formatEvidence": {
+    "sourceUrl": "https://www.aofoundation.org/cmf/education/AO-CMF-course-calendars",
+    "quote": "AO CMF provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
+    "lastVerified": "2026-11-30"
+   },
+   "relatedCourses": [],
+   "notes": "An AO Foundation (AO CMF) course for craniomaxillofacial, oral and maxillofacial, plastic and ENT surgeons; AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO CMF's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
+   "lastVerified": "2026-11-30",
+   "fromSource": "courses17"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "ao-cmf-aesthetic-and-functional-surgery-of-the-face-and-neck",
+   "name": "AO CMF course: Aesthetic and Functional Surgery of the Face and Neck (with anatomical specimens)",
+   "certifyingBody": "AO Foundation",
+   "providers": [
+    {
+     "name": "AO CMF (AO Foundation) and its regional and national chapters",
+     "url": "https://www.aofoundation.org/cmf/education/AO-CMF-course-calendars",
+     "calendar": "https://www.aofoundation.org/cmf/education/AO-CMF-course-calendars",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "DE"
+   ],
+   "typicalLength": "1–5 days (see each session)",
+   "formatEvidence": {
+    "sourceUrl": "https://www.aofoundation.org/cmf/education/AO-CMF-course-calendars",
+    "quote": "AO CMF provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
+    "lastVerified": "2026-11-30"
+   },
+   "relatedCourses": [],
+   "notes": "An AO Foundation (AO CMF) course for craniomaxillofacial, oral and maxillofacial, plastic and ENT surgeons; AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO CMF's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
+   "lastVerified": "2026-11-30",
+   "fromSource": "courses17"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "ao-cmf-reconstructive-surgery-in-head-and-neck-with-flap-harvesting",
+   "name": "AO CMF course: Reconstructive Surgery in Head and Neck with Flap Harvesting (with anatomical specimens)",
+   "certifyingBody": "AO Foundation",
+   "providers": [
+    {
+     "name": "AO CMF (AO Foundation) and its regional and national chapters",
+     "url": "https://www.aofoundation.org/cmf/education/AO-CMF-course-calendars",
+     "calendar": "https://www.aofoundation.org/cmf/education/AO-CMF-course-calendars",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "ES"
+   ],
+   "typicalLength": "1–5 days (see each session)",
+   "formatEvidence": {
+    "sourceUrl": "https://www.aofoundation.org/cmf/education/AO-CMF-course-calendars",
+    "quote": "AO CMF provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
+    "lastVerified": "2026-11-30"
+   },
+   "relatedCourses": [],
+   "notes": "An AO Foundation (AO CMF) course for craniomaxillofacial, oral and maxillofacial, plastic and ENT surgeons; AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO CMF's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
+   "lastVerified": "2026-11-30",
+   "fromSource": "courses17"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "ao-cmf-orthognathic-surgery",
+   "name": "AO CMF course: Orthognathic Surgery (with anatomical specimens)",
+   "certifyingBody": "AO Foundation",
+   "providers": [
+    {
+     "name": "AO CMF (AO Foundation) and its regional and national chapters",
+     "url": "https://www.aofoundation.org/cmf/education/AO-CMF-course-calendars",
+     "calendar": "https://www.aofoundation.org/cmf/education/AO-CMF-course-calendars",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "DE"
+   ],
+   "typicalLength": "1–5 days (see each session)",
+   "formatEvidence": {
+    "sourceUrl": "https://www.aofoundation.org/cmf/education/AO-CMF-course-calendars",
+    "quote": "AO CMF provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
+    "lastVerified": "2026-11-30"
+   },
+   "relatedCourses": [],
+   "notes": "An AO Foundation (AO CMF) course for craniomaxillofacial, oral and maxillofacial, plastic and ENT surgeons; AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO CMF's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
+   "lastVerified": "2026-11-30",
+   "fromSource": "courses17"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "ao-cmf-maxillofacial-reconstruction-a-focus-on-ballistic-injury-manage",
+   "name": "AO CMF course: Maxillofacial Reconstruction: A Focus on Ballistic Injury Management (with anatomical specimens)",
+   "certifyingBody": "AO Foundation",
+   "providers": [
+    {
+     "name": "AO CMF (AO Foundation) and its regional and national chapters",
+     "url": "https://www.aofoundation.org/cmf/education/AO-CMF-course-calendars",
+     "calendar": "https://www.aofoundation.org/cmf/education/AO-CMF-course-calendars",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "US"
+   ],
+   "typicalLength": "1–5 days (see each session)",
+   "formatEvidence": {
+    "sourceUrl": "https://www.aofoundation.org/cmf/education/AO-CMF-course-calendars",
+    "quote": "AO CMF provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
+    "lastVerified": "2026-11-30"
+   },
+   "relatedCourses": [],
+   "notes": "An AO Foundation (AO CMF) course for craniomaxillofacial, oral and maxillofacial, plastic and ENT surgeons; AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO CMF's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
+   "lastVerified": "2026-11-30",
+   "fromSource": "courses17"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "ao-cmf-orthognathic-surgery-current-trends-and-clinical-perspectives",
+   "name": "AO CMF course: Orthognathic Surgery: Current Trends and Clinical Perspectives",
+   "certifyingBody": "AO Foundation",
+   "providers": [
+    {
+     "name": "AO CMF (AO Foundation) and its regional and national chapters",
+     "url": "https://www.aofoundation.org/cmf/education/AO-CMF-course-calendars",
+     "calendar": "https://www.aofoundation.org/cmf/education/AO-CMF-course-calendars",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "US"
+   ],
+   "typicalLength": "1–5 days (see each session)",
+   "formatEvidence": {
+    "sourceUrl": "https://www.aofoundation.org/cmf/education/AO-CMF-course-calendars",
+    "quote": "AO CMF provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
+    "lastVerified": "2026-11-30"
+   },
+   "relatedCourses": [],
+   "notes": "An AO Foundation (AO CMF) course for craniomaxillofacial, oral and maxillofacial, plastic and ENT surgeons; AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO CMF's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
+   "lastVerified": "2026-11-30",
+   "fromSource": "courses17"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "ao-cmf-hot-topics-ii-mastering-complexity-in-craniomaxillofacial-recon",
+   "name": "AO CMF course: Hot Topics II: Mastering Complexity in Craniomaxillofacial Reconstruction",
+   "certifyingBody": "AO Foundation",
+   "providers": [
+    {
+     "name": "AO CMF (AO Foundation) and its regional and national chapters",
+     "url": "https://www.aofoundation.org/cmf/education/AO-CMF-course-calendars",
+     "calendar": "https://www.aofoundation.org/cmf/education/AO-CMF-course-calendars",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "US"
+   ],
+   "typicalLength": "1–5 days (see each session)",
+   "formatEvidence": {
+    "sourceUrl": "https://www.aofoundation.org/cmf/education/AO-CMF-course-calendars",
+    "quote": "AO CMF provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
+    "lastVerified": "2026-11-30"
+   },
+   "relatedCourses": [],
+   "notes": "An AO Foundation (AO CMF) course for craniomaxillofacial, oral and maxillofacial, plastic and ENT surgeons; AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO CMF's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
+   "lastVerified": "2026-11-30",
+   "fromSource": "courses17"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "ao-cmf-advanced-surgical-approaches-to-the-craniomaxillofacial-skeleto",
+   "name": "AO CMF course: Advanced Surgical Approaches to the Craniomaxillofacial Skeleton with Fellows Retreat",
+   "certifyingBody": "AO Foundation",
+   "providers": [
+    {
+     "name": "AO CMF (AO Foundation) and its regional and national chapters",
+     "url": "https://www.aofoundation.org/cmf/education/AO-CMF-course-calendars",
+     "calendar": "https://www.aofoundation.org/cmf/education/AO-CMF-course-calendars",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "US"
+   ],
+   "typicalLength": "1–5 days (see each session)",
+   "formatEvidence": {
+    "sourceUrl": "https://www.aofoundation.org/cmf/education/AO-CMF-course-calendars",
+    "quote": "AO CMF provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
+    "lastVerified": "2026-11-30"
+   },
+   "relatedCourses": [],
+   "notes": "An AO Foundation (AO CMF) course for craniomaxillofacial, oral and maxillofacial, plastic and ENT surgeons; AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO CMF's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
+   "lastVerified": "2026-11-30",
+   "fromSource": "courses17"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "ao-cmf-gender-affirmation",
+   "name": "AO CMF course: Gender Affirmation",
+   "certifyingBody": "AO Foundation",
+   "providers": [
+    {
+     "name": "AO CMF (AO Foundation) and its regional and national chapters",
+     "url": "https://www.aofoundation.org/cmf/education/AO-CMF-course-calendars",
+     "calendar": "https://www.aofoundation.org/cmf/education/AO-CMF-course-calendars",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "US"
+   ],
+   "typicalLength": "1–5 days (see each session)",
+   "formatEvidence": {
+    "sourceUrl": "https://www.aofoundation.org/cmf/education/AO-CMF-course-calendars",
+    "quote": "AO CMF provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
+    "lastVerified": "2026-11-30"
+   },
+   "relatedCourses": [],
+   "notes": "An AO Foundation (AO CMF) course for craniomaxillofacial, oral and maxillofacial, plastic and ENT surgeons; AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO CMF's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
+   "lastVerified": "2026-11-30",
+   "fromSource": "courses17"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "ao-cmf-advanced-facial-trauma",
+   "name": "AO CMF course: Advanced Facial Trauma",
+   "certifyingBody": "AO Foundation",
+   "providers": [
+    {
+     "name": "AO CMF (AO Foundation) and its regional and national chapters",
+     "url": "https://www.aofoundation.org/cmf/education/AO-CMF-course-calendars",
+     "calendar": "https://www.aofoundation.org/cmf/education/AO-CMF-course-calendars",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "SA"
+   ],
+   "typicalLength": "1–5 days (see each session)",
+   "formatEvidence": {
+    "sourceUrl": "https://www.aofoundation.org/cmf/education/AO-CMF-course-calendars",
+    "quote": "AO CMF provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
+    "lastVerified": "2026-11-30"
+   },
+   "relatedCourses": [],
+   "notes": "An AO Foundation (AO CMF) course for craniomaxillofacial, oral and maxillofacial, plastic and ENT surgeons; AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO CMF's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
+   "lastVerified": "2026-11-30",
+   "fromSource": "courses17"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "ao-cmf-surgical-approaches-and-techniques",
+   "name": "AO CMF course: Surgical Approaches and Techniques (with anatomical specimens)",
+   "certifyingBody": "AO Foundation",
+   "providers": [
+    {
+     "name": "AO CMF (AO Foundation) and its regional and national chapters",
+     "url": "https://www.aofoundation.org/cmf/education/AO-CMF-course-calendars",
+     "calendar": "https://www.aofoundation.org/cmf/education/AO-CMF-course-calendars",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "JO"
+   ],
+   "typicalLength": "1–5 days (see each session)",
+   "formatEvidence": {
+    "sourceUrl": "https://www.aofoundation.org/cmf/education/AO-CMF-course-calendars",
+    "quote": "AO CMF provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
+    "lastVerified": "2026-11-30"
+   },
+   "relatedCourses": [],
+   "notes": "An AO Foundation (AO CMF) course for craniomaxillofacial, oral and maxillofacial, plastic and ENT surgeons; AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO CMF's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
+   "lastVerified": "2026-11-30",
+   "fromSource": "courses17"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "ao-cmf-surgical-approaches-and-techniques-in-facial-surgery",
+   "name": "AO CMF course: Surgical Approaches and Techniques in Facial Surgery (with anatomical specimens)",
+   "certifyingBody": "AO Foundation",
+   "providers": [
+    {
+     "name": "AO CMF (AO Foundation) and its regional and national chapters",
+     "url": "https://www.aofoundation.org/cmf/education/AO-CMF-course-calendars",
+     "calendar": "https://www.aofoundation.org/cmf/education/AO-CMF-course-calendars",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "EG",
+    "KE"
+   ],
+   "typicalLength": "1–5 days (see each session)",
+   "formatEvidence": {
+    "sourceUrl": "https://www.aofoundation.org/cmf/education/AO-CMF-course-calendars",
+    "quote": "AO CMF provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
+    "lastVerified": "2026-11-30"
+   },
+   "relatedCourses": [],
+   "notes": "An AO Foundation (AO CMF) course for craniomaxillofacial, oral and maxillofacial, plastic and ENT surgeons; AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO CMF's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
+   "lastVerified": "2026-11-30",
+   "fromSource": "courses17"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "ao-sports-knee-injuries-and-deformities",
+   "name": "AO Sports course: Knee—Injuries and Deformities",
+   "certifyingBody": "AO Foundation",
+   "providers": [
+    {
+     "name": "AO Sports (AO Foundation) and its regional and national chapters",
+     "url": "https://www.aofoundation.org/sports/education",
+     "calendar": "https://www.aofoundation.org/sports/education",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "CH"
+   ],
+   "typicalLength": "1–5 days (see each session)",
+   "formatEvidence": {
+    "sourceUrl": "https://www.aofoundation.org/sports/education",
+    "quote": "AO Sports provides various training opportunities for orthopedic surgeons to extend knowledge and develop competencies in the surgical treatment of sports injuries",
+    "lastVerified": "2026-11-30"
+   },
+   "relatedCourses": [],
+   "notes": "An AO Foundation (AO Sports) course for orthopaedic surgeons (sports injuries); AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Sports's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
+   "lastVerified": "2026-11-30",
+   "fromSource": "courses17"
+  },
+  {
    "id": "emugs-pocus-fundamentals-egls",
    "name": "EMUGS POCUS Fundamentals Course / EGLS Course (two days)",
    "cpdHours": 0,
