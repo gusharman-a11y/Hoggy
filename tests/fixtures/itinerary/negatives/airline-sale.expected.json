@@ -1,0 +1,8 @@
+{
+  "provenance": "synthetic",
+  "door": "forward",
+  "wrapper": "gmail",
+  "type": "negative",
+  "items": [],
+  "note": "A sale email names a flight number, airports and dates but is not a booking: no item."
+}
