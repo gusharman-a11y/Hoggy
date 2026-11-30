@@ -437,6 +437,14 @@ async function api(req, res, url) {
     res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-cache', ETag: b.etag, Vary: 'Accept-Encoding', ...(gz ? { 'Content-Encoding': 'gzip' } : {}) });
     return res.end(gz ? b.gz : b.body);
   }
+  /* public: airport lookup for the itinerary edit form (spec 4.8): code, city or name; at most 10, codes first */
+  if (p === '/api/airports' && m === 'GET') {
+    const q = clean(url.searchParams.get('q'), 40).toLowerCase(), A = require('./data/airports.json');
+    if (q.length < 2) return json(res, 200, { airports: [] }, { 'Cache-Control': 'public, max-age=3600' });
+    const rows = A.rows.map(r => ({ iata: r[0], name: r[1], city: r[2], country: r[3], tz: r[6] })), up = q.toUpperCase();
+    const hit = rows.filter(r => r.iata === up).concat(rows.filter(r => r.iata !== up && (r.city.toLowerCase().startsWith(q) || r.name.toLowerCase().includes(q))));
+    return json(res, 200, { airports: hit.slice(0, 10) }, { 'Cache-Control': 'public, max-age=3600' });
+  }
   /* public: community scores per conference SERIES (all editions), weighted verified x1, unverified x0.5, hidden under 3 reviews */
   if (p === '/api/ratings' && m === 'GET') return json(res, 200, (await getRatings()).v);
   /* public: "Highest rated by attendees" — series with 3+ reviews, by the weighted score; ?specialty= filters, ?limit= 1..50 */
@@ -857,11 +865,23 @@ async function backup() {
 /* ---------- static ---------- */
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.ico': 'image/x-icon', '.woff2': 'font/woff2' };
 const ICONS = new Set(['icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png', 'icons/og.png']);
-const PUBLIC = new Set(['index.html', 'app.js', 'parse.js', 'pack.js', 'stats.js', 'courses.js', 'data/courses/catalogue.json', 'data/courses/sessions.json', 'styles.css', 'lib/series.js', 'lib/coverage.js', 'lib/specialties.js', 'lib/listings.js', 'lib/art.js', 'lib/experiences.js', 'lib/trip.js', 'data/experiences/experiences.json', 'motion.js', 'fonts/plex-sans-condensed-700.woff2', 'data/conferences.js', 'data/holidays.js', 'data/cpd-nz.js', 'admin.html', 'admin.js']);
+const PUBLIC = new Set(['index.html', 'app.js', 'parse.js', 'pack.js', 'stats.js', 'courses.js', 'data/courses/catalogue.json', 'data/courses/sessions.json', 'styles.css', 'lib/series.js', 'lib/coverage.js', 'lib/specialties.js', 'lib/listings.js', 'lib/art.js', 'lib/experiences.js', 'lib/trip.js', 'lib/itinerary.js', 'data/experiences/experiences.json', 'motion.js', 'fonts/plex-sans-condensed-700.woff2', 'data/conferences.js', 'data/holidays.js', 'data/cpd-nz.js', 'admin.html', 'admin.js']);
 const DEMO_BODY = '<body data-demo="1">'; /* the app shows the "Preview" line under You, not over the page */
+/* the itinerary's airport and place tables: fetched by the app only when a trip page opens (never in the first load),
+   gzipped once per process, cached for a day */
+const ITIN_DATA = new Map();
+function itinData(req, res, rel) {
+  let d = ITIN_DATA.get(rel);
+  if (!d) { const body = fs.readFileSync(path.join(__dirname, rel)); ITIN_DATA.set(rel, d = { body, gz: zlib.gzipSync(body), etag: '"' + sha(body).slice(0, 20) + '"' }); }
+  if (req.headers['if-none-match'] === d.etag) { res.writeHead(304, { ETag: d.etag }); return res.end(); }
+  const gz = /\bgzip\b/.test(req.headers['accept-encoding'] || '');
+  res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'public, max-age=86400', ETag: d.etag, Vary: 'Accept-Encoding', ...(gz ? { 'Content-Encoding': 'gzip' } : {}) });
+  res.end(req.method === 'HEAD' ? undefined : gz ? d.gz : d.body);
+}
 function serveStatic(req, res, url) {
   let rel; try { rel = decodeURIComponent(url.pathname).replace(/^\/+/, '') || 'index.html'; } catch (e) { return html(req, res, 400, PAGES.notFound(req)); }
   if (rel === 'favicon.ico') rel = 'icons/icon-192.png';
+  if (rel === 'data/airports.json' || rel === 'data/place-tz.json') return itinData(req, res, rel);
   /* anything else is the friendly 404 page (the API answers JSON 404s itself) */
   if (!PUBLIC.has(rel) && !ICONS.has(rel)) return html(req, res, 404, PAGES.notFound(req));
   const f = path.join(__dirname, rel);
