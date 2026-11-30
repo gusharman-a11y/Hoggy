@@ -200,3 +200,49 @@ test('server: /api/courses and certificates persist through state sync', async (
   assert.match(read('app.js'), /certs: by\(srv\.certs, loc\.certs\)/);
   assert.match(read('app.js'), /for \(const r of \[\.\.\.S\.receipts, \.\.\.\(S\.certs \|\| \[\]\)\]\) if \(r\.fileKey\)/);
 });
+
+/* ---------- improve item 2: curator notes never reach a doctor ---------- */
+/* every string a doctor could be shown (URLs aside), walked through objects and arrays */
+const shownStrings = (o, out = [], key = '') => { if (typeof o === 'string') { if (!/^https?:\/\//.test(o)) out.push([key, o]); } else if (o && typeof o === 'object') for (const [k, v] of Object.entries(o)) shownStrings(v, out, Array.isArray(o) ? key : k); return out; };
+const leaks = o => shownStrings(o).filter(([, v]) => HC.CURATOR_LINT.test(v)).map(([k, v]) => k + ': ' + v.slice(0, 90));
+const internalKeys = (o, keys, out = []) => { if (o && typeof o === 'object') for (const [k, v] of Object.entries(o)) { if (keys.includes(k)) out.push(k); internalKeys(v, keys, out); } return out; };
+const ALL_INTERNAL = [...new Set([].concat(...Object.values(HC.INTERNAL)))].filter(k => k !== 'note' && k !== 'blocked');
+
+test('curator notes: the lint catches them in the raw files, and nothing a doctor sees matches it', () => {
+  assert.ok(leaks(CAT).length >= 20, 'the lint list still finds the notes in the raw catalogue (so a leak would be caught)');
+  assert.ok(HC.CURATOR_LINT.test('Check before showing a nurse price') && HC.CURATOR_LINT.test('Arlo template lists Credits') && HC.CURATOR_LINT.test('See cpdByCollege.') && HC.CURATOR_LINT.test('RACS courses (EMST, CCrISP, ASSET) not yet listed.') && HC.CURATOR_LINT.test('per session row'));
+  const pub = HC.publicCatalogue(CAT), ses = SES.map(HC.publicSession);
+  assert.deepEqual(leaks(pub), [], 'a course field a doctor sees reads like a note to us');
+  assert.deepEqual(leaks(ses), [], 'a session field a doctor sees reads like a note to us');
+  assert.deepEqual([...new Set(internalKeys(pub, ALL_INTERNAL.concat('note')))], []);
+  assert.deepEqual([...new Set(internalKeys(ses, ALL_INTERNAL))], []);
+});
+
+test('APLS fees: "Doctors $3,300 · apls.org.au ↗" and nothing else', () => {
+  const a = HC.publicCourse(course('apls'));
+  assert.equal(a.feeRange.text, 'Doctors $3,300');
+  assert.equal(new URL(a.feeSource).hostname.replace(/^www\./, ''), 'apls.org.au');
+  assert.equal(a.feeNote, undefined); assert.equal(a.cpdNote, undefined);
+  /* the renderer draws the fee and the source link only, and reads no note field at all */
+  const src = read('app.js');
+  assert.match(src, /return fact\('Fees', esc\(c\.feeRange\.text\), srcLink\(c\.feeSource\)\);/);
+  for (const f of ['feeNote', 'cpdNote', 'sessionNote', 'priceNote', 'bookingNote', 'notInScopeYet']) assert.doesNotMatch(src, new RegExp('\\.' + f + '\\b'), f + ' is read by app.js');
+  assert.doesNotMatch(src, /not yet listed/, 'the courses footer sentence is gone');
+  assert.match(src, /\$\{cur \? rec\.map\(/, 'recognition quotes only on a course page, not the list');
+});
+
+test('server: /api/courses, the static course files and the course pages carry no curator notes', async (t) => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'hoggy-cn-')), port = 20000 + Math.floor(Math.random() * 20000);
+  const srv = spawn(process.execPath, [path.join(ROOT, 'server.js')], { env: { ...process.env, PORT: String(port), HOGGY_DATA: dir, HOST: '127.0.0.1', ...TDB.isolate(t) }, stdio: 'ignore' });
+  t.after(() => srv.kill());
+  const B = `http://127.0.0.1:${port}`;
+  for (let i = 0; i < 80; i++) { try { await fetch(B + '/healthz'); break; } catch (e) { await new Promise(r => setTimeout(r, 100)); } }
+  for (const u of ['/api/courses', '/api/courses?course=apls', '/api/courses?all=1', '/data/courses/catalogue.json', '/data/courses/sessions.json']) {
+    const j = await (await fetch(B + u)).json();
+    assert.deepEqual(leaks(j), [], u); assert.deepEqual([...new Set(internalKeys(j, ALL_INTERNAL))], [], u);
+  }
+  for (const id of ['apls', 'als2', 'emst']) {
+    const h = await (await fetch(B + '/courses/' + id)).text(), text = h.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, '').replace(/<[^>]+>/g, ' ');
+    assert.doesNotMatch(text, HC.CURATOR_LINT, '/courses/' + id);
+  }
+});

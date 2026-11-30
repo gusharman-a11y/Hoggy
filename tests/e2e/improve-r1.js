@@ -53,6 +53,25 @@ async function search(p, q) { await p.fill('#q', q); await p.waitForTimeout(350)
         await search(p, '');
       }
 
+      if (want(2)) {
+        const LINT = /\bfeeds?\b|\brows?\b|\barlo\b|check before|not yet listed|see cpdby|\btemplate\b/i;
+        await p.evaluate(() => { location.hash = '#/courses/apls'; }); await p.waitForSelector('.kfacts');
+        const fee = await p.evaluate(() => { const f = [...document.querySelectorAll('.kfacts .fact')].find(x => x.querySelector('.k').textContent === 'Fees'); return f ? f.querySelector('.v').textContent + ' · ' + (f.querySelector('.note') || { textContent: '' }).textContent : ''; });
+        check(2, tag, 'APLS Fees: "Doctors $3,300 · apls.org.au ↗" and nothing else', fee === 'Doctors $3,300 · apls.org.au ↗', fee);
+        await p.waitForSelector('#sessList .sess, #sessList .li', { timeout: 10000 }).catch(() => {});
+        const t1 = await p.textContent('#main');
+        check(2, tag, 'APLS page: no curator note', !LINT.test(t1), (t1.match(LINT) || [''])[0]);
+        await p.locator('.kfacts').scrollIntoViewIfNeeded(); await shot(p, `${tag}-2-course-apls-fees`);
+        await p.click('#sessList [data-act=session] >> nth=0').catch(() => {}); await p.waitForTimeout(400);
+        const t2 = await p.evaluate(() => document.querySelector('#overlay').textContent);
+        check(2, tag, 'APLS session sheet: no curator note', !LINT.test(t2) && !/lowest advertised offer/.test(t2), (t2.match(LINT) || [''])[0]);
+        await p.keyboard.press('Escape');
+        await p.evaluate(() => { location.hash = '#/courses'; }); await p.waitForSelector('#cq'); await p.waitForTimeout(300);
+        const t3 = await p.textContent('#main');
+        check(2, tag, 'courses list: no footer note, no recognition quote', !LINT.test(t3) && !/“/.test(t3), (t3.match(LINT) || [''])[0]);
+        await p.evaluate(() => window.scrollTo(0, document.body.scrollHeight)); await shot(p, `${tag}-2-courses-foot`);
+      }
+
       check(0, tag, 'no sideways scroll', await noSideScroll(p));
       check(0, tag, '0 console errors', errors.length === 0, errors.slice(0, 3).join(' | '));
       await ctx.close();

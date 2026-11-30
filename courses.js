@@ -218,6 +218,32 @@ function searchCourses(cat, q, summary, opts) {
   return HS.searchCourses(L, q, c => ({ name: c.name, short: shortName(c), equivalent: equivalentLabel(cat, c), body: [bodyLabel(c.id), c.certifyingBody || ''].join(' '),
     providers: (c.providers || []).map(p => p.name), codes: c.countries || [], countries: (c.countries || []).map(countryName), places: (summary && summary[c.id] && summary[c.id].places) || [] }), opts);
 }
-const api = { COUNTRY, countryName, countryCodeOf, WORLD, worldOf, inPlace, placeLabel, langsOf, langOk, languageLabel, courseSummary, countFor, languagesIn, countriesIn, courseTotals, FAMILIES, familyOf, bodyLabel, recognitionOf, relevanceOf, ARC_LIST, STATES_AU, STATUS_LABEL, VARIANT_LABEL, addMonths, addYears, daysBetween, validityOf, expiryFor, certStatus, needsAttention, shortName, courseById, equivalentLabel, isArcList, lengthLabel, upcomingSessions, filterSessions, filterOptions, sessionEvent, planTrip, regionOf, nearSessions, searchCourses };
+/* Curator notes (improve item 2): what the data team wrote for itself ("Arlo template lists…", "Check before showing a nurse
+   price", "See cpdByCollege") stays in data/courses/*.json for the next refresh, and is taken out before anything is served
+   (/api/courses, the static catalogue files, the server pages) or drawn. tests/courses.test.js fails if one gets through. */
+const INTERNAL = {
+  course: ['feeNote', 'cpdNote', 'note', 'notes', 'notInScopeYet', 'acrrmNote', 'qualificationNote', 'sessionNote', 'leads', 'fromSource', 'verifiedScope'],
+  provider: ['feed', 'bookingPlatform', 'note', 'blocked'],
+  session: ['sessionNote', 'priceNote', 'bookingNote', 'bookingUrlNote', 'endNote', 'venueNote', 'cityNote', 'yearNote', 'note', 'cpdNote', 'appliedUpdate', 'fromSource', 'sourceKind', 'sourceRef'],
+  evidence: ['sourceRef', 'sourceKind'],
+};
+/* words that only make sense to us; nothing a doctor sees may contain them */
+const CURATOR_LINT = /\bfeeds?\b|\brows?\b|\barlo\b|check before|not yet listed|see cpdby|\btemplate\b|\bscraped?\b/i;
+const omit = (o, keys) => { if (!o || typeof o !== 'object') return o; const x = { ...o }; for (const k of keys) delete x[k]; return x; };
+function publicCourse(c) {
+  const x = omit(c, INTERNAL.course);
+  if (x.renameNote) x.renameNote = true; /* the app says "May have been renamed (unconfirmed)", never the note */
+  if (Array.isArray(x.providers)) x.providers = x.providers.map(p => omit(p, INTERNAL.provider));
+  return x;
+}
+function publicSession(s) {
+  const x = omit(s, INTERNAL.session);
+  if (Array.isArray(x.durationOptions)) x.durationOptions = x.durationOptions.map(d => omit(d, INTERNAL.evidence));
+  if (x.providerEvidence) x.providerEvidence = omit(x.providerEvidence, INTERNAL.evidence);
+  return x;
+}
+const publicCatalogue = cat => ({ generated: cat && cat.generated, courses: ((cat && cat.courses) || []).map(publicCourse) });
+
+const api = { INTERNAL, CURATOR_LINT, publicCourse, publicSession, publicCatalogue, COUNTRY, countryName, countryCodeOf, WORLD, worldOf, inPlace, placeLabel, langsOf, langOk, languageLabel, courseSummary, countFor, languagesIn, countriesIn, courseTotals, FAMILIES, familyOf, bodyLabel, recognitionOf, relevanceOf, ARC_LIST, STATES_AU, STATUS_LABEL, VARIANT_LABEL, addMonths, addYears, daysBetween, validityOf, expiryFor, certStatus, needsAttention, shortName, courseById, equivalentLabel, isArcList, lengthLabel, upcomingSessions, filterSessions, filterOptions, sessionEvent, planTrip, regionOf, nearSessions, searchCourses };
 if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.HoggyCourses = api;
 })(typeof window !== 'undefined' ? window : globalThis);

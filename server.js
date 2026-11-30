@@ -257,7 +257,8 @@ let courseCache = null;
 function getCourses() {
   const day = new Date().toISOString().slice(0, 10);
   if (courseCache && courseCache.day === day) return courseCache;
-  const raw = courseCache ? courseCache.raw : (() => { const r = f => JSON.parse(fs.readFileSync(path.join(COURSE_DIR, f), 'utf8')); return { cat: r('catalogue.json'), ses: r('sessions.json') }; })();
+  /* curator notes are taken out here, once: nothing below (API, static files, pages) ever sees them */
+  const raw = courseCache ? courseCache.raw : (() => { const r = f => JSON.parse(fs.readFileSync(path.join(COURSE_DIR, f), 'utf8')); const ses = r('sessions.json'); return { cat: HC.publicCatalogue(r('catalogue.json')), ses: { ...ses, sessions: (ses.sessions || []).map(HC.publicSession) } }; })();
   const sessions = (raw.ses.sessions || []).filter(s => s.end >= day).sort((a, b) => a.start < b.start ? -1 : a.start > b.start ? 1 : 0);
   const byCourse = new Map(); for (const s of sessions) (byCourse.get(s.courseId) || byCourse.set(s.courseId, []).get(s.courseId)).push(s);
   const pack = obj => { const body = JSON.stringify(obj); return { body, gz: zlib.gzipSync(body), etag: '"' + sha(body).slice(0, 20) + '"' }; };
@@ -859,12 +860,19 @@ const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; cha
 const ICONS = new Set(['icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png', 'icons/og.png']);
 const PUBLIC = new Set(['index.html', 'app.js', 'parse.js', 'pack.js', 'stats.js', 'courses.js', 'data/courses/catalogue.json', 'data/courses/sessions.json', 'styles.css', 'lib/series.js', 'lib/coverage.js', 'lib/specialties.js', 'lib/listings.js', 'lib/search.js', 'lib/art.js', 'lib/experiences.js', 'lib/trip.js', 'data/experiences/experiences.json', 'motion.js', 'fonts/plex-sans-condensed-700.woff2', 'data/conferences.js', 'data/holidays.js', 'data/cpd-nz.js', 'admin.html', 'admin.js']);
 const DEMO_BODY = '<body data-demo="1">'; /* the app shows the "Preview" line under You, not over the page */
+/* the bundled course files (the app's fallback on a static host): served without the curator notes, built once */
+const COURSE_FILES = new Map();
+function publicCourseFile(rel) {
+  if (!COURSE_FILES.has(rel)) { const j = JSON.parse(fs.readFileSync(path.join(__dirname, rel), 'utf8')); COURSE_FILES.set(rel, Buffer.from(JSON.stringify(rel.endsWith('catalogue.json') ? HC.publicCatalogue(j) : { generated: j.generated, sessions: (j.sessions || []).map(HC.publicSession) }))); }
+  return COURSE_FILES.get(rel);
+}
 function serveStatic(req, res, url) {
   let rel; try { rel = decodeURIComponent(url.pathname).replace(/^\/+/, '') || 'index.html'; } catch (e) { return html(req, res, 400, PAGES.notFound(req)); }
   if (rel === 'favicon.ico') rel = 'icons/icon-192.png';
   /* anything else is the friendly 404 page (the API answers JSON 404s itself) */
   if (!PUBLIC.has(rel) && !ICONS.has(rel)) return html(req, res, 404, PAGES.notFound(req));
   const f = path.join(__dirname, rel);
+  if (rel === 'data/courses/catalogue.json' || rel === 'data/courses/sessions.json') return send(req, res, MIME['.json'], publicCourseFile(rel));
   fs.readFile(f, (e, d) => { if (e) return html(req, res, 404, PAGES.notFound(req)); if (rel === 'index.html') { let t = String(d).replace(/%ORIGIN%/g, PAGES.originOf(req)); if (DEMO) t = t.replace('<body>', DEMO_BODY); d = Buffer.from(t); } res.writeHead(200, { 'Content-Type': MIME[path.extname(f)] || 'application/octet-stream', 'Cache-Control': rel.startsWith('fonts/') ? 'public, max-age=31536000, immutable' : ICONS.has(rel) ? 'public, max-age=86400' : 'no-cache' }); res.end(req.method === 'HEAD' ? undefined : d); });
 }
 

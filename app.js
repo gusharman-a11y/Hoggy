@@ -752,9 +752,10 @@ function cpdFact(c) {
   return fact('CPD', CHECK);
 }
 function feeFact(c) {
-  if (c.feeRange && c.feeSource) return fact('Fees', esc(c.feeRange.text), `${c.feeNote ? esc(c.feeNote) + ' ' : ''}${srcLink(c.feeSource)}`);
+  /* the fee, then the source link: curator notes (feeNote, cpdNote, sessionNote) never render (improve item 2) */
+  if (c.feeRange && c.feeSource) return fact('Fees', esc(c.feeRange.text), srcLink(c.feeSource));
   const ex = (c.feeExamples || []).filter(x => x.sourceUrl);
-  return fact('Fees', CHECK, [c.feeNote ? esc(c.feeNote) : '', ex.map(x => srcLink(x.sourceUrl, x.provider + ' ↗')).join(' · ')].filter(Boolean).join(' '));
+  return fact('Fees', CHECK, ex.map(x => srcLink(x.sourceUrl, x.provider + ' ↗')).join(' · '));
 }
 /* the same kind of certificate from other bodies, and only the recognition statements the catalogue quotes */
 function familyPanel(fam, place, lang, cur) {
@@ -768,7 +769,7 @@ function familyPanel(fam, place, lang, cur) {
   return `<section class="panel family" aria-label="${esc(fam.label)}"><h3>${esc(fam.label)}</h3><p class="note">Check which your employer accepts.</p>
     <div class="list">${main.map(row).join('')}</div>
     ${more.length ? `<details class="overseas"><summary>Also overseas <span class="tag">${more.length}</span></summary><div class="list">${more.map(row).join('')}</div></details>` : ''}
-    ${rec.map(r => `<p class="note quote">${esc(HC.bodyLabel(r.courseId).replace(/^[^—]*— /, ''))}: “${esc(r.text)}” ${srcLink(r.sourceUrl)}</p>`).join('')}</section>`;
+    ${cur ? rec.map(r => `<p class="note quote">${esc(HC.bodyLabel(r.courseId).replace(/^[^—]*— /, ''))}: “${esc(r.text)}” ${srcLink(r.sourceUrl)}</p>`).join('') : ''}</section>`;
 }
 function courseView(id) {
   const c = courseOf(id);
@@ -789,10 +790,11 @@ function courseView(id) {
   if (!ss.length) {
     return head + facts + `<div class="panel nodates"><h2>No dates yet</h2>${c.renameNote ? '<p class="muted">May have been renamed (unconfirmed).</p>' : ''}<div class="row">${(c.providers || []).filter(p => p.url).map(p => extA(p.schedulePage || p.url, 'Check ' + esc(p.name.split(/[(:;]/)[0].trim()))).join('')}</div></div>` + about + rep;
   }
-  const kinds = [...new Set(ss.map(s => s.sourceKind).filter(Boolean))].slice(0, 3);
   return head + facts + `<div class="section"><h2>Upcoming sessions</h2></div>${courseFilters()}<div class="list sess-list" id="sessList"></div>
     <p class="note">Checked ${esc(fmtD(ss[0].lastVerified))} · prices not converted · “(inferred)”: end date estimated</p>` + about + rep;
 }
+/* the page a doctor can open for a session's dates: the course page when the dates came from a provider's booking API */
+const seenAt = (s, e) => s && s.coursePage && /\/api\//.test(String(e.sourceUrl)) ? s.coursePage : e.sourceUrl;
 function sessionSheet(sid, fallback) {
   const s = sessionById(sid), c = courseOf(s ? s.courseId : fallback && fallback.courseId), e = s ? HC.sessionEvent(s, c) : fallback; if (!e) return;
   if (!CEV.has(e.id) || s) CEV.set(e.id, e);
@@ -802,11 +804,11 @@ function sessionSheet(sid, fallback) {
   const where = s ? placeOf(s) : e.city + ', ' + (e.region || e.country);
   const key = c ? c.id : e.id, lab = dialLabel(e.short || name), sub = range(e) + ' · ' + where;
   const main = `<span class="eyebrow">Course session${c && HC.bodyLabel(c.id) ? ' · ' + esc(HC.bodyLabel(c.id)) : ''}</span><h2>${esc(name)}</h2><p class="dt-line">${esc(e.organiser)} · ${esc(where)}</p>
-  <div class="honest"><span class="pill g">Confirmed</span><span>${e.lastVerified ? 'Checked ' + esc(fmtD(e.lastVerified)) : ''}${srcLink(e.sourceUrl) ? ' · ' + srcLink(e.sourceUrl) : ''}</span>${s && s.providerType === 'commercial' ? '<span class="pill w">Commercial</span>' : ''}</div>
+  <div class="honest"><span class="pill g">Confirmed</span><span>${e.lastVerified ? 'Checked ' + esc(fmtD(e.lastVerified)) : ''}${srcLink(seenAt(s, e)) ? ' · ' + srcLink(seenAt(s, e)) : ''}</span>${s && s.providerType === 'commercial' ? '<span class="pill w">Commercial</span>' : ''}</div>
   ${s ? '' : '<p class="check warn">! No longer listed by the provider</p>'}${lang ? `<p class="check warn">${esc(lang)}</p>` : ''}
   <div class="facts">${fact('When', esc(range(e)), esc(s ? HC.lengthLabel(s) : HC.lengthLabel(e)) + (e.endInferred ? ' · end date inferred' : ''))}${fact('Where', esc(where), e.venue ? esc(e.venue) : 'Venue: check provider')}
-    ${fact('Price', m ? esc(m.price) : CHECK, s && s.priceFrom && s.currency && s.currency !== S.profile.currency ? `In ${esc(s.currency)}${s.priceNote ? ' · ' + esc(s.priceNote) : ''}` : s && s.priceNote ? esc(s.priceNote) : '')}${fact('Places', m && m.seats ? esc(m.seats) : 'Check provider')}${fact('Provider', esc(e.organiser) + (s && s.providerType === 'commercial' ? ' <span class="tag">Commercial</span>' : ''))}${fact('Type', esc(HC.VARIANT_LABEL[e.variant] || 'Full course'), e.cpdVerified ? esc(e.cpdHours) + ' CPD hours' : '')}</div>
-  ${opts}${s && (s.accessNote || s.bookingNote || s.sessionNote) ? `<p class="note">${esc([s.accessNote, s.bookingNote, s.sessionNote].filter(Boolean).join(' · '))}</p>` : ''}${pe}
+    ${fact('Price', m ? esc(m.price) : CHECK, s && s.priceFrom && s.currency && s.currency !== S.profile.currency ? `In ${esc(s.currency)}` : '')}${fact('Places', m && m.seats ? esc(m.seats) : 'Check provider')}${fact('Provider', esc(e.organiser) + (s && s.providerType === 'commercial' ? ' <span class="tag">Commercial</span>' : ''))}${fact('Type', esc(HC.VARIANT_LABEL[e.variant] || 'Full course'), e.cpdVerified ? esc(e.cpdHours) + ' CPD hours' : '')}</div>
+  ${opts}${s && s.accessNote ? `<p class="note">${esc(s.accessNote)}</p>` : ''}${pe}
   ${tripSection(e)}
   <div class="row travel"><a class="btn sm" target="_blank" rel="noopener noreferrer" href="${esc(L.flights)}">${icon('plane')} Flights ${icon('ext')}</a><a class="btn sm" target="_blank" rel="noopener noreferrer" href="${esc(L.hotels)}">${icon('bed')} Hotels ${icon('ext')}</a><button class="btn sm" data-act="ics" data-id="${esc(e.id)}">${icon('cal')} Calendar</button>${c ? `<a class="btn sm ghost" href="#/courses/${esc(c.id)}">About course</a>` : ''}</div>`;
   openOverlay(dtFrame({ label: name + ' session', main, bar: '',
@@ -841,7 +843,7 @@ function courseListView() {
   return filters + (fams ? `<div class="section"><h2>Life support and trauma</h2></div><div class="fam-grid">${fams}</div>` : '')
     + `<div class="section"><h2>${q ? 'Courses matching “' + esc(CUI.q) + '”' : 'Other courses'}${place ? ' · ' + esc(HC.placeLabel(place)) : ''}</h2><span class="count">${plural(rest.length, 'course')}</span></div>`
     + (cards ? `<div class="grid">${cards}</div>` : '<div class="empty"><h2>No other courses here</h2><p style="margin-top:16px"><a class="btn ghost" href="#/list-event">List a session</a></p></div>')
-    + `<p class="note">${n0(tot.sessions)} sessions · ${n0(tot.types)} course types · ${n0(tot.countries)} countries · checked ${esc(fmtD(COURSES.cat.generated))}. RACS courses (EMST, CCrISP, ASSET) not yet listed.</p>`;
+    + `<p class="note">${n0(tot.sessions)} sessions · ${n0(tot.types)} course types · ${n0(tot.countries)} countries · checked ${esc(fmtD(COURSES.cat.generated))}</p>`;
 }
 const n0 = v => Number(v || 0).toLocaleString('en-AU');
 function planCourse(sid) {
@@ -1717,7 +1719,7 @@ async function loadStaticCourses() {
   try {
     const [a, b] = await Promise.all(['data/courses/catalogue.json', 'data/courses/sessions.json'].map(u => fetch(u, { credentials: 'same-origin' }).then(x => x.ok ? x.json() : null)));
     if (!a || !b) return false;
-    Object.assign(COURSES, { cat: { generated: a.generated, courses: a.courses }, sessions: HC.upcomingSessions(b.sessions, today()), full: true, loaded: true });
+    Object.assign(COURSES, { cat: HC.publicCatalogue(a), sessions: HC.upcomingSessions(b.sessions.map(HC.publicSession), today()), full: true, loaded: true });
     COURSES.summary = HC.courseSummary(COURSES.sessions, today()); return true;
   } catch (e) { return false; }
 }

@@ -42,9 +42,9 @@
    },
    "feeRange": {
     "currency": "AUD",
-    "min": 1920,
+    "min": 3300,
     "max": 3300,
-    "text": "Doctors $3300, Nurse/Paramedic $1920 (3-day course)"
+    "text": "Doctors $3,300"
    },
    "feeSource": "https://www.apls.org.au/courses/details?eventtemplate=38-apls-2027",
    "feeQuote": "Doctors $3300 Nurse/Paramedic $1920",
