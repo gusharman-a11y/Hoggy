@@ -173,7 +173,7 @@ test('merge: on event platforms (CloudCME, EthosCE) an event-id query string kee
 });
 
 /* dedupe-2026-12: a course date's home is data/courses/sessions.json; conference rows that repeat one are removed with a fix entry
-   (remove + duplicateOfSession), single course runs without a session are tagged kind "course", and the merge guards new rows */
+   (remove + duplicateOfSession), single course runs without a session are tagged listing "course" (not kind: app.js reads that as a course-session event), and the merge guards new rows */
 const CD = require('../tools/course-dupes');
 const COURSES = {
   courses: [{ id: 'atls', name: 'Advanced Trauma Life Support (ATLS), UK (RCS England / RCSEd)' }, { id: 'rcpsg-gi-anastomosis', name: 'GI Anastomosis Techniques Course (RCPSG)' }, { id: 'auc-paediatric-trauma', name: 'Paediatric trauma modules with osteosynthesis workshop (AUC / DGU)' }],
@@ -221,14 +221,16 @@ test('merge guard: a new row that repeats a course session warns, fails with --f
   assert.ok(r.warnings.some(w => /rcs-bss-leeds-2027-03-09: looks like one dated course run/.test(w)));
   fs.writeFileSync(path.join(dir, 'data', 'shards', 'fix-dedupe-test.json'), JSON.stringify([
     { id: dup.id, remove: true, duplicateOfSession: 'atls-full-glasgow-2027-03-02', note: 'same course date as the session' },
-    { id: run.id, set: { kind: 'course' }, note: 'one dated course run' }]));
-  v = node('tools/validate-data.js', '--root', dir, '--today', DAY); assert.equal(v.status, 1); assert.match(v.stdout, /marked remove but is still in conferences\.js[\s\S]*kind fix not applied|kind fix not applied[\s\S]*marked remove/);
+    { id: run.id, set: { listing: 'course' }, note: 'one dated course run' }]));
+  v = node('tools/validate-data.js', '--root', dir, '--today', DAY); assert.equal(v.status, 1); assert.match(v.stdout, /marked remove but is still in conferences\.js[\s\S]*listing fix not applied|listing fix not applied[\s\S]*marked remove/);
   const m = node('tools/merge-shards.js', '--root', dir, '--today', DAY, '--fail-on-course-dupes'); assert.equal(m.status, 0, m.stdout + m.stderr);
   const L = load(dir); assert.ok(!L.some(c => c.id === dup.id), 'removed, and a rebuild from the shard does not bring it back');
-  assert.equal(L.find(c => c.id === run.id).kind, 'course'); assert.equal(L.find(c => c.id === GOOD.id).kind, undefined, 'no kind means conference; other rows untouched');
+  assert.equal(L.find(c => c.id === run.id).listing, 'course'); assert.ok(!L.some(c => 'kind' in c), 'no conference row carries kind');
+  assert.equal(L.find(c => c.id === GOOD.id).listing, undefined, 'no listing means conference; other rows untouched');
   r = JSON.parse(node('tools/validate-data.js', '--root', dir, '--today', DAY, '--json').stdout);
   assert.equal(r.errors.length, 0, r.errors.join('\n')); assert.equal(r.summary.courseSessionDupes, 0); assert.equal(r.summary.upcomingKindCourse, 1); assert.equal(r.summary.upcomingCourseSessions, 4);
-  fs.writeFileSync(path.join(dir, 'data', 'shards', 'fix-dedupe-test.json'), JSON.stringify([{ id: run.id, set: { kind: 'workshop' }, note: 'bad kind' }]));
-  assert.equal(node('tools/merge-shards.js', '--root', dir, '--today', DAY).status, 1, 'unknown kind refused');
-  assert.ok(errs({ ...GOOD, kind: 'workshop' }).some(e => /kind must be/.test(e))); assert.deepEqual(errs({ ...GOOD, kind: 'course' }), []);
+  fs.writeFileSync(path.join(dir, 'data', 'shards', 'fix-dedupe-test.json'), JSON.stringify([{ id: run.id, set: { listing: 'workshop' }, note: 'bad listing' }]));
+  assert.equal(node('tools/merge-shards.js', '--root', dir, '--today', DAY).status, 1, 'unknown listing refused');
+  assert.ok(errs({ ...GOOD, listing: 'workshop' }).some(e => /listing must be/.test(e))); assert.deepEqual(errs({ ...GOOD, listing: 'course' }), []);
+  assert.ok(errs({ ...GOOD, kind: 'course' }).some(e => /kind is reserved/.test(e)), 'kind on a conference row is an error');
 });

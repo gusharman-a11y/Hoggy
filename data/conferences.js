@@ -1027,7 +1027,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "26–27 November 2026 Clinical Anatomy Skills Centre",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "sba-cba-anestesiologia-2026",
@@ -1225,7 +1225,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Date 26 November 2026 Start time 09:00",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "anzca-perioperative-medicine-sig-2026",
@@ -1338,7 +1338,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "27.11.2026 Stuttgart 9. Rookie Kurs Endoprothetik: Fokus Knie",
   "verifiedOn": "2026-11-27",
   "lastVerified": "2026-11-27",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "ap-pedicon-2026-2026-11-27",
@@ -1395,7 +1395,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "TRIK 2-Day Halifax, NS Nov 27-28, 2026",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "dateStatus": "confirmed",
@@ -1733,7 +1733,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Sat 28 Nov 2026 - Sun 29 Nov 2026 View £875.00 View Weston-Super-Mare, United Kingdom",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "rcs-england-advanced-trauma-life-support-atls-reverification-course-2026-11-28",
@@ -1762,7 +1762,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Sat 28 Nov 2026 View £650.00 View Kettering, United Kingdom",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "135th-shikoku-regional-meeting-of-the-japanese-society-of-internal-2026-11-29",
@@ -1991,7 +1991,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "TRIK 2-Day Toronto, ON SickKids Simulation Centre Nov 30-Dec 1, 2026",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "dgav-kurs-aktuelle-leberchirurgie-2026-2026-11-30",
@@ -2104,7 +2104,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Course date 30 November 2026 Duration 7 hours Credits 6 Location RCSI Dublin",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "pridoc-2026",
@@ -2161,7 +2161,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Mon 30 Nov 2026 - Wed 02 Dec 2026 View £800.00 View READING, United Kingdom",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "sfar-jeunes-ar-against-the-machines-paris-30-nov-2026",
@@ -2274,7 +2274,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "1 Dec 2026 FULL",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "cosmos-consultation-skills-for-surgeons-module-a-glasgow-dec-202-2026-12-01",
@@ -2303,7 +2303,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "1 Dec 2026 - Enquire now",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "dsko-i-kursus-straleterapi-aarhus-dec-2026-2026-12-01",
@@ -2332,7 +2332,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Stråleterapi Kurset afholdes i Aarhus den 1.-2. december 2026",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "esu-art-in-flexible-2026-step-2-2026-12-01",
@@ -2389,7 +2389,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "ID. 37209 Etterutdanningskurs i psykiatri 2025-serien - modul 3 1-3. des. 2026 Britannia Hotel",
   "verifiedOn": "2026-11-30",
   "lastVerified": "2026-11-30",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "ircad-robotic-hepatic-and-pancreatic-surgery-advanced-course-strasbourg-1-dec-20",
@@ -2418,7 +2418,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Waiting list: December 1-2, 2026",
   "verifiedOn": "2026-11-30",
   "lastVerified": "2026-11-30",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "journees-dermatologiques-de-paris-2026-2026-12-01",
@@ -2531,7 +2531,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "RCOG Basic Practical Skills in Obstetrics and Gynaecology 1-2 December 2026 Location | Bradford",
   "verifiedOn": "2026-11-25",
   "lastVerified": "2026-11-25",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "rcs-england-core-skills-in-laparoscopic-surgery-course-london-1-dec-2026-12-01",
@@ -2560,7 +2560,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Tue 01 Dec 2026 - Wed 02 Dec 2026 View £945.00 View LONDON, United Kingdom",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "rcs-england-surgical-skills-for-students-and-health-professionals-ss-2026-12-01",
@@ -2589,7 +2589,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Tue 01 Dec 2026 View £299.00 View LONDON, United Kingdom",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "sharp-healthcare-aloha-conference-2026",
@@ -2702,7 +2702,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "AIME Diamond Valley, AB December 2, 2026",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "slu-community-connections-age-of-ai-exploring-the-promise-and-impact-of-ai-in-pr",
@@ -3237,7 +3237,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Next start date 3/4 December 2026",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "bapn-paediatric-grid-training-days-winter-2026-2026-12-03",
@@ -3350,7 +3350,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "3 Dec 2026 FULL",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "bdi-bronchoskopie-nurnberg-dec-2026-2026-12-03",
@@ -3379,7 +3379,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "03.12.2026 - 05.12.2026 Nürnberg Bayern Praktische Kurse Bronchoskopie Präsenzveranstaltung",
   "verifiedOn": "2026-11-27",
   "lastVerified": "2026-11-27",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "biemond-cursus-epilepsie-en-slaapstoornissen-2026-2026-12-03",
@@ -3465,7 +3465,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "AIME Diamond Valley, AB December 3, 2026",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "cooper-pediatric-trauma-care-saving-lives-for-the-future-2026",
@@ -3692,7 +3692,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Dec 03 2026 - Dec 04 2026 ESIR course – Endovascular treatment of acute ischaemic stroke Maastricht, The Netherlands",
   "verifiedOn": "2026-11-29",
   "lastVerified": "2026-11-29",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "esu-masterclass-on-focal-therapy-for-localised-prostate-cancer-2-2026-12-03",
@@ -3861,7 +3861,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Available: December 3-5, 2026",
   "verifiedOn": "2026-11-30",
   "lastVerified": "2026-11-30",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "mayo-21st-annual-practical-course-in-dermoscopy-update-on-malignant-melanom-2026",
@@ -3974,7 +3974,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Austin in December | DoubleTree by Hilton Austin December 03 - 04, 2026",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "npi-joint-exam-and-injections-with-an-introduction-to-ultrasound-guidance-the-fi",
@@ -4003,7 +4003,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Austin in December | DoubleTree by Hilton Austin December 03 - 04, 2026",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "npi-point-of-care-ultrasound-pocus-austin-dec-2026-2026",
@@ -4032,7 +4032,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Austin in December | DoubleTree by Hilton Austin December 03 - 04, 2026",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "project-90-bsg-the-great-scottish-gut-summit-2026",
@@ -4397,7 +4397,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Course date 04 December 2026 Duration 7 hours Credits 7.5 Location RCSI Dublin",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "biemond-cursus-neuromusculaire-ziekten-2026-2026-12-04",
@@ -4874,7 +4874,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Fri 04 Dec 2026 View £500.00 View NOTTINGHAM, United Kingdom",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "rsm-otology-technology-innovation-and-investment-2026",
@@ -5299,7 +5299,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Austin in December | DoubleTree by Hilton Austin December 05 - 06, 2026",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "npi-bioidentical-hrt-optimization-part-ii-clinical-conversations-austin-dec-2026",
@@ -5328,7 +5328,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Austin in December | DoubleTree by Hilton Austin December 05 - 06, 2026",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "npi-exercise-stress-testing-austin-dec-2026-2026",
@@ -5357,7 +5357,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Austin in December | DoubleTree by Hilton Austin December 05 - 06, 2026",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "npi-musculoskeletal-ultrasound-scanning-and-injection-guidance-the-next-step-aus",
@@ -5386,7 +5386,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Austin in December | DoubleTree by Hilton Austin December 05 - 06, 2026",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "racp-sa-research-forum-2026",
@@ -5837,7 +5837,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "H-kursus: MDT Kurset afholdes i Aalborg den 7.-9. december 2026",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "hospitalist-and-internal-medicine-sarasota-dec-2026",
@@ -5922,7 +5922,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "DISCOUNT! Introduction to Adult Echocardiography Dates: December 7 - 11, 2026",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "ircad-laparoscopic-urologic-surgery-intensive-course-strasbourg-7-dec-2026",
@@ -5951,7 +5951,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Waiting list: December 7-11, 2026",
   "verifiedOn": "2026-11-30",
   "lastVerified": "2026-11-30",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "mayo-expanded-clinical-autonomic-training-december-7-11-2026",
@@ -6036,7 +6036,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Course date 07 December 2026 Duration 7 hours Credits 7 Location RCSI Dublin",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "rcophth-winter-meeting-2026",
@@ -6121,7 +6121,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Mon 07 Dec 2026 View £450.00 View LONDON, United Kingdom",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "rstmh-london-research-in-progress-2026-2026-12-07",
@@ -6235,7 +6235,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Education date 8 December 2026 27 January 2027 19 February 2027 9 March 2027 Royal College of Physicians and Surgeons of Glasgow",
   "verifiedOn": "2026-11-27",
   "lastVerified": "2026-11-27",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "cincinnati-children-s-continuous-renal-replacement-therapy-crrt-2026",
@@ -6376,7 +6376,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Tue 08 Dec 2026 View £750.00 View LONDON, United Kingdom",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "rsm-cardiology-general-day-1-pacing-and-device-programming-2026",
@@ -6630,7 +6630,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Course date 09 December 2026 Duration 2 days Credits 15 Location RCSI Dublin",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "mount-sinai-the-8th-international-prostate-cancer-symposium-and-world-2026",
@@ -6744,7 +6744,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Wed 09 Dec 2026 View £750.00 View LONDON, United Kingdom",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "rcsed-president-s-forum-york-dec-2026-2026-12-09",
@@ -6829,7 +6829,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Accès vasculaires superficiels échoguidés 9 décembre Type inscriptions Tarif Médecins, internes, FFI : membre SFAR à jour 2026",
   "verifiedOn": "2026-11-30",
   "lastVerified": "2026-11-30",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "university-of-miami-xxviii-curso-intensivo-davidson-mestman-diabetes-2026",
@@ -7052,7 +7052,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Dec 10 2026 - Dec 11 2026 ESIR course – Reliability in percutaneous tumour ablation Innsbruck, Austria",
   "verifiedOn": "2026-11-29",
   "lastVerified": "2026-11-29",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "esso-hands-on-course-on-thyroid-cancer-surgery-2026",
@@ -7585,7 +7585,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Date 11 December 2026 Start time 09:00",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "neaapm-fall-meeting-2026",
@@ -8037,7 +8037,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Course date 12 December 2026 Duration 4 hours Credits 4 Location RCSI Dublin",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "jefferson-44th-annual-advances-in-gastroenterology-2026",
@@ -8151,7 +8151,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "12.12.2026 Münster Eine Veranstaltung der Rheumatologischen Fortbildungsakademie GmbH",
   "verifiedOn": "2026-11-29",
   "lastVerified": "2026-11-29",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "sba-acls-advanced-cardiac-life-support-course-rio-de-janeiro-12-dec-2026",
@@ -8180,7 +8180,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "ACLS (Advanced Cardiac Life Support) 12 e 13 de dezembro de 2026 Instituto SBA - Rio de Janeiro",
   "verifiedOn": "2026-11-30",
   "lastVerified": "2026-11-30",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "dateStatus": "confirmed",
@@ -8347,7 +8347,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "ID. 37264 Akuttmedisin for legevaktpersonell 14-15. des. 2026 Garder Kurs og konferansesenter",
   "verifiedOn": "2026-11-30",
   "lastVerified": "2026-11-30",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "cedars-sinai-2026-simulation-training-for-maintenance-of",
@@ -8460,7 +8460,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Waiting list: December 14-15, 2026",
   "verifiedOn": "2026-11-30",
   "lastVerified": "2026-11-30",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "iu-radiology-holiday-magic-at-walt-disney-world-2026",
@@ -8713,7 +8713,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Course date 15 December 2026 Duration 7 hours Credits 6 Location RCSI Dublin",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "1-lippstadter-refresherkurs-zur-sonographie-der-sauglingshufte-nach-g-2026-12-16",
@@ -8828,7 +8828,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Available: December 16-18, 2026",
   "verifiedOn": "2026-11-30",
   "lastVerified": "2026-11-30",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "rcpsych-volunteering-and-international-psychiatry-sig-winter-2026",
@@ -9367,7 +9367,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Mon 28 Dec 2026 View ₹5,500.00 View MANGALORE, India",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "mer-endocrinology-for-primary-care-las-vegas-2026-12-29",
@@ -9549,7 +9549,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Date: 6 January 2027 - 6 January 2027 Time: 09.00 - 17.10 Location RCPCH 5-11 Theobald's Road London",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "aacr-special-conference-cancer-biology-informed-radioligand-therapy-2027",
@@ -9691,7 +9691,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "07.01.2027 - 09.01.2027 Hannover Eine Veranstaltung der Rheumatologischen Fortbildungsakademie GmbH",
   "verifiedOn": "2026-11-29",
   "lastVerified": "2026-11-29",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "dateStatus": "confirmed",
@@ -9778,7 +9778,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Minimally Invasive Gynecologic Surgery Course and Cadaver Lab 8 January, 2027 @ 8:00 am - 10 January, 2027 @ 5:00 pm PST",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "iu-ultrasound-guided-injections-beginner-level-course-intermediate-2027",
@@ -9863,7 +9863,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "9 Jan 2027 FULL",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "facial-anatomy-ultrasound-and-aesthetic-medicine-course-iclo-verona-2027-01-09",
@@ -10167,7 +10167,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "ID. 37812 Akuttmedisin for legevaktpersonell 11-12. jan. 2027 Garder Kurs og konferansesenter",
   "verifiedOn": "2026-11-30",
   "lastVerified": "2026-11-30",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "bsge-state-of-the-art-endoscopic-practical-skills-course-2027",
@@ -10224,7 +10224,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Stråleterapi del I Kurset afholdes i Aarhus den 11.-15. januar 2027",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "endometriose-gjennom-livet-oslo-11-jan-2027-2027-01-11",
@@ -10281,7 +10281,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "ID. 37691 Klinisk emnekurs i allmennmedisin - Tidlig kognitiv svikt og psykogeriatri på fastlegekontoret 11-12. jan. 2027 Soria Moria Hotell og konferansesenter",
   "verifiedOn": "2026-11-30",
   "lastVerified": "2026-11-30",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "dateStatus": "confirmed",
@@ -10420,7 +10420,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Date 12 January 2027 Start time 09:00",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "asccp-comprehensive-colposcopy-course-long-beach-jan-2027",
@@ -10449,7 +10449,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Jan 13, 2027 - Jan 16, 2027 Hilton Long Beach, Long Beach, CA",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "bekkenbunnskirurgi-teori-og-virkelighet-workshop-l-renskog-13-jan-202-2027-01-13",
@@ -10478,7 +10478,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "ID. 37810 Bekkenbunnskirurgi - Teori og virkelighet. Workshop 13-15. jan. 2027 Akershus Universitetssykehus",
   "verifiedOn": "2026-11-30",
   "lastVerified": "2026-11-30",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "dateStatus": "confirmed",
@@ -10763,7 +10763,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Course date 14 January 2027 Duration 7 hours Credits 7.5 Location RCSI Dublin",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "basic-surgical-skills-edinburgh-jan-2027-2027-01-14",
@@ -10792,7 +10792,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "14 Jan 2027 FULL",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "dateStatus": "confirmed",
@@ -10934,7 +10934,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "14–15 January 2027 Royal College of Physicians and Surgeons of Glasgow",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "oeggg-akademie-gynakologische-endokrinologie-und-reproduktionsmedizin-2027",
@@ -11242,7 +11242,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Course date 15 January 2027 Duration 7 hours Credits 7.5 Location RCSI Dublin",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "mer-internal-medicine-for-primary-care-cardi-palm-springs-2027-01-15",
@@ -11466,7 +11466,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "15.01.2027 Berlin Eine Veranstaltung der Rheumatologischen Fortbildungsakademie GmbH",
   "verifiedOn": "2026-11-29",
   "lastVerified": "2026-11-29",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "uci-train-new-trainers-tnt-essentials-of-primary-care-child-and-adolescent-psych",
@@ -11720,7 +11720,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "ID. 37517 Klinisk emnekurs om hodepine for fastleger 16. jan. 2027 Thon Hotel Opera",
   "verifiedOn": "2026-11-30",
   "lastVerified": "2026-11-30",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "kspen-nst-meeting-2027-2027-01-16",
@@ -12100,7 +12100,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "del 2 (øst) Kurset afholdes i København den 18.-20. januar 2027",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "dsko-h-kursus-forskningstr-ning-del-2-st-copenhagen-jan-2027",
@@ -12129,7 +12129,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Kurset afholdes i København den 18.-20. januar 2027",
   "verifiedOn": "2026-11-29",
   "lastVerified": "2026-11-29",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "esgar-ibus-masterclass-in-small-bowel-imaging-2027-2027-01-18",
@@ -12214,7 +12214,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Course date 18 January 2027 Duration 7 hours Credits 7 Location RCSI Dublin",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "ndafp-big-sky-conference-50th-annual-family-medicine-update-2027",
@@ -12343,7 +12343,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "ID. 37929 Det akutt syke barnet: Pediatrisk akuttmedisin utenfor sykehus (PAMUS) 19. jan. 2027 RS Sjøredningsskolen AS RS Noatun",
   "verifiedOn": "2026-11-30",
   "lastVerified": "2026-11-30",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "grunnleggende-psykoanalystisk-psykodynamisk-teori-om-personlighetsutv-2027-01-19",
@@ -12428,7 +12428,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "ID. 37762 Somatikk for psykiatere. Haukelandskurset 19-20. jan. 2027 Solstrand Fjord Hotel",
   "verifiedOn": "2026-11-30",
   "lastVerified": "2026-11-30",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "51-winterveranstaltung-bielefeld-padiatrische-dermatologie-immunolog-2027-01-20",
@@ -13270,7 +13270,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Course date 21 January 2027 Duration 7 hours Credits 6 Location RCSI Dublin",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "ubc-whistler-orthopaedic-summit-2027",
@@ -14116,7 +14116,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Dermatology from Scratch Saturday, 23 January 2027 Oxford",
   "verifiedOn": "2026-11-29",
   "lastVerified": "2026-11-29",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "primary-care-procedural-skills-hands-on-intensive-training-day-2027-2027",
@@ -14481,7 +14481,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Rigshospitalet Kurset afholdes i København den 25.-26. januar 2027",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "ecnp-roadmap-meeting-on-precision-psychiatry-2027-2027-01-25",
@@ -14626,7 +14626,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "DISCOUNT! Musculoskeletal Ultrasound: The Basics Dates: January 25 - 27, 2027",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "dateStatus": "confirmed",
@@ -14980,7 +14980,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Education date 8 December 2026 27 January 2027 19 February 2027 9 March 2027 Royal College of Physicians and Surgeons of Glasgow",
   "verifiedOn": "2026-11-27",
   "lastVerified": "2026-11-27",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "dateStatus": "estimated",
@@ -15173,7 +15173,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Du 27 au 29 janvier 2027",
   "verifiedOn": "2026-11-30",
   "lastVerified": "2026-11-30",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "dateStatus": "confirmed",
@@ -15619,7 +15619,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "ID. 37767 Introduksjonskurs i mentalisering og mentaliseringsbasert terapi 28-29. jan. 2027 Holberg Terrasse kurs og konferansesenter",
   "verifiedOn": "2026-11-30",
   "lastVerified": "2026-11-30",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "dateStatus": "estimated",
@@ -15672,7 +15672,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "ID. 37890 Klinisk emnekurs i Gynekologi 28-29. jan. 2027 Scandic Hamar",
   "verifiedOn": "2026-11-30",
   "lastVerified": "2026-11-30",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "mcep-midwest-winter-symposium-2027",
@@ -15729,7 +15729,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Regenerative Medicine & Advanced Techniques Dates: January 28 - 29, 2027",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "naspghan-fellows-conference-2027-hollywood",
@@ -16096,7 +16096,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Course date 29 January 2027 Duration 7 hours Credits 7.5 Location Galway",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "bdc-akademie-chirurginnen-auf-dem-weg-nach-oben-modul-1-fuhrungsstrat-2027-01-29",
@@ -16125,7 +16125,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "29.01. bis 30.01.2027 freie Plätze Anmelden Programm download Termin merken (.ics) Chirurginnen auf dem Weg nach oben: Modul 1 – Führungsstrategien Fachgebiete",
   "verifiedOn": "2026-11-27",
   "lastVerified": "2026-11-27",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "bgcs-9th-annual-trainees-and-trainers-meeting-2027",
@@ -16491,7 +16491,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Course date 29 January 2027 Duration 7 hours Credits 7 Location Letterkenny University Hospital",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "nationwide-children-s-12th-annual-pediatric-update-for-advanced-2027",
@@ -16941,7 +16941,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "AIME Awake Halifax, NS January 30, 2027",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "children-s-of-alabama-2027-practical-day-of-pediatrics",
@@ -16998,7 +16998,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "the Park Emergency Management of Severe Burns (EMSB) Course 30 January 2027 at Birmingham Children’s Hospital",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "jefferson-anesthesia-conference-2027",
@@ -17236,7 +17236,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "AIME Clinical Cadaver Halifax, NS January 31, 2027",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "grunnkurs-a-del-2-allmennlegen-og-fastlegekontoret-oslo-31-jan-2027-2027-01-31",
@@ -17265,7 +17265,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "ID. 37720 Grunnkurs A del 2: Allmennlegen og fastlegekontoret 31. jan. - 3. feb. 2027 Scandic Helsfyr",
   "verifiedOn": "2026-11-30",
   "lastVerified": "2026-11-30",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "mayo-clinic-endocrine-update-2027",
@@ -17407,7 +17407,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "ID. 37836 Dagskurs om overgangsalderen - Bli trygg på menopausal hormonterapi i allmennpraksis 1. feb. 2027 Scandic Helsfyr",
   "verifiedOn": "2026-11-30",
   "lastVerified": "2026-11-30",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "doctors-updates-winter-meeting-2027",
@@ -17470,7 +17470,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "ID. 37735 Grunnkurs A - Introduksjon til allmennmedisin 1-4. feb. 2027 Quality Hotel Ramsalt",
   "verifiedOn": "2026-11-30",
   "lastVerified": "2026-11-30",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "mayo-multiple-sclerosis-and-autoimmune-neurology-update-2027",
@@ -17819,7 +17819,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "ID. 37889 Strafferett/straffeprosess for rettsmedisinske sakkyndige (B-kurs) 2-4. feb. 2027 Scandic Nidelven",
   "verifiedOn": "2026-11-30",
   "lastVerified": "2026-11-30",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "dateStatus": "estimated",
@@ -17956,7 +17956,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "ID. 37794 Praktisk kurs i spirometri for leger 3. feb. 2027 Meet Ullevaal",
   "verifiedOn": "2026-11-30",
   "lastVerified": "2026-11-30",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "uva-2027-18th-annual-t-cell-lymphoma-forum-2027-02",
@@ -18267,7 +18267,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Feb 04 2027 - Feb 05 2027 ESIR course – Ablation from A to Z: Liver, Kidney and Lung Strasbourg, France",
   "verifiedOn": "2026-11-29",
   "lastVerified": "2026-11-29",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "mer-internal-medicine-for-primary-care-addic-lake-buena-vista-2027-02-04",
@@ -19854,7 +19854,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "ID. 37813 Akuttmedisin for legevaktpersonell 8-9. feb. 2027 Garder Kurs og konferansesenter",
   "verifiedOn": "2026-11-30",
   "lastVerified": "2026-11-30",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "dsko-h-kursus-straleterapi-del-ii-aarhus-feb-2027",
@@ -19883,7 +19883,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Kurset afholdes i Århus den 8.-12. februar 2027",
   "verifiedOn": "2026-11-29",
   "lastVerified": "2026-11-29",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "emnekurs-i-aksept-og-forpliktelsesterapi-act-stavanger-8-feb-2027-2027-02-08",
@@ -19912,7 +19912,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "ID. 37695 Emnekurs i Aksept og forpliktelsesterapi (ACT) 8-9. feb. 2027 Clarion Hotel Energy, Stavanger",
   "verifiedOn": "2026-11-30",
   "lastVerified": "2026-11-30",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "emnekurs-i-lungesykdommer-stavanger-8-feb-2027-2027-02-08",
@@ -19941,7 +19941,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "ID. 37868 Emnekurs i lungesykdommer 8-11. feb. 2027 Clarion Hotel Energy, Stavanger",
   "verifiedOn": "2026-11-30",
   "lastVerified": "2026-11-30",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "grunnkurs-a-del-2-allmennlegen-og-fastlegekontoret-oslo-8-feb-2027-2027-02-08",
@@ -19970,7 +19970,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "ID. 37553 Grunnkurs A del 2: Allmennlegen og fastlegekontoret 8-11. feb. 2027 Thon Hotel Opera",
   "verifiedOn": "2026-11-30",
   "lastVerified": "2026-11-30",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "cme-seminars-internal-medicine-and-primary-care-clinical-updates-sarasota-2027-0",
@@ -20027,7 +20027,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Waiting list: February 8-12, 2027",
   "verifiedOn": "2026-11-30",
   "lastVerified": "2026-11-30",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "mayo-infectious-diseases-practice-updates-2027",
@@ -20168,7 +20168,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "ID. 37881 Samtaleverktøyet ICIT grunnkurs - klinisk emnekurs for fastleger 8-9. feb. 2027 Son Spa",
   "verifiedOn": "2026-11-30",
   "lastVerified": "2026-11-30",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "smerter-i-muskel-og-skjelett-trondheim-8-feb-2027-2027-02-08",
@@ -20390,7 +20390,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "ID. 37872 Akuttmedisin for leger og legevaktspersonell 9-10. feb. 2027 Helgelandssykehuset HF",
   "verifiedOn": "2026-11-30",
   "lastVerified": "2026-11-30",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "basic-fracture-fixation-dublin-feb-2027-2027-02-09",
@@ -20419,7 +20419,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Course date 09 February 2027 Duration 7 hours Credits 7.5 Location RCSI Dublin",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "caep-aime-francophone-ayer-s-cliff-9-feb-2027",
@@ -20448,7 +20448,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "AIME francophone Ayer's Cliff, QC 9 Février 2027",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "essentials-of-local-anaesthesia-in-podiatry-glasgow-feb-2027-2027-02-09",
@@ -20557,7 +20557,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "AIME francophone Ayer's Cliff, QC 10 Février 2027",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "easl-steatotic-liver-disease-summit-2027",
@@ -20614,7 +20614,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "ID. 37858 Forebyggende medisin, helsefremmende arbeid og folkehelsearbeid. Kurs C i det obligatoriske kursprogrammet i spesialistutdanningen i samfunnsmedisin 10-11. feb. 2027 Legenes hus, Oslo",
   "verifiedOn": "2026-11-30",
   "lastVerified": "2026-11-30",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "grunnkurs-b-del-2-allmennlegens-roller-og-samarbeidspartnere-flor-10-2027-02-10",
@@ -20643,7 +20643,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "ID. 37829 Grunnkurs B, Del 2 - Allmennlegens roller og samarbeidspartnere 10-12. feb. 2027 Quality Hotel Florø",
   "verifiedOn": "2026-11-30",
   "lastVerified": "2026-11-30",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "pcds-essential-dermatology-series-1-london-10-feb-2027",
@@ -20672,7 +20672,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Essential Dermatology Series 1 Wednesday, 10 February 2027 London",
   "verifiedOn": "2026-11-29",
   "lastVerified": "2026-11-29",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "dateStatus": "confirmed",
@@ -21004,7 +21004,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "11 Feb 2027 - Book online",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "dgav-kurs-ced-chirurgie-grundlagen-strategien-und-konzepte-2027-2027-02-11",
@@ -21257,7 +21257,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Date 11 February 2027 Start time 09:00",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "pcds-essential-dermatology-series-2-london-11-feb-2027",
@@ -21286,7 +21286,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Essential Dermatology Series 2 Thursday, 11 February 2027 London",
   "verifiedOn": "2026-11-29",
   "lastVerified": "2026-11-29",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "dateStatus": "confirmed",
@@ -21341,7 +21341,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "11.02.2027 - 13.02.2027 Wuppertal Eine Veranstaltung der Rheumatologischen Fortbildungsakademie GmbH",
   "verifiedOn": "2026-11-29",
   "lastVerified": "2026-11-29",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "rsm-patient-safety-seen-heard-believed-improving-healthcare-outcomes-2027",
@@ -21596,7 +21596,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Course date 12 February 2027 Duration 7 hours Credits 7.5 Location RCSI Dublin",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "billings-clinic-2027-cardiology-symposium",
@@ -22077,7 +22077,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "When is this course held? 13th and 14th February 2027, 27th and 28th March 2027, 22nd and 23rd May 2027, 10th and 11th July 2027, 6th and 7th November 2027",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "jahrestagung-lv-westfalen-lippe-im-bvdd-2027-2027-02-13",
@@ -22767,7 +22767,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "15 Feb 2027 - Book online",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "grunnkurs-c-allmennlegen-og-helsefremmende-arbeid-trondheim-15-feb-20-2027-02-15",
@@ -22796,7 +22796,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "ID. 37884 Grunnkurs C - Allmennlegen og helsefremmende arbeid 15-17. feb. 2027 Britannia Hotel",
   "verifiedOn": "2026-11-30",
   "lastVerified": "2026-11-30",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "introduction-to-critical-care-ultrasound-st-petersburg-feb-2027-2027",
@@ -22825,7 +22825,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Introduction to Critical Care Ultrasound Dates: February 15 - 17, 2027",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "introduction-to-emergency-medicine-ultrasound-st-petersburg-feb-2027-2027",
@@ -22854,7 +22854,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Introduction to Emergency Medicine Ultrasound Dates: February 15 - 17, 2027",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "iowa-fundamentals-of-emergency-medicine-2027",
@@ -22967,7 +22967,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Course date 15 February 2027 Duration 7 hours Credits 7 Location RCSI Dublin",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "dateStatus": "estimated",
@@ -23048,7 +23048,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "ID. 37579 Akuttmedisin for legevaktspersonell 16-17. feb. 2027 Innolab",
   "verifiedOn": "2026-11-30",
   "lastVerified": "2026-11-30",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "anesthesia-update-orlando-feb-2027-2027",
@@ -23133,7 +23133,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Course date 16 February 2027 Duration 7 hours Credits 7.5 Location RCSI Dublin",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "mayo-ecg-interpretation-nuts-bolts-from-analysis-to-management-2027",
@@ -23639,7 +23639,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "ID. 37776 ParkinsonNet grunnkurs - Helse Vest 17. feb. 2027 Bikuben kurs- og konferansesenter",
   "verifiedOn": "2026-11-30",
   "lastVerified": "2026-11-30",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "sccot-21-curso-internacional-de-cirugia-de-columna-2027",
@@ -23837,7 +23837,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "DISCOUNT! Advanced Critical Care Ultrasound Dates: February 18 - 19, 2027",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "advanced-emergency-medicine-ultrasound-st-petersburg-feb-2027-2027",
@@ -23866,7 +23866,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "DISCOUNT! Advanced Emergency Medicine Ultrasound Dates: February 18 - 19, 2027",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "advanced-upper-gi-emergency-management-dublin-feb-2027-2027-02-18",
@@ -23895,7 +23895,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Course date 18 February 2027 Duration 7 hours Credits 7.5 Location RCSI Dublin",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "dateStatus": "confirmed",
@@ -24196,7 +24196,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Feb 18 2027 - Feb 19 2027 ESIR course – Percutaneous Cryoablation for Breast Cancer Milan, Italy",
   "verifiedOn": "2026-11-29",
   "lastVerified": "2026-11-29",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "geriatrics-and-psychiatry-for-primary-care-duck-key-feb-2027",
@@ -24306,7 +24306,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "ID. 37774 Klinisk emnekurs om vanlige hormonelle problemstillinger aktuelle i allmennpraksis (ikke diabetes) 18-19. feb. 2027 Klinikk Kongsberg sykehus",
   "verifiedOn": "2026-11-30",
   "lastVerified": "2026-11-30",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "masterclasses-in-dermatology-2027",
@@ -24779,7 +24779,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Education date 8 December 2026 27 January 2027 19 February 2027 9 March 2027 Royal College of Physicians and Surgeons of Glasgow",
   "verifiedOn": "2026-11-27",
   "lastVerified": "2026-11-27",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "dateStatus": "confirmed",
@@ -25034,7 +25034,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Course date 19 February 2027 Duration 7 hours Credits 7.5 Location RCSI Dublin",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "mer-neurology-psychiatry-for-primary-care-lake-buena-vista-2027-02-19",
@@ -25732,7 +25732,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "ID. 37931 Det akutt syke barnet: Pediatrisk akuttmedisin utenfor sykehus (PAMUS) 21. feb. 2027 RS Sjøredningsskolen AS RS Noatun",
   "verifiedOn": "2026-11-30",
   "lastVerified": "2026-11-30",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "uafp-cme-and-ski-2027",
@@ -25873,7 +25873,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "ID. 37932 Det akutt syke barnet: Pediatrisk akuttmedisin utenfor sykehus (PAMUS) 22. feb. 2027 Clarion Hotel Bergen Airport",
   "verifiedOn": "2026-11-30",
   "lastVerified": "2026-11-30",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "dgav-theatrum-anatomicum-et-chirurgicum-2027-2027-02-22",
@@ -25930,7 +25930,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "22. Februar 2027 - 26. Februar 2027 ICU Beginner Kurs 2027 Hamburg mehr lesen 17.",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "dgppn-kompaktkurs-facharzt-berlin-2027-02-22",
@@ -25959,7 +25959,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Auf einen Blick 22. bis 26. Februar 2027 Präsenz-Veranstaltung Deutscher Bauernverband, Claire-Waldoff-Str. 7, 10117 Berlin",
   "verifiedOn": "2026-11-29",
   "lastVerified": "2026-11-29",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "dateStatus": "confirmed",
@@ -26045,7 +26045,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Waiting list: February 22-26, 2027",
   "verifiedOn": "2026-11-30",
   "lastVerified": "2026-11-30",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "mayo-psychiatry-clinical-updates-2027",
@@ -26186,7 +26186,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "23 Feb 2027 - Enquire now",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "emta-conference-2027-2027-02-23",
@@ -26548,7 +26548,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Time and date Feb. 24, 2027 at 8:00 am - Feb. 24, 2027 at 5:00 pm In-Person Workshop Vancouver Marriott Pinnacle Downtown Hotel (1128 W Hastings St, Vancouver, BC",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "mayo-wound-care-symposium-with-primer-on-vascular-disease-2027",
@@ -26605,7 +26605,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Date 24 February 2027 Start time 09:00",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "rcpch-st-david-s-day-conference-2027-2027-02-24",
@@ -27401,7 +27401,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Dermoscopy for Absolute Beginners Thursday, 25 February 2027 Stratford upon Avon",
   "verifiedOn": "2026-11-29",
   "lastVerified": "2026-11-29",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "reunion-del-grupo-de-trabajo-de-andrologia-y-cirugia-reconstructiva-urologica-ae",
@@ -29311,7 +29311,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Course date 01 March 2027 Duration 7 hours Credits 7 Location RCSI Dublin",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "uarizona-pch-50th-annual-melvin-l-cohen-md-pediatric-update-conference-2027-2027",
@@ -29552,7 +29552,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "March 2 - 3, 2027 Basic Emergency Medicine Ultrasound Course Embassy Suites by Hilton Columbus",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "sahm-annual-meeting-2027",
@@ -30000,7 +30000,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Date 03 March 2027 Start time 09:00",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "rcpsych-faculty-of-forensic-psychiatry-conference-2027-2027-03-03",
@@ -30202,7 +30202,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "ID. 37760 Akutt og kroniske syke barn. Vinterfestukekurs 2027 4-6. mar. 2027 Scandic Narvik Hotel",
   "verifiedOn": "2026-11-30",
   "lastVerified": "2026-11-30",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "dateStatus": "confirmed",
@@ -30401,7 +30401,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Course date 04 March 2027 Duration 7 hours Credits 7.5 Location RCSI Dublin",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "jefferson-26th-annual-cerebrovascular-update-2027",
@@ -30486,7 +30486,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Date 04 March 2027 Start time 09:00",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "mer-neurology-psychiatry-for-primary-care-nassau-2027-03-04",
@@ -30543,7 +30543,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Thu 04 Mar 2027 - Fri 05 Mar 2027 View £750.00 View LONDON, United Kingdom",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "rsm-digital-health-ai-in-diagnostic-imaging-pathology-and-image-2027",
@@ -31112,7 +31112,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Waiting list: March 5-6, 2027",
   "verifiedOn": "2026-11-30",
   "lastVerified": "2026-11-30",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "mayo-headache-symposium-2027",
@@ -31705,7 +31705,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Course date 06 March 2027 Duration 8 hours Credits 6 Location RCSI Dublin",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "mer-internal-medicine-for-primary-care-gastr-ko-olina-2027-03-06",
@@ -31790,7 +31790,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "ID. 37922 Obligatorisk kurs i akuttmedisin. Oppdalsuka 2027 6-7. mar. 2027 Quality Hotel Skifer, Oppdal",
   "verifiedOn": "2026-11-30",
   "lastVerified": "2026-11-30",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "piedmont-heart-institute-augusta-cv-symposium-2027",
@@ -32039,7 +32039,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "ID. 37920 Klinisk emnekurs i pediatri. Oppdalsuka 2027 7-10. mar. 2027 Quality Hotel Skifer, Oppdal",
   "verifiedOn": "2026-11-30",
   "lastVerified": "2026-11-30",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "wilderness-medical-society-winter-conference-2027",
@@ -32124,7 +32124,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "ID. 37865 Akuttmedisin for legevaktpersonell 8-9. mar. 2027 Garder Kurs og konferansesenter",
   "verifiedOn": "2026-11-30",
   "lastVerified": "2026-11-30",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "akuttmedisinsk-ultralyd-pocus-oppdalsuka-2027-oppdal-8-mar-2027-2027-03-08",
@@ -32153,7 +32153,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "ID. 37921 Akuttmedisinsk ultralyd (POCUS). Oppdalsuka 2027 8. mar. 2027 Quality Hotel Skifer, Oppdal",
   "verifiedOn": "2026-11-30",
   "lastVerified": "2026-11-30",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "allergologi-grunnkurs-del-i-bergen-8-mar-2027-2027-03-08",
@@ -32182,7 +32182,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "ID. 37475 Allergologi grunnkurs del I 8-12. mar. 2027 Thon Hotel Rosenkrantz",
   "verifiedOn": "2026-11-30",
   "lastVerified": "2026-11-30",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "basic-skills-in-paediatric-surgery-edinburgh-mar-2027-2027-03-08",
@@ -32211,7 +32211,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Edinburgh 8 Mar 2027 FULL",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "dsko-h-kursus-straleterapi-del-iii-aarhus-mar-2027",
@@ -32240,7 +32240,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Kurset afholdes i Aarhus den 8.-12. marts 2027",
   "verifiedOn": "2026-11-29",
   "lastVerified": "2026-11-29",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "mer-internal-medicine-for-primary-care-neuro-seville-2027-03-08",
@@ -32409,7 +32409,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Education date 8 December 2026 27 January 2027 19 February 2027 9 March 2027 Royal College of Physicians and Surgeons of Glasgow",
   "verifiedOn": "2026-11-27",
   "lastVerified": "2026-11-27",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "bapm-neonatal-neurology-neonate-2027-bristol-2027-03-09",
@@ -32466,7 +32466,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Kurset afholdes i Aarhus den 9.-10. marts 2027",
   "verifiedOn": "2026-11-29",
   "lastVerified": "2026-11-29",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "grunnkurs-a-eu-kurs-1-allmennmedisin-oppdalsuka-2027-oppdal-9-mar-202-2027-03-09",
@@ -32495,7 +32495,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "ID. 37924 Grunnkurs A - EU-kurs 1 Allmennmedisin. Oppdalsuka 2027 9-12. mar. 2027 Quality Hotel Skifer, Oppdal",
   "verifiedOn": "2026-11-30",
   "lastVerified": "2026-11-30",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "laparoscopy-certificate-dublin-mar-2027-2027-03-09",
@@ -32524,7 +32524,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Course date 09 March 2027 Duration 2 days Credits 15 Location RCSI Dublin",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "ohio-acep-certifying-exam-preparation-course-mar-2027",
@@ -32553,7 +32553,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "March 9, 2027 Certifying Exam Preparation Course Ohio University - Dublin Integrated Education Center",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "rcpsych-cbt-in-practice-a-primer-for-clinicians-mar-2027-2027-03-09",
@@ -32893,7 +32893,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "10 Mar 2027 FULL",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "dateStatus": "estimated",
@@ -32946,7 +32946,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "10.03.2027 - 13.03.2027 Nürnberg Bayern Praktische Kurse Sonografie Grundkurs interdisziplinär (entspr. der DEGUM Qualitätsrichtlinien) Präsenzveranstaltung",
   "verifiedOn": "2026-11-29",
   "lastVerified": "2026-11-29",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "beaumont-corewell-health-2027-behavioral-health-symposium",
@@ -33533,7 +33533,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Course date 11 March 2027 Duration 7 hours Credits 7.5 Location RCSI Dublin",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "bsh-new-consultant-s-day-2027-2027-03-11",
@@ -33760,7 +33760,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "ID. 37942 Lungekurs for allmennleger 11-12. mar. 2027 Britannia Hotel",
   "verifiedOn": "2026-11-30",
   "lastVerified": "2026-11-30",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "mayo-23rd-annual-women-s-health-update-2027",
@@ -34317,7 +34317,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "12.03.2027 - 13.03.2027 München AE/DKG-Masterkurs Knieendoprothetik – Modul 3 für das Zertifikat Kniechirurg der DKG",
   "verifiedOn": "2026-11-27",
   "lastVerified": "2026-11-27",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "allergy-asthma-and-immunology-society-of-south-carolina-2027-annual-meeting",
@@ -35296,7 +35296,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "AIME Awake Halifax, NS March 13, 2027",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "cooper-4th-annual-digestive-diseases-update-2027",
@@ -35381,7 +35381,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Emergency Management of Severe Burns (EMSB) Course 13 March 2027 at Pinderfields Hospital",
   "verifiedOn": "2026-11-29",
   "lastVerified": "2026-11-29",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "dateStatus": "confirmed",
@@ -35551,7 +35551,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Sat 13 Mar 2027 - Sun 14 Mar 2027 View £865.00 View MERTHYR TYDFIL, United Kingdom",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "spanza-update-meeting-2027",
@@ -35777,7 +35777,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "AIME Clinical Cadaver Halifax, NS March 14, 2027",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "grunnkurs-c-allmennlegen-og-helsefremmende-arbeid-oppdalsuka-2027-opp-2027-03-14",
@@ -35806,7 +35806,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "ID. 37925 Grunnkurs C - Allmennlegen og helsefremmende arbeid. Oppdalsuka 2027 14-17. mar. 2027 Quality Hotel Skifer, Oppdal",
   "verifiedOn": "2026-11-30",
   "lastVerified": "2026-11-30",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "hjerter-i-allmennpraksis-utfordringer-og-muligheter-oppdalsuka-2027-o-2027-03-14",
@@ -36004,7 +36004,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "ID. 37580 Akuttmedisin for legevaktspersonell 15-16. mar. 2027 Quality Airport Hotel Værnes",
   "verifiedOn": "2026-11-30",
   "lastVerified": "2026-11-30",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "dateStatus": "estimated",
@@ -36113,7 +36113,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Dates 15. März 2027 - 19. März 2027 Veranstaltungsort DIVI Akademie, Schumannstraße 2, 10117 Berlin",
   "verifiedOn": "2026-11-30",
   "lastVerified": "2026-11-30",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "fresh-tracks-in-anesthesia-breckenridge-mar-2027-2027",
@@ -36170,7 +36170,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Available: March 15-17, 2027",
   "verifiedOn": "2026-11-30",
   "lastVerified": "2026-11-30",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "kirurgi-i-allmennpraksis-bod-15-mar-2027-2027-03-15",
@@ -36450,7 +36450,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Ort: Hamburg Zeitraum: 16.–17.03.2027",
   "verifiedOn": "2026-11-27",
   "lastVerified": "2026-11-27",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "dateStatus": "confirmed",
@@ -36508,7 +36508,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "ID. 37857 Miljørettet helsevern, smittevern, beredskap og planarbeid. Obligatorisk kurs B i utdanningsprogrammet for spesialiteten samfunnsmedisin 16-18. mar. 2027 Legenes hus, Oslo",
   "verifiedOn": "2026-11-30",
   "lastVerified": "2026-11-30",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "rfa-kurs-kapillarmikroskopie-zurich-mar-2027",
@@ -36537,7 +36537,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "16.03.2027 Zürich Eine Veranstaltung der Rheumatologischen Fortbildungsakademie GmbH",
   "verifiedOn": "2026-11-29",
   "lastVerified": "2026-11-29",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "topics-in-anesthesia-tucson-mar-2027-2027",
@@ -36932,7 +36932,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "17. März 2027 - 19. März 2027 ICU Beginner Kurs 2027 Würzburg mehr lesen 7. Juli",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "dgkn27-jahrestagung-der-deutschen-gesellschaft-fur-klinische-neuro-2027-03-17",
@@ -36989,7 +36989,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Ort: Hamburg Zeitraum: 17.–18.03.2027",
   "verifiedOn": "2026-11-27",
   "lastVerified": "2026-11-27",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "dateStatus": "confirmed",
@@ -37210,7 +37210,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Dermoscopy for Intermediates Wednesday, 17 March 2027 London",
   "verifiedOn": "2026-11-29",
   "lastVerified": "2026-11-29",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "processed-eeg-peeg-for-anaesthetists-seminar-2027-2027-03-17",
@@ -37710,7 +37710,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Available: March 18-19, 2027",
   "verifiedOn": "2026-11-30",
   "lastVerified": "2026-11-30",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "dateStatus": "estimated",
@@ -37906,7 +37906,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Dermoscopy for Absolute Beginners Thursday, 18 March 2027 London",
   "verifiedOn": "2026-11-29",
   "lastVerified": "2026-11-29",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "rcp-update-in-medicine-london-2027",
@@ -38019,7 +38019,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Accès vasculaires superficiels échoguidés – Mars 2027 18 mars 2027 Type inscriptions Tarif Médecins, internes, FFI avec Pack éducationnel 2027 Gratuit",
   "verifiedOn": "2026-11-30",
   "lastVerified": "2026-11-30",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "dateStatus": "estimated",
@@ -38185,7 +38185,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Course date 18 March 2027 Duration 7 hours Credits 7.5 Location RCSI Dublin",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "youngdgp-bronchoskopie-fur-anfanger-2027-2027-03-18",
@@ -39335,7 +39335,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Ultrasound-Guided Regional Anesthesia Course March 20-21, 2027 | University of North Carolina at Chapel Hill",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "hoag-diabetes-and-obesity-what-s-new-what-s-next-2027",
@@ -39845,7 +39845,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Available: March 22-24, 2027",
   "verifiedOn": "2026-11-30",
   "lastVerified": "2026-11-30",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "ispo-21st-world-congress-2027",
@@ -40016,7 +40016,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "ID. 37933 Det akutt syke barnet: Pediatrisk akuttmedisin utenfor sykehus (PAMUS) 23. mar. 2027 Quality Hotel 33",
   "verifiedOn": "2026-11-30",
   "lastVerified": "2026-11-30",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "dateStatus": "confirmed",
@@ -40187,7 +40187,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Tue 23 Mar 2027 View £280.00 View BURTON-ON-TRENT, United Kingdom",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "sfar-jeunes-journee-infectiologie-paris-23-mar-2027",
@@ -40352,7 +40352,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "ID. 37934 Det akutt syke barnet: Pediatrisk akuttmedisin utenfor sykehus (PAMUS) 24. mar. 2027 Clarion Hotel The Edge Tromsø",
   "verifiedOn": "2026-11-30",
   "lastVerified": "2026-11-30",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "emergency-ent-skills-dublin-mar-2027-2027-03-24",
@@ -40381,7 +40381,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Course date 24 March 2027 Duration 7 hours Credits 7.5 Location RCSI Dublin",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "dateStatus": "estimated",
@@ -40715,7 +40715,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Date 25 March 2027 Start time 09:00",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "tgd-pankreatobiliyer-okul-2027",
@@ -41073,7 +41073,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "When is this course held? 13th and 14th February 2027, 27th and 28th March 2027, 22nd and 23rd May 2027, 10th and 11th July 2027, 6th and 7th November 2027",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "dateStatus": "estimated",
@@ -42393,7 +42393,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Course date 02 April 2027 Duration 7 hours Credits 7.5 Location RCSI Dublin",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "lo-mejor-del-ano-en-artritis-reumatoide-2027-2027-04-02",
@@ -43071,7 +43071,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "ID. 37581 Akuttmedisin for legevaktspersonell 5-6. apr. 2027 Birkebeineren hotel og apartments",
   "verifiedOn": "2026-11-30",
   "lastVerified": "2026-11-30",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "baptist-health-13th-annual-symposium-on-magnetic-resonance-in-2027",
@@ -43152,7 +43152,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "05.04.2027 Praktischer OP-Kurs Gynäkologie | April 2027 | Montag Veranstaltungsort: Unterhaching bei München",
   "verifiedOn": "2026-11-27",
   "lastVerified": "2026-11-27",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "edwards-vaccinology-and-infectious-diseases-symposium-2027",
@@ -43209,7 +43209,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "ID. 37682 Grunnkurs C del 2: Allmennlegen og helsefremmende arbeid 5-7. apr. 2027 Thon Hotel Vika Atrium",
   "verifiedOn": "2026-11-30",
   "lastVerified": "2026-11-30",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "mer-internal-medicine-for-primary-care-cardi-amsterdam-2027-04-05",
@@ -43266,7 +43266,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Course date 05 April 2027 Duration 7 hours Credits 7 Location RCSI Dublin",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "trauma-360-plus-high-fidelity-trauma-and-critical-skills-certifica-2027-04-05",
@@ -43295,7 +43295,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Course date 05 April 2027 Duration 2 days Credits 15 Location RCSI Dublin",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "basic-level-1-emergency-ultrasound-dublin-apr-2027-2027-04-06",
@@ -43324,7 +43324,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Course date 06 April 2027 Duration 7 hours Credits 7.5 Location RCSI Dublin",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "bdc-akademie-viszeralchirurgie-kompakt-kolorektale-chirurgie-berlin-6-2027-04-06",
@@ -43409,7 +43409,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "06.04.2027 Praktischer OP-Kurs Gynäkologie | April 2027 | Dienstag Veranstaltungsort: Unterhaching bei München",
   "verifiedOn": "2026-11-27",
   "lastVerified": "2026-11-27",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "dateStatus": "confirmed",
@@ -43552,7 +43552,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Course date 06 April 2027 Duration 7 hours Credits 6 Location RCSI Dublin",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "dateStatus": "confirmed",
@@ -43855,7 +43855,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Course date 07 April 2027 Duration 7 hours Credits 7.5 Location RCSI Dublin",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "dateStatus": "confirmed",
@@ -44357,7 +44357,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "08.04.2027 - 09.04.2027 Bonn AE-Masterkurs Knie – konzipiert von der AE-ComGen",
   "verifiedOn": "2026-11-27",
   "lastVerified": "2026-11-27",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "aoao-2027-annual-spring-meeting",
@@ -44695,7 +44695,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Apr 08 2027 - Apr 09 2027 ESIR course – TACE and TARE Rome, Italy",
   "verifiedOn": "2026-11-29",
   "lastVerified": "2026-11-29",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "dateStatus": "confirmed",
@@ -44837,7 +44837,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Available: April 8-10, 2027",
   "verifiedOn": "2026-11-30",
   "lastVerified": "2026-11-30",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "dateStatus": "confirmed",
@@ -45088,7 +45088,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "ID. 37912 Praktisk kurs i ECT for psykiatere 8. apr. 2027 Radisson Blu Airport Hotel, Gardermoen",
   "verifiedOn": "2026-11-30",
   "lastVerified": "2026-11-30",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "rfa-sonografie-spezialkurs-polymyalgia-rheumatica-und-riesenzellarteriitis-bad-a",
@@ -45117,7 +45117,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "08.04.2027 - 09.04.2027 Bad Abbach Eine Veranstaltung der Rheumatologischen Fortbildungsakademie GmbH",
   "verifiedOn": "2026-11-29",
   "lastVerified": "2026-11-29",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "sidc-riyadh-2027",
@@ -45514,7 +45514,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "09.04. bis 10.04.2027 freie Plätze Anmelden Programm download Termin merken (.ics) Chirurginnen auf dem Weg nach oben: Modul 2 – Durchsetzungsstrategien im Klinikalltag Fachgebiete",
   "verifiedOn": "2026-11-27",
   "lastVerified": "2026-11-27",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "berliner-fruhjahrssymposium-2027-2027-04-09",
@@ -46105,7 +46105,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "The Difficult Airway Course: Critical Care April 9 ‐ 11, 2027, Boston, MA",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "the-difficult-airway-course-emergency-boston-apr-2027",
@@ -46134,7 +46134,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "The Difficult Airway Course: Emergency April 9 ‐ 11, 2027, Boston, MA",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "ubc-men-s-health-conference-2027",
@@ -46443,7 +46443,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "10 Apr 2027 - Book online",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "keckusc-epilepsy-state-of-the-art-and-future-directions-2027-04",
@@ -46841,7 +46841,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Aalborg Kurset afholdes i Aalborg den 12.-13. april 2027",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "grunnkurs-a-del-2-allmennlegen-og-fastlegekontoret-trondheim-12-apr-2-2027-04-12",
@@ -46870,7 +46870,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "ID. 37882 Grunnkurs A - del 2 Allmennlegen og fastlegekontoret 12-15. apr. 2027 Britannia Hotel",
   "verifiedOn": "2026-11-30",
   "lastVerified": "2026-11-30",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "cme-seminars-infectious-disease-malpractice-sarasota-2027-04-12",
@@ -46927,7 +46927,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Course date 12 April 2027 Duration 7 hours Credits 6 Location RCSI Dublin",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "mayo-clinic-simulation-instructor-development-debriefing-beyond-2027-04-12",
@@ -47008,7 +47008,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "12-15 april 2027 – ST Kurs Ultraljud Datum: 12-15 april 2027 Kursort och",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "winning-in-anesthesia-las-vegas-apr-2027-2027",
@@ -47290,7 +47290,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "April 13 - 14, 2027 Basic Emergency Medicine Ultrasound Course Embassy Suites by Hilton Columbus",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "dateStatus": "confirmed",
@@ -47624,7 +47624,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Course date 14 April 2027 Duration 7 hours Credits 7.5 Location RCSI Dublin",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "certificate-in-teaching-and-assessing-in-clinical-practice-dublin-2027-04-14",
@@ -47653,7 +47653,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Course date 14 April 2027 Duration 3 days Credits 18 Location RCSI Dublin",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "cis-2027-annual-meeting",
@@ -47842,7 +47842,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Course date 14 April 2027 Duration 7 hours Credits 7.5 Location RCSI Dublin",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "dateStatus": "confirmed",
@@ -48232,7 +48232,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "15.04.2027 - 16.04.2027 Berlin AE-Masterkurs Revisionseingriffe in der Hüftendoprothetik",
   "verifiedOn": "2026-11-27",
   "lastVerified": "2026-11-27",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "dateStatus": "estimated",
@@ -48309,7 +48309,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Apr 15, 2027 - Apr 17, 2027 Hyatt Regency McCormack Place, Chicago, IL",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "atrio-ventricular-academy-meeting-avam-2027-2027-04-15",
@@ -48366,7 +48366,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "15.04.2027 - 17.04.2027 Nürnberg Bayern Praktische Kurse Bronchoskopie Präsenzveranstaltung",
   "verifiedOn": "2026-11-27",
   "lastVerified": "2026-11-27",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "dateStatus": "confirmed",
@@ -48650,7 +48650,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Course date 15 April 2027 Duration 7 hours Credits 7.5 Location RCSI Dublin",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "mayo-cv-echo-fiesta-an-in-depth-review-of-echocardiography-for-sonograph-2027",
@@ -48792,7 +48792,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "April 15, 2027 Advanced Emergency Medicine Ultrasound Course Embassy Suites by Hilton Columbus",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "reunion-del-grupo-de-trabajo-de-urologia-oncologica-aeu-2027",
@@ -49266,7 +49266,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "AIME Athabasca, AB April 16, 2027",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "chop-pediatric-dermatology-for-the-practitioner-2027",
@@ -49493,7 +49493,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "April 16, 2027 Ultrasound Guided Nerve Block Course Embassy Suites by Hilton Columbus",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "rheumatology-and-dermatology-for-primary-care-springdale-apr-2027",
@@ -49858,7 +49858,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "AIME Athabasca, AB April 17, 2027",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "emsb-course-belfast-apr-2027-2027-04-17",
@@ -49887,7 +49887,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Hospital Emergency Management of Severe Burns (EMSB) Course 17 April 2027 at Ulster Hospital, Belfast",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "dateStatus": "confirmed",
@@ -50249,7 +50249,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "ID. 37777 ADHD i allmennpraksis - Klinisk emnekurs i allmennmedisin 19-20. apr. 2027 Soria Moria Hotell og konferansesenter",
   "verifiedOn": "2026-11-30",
   "lastVerified": "2026-11-30",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "cme-seminars-behavioral-health-neurology-and-geriatrics-for-primary-care-st-pete",
@@ -50335,7 +50335,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Course date 19 April 2027 Duration 7 hours Credits 7.5 Location RCSI Dublin",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "dermatoskopi-og-behandling-av-hudlesjoner-vestfoldkurset-larvik-19-ap-2027-04-19",
@@ -50364,7 +50364,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "ID. 37946 Dermatoskopi og behandling av hudlesjoner. Vestfoldkurset 19-20. apr. 2027 Farris Bad, Larvik",
   "verifiedOn": "2026-11-30",
   "lastVerified": "2026-11-30",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "ircad-tips-and-tricks-for-therapeutic-eus-advanced-course-strasbourg-19-apr-2027",
@@ -50393,7 +50393,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Available: April 19-20, 2027",
   "verifiedOn": "2026-11-30",
   "lastVerified": "2026-11-30",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "dateStatus": "confirmed",
@@ -50532,7 +50532,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Course date 19 April 2027 Duration 7 hours Credits 6 Location RCSI Dublin",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "dateStatus": "confirmed",
@@ -50675,7 +50675,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Dermatology from Scratch Tuesday, 20 April 2027 Manchester",
   "verifiedOn": "2026-11-29",
   "lastVerified": "2026-11-29",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "seventh-johns-hopkins-rehabilitation-network-limb-loss-and-2027",
@@ -51047,7 +51047,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Course date 21 April 2027 Duration 7 hours Credits 7.5 Location RCSI Dublin",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "mayo-cv-heart-to-heart-advances-in-cardiovascular-critical-care-and-resu-2027",
@@ -51132,7 +51132,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Dermoscopy for Absolute Beginners Wednesday, 21 April 2027 Manchester",
   "verifiedOn": "2026-11-29",
   "lastVerified": "2026-11-29",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "skandinavisk-ct-kurs-i-vestfold-larvik-21-apr-2027-2027-04-21",
@@ -51161,7 +51161,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "ID. 37733 Skandinavisk CT-kurs i Vestfold 21-23. apr. 2027 Farris Bad, Larvik",
   "verifiedOn": "2026-11-30",
   "lastVerified": "2026-11-30",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "dateStatus": "estimated",
@@ -51300,7 +51300,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "22.04.2027 - 24.04.2027 Baden-Baden AE-Basis-Kompaktkurs Standards in der Hüft- und Knieendoprothetik",
   "verifiedOn": "2026-11-27",
   "lastVerified": "2026-11-27",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "basic-level-1-emergency-ultrasound-cork-apr-2027-2027-04-22",
@@ -51329,7 +51329,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Course date 22 April 2027 Duration 7 hours Credits 7.5 Location Cork",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "dateStatus": "estimated",
@@ -51523,7 +51523,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Apr 22 2027 - Apr 23 2027 ESIR course – MSK Embolization Berlin, Germany",
   "verifiedOn": "2026-11-29",
   "lastVerified": "2026-11-29",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "esot-hesperis-course-2027",
@@ -51664,7 +51664,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Austin in April | DoubleTree by Hilton Austin April 22 - 23, 2027",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "npi-joint-exam-and-injections-with-an-introduction-to-ultrasound-guidance-th-2",
@@ -51693,7 +51693,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Austin in April | DoubleTree by Hilton Austin April 22 - 23, 2027",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "npi-point-of-care-ultrasound-pocus-austin-apr-2027-2027",
@@ -51722,7 +51722,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Austin in April | DoubleTree by Hilton Austin April 22 - 23, 2027",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "pcds-dermoscopy-for-intermediates-manchester-22-apr-2027",
@@ -51751,7 +51751,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Dermoscopy for Intermediates Thursday, 22 April 2027 Manchester",
   "verifiedOn": "2026-11-29",
   "lastVerified": "2026-11-29",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "dateStatus": "estimated",
@@ -52558,7 +52558,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Fri 23 Apr 2027 View £750.00 View LONDON, United Kingdom",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "rfa-kurs-orthopadische-rheumatologie-fur-rheumatolog-innen-hannover-apr-2027",
@@ -52587,7 +52587,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "23.04.2027 Hannover Eine Veranstaltung der Rheumatologischen Fortbildungsakademie GmbH",
   "verifiedOn": "2026-11-29",
   "lastVerified": "2026-11-29",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "uchicago-beyond-the-basics-innovations-and-controversies-in-benign-2027",
@@ -52724,7 +52724,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Austin in April | DoubleTree by Hilton Austin April 24 - 25, 2027",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "npi-musculoskeletal-ultrasound-scanning-and-injection-guidance-the-next-step-2",
@@ -52753,7 +52753,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Austin in April | DoubleTree by Hilton Austin April 24 - 25, 2027",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "npi-women-s-health-office-procedures-and-menopause-management-austin-apr-2027-20",
@@ -52782,7 +52782,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Austin in April | DoubleTree by Hilton Austin April 24 - 25, 2027",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "rcs-england-training-the-trainers-developing-educator-skills-ttt-cou-2027-04-24",
@@ -52811,7 +52811,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Sat 24 Apr 2027 View £750.00 View LONDON, United Kingdom",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "vcu-31st-annual-virginia-liver-symposium-and-update-in-2027",
@@ -53007,7 +53007,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Course date 26 April 2027 Duration 7 hours Credits 7.5 Location RCSI Dublin",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "icit-klinisk-fordypning-for-fastleger-smerte-og-symptomforstaelse-og-2027-04-26",
@@ -53206,7 +53206,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "AIME Halifax, NS April 27, 2027 Pre-con to Rural & Remote",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "emsb-course-newcastle-upon-tyne-apr-2027",
@@ -53235,7 +53235,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Emergency Management of Severe Burns (EMSB) Course 27 April 2027 at Royal Victoria Infirmary",
   "verifiedOn": "2026-11-29",
   "lastVerified": "2026-11-29",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "ipeg-2027-annual-meeting",
@@ -53579,7 +53579,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "AIME Halifax, NS April 28, 2027 Pre-con to Rural & Remote",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "dateStatus": "confirmed",
@@ -54076,7 +54076,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "29.04. bis 30.04.2027 freie Plätze Anmelden Termin merken (.ics) VATS OP Kurs: Anatomische Segmentresektion, Sleeve-Lobektomie Fachgebiete",
   "verifiedOn": "2026-11-27",
   "lastVerified": "2026-11-27",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "bdi-innere-medizin-kompakt-meran-apr-2027-2027-04-29",
@@ -55526,7 +55526,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "AIME Clinical Cadaver Halifax, NS May 2, 2027",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "ccmg-2027-annual-scientific-meeting",
@@ -55782,7 +55782,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "DISCOUNT! POCUS for Family Medicine Dates: May 3 - 5, 2027",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "preventive-medicine-2027",
@@ -55895,7 +55895,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Ort: Berlin Zeitraum: 04.–05.05.2027",
   "verifiedOn": "2026-11-27",
   "lastVerified": "2026-11-27",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "kqip-northwest-qi-event-2027-2027-05-04",
@@ -56005,7 +56005,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "DISCOUNT! POCUS for Internal Medicine Dates: May 4 - 5, 2027",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "sfar-acces-vasculaires-superficiels-echoguides-paris-4-may-2027",
@@ -56034,7 +56034,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Accès vasculaires superficiels échoguidés – Mai 2027 4 mai 2027 - 5 mai 2027 Type inscriptions Tarif Médecins, internes, FFI avec Pack éducationnel",
   "verifiedOn": "2026-11-30",
   "lastVerified": "2026-11-30",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "dateStatus": "confirmed",
@@ -56346,7 +56346,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Ort: Berlin Zeitraum: 05.–06.05.2027",
   "verifiedOn": "2026-11-27",
   "lastVerified": "2026-11-27",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "dateStatus": "confirmed",
@@ -56921,7 +56921,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Course date 06 May 2027 Duration 7 hours Credits 7.5 Location RCSI Dublin",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "musc-evidence-based-drug-therapy-update-2027",
@@ -57234,7 +57234,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "07.05.2027 - 08.05.2027 Bayerisch Gmain Bayern Praktische Kurse Echokardiografie Kompaktkurs (entspr. der DEGUM Qualitätsrichtlinien) Präsenzveranstaltung",
   "verifiedOn": "2026-11-29",
   "lastVerified": "2026-11-29",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "dateStatus": "estimated",
@@ -57515,7 +57515,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "ID. 37582 Akuttmedisin for legevaktspersonell 10-11. mai 2027 Garder Kurs og konferansesenter",
   "verifiedOn": "2026-11-30",
   "lastVerified": "2026-11-30",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "bapen-edgbaston-clinical-nutrition-course-2027",
@@ -57600,7 +57600,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "AIME Toronto, ON May 10, 2027 Pre-con to North York's EM Update",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "caep-trik-trauma-resuscitation-course-calgary-may-2027",
@@ -57629,7 +57629,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "TRIK 2-Day Calgary, AB KidSIM Pediatric Simulation Program May 10-11, 2027",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "eso-refresher-course-on-pancreatic-cancer-2027",
@@ -57741,7 +57741,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Available: May 10-12, 2027",
   "verifiedOn": "2026-11-30",
   "lastVerified": "2026-11-30",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "lower-limb-flaps-cadaver-lab-iclo-verona-may-2027-2027-05-10",
@@ -57770,7 +57770,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "INFORMAZIONI CORSO Data 10/05/2027 Luogo Verona Durata 2 giorni",
   "verifiedOn": "2026-11-30",
   "lastVerified": "2026-11-30",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "mayo-47th-annual-practice-of-internal-medicine-2027",
@@ -57855,7 +57855,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Course date 10 May 2027 Duration 7 hours Credits 7 Location RCSI Dublin",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "dateStatus": "estimated",
@@ -58089,7 +58089,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "AIME Toronto, ON May 11, 2027 Pre-con to North York's EM Update",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "grunnkurs-c-del-2-helsefremmende-arbeid-stavanger-11-may-2027-2027-05-11",
@@ -58118,7 +58118,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "ID. 37771 Grunnkurs C, del 2 - Helsefremmende arbeid 11-13. mai 2027 Scandic Stavanger City",
   "verifiedOn": "2026-11-30",
   "lastVerified": "2026-11-30",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "dateStatus": "confirmed",
@@ -58393,7 +58393,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "12 May 2027 FULL",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "dateStatus": "estimated",
@@ -59378,7 +59378,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "ESGAR presents Liver Imaging Workshop May 13 – 14, 2027 Tromsø, Norway",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "eshre-campus-fertility-preservation-edinburgh-2027",
@@ -60001,7 +60001,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "AIME Halifax, NS May 14, 2027 Pre-con to CAEP27",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "mer-cardiology-pulmonology-for-primary-care-san-diego-2027-05-14",
@@ -60223,7 +60223,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Available: May 14-15, 2027",
   "verifiedOn": "2026-11-30",
   "lastVerified": "2026-11-30",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "iv-jornada-de-anestesiologia-do-centro-norte-jacen-2027",
@@ -60413,7 +60413,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "AIME Halifax, NS May 15, 2027 Pre-con to CAEP27",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "caep-aime-awake-halifax-15-may-2027",
@@ -60442,7 +60442,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "AIME Awake Halifax, NS May 15, 2027",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "core-competencies-in-neurosurgery-cranial-dublin-may-2027-2027-05-15",
@@ -60471,7 +60471,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Course date 15 May 2027 Duration 4 hours Credits 4 Location RCSI Dublin",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "dateStatus": "confirmed",
@@ -60641,7 +60641,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "DISCOUNT! Introduction to Adult Echocardiography Dates: May 17 - 21, 2027",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "mayo-rhoton-de-oliveira-microsurgical-and-endoscopic-approaches-for-skull-b-2027",
@@ -60806,7 +60806,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Kurset afholdes i Aarhus den 18.-19. maj 2027",
   "verifiedOn": "2026-11-29",
   "lastVerified": "2026-11-29",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "dateStatus": "confirmed",
@@ -61082,7 +61082,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Course date 18 May 2027 Duration N/A Credits N/A Location RCSI Dublin",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "aeu-curso-de-cirugia-reconstructiva-uretral-madrid-19-may-2027",
@@ -61111,7 +61111,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Cursos Presenciales Curso de cirugía reconstructiva uretral Madrid España Desde : 19/5/2027 Hasta : 20/5/2027",
   "verifiedOn": "2026-11-30",
   "lastVerified": "2026-11-30",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "dateStatus": "estimated",
@@ -61415,7 +61415,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Course date 19 May 2027 Duration 7 hours Credits 7.5 Location RCSI Dublin",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "orthopaedic-update-and-bcoa-annual-meeting-2027",
@@ -61472,7 +61472,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Dermoscopy for Intermediates Wednesday, 19 May 2027 Leicester",
   "verifiedOn": "2026-11-29",
   "lastVerified": "2026-11-29",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "dateStatus": "confirmed",
@@ -61530,7 +61530,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "19-21 maj 2027 – ST Kurs Vulvasjukdomar och STI Datum: 19-21 maj 2027 Kursort och plats: S:t Gertruds Konferens, Malmö",
   "verifiedOn": "2026-11-29",
   "lastVerified": "2026-11-29",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "dateStatus": "confirmed",
@@ -61954,7 +61954,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "ID. 37939 Klinisk emnekurs i stressmestring og egenomsorg 20-21. mai 2027 Villa Sana",
   "verifiedOn": "2026-11-30",
   "lastVerified": "2026-11-30",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "dateStatus": "estimated",
@@ -62059,7 +62059,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Dermoscopy for Absolute Beginners Thursday, 20 May 2027 Liverpool",
   "verifiedOn": "2026-11-29",
   "lastVerified": "2026-11-29",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "rfa-sonografie-der-bewegungsorgane-aufbaukurs-koln-may-2027",
@@ -62088,7 +62088,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "20.05.2027 - 22.05.2027 Köln Eine Veranstaltung der Rheumatologischen Fortbildungsakademie GmbH",
   "verifiedOn": "2026-11-29",
   "lastVerified": "2026-11-29",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "rsm-dermatology-dermatology-clinical-cases-may-2027",
@@ -62346,7 +62346,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Dublin, OH 43016 United States Friday, May 21, 2027 , 8:00 AM to Sunday, May 23, 2027",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "acm-qld-state-conference-2027",
@@ -63016,7 +63016,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "When is this course held? 13th and 14th February 2027, 27th and 28th March 2027, 22nd and 23rd May 2027, 10th and 11th July 2027, 6th and 7th November 2027",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "emsb-course-chelmsford-may-2027",
@@ -63045,7 +63045,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Emergency Management of Severe Burns (EMSB) Course 22 May 2027 at Broomfield Hospital",
   "verifiedOn": "2026-11-29",
   "lastVerified": "2026-11-29",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "dateStatus": "confirmed",
@@ -63297,7 +63297,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Kurset afholdes i Odense den 24.-27. maj 2027",
   "verifiedOn": "2026-11-29",
   "lastVerified": "2026-11-29",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "cme-seminars-internal-medicine-and-geriatrics-for-primary-care-st-pete-beach-202",
@@ -63354,7 +63354,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Available: May 24-28, 2027",
   "verifiedOn": "2026-11-30",
   "lastVerified": "2026-11-30",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "klinisk-emnekurs-i-akuttmedisin-os-24-may-2027-2027-05-24",
@@ -63383,7 +63383,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "ID. 37765 Klinisk emnekurs i akuttmedisin 24-25. mai 2027 Solstrand Hotel&Bad",
   "verifiedOn": "2026-11-30",
   "lastVerified": "2026-11-30",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "mayo-clinic-simulation-instructor-development-comprehensive-cour-2027-05-24",
@@ -63860,7 +63860,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "ID. 37764 Klinisk emnekurs i smertemedisin 26-28. mai 2027 Solstrand Hotel&Bad",
   "verifiedOn": "2026-11-30",
   "lastVerified": "2026-11-30",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "dateStatus": "estimated",
@@ -64363,7 +64363,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "27.05.2027 - 28.05.2027 Bad Pyrmont Eine Veranstaltung der Rheumatologischen Fortbildungsakademie GmbH",
   "verifiedOn": "2026-11-29",
   "lastVerified": "2026-11-29",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "rsm-digital-health-generative-ai-and-llms-in-healthcare-evidence-2027",
@@ -64954,7 +64954,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "ID. 37707 Grunnkurs B - Oslokongressen 2027 30. mai - 1. jun. 2027 Scandic Helsfyr",
   "verifiedOn": "2026-11-30",
   "lastVerified": "2026-11-30",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "akuttmedisin-for-legevaktspersonell-gardermoen-31-may-2027-2027-05-31",
@@ -64983,7 +64983,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "ID. 37660 Akuttmedisin for legevaktspersonell 31. mai - 1. jun. 2027 Garder Kurs og konferansesenter",
   "verifiedOn": "2026-11-30",
   "lastVerified": "2026-11-30",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "dateStatus": "confirmed",
@@ -65039,7 +65039,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Available: May 31 - June 4, 2027",
   "verifiedOn": "2026-11-30",
   "lastVerified": "2026-11-30",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "klinisk-emnekurs-i-svangerskaps-og-barselomsorg-oslokongressen-2027-o-2027-05-31",
@@ -65068,7 +65068,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "ID. 37785 Klinisk emnekurs i svangerskaps og barselomsorg. Oslokongressen 2027 31. mai - 1. jun. 2027 Scandic Helsfyr",
   "verifiedOn": "2026-11-30",
   "lastVerified": "2026-11-30",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "cme-seminars-primary-care-id-sports-medicine-em-delray-beach-2027-05-31",
@@ -65614,7 +65614,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Wed 02 Jun 2027 - Thu 03 Jun 2027 View £750.00 View LONDON, United Kingdom",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "safe-paediatrics-course-yorkshire-2027-2027-06-02",
@@ -65833,7 +65833,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "03.06.2027 - 04.06.2027 Frankfurt am Main AE-Masterkurs Hüfte",
   "verifiedOn": "2026-11-27",
   "lastVerified": "2026-11-27",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "akuttmedisin-for-legevaktspersonell-gardermoen-3-jun-2027-2027-06-03",
@@ -65862,7 +65862,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "ID. 37661 Akuttmedisin for legevaktspersonell 3-4. jun. 2027 Garder Kurs og konferansesenter",
   "verifiedOn": "2026-11-30",
   "lastVerified": "2026-11-30",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "dateStatus": "estimated",
@@ -66080,7 +66080,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Jun 03 2027 - Jun 04 2027 ESIR course – Portovenous Interventions of Liver Düsseldorf, Germany",
   "verifiedOn": "2026-11-29",
   "lastVerified": "2026-11-29",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "esvs-advanced-vascular-ultrasonography-cyprus-2027",
@@ -66221,7 +66221,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "ID. 37875 Klinisk emnekurs i atopisk eksem, håndeksem og urtikaria 3. jun. 2027 Meet Ullevaal",
   "verifiedOn": "2026-11-30",
   "lastVerified": "2026-11-30",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "mayo-np-pa-surgical-updates-2027",
@@ -66278,7 +66278,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Dermoscopy for Absolute Beginners Thursday, 3 June 2027 London",
   "verifiedOn": "2026-11-29",
   "lastVerified": "2026-11-29",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "praktisk-kurs-i-atopisk-eksem-oslo-3-jun-2027-2027-06-03",
@@ -66307,7 +66307,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "ID. 37826 Praktisk kurs i atopisk eksem 3. jun. 2027 Meet Ullevaal",
   "verifiedOn": "2026-11-30",
   "lastVerified": "2026-11-30",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "psych-congress-elevate-2027",
@@ -67142,7 +67142,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Emergency Management of Severe Burns (EMSB) Course 5 June 2027 at Southmead Hospital",
   "verifiedOn": "2026-11-29",
   "lastVerified": "2026-11-29",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "dateStatus": "confirmed",
@@ -67764,7 +67764,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Waiting list: June 8-9, 2027",
   "verifiedOn": "2026-11-30",
   "lastVerified": "2026-11-30",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "mayo-clinic-simulation-instructor-development-basic-course-june-2027-06-08",
@@ -67974,7 +67974,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "09.06.2027 - 12.06.2027 Nürnberg Bayern Praktische Kurse Sonografie-Aufbaukurs interdisziplinär (entspr. der DEGUM Qualitätsrichtlinien) Präsenzveranstaltung",
   "verifiedOn": "2026-11-29",
   "lastVerified": "2026-11-29",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "dateStatus": "confirmed",
@@ -68320,7 +68320,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Dermoscopy for Intermediates Wednesday, 9 June 2027 London",
   "verifiedOn": "2026-11-29",
   "lastVerified": "2026-11-29",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "dateStatus": "estimated",
@@ -68630,7 +68630,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Available: June 10-12, 2027",
   "verifiedOn": "2026-11-30",
   "lastVerified": "2026-11-30",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "dateStatus": "estimated",
@@ -68711,7 +68711,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Advanced Dermoscopy Thursday, 10 June 2027 London",
   "verifiedOn": "2026-11-29",
   "lastVerified": "2026-11-29",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "rsm-digital-health-ethics-liability-and-health-equity-in-digital-2027",
@@ -69167,7 +69167,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Hospital Emergency Management of Severe Burns (EMSB) Course 11 June 2027 at Nottingham City Hospital",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "fsa-2027-annual-meeting-2027",
@@ -70502,7 +70502,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Dreitägiger Kurs ECLS-Ausbildung 16. - 18. 06. 2027 03. - 05. 11. 2027 Getinge Experience Center Frankfurt am Main",
   "verifiedOn": "2026-11-27",
   "lastVerified": "2026-11-27",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "dateStatus": "confirmed",
@@ -70809,7 +70809,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "17.06. bis 18.06.2027 freie Plätze Anmelden Programm download Termin merken (.ics) Hands-on-Kurs Kindertraumatologie Fachgebiete",
   "verifiedOn": "2026-11-27",
   "lastVerified": "2026-11-27",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "carol-nachman-symposium-2027",
@@ -71164,7 +71164,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "18.06.2027 - 19.06.2027 Greifswald AE-Masterkurs: Die komplexe Hüfte: von Gelenkerhalt zu Gelenkersatz - mit Workshops an anatomischen Präparaten",
   "verifiedOn": "2026-11-27",
   "lastVerified": "2026-11-27",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "bdc-akademie-chirurginnen-auf-dem-weg-nach-oben-modul-3-karrierestrat-2027-06-18",
@@ -71193,7 +71193,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "18.06. bis 19.06.2027 freie Plätze Anmelden Programm download Termin merken (.ics) Chirurginnen auf dem Weg nach oben: Modul 3 – Karrierestrategie in eigener Sache Fachgebiete",
   "verifiedOn": "2026-11-27",
   "lastVerified": "2026-11-27",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "emsb-course-preston-jun-2027",
@@ -71222,7 +71222,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Emergency Management of Severe Burns (EMSB) Course 18 June 2027 at Royal Preston Hospital",
   "verifiedOn": "2026-11-29",
   "lastVerified": "2026-11-29",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "mer-internal-medicine-for-primary-care-addic-colorado-springs-2027-06-18",
@@ -71751,7 +71751,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "21. bis 25. Juni 2027 | Die Anmeldung öffnet am 01.03.2027",
   "verifiedOn": "2026-11-29",
   "lastVerified": "2026-11-29",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "dateStatus": "confirmed",
@@ -72292,7 +72292,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Du 23 au 25 juin 2027",
   "verifiedOn": "2026-11-30",
   "lastVerified": "2026-11-30",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "mcg-seizures-spells-and-shakes-neurology-for-the-non-neurologist-2027",
@@ -73857,7 +73857,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "28 - 29 Jun 2027 Leuven, Belgium In Person Robotics Revascularisation Training",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "ircad-laparoscopic-general-surgery-intensive-course-strasbourg-28-jun-2027",
@@ -73886,7 +73886,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Available: June 28 - July 2, 2027",
   "verifiedOn": "2026-11-30",
   "lastVerified": "2026-11-30",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "pri-med-southwest-2027-2027",
@@ -74030,7 +74030,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Ort: Frankfurt am Main Zeitraum: 30.06.–01.07.2027",
   "verifiedOn": "2026-11-27",
   "lastVerified": "2026-11-27",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "dateStatus": "confirmed",
@@ -74202,7 +74202,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "01.07.2027 - 02.07.2027 München AE-Masterkurs Hüfte: Besondere Herausforderungen (mit Live-OP)",
   "verifiedOn": "2026-11-27",
   "lastVerified": "2026-11-27",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "dwg-akademie-basiskurs-praxis-modul-frankfurt-1-jul-2027-2027-07-01",
@@ -74231,7 +74231,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Ort: Frankfurt am Main Zeitraum: 01.07.–02.07.2027",
   "verifiedOn": "2026-11-27",
   "lastVerified": "2026-11-27",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "dateStatus": "estimated",
@@ -74818,7 +74818,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "7. Juli 2027 - 9. Juli 2027 ICU Beginner Kurs 2027 Freiburg mehr lesen 30.",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "spd-52nd-annual-meeting-2027",
@@ -74875,7 +74875,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "08.07.2027 - 09.07.2027 Essen 4. AE-Knie- und Hüftkurs - mit Workshops an anatomischen Präparaten",
   "verifiedOn": "2026-11-27",
   "lastVerified": "2026-11-27",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "dateStatus": "confirmed",
@@ -75066,7 +75066,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Available: July 8-9, 2027",
   "verifiedOn": "2026-11-30",
   "lastVerified": "2026-11-30",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "mayo-genito-urinary-oncology-summit-2027",
@@ -75486,7 +75486,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "When is this course held? 13th and 14th February 2027, 27th and 28th March 2027, 22nd and 23rd May 2027, 10th and 11th July 2027, 6th and 7th November 2027",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "128th-hokuriku-branch-meeting-of-the-japan-gastroenterological-endoscopy-society",
@@ -76172,7 +76172,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Austin in July | Austin Marriott South July 15 - 16, 2027",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "npi-joint-exam-and-injections-with-an-introduction-to-ultrasound-guidance-th-3",
@@ -76201,7 +76201,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Austin in July | Austin Marriott South July 15 - 16, 2027",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "dateStatus": "estimated",
@@ -76419,7 +76419,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Austin in July | Austin Marriott South July 16 - 18, 2027",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "primary-care-update-south-yarmouth-jul-2027",
@@ -76560,7 +76560,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Austin in July | Austin Marriott South July 17 - 18, 2027",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "npi-musculoskeletal-ultrasound-scanning-and-injection-guidance-the-next-step-3",
@@ -76589,7 +76589,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Austin in July | Austin Marriott South July 17 - 18, 2027",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "qld-ace-sanctuary-symposium-2027",
@@ -80129,7 +80129,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Introduction to Critical Care Ultrasound Dates: August 16 - 18, 2027",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "introduction-to-emergency-medicine-ultrasound-st-petersburg-aug-2027-2027",
@@ -80158,7 +80158,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Introduction to Emergency Medicine Ultrasound Dates: August 16 - 18, 2027",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "topics-in-emergency-medicine-canmore-aug-2027-2027",
@@ -80508,7 +80508,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "DISCOUNT! Advanced Critical Care Ultrasound Dates: August 19 - 20, 2027",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "advanced-emergency-medicine-ultrasound-st-petersburg-aug-2027-2027",
@@ -80537,7 +80537,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "DISCOUNT! Advanced Emergency Medicine Ultrasound Dates: August 19 - 20, 2027",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "aqua-queenstown-2027",
@@ -81088,7 +81088,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "ID. 37583 Akuttmedisin for legevaktspersonell 23-24. aug. 2027 Garder Kurs og konferansesenter",
   "verifiedOn": "2026-11-30",
   "lastVerified": "2026-11-30",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "bdi-echokardiografie-grundkurs-portschach-am-worthersee-aug-2027",
@@ -81117,7 +81117,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "23.08.2027 - 27.08.2027 Pörtschach am Wörthersee Praktische Kurse Echokardiografie Grundkurs (entspr. KBV-Richtlinien) Präsenzveranstaltung",
   "verifiedOn": "2026-11-29",
   "lastVerified": "2026-11-29",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "dateStatus": "estimated",
@@ -81691,7 +81691,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "26.08.2027 - 27.08.2027 Leipzig AE-Masterkurs Hüfte",
   "verifiedOn": "2026-11-27",
   "lastVerified": "2026-11-27",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "dateStatus": "confirmed",
@@ -82254,7 +82254,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "30. August bis 03. September 2027",
   "verifiedOn": "2026-11-29",
   "lastVerified": "2026-11-29",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "23rd-aagl-international-congress-2027",
@@ -82751,7 +82751,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "02.09.2027 - 03.09.2027 Braunschweig AE/DKG-Masterkurs Knieendoprothetik – Modul 3 für das Zertifikat Kniechirurg der DKG",
   "verifiedOn": "2026-11-27",
   "lastVerified": "2026-11-27",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "apdw-2027",
@@ -83543,7 +83543,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Stråleterapi Kurset afholdes i Aarhus den 7.-8. september 2027",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "28th-annual-fall-conference-on-integrative-medicine-in-women-s-health-sedona-202",
@@ -84044,7 +84044,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "09.09.2027 - 10.09.2027 Köln AE-Masterkurs Hüfte",
   "verifiedOn": "2026-11-27",
   "lastVerified": "2026-11-27",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "dateStatus": "estimated",
@@ -84208,7 +84208,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Sep 09 2027 - Sep 10 2027 ESIR course – MSK Embolization Strasbourg, France",
   "verifiedOn": "2026-11-29",
   "lastVerified": "2026-11-29",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "mer-internal-medicine-for-primary-care-cardi-lake-buena-vista-2027-09-09",
@@ -84345,7 +84345,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Dermoscopy for Absolute Beginners Thursday, 9 September 2027 Stirling",
   "verifiedOn": "2026-11-29",
   "lastVerified": "2026-11-29",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "rcs-england-training-the-trainers-developing-educator-skills-ttt-cou-2027-09-09",
@@ -84374,7 +84374,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Thu 09 Sep 2027 View £580.00 View LIVERPOOL, United Kingdom",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "52nd-annual-texas-meeting-2027-tsge",
@@ -85237,7 +85237,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Available: September 13-15, 2027",
   "verifiedOn": "2026-11-30",
   "lastVerified": "2026-11-30",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "isuog-world-congress-2027",
@@ -85322,7 +85322,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "DISCOUNT! Musculoskeletal Ultrasound: The Basics Dates: September 13 - 15, 2027",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "cme-seminars-primary-care-emergency-medicine-hot-topics-sarasota-2027-09-13",
@@ -86241,7 +86241,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Essential Dermatology Series 1 Wednesday, 15 September 2027 London",
   "verifiedOn": "2026-11-29",
   "lastVerified": "2026-11-29",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "psych-congress-2027",
@@ -86781,7 +86781,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Available: September 16-17, 2027",
   "verifiedOn": "2026-11-30",
   "lastVerified": "2026-11-30",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "dateStatus": "confirmed",
@@ -86895,7 +86895,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Regenerative Medicine & Advanced Techniques Dates: September 16 - 17, 2027",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "npi-dermatologic-procedures-austin-sep-2027-2027",
@@ -86924,7 +86924,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Austin in September | Austin Marriott South September 16 - 17, 2027",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "npi-joint-exam-and-injections-with-an-introduction-to-ultrasound-guidance-th-4",
@@ -86953,7 +86953,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Austin in September | Austin Marriott South September 16 - 17, 2027",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "npi-point-of-care-ultrasound-pocus-austin-sep-2027-2027",
@@ -86982,7 +86982,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Austin in September | Austin Marriott South September 16 - 17, 2027",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "dateStatus": "confirmed",
@@ -87889,7 +87889,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Austin in September | Austin Marriott South September 18 - 19, 2027",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "npi-musculoskeletal-ultrasound-scanning-and-injection-guidance-the-next-step-4",
@@ -87918,7 +87918,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Austin in September | Austin Marriott South September 18 - 19, 2027",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "npi-women-s-health-office-procedures-and-menopause-management-austin-sep-2027-20",
@@ -87947,7 +87947,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Austin in September | Austin Marriott South September 18 - 19, 2027",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "cec-national-hospital-medicine-palm-springs-2027",
@@ -88228,7 +88228,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Available: September 20-24, 2027",
   "verifiedOn": "2026-11-30",
   "lastVerified": "2026-11-30",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "mayo-clinic-simulation-instructor-development-comprehensive-cour-2027-09-20",
@@ -88339,7 +88339,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "September 21 - 22, 2027 Basic Emergency Medicine Ultrasound Course Embassy Suites by Hilton Columbus",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "14th-annual-fall-conference-on-neonatal-care-napa-2027",
@@ -88934,7 +88934,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Dermoscopy for Absolute Beginners Wednesday, 22 September 2027 Manchester",
   "verifiedOn": "2026-11-29",
   "lastVerified": "2026-11-29",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "rcpe-introduction-to-clinical-research-for-resident-doctors-2027-2027-09-22",
@@ -90304,7 +90304,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "ESGAR presents Liver Imaging Workshop September 27 – 28, 2027 Bordeaux, France",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "mayo-cv-copy-echo-orlando-the-sound-under-the-sun-2027",
@@ -90448,7 +90448,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Essential Dermatology Series 1 Tuesday, 28 September 2027 Manchester",
   "verifiedOn": "2026-11-29",
   "lastVerified": "2026-11-29",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "133e-congres-de-la-sforl-2027-2027-09-29",
@@ -90730,7 +90730,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Dermoscopy for Intermediates Wednesday, 29 September 2027 Manchester",
   "verifiedOn": "2026-11-29",
   "lastVerified": "2026-11-29",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "dateStatus": "confirmed",
@@ -90981,7 +90981,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Advanced Dermoscopy Thursday, 30 September 2027 Manchester",
   "verifiedOn": "2026-11-29",
   "lastVerified": "2026-11-29",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "rcpsych-faculty-of-child-and-adolescent-psychiatry-annual-conference-2027",
@@ -91038,7 +91038,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "30.09.2027 - 02.10.2027 Sendenhorst Eine Veranstaltung der Rheumatologischen Fortbildungsakademie GmbH",
   "verifiedOn": "2026-11-29",
   "lastVerified": "2026-11-29",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "sao-swso-2027-constituent-meeting-orthodontics",
@@ -91630,7 +91630,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Available: October 4-8, 2027",
   "verifiedOn": "2026-11-30",
   "lastVerified": "2026-11-30",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "acccn-asm-2027",
@@ -92607,7 +92607,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "07.10.2027 - 08.10.2027 München AE-Masterkurs Revisionseingriffe in der Hüftendoprothetik",
   "verifiedOn": "2026-11-27",
   "lastVerified": "2026-11-27",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "dateStatus": "confirmed",
@@ -93845,7 +93845,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "værktøjskasse, OUH Kurset afholdes i Odense den 11.-12. oktober 2027",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "cme-seminars-emergency-medicine-and-critical-care-for-primary-care-st-pete-beach",
@@ -94010,7 +94010,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Available: October 12-13, 2027",
   "verifiedOn": "2026-11-30",
   "lastVerified": "2026-11-30",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "rcophth-research-changes-lives-2027",
@@ -94620,7 +94620,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Essential Dermatology Series 2 Wednesday, 13 October 2027 London",
   "verifiedOn": "2026-11-29",
   "lastVerified": "2026-11-29",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "dateStatus": "estimated",
@@ -94786,7 +94786,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "When 10/14/2027 10:00 AM - 10/16/2027 5:00 PM Central Daylight Time Where The Orthopaedic Learning Center (OLC) 9400 W. Higgins Road, Suite 100 Rosemont, IL",
   "verifiedOn": "2026-11-27",
   "lastVerified": "2026-11-27",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "dateStatus": "estimated",
@@ -95005,7 +95005,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Available: October 14-16, 2027",
   "verifiedOn": "2026-11-30",
   "lastVerified": "2026-11-30",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "dateStatus": "confirmed",
@@ -95195,7 +95195,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Dermoscopy for Absolute Beginners Thursday, 14 October 2027 London",
   "verifiedOn": "2026-11-29",
   "lastVerified": "2026-11-29",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "dateStatus": "confirmed",
@@ -96211,7 +96211,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "& komorbiditet Kurset afholdes i København den 18.-20. oktober 2027",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "ircad-minimally-invasive-esophagogastric-surgery-advanced-course-strasbourg-18-o",
@@ -96240,7 +96240,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Available: October 18-20, 2027",
   "verifiedOn": "2026-11-30",
   "lastVerified": "2026-11-30",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "keys-in-anesthesia-key-west-oct-2027-2027",
@@ -96548,7 +96548,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "20.10.2027 - 22.10.2027 Berlin AE-Basis-Kompaktkurs Standards in der Hüft- und Knieendoprothetik beim DKOU",
   "verifiedOn": "2026-11-27",
   "lastVerified": "2026-11-27",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "aeu-curso-de-cirugia-reconstructiva-uretral-madrid-20-oct-2027",
@@ -96577,7 +96577,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Cursos Presenciales Curso de cirugía reconstructiva uretral Madrid España Desde : 20/10/2027 Hasta : 21/10/2027",
   "verifiedOn": "2026-11-30",
   "lastVerified": "2026-11-30",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "dateStatus": "estimated",
@@ -96678,7 +96678,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Oct 20, 2027 - Oct 23, 2027 Renaissance Baltimore Harborplace, Baltimore, MD",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "dateStatus": "estimated",
@@ -97819,7 +97819,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Available: October 21-22, 2027",
   "verifiedOn": "2026-11-30",
   "lastVerified": "2026-11-30",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "dateStatus": "confirmed",
@@ -98387,7 +98387,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Oct 23 2027 - Oct 24 2027 ESIR course – Prostatic Artery Embolization Cairo, Egypt",
   "verifiedOn": "2026-11-29",
   "lastVerified": "2026-11-29",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "dateStatus": "confirmed",
@@ -98780,7 +98780,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Available: October 25-29, 2027",
   "verifiedOn": "2026-11-30",
   "lastVerified": "2026-11-30",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "dateStatus": "confirmed",
@@ -99055,7 +99055,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "27.10.2027 - 30.10.2027 Nürnberg Bayern Praktische Kurse Sonografie Grundkurs interdisziplinär (entspr. der DEGUM Qualitätsrichtlinien) Präsenzveranstaltung",
   "verifiedOn": "2026-11-29",
   "lastVerified": "2026-11-29",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "dateStatus": "estimated",
@@ -100320,7 +100320,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Dreitägiger Kurs ECLS-Ausbildung 16. - 18. 06. 2027 03. - 05. 11. 2027 Getinge Experience Center Frankfurt am Main",
   "verifiedOn": "2026-11-27",
   "lastVerified": "2026-11-27",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "dateStatus": "confirmed",
@@ -100431,7 +100431,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "November 3 - 4, 2027 Basic Emergency Medicine Ultrasound Course Embassy Suites by Hilton Columbus",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "dateStatus": "estimated",
@@ -100779,7 +100779,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Nov 04 2027 - Nov 05 2027 ESIR course – Interventional MRI Strasbourg, France",
   "verifiedOn": "2026-11-29",
   "lastVerified": "2026-11-29",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "fortbildungstagung-der-osterreichischen-gesellschaft-fur-urologie-2027-11-04",
@@ -100972,7 +100972,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Dermoscopy for Absolute Beginners Thursday, 4 November 2027 High Wycombe",
   "verifiedOn": "2026-11-29",
   "lastVerified": "2026-11-29",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "rcpsych-annual-ect-and-neuromodulation-conference-2027-2027-11-04",
@@ -101165,7 +101165,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "05.11.2027 - 06.11.2027 St. Gallen AE-Masterkurs Knie",
   "verifiedOn": "2026-11-27",
   "lastVerified": "2026-11-27",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "bvou-landeskongress-mecklenburg-vorpommern-2027-2027-11-05",
@@ -101415,7 +101415,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "November 5, 2027 Ultrasound Guided Nerve Block Course Embassy Suites by Hilton Columbus",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "dateStatus": "confirmed",
@@ -101473,7 +101473,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "When is this course held? 13th and 14th February 2027, 27th and 28th March 2027, 22nd and 23rd May 2027, 10th and 11th July 2027, 6th and 7th November 2027",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "dateStatus": "confirmed",
@@ -101783,7 +101783,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Family Medicine/Geriatrics/POCUS for the Primary Care Physician Mon Nov 08, 2027 - Thu Nov 11, 2027 Sarasota, Florida",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "dateStatus": "estimated",
@@ -102873,7 +102873,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "When 11/11/2027 10:00 AM - 11/13/2027 5:00 PM Central Standard Time Where The Orthopaedic Learning Center (OLC) 9400 W. Higgins Road, Suite 100 Rosemont, IL",
   "verifiedOn": "2026-11-27",
   "lastVerified": "2026-11-27",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "dateStatus": "confirmed",
@@ -102988,7 +102988,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "11.11. bis 12.11.2027 freie Plätze Anmelden Termin merken (.ics) Modul 3 – Robotische Chirurgie: Hospitation roboterassistierte kolorektale Chirurgie Zertifikat Fachgebiete",
   "verifiedOn": "2026-11-27",
   "lastVerified": "2026-11-27",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "bdi-bronchoskopie-nurnberg-nov-2027-2027-11-11",
@@ -103017,7 +103017,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "11.11.2027 - 13.11.2027 Nürnberg Bayern Praktische Kurse Bronchoskopie Präsenzveranstaltung",
   "verifiedOn": "2026-11-27",
   "lastVerified": "2026-11-27",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "dateStatus": "estimated",
@@ -103238,7 +103238,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Dermoscopy for Intermediates Thursday, 11 November 2027 High Wycombe",
   "verifiedOn": "2026-11-29",
   "lastVerified": "2026-11-29",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "dateStatus": "confirmed",
@@ -103495,7 +103495,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "12.11. bis 13.11.2027 freie Plätze Anmelden Termin merken (.ics) 15. Dresdner Handkurs: Wiederherstellung der Handfunktion Fachgebiete",
   "verifiedOn": "2026-11-27",
   "lastVerified": "2026-11-27",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "bdc-akademie-chirurginnen-auf-dem-weg-nach-oben-modul-4-gesprachsstra-2027-11-12",
@@ -103524,7 +103524,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "12.11. bis 13.11.2027 freie Plätze Anmelden Programm download Termin merken (.ics) Chirurginnen auf dem Weg nach oben: Modul 4 – Gesprächsstrategie – souverän Klartext reden Fachgebiete",
   "verifiedOn": "2026-11-27",
   "lastVerified": "2026-11-27",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "bdc-akademie-viszeralchirurgie-kompakt-adipositas-und-metabolische-ch-2027-11-12",
@@ -103581,7 +103581,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "12.11.2027 - 13.11.2027 Bayerisch Gmain Bayern Praktische Kurse Echokardiografie Kompaktkurs (entspr. der DEGUM Qualitätslinien) Präsenzveranstaltung",
   "verifiedOn": "2026-11-29",
   "lastVerified": "2026-11-29",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "dateStatus": "estimated",
@@ -104095,7 +104095,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "behandling Kurset afholdes i Odense den 15.-18. november 2027",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "dateStatus": "estimated",
@@ -104148,7 +104148,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Available: November 15-19, 2027",
   "verifiedOn": "2026-11-30",
   "lastVerified": "2026-11-30",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "mayo-clinic-care-of-the-older-adult-2027",
@@ -105026,7 +105026,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "18.11. bis 19.11.2027 freie Plätze Anmelden Termin merken (.ics) Modul 3 – Robotische Chirurgie: Hospitation roboterassistierte onkologische Chirurgie Zertifikat Fachgebiete",
   "verifiedOn": "2026-11-27",
   "lastVerified": "2026-11-27",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "bdc-akademie-viszeralchirurgie-kompakt-rektum-und-analfistelchirurgie-2027-11-18",
@@ -105220,7 +105220,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Nov 18 2027 - Nov 19 2027 ESIR course – Image-guided pain intervention techniques: spine, joints, nerves and pelvic Wuppertal, Germany",
   "verifiedOn": "2026-11-29",
   "lastVerified": "2026-11-29",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "mer-internal-medicine-for-primary-care-cardi-key-west-2027-11-18",
@@ -105662,7 +105662,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "19.11.2027 - 20.11.2027 Hannover Eine Veranstaltung der Rheumatologischen Fortbildungsakademie GmbH",
   "verifiedOn": "2026-11-29",
   "lastVerified": "2026-11-29",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "bremer-gyntag-2027-2027-11-20",
@@ -105986,7 +105986,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Available: November 24-25, 2027",
   "verifiedOn": "2026-11-30",
   "lastVerified": "2026-11-30",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "itec-international-therapeutic-eus-course-ihu-strasbourg-nov-2027-2027-11-24",
@@ -106015,7 +106015,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Du 24 au 26 novembre 2027",
   "verifiedOn": "2026-11-30",
   "lastVerified": "2026-11-30",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "dateStatus": "estimated",
@@ -106096,7 +106096,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Dermatology from Scratch Wednesday, 24 November 2027 London",
   "verifiedOn": "2026-11-29",
   "lastVerified": "2026-11-29",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "106-congresso-nazionale-soi-2027-2027-11-25",
@@ -106209,7 +106209,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "25.11. bis 26.11.2027 freie Plätze Anmelden Termin merken (.ics) VATS OP Kurs: Anatomische Segmentresektion, Sleeve-Lobektomie Fachgebiete",
   "verifiedOn": "2026-11-27",
   "lastVerified": "2026-11-27",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "pcds-dermoscopy-for-intermediates-london-25-nov-2027",
@@ -106238,7 +106238,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Dermoscopy for Intermediates Thursday, 25 November 2027 London",
   "verifiedOn": "2026-11-29",
   "lastVerified": "2026-11-29",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "rfa-sonografie-der-bewegungsorgane-abschlusskurs-berlin-nov-2027",
@@ -106267,7 +106267,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "25.11.2027 - 26.11.2027 Berlin Eine Veranstaltung der Rheumatologischen Fortbildungsakademie GmbH",
   "verifiedOn": "2026-11-29",
   "lastVerified": "2026-11-29",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "16-jahreskongress-der-deutschen-kniegesellschaft-2027-2027-11-26",
@@ -106352,7 +106352,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Emergency Management of Severe Burns (EMSB) Course 26 November 2027 at Alder Hey Children’s Hospital",
   "verifiedOn": "2026-11-29",
   "lastVerified": "2026-11-29",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "ircad-wrist-arthroscopy-course-strasbourg-26-nov-2027",
@@ -106381,7 +106381,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Available: November 26-27, 2027",
   "verifiedOn": "2026-11-30",
   "lastVerified": "2026-11-30",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "isbt-delhi-regional-congress-2027",
@@ -106549,7 +106549,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Available: November 29 - December 3, 2027",
   "verifiedOn": "2026-11-30",
   "lastVerified": "2026-11-30",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "topics-in-emergency-medicine-amelia-island-nov-2027-2027",
@@ -106663,7 +106663,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Stråleterapi Kurset afholdes i Aarhus den 30. november-1. december 2027",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "33-jahrestagung-der-deutschen-gesellschaft-fur-perinatale-medizin-2027-12-01",
@@ -106878,7 +106878,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Dec 01 2027 - Dec 03 2027 ESIR course – Essentials of embolization: Coils, plugs, liquids and particles Vienna, Austria",
   "verifiedOn": "2026-11-29",
   "lastVerified": "2026-11-29",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "dateStatus": "estimated",
@@ -107572,7 +107572,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "DISCOUNT! Introduction to Adult Echocardiography Dates: December 6 - 10, 2027",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "dateStatus": "estimated",
@@ -108337,7 +108337,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Available: December 13-15, 2027",
   "verifiedOn": "2026-11-30",
   "lastVerified": "2026-11-30",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "cme-seminars-primary-care-internal-medicine-potpourri-sarasota-2027-12-13",
@@ -108530,7 +108530,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "H-kursus: MDT Kurset afholdes i Aalborg den 15.-17. december 2027",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "dateStatus": "confirmed",
@@ -108832,7 +108832,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Stråleterapi del I Kurset afholdes i Aarhus den 10.-14. januar 2028",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "dateStatus": "confirmed",
@@ -108914,7 +108914,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Jan 12, 2028 - Jan 15, 2028 Hilton Long Beach, Long Beach, CA",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "dateStatus": "estimated",
@@ -109696,7 +109696,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Kurset afholdes i Aarhus den 7.-11. februar 2028",
   "verifiedOn": "2026-11-29",
   "lastVerified": "2026-11-29",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "mayo-clinic-simulation-instructor-development-basic-course-febru-2028-02-07",
@@ -111087,7 +111087,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Kurset afholdes i Aarhus den 6.-10. marts 2028",
   "verifiedOn": "2026-11-29",
   "lastVerified": "2026-11-29",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "id": "tht-2028-technology-and-heart-failure-therapeutics",
@@ -115587,7 +115587,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Apr 27, 2028 - Apr 29, 2028 Marriott Portland Downtown Waterfront",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "dateStatus": "confirmed",
@@ -117722,7 +117722,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Kurset afholdes i Odense den 15.-18. maj 2028",
   "verifiedOn": "2026-11-29",
   "lastVerified": "2026-11-29",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "dateStatus": "estimated",
@@ -128807,7 +128807,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Oct 18, 2028 - Oct 21, 2028 Renaissance Baltimore Harborplace, Baltimore, MD",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "dateStatus": "confirmed",
@@ -129948,7 +129948,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Kurset afholdes i København den 23.-25. oktober 2028",
   "verifiedOn": "2026-11-29",
   "lastVerified": "2026-11-29",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "dateStatus": "estimated",
@@ -132421,7 +132421,7 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Kurset afholdes i Odense den 13.-16. november 2028",
   "verifiedOn": "2026-11-29",
   "lastVerified": "2026-11-29",
-  "kind": "course"
+  "listing": "course"
  },
  {
   "dateStatus": "estimated",

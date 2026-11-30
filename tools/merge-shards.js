@@ -11,7 +11,7 @@
    dedupe-2026-12 (tools/course-dupes.js): a course date's home is data/courses/sessions.json. A new row that matches a course
    session (same start, country, city and course-name tokens) is listed as a warning; --fail-on-course-dupes makes it an
    error (exit 1, nothing written). Fix entries may carry duplicateOfSession (the session a removed row duplicated) and
-   set.kind ("course" | "conference"; no kind means "conference"). */
+   set.listing ("course" | "conference"; no listing means "conference"; not `kind`, which app.js reads as a course-session event). */
 const fs = require('node:fs'), path = require('node:path'), vm = require('node:vm');
 const argv = process.argv.slice(2), opt = k => { const i = argv.indexOf(k); return i >= 0 ? argv[i + 1] : null; };
 const root = path.resolve(opt('--root') || path.join(__dirname, '..')), dry = argv.includes('--dry'), MIGRATE = argv.includes('--migrate-legacy'), FAIL_COURSE_DUPES = argv.includes('--fail-on-course-dupes');
@@ -143,7 +143,7 @@ for (const f of shardFiles.filter(x => x.startsWith('cpd-'))) {
    the merge's own base. Entry: { id, note, remove?: true, evidenceTo?: id, set?: { specialty|name|organiser|blurb }, strip?: [fields],
    estimateReason? }. remove drops the row (a shard re-adding it is dropped again); evidenceTo first moves its B30 evidence (dates,
    place, quote) onto the row that is kept; strip zeroes unsourced figures; set fields are checked (specialty must be canonical). */
-const SET_OK = new Set(['specialty', 'name', 'organiser', 'blurb', 'lat', 'lng', 'kind']) /* lat/lng (wave 2): map-pin fixes, numbers in range; kind (dedupe-2026-12) */, STRIP_OK = new Set(['attendees', 'priceFrom', 'cpdBody', 'cpdHours']);
+const SET_OK = new Set(['specialty', 'name', 'organiser', 'blurb', 'lat', 'lng', 'listing']) /* lat/lng (wave 2): map-pin fixes, numbers in range; listing (dedupe-2026-12) */, STRIP_OK = new Set(['attendees', 'priceFrom', 'cpdBody', 'cpdHours']);
 const fixStats = { removed: 0, evidenceMoved: 0, set: 0, stripped: 0, missing: [] }, sessionGone = [];
 for (const f of shardFiles.filter(x => x.startsWith('fix-'))) {
   let arr; try { arr = JSON.parse(fs.readFileSync(path.join(shardDir, f), 'utf8')); } catch (e) { console.error(f, 'unparseable'); process.exit(1); }
@@ -154,7 +154,7 @@ for (const f of shardFiles.filter(x => x.startsWith('fix-'))) {
       if (!SET_OK.has(k)) { console.error(`FAIL: ${f} ${e.id}: cannot set ${k}`); process.exit(1); }
       if (k === 'specialty' && !CANON.has(v)) { console.error(`FAIL: ${f} ${e.id}: specialty "${v}" is not canonical`); process.exit(1); }
       if ((k === 'lat' || k === 'lng') && !(typeof v === 'number' && Math.abs(v) <= (k === 'lat' ? 90 : 180))) { console.error(`FAIL: ${f} ${e.id}: ${k} must be a number in range`); process.exit(1); }
-      if (k === 'kind' && !CD.KINDS.has(v)) { console.error(`FAIL: ${f} ${e.id}: kind must be "conference" or "course"`); process.exit(1); }
+      if (k === 'listing' && !CD.LISTINGS.has(v)) { console.error(`FAIL: ${f} ${e.id}: listing must be "conference" or "course"`); process.exit(1); }
       row[k] = v; fixStats.set++;
     }
     for (const k of e.strip || []) { if (!STRIP_OK.has(k)) { console.error(`FAIL: ${f} ${e.id}: cannot strip ${k}`); process.exit(1); } row[k] = k === 'cpdBody' ? '' : 0; if (k.startsWith('cpd')) delete row.cpdVerified; fixStats.stripped++; }
