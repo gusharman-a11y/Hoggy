@@ -234,5 +234,68 @@ module.exports = ({ lines, has, html, warn }) => {
     }
   }
 
+  /* ================= DIVI Akademie calendar: courses certified by DIVI ("Fortbildung nach DIVI") =================
+     courses wave 16. DIVI (Deutsche Interdisziplinäre Vereinigung für Intensiv- und Notfallmedizin) certifies these course
+     formats and lists each certified run in its calendar; only the "Fortbildung nach DIVI" category is read (other entries are
+     third-party events posted to the calendar). One detail page per run: title, category, dates, venue, organiser web page.
+     Left out: formats whose DIVI course page does not name doctors as an audience (TriK), Delirexpert:in (multi-week nurse-led
+     programme), runs whose venue line names no town (e.g. "Asklepios Institut für Notfallmedizin"). Contact names, phones and
+     e-mails on the pages are not copied. */
+  {
+    const CAL = 'https://akademie.divi.de/veranstaltungskalender-kongresse-kurse-seminare?filter_from=2026-11-30&filter_category=6';
+    const LISTS = [CAL, ...[2, 3, 4, 5, 6, 7].map(n => `${CAL}&page=${n}`)];
+    const CP = p => `https://akademie.divi.de/kurse/divi-zertifizierte-kurse/${p}`;
+    const TYPES = [ /* title regex, id, variant, name, course page, audience quote (on the course page), length */
+      [/Kids/, 'divi-anna-kids', 'full', 'ANNA Kids: airway management and anaesthesia for children in emergency and acute medicine (DIVI-certified)', CP('anna-kurs-teilnehmer'), 'Nicht-/ Ärztliche Mitarbeitende aus den innerklinischen Notfall- und Akutbereichen', '1 day'],
+      [/ANNA/, 'divi-anna', 'full', 'ANNA: airway management and anaesthesia in emergency and acute medicine (DIVI-certified)', CP('anna-kurs-teilnehmer'), 'Nicht-/ Ärztliche Mitarbeitende aus den innerklinischen Notfall- und Akutbereichen', '2 days'],
+      [/Trauma ?Management.*Schockraum/i, 'divi-traumamanagement', 'schockraum', 'TraumaManagement® (DIVI-certified): Schockraum (in-hospital) and Premium (prehospital) formats', CP('traumamanagement-teilnehmer'), 'alle in der Schockraumversorgung eingebundenen ärztlichen und pflegerischen Mitarbeitende', '2–3 days'],
+      [/Trauma ?Manage?ment.*premium/i, 'divi-traumamanagement', 'premium', null, CP('traumamanagement-teilnehmer'), null, null],
+      [/Intensivtransport.*Refresher/i, 'divi-intensive-transport', 'refresher', 'Intensive care transport course (Intensivtransportkurs nach DIVI)', CP('intensivtransportkurs-teilnehmer'), 'Der Kurs richtet sich an Ärztinnen und Ärzte sowie medizinisches Fachpersonal, welches im Intensivtransport tätig ist', '2–3 days (refresher: 1 day)'],
+      [/Intensivtransport|INTENSIVTRANSPORT/i, 'divi-intensive-transport', 'full', null, null, null, null],
+      [/SMINT/, 'divi-smint', 'full', 'SMINT: trauma-room management in interprofessional emergency teams (DIVI-certified)', CP('smint'), 'Ärzt:innen,', '2–3 days'],
+      [/Bronchoskopie/, 'divi-bronchoscopy-icu', 'full', 'Bronchoscopy in intensive care medicine and anaesthesiology (DIVI-certified)', CP('bronchoskopie-auf-intensiv'), 'Dieser Kurs richtet sich an in der Intensivmedizin oder in der Anästhesiologie tätige Ärztinnen und Ärzte', '1 day'],
+      [/Kindernotfall/, 'divi-paediatric-emergency', 'full', 'Paediatric emergency course (Kindernotfallkurs nach DIVI)', CP('kindernotfallkurs'), 'Ärzt:innen', '2 days'],
+      [/Notfalltraining Neonatologie/, 'divi-neonatal-emergency', 'full', 'Neonatal emergency training (Notfalltraining Neonatologie nach DIVI)', CP('notfalltraining-neonatologie'), '- Ärzte mit Fachrichtung Pädiatrie / Neonatologie', '1 day'],
+      [/APTC|Advanced Prehospital Trauma Care/, 'divi-aptc', 'full', 'APTC: Advanced Prehospital Trauma Care provider course (DIVI-certified)', CP('aptc'), 'Erfahrene Notärzt:innen', '2 days'],
+      [/NIV/, 'divi-paediatric-niv', 'full', 'Paediatric non-invasive ventilation course (DIVI-certified)', CP('paediatrischer-niv-kurs'), 'Ärzt:innen', '1 day'],
+      [/^DIVI-Delirmanagement-Kurs$/, 'divi-delirium', 'full', 'Delirium management course (DIVI-certified)', CP('delirmanagement'), 'Ärztliches, pflegerisches und therapeutisches Fachpersonal mit intensivmedizinischem Basiswissen.', '2 days']
+    ];
+    const TOWNS = [['Düsseldorf'], ['Hamburg'], ['Ludwigshafen'], ['Frankfurt', 'Frankfurt am Main'], ['Berliner', 'Berlin', 'the venue is the "Berliner Simulations- & Trainingszentrum"'], ['Berlin'],
+      ['Berner', 'Bern', 'the venue is the "Berner Simulations- und CPR-Zentrum (Schweiz)"', 'CH'], ['Bielefeld'], ['Fürth'], ['Bremen'], ['Burghausen'], ['Elsfleth'], ['Bad Soden', 'Bad Soden am Taunus'],
+      ['Eisenstadt', 'Eisenstadt', null, 'AT'], ['Hildesheim'], ['Krefeld'], ['Kiel'], ['Lübeck'], ['Passau'], ['Würzburg'], ['St. Ingbert'], ['Münster'], ['Ulm'], ['Erfurt'], ['Ingolstadt'],
+      ['Mainz'], ['Potsdam'], ['Neuhausen auf den Fildern'], ['Freiburg', 'Freiburg im Breisgau']];
+    const MONDE = { Januar: 1, Februar: 2, März: 3, April: 4, Mai: 5, Juni: 6, Juli: 7, August: 8, September: 9, Oktober: 10, November: 11, Dezember: 12 };
+    const urls = [];
+    for (const l of LISTS) if (has(l)) for (const m of html(l).matchAll(/href="(\/veranstaltungskalender-kongresse-kurse-seminare\/\d+-[^"?#]+)"/g)) { const u = 'https://akademie.divi.de' + m[1]; if (!urls.includes(u)) urls.push(u); }
+    const byId = new Map();
+    for (const u of urls) {
+      if (!need(u)) continue;
+      const L = lines(u), k = L.indexOf('iCal Kalender'); if (k < 0) { warn('divi: no event block ' + u); continue; }
+      const title = L[k + 1], at = (lab) => { const i = L.indexOf(lab, k); return i > 0 && i < k + 20 ? L[i + 1] : null; };
+      if (at('Kategorie') !== 'Fortbildung nach DIVI') continue;
+      const dl = at('Dates') || at('Datum'), place = at('Veranstaltungsort'), web = at('Webseite');
+      const t = TYPES.find(x => x[0].test(title)); if (!t) { warn(`divi: format not kept: ${title}`); continue; }
+      const dm = String(dl).match(/^(\d{1,2})\. (\S+) (20\d\d) \d\d:\d\d - (?:(\d{1,2})\. (\S+) (20\d\d) )?\d\d:\d\d$/);
+      if (!dm || !MONDE[dm[2]] || (dm[4] && !MONDE[dm[5]])) { warn(`divi: dates not read: ${dl} ${u}`); continue; }
+      const start = iso(dm[3], MONDE[dm[2]], dm[1]), end = dm[4] ? iso(dm[6], MONDE[dm[5]], dm[4]) : start;
+      const town = TOWNS.find(x => new RegExp(`(^|[\\s,(/])${x[0].replace('.', '\\.')}($|[\\s,)/°])`).test(place || ''));
+      if (!town) { warn(`divi: venue names no town: ${place} ${u}`); continue; }
+      const cc = town[3] || 'DE', city = town[1] || town[0];
+      const base = TYPES.find(x => x[1] === t[1] && x[3]);
+      byId.set(t[1], base);
+      sess({ id: slug(t[1], t[2] === 'full' ? '' : t[2], city, start), courseId: t[1], variant: t[2], provider: 'DIVI-certified course centre (DIVI Akademie calendar)',
+        city, region: cc, country: cc, venue: place, ...(town[2] ? { cityNote: town[2] } : {}), start, end, languages: ['German'],
+        bookingUrl: web && /^https:\/\//.test(web) ? web : u, ...(web && /^https:\/\//.test(web) ? { bookingUrlNote: 'course centre\'s own page, linked from the DIVI calendar entry' } : {}),
+        src: u, quote: `${title} | Kategorie | Fortbildung nach DIVI | ${dl} | Veranstaltungsort | ${place}`, sourceKind: 'DIVI Akademie calendar entry (Fortbildung nach DIVI: title, dates, venue)',
+        sourceRef: 'divi:' + (u.match(/\/(\d+)-/) || [])[1] });
+    }
+    for (const [id, t] of byId) if (used(id)) course({ id, name: t[3], certifyingBody: 'Deutsche Interdisziplinäre Vereinigung für Intensiv- und Notfallmedizin (DIVI)',
+      providers: [{ name: 'Course centres certified by DIVI, listed in the DIVI Akademie calendar', url: t[4], calendar: CAL, verified: true }], countries: countries(id), typicalLength: t[6],
+      ...(id === 'divi-traumamanagement' ? { variants: { schockraum: 'TraumaManagement® Schockraum (in-hospital trauma room)', premium: 'TraumaManagement® Premium (prehospital)' } } : {}),
+      ...(id === 'divi-intensive-transport' ? { variants: { full: 'Intensive care transport course', refresher: 'One-day refresher with a focus topic' } } : {}),
+      formatEvidence: { sourceUrl: t[4], quote: t[5] }, relatedCourses: [],
+      notes: `A course format certified by DIVI (German Interdisciplinary Association for Intensive Care and Emergency Medicine); DIVI's course page lists doctors among the target audience ("Zielgruppe"). Dates and venue from each run's entry in the DIVI Akademie calendar (category "Fortbildung nach DIVI"); run by certified course centres; taught in German.` });
+  }
+
   return { courses, sessions };
 };
