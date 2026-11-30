@@ -1430,7 +1430,7 @@ const AFTER = {
   /* Trips and the trip page: the itinerary (and, on a trip page, the airport tables) load after the first paint */
   trips() {
     if (!HI || IT.loading || IT.dataLoading) return;
-    const onPage = !!hashParts().parts[1], need = onPage && !IT.data && !IT.dataFailed, stale = !IT.items || (NET.user && !IT.error && Date.now() - IT.at > 30e3);
+    const onPage = !!hashParts().parts[1], need = onPage && !IT.data && !IT.dataFailed, stale = (!IT.items && !IT.error) || (NET.user && !IT.error && Date.now() - IT.at > 30e3); /* after an error only "Try again" fetches */
     if (!need && !stale) return;
     if (need) IT.dataLoading = true;
     /* one round, then one re-render: never a loop, even when the server or the tables cannot be reached */

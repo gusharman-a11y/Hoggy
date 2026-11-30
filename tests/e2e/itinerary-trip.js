@@ -153,7 +153,7 @@ async function run(browser, B, vp, scheme, tag) {
 
   /* no connection to the server: the saved copy with its banner, edits disabled; nothing saved at all: the error state */
   await p.route('**/api/itinerary**', r => r.abort());
-  await p.goto(B + '/#/trips/' + tripId); await p.waitForSelector('.it-off');
+  await p.goto(B + '/#/trips/' + tripId); await p.reload(); await p.waitForSelector('.it-off'); /* a reload: a hash change alone keeps the page */
   assert.match(await p.textContent('.it-off'), /Offline · saved copy/); assert.equal(await p.isDisabled('[data-act="it-add"] >> nth=0'), true, 'Add booking disabled, not hidden');
   assert.ok(await p.locator('.it-row[data-role=leg]').count(), 'the saved copy shows the bookings');
   await noScroll('offline'); await shot('r3-offline');
