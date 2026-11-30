@@ -123,7 +123,13 @@
   {"host": "degro-kongress.org", "for": ["degro-kongress-2027"], "note": "global-11: DEGRO congress site, linked from degro.org (read 27 Nov 2026)"},
   {"host": "dgnc-kongress.de", "for": ["dgnc-jahrestagung-2027"], "note": "global-11: DGNC annual meeting site, linked from dgnc.de (read 27 Nov 2026)"},
   {"host": "dgsm-kongress.de", "for": ["dgsm-kongress-2027"], "note": "global-11: DGSM annual meeting site, linked from dgsm.de (read 27 Nov 2026)"},
-  {"host": "jges.net", "path": "/event/", "for": ["jddw"], "note": "global-13: Japan Gastroenterological Endoscopy Society, one of the JDDW organising societies; its event page lists JDDW 2027 (read 29 Nov 2026)"}
+  {"host": "jges.net", "path": "/event/", "for": ["jddw"], "note": "global-13: Japan Gastroenterological Endoscopy Society, one of the JDDW organising societies; its event page lists JDDW 2027 (read 29 Nov 2026)"},
+  {"host": "congresoscare.com.co", "for": ["congreso-colombiano-de-anestesiologia-y-reanimacion-2027"], "note": "global-14: S.C.A.R.E. congress site, linked from scare.org.co (read 30 Nov 2026)"},
+  {"host": "sccot.org", "for": ["congreso-colombiano-de-ortopedia-y-traumatologia-2027"], "note": "global-14: Sociedad Colombiana de Cirugía Ortopédica y Traumatología; its page says sccot.org.co is its own brand (read 30 Nov 2026)"},
+  {"host": "sfar-lecongres.com", "for": ["sfar-congres-2027"], "note": "global-14: SFAR annual congress site (Hopscotch Congrès pour la SFAR), linked from sfar.org (read 30 Nov 2026)"},
+  {"host": "congresoaedv.net", "for": ["aedv-congreso-2027"], "note": "global-14: AEDV national congress site, linked from aedv.es (read 30 Nov 2026)"},
+  {"host": "fruehjahrstagung.at", "path": "/2027", "for": ["oegho-ahop-fruhjahrstagung-2027-2027-04-01"], "note": "global-14: site of the OeGHO & AHOP spring meeting, linked from oegho.at ('Mehr Infos', read 30 Nov 2026)"},
+  {"host": "psychiatrie.nl", "for": ["nvvp-voorjaarscongres-2027"], "note": "global-14: website of the Nederlandse Vereniging voor Psychiatrie (NVvP); its Voorjaarscongres page gives the 2027 congress (read 30 Nov 2026)"}
  ],
  "aggregators": ["santetropicale.com", "10times.com", "allconferencealert.com", "conferenceindex.org", "conferencealerts.co.in", "conferenceseries.com", "docthub.com", "eventbrite.com", "eventbrite.com.au", "eventbrite.co.uk", "facebook.com", "instagram.com", "linkedin.com", "mdlinx.com", "medical.theconferencewebsite.com", "omicsonline.org", "twitter.com", "waset.org", "wikipedia.org", "x.com"]
 }
