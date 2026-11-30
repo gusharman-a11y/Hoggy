@@ -589,7 +589,7 @@ function tripPage(id, seg) {
   const head = `<p class="it-back"><a href="#/trips">${icon('back')}<span>Trips</span></a></p>
     <header class="it-head"><div class="it-plate">${plate(c, 'tall')}</div><div><h1>${esc(c.name)}</h1><p class="card-when">${esc(range(c))}</p><p class="card-where">${esc(c.city)}, ${esc(c.country)}</p></div></header>
     <nav class="seg subnav" aria-label="Trip"><a href="#/trips/${esc(t.id)}" ${seg === 'plan' ? '' : 'aria-current="page"'}>Itinerary</a><a href="#/trips/${esc(t.id)}/plan" ${seg === 'plan' ? 'aria-current="page"' : ''}>Plan &amp; costs</a></nav>`;
-  return head + (seg === 'plan' ? `<article class="panel ticket it-plan">${planCosts(t, c)}</article>` : itinerary(t, c));
+  return head + (seg === 'plan' ? `<h2 class="sr-only">Plan &amp; costs</h2><article class="panel ticket it-plan">${planCosts(t, c)}</article>` : itinerary(t, c));
 }
 function itinerary(t, c) {
   const off = NET.offline || IT.stale, items = tripItems(t), dis = off ? ' disabled' : '';
