@@ -29,10 +29,18 @@ function client(B) {
 test('mail not live: /api/me says so, and no server page shows a forwarding address', async (t) => {
   const S = await startServer(t, { HOGGY_MAIL_LIVE: undefined, HOGGY_MAIL_DOMAIN: undefined }), c = client(S.B);
   const [s0, anon] = await c.call('/api/me'); assert.equal(s0, 200); assert.deepEqual(anon.mail, { live: false }); assert.equal(anon.user, null);
-  const [s1, reg] = await c.register(`it${Date.now()}@example.com`, 'Sam'); assert.equal(s1, 201);
-  const [, me] = await c.call('/api/me'); assert.deepEqual(me.mail, { live: false });
-  const local = reg.user.inbox.split('@')[0], domain = reg.user.inbox.split('@')[1];
-  assert.match(local, /^dr-[a-f0-9]{20}$/); assert.equal(domain, 'receipts.hoggy.app', 'the default domain, which may not be ours (spec 5.10 row 1)');
+  const email = `it${Date.now()}@example.com`, [s1, reg, r1] = await c.register(email, 'Sam'); assert.equal(s1, 201);
+  const [, me, r2] = await c.call('/api/me'); assert.deepEqual(me.mail, { live: false });
+  const [s3, lg, r3] = await client(S.B).call('/api/login', { method: 'POST', body: JSON.stringify({ email, password: 'correct-horse-battery' }) }); assert.equal(s3, 200);
+  /* the address itself, from the database: the API no longer hands it out (review r1, fix 1) */
+  const local = TDB.PG ? (await TDB.pgQuery(`SELECT inbox FROM ${S.env.HOGGY_PG_SCHEMA}.users WHERE email=$1`, [email]))[0].inbox
+    : (() => { const { DatabaseSync } = require('node:sqlite'), d = new DatabaseSync(path.join(S.dir, 'hoggy.db')); const v = d.prepare('SELECT inbox FROM users WHERE email=?').get(email).inbox; d.close(); return v; })();
+  const domain = 'receipts.hoggy.app'; /* the default domain, which may not be ours (spec 5.10 row 1) */
+  assert.match(local, /^dr-[a-f0-9]{20}$/);
+  for (const [name, j, r] of [['register', reg, r1], ['/api/me', me, r2], ['login', lg, r3]]) {
+    assert.equal(j.user.inbox, null, name + ': inbox is null while mail is not live');
+    const body = JSON.stringify(j); assert.ok(!body.includes(local) && !body.includes(domain), name + ' body has no address'); void r;
+  }
   const confs = (await (await fetch(S.B + '/api/conferences')).json()).conferences;
   const pages = ['/', '/privacy', '/terms', '/about', '/conferences/' + confs[0].id, '/courses/als2', '/robots.txt', '/sitemap.xml', '/manifest.webmanifest', '/no-such-page', '/app.js', '/index.html'];
   for (const p of pages) {
@@ -45,6 +53,8 @@ test('mail not live: /api/me says so, and no server page shows a forwarding addr
 test('mail live: HOGGY_MAIL_LIVE=1 turns the address on', async (t) => {
   const S = await startServer(t, { HOGGY_MAIL_LIVE: '1' }), c = client(S.B);
   assert.deepEqual((await c.call('/api/me'))[1].mail, { live: true });
+  const [, reg] = await c.register(`live${Date.now()}@example.com`, 'Sam'); assert.match(reg.user.inbox, /^dr-[a-f0-9]{20}@receipts\.hoggy\.app$/);
+  assert.equal((await c.call('/api/me'))[1].user.inbox, reg.user.inbox);
 });
 
 test('app: every page reads the address through fwdAddr(), which is empty unless mail is live', () => {
@@ -112,4 +122,273 @@ test('itinerary-score: runs on the committed corpus, prints the table, rejects m
   fs.writeFileSync(path.join(bad, 'g', 'a.eml'), 'x'); fs.writeFileSync(path.join(bad, 'g', 'b.expected.json'), '{}');
   const rb = spawnSync(process.execPath, [path.join(ROOT, 'tools', 'itinerary-score.js'), '--dir', bad], { encoding: 'utf8' });
   assert.equal(rb.status, 1); assert.match(rb.stdout, /g\/a\.eml: no a\.expected\.json/); assert.match(rb.stdout, /g\/b\.expected\.json: no fixture beside it/);
+});
+
+/* ---------- slice 1: model and time ---------- */
+const I = require('../lib/itinerary.js');
+const NOW = Date.parse('2026-12-01T00:00:00Z');
+
+test('Gate 5.3 in four process zones (UTC, Los Angeles, Brisbane, Auckland): every row passes and the results are identical', () => {
+  const zones = ['UTC', 'America/Los_Angeles', 'Australia/Brisbane', 'Pacific/Auckland'], digests = [], offsets = new Set();
+  for (const tz of zones) {
+    const f = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'hoggy-tz-')), 'digest.json');
+    const env = { ...process.env, TZ: tz, HOGGY_TZ_DIGEST: f }; delete env.NODE_TEST_CONTEXT; /* a plain run, not a subtest of this one */
+    const r = spawnSync(process.execPath, ['--test', '--test-reporter=tap', path.join(__dirname, 'itinerary-time.test.js')], { env, encoding: 'utf8' });
+    assert.equal(r.status, 0, `TZ=${tz}:\n${r.stdout.split('\n').filter(l => /^not ok|error|expected|actual/.test(l.trim())).join('\n')}`);
+    assert.match(r.stdout, /# pass 14\n# fail 0/, tz);
+    digests.push(fs.readFileSync(f, 'utf8'));
+    offsets.add(spawnSync(process.execPath, ['-e', 'console.log(new Date(Date.UTC(2027,0,15)).getTimezoneOffset())'], { env: { ...process.env, TZ: tz }, encoding: 'utf8' }).stdout.trim());
+  }
+  assert.equal(offsets.size, 4, 'the four processes really ran in four different zones');
+  for (let i = 1; i < digests.length; i++) assert.equal(digests[i], digests[0], `${zones[i]} differs from UTC`);
+  assert.ok(JSON.parse(digests[0]).length >= 15);
+});
+
+test('data: airports.json and place-tz.json name their source and licence, every zone is real, sized for a serverless bundle', () => {
+  const air = require('../data/airports.json'), pl = require('../data/place-tz.json');
+  for (const d of [air, pl]) { assert.match(d.source, /IANA tz/); assert.match(d.licence, /[Pp]ublic domain/); }
+  assert.match(air.source, /OurAirports/); assert.deepEqual(air.fields, ['iata', 'name', 'city', 'country', 'lat', 'lng', 'tz']);
+  assert.ok(air.rows.length >= 400, 'at least 400 airports (spec 4.5)');
+  assert.ok(fs.statSync(path.join(ROOT, 'data', 'airports.json')).size < 200e3, 'under 200 KB');
+  const codes = new Set(); for (const r of air.rows) { assert.match(r[0], /^[A-Z]{3}$/); assert.ok(!codes.has(r[0]), 'duplicate ' + r[0]); codes.add(r[0]); assert.ok(I.zoneOk(r[6]), r[0] + ' ' + r[6]); }
+  for (const r of pl.rows) assert.ok(I.zoneOk(r[3]), r[0] + ' ' + r[3]);
+  assert.ok(air.rows.filter(r => r[3] === 'AU').length >= 100 && air.rows.filter(r => r[3] === 'NZ').length >= 20, 'AU and NZ airports with scheduled services');
+  for (const c of ['SYD', 'MEL', 'BNE', 'PER', 'ADL', 'HBA', 'DRW', 'CBR', 'OOL', 'CNS', 'TSV', 'AKL', 'WLG', 'CHC', 'ZQN', 'DUD', 'NAN', 'SIN', 'HKG', 'DXB', 'LAX', 'LHR', 'HND', 'DPS']) assert.ok(I.airport(c), c);
+  assert.equal(I.airport('BHQ').tz, 'Australia/Broken_Hill'); assert.equal(I.airport('bne').tz, 'Australia/Brisbane'); assert.equal(I.airport('ZZZ'), null);
+});
+
+test('validate: kinds, fields kept, card, passport and frequent flyer numbers dropped, hard errors and problems', () => {
+  const v = I.validate({ kind: 'flight', details: { flight: 'qf 0504', seat: '14C', passport: 'PA1234567', ff_number: '1234567', passengers: ['MR SAM EXAMPLE'], terminal_from: 'T3' }, from: { code: 'syd' }, to: { code: 'BNE' }, startLocal: '2027-03-04T07:05', endLocal: '2027-03-04T08:35', providerRef: ' q7xk2m ', title: 'Card 4111 1111 1111 1111' }, { now: NOW });
+  assert.deepEqual(v.errors, {}); assert.deepEqual(v.problems, {});
+  assert.deepEqual(v.item.details, { flight: 'QF504', passengers: ['MR SAM EXAMPLE'], seat: '14C', terminal_from: 'T3' });
+  assert.equal(v.item.providerRef, 'Q7XK2M'); assert.equal(v.item.title, 'QF504 SYD to BNE', 'a card number in the title is dropped'); assert.equal(v.item.from.code, 'SYD');
+  assert.equal(I.validate({ kind: 'other', title: 'Passport number E1234567', startLocal: '2027-03-04' }, { now: NOW }).errors.title, 'Required', 'a passport line never lands');
+  assert.equal(I.secret('Visa 4111-1111-1111-1111'), true); assert.equal(I.secret('Booking 1234567890'), false, 'a 10-digit booking number stays');
+  assert.equal(I.validate({ kind: 'boat' }).errors.kind, 'Pick a kind');
+  assert.equal(I.validate({ kind: 'flight', details: { flight: 'QF1' }, from: { code: 'SYD' }, to: { code: 'MEL' }, startLocal: '2027-02-30T07:00' }, { now: NOW, typed: true }).errors.startLocal, 'Check the date and time');
+  assert.equal(I.validate({ kind: 'flight', details: { flight: 'QF1' }, from: { code: 'SYD' }, to: { code: 'MEL' }, startLocal: '2027-03-04T10:00', endLocal: '2027-03-04T09:00' }, { now: NOW, typed: true }).errors.endLocal, 'Arrives before it leaves');
+  /* imports: a critical field missing, or a flight of 25 h, waits; a typed one with only the doctor's own gaps does not */
+  const imp = I.validate({ kind: 'flight', details: { flight: 'QF1' }, from: { code: 'SYD' }, to: { code: 'MEL' }, startLocal: '2027-03-04T07:00', endLocal: '2027-03-04T08:30' }, { now: NOW });
+  assert.equal(imp.review, true); assert.match(imp.problems.critical, /ref/);
+  assert.equal(I.validate(imp.item, { now: NOW, typed: true }).review, false);
+  assert.equal(I.validate({ kind: 'flight', details: { flight: 'QF1' }, from: { code: 'SYD' }, to: { code: 'LHR' }, startLocal: '2027-03-04T07:00', endLocal: '2027-03-05T08:30', providerRef: 'A' }, { now: NOW }).problems.endLocal, 'Check the times');
+  assert.equal(I.validate({ kind: 'stay', title: 'X', startLocal: '2027-03-01', endLocal: '2027-05-15', providerRef: 'A' }, { now: NOW }).problems.endLocal, 'Over 60 nights');
+  assert.equal(I.validate({ kind: 'stay', title: 'X', to: { addr: 'Sydney' }, startLocal: '2028-06-01', endLocal: '2028-06-03', providerRef: 'A' }, { now: NOW }).problems.startLocal, 'Check the dates', 'more than 400 days ahead');
+  /* a zone the doctor picked counts only where none can be derived */
+  const z = I.validate({ kind: 'transfer', title: 'Shuttle', from: { name: 'Somewhere unknown' }, startLocal: '2027-03-04T10:00', startTz: 'Pacific/Fiji' }, { now: NOW, typed: true });
+  assert.equal(z.item.startTz, 'Pacific/Fiji'); assert.equal(z.review, false);
+  assert.equal(I.validate({ kind: 'transfer', title: 'Shuttle', from: { name: 'Somewhere unknown' }, startLocal: '2027-03-04T10:00' }, { now: NOW, typed: true }).problems.startLocal, 'Pick a time zone');
+  assert.equal(I.validate({ kind: 'flight', details: { flight: 'QF1' }, from: { code: 'BNE' }, to: { code: 'SYD' }, startLocal: '2027-03-04T10:00', startTz: 'Pacific/Fiji' }, { now: NOW, typed: true }).item.startTz, 'Australia/Brisbane');
+  assert.equal(I.validate({ kind: 'transfer', title: 'x', startLocal: '2027-03-04T10:00', startTz: 'Not/AZone' }, { now: NOW, typed: true }).item.startTz, null);
+});
+
+test('dedupe keys (4.3) and critical fields', () => {
+  const k = x => I.dedupeKey(I.validate(x, { now: NOW, typed: true }).item);
+  assert.equal(k({ kind: 'flight', details: { flight: 'QF 504' }, from: { code: 'SYD' }, to: { code: 'BNE' }, startLocal: '2027-03-04T07:05' }), 'flight|QF504|SYD|2027-03-04');
+  assert.equal(k({ kind: 'stay', title: 'The Harbour View Hotel', startLocal: '2027-03-14', endLocal: '2027-03-17' }), k({ kind: 'stay', title: 'Harbour View', startLocal: '2027-03-14', endLocal: '2027-03-17' }), 'agent and hotel emails name the property differently');
+  assert.equal(k({ kind: 'car', provider: 'Avis', providerRef: 'ab12', startLocal: '2027-03-04T09:00' }), 'car|avis|AB12');
+  assert.equal(k({ kind: 'rail', provider: 'NSW TrainLink', from: { name: 'Central' }, startLocal: '2027-03-04T09:00' }), 'rail|nsw trainlink|central|2027-03-04T09:00');
+  assert.equal(k({ kind: 'event', title: 'CSANZ ASM', details: { conf_id: 'csanz-2027' }, startLocal: '2027-08-05' }), 'event|csanz-2027|2027-08-05');
+  assert.deepEqual(Object.keys(I.criticalOf({ kind: 'car', from: {}, to: {} })), I.CRITICAL.car);
+  assert.equal(require('../tools/itinerary-score.js').run(require('../tools/itinerary-score.js').ROOT).problems.length, 0, 'the score tool reads CRITICAL from lib/itinerary.js');
+});
+
+test('connectors: airport -> hotel (hire car preset), hotel -> venue on Day 1, hotel -> airport; a dismissed one stays gone', () => {
+  const t = x => ({ ...I.validate(x, { now: NOW, typed: true }).item, status: 'active' });
+  const items = [
+    { ...t({ kind: 'flight', details: { flight: 'VA920' }, from: { code: 'MEL' }, to: { code: 'BNE' }, startLocal: '2027-05-01T21:00', endLocal: '2027-05-01T23:20' }), id: 'f1' },
+    { ...t({ kind: 'stay', title: 'River Hotel', to: { name: 'River Hotel', addr: '1 Eagle St, Brisbane QLD 4000' }, startLocal: '2027-05-02', endLocal: '2027-05-05' }), id: 's1' },
+    { ...t({ kind: 'car', provider: 'Avis', from: { code: 'BNE' }, to: { code: 'BNE' }, startLocal: '2027-05-01T23:45', endLocal: '2027-05-05T10:00' }), id: 'c1' },
+    { ...t({ kind: 'flight', details: { flight: 'VA931' }, from: { code: 'BNE' }, to: { code: 'MEL' }, startLocal: '2027-05-05T13:00', endLocal: '2027-05-05T15:25' }), id: 'f2' }];
+  const conf = { id: 'x', name: 'Update', start: '2027-05-02', end: '2027-05-04', city: 'Brisbane', country: 'AU', venue: 'Brisbane Convention Centre' };
+  const cons = legs => I.timeline(items, { conf, legs }).flatMap(d => d.rows).filter(r => r.type === 'connector').map(r => [r.key, `${r.fromLabel} -> ${r.toLabel}`, r.mode]);
+  assert.deepEqual(cons({}), [['arr:f1:s1', 'Brisbane -> River Hotel', 'car'], ['venue:s1', 'River Hotel -> Brisbane Convention Centre', null], ['dep:s1:f2', 'River Hotel -> Brisbane', null]]);
+  assert.deepEqual(cons({ 'venue:s1': 'dismissed', 'dep:s1:f2': 'taxi' }).map(c => c[0] + ':' + c[2]), ['arr:f1:s1:car', 'dep:s1:f2:taxi']);
+  /* no venue stored: no hotel -> venue connector, never a city centre standing in */
+  assert.deepEqual(I.timeline(items, { conf: { ...conf, venue: '' } }).flatMap(d => d.rows).filter(r => r.type === 'connector').map(r => r.key), ['arr:f1:s1', 'dep:s1:f2']);
+  /* a cancelled flight gets no connector but is still listed */
+  const cx = items.map(x => x.id === 'f2' ? { ...x, status: 'cancelled' } : x), rows = I.timeline(cx, { conf }).flatMap(d => d.rows);
+  assert.ok(rows.some(r => r.id === 'f2')); assert.ok(!rows.some(r => r.key === 'dep:s1:f2'));
+  /* personal days from the trip plan */
+  const days = I.timeline(items, { conf, plan: { after: 1 } });
+  assert.equal(days.find(d => d.date === '2027-05-05').personal, true); assert.equal(days.find(d => d.date === '2027-05-03').personal, false);
+});
+
+/* ---------- slice 1: item API ---------- */
+test('item API: typed items, version (409), edit and confirm, move, hide, cross-user 404, delete, account deletion', async (t) => {
+  const S = await startServer(t), a = client(S.B), b = client(S.B);
+  await a.register(`ia${Date.now()}@example.com`, 'A'); await b.register(`ib${Date.now()}@example.com`, 'B');
+  const post = (c, body) => c.call('/api/itinerary/items', { method: 'POST', body: JSON.stringify(body) });
+  const patch = (c, id, body) => c.call('/api/itinerary/items/' + id, { method: 'PATCH', body: JSON.stringify(body) });
+  assert.equal((await client(S.B).call('/api/itinerary'))[0], 401, 'signed in only');
+  assert.equal((await a.call('/api/itinerary/items', { method: 'POST', body: '{}' }, { 'X-Requested-With': '' }))[0], 403, 'CSRF header');
+
+  /* a flight, typed */
+  const fl = { kind: 'flight', tripId: 't1', details: { flight: 'QF504', seat: '14C' }, from: { code: 'SYD' }, to: { code: 'BNE' }, startLocal: '2027-01-15T10:00', endLocal: '2027-01-15T10:30', providerRef: 'Q7XK2M' };
+  const [s1, j1] = await post(a, fl); assert.equal(s1, 201, JSON.stringify(j1));
+  const it = j1.item;
+  assert.match(it.id, /^[a-f0-9]{24}$/); assert.equal(it.version, 1); assert.equal(it.review, 0); assert.deepEqual(it.reasons, []);
+  assert.deepEqual([it.startTz, it.endTz, it.startUtc, it.endUtc], ['Australia/Sydney', 'Australia/Brisbane', Date.parse('2027-01-14T23:00:00Z'), Date.parse('2027-01-15T00:30:00Z')]);
+  assert.equal(it.fieldsSrc.startLocal.src, 'user'); assert.equal(it.fieldsSrc.details.how, 'user');
+  /* hard errors are 400 with the field */
+  const [s2, j2] = await post(a, { ...fl, endLocal: '2027-01-15T08:00' }); assert.equal(s2, 400); assert.equal(j2.fields.endLocal, 'Arrives before it leaves');
+  assert.equal((await post(a, { kind: 'stay', title: 'H', startLocal: '2027-01-17', endLocal: '2027-01-15' }))[1].error, 'Check-out is before check-in');
+  assert.equal((await post(a, { ...fl, tripId: '../x' }))[0], 400);
+  /* problems save the item in review */
+  const [, j3] = await post(a, { ...fl, to: { code: 'ZZZ' }, tripId: 't1' });
+  assert.equal(j3.item.review, 1); assert.deepEqual(j3.item.reasons, ['Check details']); assert.equal(j3.problems.to, 'Unknown airport'); assert.equal(j3.item.endUtc, null);
+  const [, j4] = await post(a, { ...fl, startLocal: '2027-10-03T02:30', endLocal: '2027-10-03T04:00', tripId: 't2' });
+  assert.equal(j4.item.review, 1); assert.equal(j4.problems.startLocal, 'That time falls in a clock change. Check it');
+
+  /* list: by trip and all, review count */
+  const [, l1] = await a.call('/api/itinerary?trip=t1'); assert.equal(l1.items.length, 2); assert.equal(l1.review, 1);
+  const [, l2] = await a.call('/api/itinerary'); assert.equal(l2.items.length, 3); assert.equal(l2.review, 2); assert.deepEqual(l2.sources, []);
+
+  /* edit needs the version; a stale one is 409 with the current item */
+  assert.equal((await patch(a, it.id, { set: { endLocal: '2027-01-15T10:45' } }))[0], 400, 'version required');
+  const [s5, j5] = await patch(a, it.id, { version: 1, set: { endLocal: '2027-01-15T10:45' } }); assert.equal(s5, 200);
+  assert.equal(j5.item.version, 2); assert.equal(j5.item.endUtc, Date.parse('2027-01-15T00:45:00Z')); assert.equal(j5.item.details.seat, '14C', 'unsent fields stay');
+  const [s6, j6] = await patch(a, it.id, { version: 1, set: { endLocal: '2027-01-15T11:00' } }); assert.equal(s6, 409); assert.equal(j6.version, 2); assert.equal(j6.item.endLocal, '2027-01-15T10:45');
+  assert.equal((await patch(a, it.id, { version: 2, set: { endLocal: '2027-01-15T08:00' } }))[1].fields.endLocal, 'Arrives before it leaves');
+  /* fixing the unknown airport clears "Check details" on a typed item; "Looks right" clears review */
+  const [, j7] = await patch(a, j3.item.id, { version: 1, set: { to: { code: 'BNE' } } }); assert.equal(j7.item.review, 0); assert.deepEqual(j7.item.reasons, []); assert.equal(j7.item.endTz, 'Australia/Brisbane');
+  const [, j8] = await patch(a, j4.item.id, { version: 1, confirm: true }); assert.equal(j8.item.review, 0); assert.equal(j8.item.version, 2);
+  /* move to another trip, unfile, hide from the shared link */
+  const [, j9] = await patch(a, it.id, { version: 2, tripId: 't9', hideShared: true }); assert.equal(j9.item.tripId, 't9'); assert.equal(j9.item.hideShared, true);
+  assert.equal((await patch(a, it.id, { version: 3, tripId: null }))[1].item.tripId, null);
+  assert.equal((await patch(a, it.id, { version: 4, tripId: 'bad trip' }))[0], 400);
+
+  /* another user: 404 on every route, nothing listed */
+  assert.deepEqual((await b.call('/api/itinerary'))[1].items, []);
+  assert.equal((await b.call('/api/itinerary?trip=t1'))[1].items.length, 0);
+  assert.equal((await patch(b, it.id, { version: 4, confirm: true }))[0], 404);
+  assert.equal((await b.call('/api/itinerary/items/' + it.id, { method: 'DELETE' }))[0], 404);
+  assert.equal((await patch(b, 'not-an-id', { version: 1 }))[0], 404);
+  assert.equal((await a.call('/api/itinerary/items/' + it.id))[0], 404, 'no GET on one item');
+  assert.equal((await a.call('/api/itinerary/nope'))[0], 404);
+
+  /* delete */
+  assert.equal((await a.call('/api/itinerary/items/' + it.id, { method: 'DELETE' }))[0], 200);
+  assert.equal((await a.call('/api/itinerary/items/' + it.id, { method: 'DELETE' }))[0], 404);
+  assert.equal((await a.call('/api/itinerary'))[1].items.length, 2);
+
+  /* account deletion takes the items with it */
+  const [, bi] = await post(b, { kind: 'other', title: 'Dinner', startLocal: '2027-01-16T19:00', from: { name: 'Sydney' } }); assert.equal(bi.item.startTz, 'Australia/Sydney');
+  assert.equal((await b.call('/api/account', { method: 'DELETE', body: JSON.stringify({ password: 'correct-horse-battery' }) }))[0], 200);
+  if (TDB.PG) assert.equal((await TDB.pgQuery(`SELECT COUNT(*)::int n FROM ${S.env.HOGGY_PG_SCHEMA}.itin_items WHERE id=$1`, [bi.item.id]))[0].n, 0);
+  else { const { DatabaseSync } = require('node:sqlite'), d = new DatabaseSync(path.join(S.dir, 'hoggy.db')); assert.equal(d.prepare('SELECT COUNT(*) n FROM itin_items WHERE id=?').get(bi.item.id).n, 0); d.close(); }
+});
+
+/* ---------- review r1 (docs/pm/itinerary-review-r1.md), fixes 2 to 8 ---------- */
+test('fix 2: an Australian state and postcode decide the zone before any name; conflicting names give unknown', () => {
+  const z = p => (I.zoneOf(p) || {}).tz || null;
+  const rows = [
+    [{ addr: '100 Melbourne St, South Brisbane QLD 4101' }, 'Australia/Brisbane'],
+    [{ name: 'Brisbane St Apartments', addr: '12 Brisbane St, Perth WA 6000' }, 'Australia/Perth'],
+    [{ name: 'The Adelaide Hotel', addr: '1 Ann St, Brisbane QLD 4000' }, 'Australia/Brisbane'],
+    [{ addr: 'Wellington NSW 2820' }, 'Australia/Sydney'],
+    [{ addr: 'Hamilton VIC 3300' }, 'Australia/Melbourne']];
+  for (const [p, tz] of rows) assert.equal(z(p), tz, JSON.stringify(p));
+  assert.ok([null, 'Australia/Hobart'].includes(z({ name: 'Queenstown, Tasmania' })), 'Queenstown, Tasmania: Hobart or unknown, never Auckland');
+  assert.equal(z({ name: 'Coolangatta & Tweed Heads Golf Club' }), null, 'two places on two clocks: unknown');
+  /* these keep working */
+  assert.equal(z({ city: 'Tweed Heads', country: 'AU' }), 'Australia/Sydney'); assert.equal(z({ city: 'Kingscliff', country: 'AU' }), 'Australia/Sydney');
+  assert.equal(z({ city: 'Coolangatta', country: 'AU' }), 'Australia/Brisbane'); assert.equal(z({ addr: 'Broken Hill NSW 2880' }), 'Australia/Broken_Hill');
+  assert.equal(z({ addr: 'Lord Howe Island NSW 2898' }), 'Australia/Lord_Howe'); assert.equal(z({ addr: '1 Hobart St, Tweed Heads NSW 2485' }), 'Australia/Sydney');
+  assert.equal(z({ name: 'Darwin Convention Centre', addr: '10 Stokes Hill Rd, Darwin City NT 0800' }), 'Australia/Darwin');
+  assert.equal(z({ addr: '12 Sydney Rd, Brunswick VIC 3056' }), 'Australia/Melbourne');
+});
+
+test('fix 3: no AU or NZ zone for overseas namesakes; countries in full are mapped or dropped, never cut; conference rows as stored keep their zone', () => {
+  const z = p => (I.zoneOf(p) || {}).tz || null;
+  for (const t of ['Sydney, Nova Scotia', 'Perth, Scotland', 'Newcastle upon Tyne', 'Hamilton, Bermuda', 'Melbourne, Florida', 'Brisbane, California', 'Auckland Park, Johannesburg'])
+    for (const k of ['city', 'name', 'addr']) assert.equal(z({ [k]: t }), null, `${k}: ${t}`);
+  assert.equal(z({ addr: 'Perth, Scotland', country: 'GB' }), null);
+  assert.equal(z({ city: 'Hamilton' }), null, 'a bare name shared with places overseas, no country: unknown');
+  assert.equal(z({ city: 'Hamilton', country: 'NZ' }), 'Pacific/Auckland');
+  assert.deepEqual([I.ccOf('New Zealand'), I.ccOf('Australia'), I.ccOf('Austria'), I.ccOf('United Kingdom'), I.ccOf('nz'), I.ccOf('')], ['NZ', 'AU', null, null, 'NZ', null]);
+  const stay = (to) => I.validate({ kind: 'stay', title: 'Hotel', to, startLocal: '2027-03-14', endLocal: '2027-03-17' }, { now: NOW, typed: true }).item;
+  assert.equal(stay({ city: 'Auckland', country: 'New Zealand' }).startTz, 'Pacific/Auckland');
+  assert.equal(stay({ city: 'Auckland', country: 'New Zealand' }).to.country, 'NZ');
+  assert.equal(stay({ city: 'Vienna', country: 'Austria' }).to.country, undefined, 'Austria is not stored as AU');
+  assert.equal(stay({ city: 'Vienna', country: 'Austria' }).startTz, null);
+  assert.equal(stay({ city: 'Perth', country: 'United Kingdom' }).startTz, null);
+  /* every AU and NZ conference row, passed to timeline() exactly as stored */
+  const ctx = { window: {} }; vm.runInNewContext(read('data/conferences.js'), ctx);
+  const rows = ctx.window.HOGGY_CONFERENCES.filter(c => c.countryCode === 'AU' || c.countryCode === 'NZ'), none = [];
+  assert.ok(rows.length > 200);
+  for (const c of rows) { const r = I.timeline([], { conf: c })[0].rows[0]; if (!r.tz) none.push(c.id + ' ' + c.city); }
+  assert.deepEqual(none, []);
+  assert.equal(I.timeline([], { conf: { ...rows.find(c => c.city === 'Auckland'), countryCode: undefined } })[0].rows[0].tz, 'Pacific/Auckland', 'country "New Zealand" in full');
+});
+
+test('fix 4: airport zones against a reference of UTC offsets (January and July 2027)', () => {
+  /* offsets in minutes, from each place's legal time, written down independently of tools/build-airports.js */
+  const REF = { SYD: [660, 600], MEL: [660, 600], CBR: [660, 600], BNE: [600, 600], OOL: [600, 600], CNS: [600, 600], ADL: [630, 570], BHQ: [630, 570], PER: [480, 480], DRW: [570, 570], ASP: [570, 570],
+    HBA: [660, 600], LDH: [660, 630], AKL: [780, 720], ZQN: [780, 720], CHC: [780, 720], CHT: [825, 765], NLK: [720, 660], NAN: [720, 720], NOU: [660, 660], POM: [600, 600], BUA: [660, 660], RAB: [600, 600],
+    PPT: [-600, -600], FGU: [-600, -600], HOI: [-600, -600], NHV: [-570, -570], GMR: [-540, -540], AMQ: [540, 540], DJJ: [540, 540], DPS: [480, 480], UPG: [480, 480], CGK: [420, 420], KNO: [420, 420],
+    SIN: [480, 480], KUL: [480, 480], HKG: [480, 480], PVG: [480, 480], NRT: [540, 540], ICN: [540, 540], BKK: [420, 420], MNL: [480, 480], DEL: [330, 330], DXB: [240, 240], DOH: [180, 180],
+    LHR: [0, 60], CDG: [60, 120], FRA: [60, 120], MAD: [60, 120], LPA: [0, 60], JFK: [-300, -240], ORD: [-360, -300], DEN: [-420, -360], PHX: [-420, -420], ELP: [-420, -360], LAX: [-480, -420],
+    HNL: [-600, -600], YVR: [-420, -420], /* British Columbia stays on daylight time all year from 2026 (IANA tzdata) */ YYZ: [-300, -240], MEX: [-360, -360], GRU: [-180, -180], SCL: [-180, -240], PMC: [-180, -240], PUQ: [-180, -180], IPC: [-300, -360], FIH: [60, 60], FKI: [120, 120],
+    GOM: [120, 120], JNB: [120, 120] };
+  const bad = [];
+  for (const [code, [jan, jul]] of Object.entries(REF)) {
+    const a = I.airport(code); if (!a) { bad.push(code + ' missing'); continue; }
+    const got = [I.offsetMin(a.tz, Date.parse('2027-01-15T12:00:00Z')), I.offsetMin(a.tz, Date.parse('2027-07-15T12:00:00Z'))];
+    if (got[0] !== jan || got[1] !== jul) bad.push(`${code} ${a.tz} ${got} want ${jan},${jul}`);
+  }
+  assert.deepEqual(bad, []);
+  assert.deepEqual(['AMQ', 'FKI', 'PMC', 'FGU', 'HOI'].map(c => I.airport(c).tz), ['Asia/Jayapura', 'Africa/Lubumbashi', 'America/Santiago', 'Pacific/Tahiti', 'Pacific/Tahiti']);
+  assert.match(read('tools/build-airports.js'), /AMQ: 'Asia\/Jayapura', FKI: 'Africa\/Lubumbashi', PMC: 'America\/Santiago', FGU: 'Pacific\/Tahiti', HOI: 'Pacific\/Tahiti'/, 'in SPOT');
+});
+
+test('fix 5: rows with no instant sort by their printed time', () => {
+  const t = (x, id) => ({ ...I.validate(x, { now: NOW, typed: true }).item, id, status: 'active' });
+  const unk = t({ kind: 'flight', details: { flight: 'QF1' }, from: { code: 'ZZZ' }, to: { code: 'SYD' }, startLocal: '2027-03-04T10:00', endLocal: '2027-03-04T13:00' }, 'unknown');
+  const syd = t({ kind: 'flight', details: { flight: 'QF2' }, from: { code: 'SYD' }, to: { code: 'MEL' }, startLocal: '2027-03-04T14:00', endLocal: '2027-03-04T15:35' }, 'syd14');
+  assert.equal(unk.startUtc, null);
+  assert.deepEqual(I.timeline([syd, unk])[0].rows.filter(r => r.type === 'item').map(r => r.id), ['unknown', 'syd14']);
+  const gap = t({ kind: 'flight', details: { flight: 'QF3' }, from: { code: 'SYD' }, to: { code: 'BNE' }, startLocal: '2027-10-03T02:30', endLocal: '2027-10-03T04:00' }, 'gap0230');
+  const six = t({ kind: 'flight', details: { flight: 'QF4' }, from: { code: 'SYD' }, to: { code: 'MEL' }, startLocal: '2027-10-03T06:00', endLocal: '2027-10-03T07:35' }, 'syd0600');
+  const fold = t({ kind: 'flight', details: { flight: 'QF5' }, from: { code: 'SYD' }, to: { code: 'MEL' }, startLocal: '2027-04-04T02:30', endLocal: '2027-04-04T04:00' }, 'fold0230');
+  const one = t({ kind: 'flight', details: { flight: 'QF6' }, from: { code: 'SYD' }, to: { code: 'MEL' }, startLocal: '2027-04-04T01:00', endLocal: '2027-04-04T02:30' }, 'syd0100');
+  assert.equal(gap.startUtc, null);
+  assert.deepEqual(I.timeline([six, gap])[0].rows.filter(r => r.type === 'item').map(r => r.id), ['gap0230', 'syd0600']);
+  assert.deepEqual(I.timeline([fold, one])[0].rows.filter(r => r.type === 'item').map(r => r.id), ['syd0100', 'fold0230']);
+});
+
+test('fixes 6 and 7: card, ticket, loyalty and identity numbers never stored, in any field', () => {
+  const v = I.validate({ kind: 'flight', from: { code: 'SYD' }, to: { code: 'MEL' }, startLocal: '2027-01-16T10:00', details: { flight: '4111111111111111' } }, { now: NOW, typed: true });
+  assert.ok(!JSON.stringify(v.item.details).includes('4111') && !String(v.item.title).includes('4111') && !v.item.dedupeKey.includes('4111'), 'nothing of the card in details, title or dedupe key');
+  assert.equal(v.item.details.flight, undefined); assert.equal(v.problems.flight, 'Check the flight number');
+  const DROP = ['0812345678901', 'ETKT 081 2345678901', 'TKT 0812345678901', '4111 1111 1111 1111', '4111.1111.1111.1111', '4111/1111/1111/1111', '4111_1111_1111_1111', '４１１１ １１１１ １１１１ １１１１',
+    'Velocity 2101234567', 'Airpoints 12345678', 'KrisFlyer 8812345678', 'QF 1234567', 'Medicare 2123 45670 1', 'Driver licence 12345678', 'Drivers license 12345678', 'Known traveller 12345678', 'Membership # 12345678', 'Member no 12345678', 'Born 1 Feb 1980'];
+  const KEEP = ['QF504', 'ABC123', '12A', 'Terminal 3', '+61 2 9876 5432', '0412 345 678', 'XXXX XXXX XXXX 1111', 'Q7XK2M', 'Room 1204', 'Booking 1234567890'];
+  for (const s of DROP) assert.equal(I.secret(s), true, 'drop: ' + s);
+  for (const s of KEEP) assert.equal(I.secret(s), false, 'keep: ' + s);
+  /* through every free-text field of a typed item */
+  for (const s of DROP) {
+    const it = I.validate({ kind: 'flight', title: s, provider: s, providerRef: s, details: { flight: 'QF504', seat: s, cabin: s, passengers: [s], terminal_from: s }, from: { code: 'SYD', name: s, addr: s }, to: { code: 'MEL', name: s }, startLocal: '2027-01-16T10:00' }, { now: NOW, typed: true }).item;
+    const all = JSON.stringify(it), digits = s.normalize('NFKC').replace(/\D/g, '');
+    assert.ok(!all.includes(digits.slice(0, 8)), `${s} kept somewhere: ${all}`);
+  }
+  const kept = I.validate({ kind: 'flight', title: 'Terminal 3', providerRef: 'Q7XK2M', details: { flight: 'QF504', seat: '12A' }, from: { code: 'SYD' }, to: { code: 'MEL' }, startLocal: '2027-01-16T10:00' }, { now: NOW, typed: true }).item;
+  assert.deepEqual([kept.title, kept.providerRef, kept.details.seat, kept.details.flight], ['Terminal 3', 'Q7XK2M', '12A', 'QF504']);
+});
+
+test('fix 8: 200 items per trip, on create and on a move into the trip', async (t) => {
+  const S = await startServer(t), a = client(S.B); await a.register(`lim${Date.now()}@example.com`, 'L');
+  const uid = (await a.call('/api/me'))[1].user.id;
+  /* 200 rows straight into the database, so the write rate limit does not get in the way */
+  const cols = 'id,user_id,trip_id,kind,start_local,created,updated', vals = Array.from({ length: 200 }, (_, i) => [require('node:crypto').randomBytes(12).toString('hex'), uid, 'full', 'other', '2027-03-04', 1, 1]);
+  if (TDB.PG) for (const v of vals) await TDB.pgQuery(`INSERT INTO ${S.env.HOGGY_PG_SCHEMA}.itin_items(${cols}) VALUES($1,$2,$3,$4,$5,$6,$7)`, v);
+  else { const { DatabaseSync } = require('node:sqlite'), d = new DatabaseSync(path.join(S.dir, 'hoggy.db')), st = d.prepare(`INSERT INTO itin_items(${cols}) VALUES(?,?,?,?,?,?,?)`); for (const v of vals) st.run(...v); d.close(); }
+  const item = { kind: 'other', title: 'Dinner', startLocal: '2027-03-04T19:00', from: { name: 'Sydney' } };
+  const [s1, j1] = await a.call('/api/itinerary/items', { method: 'POST', body: JSON.stringify({ ...item, tripId: 'full' }) }); assert.equal(s1, 409); assert.match(j1.error, /200 bookings per trip/);
+  const [s2, j2] = await a.call('/api/itinerary/items', { method: 'POST', body: JSON.stringify({ ...item, tripId: 'other' }) }); assert.equal(s2, 201);
+  const [s3, j3] = await a.call('/api/itinerary/items/' + j2.item.id, { method: 'PATCH', body: JSON.stringify({ version: 1, tripId: 'full' }) }); assert.equal(s3, 409); assert.match(j3.error, /200 bookings per trip/);
+  assert.equal((await a.call('/api/itinerary?trip=other'))[1].items.length, 1, 'the refused move left it where it was');
+  assert.equal((await a.call('/api/itinerary/items/' + j2.item.id, { method: 'PATCH', body: JSON.stringify({ version: 1, tripId: null }) }))[0], 200, 'unfiling is never refused');
+  const one = (await a.call('/api/itinerary?trip=full'))[1].items[0];
+  assert.equal((await a.call('/api/itinerary/items/' + one.id, { method: 'PATCH', body: JSON.stringify({ version: 1, tripId: 'full', confirm: true }) }))[0], 200, 'an item already in the full trip can still be edited');
 });
