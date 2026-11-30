@@ -15,6 +15,7 @@ const { seriesKey, seriesTitle, validKey } = require('./lib/series.js');
 const COV = require('./lib/coverage.js');
 const RV = require('./lib/reviews.js');
 const { makeHospitalApi } = require('./lib/hospital-api.js');
+const { makeItineraryApi } = require('./lib/itinerary-api.js');
 const READER = require('./lib/receipt-reader.js');
 const zlib = require('node:zlib');
 const HC = require('./courses.js');
@@ -87,9 +88,16 @@ CREATE INDEX IF NOT EXISTS notifications_user ON notifications(user_id, created)
 CREATE TABLE IF NOT EXISTS submissions(id TEXT PRIMARY KEY, json TEXT NOT NULL, contact_email TEXT NOT NULL CHECK (length(contact_email) BETWEEN 3 AND 254), user_id INTEGER REFERENCES users(id) ON DELETE SET NULL, ip_hash TEXT, status TEXT NOT NULL DEFAULT 'pending' CHECK (status IN ('pending','approved','rejected')), conf_id TEXT, note TEXT, created INTEGER NOT NULL, decided INTEGER, decided_by TEXT);
 CREATE INDEX IF NOT EXISTS submissions_status_created ON submissions(status, created);
 CREATE TABLE IF NOT EXISTS listing_reports(id INTEGER PRIMARY KEY, kind TEXT NOT NULL CHECK (kind IN ('conference','course')), ref_id TEXT NOT NULL, reason TEXT NOT NULL CHECK (reason IN ('wrong-date','wrong-city','duplicate','not-relevant','other')), note TEXT, user_id INTEGER REFERENCES users(id) ON DELETE SET NULL, status TEXT NOT NULL DEFAULT 'open' CHECK (status IN ('open','resolved','dismissed')), created INTEGER NOT NULL, decided INTEGER, decided_by TEXT);
-CREATE INDEX IF NOT EXISTS listing_reports_status_created ON listing_reports(status, created);`;
+CREATE INDEX IF NOT EXISTS listing_reports_status_created ON listing_reports(status, created);
+CREATE TABLE IF NOT EXISTS itin_sources(id TEXT PRIMARY KEY, user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE, channel TEXT NOT NULL CHECK (channel IN ('forward','upload','paste','manual')), kind TEXT NOT NULL CHECK (kind IN ('email','eml','ics','pkpass','pdf','image','text')), sender TEXT, sender_domain TEXT, orig_sender TEXT, orig_domain TEXT, subject TEXT CHECK (subject IS NULL OR length(subject) <= 200), msg_date INTEGER, content_hash TEXT NOT NULL, file_id TEXT, hint_tag TEXT, parser TEXT, status TEXT NOT NULL DEFAULT 'parsed' CHECK (status IN ('parsed','no_items','unread','failed')), created INTEGER NOT NULL, purge_after INTEGER, UNIQUE(user_id, content_hash));
+CREATE TABLE IF NOT EXISTS itin_items(id TEXT PRIMARY KEY, user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE, trip_id TEXT, kind TEXT NOT NULL CHECK (kind IN ('flight','stay','event','car','rail','bus','ferry','transfer','other')), status TEXT NOT NULL DEFAULT 'active' CHECK (status IN ('active','cancelled')), review INTEGER NOT NULL DEFAULT 0 CHECK (review IN (0,1)), reasons TEXT NOT NULL DEFAULT '[]', confidence TEXT NOT NULL DEFAULT 'high' CHECK (confidence IN ('high','medium','low')), title TEXT, provider TEXT, provider_ref TEXT, dedupe_key TEXT, start_local TEXT, end_local TEXT, start_tz TEXT, end_tz TEXT, start_utc INTEGER, end_utc INTEGER, from_name TEXT, from_code TEXT, from_addr TEXT, from_lat REAL, from_lng REAL, to_name TEXT, to_code TEXT, to_addr TEXT, to_lat REAL, to_lng REAL, details TEXT NOT NULL DEFAULT '{}', fields_src TEXT NOT NULL DEFAULT '{}', first_source_id TEXT, source_id TEXT, history TEXT NOT NULL DEFAULT '[]', hide_shared INTEGER NOT NULL DEFAULT 0, receipt_ref TEXT, created INTEGER NOT NULL, updated INTEGER NOT NULL, version INTEGER NOT NULL DEFAULT 1);
+CREATE INDEX IF NOT EXISTS itin_items_user_trip ON itin_items(user_id, trip_id);
+CREATE INDEX IF NOT EXISTS itin_items_user_dedupe ON itin_items(user_id, dedupe_key);
+CREATE TABLE IF NOT EXISTS itin_shares(id TEXT PRIMARY KEY, user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE, trip_id TEXT NOT NULL, token_hash TEXT NOT NULL UNIQUE, options TEXT NOT NULL DEFAULT '{}', created INTEGER NOT NULL, expires INTEGER NOT NULL, revoked INTEGER, views INTEGER NOT NULL DEFAULT 0, last_viewed INTEGER);
+CREATE UNIQUE INDEX IF NOT EXISTS itin_shares_one_active ON itin_shares(user_id, trip_id) WHERE revoked IS NULL;
+CREATE TABLE IF NOT EXISTS itin_senders(user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE, email TEXT NOT NULL, created INTEGER NOT NULL, PRIMARY KEY(user_id, email));`;
 /* receipt_checks and coverage: same tables as db/postgres/002_receipt_checks_coverage.sql; orgs to notifications: 003_hospitals.sql;
-   submissions and listing_reports: 004_submissions_reports.sql */
+   submissions and listing_reports: 004_submissions_reports.sql; itin_*: 005_itinerary.sql (users.itin_reader is added below) */
 /* legacy (before B36): rows were tied to client-synced trips, so they no longer verify anything; kept only so old SQLite databases open */
 const SQLITE_LEGACY = 'CREATE TABLE IF NOT EXISTS proofs(user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE, conf_id TEXT NOT NULL, receipt_date TEXT, created INTEGER NOT NULL, PRIMARY KEY(user_id, conf_id))';
 
@@ -102,7 +110,7 @@ const setMeta = (t, key, value) => t.run('INSERT INTO meta(key,value) VALUES(?,?
 async function migrate() {
   if (db.kind === 'sqlite') {
     await db.exec(SQLITE_SCHEMA);
-    for (const s of ['ALTER TABLE conferences ADD COLUMN seedhash TEXT', 'ALTER TABLE review_reports ADD COLUMN weight INTEGER DEFAULT 1']) { try { await db.exec(s); } catch (e) { /* exists */ } }
+    for (const s of ['ALTER TABLE conferences ADD COLUMN seedhash TEXT', 'ALTER TABLE review_reports ADD COLUMN weight INTEGER DEFAULT 1', "ALTER TABLE users ADD COLUMN itin_reader TEXT CHECK (itin_reader IS NULL OR itin_reader IN ('on','off'))"]) { try { await db.exec(s); } catch (e) { /* exists */ } }
     await db.exec(SQLITE_LEGACY);
     return; /* migrateReviews() runs after the seed: it looks up each old review's conference */
   }
@@ -323,6 +331,7 @@ function pubReview(r, me) {
 }
 const DIMS = RV.DIMS;
 const HOSP = makeHospitalApi({ db, now: () => now(), clean: (v, n) => clean(v, n), emailOk: e => emailOk(e), limited: (k, n, w) => limited(k, n, w), readJson: (r, l) => readJson(r, l), json: (r, c, o) => json(r, c, o), err: (r, c, msg) => err(r, c, msg), getConfs: () => getConfs(), isUnique: DB.isUnique });
+const ITIN = makeItineraryApi({ db, now: () => now(), rid: n => rid(n), readJson: (r, l) => readJson(r, l), json: (r, c, o) => json(r, c, o), err: (r, c, msg) => err(r, c, msg), limited: (k, n, w) => limited(k, n, w) });
 /* housekeeping: every 10 minutes per process, and on the first request after that on a serverless instance */
 let lastHk = 0;
 async function housekeep() {
@@ -599,6 +608,8 @@ async function api(req, res, url) {
   }
   /* hospitals: organisations, roles, approvals, budgets, claims to finance, notifications (lib/hospital-api.js) */
   if (await HOSP.handle(req, res, url, u, ip)) return;
+  /* itinerary: items, edits with a version, review (lib/itinerary-api.js) */
+  if (await ITIN.handle(req, res, url, u)) return;
   if (p === '/api/state' && m === 'GET') { const r = await db.get('SELECT json, rev FROM state WHERE user_id=?', u.id); return json(res, 200, r ? { state: JSON.parse(r.json), rev: r.rev } : { state: null, rev: 0 }); }
   if (p === '/api/state' && m === 'PUT') {
     if (await limited('st:' + u.id, 60, 60e3)) return err(res, 429, 'slow down');

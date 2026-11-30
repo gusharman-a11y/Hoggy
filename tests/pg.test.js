@@ -11,6 +11,7 @@ const INIT = fs.readFileSync(path.join(ROOT, 'db', 'postgres', '001_init.sql'), 
 const STEP2 = fs.readFileSync(path.join(ROOT, 'db', 'postgres', '002_receipt_checks_coverage.sql'), 'utf8');
 const STEP3 = fs.readFileSync(path.join(ROOT, 'db', 'postgres', '003_hospitals.sql'), 'utf8');
 const STEP4 = fs.readFileSync(path.join(ROOT, 'db', 'postgres', '004_submissions_reports.sql'), 'utf8');
+const STEP5 = fs.readFileSync(path.join(ROOT, 'db', 'postgres', '005_itinerary.sql'), 'utf8');
 const N_CONFS = (() => { const ctx = { window: {} }; vm.runInNewContext(fs.readFileSync(path.join(ROOT, 'data', 'conferences.js'), 'utf8'), ctx); return ctx.window.HOGGY_CONFERENCES.length; })();
 
 test('adapter: placeholders and schema-qualified table names', () => {
@@ -20,15 +21,15 @@ test('adapter: placeholders and schema-qualified table names', () => {
   assert.equal(toPg('INSERT INTO meta(key,value) VALUES(?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value', 's1'), 'INSERT INTO s1.meta(key,value) VALUES($1,$2) ON CONFLICT(key) DO UPDATE SET value=excluded.value');
   assert.equal(toPg('UPDATE reviews_v1 SET a=1', 'h'), 'UPDATE h.reviews_v1 SET a=1');
   /* every table the server queries is known to the adapter (an unqualified table would fail in Postgres) */
-  const src = fs.readFileSync(path.join(ROOT, 'server.js'), 'utf8') + fs.readFileSync(path.join(ROOT, 'lib', 'ingest.js'), 'utf8') + fs.readFileSync(path.join(ROOT, 'lib', 'hospital-api.js'), 'utf8');
+  const src = fs.readFileSync(path.join(ROOT, 'server.js'), 'utf8') + fs.readFileSync(path.join(ROOT, 'lib', 'ingest.js'), 'utf8') + fs.readFileSync(path.join(ROOT, 'lib', 'hospital-api.js'), 'utf8') + fs.readFileSync(path.join(ROOT, 'lib', 'itinerary-api.js'), 'utf8');
   const used = new Set([...src.matchAll(/\b(?:FROM|JOIN|INTO|UPDATE)\s+([a-z_][a-z0-9_]*)\b(?!\s*\.)/g)].map(m => m[1]));
   const { TABLES } = require('../lib/db.js');
   /* `v` is the seed's batched-update CTE (WITH v(...) AS (VALUES ...)), not a table: it must stay unqualified */
   for (const t of used) if (!['reviews_v1', 'set', 'v'].includes(t)) assert.ok(TABLES.includes(t), 'adapter does not qualify table ' + t);
   assert.match(JSON.parse(fs.readFileSync(path.join(ROOT, 'vercel.json'), 'utf8')).functions['api/index.js'].includeFiles, /db\/\*\*/, 'the schema file ships to Vercel');
   /* the schema file creates every table the server uses */
-  for (const t of TABLES.filter(x => !['proofs', 'reviews_v1'].includes(x))) assert.match(INIT + STEP2 + STEP3 + STEP4, new RegExp(`CREATE TABLE IF NOT EXISTS hoggy\\.${t}\\(`), 'missing in db/postgres/*.sql: ' + t);
-  assert.deepEqual(fs.readdirSync(path.join(ROOT, 'db', 'postgres')).sort(), ['001_init.sql', '002_receipt_checks_coverage.sql', '003_hospitals.sql', '004_submissions_reports.sql'], 'numbered schema files');
+  for (const t of TABLES.filter(x => !['proofs', 'reviews_v1'].includes(x))) assert.match(INIT + STEP2 + STEP3 + STEP4 + STEP5, new RegExp(`CREATE TABLE IF NOT EXISTS hoggy\\.${t}\\(`), 'missing in db/postgres/*.sql: ' + t);
+  assert.deepEqual(fs.readdirSync(path.join(ROOT, 'db', 'postgres')).sort(), ['001_init.sql', '002_receipt_checks_coverage.sql', '003_hospitals.sql', '004_submissions_reports.sql', '005_itinerary.sql'], 'numbered schema files');
 });
 
 test('001_init.sql: runs on a fresh database, runs again, RLS on with no policies, nothing for anon/authenticated', { skip: SKIP }, async (t) => {
@@ -49,8 +50,9 @@ test('001_init.sql: runs on a fresh database, runs again, RLS on with no policie
   await c.query(STEP2); await c.query(STEP2); /* 002 on top of 001, twice */
   await c.query(STEP3); await c.query(STEP3); /* 003 on top, twice */
   await c.query(STEP4); await c.query(STEP4); /* 004 on top, twice */
+  await c.query(STEP5); await c.query(STEP5); /* 005 on top, twice */
   const tables = (await c.query("SELECT c.relname, c.relrowsecurity FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace WHERE n.nspname='hoggy' AND c.relkind='r' ORDER BY 1")).rows;
-  assert.deepEqual(tables.map(r => r.relname), ['allowances', 'approvals', 'attend_receipts', 'candidates', 'claims', 'conferences', 'coverage', 'date_changes', 'files', 'inbox', 'ingest_runs', 'listing_reports', 'memberships', 'meta', 'notifications', 'orgs', 'rate_hits', 'receipt_checks', 'review_proofs', 'review_reports', 'reviews', 'sessions', 'state', 'submissions', 'users']);
+  assert.deepEqual(tables.map(r => r.relname), ['allowances', 'approvals', 'attend_receipts', 'candidates', 'claims', 'conferences', 'coverage', 'date_changes', 'files', 'inbox', 'ingest_runs', 'itin_items', 'itin_senders', 'itin_shares', 'itin_sources', 'listing_reports', 'memberships', 'meta', 'notifications', 'orgs', 'rate_hits', 'receipt_checks', 'review_proofs', 'review_reports', 'reviews', 'sessions', 'state', 'submissions', 'users']);
   /* 002's checks: https only, a publication, a known type */
   await assert.rejects(c.query("INSERT INTO hoggy.coverage(series_key,type,publication,url,added_on) VALUES('s','news','BMJ','http://x.org',1)"), e => e.code === '23514', 'http refused');
   await assert.rejects(c.query("INSERT INTO hoggy.coverage(series_key,type,publication,url,added_on) VALUES('s','news','  ','https://x.org',1)"), e => e.code === '23514', 'empty publication refused');
@@ -72,6 +74,23 @@ test('001_init.sql: runs on a fresh database, runs again, RLS on with no policie
   /* 004's checks: known statuses and report reasons */
   await assert.rejects(c.query("INSERT INTO hoggy.submissions(id,json,contact_email,status,created) VALUES('s1','{}','a@b.org','live',1)"), e => e.code === '23514', 'unknown submission status');
   await assert.rejects(c.query("INSERT INTO hoggy.listing_reports(kind,ref_id,reason,created) VALUES('conference','x','rude',1)"), e => e.code === '23514', 'unknown report reason');
+  /* 005's checks: known kinds and statuses, one source per content hash, one active share per trip, users.itin_reader */
+  await c.query("INSERT INTO hoggy.users(email,pass,inbox,created) VALUES('it@example.com','x:y','dr-it',1)");
+  const iu = (await c.query("SELECT id FROM hoggy.users WHERE email='it@example.com'")).rows[0].id;
+  await assert.rejects(c.query("INSERT INTO hoggy.itin_items(id,user_id,kind,created,updated) VALUES('i1',$1,'boat',1,1)", [iu]), e => e.code === '23514', 'unknown item kind');
+  await assert.rejects(c.query("INSERT INTO hoggy.itin_items(id,user_id,kind,status,created,updated) VALUES('i1',$1,'flight','gone',1,1)", [iu]), e => e.code === '23514', 'unknown item status');
+  await c.query("INSERT INTO hoggy.itin_items(id,user_id,kind,created,updated) VALUES('i1',$1,'flight',1,1)", [iu]);
+  assert.deepEqual((await c.query("SELECT version, review, reasons, details FROM hoggy.itin_items WHERE id='i1'")).rows[0], { version: 1, review: 0, reasons: '[]', details: '{}' });
+  await c.query("INSERT INTO hoggy.itin_sources(id,user_id,channel,kind,content_hash,created) VALUES('s1',$1,'paste','text','h1',1)", [iu]);
+  await assert.rejects(c.query("INSERT INTO hoggy.itin_sources(id,user_id,channel,kind,content_hash,created) VALUES('s2',$1,'paste','text','h1',1)", [iu]), e => e.code === '23505', 'the same email twice is one source');
+  await assert.rejects(c.query("INSERT INTO hoggy.itin_sources(id,user_id,channel,kind,content_hash,created) VALUES('s3',$1,'fax','text','h3',1)", [iu]), e => e.code === '23514', 'unknown channel');
+  await c.query("INSERT INTO hoggy.itin_shares(id,user_id,trip_id,token_hash,created,expires) VALUES('sh1',$1,'t1','th1',1,2)", [iu]);
+  await assert.rejects(c.query("INSERT INTO hoggy.itin_shares(id,user_id,trip_id,token_hash,created,expires) VALUES('sh2',$1,'t1','th2',1,2)", [iu]), e => e.code === '23505', 'one active link per trip');
+  await c.query("UPDATE hoggy.itin_shares SET revoked=3 WHERE id='sh1'"); await c.query("INSERT INTO hoggy.itin_shares(id,user_id,trip_id,token_hash,created,expires) VALUES('sh2',$1,'t1','th2',1,2)", [iu]);
+  await assert.rejects(c.query("UPDATE hoggy.users SET itin_reader='maybe' WHERE id=$1", [iu]), e => e.code === '23514', 'itin_reader on, off or null');
+  await c.query("UPDATE hoggy.users SET itin_reader='on' WHERE id=$1", [iu]);
+  await c.query('DELETE FROM hoggy.users WHERE id=$1', [iu]);
+  assert.equal((await c.query('SELECT (SELECT COUNT(*) FROM hoggy.itin_items) + (SELECT COUNT(*) FROM hoggy.itin_sources) + (SELECT COUNT(*) FROM hoggy.itin_shares) n')).rows[0].n, '0', 'itinerary rows go with the user');
   assert.ok(tables.every(r => r.relrowsecurity), 'RLS enabled on every table');
   assert.equal((await c.query("SELECT COUNT(*)::int n FROM pg_policies WHERE schemaname='hoggy'")).rows[0].n, 0, 'no policies');
   /* even if someone grants anon SELECT, RLS without policies returns nothing */
@@ -79,10 +98,11 @@ test('001_init.sql: runs on a fresh database, runs again, RLS on with no policie
   await c.query('GRANT USAGE ON SCHEMA hoggy TO anon; GRANT SELECT ON hoggy.users TO anon');
   await c.query('SET ROLE anon'); assert.equal((await c.query('SELECT COUNT(*)::int n FROM hoggy.users')).rows[0].n, 0, 'RLS hides every row from anon'); await c.query('RESET ROLE');
   /* running the file again (as the server does on a cold start) takes that grant away */
-  await c.query(INIT); await c.query(STEP2); await c.query(STEP3); await c.query(STEP4);
+  await c.query(INIT); await c.query(STEP2); await c.query(STEP3); await c.query(STEP4); await c.query(STEP5);
   await c.query('GRANT SELECT ON hoggy.coverage TO anon'); await c.query(STEP2); /* 002 takes a stray grant away too */
   await c.query('GRANT SELECT ON hoggy.approvals, hoggy.claims TO anon'); await c.query(STEP3); /* and 003 */
   await c.query('GRANT SELECT ON hoggy.submissions, hoggy.listing_reports TO anon'); await c.query(STEP4); /* and 004 */
+  await c.query('GRANT SELECT ON hoggy.itin_items, hoggy.itin_sources TO anon'); await c.query(STEP5); /* and 005 */
   for (const r of ['anon', 'authenticated']) {
     await c.query(`SET ROLE ${r}`);
     await assert.rejects(c.query('SELECT 1 FROM hoggy.users'), e => e.code === '42501', r + ' has no access');
@@ -95,8 +115,8 @@ test('001_init.sql: runs on a fresh database, runs again, RLS on with no policie
   let out = ''; srv.stdout.on('data', d => out += d); srv.stderr.on('data', d => out += d);
   let hz; for (let i = 0; i < 150 && !hz; i++) { try { hz = await (await fetch(`http://127.0.0.1:${port}/healthz`)).json(); } catch (e) { await new Promise(r => setTimeout(r, 100)); } }
   assert.equal(hz.db, 'pg'); assert.equal(hz.conferences, N_CONFS, out);
-  assert.match(out, /postgres schema hoggy is up to date \(001_init\.sql applied\)/); assert.match(out, /postgres schema hoggy is up to date \(002_receipt_checks_coverage\.sql applied\)/); assert.match(out, /\(003_hospitals\.sql applied\)/); assert.match(out, /\(004_submissions_reports\.sql applied\)/); assert.doesNotMatch(out, /migration failed/);
-  assert.equal((await c.query("SELECT COUNT(*)::int n FROM hoggy.meta WHERE key IN ('schema_hash','schema_hash:002','schema_hash:003','schema_hash:004','conf_seed_hash','inbound_secret')")).rows[0].n, 6);
+  assert.match(out, /postgres schema hoggy is up to date \(001_init\.sql applied\)/); assert.match(out, /postgres schema hoggy is up to date \(002_receipt_checks_coverage\.sql applied\)/); assert.match(out, /\(003_hospitals\.sql applied\)/); assert.match(out, /\(004_submissions_reports\.sql applied\)/); assert.match(out, /\(005_itinerary\.sql applied\)/); assert.doesNotMatch(out, /migration failed/);
+  assert.equal((await c.query("SELECT COUNT(*)::int n FROM hoggy.meta WHERE key IN ('schema_hash','schema_hash:002','schema_hash:003','schema_hash:004','schema_hash:005','conf_seed_hash','inbound_secret')")).rows[0].n, 7);
 });
 
 /* ---------- two serverless instances: two processes, each loading api/index.js (as Vercel does), one database ---------- */
@@ -186,6 +206,26 @@ test('two instances on one Postgres: accounts, sessions, reviews, files, inbound
   const hits = await TDB.pgQuery(`SELECT key FROM ${env.HOGGY_PG_SCHEMA}.rate_hits`);
   assert.ok(hits.length > 10 && hits.every(h => /^[a-f0-9]{32}$/.test(h.key)), 'rate keys are hashed, no emails or IPs stored');
 
+  /* itinerary items: made on A, read and edited on B; the version check holds across instances, even for two edits at once */
+  const fl = { kind: 'flight', tripId: 'trip-1', details: { flight: 'QF504' }, from: { code: 'SYD' }, to: { code: 'BNE' }, startLocal: '2027-01-15T10:00', endLocal: '2027-01-15T10:30', providerRef: 'Q7XK2M' };
+  const [si, ji] = await u1.call(A, '/api/itinerary/items', body(fl)); assert.equal(si, 201, JSON.stringify(ji));
+  assert.equal(ji.item.startUtc, Date.parse('2027-01-14T23:00:00Z')); assert.equal(ji.item.endTz, 'Australia/Brisbane');
+  const [, lb] = await u2.call(B, '/api/itinerary?trip=trip-1'); assert.equal(lb.items.length, 1); assert.deepEqual(lb.items[0], ji.item, 'the same item, field for field, on B');
+  const pat = (c, inst, v, set) => c.call(inst, '/api/itinerary/items/' + ji.item.id, { method: 'PATCH', body: JSON.stringify({ version: v, set }) });
+  assert.equal((await pat(u2, B, 1, { endLocal: '2027-01-15T10:45' }))[0], 200);
+  const [s409, j409] = await pat(u1, A, 1, { endLocal: '2027-01-15T11:00' }); assert.equal(s409, 409, 'a stale version from A after an edit on B'); assert.equal(j409.item.endLocal, '2027-01-15T10:45');
+  const race = await Promise.all([pat(u1, A, 2, { endLocal: '2027-01-15T11:05' }), pat(u2, B, 2, { endLocal: '2027-01-15T11:10' })]);
+  assert.deepEqual(race.map(r => r[0]).sort(), [200, 409], 'two edits from the same version at once: one wins, one is told');
+  const [, itAfter] = await u1.call(B, '/api/itinerary'); assert.equal(itAfter.items[0].version, 3);
+  assert.equal(itAfter.items[0].endLocal, race.find(r => r[0] === 200)[1].item.endLocal);
+  const stranger = client('198.51.100.20'); assert.equal((await stranger.call(A, '/api/register', body({ email: `s${Date.now()}@example.com`, password: pw })))[0], 201);
+  assert.deepEqual((await stranger.call(B, '/api/itinerary'))[1].items, [], 'another user sees nothing');
+  assert.equal((await stranger.call(B, '/api/itinerary/items/' + ji.item.id, { method: 'PATCH', body: JSON.stringify({ version: 3, confirm: true }) }))[0], 404);
+  assert.equal((await stranger.call(A, '/api/itinerary/items/' + ji.item.id, { method: 'DELETE' }))[0], 404);
+  const [, ji2] = await u2.call(B, '/api/itinerary/items', body({ kind: 'stay', tripId: 'trip-1', title: 'Harbour View Hotel', to: { addr: '7 Example St, Brisbane QLD 4000' }, startLocal: '2027-01-15', endLocal: '2027-01-18' }));
+  assert.equal(ji2.item.startTz, 'Australia/Brisbane'); assert.equal((await u1.call(A, '/api/itinerary/items/' + ji2.item.id, { method: 'DELETE' }))[0], 200, 'deleted on A, made on B');
+  assert.equal((await u2.call(B, '/api/itinerary?trip=trip-1'))[1].items.length, 1);
+
   /* sign out on A ends the session on B; account deleted on B cannot sign in on A */
   const gone = client(); gone.cookie = u1.cookie;
   assert.equal((await u1.call(A, '/api/logout', { method: 'POST' }))[0], 200);
@@ -195,6 +235,7 @@ test('two instances on one Postgres: accounts, sessions, reviews, files, inbound
   assert.equal((await u2.call(B, '/api/account', { method: 'DELETE', body: JSON.stringify({ password: pw }) }))[0], 200);
   assert.equal((await client('192.0.2.200').call(A, '/api/login', body({ email, password: pw })))[0], 401, 'deleted account is gone everywhere');
   assert.equal((await client().call(A, '/api/reviews?series=' + key))[1].length, 0, 'its reviews went with it');
+  assert.equal((await TDB.pgQuery(`SELECT COUNT(*)::int n FROM ${env.HOGGY_PG_SCHEMA}.itin_items WHERE id=$1`, [ji.item.id]))[0].n, 0, 'and its itinerary');
 
   /* a third cold start: schema and seed are unchanged, so nothing is rewritten */
   const before = (await TDB.pgQuery(`SELECT COUNT(*)::int n, MAX(updated)::text u FROM ${env.HOGGY_PG_SCHEMA}.conferences`))[0];
