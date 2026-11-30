@@ -171,16 +171,28 @@ async function seedConferences() {
     const cur = await db.get("SELECT value FROM meta WHERE key='conf_seed_hash'");
     if (cur && cur.value === fileHash) return;
     const ctx = { window: {} }; vm.runInNewContext(src, ctx, { timeout: 3000 });
-    const have = new Map((await db.all('SELECT id, seedhash, source FROM conferences')).map(r => [r.id, r])), t0 = Date.now(), ins = [], upd = [];
-    for (const c of ctx.window.HOGGY_CONFERENCES) {
-      const js = JSON.stringify(c), h = crypto.createHash('sha1').update(js).digest('hex'), row = have.get(c.id);
-      if (!row) ins.push([c.id, js, t0, h]);
-      else if (row.source === 'curated' && row.seedhash !== h) upd.push([c.id, js, h]);
-    }
     /* Inserts and updates go 100 rows per statement: one statement per row meant hundreds of round trips to the database
-       (Vercel US to Supabase Sydney), which ran past the 30 s function limit after a big data merge, so the seed never
-       committed and every cold start timed out until one got lucky. */
-    await db.tx(async t => {
+       (Vercel US to Supabase Sydney), which ran past the 30 s function limit after a big data merge.
+       After a deploy several cold starts seed at once. Without coordination the second one waits on the first one's row
+       locks, and if the first is killed at the function limit its transaction can hold those locks until the server notices
+       the client is gone: every request times out for minutes. So on Postgres one instance seeds (try-lock; the others wait
+       and retry, below), the file hash is re-checked under the lock, and short server-side timeouts end an abandoned seed. */
+    let busy = false, counts = [0, 0];
+    const attempt = () => db.tx(async t => {
+      busy = false;
+      if (db.kind !== 'sqlite') {
+        await t.exec("SET LOCAL lock_timeout = '5s'; SET LOCAL statement_timeout = '15s'; SET LOCAL idle_in_transaction_session_timeout = '10s'");
+        if (!(await t.get('SELECT pg_try_advisory_xact_lock(hashtext(?)) AS ok', 'hoggy-seed:' + db.schema)).ok) { busy = true; return; }
+        const again = await t.get("SELECT value FROM meta WHERE key='conf_seed_hash'");
+        if (again && again.value === fileHash) return;
+      }
+      const have = new Map((await t.all('SELECT id, seedhash, source FROM conferences')).map(r => [r.id, r])), t0 = Date.now(), ins = [], upd = [];
+      for (const c of ctx.window.HOGGY_CONFERENCES) {
+        const js = JSON.stringify(c), h = crypto.createHash('sha1').update(js).digest('hex'), row = have.get(c.id);
+        if (!row) ins.push([c.id, js, t0, h]);
+        else if (row.source === 'curated' && row.seedhash !== h) upd.push([c.id, js, h]);
+      }
+      counts = [ins.length, upd.length];
       for (let i = 0; i < ins.length; i += 100) { const ch = ins.slice(i, i + 100); await t.run(`INSERT INTO conferences(id,json,status,source,updated,checked,seedhash) VALUES ${ch.map(() => "(?,?,'published','curated',?,0,?)").join(',')} ON CONFLICT(id) DO NOTHING`, ...ch.flat()); }
       for (let i = 0; i < upd.length; i += 100) {
         const ch = upd.slice(i, i + 100);
@@ -190,7 +202,11 @@ async function seedConferences() {
       }
       await setMeta(t, 'conf_seed_hash', fileHash);
     });
-    if (ins.length || upd.length) console.log(`seed: ${ins.length} new, ${upd.length} updated conferences`);
+    /* while another instance holds the seed lock, wait for it (up to ~20 s) rather than serve a half-seeded table; if that
+       instance dies its lock goes with its transaction and this one takes over on the next try */
+    for (let i = 0; i < 20; i++) { await attempt(); if (!busy) break; await new Promise(r => setTimeout(r, 1000)); }
+    if (busy) console.log('seed: another instance is still seeding; serving meanwhile');
+    else if (counts[0] || counts[1]) console.log(`seed: ${counts[0]} new, ${counts[1]} updated conferences`);
   } catch (e) { console.error('seed failed', e.message); }
 }
 
