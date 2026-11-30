@@ -86,5 +86,37 @@
    "blurb": "54th national congress of the Spanish Academy of Dermatology and Venereology at the Seville congress and exhibition centre."
   },
   "note": "global-14 2026-11-30: name and blurb after the dates were confirmed"
+ },
+ {
+  "id": "snfmi-congres-2027",
+  "set": {
+   "name": "95ème Congrès de Médecine Interne (SNFMI) 2027",
+   "blurb": "95th French congress of internal medicine of the SNFMI in Dijon."
+  },
+  "note": "global-14 2026-11-30: name and blurb after the dates were confirmed"
+ },
+ {
+  "id": "kenya-obstetrical-and-gynaecological-society-annual-conference-2027",
+  "set": {
+   "name": "51st KOGS Annual Scientific Congress 2027",
+   "blurb": "51st annual scientific congress of the Kenya Obstetrical and Gynaecological Society at Sarova Whitesands, Mombasa."
+  },
+  "note": "global-14 2026-11-30: name and blurb after the dates were confirmed"
+ },
+ {
+  "id": "ecco-congress-2028",
+  "set": {
+   "name": "23rd Congress of ECCO 2028",
+   "blurb": "23rd congress of the European Crohn's and Colitis Organisation on inflammatory bowel disease in Vienna."
+  },
+  "note": "global-14 2026-11-30: name and blurb after the dates were confirmed"
+ },
+ {
+  "id": "pogi-jakarta-2027-expected",
+  "set": {
+   "name": "PIT POGI XXIX Lampung 2027",
+   "blurb": "Annual scientific meeting (PIT) of the Indonesian Society of Obstetrics and Gynecology at Novotel Lampung, Bandar Lampung."
+  },
+  "note": "global-14 2026-11-30: name and blurb after the dates were confirmed"
  }
 ]
