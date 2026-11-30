@@ -177,7 +177,7 @@ async function seedConferences() {
        locks, and if the first is killed at the function limit its transaction can hold those locks until the server notices
        the client is gone: every request times out for minutes. So on Postgres one instance seeds (try-lock; the others wait
        and retry, below), the file hash is re-checked under the lock, and short server-side timeouts end an abandoned seed. */
-    let busy = false, counts = [0, 0];
+    let busy = false, counts = [0, 0, 0];
     const attempt = () => db.tx(async t => {
       busy = false;
       if (db.kind !== 'sqlite') {
@@ -186,18 +186,22 @@ async function seedConferences() {
         const again = await t.get("SELECT value FROM meta WHERE key='conf_seed_hash'");
         if (again && again.value === fileHash) return;
       }
-      const have = new Map((await t.all('SELECT id, seedhash, source FROM conferences')).map(r => [r.id, r])), t0 = Date.now(), ins = [], upd = [];
+      const have = new Map((await t.all('SELECT id, seedhash, source, status FROM conferences')).map(r => [r.id, r])), t0 = Date.now(), ins = [], upd = [], inFile = new Set();
       for (const c of ctx.window.HOGGY_CONFERENCES) {
-        const js = JSON.stringify(c), h = crypto.createHash('sha1').update(js).digest('hex'), row = have.get(c.id);
+        const js = JSON.stringify(c), h = crypto.createHash('sha1').update(js).digest('hex'), row = have.get(c.id); inFile.add(c.id);
         if (!row) ins.push([c.id, js, t0, h]);
-        else if (row.source === 'curated' && row.seedhash !== h) upd.push([c.id, js, h]);
+        else if (row.source === 'curated' && (row.seedhash !== h || row.status === 'retired')) upd.push([c.id, js, h]);
       }
-      counts = [ins.length, upd.length];
+      /* curated rows that left the file (e.g. a duplicate removed by a fix shard) are retired, never deleted, so reviews and
+         trips that point at them keep working; one that comes back in a later file is published again (the update below) */
+      const gone = [...have.values()].filter(r => r.source === 'curated' && r.status === 'published' && !inFile.has(r.id)).map(r => r.id);
+      for (let i = 0; i < gone.length; i += 500) { const ch = gone.slice(i, i + 500); await t.run(`UPDATE conferences SET status='retired', updated=? WHERE source='curated' AND id IN (${ch.map(() => '?').join(',')})`, t0, ...ch); }
+      counts = [ins.length, upd.length, gone.length];
       for (let i = 0; i < ins.length; i += 100) { const ch = ins.slice(i, i + 100); await t.run(`INSERT INTO conferences(id,json,status,source,updated,checked,seedhash) VALUES ${ch.map(() => "(?,?,'published','curated',?,0,?)").join(',')} ON CONFLICT(id) DO NOTHING`, ...ch.flat()); }
       for (let i = 0; i < upd.length; i += 100) {
         const ch = upd.slice(i, i + 100);
         await t.run(`WITH v(id,json,seedhash) AS (VALUES ${ch.map(() => '(?,?,?)').join(',')})
-          UPDATE conferences SET json=(SELECT v.json FROM v WHERE v.id=conferences.id), seedhash=(SELECT v.seedhash FROM v WHERE v.id=conferences.id), updated=?
+          UPDATE conferences SET json=(SELECT v.json FROM v WHERE v.id=conferences.id), seedhash=(SELECT v.seedhash FROM v WHERE v.id=conferences.id), status=CASE WHEN status='retired' THEN 'published' ELSE status END, updated=?
           WHERE source='curated' AND id IN (SELECT id FROM v)`, ...ch.flat(), t0);
       }
       await setMeta(t, 'conf_seed_hash', fileHash);
@@ -206,7 +210,7 @@ async function seedConferences() {
        instance dies its lock goes with its transaction and this one takes over on the next try */
     for (let i = 0; i < 20; i++) { await attempt(); if (!busy) break; await new Promise(r => setTimeout(r, 1000)); }
     if (busy) console.log('seed: another instance is still seeding; serving meanwhile');
-    else if (counts[0] || counts[1]) console.log(`seed: ${counts[0]} new, ${counts[1]} updated conferences`);
+    else if (counts[0] || counts[1] || counts[2]) console.log(`seed: ${counts[0]} new, ${counts[1]} updated conferences${counts[2] ? `, ${counts[2]} retired` : ''}`);
   } catch (e) { console.error('seed failed', e.message); }
 }
 

@@ -1026,7 +1026,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://rcpsg.ac.uk/education/breast-reconstruction-cadaveric-course?selected_date=2026-11-26",
   "datesQuote": "26–27 November 2026 Clinical Anatomy Skills Centre",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "sba-cba-anestesiologia-2026",
@@ -1223,7 +1224,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.rcgp.org.uk/events",
   "datesQuote": "Date 26 November 2026 Start time 09:00",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "anzca-perioperative-medicine-sig-2026",
@@ -1335,7 +1337,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.ae-gmbh.com/ae-veranstaltungen",
   "datesQuote": "27.11.2026 Stuttgart 9. Rookie Kurs Endoprothetik: Fokus Knie",
   "verifiedOn": "2026-11-27",
-  "lastVerified": "2026-11-27"
+  "lastVerified": "2026-11-27",
+  "listing": "course"
  },
  {
   "id": "ap-pedicon-2026-2026-11-27",
@@ -1391,7 +1394,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.caep.ca/cpd-courses/trik",
   "datesQuote": "TRIK 2-Day Halifax, NS Nov 27-28, 2026",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "dateStatus": "confirmed",
@@ -1728,7 +1732,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
   "datesQuote": "Sat 28 Nov 2026 - Sun 29 Nov 2026 View £875.00 View Weston-Super-Mare, United Kingdom",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "rcs-england-advanced-trauma-life-support-atls-reverification-course-2026-11-28",
@@ -1756,7 +1761,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-reverification-course-11e/",
   "datesQuote": "Sat 28 Nov 2026 View £650.00 View Kettering, United Kingdom",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "135th-shikoku-regional-meeting-of-the-japanese-society-of-internal-2026-11-29",
@@ -1984,7 +1990,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.caep.ca/cpd-courses/trik",
   "datesQuote": "TRIK 2-Day Toronto, ON SickKids Simulation Centre Nov 30-Dec 1, 2026",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "dgav-kurs-aktuelle-leberchirurgie-2026-2026-11-30",
@@ -2096,7 +2103,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.rcsi.com/dublin/professional-cpd/cpdss/managing-adverse-events-2/course-details",
   "datesQuote": "Course date 30 November 2026 Duration 7 hours Credits 6 Location RCSI Dublin",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "pridoc-2026",
@@ -2152,7 +2160,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-nursing-course-atnc-provider-course-11e/",
   "datesQuote": "Mon 30 Nov 2026 - Wed 02 Dec 2026 View £800.00 View READING, United Kingdom",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "sfar-jeunes-ar-against-the-machines-paris-30-nov-2026",
@@ -2264,7 +2273,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://services.rcsed.ac.uk/events-courses/course-details-basic-surgical-skills",
   "datesQuote": "1 Dec 2026 FULL",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "cosmos-consultation-skills-for-surgeons-module-a-glasgow-dec-202-2026-12-01",
@@ -2292,7 +2302,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://services.rcsed.ac.uk/events-courses/course-details-cosmos-consultation-skills-that-matter-for-surgeons-module-a",
   "datesQuote": "1 Dec 2026 - Enquire now",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "dsko-i-kursus-straleterapi-aarhus-dec-2026-2026-12-01",
@@ -2320,7 +2331,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://onkologi.dk/kalender/",
   "datesQuote": "Stråleterapi Kurset afholdes i Aarhus den 1.-2. december 2026",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "esu-art-in-flexible-2026-step-2-2026-12-01",
@@ -2376,7 +2388,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.legeforeningen.no/kurs/2025/11/37209/",
   "datesQuote": "ID. 37209 Etterutdanningskurs i psykiatri 2025-serien - modul 3 1-3. des. 2026 Britannia Hotel",
   "verifiedOn": "2026-11-30",
-  "lastVerified": "2026-11-30"
+  "lastVerified": "2026-11-30",
+  "listing": "course"
  },
  {
   "id": "ircad-robotic-hepatic-and-pancreatic-surgery-advanced-course-strasbourg-1-dec-20",
@@ -2404,7 +2417,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.ircad.fr/course/2026-robotic-hepatic-and-pancreatic-surgery-advanced-course/",
   "datesQuote": "Waiting list: December 1-2, 2026",
   "verifiedOn": "2026-11-30",
-  "lastVerified": "2026-11-30"
+  "lastVerified": "2026-11-30",
+  "listing": "course"
  },
  {
   "id": "journees-dermatologiques-de-paris-2026-2026-12-01",
@@ -2516,7 +2530,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://rcog.eventsair.com/bps-bradford-teaching-december-2026",
   "datesQuote": "RCOG Basic Practical Skills in Obstetrics and Gynaecology 1-2 December 2026 Location | Bradford",
   "verifiedOn": "2026-11-25",
-  "lastVerified": "2026-11-25"
+  "lastVerified": "2026-11-25",
+  "listing": "course"
  },
  {
   "id": "rcs-england-core-skills-in-laparoscopic-surgery-course-london-1-dec-2026-12-01",
@@ -2544,7 +2559,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/core-skills-in-laparoscopic-surgery/",
   "datesQuote": "Tue 01 Dec 2026 - Wed 02 Dec 2026 View £945.00 View LONDON, United Kingdom",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "rcs-england-surgical-skills-for-students-and-health-professionals-ss-2026-12-01",
@@ -2572,7 +2588,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/surgical-skills-for-students-and-health-professionals/",
   "datesQuote": "Tue 01 Dec 2026 View £299.00 View LONDON, United Kingdom",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "sharp-healthcare-aloha-conference-2026",
@@ -2684,7 +2701,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.caep.ca/cpd-courses/aime",
   "datesQuote": "AIME Diamond Valley, AB December 2, 2026",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "slu-community-connections-age-of-ai-exploring-the-promise-and-impact-of-ai-in-pr",
@@ -2909,34 +2927,6 @@ window.HOGGY_CONFERENCES = [
   "sourceUrl": "https://www.rcpch.ac.uk/news-events/events/rcpchnihr-paediatrics-child-health-technology-conference",
   "datesSourceUrl": "https://www.rcpch.ac.uk/news-events/events/rcpchnihr-paediatrics-child-health-technology-conference",
   "datesQuote": "Date: 2 December 2026",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
-  "id": "rcs-england-advanced-trauma-life-support-atls-provider-course-glasgo-2026-12-02",
-  "name": "RCS England Advanced Trauma Life Support (ATLS) Provider Course (Glasgow, 2 Dec 2026)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Emergency Medicine",
-  "city": "Glasgow",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 55.86,
-  "lng": -4.25,
-  "start": "2026-12-02",
-  "end": "2026-12-03",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "blurb": "RCS England Advanced Trauma Life Support (ATLS) Provider course session in Glasgow, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "datesQuote": "Wed 02 Dec 2026 - Thu 03 Dec 2026 View £650.00 View GLASGOW, United Kingdom",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26"
  },
@@ -3246,7 +3236,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.rcsi.com/online/find-a-course/cpd/a/d/advanced-trauma-life-support-provider-12-dublin",
   "datesQuote": "Next start date 3/4 December 2026",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "bapn-paediatric-grid-training-days-winter-2026-2026-12-03",
@@ -3358,7 +3349,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://services.rcsed.ac.uk/events-courses/course-details-basic-surgical-skills",
   "datesQuote": "3 Dec 2026 FULL",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "bdi-bronchoskopie-nurnberg-dec-2026-2026-12-03",
@@ -3386,7 +3378,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.bdi.de/fortbildung/",
   "datesQuote": "03.12.2026 - 05.12.2026 Nürnberg Bayern Praktische Kurse Bronchoskopie Präsenzveranstaltung",
   "verifiedOn": "2026-11-27",
-  "lastVerified": "2026-11-27"
+  "lastVerified": "2026-11-27",
+  "listing": "course"
  },
  {
   "id": "biemond-cursus-epilepsie-en-slaapstoornissen-2026-2026-12-03",
@@ -3471,7 +3464,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.caep.ca/cpd-courses/aime",
   "datesQuote": "AIME Diamond Valley, AB December 3, 2026",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "cooper-pediatric-trauma-care-saving-lives-for-the-future-2026",
@@ -3697,7 +3691,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.cirse.org/onsite/event-calendar/",
   "datesQuote": "Dec 03 2026 - Dec 04 2026 ESIR course – Endovascular treatment of acute ischaemic stroke Maastricht, The Netherlands",
   "verifiedOn": "2026-11-29",
-  "lastVerified": "2026-11-29"
+  "lastVerified": "2026-11-29",
+  "listing": "course"
  },
  {
   "id": "esu-masterclass-on-focal-therapy-for-localised-prostate-cancer-2-2026-12-03",
@@ -3865,7 +3860,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.ircad.fr/course/2026-hepatobiliary-and-pancreatic-surgery-advanced-course/",
   "datesQuote": "Available: December 3-5, 2026",
   "verifiedOn": "2026-11-30",
-  "lastVerified": "2026-11-30"
+  "lastVerified": "2026-11-30",
+  "listing": "course"
  },
  {
   "id": "mayo-21st-annual-practical-course-in-dermoscopy-update-on-malignant-melanom-2026",
@@ -3977,7 +3973,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.npinstitute.com/courses/dermatologic-procedures",
   "datesQuote": "Austin in December | DoubleTree by Hilton Austin December 03 - 04, 2026",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "npi-joint-exam-and-injections-with-an-introduction-to-ultrasound-guidance-the-fi",
@@ -4005,7 +4002,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.npinstitute.com/courses/joint-exam-and-injections-with-ultrasound-guidance-the-first-step",
   "datesQuote": "Austin in December | DoubleTree by Hilton Austin December 03 - 04, 2026",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "npi-point-of-care-ultrasound-pocus-austin-dec-2026-2026",
@@ -4033,7 +4031,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.npinstitute.com/courses/point-of-care-ultrasound",
   "datesQuote": "Austin in December | DoubleTree by Hilton Austin December 03 - 04, 2026",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "project-90-bsg-the-great-scottish-gut-summit-2026",
@@ -4062,62 +4061,6 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Project 90 BSG The Great Scottish Gut Summit 03-12-2026 @ 08:30 - 04-12-2026 @ 17:00 P&J Live, Aberdeen",
   "verifiedOn": "2026-11-25",
   "lastVerified": "2026-11-25"
- },
- {
-  "id": "rcs-england-advanced-trauma-life-support-atls-provider-course-cambri-2026-12-03",
-  "name": "RCS England Advanced Trauma Life Support (ATLS) Provider Course (Cambridge, 3 Dec 2026)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Emergency Medicine",
-  "city": "Cambridge",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 52.2053,
-  "lng": 0.1218,
-  "start": "2026-12-03",
-  "end": "2026-12-04",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "blurb": "RCS England Advanced Trauma Life Support (ATLS) Provider course session in Cambridge, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "datesQuote": "Thu 03 Dec 2026 - Fri 04 Dec 2026 View £900.00 View CAMBRIDGE, United Kingdom",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
-  "id": "rcs-england-intermediate-skills-in-laparoscopic-surgery-course-londo-2026-12-03",
-  "name": "RCS England Intermediate Skills in Laparoscopic Surgery Course (London, 3 Dec 2026)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Surgery",
-  "city": "London",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 51.5252,
-  "lng": -0.1286,
-  "start": "2026-12-03",
-  "end": "2026-12-04",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/intermediate-skills-in-laparoscopic-surgery/",
-  "blurb": "RCS England Intermediate Skills in Laparoscopic Surgery course session in London, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/intermediate-skills-in-laparoscopic-surgery/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/intermediate-skills-in-laparoscopic-surgery/",
-  "datesQuote": "Thu 03 Dec 2026 - Fri 04 Dec 2026 View £899.00 View LONDON, United Kingdom",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
  },
  {
   "id": "respiratory-clinical-research-training-day-2026-bts-acprc-arns-a-2026-12-03",
@@ -4453,7 +4396,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.rcsi.com/dublin/professional-cpd/cpdss/basics-of-airway-management/course-details",
   "datesQuote": "Course date 04 December 2026 Duration 7 hours Credits 7.5 Location RCSI Dublin",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "biemond-cursus-neuromusculaire-ziekten-2026-2026-12-04",
@@ -4904,34 +4848,6 @@ window.HOGGY_CONFERENCES = [
   "lastVerified": "2026-11-25"
  },
  {
-  "id": "rcs-england-advanced-trauma-life-support-atls-reverification-course-2026-12-04",
-  "name": "RCS England Advanced Trauma Life Support (ATLS) Reverification Course (Coventry, 4 Dec 2026)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Emergency Medicine",
-  "city": "Coventry",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 52.4167,
-  "lng": -1.5167,
-  "start": "2026-12-04",
-  "end": "2026-12-04",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-reverification-course-11e/",
-  "blurb": "RCS England Advanced Trauma Life Support (ATLS) Reverification course session in Coventry, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-reverification-course-11e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-reverification-course-11e/",
-  "datesQuote": "Fri 04 Dec 2026 View £450.00 View COVENTRY, United Kingdom",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
   "id": "rcs-england-training-the-trainers-developing-educator-skills-ttt-cou-2026-12-04",
   "name": "RCS England Training the Trainers - Developing Educator Skills (TtT) Course (Nottingham, 4 Dec 2026)",
   "organiser": "Royal College of Surgeons of England",
@@ -4957,7 +4873,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/training-the-trainers-developing-teaching-skills/",
   "datesQuote": "Fri 04 Dec 2026 View £500.00 View NOTTINGHAM, United Kingdom",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "rsm-otology-technology-innovation-and-investment-2026",
@@ -5381,7 +5298,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.npinstitute.com/courses/aesthetic-procedures",
   "datesQuote": "Austin in December | DoubleTree by Hilton Austin December 05 - 06, 2026",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "npi-bioidentical-hrt-optimization-part-ii-clinical-conversations-austin-dec-2026",
@@ -5409,7 +5327,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.npinstitute.com/courses/hrt-clinical-conversations",
   "datesQuote": "Austin in December | DoubleTree by Hilton Austin December 05 - 06, 2026",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "npi-exercise-stress-testing-austin-dec-2026-2026",
@@ -5437,7 +5356,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.npinstitute.com/courses/exercise-stress-testing",
   "datesQuote": "Austin in December | DoubleTree by Hilton Austin December 05 - 06, 2026",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "npi-musculoskeletal-ultrasound-scanning-and-injection-guidance-the-next-step-aus",
@@ -5465,7 +5385,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.npinstitute.com/courses/musculoskeletal-ultrasound-scanning-and-injection-guidance-the-next-step",
   "datesQuote": "Austin in December | DoubleTree by Hilton Austin December 05 - 06, 2026",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "racp-sa-research-forum-2026",
@@ -5495,34 +5416,6 @@ window.HOGGY_CONFERENCES = [
   "verifiedOn": "2026-11-25",
   "organiserUrl": "https://www.racp.edu.au/news-and-events/all-events",
   "lastVerified": "2026-11-25"
- },
- {
-  "id": "rcs-england-advanced-trauma-life-support-atls-provider-course-ketter-2026-12-05",
-  "name": "RCS England Advanced Trauma Life Support (ATLS) Provider Course (Kettering, 5 Dec 2026)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Emergency Medicine",
-  "city": "Kettering",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 52.4,
-  "lng": -0.7333,
-  "start": "2026-12-05",
-  "end": "2026-12-06",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "blurb": "RCS England Advanced Trauma Life Support (ATLS) Provider course session in Kettering, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "datesQuote": "Sat 05 Dec 2026 - Sun 06 Dec 2026 View £1,098.00 View Kettering, United Kingdom",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
  },
  {
   "id": "slu-updates-in-gi-and-hepatology-2026",
@@ -5943,7 +5836,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://onkologi.dk/kalender/",
   "datesQuote": "H-kursus: MDT Kurset afholdes i Aalborg den 7.-9. december 2026",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "hospitalist-and-internal-medicine-sarasota-dec-2026",
@@ -5970,34 +5864,6 @@ window.HOGGY_CONFERENCES = [
   "sourceUrl": "https://www.cmeseminars.com/events/hospitalist-and-internal-medicine-2/",
   "datesSourceUrl": "https://www.cmeseminars.com/events/hospitalist-and-internal-medicine-2/",
   "datesQuote": "Hospitalist and Internal Medicine Mon Dec 07, 2026 - Thu Dec 10, 2026 Sarasota, Florida Lido Beach Resort",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
-  "id": "hostile-environment-surgical-training-hest-uk-edinburgh-dec-2026-2026-12-07",
-  "name": "Hostile Environment Surgical Training (HEST-UK) (Edinburgh, Dec 2026)",
-  "organiser": "Royal College of Surgeons of Edinburgh (RCSEd)",
-  "specialty": "Surgery",
-  "city": "Edinburgh",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 55.95,
-  "lng": -3.19,
-  "start": "2026-12-07",
-  "end": "2026-12-11",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://services.rcsed.ac.uk/events-courses/hostile-environment-surgical-training-united-kingdom-hest-uk/",
-  "blurb": "Five-day cadaveric course at RCSEd on surgery in conflict and austere settings.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://services.rcsed.ac.uk/events-courses/hostile-environment-surgical-training-united-kingdom-hest-uk",
-  "datesSourceUrl": "https://services.rcsed.ac.uk/events-courses/hostile-environment-surgical-training-united-kingdom-hest-uk",
-  "datesQuote": "7 Dec 2026 - Enquire now",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26"
  },
@@ -6055,7 +5921,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.gcus.com/ultrasound/live-course/introduction-to-adult-echocardiography-course-2026-2",
   "datesQuote": "DISCOUNT! Introduction to Adult Echocardiography Dates: December 7 - 11, 2026",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "ircad-laparoscopic-urologic-surgery-intensive-course-strasbourg-7-dec-2026",
@@ -6083,7 +5950,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.ircad.fr/course/2026-laparoscopic-urologic-surgery-intensive-course/",
   "datesQuote": "Waiting list: December 7-11, 2026",
   "verifiedOn": "2026-11-30",
-  "lastVerified": "2026-11-30"
+  "lastVerified": "2026-11-30",
+  "listing": "course"
  },
  {
   "id": "mayo-expanded-clinical-autonomic-training-december-7-11-2026",
@@ -6167,7 +6035,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.rcsi.com/dublin/professional-cpd/cpdss/national-robotic-surgery-training/course-details",
   "datesQuote": "Course date 07 December 2026 Duration 7 hours Credits 7 Location RCSI Dublin",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "rcophth-winter-meeting-2026",
@@ -6226,34 +6095,6 @@ window.HOGGY_CONFERENCES = [
   "lastVerified": "2026-11-25"
  },
  {
-  "id": "rcs-england-basic-surgical-skills-bss-course-london-7-dec-2026-2026-12-07",
-  "name": "RCS England Basic Surgical Skills (BSS) Course (London, 7 Dec 2026)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Surgery",
-  "city": "London",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 51.5252,
-  "lng": -0.1286,
-  "start": "2026-12-07",
-  "end": "2026-12-08",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/basic-surgical-skills-bss-course-07e/",
-  "blurb": "RCS England Basic Surgical Skills (BSS) course session in London, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/basic-surgical-skills-bss-course-07e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/basic-surgical-skills-bss-course-07e/",
-  "datesQuote": "Mon 07 Dec 2026 - Tue 08 Dec 2026 View £849.00 View LONDON, United Kingdom",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
   "id": "rcs-england-excellence-in-surgical-supervision-ess-course-london-7-d-2026-12-07",
   "name": "RCS England Excellence in Surgical Supervision (ESS) Course (London, 7 Dec 2026)",
   "organiser": "Royal College of Surgeons of England",
@@ -6279,7 +6120,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/excellence-in-surgical-supervision-ess/",
   "datesQuote": "Mon 07 Dec 2026 View £450.00 View LONDON, United Kingdom",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "rstmh-london-research-in-progress-2026-2026-12-07",
@@ -6392,7 +6234,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://rcpsg.ac.uk/education/active-bystander-training-for-tackling-sexual-misconduct-in-healthcare",
   "datesQuote": "Education date 8 December 2026 27 January 2027 19 February 2027 9 March 2027 Royal College of Physicians and Surgeons of Glasgow",
   "verifiedOn": "2026-11-27",
-  "lastVerified": "2026-11-27"
+  "lastVerified": "2026-11-27",
+  "listing": "course"
  },
  {
   "id": "cincinnati-children-s-continuous-renal-replacement-therapy-crrt-2026",
@@ -6507,62 +6350,6 @@ window.HOGGY_CONFERENCES = [
   "lastVerified": "2026-11-25"
  },
  {
-  "id": "minor-surgery-skills-entry-level-includes-dops-manchester-dec-2026-2026-12-08",
-  "name": "Minor Surgery Skills – Entry Level (includes DOPS) (Manchester, Dec 2026)",
-  "organiser": "Royal College of General Practitioners",
-  "specialty": "General Practice",
-  "city": "Manchester",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 53.48,
-  "lng": -2.24,
-  "start": "2026-12-08",
-  "end": "2026-12-09",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://engage.rcgp.org.uk/event/a2kWS000000VNEr",
-  "blurb": "Two-day RCGP minor surgery skills course for GPs in Manchester.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcgp.org.uk/events?page=4",
-  "datesSourceUrl": "https://www.rcgp.org.uk/events?page=4",
-  "datesQuote": "Date 08 December 2026 Start time 09:00",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
-  "id": "rcs-england-advanced-trauma-life-support-atls-instructor-course-harr-2026-12-08",
-  "name": "RCS England Advanced Trauma Life Support (ATLS) Instructor Course (Harrogate, 8 Dec 2026)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Emergency Medicine",
-  "city": "Harrogate",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 53.99,
-  "lng": -1.54,
-  "start": "2026-12-08",
-  "end": "2026-12-09",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-instructor-course-11e/",
-  "blurb": "RCS England Advanced Trauma Life Support (ATLS) Instructor course session in Harrogate, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-instructor-course-11e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-instructor-course-11e/",
-  "datesQuote": "Tue 08 Dec 2026 - Wed 09 Dec 2026 View £799.00 View HARROGATE, United Kingdom",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
   "id": "rcs-england-training-the-trainers-developing-educator-skills-ttt-cou-2026-12-08",
   "name": "RCS England Training the Trainers - Developing Educator Skills (TtT) Course (London, 8 Dec 2026)",
   "organiser": "Royal College of Surgeons of England",
@@ -6588,7 +6375,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/training-the-trainers-developing-teaching-skills/",
   "datesQuote": "Tue 08 Dec 2026 View £750.00 View LONDON, United Kingdom",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "rsm-cardiology-general-day-1-pacing-and-device-programming-2026",
@@ -6841,7 +6629,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.rcsi.com/dublin/professional-cpd/cpdss/laparoscopy/course-details",
   "datesQuote": "Course date 09 December 2026 Duration 2 days Credits 15 Location RCSI Dublin",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "mount-sinai-the-8th-international-prostate-cancer-symposium-and-world-2026",
@@ -6929,34 +6718,6 @@ window.HOGGY_CONFERENCES = [
   "lastVerified": "2026-11-27"
  },
  {
-  "id": "rcs-england-basic-surgical-skills-bss-course-london-9-dec-2026-2026-12-09",
-  "name": "RCS England Basic Surgical Skills (BSS) Course (London, 9 Dec 2026)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Surgery",
-  "city": "London",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 51.5252,
-  "lng": -0.1286,
-  "start": "2026-12-09",
-  "end": "2026-12-10",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/basic-surgical-skills-bss-course-07e/",
-  "blurb": "RCS England Basic Surgical Skills (BSS) course session in London, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/basic-surgical-skills-bss-course-07e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/basic-surgical-skills-bss-course-07e/",
-  "datesQuote": "Wed 09 Dec 2026 - Thu 10 Dec 2026 View £849.00 View LONDON, United Kingdom",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
   "id": "rcs-england-training-the-trainers-developing-educator-skills-ttt-cou-2026-12-09",
   "name": "RCS England Training the Trainers - Developing Educator Skills (TtT) Course (London, 9 Dec 2026)",
   "organiser": "Royal College of Surgeons of England",
@@ -6982,7 +6743,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/training-the-trainers-developing-teaching-skills/",
   "datesQuote": "Wed 09 Dec 2026 View £750.00 View LONDON, United Kingdom",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "rcsed-president-s-forum-york-dec-2026-2026-12-09",
@@ -7066,7 +6828,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://sfar.org/evenement/acces-vasculaires-superficiels-echoguides-09-decembre-2026/",
   "datesQuote": "Accès vasculaires superficiels échoguidés 9 décembre Type inscriptions Tarif Médecins, internes, FFI : membre SFAR à jour 2026",
   "verifiedOn": "2026-11-30",
-  "lastVerified": "2026-11-30"
+  "lastVerified": "2026-11-30",
+  "listing": "course"
  },
  {
   "id": "university-of-miami-xxviii-curso-intensivo-davidson-mestman-diabetes-2026",
@@ -7151,62 +6914,6 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Date & Location Thursday, December 10, 2026, 7:15 AM - Friday, December 11, 2026, 11:50 AM, Hyatt Regency Coralville, Coralville, IA Overview The program is designed to present the healthcare team",
   "verifiedOn": "2026-11-25",
   "lastVerified": "2026-11-25"
- },
- {
-  "id": "advanced-trauma-life-support-atls-provider-course-cork-dec-2026-2026-12-10",
-  "name": "Advanced Trauma Life Support (ATLS) Provider Course (Cork, Dec 2026)",
-  "organiser": "Royal College of Surgeons in Ireland",
-  "specialty": "Emergency Medicine",
-  "city": "Cork",
-  "country": "Ireland",
-  "countryCode": "IE",
-  "region": "Europe",
-  "lat": 51.9,
-  "lng": -8.47,
-  "start": "2026-12-10",
-  "end": "2026-12-11",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcsi.com/online/find-a-course/cpd/a/d/advanced-trauma-life-support-provider-12-cork",
-  "blurb": "Two-day ATLS provider course run by RCSI in Cork.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcsi.com/online/find-a-course/cpd/a/d/advanced-trauma-life-support-provider-12-cork",
-  "datesSourceUrl": "https://www.rcsi.com/online/find-a-course/cpd/a/d/advanced-trauma-life-support-provider-12-cork",
-  "datesQuote": "Next start date 10/11 December 2026",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
-  "id": "advanced-trauma-life-support-atls-provider-course-galway-dec-2026-2026-12-10",
-  "name": "Advanced Trauma Life Support (ATLS) Provider Course (Galway, Dec 2026)",
-  "organiser": "Royal College of Surgeons in Ireland",
-  "specialty": "Emergency Medicine",
-  "city": "Galway",
-  "country": "Ireland",
-  "countryCode": "IE",
-  "region": "Europe",
-  "lat": 53.27,
-  "lng": -9.05,
-  "start": "2026-12-10",
-  "end": "2026-12-11",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcsi.com/online/find-a-course/cpd/a/d/advanced-trauma-life-support-provider-12-galway",
-  "blurb": "Two-day ATLS provider course run by RCSI in Galway.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcsi.com/online/find-a-course/cpd/a/d/advanced-trauma-life-support-provider-12-galway",
-  "datesSourceUrl": "https://www.rcsi.com/online/find-a-course/cpd/a/d/advanced-trauma-life-support-provider-12-galway",
-  "datesQuote": "Next start date 10/11 December 2026",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
  },
  {
   "id": "ampicon-goa-2026",
@@ -7344,7 +7051,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.cirse.org/onsite/event-calendar/",
   "datesQuote": "Dec 10 2026 - Dec 11 2026 ESIR course – Reliability in percutaneous tumour ablation Innsbruck, Austria",
   "verifiedOn": "2026-11-29",
-  "lastVerified": "2026-11-29"
+  "lastVerified": "2026-11-29",
+  "listing": "course"
  },
  {
   "id": "esso-hands-on-course-on-thyroid-cancer-surgery-2026",
@@ -7459,34 +7167,6 @@ window.HOGGY_CONFERENCES = [
   "lastVerified": "2026-11-25"
  },
  {
-  "id": "rcs-england-basic-surgical-skills-bss-course-leeds-10-dec-2026-2026-12-10",
-  "name": "RCS England Basic Surgical Skills (BSS) Course (Leeds, 10 Dec 2026)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Surgery",
-  "city": "Leeds",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 53.8,
-  "lng": -1.55,
-  "start": "2026-12-10",
-  "end": "2026-12-11",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/basic-surgical-skills-bss-course-07e/",
-  "blurb": "RCS England Basic Surgical Skills (BSS) course session in Leeds, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/basic-surgical-skills-bss-course-07e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/basic-surgical-skills-bss-course-07e/",
-  "datesQuote": "Thu 10 Dec 2026 - Fri 11 Dec 2026 View £600.00 View LEEDS, United Kingdom",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
   "id": "rsm-nephrology-dialysis-academy-2026-the-future-of-dialysis",
   "name": "RSM Nephrology: Dialysis Academy 2026: The future of dialysis",
   "organiser": "Royal Society of Medicine",
@@ -7513,34 +7193,6 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Date and time Thu 10 Dec 2026 from 8:00am to 11 Dec 2026 at 5:00pm",
   "verifiedOn": "2026-11-25",
   "lastVerified": "2026-11-25"
- },
- {
-  "id": "sam-famus-course-london-dec-2026-2026-12-10",
-  "name": "SAM FAMUS Course (London, Dec 2026)",
-  "organiser": "Society for Acute Medicine",
-  "specialty": "Emergency Medicine",
-  "city": "London",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 51.51,
-  "lng": -0.13,
-  "start": "2026-12-10",
-  "end": "2026-12-10",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.acutemedicine.org.uk/sam-events/",
-  "blurb": "Focused acute medicine ultrasound (FAMUS) course run by the Society for Acute Medicine in London.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.acutemedicine.org.uk/sam-events/",
-  "datesSourceUrl": "https://www.acutemedicine.org.uk/sam-events/",
-  "datesQuote": "→ 10 Dec 2026 FAMUS course FAMUS Course London £395",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
  },
  {
   "id": "srlf-masterclass-hemodynamique-paris-dec-2026",
@@ -7932,7 +7584,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.rcgp.org.uk/events?page=5",
   "datesQuote": "Date 11 December 2026 Start time 09:00",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "neaapm-fall-meeting-2026",
@@ -8019,62 +7672,6 @@ window.HOGGY_CONFERENCES = [
   "lastVerified": "2026-11-25"
  },
  {
-  "id": "rcophth-minimally-invasive-glaucoma-surgery-migs-course-2026",
-  "name": "RCOphth Minimally Invasive Glaucoma Surgery (MIGS) Course 2026",
-  "organiser": "Royal College of Ophthalmologists (RCOphth)",
-  "specialty": "Ophthalmology",
-  "city": "London",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 51.5072,
-  "lng": -0.1276,
-  "start": "2026-12-11",
-  "end": "2026-12-11",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcophth.ac.uk/courses-and-events/minimally-invasive-glaucoma-surgery-migs/",
-  "blurb": "A one-day Royal College of Ophthalmologists MIGS skills course, in London.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcophth.ac.uk/courses-and-events/minimally-invasive-glaucoma-surgery-migs/",
-  "datesSourceUrl": "https://www.rcophth.ac.uk/courses-and-events/minimally-invasive-glaucoma-surgery-migs/",
-  "datesQuote": "11 December 2026 Course",
-  "verifiedOn": "2026-11-25",
-  "lastVerified": "2026-11-25"
- },
- {
-  "id": "rcs-england-bss-baghdad-2026-12-11",
-  "name": "RCS England Basic Surgical Skills (BSS) Course (Baghdad, 11 Dec 2026)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Surgery",
-  "city": "Baghdad",
-  "country": "Iraq",
-  "countryCode": "IQ",
-  "region": "Middle East",
-  "lat": 33.3153,
-  "lng": 44.3661,
-  "start": "2026-12-11",
-  "end": "2026-12-12",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/basic-surgical-skills-bss-course-07e/",
-  "blurb": "RCS England Basic Surgical Skills (BSS) course session in Baghdad, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/basic-surgical-skills-bss-course-07e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/basic-surgical-skills-bss-course-07e/",
-  "datesQuote": "Fri 11 Dec 2026 - Sat 12 Dec 2026 View $1,000.00 View BAHGAD, Iraq",
-  "verifiedOn": "2026-11-29",
-  "lastVerified": "2026-11-29"
- },
- {
   "id": "rsm-urology-andrology-update-2026-advances-across-benign-and",
   "name": "RSM Urology: Andrology update 2026: advances across benign and oncological practice",
   "organiser": "Royal Society of Medicine",
@@ -8101,34 +7698,6 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Date and time Fri 11 Dec 2026 from 8:30am to 5:00pm",
   "verifiedOn": "2026-11-25",
   "lastVerified": "2026-11-25"
- },
- {
-  "id": "sam-ultrasound-assisted-lumbar-puncture-course-london-dec-2026-2026-12-11",
-  "name": "SAM Ultrasound-Assisted Lumbar Puncture Course (London, Dec 2026)",
-  "organiser": "Society for Acute Medicine",
-  "specialty": "Emergency Medicine",
-  "city": "London",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 51.51,
-  "lng": -0.13,
-  "start": "2026-12-11",
-  "end": "2026-12-11",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.acutemedicine.org.uk/sam-events/",
-  "blurb": "Ultrasound-assisted lumbar puncture course run by the Society for Acute Medicine in London.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.acutemedicine.org.uk/sam-events/",
-  "datesSourceUrl": "https://www.acutemedicine.org.uk/sam-events/",
-  "datesQuote": "→ 11 Dec 2026 FAMUS course Ultrasound-Assisted Lumbar Puncture Course",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
  },
  {
   "id": "uchicago-trans-patients-what-i-wish-my-medical-team-knew-2026",
@@ -8467,7 +8036,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.rcsi.com/dublin/professional-cpd/cpdss/core-competencies-in-neurosurgery/course-details",
   "datesQuote": "Course date 12 December 2026 Duration 4 hours Credits 4 Location RCSI Dublin",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "jefferson-44th-annual-advances-in-gastroenterology-2026",
@@ -8555,34 +8125,6 @@ window.HOGGY_CONFERENCES = [
   "lastVerified": "2026-11-25"
  },
  {
-  "id": "rcs-england-advanced-trauma-life-support-atls-provider-course-manche-2026-12-12",
-  "name": "RCS England Advanced Trauma Life Support (ATLS) Provider Course (Manchester, 12 Dec 2026)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Emergency Medicine",
-  "city": "Manchester",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 53.48,
-  "lng": -2.24,
-  "start": "2026-12-12",
-  "end": "2026-12-13",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "blurb": "RCS England Advanced Trauma Life Support (ATLS) Provider course session in Manchester, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "datesQuote": "Sat 12 Dec 2026 - Sun 13 Dec 2026 View £1,050.00 View Manchester, United Kingdom",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
   "id": "rfa-kurs-kapillarmikroskopie-munster-dec-2026",
   "name": "RFA Kurs Kapillarmikroskopie (Münster, Dec 2026)",
   "organiser": "Rheumatologische Fortbildungsakademie (DGRh)",
@@ -8608,7 +8150,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.dgrh.de/finden/veranstaltungen/",
   "datesQuote": "12.12.2026 Münster Eine Veranstaltung der Rheumatologischen Fortbildungsakademie GmbH",
   "verifiedOn": "2026-11-29",
-  "lastVerified": "2026-11-29"
+  "lastVerified": "2026-11-29",
+  "listing": "course"
  },
  {
   "id": "sba-acls-advanced-cardiac-life-support-course-rio-de-janeiro-12-dec-2026",
@@ -8636,7 +8179,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.sbahq.org/proximos-eventos/",
   "datesQuote": "ACLS (Advanced Cardiac Life Support) 12 e 13 de dezembro de 2026 Instituto SBA - Rio de Janeiro",
   "verifiedOn": "2026-11-30",
-  "lastVerified": "2026-11-30"
+  "lastVerified": "2026-11-30",
+  "listing": "course"
  },
  {
   "dateStatus": "confirmed",
@@ -8777,34 +8321,6 @@ window.HOGGY_CONFERENCES = [
   "lastVerified": "2026-11-26"
  },
  {
-  "id": "rcs-england-care-of-the-critically-ill-surgical-patient-ccrisp-provi-2026-12-13",
-  "name": "RCS England Care of the Critically Ill Surgical Patient CCrISP Provider Course (Riffa, 13 Dec 2026)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Surgery",
-  "city": "Riffa",
-  "country": "Bahrain",
-  "countryCode": "BH",
-  "region": "Middle East",
-  "lat": 26.13,
-  "lng": 50.555,
-  "start": "2026-12-13",
-  "end": "2026-12-14",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/care-of-the-critically-ill-surgical-patient-ccrisp-provider-course-05e/",
-  "blurb": "RCS England Care of the Critically Ill Surgical Patient CCrISP Provider course session in Riffa, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/care-of-the-critically-ill-surgical-patient-ccrisp-provider-course-05e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/care-of-the-critically-ill-surgical-patient-ccrisp-provider-course-05e/",
-  "datesQuote": "Sun 13 Dec 2026 - Mon 14 Dec 2026 View د.ب.‏250.00 View Riffa, Bahrain",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
   "id": "akuttmedisin-for-legevaktpersonell-gardermoen-14-dec-2026-2026-12-14",
   "name": "Akuttmedisin for legevaktpersonell (Gardermoen, 14 Dec 2026)",
   "organiser": "Den norske legeforening (course catalogue)",
@@ -8830,7 +8346,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.legeforeningen.no/kurs/2025/12/37264/",
   "datesQuote": "ID. 37264 Akuttmedisin for legevaktpersonell 14-15. des. 2026 Garder Kurs og konferansesenter",
   "verifiedOn": "2026-11-30",
-  "lastVerified": "2026-11-30"
+  "lastVerified": "2026-11-30",
+  "listing": "course"
  },
  {
   "id": "cedars-sinai-2026-simulation-training-for-maintenance-of",
@@ -8942,7 +8459,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.ircad.fr/course/2026-robotic-bariatric-surgery-advanced-course/",
   "datesQuote": "Waiting list: December 14-15, 2026",
   "verifiedOn": "2026-11-30",
-  "lastVerified": "2026-11-30"
+  "lastVerified": "2026-11-30",
+  "listing": "course"
  },
  {
   "id": "iu-radiology-holiday-magic-at-walt-disney-world-2026",
@@ -9085,34 +8603,6 @@ window.HOGGY_CONFERENCES = [
   "lastVerified": "2026-11-26"
  },
  {
-  "id": "basic-laparoscopic-skills-course-glasgow-dec-2026-2026-12-15",
-  "name": "Basic Laparoscopic Skills Course (Glasgow, Dec 2026)",
-  "organiser": "Royal College of Physicians and Surgeons of Glasgow",
-  "specialty": "Paediatric Surgery",
-  "city": "Glasgow",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 55.86,
-  "lng": -4.25,
-  "start": "2026-12-15",
-  "end": "2026-12-15",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://rcpsg.ac.uk/education/basic-laparoscopic-skills-course",
-  "blurb": "One-day RCPSG course at Royal College of Physicians and Surgeons of Glasgow.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://rcpsg.ac.uk/education/basic-laparoscopic-skills-course?selected_date=2026-12-15",
-  "datesSourceUrl": "https://rcpsg.ac.uk/education/basic-laparoscopic-skills-course?selected_date=2026-12-15",
-  "datesQuote": "15 December 2026 1 March 2027 Royal College of Physicians and Surgeons of Glasgow",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
   "id": "cme-vacations-hospital-medicine-update-clearwater-dec-2026-2026",
   "name": "CME Vacations Hospital Medicine Update (Clearwater, Dec 2026)",
   "organiser": "CME Vacations",
@@ -9137,62 +8627,6 @@ window.HOGGY_CONFERENCES = [
   "sourceUrl": "https://cmevacations.com/products/cme-conference-clearwater-florida-december-15-18-2026-hospital-medicine-update",
   "datesSourceUrl": "https://cmevacations.com/products/cme-conference-clearwater-florida-december-15-18-2026-hospital-medicine-update",
   "datesQuote": "CME Conference - Clearwater, Florida | Dec 15-18, 2026 | Hospital Medicine",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
-  "id": "core-skills-in-orthopaedic-surgery-edinburgh-dec-2026-2026-12-15",
-  "name": "Core Skills in Orthopaedic Surgery (Edinburgh, Dec 2026)",
-  "organiser": "Royal College of Surgeons of Edinburgh (RCSEd)",
-  "specialty": "Orthopaedics",
-  "city": "Edinburgh",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 55.95,
-  "lng": -3.19,
-  "start": "2026-12-15",
-  "end": "2026-12-17",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://services.rcsed.ac.uk/events-courses/core-skills-in-orthopaedic-surgery/",
-  "blurb": "Three-day RCSEd course in procedures carried out by junior orthopaedic trainees.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://services.rcsed.ac.uk/events-courses/core-skills-in-orthopaedic-surgery",
-  "datesSourceUrl": "https://services.rcsed.ac.uk/events-courses/core-skills-in-orthopaedic-surgery",
-  "datesQuote": "15 Dec 2026 - Book online",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
-  "id": "rcs-england-advanced-trauma-life-support-atls-provider-course-london-2026-12-15",
-  "name": "RCS England Advanced Trauma Life Support (ATLS) Provider Course (London, 15 Dec 2026)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Emergency Medicine",
-  "city": "London",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 51.5252,
-  "lng": -0.1286,
-  "start": "2026-12-15",
-  "end": "2026-12-16",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "blurb": "RCS England Advanced Trauma Life Support (ATLS) Provider course session in London, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "datesQuote": "Tue 15 Dec 2026 - Wed 16 Dec 2026 View £999.00 View LONDON, United Kingdom",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26"
  },
@@ -9278,7 +8712,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.rcsi.com/dublin/professional-cpd/cpdss/train-the-trainer-2/course-details",
   "datesQuote": "Course date 15 December 2026 Duration 7 hours Credits 6 Location RCSI Dublin",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "1-lippstadter-refresherkurs-zur-sonographie-der-sauglingshufte-nach-g-2026-12-16",
@@ -9392,7 +8827,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.ircad.fr/course/2026-minimally-invasive-and-endoluminal-bariatric-and-metabolic-surgery-advanced-course/",
   "datesQuote": "Available: December 16-18, 2026",
   "verifiedOn": "2026-11-30",
-  "lastVerified": "2026-11-30"
+  "lastVerified": "2026-11-30",
+  "listing": "course"
  },
  {
   "id": "rcpsych-volunteering-and-international-psychiatry-sig-winter-2026",
@@ -9535,62 +8971,6 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Les 46es JHTA vous accueilleront les 17 et 18 décembre 2026 au CNIT Forest à La Défense (92).",
   "verifiedOn": "2026-11-25",
   "provenance": "organiser-page"
- },
- {
-  "id": "rcs-england-advanced-trauma-life-support-atls-instructor-course-lond-2026-12-17",
-  "name": "RCS England Advanced Trauma Life Support (ATLS) Instructor Course (London, 17 Dec 2026)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Emergency Medicine",
-  "city": "London",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 51.5252,
-  "lng": -0.1286,
-  "start": "2026-12-17",
-  "end": "2026-12-18",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-instructor-course-11e/",
-  "blurb": "RCS England Advanced Trauma Life Support (ATLS) Instructor course session in London, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-instructor-course-11e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-instructor-course-11e/",
-  "datesQuote": "Thu 17 Dec 2026 - Fri 18 Dec 2026 View £799.00 View LONDON, United Kingdom",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
-  "id": "rcs-england-advanced-trauma-nursing-course-atnc-instructor-course-lo-2026-12-17",
-  "name": "RCS England Advanced Trauma Nursing Course (ATNC) Instructor Course (London, 17 Dec 2026)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Nursing",
-  "city": "London",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 51.5252,
-  "lng": -0.1286,
-  "start": "2026-12-17",
-  "end": "2026-12-18",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-nursing-course-atnc-instructor-course-11e/",
-  "blurb": "RCS England Advanced Trauma Nursing Course (ATNC) Instructor course session in London, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-nursing-course-atnc-instructor-course-11e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-nursing-course-atnc-instructor-course-11e/",
-  "datesQuote": "Thu 17 Dec 2026 - Fri 18 Dec 2026 View £799.00 View LONDON, United Kingdom",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
  },
  {
   "id": "rsm-dermatology-dermatology-clinical-cases-december-2026",
@@ -9847,62 +9227,6 @@ window.HOGGY_CONFERENCES = [
   "lastVerified": "2026-11-26"
  },
  {
-  "id": "rcs-england-advanced-trauma-life-support-atls-instructor-course-lond-2026-12-19",
-  "name": "RCS England Advanced Trauma Life Support (ATLS) Instructor Course (London, 19 Dec 2026)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Emergency Medicine",
-  "city": "London",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 51.5252,
-  "lng": -0.1286,
-  "start": "2026-12-19",
-  "end": "2026-12-20",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-instructor-course-11e/",
-  "blurb": "RCS England Advanced Trauma Life Support (ATLS) Instructor course session in London, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-instructor-course-11e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-instructor-course-11e/",
-  "datesQuote": "Sat 19 Dec 2026 - Sun 20 Dec 2026 View £799.00 View LONDON, United Kingdom",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
-  "id": "rcs-england-advanced-trauma-life-support-atls-provider-course-manche-2026-12-19",
-  "name": "RCS England Advanced Trauma Life Support (ATLS) Provider Course (Manchester, 19 Dec 2026)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Emergency Medicine",
-  "city": "Manchester",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 53.48,
-  "lng": -2.24,
-  "start": "2026-12-19",
-  "end": "2026-12-20",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "blurb": "RCS England Advanced Trauma Life Support (ATLS) Provider course session in Manchester, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "datesQuote": "Sat 19 Dec 2026 - Sun 20 Dec 2026 View £1,075.00 View Manchester, United Kingdom",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
   "id": "96th-west-japan-regional-meeting-of-the-japanese-association-for-i-2026-12-20",
   "name": "96th West Japan Regional Meeting of the Japanese Association for Infectious Diseases",
   "organiser": "The Japanese Association for Infectious Diseases",
@@ -9929,34 +9253,6 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "日時：2026年12月20日（日曜日）",
   "verifiedOn": "2026-11-26",
   "organiserUrl": "https://www.kansensho.or.jp/",
-  "lastVerified": "2026-11-26"
- },
- {
-  "id": "rcs-england-advanced-trauma-life-support-atls-instructor-course-lond-2026-12-21",
-  "name": "RCS England Advanced Trauma Life Support (ATLS) Instructor Course (London, 21 Dec 2026)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Emergency Medicine",
-  "city": "London",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 51.5252,
-  "lng": -0.1286,
-  "start": "2026-12-21",
-  "end": "2026-12-22",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-instructor-course-11e/",
-  "blurb": "RCS England Advanced Trauma Life Support (ATLS) Instructor course session in London, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-instructor-course-11e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-instructor-course-11e/",
-  "datesQuote": "Mon 21 Dec 2026 - Tue 22 Dec 2026 View £799.00 View LONDON, United Kingdom",
-  "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26"
  },
  {
@@ -10017,34 +9313,6 @@ window.HOGGY_CONFERENCES = [
   "lastVerified": "2026-11-25"
  },
  {
-  "id": "rcs-england-care-of-the-critically-ill-surgical-patient-ccrisp-provi-2026-12-27",
-  "name": "RCS England Care of the Critically Ill Surgical Patient CCrISP Provider Course (Cairo, 27 Dec 2026)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Surgery",
-  "city": "Cairo",
-  "country": "Egypt",
-  "countryCode": "EG",
-  "region": "Africa",
-  "lat": 30.0444,
-  "lng": 31.2357,
-  "start": "2026-12-27",
-  "end": "2026-12-28",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/care-of-the-critically-ill-surgical-patient-ccrisp-provider-course-05e/",
-  "blurb": "RCS England Care of the Critically Ill Surgical Patient CCrISP Provider course session in Cairo, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/care-of-the-critically-ill-surgical-patient-ccrisp-provider-course-05e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/care-of-the-critically-ill-surgical-patient-ccrisp-provider-course-05e/",
-  "datesQuote": "Sun 27 Dec 2026 - Mon 28 Dec 2026 View $500.00 View CAIRO, Egypt",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
   "id": "primary-care-update-cardiology-neurology-and-pulmonology-new-york-dec-2026-2026",
   "name": "Primary Care Update: Cardiology, Neurology and Pulmonology (New York, Dec 2026)",
   "organiser": "MCE Conferences",
@@ -10098,7 +9366,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/systematic-training-in-acute-illness-recognition-and-treatment-start/",
   "datesQuote": "Mon 28 Dec 2026 View ₹5,500.00 View MANGALORE, India",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "mer-endocrinology-for-primary-care-las-vegas-2026-12-29",
@@ -10200,34 +9469,6 @@ window.HOGGY_CONFERENCES = [
   "lastVerified": "2026-11-30"
  },
  {
-  "id": "rcs-england-advanced-trauma-life-support-atls-provider-course-london-2027-01-05",
-  "name": "RCS England Advanced Trauma Life Support (ATLS) Provider Course (London, 5 Jan 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Emergency Medicine",
-  "city": "London",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 51.5252,
-  "lng": -0.1286,
-  "start": "2027-01-05",
-  "end": "2027-01-06",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "blurb": "RCS England Advanced Trauma Life Support (ATLS) Provider course session in London, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "datesQuote": "Tue 05 Jan 2027 - Wed 06 Jan 2027 View £999.00 View LONDON, United Kingdom",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
   "id": "ukka-advanced-nephrology-course-2027-2027-01-05",
   "name": "UKKA Advanced Nephrology Course 2027",
   "organiser": "UK Kidney Association",
@@ -10307,7 +9548,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.rcpch.ac.uk/education-careers/courses/rcpch-course/mrcpch-clinical-exam-preparation-person",
   "datesQuote": "Date: 6 January 2027 - 6 January 2027 Time: 09.00 - 17.10 Location RCPCH 5-11 Theobald's Road London",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "aacr-special-conference-cancer-biology-informed-radioligand-therapy-2027",
@@ -10423,34 +9665,6 @@ window.HOGGY_CONFERENCES = [
   "lastVerified": "2026-11-30"
  },
  {
-  "id": "rcs-england-advanced-trauma-life-support-atls-provider-course-london-2027-01-07",
-  "name": "RCS England Advanced Trauma Life Support (ATLS) Provider Course (London, 7 Jan 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Emergency Medicine",
-  "city": "London",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 51.5252,
-  "lng": -0.1286,
-  "start": "2027-01-07",
-  "end": "2027-01-08",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "blurb": "RCS England Advanced Trauma Life Support (ATLS) Provider course session in London, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "datesQuote": "Thu 07 Jan 2027 - Fri 08 Jan 2027 View £999.00 View LONDON, United Kingdom",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
   "id": "rfa-grundkurs-sonografie-der-bewegungsorgane-hannover-jan-2027",
   "name": "RFA Grundkurs Sonografie der Bewegungsorgane (Hannover, Jan 2027)",
   "organiser": "Rheumatologische Fortbildungsakademie (DGRh)",
@@ -10476,7 +9690,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.dgrh.de/finden/veranstaltungen/",
   "datesQuote": "07.01.2027 - 09.01.2027 Hannover Eine Veranstaltung der Rheumatologischen Fortbildungsakademie GmbH",
   "verifiedOn": "2026-11-29",
-  "lastVerified": "2026-11-29"
+  "lastVerified": "2026-11-29",
+  "listing": "course"
  },
  {
   "dateStatus": "confirmed",
@@ -10562,7 +9777,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://aagl.org/event/minimally-invasive-gynecologic-surgery-course-and-cadaver-lab-5/",
   "datesQuote": "Minimally Invasive Gynecologic Surgery Course and Cadaver Lab 8 January, 2027 @ 8:00 am - 10 January, 2027 @ 5:00 pm PST",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "iu-ultrasound-guided-injections-beginner-level-course-intermediate-2027",
@@ -10646,7 +9862,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://services.rcsed.ac.uk/events-courses/course-details-the-edinburgh-mrcs-osce-preparation-course-edinburgh",
   "datesQuote": "9 Jan 2027 FULL",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "facial-anatomy-ultrasound-and-aesthetic-medicine-course-iclo-verona-2027-01-09",
@@ -10701,34 +9918,6 @@ window.HOGGY_CONFERENCES = [
   "sourceUrl": "https://www.neurotrauma.or.kr/bbs/?code=schedule",
   "datesSourceUrl": "https://www.neurotrauma.or.kr/bbs/?code=schedule",
   "datesQuote": "2027년 제10차 대한신경손상학회 Neurotrauma Focus 일시: 2027년 1월 9일(토) 장소: 가톨릭대 서울성모병원",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
-  "id": "rcs-england-advanced-trauma-life-support-atls-reverification-course-2027-01-09",
-  "name": "RCS England Advanced Trauma Life Support (ATLS) Reverification Course (Cirencester, 9 Jan 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Emergency Medicine",
-  "city": "Cirencester",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 51.719,
-  "lng": -1.968,
-  "start": "2027-01-09",
-  "end": "2027-01-09",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-reverification-course-11e/",
-  "blurb": "RCS England Advanced Trauma Life Support (ATLS) Reverification course session in Cirencester, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-reverification-course-11e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-reverification-course-11e/",
-  "datesQuote": "Sat 09 Jan 2027 View £550.00 View Cirencester, United Kingdom",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26"
  },
@@ -10924,34 +10113,6 @@ window.HOGGY_CONFERENCES = [
   "lastVerified": "2026-11-24"
  },
  {
-  "id": "rcs-england-advanced-trauma-life-support-atls-reverification-course-2027-01-10",
-  "name": "RCS England Advanced Trauma Life Support (ATLS) Reverification Course (Cirencester, 10 Jan 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Emergency Medicine",
-  "city": "Cirencester",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 51.719,
-  "lng": -1.968,
-  "start": "2027-01-10",
-  "end": "2027-01-10",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-reverification-course-11e/",
-  "blurb": "RCS England Advanced Trauma Life Support (ATLS) Reverification course session in Cirencester, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-reverification-course-11e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-reverification-course-11e/",
-  "datesQuote": "Sun 10 Jan 2027 View £550.00 View Cirencester, United Kingdom",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
   "id": "2nd-lower-limb-flaps-course-for-orthopaedic-surgeons-iclo-verona-2027-01-11",
   "name": "2nd Lower Limb Flaps Course for Orthopaedic Surgeons (ICLO Verona)",
   "organiser": "ICLO Teaching and Research Center",
@@ -11005,7 +10166,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.legeforeningen.no/kurs/2026/10/37812/",
   "datesQuote": "ID. 37812 Akuttmedisin for legevaktpersonell 11-12. jan. 2027 Garder Kurs og konferansesenter",
   "verifiedOn": "2026-11-30",
-  "lastVerified": "2026-11-30"
+  "lastVerified": "2026-11-30",
+  "listing": "course"
  },
  {
   "id": "bsge-state-of-the-art-endoscopic-practical-skills-course-2027",
@@ -11036,34 +10198,6 @@ window.HOGGY_CONFERENCES = [
   "lastVerified": "2026-11-30"
  },
  {
-  "id": "care-of-the-critically-ill-surgical-patient-ccrisp-glasgow-jan-202-2027-01-11",
-  "name": "Care of the Critically Ill Surgical Patient (CCrISP) (Glasgow, Jan 2027)",
-  "organiser": "Royal College of Physicians and Surgeons of Glasgow",
-  "specialty": "Surgery",
-  "city": "Glasgow",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 55.86,
-  "lng": -4.25,
-  "start": "2027-01-11",
-  "end": "2027-01-12",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://rcpsg.ac.uk/education/care-of-the-critically-ill-surgical-patient-CCrISP",
-  "blurb": "Multi-day RCPSG course at Royal College of Physicians and Surgeons of Glasgow.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://rcpsg.ac.uk/education/care-of-the-critically-ill-surgical-patient-CCrISP?selected_date=2027-01-11",
-  "datesSourceUrl": "https://rcpsg.ac.uk/education/care-of-the-critically-ill-surgical-patient-CCrISP?selected_date=2027-01-11",
-  "datesQuote": "11–12 January 2027 22–23 March 2027 Royal College of Physicians and Surgeons of Glasgow",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
   "id": "dsko-h-kursus-straleterapi-del-i-aarhus-jan-2027-2027-01-11",
   "name": "DSKO H-kursus: Stråleterapi del I (Aarhus, Jan 2027)",
   "organiser": "Dansk Selskab for Klinisk Onkologi",
@@ -11089,7 +10223,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://onkologi.dk/kalender/",
   "datesQuote": "Stråleterapi del I Kurset afholdes i Aarhus den 11.-15. januar 2027",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "endometriose-gjennom-livet-oslo-11-jan-2027-2027-01-11",
@@ -11145,7 +10280,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.legeforeningen.no/kurs/2026/7/37691/",
   "datesQuote": "ID. 37691 Klinisk emnekurs i allmennmedisin - Tidlig kognitiv svikt og psykogeriatri på fastlegekontoret 11-12. jan. 2027 Soria Moria Hotell og konferansesenter",
   "verifiedOn": "2026-11-30",
-  "lastVerified": "2026-11-30"
+  "lastVerified": "2026-11-30",
+  "listing": "course"
  },
  {
   "dateStatus": "confirmed",
@@ -11175,34 +10311,6 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://naemsp.org/funding-opportunities-2/",
   "datesQuote": "NAEMSP Annual Meeting January 11-16, 2027, in Austin, Texas",
   "verifiedOn": "2026-11-25"
- },
- {
-  "id": "rcs-england-care-of-the-critically-ill-surgical-patient-ccrisp-provi-2027-01-11",
-  "name": "RCS England Care of the Critically Ill Surgical Patient CCrISP Provider Course (Glasgow, 11 Jan 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Surgery",
-  "city": "Glasgow",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 55.86,
-  "lng": -4.25,
-  "start": "2027-01-11",
-  "end": "2027-01-12",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/care-of-the-critically-ill-surgical-patient-ccrisp-provider-course-05e/",
-  "blurb": "RCS England Care of the Critically Ill Surgical Patient CCrISP Provider course session in Glasgow, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/care-of-the-critically-ill-surgical-patient-ccrisp-provider-course-05e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/care-of-the-critically-ill-surgical-patient-ccrisp-provider-course-05e/",
-  "datesQuote": "Mon 11 Jan 2027 - Tue 12 Jan 2027 View £690.00 View GLASGOW, United Kingdom",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
  },
  {
   "id": "uchicago-2027-tutorial-on-neoplastic-hematopathology-moving-toward-a",
@@ -11311,7 +10419,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.rcgp.org.uk/events?page=6",
   "datesQuote": "Date 12 January 2027 Start time 09:00",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "asccp-comprehensive-colposcopy-course-long-beach-jan-2027",
@@ -11339,7 +10448,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.asccp.org/event-category/comprehensive-colposcopy-course-live/",
   "datesQuote": "Jan 13, 2027 - Jan 16, 2027 Hilton Long Beach, Long Beach, CA",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "bekkenbunnskirurgi-teori-og-virkelighet-workshop-l-renskog-13-jan-202-2027-01-13",
@@ -11367,7 +10477,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.legeforeningen.no/kurs/2026/10/37810/",
   "datesQuote": "ID. 37810 Bekkenbunnskirurgi - Teori og virkelighet. Workshop 13-15. jan. 2027 Akershus Universitetssykehus",
   "verifiedOn": "2026-11-30",
-  "lastVerified": "2026-11-30"
+  "lastVerified": "2026-11-30",
+  "listing": "course"
  },
  {
   "dateStatus": "confirmed",
@@ -11480,34 +10591,6 @@ window.HOGGY_CONFERENCES = [
   "sourceUrl": "https://www.barnlakarforeningen.se/kalender/pediatrisk-genetik-13-januari-2027/",
   "datesSourceUrl": "https://www.barnlakarforeningen.se/kalender/pediatrisk-genetik-13-januari-2027/",
   "datesQuote": "genetik onsdagen den 13 januari 2027 på Svenska Läkaresällskapet i Stockholm! För mer info,",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
-  "id": "rcs-england-care-of-the-critically-ill-surgical-patient-ccrisp-provi-2027-01-13",
-  "name": "RCS England Care of the Critically Ill Surgical Patient CCrISP Provider Course (London, 13 Jan 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Surgery",
-  "city": "London",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 51.5252,
-  "lng": -0.1286,
-  "start": "2027-01-13",
-  "end": "2027-01-14",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/care-of-the-critically-ill-surgical-patient-ccrisp-provider-course-05e/",
-  "blurb": "RCS England Care of the Critically Ill Surgical Patient CCrISP Provider course session in London, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/care-of-the-critically-ill-surgical-patient-ccrisp-provider-course-05e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/care-of-the-critically-ill-surgical-patient-ccrisp-provider-course-05e/",
-  "datesQuote": "Wed 13 Jan 2027 - Thu 14 Jan 2027 View £859.00 View LONDON, United Kingdom",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26"
  },
@@ -11679,7 +10762,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.rcsi.com/dublin/professional-cpd/cpdss/basic-endoscopy-3/course-details",
   "datesQuote": "Course date 14 January 2027 Duration 7 hours Credits 7.5 Location RCSI Dublin",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "basic-surgical-skills-edinburgh-jan-2027-2027-01-14",
@@ -11707,7 +10791,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://services.rcsed.ac.uk/events-courses/course-details-basic-surgical-skills",
   "datesQuote": "14 Jan 2027 FULL",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "dateStatus": "confirmed",
@@ -11848,7 +10933,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://rcpsg.ac.uk/education/mrcs-part-b-preparation-course?selected_date=2027-01-14",
   "datesQuote": "14–15 January 2027 Royal College of Physicians and Surgeons of Glasgow",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "oeggg-akademie-gynakologische-endokrinologie-und-reproduktionsmedizin-2027",
@@ -11877,62 +10963,6 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Gynäkologische Endokrinologie und Reproduktionsmedizin 14.-15.01.2027, Innsbruck",
   "verifiedOn": "2026-11-29",
   "lastVerified": "2026-11-29"
- },
- {
-  "id": "rcs-england-advanced-trauma-life-support-atls-provider-course-chelms-2027-01-14",
-  "name": "RCS England Advanced Trauma Life Support (ATLS) Provider Course (Chelmsford, 14 Jan 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Emergency Medicine",
-  "city": "Chelmsford",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 51.7361,
-  "lng": 0.4798,
-  "start": "2027-01-14",
-  "end": "2027-01-15",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "blurb": "RCS England Advanced Trauma Life Support (ATLS) Provider course session in Chelmsford, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "datesQuote": "Thu 14 Jan 2027 - Fri 15 Jan 2027 View £925.00 View Greater London (Chelmsford), United Kingdom",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
-  "id": "rcs-england-basic-surgical-skills-bss-course-manchester-14-jan-2027-2027-01-14",
-  "name": "RCS England Basic Surgical Skills (BSS) Course (Manchester, 14 Jan 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Surgery",
-  "city": "Manchester",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 53.48,
-  "lng": -2.24,
-  "start": "2027-01-14",
-  "end": "2027-01-15",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/basic-surgical-skills-bss-course-07e/",
-  "blurb": "RCS England Basic Surgical Skills (BSS) course session in Manchester, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/basic-surgical-skills-bss-course-07e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/basic-surgical-skills-bss-course-07e/",
-  "datesQuote": "Thu 14 Jan 2027 - Fri 15 Jan 2027 View £624.00 View Manchester, United Kingdom",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
  },
  {
   "dateStatus": "confirmed",
@@ -12211,7 +11241,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.rcsi.com/dublin/professional-cpd/cpdss/intermediate-general-surgery/course-details",
   "datesQuote": "Course date 15 January 2027 Duration 7 hours Credits 7.5 Location RCSI Dublin",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "mer-internal-medicine-for-primary-care-cardi-palm-springs-2027-01-15",
@@ -12434,7 +11465,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.dgrh.de/finden/veranstaltungen/",
   "datesQuote": "15.01.2027 Berlin Eine Veranstaltung der Rheumatologischen Fortbildungsakademie GmbH",
   "verifiedOn": "2026-11-29",
-  "lastVerified": "2026-11-29"
+  "lastVerified": "2026-11-29",
+  "listing": "course"
  },
  {
   "id": "uci-train-new-trainers-tnt-essentials-of-primary-care-child-and-adolescent-psych",
@@ -12687,7 +11719,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.legeforeningen.no/kurs/2026/4/37517/",
   "datesQuote": "ID. 37517 Klinisk emnekurs om hodepine for fastleger 16. jan. 2027 Thon Hotel Opera",
   "verifiedOn": "2026-11-30",
-  "lastVerified": "2026-11-30"
+  "lastVerified": "2026-11-30",
+  "listing": "course"
  },
  {
   "id": "kspen-nst-meeting-2027-2027-01-16",
@@ -12742,62 +11775,6 @@ window.HOGGY_CONFERENCES = [
   "sourceUrl": "https://www.hmpglobalevents.com/portfolio/psych-congress-portfolio",
   "datesSourceUrl": "https://www.hmpglobalevents.com/portfolio/psych-congress-portfolio",
   "datesQuote": "Psychiatry Residents and Fellows Jan 16-17, 2027 Miami, FL",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
-  "id": "rcs-england-advanced-trauma-life-support-atls-provider-course-cheste-2027-01-16",
-  "name": "RCS England Advanced Trauma Life Support (ATLS) Provider Course (Chesterfield, 16 Jan 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Emergency Medicine",
-  "city": "Chesterfield",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 53.2358,
-  "lng": -1.4275,
-  "start": "2027-01-16",
-  "end": "2027-01-17",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "blurb": "RCS England Advanced Trauma Life Support (ATLS) Provider course session in Chesterfield, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "datesQuote": "Sat 16 Jan 2027 - Sun 17 Jan 2027 View £900.00 View CHESTERFIELD, United Kingdom",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
-  "id": "rcs-england-basic-surgical-skills-bss-course-kettering-16-jan-2027-2027-01-16",
-  "name": "RCS England Basic Surgical Skills (BSS) Course (Kettering, 16 Jan 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Surgery",
-  "city": "Kettering",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 52.4,
-  "lng": -0.7333,
-  "start": "2027-01-16",
-  "end": "2027-01-17",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/basic-surgical-skills-bss-course-07e/",
-  "blurb": "RCS England Basic Surgical Skills (BSS) course session in Kettering, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/basic-surgical-skills-bss-course-07e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/basic-surgical-skills-bss-course-07e/",
-  "datesQuote": "Sat 16 Jan 2027 - Sun 17 Jan 2027 View £870.00 View Kettering, United Kingdom",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26"
  },
@@ -13122,7 +12099,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://onkologi.dk/kalender/",
   "datesQuote": "del 2 (øst) Kurset afholdes i København den 18.-20. januar 2027",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "dsko-h-kursus-forskningstr-ning-del-2-st-copenhagen-jan-2027",
@@ -13150,7 +12128,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://onkologi.dk/begivenhed/forskningstraening-del-2-oest/",
   "datesQuote": "Kurset afholdes i København den 18.-20. januar 2027",
   "verifiedOn": "2026-11-29",
-  "lastVerified": "2026-11-29"
+  "lastVerified": "2026-11-29",
+  "listing": "course"
  },
  {
   "id": "esgar-ibus-masterclass-in-small-bowel-imaging-2027-2027-01-18",
@@ -13234,7 +12213,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.rcsi.com/dublin/professional-cpd/cpdss/national-robotic-surgery-training-5/course-details",
   "datesQuote": "Course date 18 January 2027 Duration 7 hours Credits 7 Location RCSI Dublin",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "ndafp-big-sky-conference-50th-annual-family-medicine-update-2027",
@@ -13261,34 +12241,6 @@ window.HOGGY_CONFERENCES = [
   "sourceUrl": "https://www.ndafp.org/cme/big-sky-conference/",
   "datesSourceUrl": "https://www.ndafp.org/cme/big-sky-conference/",
   "datesQuote": "Big Sky Conference 50th Annual Family Medicine Update - January 18-21, 2027",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
-  "id": "rcs-england-basic-surgical-skills-bss-course-guildford-18-jan-2027-2027-01-18",
-  "name": "RCS England Basic Surgical Skills (BSS) Course (Guildford, 18 Jan 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Surgery",
-  "city": "Guildford",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 51.2354,
-  "lng": -0.5746,
-  "start": "2027-01-18",
-  "end": "2027-01-19",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/basic-surgical-skills-bss-course-07e/",
-  "blurb": "RCS England Basic Surgical Skills (BSS) course session in Guildford, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/basic-surgical-skills-bss-course-07e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/basic-surgical-skills-bss-course-07e/",
-  "datesQuote": "Mon 18 Jan 2027 - Tue 19 Jan 2027 View £700.00 View GUILDFORD, United Kingdom",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26"
  },
@@ -13334,34 +12286,6 @@ window.HOGGY_CONFERENCES = [
   },
   "audience": "Emergency care workers including nurses, doctors and paramedics",
   "lastVerified": "2026-11-24"
- },
- {
-  "id": "sam-famus-course-london-18-jan-2027",
-  "name": "SAM FAMUS Course (London, 18 Jan 2027)",
-  "organiser": "Society for Acute Medicine (SAM)",
-  "specialty": "Emergency Medicine",
-  "city": "London",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 51.5252,
-  "lng": -0.1286,
-  "start": "2027-01-18",
-  "end": "2027-01-18",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.acutemedicine.org.uk/famus/courses/",
-  "blurb": "One-day Focused Acute Medicine Ultrasound (FAMUS) course of the Society for Acute Medicine, in London.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.acutemedicine.org.uk/famus/courses/",
-  "datesSourceUrl": "https://www.acutemedicine.org.uk/famus/courses/",
-  "datesQuote": "18 Jan 2027 FAMUS course FAMUS Course London £395",
-  "verifiedOn": "2026-11-29",
-  "lastVerified": "2026-11-29"
  },
  {
   "dateStatus": "confirmed",
@@ -13418,7 +12342,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.legeforeningen.no/kurs/2026/11/37929/",
   "datesQuote": "ID. 37929 Det akutt syke barnet: Pediatrisk akuttmedisin utenfor sykehus (PAMUS) 19. jan. 2027 RS Sjøredningsskolen AS RS Noatun",
   "verifiedOn": "2026-11-30",
-  "lastVerified": "2026-11-30"
+  "lastVerified": "2026-11-30",
+  "listing": "course"
  },
  {
   "id": "grunnleggende-psykoanalystisk-psykodynamisk-teori-om-personlighetsutv-2027-01-19",
@@ -13502,7 +12427,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.legeforeningen.no/kurs/2026/9/37762/",
   "datesQuote": "ID. 37762 Somatikk for psykiatere. Haukelandskurset 19-20. jan. 2027 Solstrand Fjord Hotel",
   "verifiedOn": "2026-11-30",
-  "lastVerified": "2026-11-30"
+  "lastVerified": "2026-11-30",
+  "listing": "course"
  },
  {
   "id": "51-winterveranstaltung-bielefeld-padiatrische-dermatologie-immunolog-2027-01-20",
@@ -13613,34 +12539,6 @@ window.HOGGY_CONFERENCES = [
   "sourceUrl": "https://www.encephale.com/Congres/Congres-de-l-Encephale-2027",
   "datesSourceUrl": "https://www.encephale.com/Congres/Congres-de-l-Encephale-2027",
   "datesQuote": ". Le congrès Du 20 au 22 janvier 2027 à Paris #encéphale2027",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
-  "id": "rcs-england-basic-surgical-skills-bss-course-london-20-jan-2027-2027-01-20",
-  "name": "RCS England Basic Surgical Skills (BSS) Course (London, 20 Jan 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Surgery",
-  "city": "London",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 51.5252,
-  "lng": -0.1286,
-  "start": "2027-01-20",
-  "end": "2027-01-21",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/basic-surgical-skills-bss-course-07e/",
-  "blurb": "RCS England Basic Surgical Skills (BSS) course session in London, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/basic-surgical-skills-bss-course-07e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/basic-surgical-skills-bss-course-07e/",
-  "datesQuote": "Wed 20 Jan 2027 - Thu 21 Jan 2027 View £849.00 View LONDON, United Kingdom",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26"
  },
@@ -14177,34 +13075,6 @@ window.HOGGY_CONFERENCES = [
   "lastVerified": "2026-11-27"
  },
  {
-  "id": "rcog-basic-practical-skills-course-nottingham-jan-2027",
-  "name": "RCOG Basic Practical Skills Course (Nottingham, Jan 2027)",
-  "organiser": "Royal College of Obstetricians and Gynaecologists (RCOG)",
-  "specialty": "Obstetrics & Gynaecology",
-  "city": "Nottingham",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 52.9548,
-  "lng": -1.1581,
-  "start": "2027-01-21",
-  "end": "2027-01-21",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://rcog.eventsair.com/rcog-basic-practical-skills-course-nottingham-university-hospitals-nhs-trust",
-  "blurb": "A one-day RCOG surgical and clinical skills course for O&G trainees, at Nottingham University Hospitals.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://rcog.eventsair.com/rcog-basic-practical-skills-course-nottingham-university-hospitals-nhs-trust",
-  "datesSourceUrl": "https://rcog.eventsair.com/rcog-basic-practical-skills-course-nottingham-university-hospitals-nhs-trust",
-  "datesQuote": "RCOG Basic Practical Skills Course Thursday 21 January 2027 Location | Nottingham",
-  "verifiedOn": "2026-11-25",
-  "lastVerified": "2026-11-25"
- },
- {
   "id": "rcpch-state-of-child-health-summit-2027",
   "name": "RCPCH State of Child Health Summit 2027",
   "organiser": "Royal College of Paediatrics and Child Health",
@@ -14399,7 +13269,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.rcsi.com/dublin/professional-cpd/cpdss/train-the-trainer-3/course-details",
   "datesQuote": "Course date 21 January 2027 Duration 7 hours Credits 6 Location RCSI Dublin",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "ubc-whistler-orthopaedic-summit-2027",
@@ -15022,62 +13893,6 @@ window.HOGGY_CONFERENCES = [
   "lastVerified": "2026-11-27"
  },
  {
-  "id": "rcog-basic-practical-skills-course-pune-jan-2027",
-  "name": "RCOG Basic Practical Skills Course (Pune, Jan 2027)",
-  "organiser": "Royal College of Obstetricians and Gynaecologists (RCOG)",
-  "specialty": "Obstetrics & Gynaecology",
-  "city": "Pune",
-  "country": "India",
-  "countryCode": "IN",
-  "region": "Asia-Pacific",
-  "lat": 18.52,
-  "lng": 73.86,
-  "start": "2027-01-22",
-  "end": "2027-01-22",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://rcog.eventsair.com/basic-practical-skills-course-symbiosis-centre-for-health-skills-schs-india-8-january-2027",
-  "blurb": "A one-day RCOG surgical and clinical skills course for O&G trainees, at the Symbiosis Centre for Health Skills.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://rcog.eventsair.com/basic-practical-skills-course-symbiosis-centre-for-health-skills-schs-india-8-january-2027",
-  "datesSourceUrl": "https://rcog.eventsair.com/basic-practical-skills-course-symbiosis-centre-for-health-skills-schs-india-8-january-2027",
-  "datesQuote": "RCOG Basic Practical Skills Course Friday 22 January 2027 Location | Pune, India",
-  "verifiedOn": "2026-11-25",
-  "lastVerified": "2026-11-25"
- },
- {
-  "id": "rcs-england-basic-surgical-skills-bss-course-london-22-jan-2027-2027-01-22",
-  "name": "RCS England Basic Surgical Skills (BSS) Course (London, 22 Jan 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Surgery",
-  "city": "London",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 51.5252,
-  "lng": -0.1286,
-  "start": "2027-01-22",
-  "end": "2027-01-23",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/basic-surgical-skills-bss-course-07e/",
-  "blurb": "RCS England Basic Surgical Skills (BSS) course session in London, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/basic-surgical-skills-bss-course-07e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/basic-surgical-skills-bss-course-07e/",
-  "datesQuote": "Fri 22 Jan 2027 - Sat 23 Jan 2027 View £849.00 View LONDON, United Kingdom",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
   "id": "southern-california-chapter-acs-2027-annual-scientific-meeting",
   "name": "Southern California Chapter ACS 2027 Annual Scientific Meeting",
   "organiser": "Southern California Chapter of the American College of Surgeons",
@@ -15275,34 +14090,6 @@ window.HOGGY_CONFERENCES = [
   "lastVerified": "2026-11-25"
  },
  {
-  "id": "oncoplastic-breast-surgery-course-ajman-jan-2027-2027-01-23",
-  "name": "Oncoplastic Breast Surgery Course (Ajman, Jan 2027)",
-  "organiser": "Royal College of Surgeons of Edinburgh (RCSEd)",
-  "specialty": "Surgery",
-  "city": "Ajman",
-  "country": "United Arab Emirates",
-  "countryCode": "AE",
-  "region": "Middle East",
-  "lat": 25.3994,
-  "lng": 55.4797,
-  "start": "2027-01-23",
-  "end": "2027-01-24",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://services.rcsed.ac.uk/events-courses/course-details-oncoplastic-breast-surgery-course-ajman-university-uae/",
-  "blurb": "Two-day RCSEd workshop on oncoplastic techniques and breast reconstruction at Ajman University.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://services.rcsed.ac.uk/events-courses/course-details-oncoplastic-breast-surgery-course-ajman-university-uae",
-  "datesSourceUrl": "https://services.rcsed.ac.uk/events-courses/course-details-oncoplastic-breast-surgery-course-ajman-university-uae",
-  "datesQuote": "23 Jan 2027 - Enquire now",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
   "id": "pcds-dermatology-from-scratch-oxford-23-jan-2027",
   "name": "PCDS Dermatology from Scratch (Oxford, 23 Jan 2027)",
   "organiser": "Primary Care Dermatology Society (PCDS)",
@@ -15328,7 +14115,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.pcds.org.uk/events/pcds-events",
   "datesQuote": "Dermatology from Scratch Saturday, 23 January 2027 Oxford",
   "verifiedOn": "2026-11-29",
-  "lastVerified": "2026-11-29"
+  "lastVerified": "2026-11-29",
+  "listing": "course"
  },
  {
   "id": "primary-care-procedural-skills-hands-on-intensive-training-day-2027-2027",
@@ -15355,90 +14143,6 @@ window.HOGGY_CONFERENCES = [
   "sourceUrl": "https://ubccpd.ca/learn/learning-activities/primary-care-procedural-skills-hands-intensive-training-day",
   "datesSourceUrl": "https://ubccpd.ca/learn/learning-activities/primary-care-procedural-skills-hands-intensive-training-day",
   "datesQuote": "Time and date Jan. 23, 2027 at 8:00 am - Jan. 23, 2027 at 5:00 pm In-Person Workshop UBC Robson Square, 800 Robson Street, Vancouver BC",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
-  "id": "rcog-robust-assisted-birth-simulation-training-abu-dhabi-jan-2027",
-  "name": "RCOG ROBuST Assisted Birth Simulation Training (Abu Dhabi, Jan 2027)",
-  "organiser": "Royal College of Obstetricians and Gynaecologists (RCOG)",
-  "specialty": "Obstetrics & Gynaecology",
-  "city": "Abu Dhabi",
-  "country": "United Arab Emirates",
-  "countryCode": "AE",
-  "region": "Middle East",
-  "lat": 24.4539,
-  "lng": 54.3773,
-  "start": "2027-01-23",
-  "end": "2027-01-23",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://rcog.eventsair.com/rcog-assisted-birth-simulation-training-robust-corniche-hospital",
-  "blurb": "A one-day RCOG hands-on course in assisted vaginal birth, at Corniche Hospital.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://rcog.eventsair.com/rcog-assisted-birth-simulation-training-robust-corniche-hospital",
-  "datesSourceUrl": "https://rcog.eventsair.com/rcog-assisted-birth-simulation-training-robust-corniche-hospital",
-  "datesQuote": "RCOG Assisted Birth Simulation Training (ROBuST) Saturday 23 January 2027 Location | Corniche Hospital, Abu Dhabi",
-  "verifiedOn": "2026-11-25",
-  "lastVerified": "2026-11-25"
- },
- {
-  "id": "rcog-robust-assisted-birth-simulation-training-pune-jan-2027",
-  "name": "RCOG ROBuST Assisted Birth Simulation Training (Pune, Jan 2027)",
-  "organiser": "Royal College of Obstetricians and Gynaecologists (RCOG)",
-  "specialty": "Obstetrics & Gynaecology",
-  "city": "Pune",
-  "country": "India",
-  "countryCode": "IN",
-  "region": "Asia-Pacific",
-  "lat": 18.52,
-  "lng": 73.86,
-  "start": "2027-01-23",
-  "end": "2027-01-23",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://rcog.eventsair.com/rcog-assisted-birth-simulation-training-robust-symbiosis-centre-for-health-skills-schs-india-09-january-2027",
-  "blurb": "A one-day RCOG hands-on course in assisted vaginal birth, at the Symbiosis Centre for Health Skills.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://rcog.eventsair.com/rcog-assisted-birth-simulation-training-robust-symbiosis-centre-for-health-skills-schs-india-09-january-2027",
-  "datesSourceUrl": "https://rcog.eventsair.com/rcog-assisted-birth-simulation-training-robust-symbiosis-centre-for-health-skills-schs-india-09-january-2027",
-  "datesQuote": "RCOG Assisted Birth Simulation Training (ROBuST) Saturday 23 January 2027 Location | Pune, India",
-  "verifiedOn": "2026-11-25",
-  "lastVerified": "2026-11-25"
- },
- {
-  "id": "rcs-england-surgical-skills-for-students-and-health-professionals-ss-2027-01-23",
-  "name": "RCS England Surgical Skills for Students and Health Professionals (SSSHP) Course (Manchester, 23 Jan 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Surgery",
-  "city": "Manchester",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 53.48,
-  "lng": -2.24,
-  "start": "2027-01-23",
-  "end": "2027-01-23",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/surgical-skills-for-students-and-health-professionals/",
-  "blurb": "RCS England Surgical Skills for Students and Health Professionals (SSSHP) course session in Manchester, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/surgical-skills-for-students-and-health-professionals/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/surgical-skills-for-students-and-health-professionals/",
-  "datesQuote": "Sat 23 Jan 2027 View £255.00 View Manchester, United Kingdom",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26"
  },
@@ -15776,7 +14480,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://onkologi.dk/kalender/",
   "datesQuote": "Rigshospitalet Kurset afholdes i København den 25.-26. januar 2027",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "ecnp-roadmap-meeting-on-precision-psychiatry-2027-2027-01-25",
@@ -15920,63 +14625,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.gcus.com/ultrasound/live-course/introduction-to-musculoskeletal-ultrasound-CME-Course-2027-1",
   "datesQuote": "DISCOUNT! Musculoskeletal Ultrasound: The Basics Dates: January 25 - 27, 2027",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
-  "id": "rcs-england-ccrisp-provider-hull-2027-01-25",
-  "name": "RCS England Care of the Critically Ill Surgical Patient (CCrISP) Provider Course (Hull, 25 Jan 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Surgery",
-  "city": "Hull",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 53.7444,
-  "lng": -0.3325,
-  "start": "2027-01-25",
-  "end": "2027-01-26",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/care-of-the-critically-ill-surgical-patient-ccrisp-provider-course-05e/",
-  "blurb": "RCS England Care of the Critically Ill Surgical Patient (CCrISP) provider course session in Hull, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/care-of-the-critically-ill-surgical-patient-ccrisp-provider-course-05e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/care-of-the-critically-ill-surgical-patient-ccrisp-provider-course-05e/",
-  "datesQuote": "Mon 25 Jan 2027 - Tue 26 Jan 2027 View £644.00 View Hull",
-  "verifiedOn": "2026-11-29",
-  "lastVerified": "2026-11-29"
- },
- {
-  "id": "rcs-england-core-skills-in-laparoscopic-surgery-course-london-25-jan-2027-01-25",
-  "name": "RCS England Core Skills in Laparoscopic Surgery Course (London, 25 Jan 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Surgery",
-  "city": "London",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 51.5252,
-  "lng": -0.1286,
-  "start": "2027-01-25",
-  "end": "2027-01-26",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/core-skills-in-laparoscopic-surgery/",
-  "blurb": "RCS England Core Skills in Laparoscopic Surgery course session in London, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/core-skills-in-laparoscopic-surgery/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/core-skills-in-laparoscopic-surgery/",
-  "datesQuote": "Mon 25 Jan 2027 - Tue 26 Jan 2027 View £945.00 View LONDON, United Kingdom",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "dateStatus": "confirmed",
@@ -16248,34 +14898,6 @@ window.HOGGY_CONFERENCES = [
   "lastVerified": "2026-11-30"
  },
  {
-  "id": "rcs-england-specialty-skills-in-emergency-surgery-and-trauma-sset-co-2027-01-26",
-  "name": "RCS England Specialty Skills in Emergency Surgery and Trauma (SSET) Course (London, 26 Jan 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Surgery",
-  "city": "London",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 51.5252,
-  "lng": -0.1286,
-  "start": "2027-01-26",
-  "end": "2027-01-27",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/specialty-skills-in-emergency-surgery-and-trauma-sset/",
-  "blurb": "RCS England Specialty Skills in Emergency Surgery and Trauma (SSET) course session in London, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/specialty-skills-in-emergency-surgery-and-trauma-sset/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/specialty-skills-in-emergency-surgery-and-trauma-sset/",
-  "datesQuote": "Tue 26 Jan 2027 - Wed 27 Jan 2027 View £899.00 View LONDON, United Kingdom",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
   "id": "24th-annual-df-clinical-symposium-2027",
   "name": "24th Annual DF Clinical Symposium 2027",
   "organiser": "Dermatology Foundation",
@@ -16357,7 +14979,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://rcpsg.ac.uk/education/active-bystander-training-for-tackling-sexual-misconduct-in-healthcare",
   "datesQuote": "Education date 8 December 2026 27 January 2027 19 February 2027 9 March 2027 Royal College of Physicians and Surgeons of Glasgow",
   "verifiedOn": "2026-11-27",
-  "lastVerified": "2026-11-27"
+  "lastVerified": "2026-11-27",
+  "listing": "course"
  },
  {
   "dateStatus": "estimated",
@@ -16468,34 +15091,6 @@ window.HOGGY_CONFERENCES = [
   "lastVerified": "2026-11-26"
  },
  {
-  "id": "head-and-neck-dissection-course-glasgow-jan-2027-2027-01-27",
-  "name": "Head and Neck Dissection Course (Glasgow, Jan 2027)",
-  "organiser": "Royal College of Physicians and Surgeons of Glasgow",
-  "specialty": "Otolaryngology (ENT)",
-  "city": "Glasgow",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 55.86,
-  "lng": -4.25,
-  "start": "2027-01-27",
-  "end": "2027-01-28",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://rcpsg.ac.uk/education/head-and-neck-dissection-course",
-  "blurb": "Multi-day RCPSG course at Clinical Anatomy Skills Centre.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://rcpsg.ac.uk/education/head-and-neck-dissection-course?selected_date=2027-01-27",
-  "datesSourceUrl": "https://rcpsg.ac.uk/education/head-and-neck-dissection-course?selected_date=2027-01-27",
-  "datesQuote": "27–28 January 2027 Clinical Anatomy Skills Centre",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
   "id": "helseberedskap-for-leger-i-kriser-og-krig-trondheim-27-jan-2027-2027-01-27",
   "name": "Helseberedskap for leger i kriser og krig (Trondheim, 27 Jan 2027)",
   "organiser": "Sør-Trøndelag legeforening",
@@ -16577,7 +15172,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.ihu-strasbourg.eu/cours-itec-2027-echoendoscopie/",
   "datesQuote": "Du 27 au 29 janvier 2027",
   "verifiedOn": "2026-11-30",
-  "lastVerified": "2026-11-30"
+  "lastVerified": "2026-11-30",
+  "listing": "course"
  },
  {
   "dateStatus": "confirmed",
@@ -16657,62 +15253,6 @@ window.HOGGY_CONFERENCES = [
   "datesConfirmed": true,
   "lastVerified": "2026-11-07",
   "legacyConfirmed": true
- },
- {
-  "id": "rcog-basic-practical-skills-course-london-27-jan-2027-2027-01-27",
-  "name": "RCOG Basic Practical Skills Course (London, 27 Jan 2027)",
-  "organiser": "Royal College of Obstetricians and Gynaecologists (RCOG)",
-  "specialty": "Obstetrics & Gynaecology",
-  "city": "London",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 51.5252,
-  "lng": -0.1286,
-  "start": "2027-01-27",
-  "end": "2027-01-27",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://rcog.eventsair.com/bps-january-2027",
-  "blurb": "One-day RCOG course in core surgical and clinical skills for obstetrics and gynaecology trainees, at the RCOG in London.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://rcog.eventsair.com/bps-january-2027",
-  "datesSourceUrl": "https://rcog.eventsair.com/bps-january-2027",
-  "datesQuote": "Wednesday 27 OR Thursday 28 January 2027 In-person | RCOG, London",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
-  "id": "rcs-england-definitive-surgical-trauma-skills-dsts-course-brighton-2-2027-01-27",
-  "name": "RCS England Definitive Surgical Trauma Skills (DSTS) Course (Brighton, 27 Jan 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Surgery",
-  "city": "Brighton",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 50.82,
-  "lng": -0.14,
-  "start": "2027-01-27",
-  "end": "2027-01-28",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/definitive-surgical-trauma-skills-dsts/",
-  "blurb": "RCS England Definitive Surgical Trauma Skills (DSTS) course session in Brighton, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/definitive-surgical-trauma-skills-dsts/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/definitive-surgical-trauma-skills-dsts/",
-  "datesQuote": "Wed 27 Jan 2027 - Thu 28 Jan 2027 View £1,750.00 View Brighton, United Kingdom",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
  },
  {
   "dateStatus": "confirmed",
@@ -16910,34 +15450,6 @@ window.HOGGY_CONFERENCES = [
   "lastVerified": "2026-11-27"
  },
  {
-  "id": "basic-surgical-skills-course-glasgow-28-jan-2027-2027-01-28",
-  "name": "Basic Surgical Skills Course (Glasgow, 28 Jan 2027)",
-  "organiser": "Royal College of Physicians and Surgeons of Glasgow",
-  "specialty": "Surgery",
-  "city": "Glasgow",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 55.86,
-  "lng": -4.25,
-  "start": "2027-01-28",
-  "end": "2027-01-29",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://rcpsg.ac.uk/education/basic-surgical-skills-course?selected_date=2027-01-28",
-  "blurb": "RCPSG Basic Surgical Skills Course session at the College in Glasgow.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://rcpsg.ac.uk/education/basic-surgical-skills-course",
-  "datesSourceUrl": "https://rcpsg.ac.uk/education/basic-surgical-skills-course",
-  "datesQuote": "Education date 28–29 January 2027 4–5 March 2027 Royal College of Physicians and Surgeons of Glasgow",
-  "verifiedOn": "2026-11-27",
-  "lastVerified": "2026-11-27"
- },
- {
   "dateStatus": "confirmed",
   "sourceUrl": "https://www.bscardio.be/event/bsc-congress-2027-36/page/home-v2-bsc-congress-2026-t1781612658",
   "id": "bsc-annual-meeting-2027",
@@ -17106,7 +15618,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.legeforeningen.no/kurs/2026/9/37767/",
   "datesQuote": "ID. 37767 Introduksjonskurs i mentalisering og mentaliseringsbasert terapi 28-29. jan. 2027 Holberg Terrasse kurs og konferansesenter",
   "verifiedOn": "2026-11-30",
-  "lastVerified": "2026-11-30"
+  "lastVerified": "2026-11-30",
+  "listing": "course"
  },
  {
   "dateStatus": "estimated",
@@ -17158,7 +15671,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.legeforeningen.no/kurs/2026/10/37890/",
   "datesQuote": "ID. 37890 Klinisk emnekurs i Gynekologi 28-29. jan. 2027 Scandic Hamar",
   "verifiedOn": "2026-11-30",
-  "lastVerified": "2026-11-30"
+  "lastVerified": "2026-11-30",
+  "listing": "course"
  },
  {
   "id": "mcep-midwest-winter-symposium-2027",
@@ -17189,34 +15703,6 @@ window.HOGGY_CONFERENCES = [
   "lastVerified": "2026-11-26"
  },
  {
-  "id": "minor-surgery-skills-entry-level-includes-dops-swindon-jan-2027-2027-01-28",
-  "name": "Minor Surgery Skills – Entry Level (includes DOPS) (Swindon, Jan 2027)",
-  "organiser": "Royal College of General Practitioners",
-  "specialty": "General Practice",
-  "city": "Swindon",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 51.57,
-  "lng": -1.74,
-  "start": "2027-01-28",
-  "end": "2027-01-29",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://engage.rcgp.org.uk/event/a2kWS000000VNJh",
-  "blurb": "Two-day RCGP minor surgery skills course for GPs in Swindon.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcgp.org.uk/events?page=9",
-  "datesSourceUrl": "https://www.rcgp.org.uk/events?page=9",
-  "datesQuote": "Date 28 January 2027 Start time 09:00",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
   "id": "musculoskeletal-ultrasound-regenerative-medicine-and-advanced-techniques-st-pete",
   "name": "Musculoskeletal Ultrasound: Regenerative Medicine & Advanced Techniques (St. Petersburg, Jan 2027)",
   "organiser": "Gulfcoast Ultrasound Institute",
@@ -17242,7 +15728,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.gcus.com/ultrasound/live-course/advanced-and-interventional-and-regenerative-medicine-musculoskeletal-ultrasound-CME-Course-2027-1",
   "datesQuote": "Regenerative Medicine & Advanced Techniques Dates: January 28 - 29, 2027",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "naspghan-fellows-conference-2027-hollywood",
@@ -17271,146 +15758,6 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "2027 Fellows Conference Dates January 28-30, 2027 Loews Hollywood Hotel Hollywood, CA",
   "verifiedOn": "2026-11-25",
   "lastVerified": "2026-11-25"
- },
- {
-  "id": "rcog-basic-practical-skills-course-london-28-jan-2027-2027-01-28",
-  "name": "RCOG Basic Practical Skills Course (London, 28 Jan 2027)",
-  "organiser": "Royal College of Obstetricians and Gynaecologists (RCOG)",
-  "specialty": "Obstetrics & Gynaecology",
-  "city": "London",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 51.5252,
-  "lng": -0.1286,
-  "start": "2027-01-28",
-  "end": "2027-01-28",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://rcog.eventsair.com/bps-january-2027",
-  "blurb": "One-day RCOG course in core surgical and clinical skills for obstetrics and gynaecology trainees, at the RCOG in London.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://rcog.eventsair.com/bps-january-2027",
-  "datesSourceUrl": "https://rcog.eventsair.com/bps-january-2027",
-  "datesQuote": "Wednesday 27 OR Thursday 28 January 2027 In-person | RCOG, London",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
-  "id": "rcs-england-advanced-trauma-life-support-atls-provider-course-cherts-2027-01-28",
-  "name": "RCS England Advanced Trauma Life Support (ATLS) Provider Course (Chertsey, 28 Jan 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Emergency Medicine",
-  "city": "Chertsey",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 51.3902,
-  "lng": -0.5074,
-  "start": "2027-01-28",
-  "end": "2027-01-29",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "blurb": "RCS England Advanced Trauma Life Support (ATLS) Provider course session in Chertsey, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "datesQuote": "Thu 28 Jan 2027 - Fri 29 Jan 2027 View £900.00 View Chertsey, United Kingdom",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
-  "id": "rcs-england-pre-hospital-and-emergency-department-resuscitative-thora-2027-01-28",
-  "name": "RCS England Pre-Hospital and Emergency Department Resuscitative Thoracotomy (PERT) Course (London, 28 Jan 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Emergency Medicine",
-  "city": "London",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 51.5252,
-  "lng": -0.1286,
-  "start": "2027-01-28",
-  "end": "2027-01-28",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/prehospital-and-emergency-department-resuscitative-thoracotomy/",
-  "blurb": "One-day RCS England course on resuscitative thoracotomy in trauma, with animal-tissue skills practice, in London.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/prehospital-and-emergency-department-resuscitative-thoracotomy/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/prehospital-and-emergency-department-resuscitative-thoracotomy/",
-  "datesQuote": "Thu 28 Jan 2027 £749.00 View LONDON, United Kingdom",
-  "verifiedOn": "2026-11-27",
-  "lastVerified": "2026-11-27"
- },
- {
-  "id": "rcs-england-surgical-skills-for-students-and-health-professionals-ss-2027-01-28",
-  "name": "RCS England Surgical Skills for Students and Health Professionals (SSSHP) Course (London, 28 Jan 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Surgery",
-  "city": "London",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 51.5252,
-  "lng": -0.1286,
-  "start": "2027-01-28",
-  "end": "2027-01-28",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/surgical-skills-for-students-and-health-professionals/",
-  "blurb": "RCS England Surgical Skills for Students and Health Professionals (SSSHP) course session in London, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/surgical-skills-for-students-and-health-professionals/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/surgical-skills-for-students-and-health-professionals/",
-  "datesQuote": "Thu 28 Jan 2027 View £299.00 View LONDON, United Kingdom",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
-  "id": "sam-famus-course-london-28-jan-2027",
-  "name": "SAM FAMUS Course (London, 28 Jan 2027)",
-  "organiser": "Society for Acute Medicine (SAM)",
-  "specialty": "Emergency Medicine",
-  "city": "London",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 51.5252,
-  "lng": -0.1286,
-  "start": "2027-01-28",
-  "end": "2027-01-28",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.acutemedicine.org.uk/famus/courses/",
-  "blurb": "One-day Focused Acute Medicine Ultrasound (FAMUS) course of the Society for Acute Medicine, in London.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.acutemedicine.org.uk/famus/courses/",
-  "datesSourceUrl": "https://www.acutemedicine.org.uk/famus/courses/",
-  "datesQuote": "28 Jan 2027 FAMUS course FAMUS Course London £395",
-  "verifiedOn": "2026-11-29",
-  "lastVerified": "2026-11-29"
  },
  {
   "dateStatus": "confirmed",
@@ -17748,7 +16095,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.rcsi.com/dublin/professional-cpd/cpdss/basics-of-airway-management-2/course-details",
   "datesQuote": "Course date 29 January 2027 Duration 7 hours Credits 7.5 Location Galway",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "bdc-akademie-chirurginnen-auf-dem-weg-nach-oben-modul-1-fuhrungsstrat-2027-01-29",
@@ -17776,7 +16124,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.bdc.de/events/chirurginnen-auf-dem-weg-nach-oben-modul-1-fuehrungsstrategien-29-30-januar-2027-berlin/",
   "datesQuote": "29.01. bis 30.01.2027 freie Plätze Anmelden Programm download Termin merken (.ics) Chirurginnen auf dem Weg nach oben: Modul 1 – Führungsstrategien Fachgebiete",
   "verifiedOn": "2026-11-27",
-  "lastVerified": "2026-11-27"
+  "lastVerified": "2026-11-27",
+  "listing": "course"
  },
  {
   "id": "bgcs-9th-annual-trainees-and-trainers-meeting-2027",
@@ -18141,7 +16490,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.rcsi.com/dublin/professional-cpd/cpdss/minor-injuries-in-the-emergency-department/course-details",
   "datesQuote": "Course date 29 January 2027 Duration 7 hours Credits 7 Location Letterkenny University Hospital",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "nationwide-children-s-12th-annual-pediatric-update-for-advanced-2027",
@@ -18590,7 +16940,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.caep.ca/cpd-courses/aime-awake",
   "datesQuote": "AIME Awake Halifax, NS January 30, 2027",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "children-s-of-alabama-2027-practical-day-of-pediatrics",
@@ -18646,7 +16997,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.britishburnassociation.org/bba-annual-meeting/",
   "datesQuote": "the Park Emergency Management of Severe Burns (EMSB) Course 30 January 2027 at Birmingham Children’s Hospital",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "jefferson-anesthesia-conference-2027",
@@ -18716,34 +17068,6 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Date & Location Saturday, January 30, 2027, 7:00 AM - 6:00 PM, Hyatt Hotel, Charleston, SC",
   "verifiedOn": "2026-11-25",
   "lastVerified": "2026-11-25"
- },
- {
-  "id": "rcs-england-advanced-trauma-life-support-atls-provider-course-manche-2027-01-30",
-  "name": "RCS England Advanced Trauma Life Support (ATLS) Provider Course (Manchester, 30 Jan 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Emergency Medicine",
-  "city": "Manchester",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 53.48,
-  "lng": -2.24,
-  "start": "2027-01-30",
-  "end": "2027-01-31",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "blurb": "RCS England Advanced Trauma Life Support (ATLS) Provider course session in Manchester, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "datesQuote": "Sat 30 Jan 2027 - Sun 31 Jan 2027 View £1,050.00 View Manchester, United Kingdom",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
  },
  {
   "id": "sea-2027-workshop-on-teaching",
@@ -18911,7 +17235,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.caep.ca/cpd-courses/aime-clinical-cadaver",
   "datesQuote": "AIME Clinical Cadaver Halifax, NS January 31, 2027",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "grunnkurs-a-del-2-allmennlegen-og-fastlegekontoret-oslo-31-jan-2027-2027-01-31",
@@ -18939,7 +17264,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.legeforeningen.no/kurs/2026/7/37720/",
   "datesQuote": "ID. 37720 Grunnkurs A del 2: Allmennlegen og fastlegekontoret 31. jan. - 3. feb. 2027 Scandic Helsfyr",
   "verifiedOn": "2026-11-30",
-  "lastVerified": "2026-11-30"
+  "lastVerified": "2026-11-30",
+  "listing": "course"
  },
  {
   "id": "mayo-clinic-endocrine-update-2027",
@@ -19080,7 +17406,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.legeforeningen.no/kurs/2026/10/37836/",
   "datesQuote": "ID. 37836 Dagskurs om overgangsalderen - Bli trygg på menopausal hormonterapi i allmennpraksis 1. feb. 2027 Scandic Helsfyr",
   "verifiedOn": "2026-11-30",
-  "lastVerified": "2026-11-30"
+  "lastVerified": "2026-11-30",
+  "listing": "course"
  },
  {
   "id": "doctors-updates-winter-meeting-2027",
@@ -19117,34 +17444,6 @@ window.HOGGY_CONFERENCES = [
   "lastVerified": "2026-11-24"
  },
  {
-  "id": "edinburgh-hand-course-edinburgh-feb-2027-2027-02-01",
-  "name": "Edinburgh Hand Course (Edinburgh, Feb 2027)",
-  "organiser": "Royal College of Surgeons of Edinburgh (RCSEd)",
-  "specialty": "Hand Surgery",
-  "city": "Edinburgh",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 55.95,
-  "lng": -3.19,
-  "start": "2027-02-01",
-  "end": "2027-02-02",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://services.rcsed.ac.uk/events-courses/the-edinburgh-hand-course/",
-  "blurb": "Two-day RCSEd course for senior orthopaedic and plastic surgery trainees preparing for the hand element of the FRCS.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://services.rcsed.ac.uk/events-courses/the-edinburgh-hand-course",
-  "datesSourceUrl": "https://services.rcsed.ac.uk/events-courses/the-edinburgh-hand-course",
-  "datesQuote": "1 Feb 2027 - Book online",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
   "id": "grunnkurs-a-introduksjon-til-allmennmedisin-bod-1-feb-2027-2027-02-01",
   "name": "Grunnkurs A - Introduksjon til allmennmedisin (Bodø, 1 Feb 2027)",
   "organiser": "Nordland legeforening",
@@ -19170,7 +17469,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.legeforeningen.no/kurs/2026/8/37735/",
   "datesQuote": "ID. 37735 Grunnkurs A - Introduksjon til allmennmedisin 1-4. feb. 2027 Quality Hotel Ramsalt",
   "verifiedOn": "2026-11-30",
-  "lastVerified": "2026-11-30"
+  "lastVerified": "2026-11-30",
+  "listing": "course"
  },
  {
   "id": "mayo-multiple-sclerosis-and-autoimmune-neurology-update-2027",
@@ -19225,34 +17525,6 @@ window.HOGGY_CONFERENCES = [
   "sourceUrl": "https://mskcc.cloud-cme.com/default.aspx?P=0&EID=66041",
   "datesSourceUrl": "https://mskcc.cloud-cme.com/default.aspx?P=0&EID=66041",
   "datesQuote": "Date & Location Monday, February 1, 2027, 8:00 AM - Tuesday, February 2, 2027, 6:00 PM, 633 Third Avenue, New York, NY Overview This innovative program includes a 2-day, skills-based workshop",
-  "verifiedOn": "2026-11-25",
-  "lastVerified": "2026-11-25"
- },
- {
-  "id": "rcog-robust-assisted-birth-simulation-training-pune-feb-2027",
-  "name": "RCOG ROBuST Assisted Birth Simulation Training (Pune, Feb 2027)",
-  "organiser": "Royal College of Obstetricians and Gynaecologists (RCOG)",
-  "specialty": "Obstetrics & Gynaecology",
-  "city": "Pune",
-  "country": "India",
-  "countryCode": "IN",
-  "region": "Asia-Pacific",
-  "lat": 18.52,
-  "lng": 73.86,
-  "start": "2027-02-01",
-  "end": "2027-02-01",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://rcog.eventsair.com/robust-symbiosis-centre-for-health-skills-schs",
-  "blurb": "A one-day RCOG hands-on course in assisted vaginal birth, at the Symbiosis Centre for Health Skills.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://rcog.eventsair.com/robust-symbiosis-centre-for-health-skills-schs",
-  "datesSourceUrl": "https://rcog.eventsair.com/robust-symbiosis-centre-for-health-skills-schs",
-  "datesQuote": "RCOG Assisted Birth Simulation Training (ROBuST) Monday 1 February 2027 Location | Pune, India",
   "verifiedOn": "2026-11-25",
   "lastVerified": "2026-11-25"
  },
@@ -19465,62 +17737,6 @@ window.HOGGY_CONFERENCES = [
   "lastVerified": "2026-11-26"
  },
  {
-  "id": "rcophth-human-factors-in-action-cataract-complication-simulation-2027",
-  "name": "RCOphth Human Factors in Action: Cataract Complication Simulation 2027",
-  "organiser": "Royal College of Ophthalmologists (RCOphth)",
-  "specialty": "Ophthalmology",
-  "city": "London",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 51.5072,
-  "lng": -0.1276,
-  "start": "2027-02-02",
-  "end": "2027-02-02",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcophth.ac.uk/courses-and-events/human-factors-in-action-simulation-based-training-course-for-cataract-surgery-complication-management-2/",
-  "blurb": "A Royal College of Ophthalmologists simulation course on managing cataract surgery complications, in London.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcophth.ac.uk/courses-and-events/human-factors-in-action-simulation-based-training-course-for-cataract-surgery-complication-management-2/",
-  "datesSourceUrl": "https://www.rcophth.ac.uk/courses-and-events/human-factors-in-action-simulation-based-training-course-for-cataract-surgery-complication-management-2/",
-  "datesQuote": "2 February 2027 Course",
-  "verifiedOn": "2026-11-25",
-  "lastVerified": "2026-11-25"
- },
- {
-  "id": "rcs-england-advanced-trauma-life-support-atls-provider-course-london-2027-02-02",
-  "name": "RCS England Advanced Trauma Life Support (ATLS) Provider Course (London, 2 Feb 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Emergency Medicine",
-  "city": "London",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 51.5252,
-  "lng": -0.1286,
-  "start": "2027-02-02",
-  "end": "2027-02-03",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "blurb": "RCS England Advanced Trauma Life Support (ATLS) Provider course session in London, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "datesQuote": "Tue 02 Feb 2027 - Wed 03 Feb 2027 View £999.00 View LONDON, United Kingdom",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
   "id": "rsm-sleep-medicine-sleep-and-ageing-recognising-assessing-and-2027",
   "name": "RSM Sleep Medicine: Sleep and ageing: Recognising, assessing and managing sleep disorders in later life",
   "organiser": "Royal Society of Medicine",
@@ -19602,7 +17818,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.legeforeningen.no/kurs/2026/10/37889/",
   "datesQuote": "ID. 37889 Strafferett/straffeprosess for rettsmedisinske sakkyndige (B-kurs) 2-4. feb. 2027 Scandic Nidelven",
   "verifiedOn": "2026-11-30",
-  "lastVerified": "2026-11-30"
+  "lastVerified": "2026-11-30",
+  "listing": "course"
  },
  {
   "dateStatus": "estimated",
@@ -19738,7 +17955,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.legeforeningen.no/kurs/2026/9/37794/",
   "datesQuote": "ID. 37794 Praktisk kurs i spirometri for leger 3. feb. 2027 Meet Ullevaal",
   "verifiedOn": "2026-11-30",
-  "lastVerified": "2026-11-30"
+  "lastVerified": "2026-11-30",
+  "listing": "course"
  },
  {
   "id": "uva-2027-18th-annual-t-cell-lymphoma-forum-2027-02",
@@ -20048,7 +18266,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.cirse.org/onsite/event-calendar/",
   "datesQuote": "Feb 04 2027 - Feb 05 2027 ESIR course – Ablation from A to Z: Liver, Kidney and Lung Strasbourg, France",
   "verifiedOn": "2026-11-29",
-  "lastVerified": "2026-11-29"
+  "lastVerified": "2026-11-29",
+  "listing": "course"
  },
  {
   "id": "mer-internal-medicine-for-primary-care-addic-lake-buena-vista-2027-02-04",
@@ -20135,34 +18354,6 @@ window.HOGGY_CONFERENCES = [
   "lastVerified": "2026-11-26"
  },
  {
-  "id": "minor-surgery-skills-entry-level-includes-dops-london-feb-2027-2027-02-04",
-  "name": "Minor Surgery Skills – Entry Level (includes DOPS) (London, Feb 2027)",
-  "organiser": "Royal College of General Practitioners",
-  "specialty": "General Practice",
-  "city": "London",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 51.51,
-  "lng": -0.13,
-  "start": "2027-02-04",
-  "end": "2027-02-05",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://engage.rcgp.org.uk/event/a2kWS000000VMHB",
-  "blurb": "Two-day RCGP minor surgery skills course for GPs in London.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcgp.org.uk/events?page=11",
-  "datesSourceUrl": "https://www.rcgp.org.uk/events?page=11",
-  "datesQuote": "Date 04 February 2027 Start time 09:00",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
   "id": "nederlands-vlaams-ouderenpsychiatrie-congres-2027-2027-02-04",
   "name": "Nederlands-Vlaams Ouderenpsychiatrie Congres 2027",
   "organiser": "Nederlandse Vereniging voor Psychiatrie",
@@ -20187,62 +18378,6 @@ window.HOGGY_CONFERENCES = [
   "sourceUrl": "https://www.psychiatrie.nl/agenda/",
   "datesSourceUrl": "https://www.psychiatrie.nl/agenda/",
   "datesQuote": "Nederlands-Vlaams Ouderenpsychiatrie Congres 2027 Congres Geert Grooteplein Noord 15 6525 EZ Nijmegen 4 februari 2027 – 5 februari 2027 12 m",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
-  "id": "rcs-england-advanced-trauma-life-support-atls-provider-course-london-2027-02-04",
-  "name": "RCS England Advanced Trauma Life Support (ATLS) Provider Course (London, 4 Feb 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Emergency Medicine",
-  "city": "London",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 51.5252,
-  "lng": -0.1286,
-  "start": "2027-02-04",
-  "end": "2027-02-05",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "blurb": "RCS England Advanced Trauma Life Support (ATLS) Provider course session in London, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "datesQuote": "Thu 04 Feb 2027 - Fri 05 Feb 2027 View £999.00 View LONDON, United Kingdom",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
-  "id": "rcs-england-basic-surgical-skills-bss-course-hastings-4-feb-2027-2027-02-04",
-  "name": "RCS England Basic Surgical Skills (BSS) Course (Hastings, 4 Feb 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Surgery",
-  "city": "Hastings",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 50.855,
-  "lng": 0.5833,
-  "start": "2027-02-04",
-  "end": "2027-02-05",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/basic-surgical-skills-bss-course-07e/",
-  "blurb": "RCS England Basic Surgical Skills (BSS) course session in Hastings, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/basic-surgical-skills-bss-course-07e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/basic-surgical-skills-bss-course-07e/",
-  "datesQuote": "Thu 04 Feb 2027 - Fri 05 Feb 2027 View £690.00 View Hastings, United Kingdom",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26"
  },
@@ -20684,34 +18819,6 @@ window.HOGGY_CONFERENCES = [
   "lastVerified": "2026-11-26"
  },
  {
-  "id": "bdi-sonografie-grundkurs-berlin-feb-2027",
-  "name": "BDI Sonografie Grundkurs (Berlin, Feb 2027)",
-  "organiser": "Berufsverband Deutscher Internistinnen und Internisten (BDI)",
-  "specialty": "Radiology",
-  "city": "Berlin",
-  "country": "Germany",
-  "countryCode": "DE",
-  "region": "Europe",
-  "lat": 52.52,
-  "lng": 13.405,
-  "start": "2027-02-05",
-  "end": "2027-02-07",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.bdi.de/fortbildung/",
-  "blurb": "In-person hands-on ultrasound course of the BDI (Berufsverband Deutscher Internisten) in Berlin.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.bdi.de/fortbildung/",
-  "datesSourceUrl": "https://www.bdi.de/fortbildung/",
-  "datesQuote": "05.02.2027 - 07.02.2027 Berlin Berlin Praktische Kurse Sonografie Grundkurs (entspr. der DEGUM und KBV Qualitätsrichtlinien) Präsenzveranstaltung",
-  "verifiedOn": "2026-11-29",
-  "lastVerified": "2026-11-29"
- },
- {
   "id": "bssh-instructional-course-nerve-and-tendon-2027-2027-02-05",
   "name": "BSSH Instructional Course: Nerve and Tendon 2027",
   "organiser": "British Society for Surgery of the Hand",
@@ -20988,34 +19095,6 @@ window.HOGGY_CONFERENCES = [
   "sourceUrl": "https://www.pri-med.com/cme-conferences/south",
   "datesSourceUrl": "https://www.pri-med.com/cme-conferences/south",
   "datesQuote": "Broward County Convention Center | Fort Lauderdale , Florida Friday−Sunday, February 5−7, 2027",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
-  "id": "principles-of-casting-for-orthopaedic-trainees-course-glasgow-feb-2027-02-05",
-  "name": "Principles of Casting for Orthopaedic Trainees Course (Glasgow, Feb 2027)",
-  "organiser": "Royal College of Physicians and Surgeons of Glasgow",
-  "specialty": "Orthopaedics",
-  "city": "Glasgow",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 55.86,
-  "lng": -4.25,
-  "start": "2027-02-05",
-  "end": "2027-02-05",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://rcpsg.ac.uk/education/principles-of-casting-for-orthopaedic-trainees-course",
-  "blurb": "One-day RCPSG course at Royal College of Physicians and Surgeons of Glasgow.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://rcpsg.ac.uk/education/principles-of-casting-for-orthopaedic-trainees-course?selected_date=2027-02-05",
-  "datesSourceUrl": "https://rcpsg.ac.uk/education/principles-of-casting-for-orthopaedic-trainees-course?selected_date=2027-02-05",
-  "datesQuote": "5 February 2027 Royal College of Physicians and Surgeons of Glasgow",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26"
  },
@@ -21442,34 +19521,6 @@ window.HOGGY_CONFERENCES = [
   "lastVerified": "2026-11-25"
  },
  {
-  "id": "rcs-england-advanced-trauma-life-support-atls-provider-course-london-2027-02-06",
-  "name": "RCS England Advanced Trauma Life Support (ATLS) Provider Course (London, 6 Feb 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Emergency Medicine",
-  "city": "London",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 51.5252,
-  "lng": -0.1286,
-  "start": "2027-02-06",
-  "end": "2027-02-07",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "blurb": "RCS England Advanced Trauma Life Support (ATLS) Provider course session in London, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "datesQuote": "Sat 06 Feb 2027 - Sun 07 Feb 2027 View £999.00 View LONDON, United Kingdom",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
   "id": "stanford-the-steven-coutre-review-of-the-68th-annual-american-society-2027",
   "name": "Stanford: The Steven Coutre Review of the 68th Annual American Society of Hematology Meeting",
   "organiser": "Stanford Medicine CME",
@@ -21802,35 +19853,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.legeforeningen.no/kurs/2026/10/37813/",
   "datesQuote": "ID. 37813 Akuttmedisin for legevaktpersonell 8-9. feb. 2027 Garder Kurs og konferansesenter",
   "verifiedOn": "2026-11-30",
-  "lastVerified": "2026-11-30"
- },
- {
-  "id": "deviser-definitive-vascular-injury-surgical-evaluation-and-recon-2027-02-08",
-  "name": "DEVISER: Definitive Vascular Injury Surgical Evaluation and Reconstruction (Edinburgh, Feb 2027)",
-  "organiser": "Royal College of Surgeons of Edinburgh (RCSEd)",
-  "specialty": "Vascular Surgery",
-  "city": "Edinburgh",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 55.95,
-  "lng": -3.19,
-  "start": "2027-02-08",
-  "end": "2027-02-08",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://services.rcsed.ac.uk/events-courses/deviser-definitive-vascular-injury-surgical-evaluation-and-reconstruction/",
-  "blurb": "One-day hands-on RCSEd course in definitive techniques for traumatic arterial injury.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://services.rcsed.ac.uk/events-courses/deviser-definitive-vascular-injury-surgical-evaluation-and-reconstruction",
-  "datesSourceUrl": "https://services.rcsed.ac.uk/events-courses/deviser-definitive-vascular-injury-surgical-evaluation-and-reconstruction",
-  "datesQuote": "8 Feb 2027 - Book online",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-30",
+  "listing": "course"
  },
  {
   "id": "dsko-h-kursus-straleterapi-del-ii-aarhus-feb-2027",
@@ -21858,7 +19882,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://onkologi.dk/begivenhed/h-kursus-straaleterapi-del-ii/",
   "datesQuote": "Kurset afholdes i Århus den 8.-12. februar 2027",
   "verifiedOn": "2026-11-29",
-  "lastVerified": "2026-11-29"
+  "lastVerified": "2026-11-29",
+  "listing": "course"
  },
  {
   "id": "emnekurs-i-aksept-og-forpliktelsesterapi-act-stavanger-8-feb-2027-2027-02-08",
@@ -21886,7 +19911,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.legeforeningen.no/kurs/2026/7/37695/",
   "datesQuote": "ID. 37695 Emnekurs i Aksept og forpliktelsesterapi (ACT) 8-9. feb. 2027 Clarion Hotel Energy, Stavanger",
   "verifiedOn": "2026-11-30",
-  "lastVerified": "2026-11-30"
+  "lastVerified": "2026-11-30",
+  "listing": "course"
  },
  {
   "id": "emnekurs-i-lungesykdommer-stavanger-8-feb-2027-2027-02-08",
@@ -21914,7 +19940,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.legeforeningen.no/kurs/2026/10/37868/",
   "datesQuote": "ID. 37868 Emnekurs i lungesykdommer 8-11. feb. 2027 Clarion Hotel Energy, Stavanger",
   "verifiedOn": "2026-11-30",
-  "lastVerified": "2026-11-30"
+  "lastVerified": "2026-11-30",
+  "listing": "course"
  },
  {
   "id": "grunnkurs-a-del-2-allmennlegen-og-fastlegekontoret-oslo-8-feb-2027-2027-02-08",
@@ -21942,7 +19969,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.legeforeningen.no/kurs/2026/5/37553/",
   "datesQuote": "ID. 37553 Grunnkurs A del 2: Allmennlegen og fastlegekontoret 8-11. feb. 2027 Thon Hotel Opera",
   "verifiedOn": "2026-11-30",
-  "lastVerified": "2026-11-30"
+  "lastVerified": "2026-11-30",
+  "listing": "course"
  },
  {
   "id": "cme-seminars-internal-medicine-and-primary-care-clinical-updates-sarasota-2027-0",
@@ -21998,7 +20026,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.ircad.fr/course/2027-laparoscopic-general-surgery-intensive-course/",
   "datesQuote": "Waiting list: February 8-12, 2027",
   "verifiedOn": "2026-11-30",
-  "lastVerified": "2026-11-30"
+  "lastVerified": "2026-11-30",
+  "listing": "course"
  },
  {
   "id": "mayo-infectious-diseases-practice-updates-2027",
@@ -22113,34 +20142,6 @@ window.HOGGY_CONFERENCES = [
   "lastVerified": "2026-11-26"
  },
  {
-  "id": "rcs-england-advanced-trauma-life-support-atls-instructor-course-lond-2027-02-08",
-  "name": "RCS England Advanced Trauma Life Support (ATLS) Instructor Course (London, 8 Feb 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Emergency Medicine",
-  "city": "London",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 51.5252,
-  "lng": -0.1286,
-  "start": "2027-02-08",
-  "end": "2027-02-09",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-instructor-course-11e/",
-  "blurb": "RCS England Advanced Trauma Life Support (ATLS) Instructor course session in London, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-instructor-course-11e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-instructor-course-11e/",
-  "datesQuote": "Mon 08 Feb 2027 - Tue 09 Feb 2027 View £799.00 View LONDON, United Kingdom",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
   "id": "samtaleverkt-yet-icit-grunnkurs-klinisk-emnekurs-for-fastleger-son-8-2027-02-08",
   "name": "Samtaleverktøyet ICIT grunnkurs - klinisk emnekurs for fastleger (Son, 8 Feb 2027)",
   "organiser": "Den norske legeforening (course catalogue)",
@@ -22166,7 +20167,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.legeforeningen.no/kurs/2026/10/37881/",
   "datesQuote": "ID. 37881 Samtaleverktøyet ICIT grunnkurs - klinisk emnekurs for fastleger 8-9. feb. 2027 Son Spa",
   "verifiedOn": "2026-11-30",
-  "lastVerified": "2026-11-30"
+  "lastVerified": "2026-11-30",
+  "listing": "course"
  },
  {
   "id": "smerter-i-muskel-og-skjelett-trondheim-8-feb-2027-2027-02-08",
@@ -22387,7 +20389,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.legeforeningen.no/kurs/2026/10/37872/",
   "datesQuote": "ID. 37872 Akuttmedisin for leger og legevaktspersonell 9-10. feb. 2027 Helgelandssykehuset HF",
   "verifiedOn": "2026-11-30",
-  "lastVerified": "2026-11-30"
+  "lastVerified": "2026-11-30",
+  "listing": "course"
  },
  {
   "id": "basic-fracture-fixation-dublin-feb-2027-2027-02-09",
@@ -22415,7 +20418,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.rcsi.com/dublin/professional-cpd/cpdss/fracture-fixation/course-details",
   "datesQuote": "Course date 09 February 2027 Duration 7 hours Credits 7.5 Location RCSI Dublin",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "caep-aime-francophone-ayer-s-cliff-9-feb-2027",
@@ -22443,7 +20447,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.caep.ca/cpd-courses/aime",
   "datesQuote": "AIME francophone Ayer's Cliff, QC 9 Février 2027",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "essentials-of-local-anaesthesia-in-podiatry-glasgow-feb-2027-2027-02-09",
@@ -22470,62 +20475,6 @@ window.HOGGY_CONFERENCES = [
   "sourceUrl": "https://rcpsg.ac.uk/education/essentials-of-local-anaesthesia-in-podiatry?selected_date=2027-02-09",
   "datesSourceUrl": "https://rcpsg.ac.uk/education/essentials-of-local-anaesthesia-in-podiatry?selected_date=2027-02-09",
   "datesQuote": "9 February 2027 Royal College of Physicians and Surgeons of Glasgow",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
-  "id": "minor-surgery-skills-entry-level-includes-dops-birmingham-feb-2027-2027-02-09",
-  "name": "Minor Surgery Skills – Entry Level (includes DOPS) (Birmingham, Feb 2027)",
-  "organiser": "Royal College of General Practitioners",
-  "specialty": "General Practice",
-  "city": "Birmingham",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 52.49,
-  "lng": -1.89,
-  "start": "2027-02-09",
-  "end": "2027-02-10",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://engage.rcgp.org.uk/event/a2kWS000000VNMv",
-  "blurb": "Two-day RCGP minor surgery skills course for GPs in Birmingham.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcgp.org.uk/events?page=12",
-  "datesSourceUrl": "https://www.rcgp.org.uk/events?page=12",
-  "datesQuote": "Date 09 February 2027 Start time 09:00",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
-  "id": "rcs-england-advanced-trauma-life-support-atls-instructor-course-harr-2027-02-09",
-  "name": "RCS England Advanced Trauma Life Support (ATLS) Instructor Course (Harrogate, 9 Feb 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Emergency Medicine",
-  "city": "Harrogate",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 53.99,
-  "lng": -1.54,
-  "start": "2027-02-09",
-  "end": "2027-02-10",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-instructor-course-11e/",
-  "blurb": "RCS England Advanced Trauma Life Support (ATLS) Instructor course session in Harrogate, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-instructor-course-11e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-instructor-course-11e/",
-  "datesQuote": "Tue 09 Feb 2027 - Wed 10 Feb 2027 View £799.00 View HARROGATE, United Kingdom",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26"
  },
@@ -22607,7 +20556,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.caep.ca/cpd-courses/aime",
   "datesQuote": "AIME francophone Ayer's Cliff, QC 10 Février 2027",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "easl-steatotic-liver-disease-summit-2027",
@@ -22663,7 +20613,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.legeforeningen.no/kurs/2026/10/37858/",
   "datesQuote": "ID. 37858 Forebyggende medisin, helsefremmende arbeid og folkehelsearbeid. Kurs C i det obligatoriske kursprogrammet i spesialistutdanningen i samfunnsmedisin 10-11. feb. 2027 Legenes hus, Oslo",
   "verifiedOn": "2026-11-30",
-  "lastVerified": "2026-11-30"
+  "lastVerified": "2026-11-30",
+  "listing": "course"
  },
  {
   "id": "grunnkurs-b-del-2-allmennlegens-roller-og-samarbeidspartnere-flor-10-2027-02-10",
@@ -22691,7 +20642,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.legeforeningen.no/kurs/2026/10/37829/",
   "datesQuote": "ID. 37829 Grunnkurs B, Del 2 - Allmennlegens roller og samarbeidspartnere 10-12. feb. 2027 Quality Hotel Florø",
   "verifiedOn": "2026-11-30",
-  "lastVerified": "2026-11-30"
+  "lastVerified": "2026-11-30",
+  "listing": "course"
  },
  {
   "id": "pcds-essential-dermatology-series-1-london-10-feb-2027",
@@ -22719,7 +20671,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.pcds.org.uk/events/pcds-events",
   "datesQuote": "Essential Dermatology Series 1 Wednesday, 10 February 2027 London",
   "verifiedOn": "2026-11-29",
-  "lastVerified": "2026-11-29"
+  "lastVerified": "2026-11-29",
+  "listing": "course"
  },
  {
   "dateStatus": "confirmed",
@@ -22775,90 +20728,6 @@ window.HOGGY_CONFERENCES = [
   "sourceUrl": "https://northwestern.cloud-cme.com/course/courseoverview?P=0&EID=127125",
   "datesSourceUrl": "https://northwestern.cloud-cme.com/course/courseoverview?P=0&EID=127125",
   "datesQuote": "Date & Location Wednesday, February 10, 2027, 8:00 AM - 2:45 PM, Ann & Robert H. Lurie Children's Hospital of Chicago",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
-  "id": "rcs-england-advanced-trauma-life-support-atls-instructor-course-lond-2027-02-10",
-  "name": "RCS England Advanced Trauma Life Support (ATLS) Instructor Course (London, 10 Feb 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Emergency Medicine",
-  "city": "London",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 51.5252,
-  "lng": -0.1286,
-  "start": "2027-02-10",
-  "end": "2027-02-11",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-instructor-course-11e/",
-  "blurb": "RCS England Advanced Trauma Life Support (ATLS) Instructor course session in London, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-instructor-course-11e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-instructor-course-11e/",
-  "datesQuote": "Wed 10 Feb 2027 - Thu 11 Feb 2027 View £799.00 View LONDON, United Kingdom",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
-  "id": "rcs-england-advanced-trauma-nursing-course-atnc-instructor-course-lo-2027-02-10",
-  "name": "RCS England Advanced Trauma Nursing Course (ATNC) Instructor Course (London, 10 Feb 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Nursing",
-  "city": "London",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 51.5252,
-  "lng": -0.1286,
-  "start": "2027-02-10",
-  "end": "2027-02-11",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-nursing-course-atnc-instructor-course-11e/",
-  "blurb": "RCS England Advanced Trauma Nursing Course (ATNC) Instructor course session in London, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-nursing-course-atnc-instructor-course-11e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-nursing-course-atnc-instructor-course-11e/",
-  "datesQuote": "Wed 10 Feb 2027 - Thu 11 Feb 2027 View £799.00 View LONDON, United Kingdom",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
-  "id": "rcs-england-basic-surgical-skills-bss-course-liverpool-10-feb-2027-2027-02-10",
-  "name": "RCS England Basic Surgical Skills (BSS) Course (Liverpool, 10 Feb 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Surgery",
-  "city": "Liverpool",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 53.41,
-  "lng": -2.99,
-  "start": "2027-02-10",
-  "end": "2027-02-11",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/basic-surgical-skills-bss-course-07e/",
-  "blurb": "RCS England Basic Surgical Skills (BSS) course session in Liverpool, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/basic-surgical-skills-bss-course-07e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/basic-surgical-skills-bss-course-07e/",
-  "datesQuote": "Wed 10 Feb 2027 - Thu 11 Feb 2027 View £670.00 View LIVERPOOL, United Kingdom",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26"
  },
@@ -23134,7 +21003,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://services.rcsed.ac.uk/events-courses/course-details-basic-surgical-skills",
   "datesQuote": "11 Feb 2027 - Book online",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "dgav-kurs-ced-chirurgie-grundlagen-strategien-und-konzepte-2027-2027-02-11",
@@ -23386,7 +21256,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.rcgp.org.uk/events?page=12",
   "datesQuote": "Date 11 February 2027 Start time 09:00",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "pcds-essential-dermatology-series-2-london-11-feb-2027",
@@ -23414,7 +21285,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.pcds.org.uk/events/pcds-events",
   "datesQuote": "Essential Dermatology Series 2 Thursday, 11 February 2027 London",
   "verifiedOn": "2026-11-29",
-  "lastVerified": "2026-11-29"
+  "lastVerified": "2026-11-29",
+  "listing": "course"
  },
  {
   "dateStatus": "confirmed",
@@ -23443,34 +21315,6 @@ window.HOGGY_CONFERENCES = [
   "legacyConfirmed": true
  },
  {
-  "id": "rcs-england-advanced-trauma-life-support-atls-provider-course-cambri-2027-02-11",
-  "name": "RCS England Advanced Trauma Life Support (ATLS) Provider Course (Cambridge, 11 Feb 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Emergency Medicine",
-  "city": "Cambridge",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 52.2053,
-  "lng": 0.1218,
-  "start": "2027-02-11",
-  "end": "2027-02-12",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "blurb": "RCS England Advanced Trauma Life Support (ATLS) Provider course session in Cambridge, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "datesQuote": "Thu 11 Feb 2027 - Fri 12 Feb 2027 View £950.00 View CAMBRIDGE, United Kingdom",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
   "id": "rfa-grundkurs-sonografie-der-bewegungsorgane-wuppertal-feb-2027",
   "name": "RFA Grundkurs Sonografie der Bewegungsorgane (Wuppertal, Feb 2027)",
   "organiser": "Rheumatologische Fortbildungsakademie (DGRh)",
@@ -23496,7 +21340,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.dgrh.de/finden/veranstaltungen/",
   "datesQuote": "11.02.2027 - 13.02.2027 Wuppertal Eine Veranstaltung der Rheumatologischen Fortbildungsakademie GmbH",
   "verifiedOn": "2026-11-29",
-  "lastVerified": "2026-11-29"
+  "lastVerified": "2026-11-29",
+  "listing": "course"
  },
  {
   "id": "rsm-patient-safety-seen-heard-believed-improving-healthcare-outcomes-2027",
@@ -23750,35 +21595,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.rcsi.com/dublin/professional-cpd/cpdss/basic-level-1-emergency-ultrasound-3/course-details",
   "datesQuote": "Course date 12 February 2027 Duration 7 hours Credits 7.5 Location RCSI Dublin",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
-  "id": "basic-orthopaedic-procedural-skills-course-glasgow-feb-2027-2027-02-12",
-  "name": "Basic Orthopaedic Procedural Skills Course (Glasgow, Feb 2027)",
-  "organiser": "Royal College of Physicians and Surgeons of Glasgow",
-  "specialty": "Orthopaedics",
-  "city": "Glasgow",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 55.86,
-  "lng": -4.25,
-  "start": "2027-02-12",
-  "end": "2027-02-12",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://rcpsg.ac.uk/education/basic-orthopaedic-procedural-skills-course",
-  "blurb": "One-day RCPSG course at Royal College of Physicians and Surgeons of Glasgow.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://rcpsg.ac.uk/education/basic-orthopaedic-procedural-skills-course?selected_date=2027-02-12",
-  "datesSourceUrl": "https://rcpsg.ac.uk/education/basic-orthopaedic-procedural-skills-course?selected_date=2027-02-12",
-  "datesQuote": "12 February 2027 Royal College of Physicians and Surgeons of Glasgow",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "billings-clinic-2027-cardiology-symposium",
@@ -24062,62 +21880,6 @@ window.HOGGY_CONFERENCES = [
   "lastVerified": "2026-11-26"
  },
  {
-  "id": "rcs-england-advanced-trauma-life-support-atls-instructor-course-lond-2027-02-12",
-  "name": "RCS England Advanced Trauma Life Support (ATLS) Instructor Course (London, 12 Feb 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Emergency Medicine",
-  "city": "London",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 51.5252,
-  "lng": -0.1286,
-  "start": "2027-02-12",
-  "end": "2027-02-13",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-instructor-course-11e/",
-  "blurb": "RCS England Advanced Trauma Life Support (ATLS) Instructor course session in London, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-instructor-course-11e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-instructor-course-11e/",
-  "datesQuote": "Fri 12 Feb 2027 - Sat 13 Feb 2027 View £799.00 View LONDON, United Kingdom",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
-  "id": "rcs-england-care-of-the-critically-ill-surgical-patient-ccrisp-provi-2027-02-12",
-  "name": "RCS England Care of the Critically Ill Surgical Patient CCrISP Provider Course (Navi Mumbai, 12 Feb 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Surgery",
-  "city": "Navi Mumbai",
-  "country": "India",
-  "countryCode": "IN",
-  "region": "Asia-Pacific",
-  "lat": 19.03,
-  "lng": 73.01,
-  "start": "2027-02-12",
-  "end": "2027-02-13",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/care-of-the-critically-ill-surgical-patient-ccrisp-provider-course-05e/",
-  "blurb": "RCS England Care of the Critically Ill Surgical Patient CCrISP Provider course session in Navi Mumbai, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/care-of-the-critically-ill-surgical-patient-ccrisp-provider-course-05e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/care-of-the-critically-ill-surgical-patient-ccrisp-provider-course-05e/",
-  "datesQuote": "Fri 12 Feb 2027 - Sat 13 Feb 2027 View ₹30,000.00 View NAVI MUMBAI, India",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
   "id": "rsm-urology-endourology-day-2027",
   "name": "RSM Urology: Endourology Day 2027",
   "organiser": "Royal Society of Medicine",
@@ -24144,34 +21906,6 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Date and time Fri 12 Feb 2027 from 8:30am to 5:00pm",
   "verifiedOn": "2026-11-25",
   "lastVerified": "2026-11-25"
- },
- {
-  "id": "sam-famus-course-london-12-feb-2027",
-  "name": "SAM FAMUS Course (London, 12 Feb 2027)",
-  "organiser": "Society for Acute Medicine (SAM)",
-  "specialty": "Emergency Medicine",
-  "city": "London",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 51.5252,
-  "lng": -0.1286,
-  "start": "2027-02-12",
-  "end": "2027-02-12",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.acutemedicine.org.uk/famus/courses/",
-  "blurb": "One-day Focused Acute Medicine Ultrasound (FAMUS) course of the Society for Acute Medicine, in London.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.acutemedicine.org.uk/famus/courses/",
-  "datesSourceUrl": "https://www.acutemedicine.org.uk/famus/courses/",
-  "datesQuote": "12 Feb 2027 FAMUS course FAMUS Course London £395",
-  "verifiedOn": "2026-11-29",
-  "lastVerified": "2026-11-29"
  },
  {
   "id": "winter-clinical-dermatology-conference-hawaii-2027",
@@ -24342,7 +22076,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://services.rcsed.ac.uk/events-courses/basic-surgical-skills-cardiff",
   "datesQuote": "When is this course held? 13th and 14th February 2027, 27th and 28th March 2027, 22nd and 23rd May 2027, 10th and 11th July 2027, 6th and 7th November 2027",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "jahrestagung-lv-westfalen-lippe-im-bvdd-2027-2027-02-13",
@@ -24428,34 +22163,6 @@ window.HOGGY_CONFERENCES = [
   "verifiedOn": "2026-11-25",
   "organiserUrl": "https://www.ranzcr.com/events/",
   "lastVerified": "2026-11-25"
- },
- {
-  "id": "rcs-england-advanced-trauma-life-support-atls-provider-course-manche-2027-02-13",
-  "name": "RCS England Advanced Trauma Life Support (ATLS) Provider Course (Manchester, 13 Feb 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Emergency Medicine",
-  "city": "Manchester",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 53.48,
-  "lng": -2.24,
-  "start": "2027-02-13",
-  "end": "2027-02-14",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "blurb": "RCS England Advanced Trauma Life Support (ATLS) Provider course session in Manchester, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "datesQuote": "Sat 13 Feb 2027 - Sun 14 Feb 2027 View £1,075.00 View Manchester, United Kingdom",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
  },
  {
   "dateStatus": "estimated",
@@ -25059,7 +22766,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://services.rcsed.ac.uk/events-courses/course-details-future-surgeons-key-skills",
   "datesQuote": "15 Feb 2027 - Book online",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "grunnkurs-c-allmennlegen-og-helsefremmende-arbeid-trondheim-15-feb-20-2027-02-15",
@@ -25087,7 +22795,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.legeforeningen.no/kurs/2026/10/37884/",
   "datesQuote": "ID. 37884 Grunnkurs C - Allmennlegen og helsefremmende arbeid 15-17. feb. 2027 Britannia Hotel",
   "verifiedOn": "2026-11-30",
-  "lastVerified": "2026-11-30"
+  "lastVerified": "2026-11-30",
+  "listing": "course"
  },
  {
   "id": "introduction-to-critical-care-ultrasound-st-petersburg-feb-2027-2027",
@@ -25115,7 +22824,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.gcus.com/ultrasound/live-course/introduction-to-critical-care-ultrasound-2027-1",
   "datesQuote": "Introduction to Critical Care Ultrasound Dates: February 15 - 17, 2027",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "introduction-to-emergency-medicine-ultrasound-st-petersburg-feb-2027-2027",
@@ -25143,7 +22853,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.gcus.com/ultrasound/live-course/introduction-to-emergency-medicine-ultrasound-2027-1",
   "datesQuote": "Introduction to Emergency Medicine Ultrasound Dates: February 15 - 17, 2027",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "iowa-fundamentals-of-emergency-medicine-2027",
@@ -25255,7 +22966,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.rcsi.com/dublin/professional-cpd/cpdss/national-robotic-surgery-training-7/course-details",
   "datesQuote": "Course date 15 February 2027 Duration 7 hours Credits 7 Location RCSI Dublin",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "dateStatus": "estimated",
@@ -25280,34 +22992,6 @@ window.HOGGY_CONFERENCES = [
   "url": "https://www.pps.org.ph/",
   "blurb": "Philippine Pediatric Society Annual Convention organised by Philippine Pediatric Society, expected in Manila (host city is the usual venue and may rotate). Dates expected; not yet announced.",
   "datesConfirmed": false
- },
- {
-  "id": "rcs-england-care-of-the-critically-ill-surgical-patient-ccrisp-provi-2027-02-15",
-  "name": "RCS England Care of the Critically Ill Surgical Patient CCrISP Provider Course (London, 15 Feb 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Surgery",
-  "city": "London",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 51.5252,
-  "lng": -0.1286,
-  "start": "2027-02-15",
-  "end": "2027-02-16",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/care-of-the-critically-ill-surgical-patient-ccrisp-provider-course-05e/",
-  "blurb": "RCS England Care of the Critically Ill Surgical Patient CCrISP Provider course session in London, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/care-of-the-critically-ill-surgical-patient-ccrisp-provider-course-05e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/care-of-the-critically-ill-surgical-patient-ccrisp-provider-course-05e/",
-  "datesQuote": "Mon 15 Feb 2027 - Tue 16 Feb 2027 View £859.00 View LONDON, United Kingdom",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
  },
  {
   "id": "respirasjon-og-mekanisk-ventilasjon-l-renskog-15-feb-2027-2027-02-15",
@@ -25363,7 +23047,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.legeforeningen.no/kurs/2026/5/37579/",
   "datesQuote": "ID. 37579 Akuttmedisin for legevaktspersonell 16-17. feb. 2027 Innolab",
   "verifiedOn": "2026-11-30",
-  "lastVerified": "2026-11-30"
+  "lastVerified": "2026-11-30",
+  "listing": "course"
  },
  {
   "id": "anesthesia-update-orlando-feb-2027-2027",
@@ -25447,7 +23132,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.rcsi.com/dublin/professional-cpd/cpdss/head-and-neck-trauma-management/course-details",
   "datesQuote": "Course date 16 February 2027 Duration 7 hours Credits 7.5 Location RCSI Dublin",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "mayo-ecg-interpretation-nuts-bolts-from-analysis-to-management-2027",
@@ -25952,35 +23638,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.legeforeningen.no/kurs/2026/9/37776/",
   "datesQuote": "ID. 37776 ParkinsonNet grunnkurs - Helse Vest 17. feb. 2027 Bikuben kurs- og konferansesenter",
   "verifiedOn": "2026-11-30",
-  "lastVerified": "2026-11-30"
- },
- {
-  "id": "rcs-england-care-of-the-critically-ill-surgical-patient-ccrisp-provi-2027-02-17",
-  "name": "RCS England Care of the Critically Ill Surgical Patient CCrISP Provider Course (London, 17 Feb 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Surgery",
-  "city": "London",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 51.5252,
-  "lng": -0.1286,
-  "start": "2027-02-17",
-  "end": "2027-02-18",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/care-of-the-critically-ill-surgical-patient-ccrisp-provider-course-05e/",
-  "blurb": "RCS England Care of the Critically Ill Surgical Patient CCrISP Provider course session in London, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/care-of-the-critically-ill-surgical-patient-ccrisp-provider-course-05e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/care-of-the-critically-ill-surgical-patient-ccrisp-provider-course-05e/",
-  "datesQuote": "Wed 17 Feb 2027 - Thu 18 Feb 2027 View £859.00 View LONDON, United Kingdom",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-30",
+  "listing": "course"
  },
  {
   "id": "sccot-21-curso-internacional-de-cirugia-de-columna-2027",
@@ -26177,7 +23836,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.gcus.com/ultrasound/live-course/advanced-critical-care-ultrasound-CME-course-2027-1",
   "datesQuote": "DISCOUNT! Advanced Critical Care Ultrasound Dates: February 18 - 19, 2027",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "advanced-emergency-medicine-ultrasound-st-petersburg-feb-2027-2027",
@@ -26205,7 +23865,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.gcus.com/ultrasound/live-course/advanced-emergency-medicine-ultrasound-course-2027-1",
   "datesQuote": "DISCOUNT! Advanced Emergency Medicine Ultrasound Dates: February 18 - 19, 2027",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "advanced-upper-gi-emergency-management-dublin-feb-2027-2027-02-18",
@@ -26233,7 +23894,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.rcsi.com/dublin/professional-cpd/cpdss/advanced-upper-gi-emergency-management-2/course-details",
   "datesQuote": "Course date 18 February 2027 Duration 7 hours Credits 7.5 Location RCSI Dublin",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "dateStatus": "confirmed",
@@ -26533,7 +24195,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.cirse.org/onsite/event-calendar/",
   "datesQuote": "Feb 18 2027 - Feb 19 2027 ESIR course – Percutaneous Cryoablation for Breast Cancer Milan, Italy",
   "verifiedOn": "2026-11-29",
-  "lastVerified": "2026-11-29"
+  "lastVerified": "2026-11-29",
+  "listing": "course"
  },
  {
   "id": "geriatrics-and-psychiatry-for-primary-care-duck-key-feb-2027",
@@ -26560,34 +24223,6 @@ window.HOGGY_CONFERENCES = [
   "sourceUrl": "https://www.mceconferences.com/medical-conference/primary-care-update-cme-moc-continuing-medical-education-hawks-cay-resort-villas-duck-key-florida-fl-presidents-week-february-02-2027/",
   "datesSourceUrl": "https://www.mceconferences.com/medical-conference/primary-care-update-cme-moc-continuing-medical-education-hawks-cay-resort-villas-duck-key-florida-fl-presidents-week-february-02-2027/",
   "datesQuote": "Geriatrics and Psychiatry for Primary Care Feb 18, 2027 – Feb 20, 2027 Florida Keys - Hawks Cay Resort",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
-  "id": "gi-anastomosis-techniques-course-glasgow-feb-2027-2027-02-18",
-  "name": "GI Anastomosis Techniques Course (Glasgow, Feb 2027)",
-  "organiser": "Royal College of Physicians and Surgeons of Glasgow",
-  "specialty": "Surgery",
-  "city": "Glasgow",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 55.86,
-  "lng": -4.25,
-  "start": "2027-02-18",
-  "end": "2027-02-18",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://rcpsg.ac.uk/education/GI-anastomosis-techniques-course",
-  "blurb": "One-day RCPSG course at Royal College of Physicians and Surgeons of Glasgow.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://rcpsg.ac.uk/education/GI-anastomosis-techniques-course?selected_date=2027-02-18",
-  "datesSourceUrl": "https://rcpsg.ac.uk/education/GI-anastomosis-techniques-course?selected_date=2027-02-18",
-  "datesQuote": "18 February 2027 Royal College of Physicians and Surgeons of Glasgow",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26"
  },
@@ -26670,7 +24305,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.legeforeningen.no/kurs/2026/9/37774/",
   "datesQuote": "ID. 37774 Klinisk emnekurs om vanlige hormonelle problemstillinger aktuelle i allmennpraksis (ikke diabetes) 18-19. feb. 2027 Klinikk Kongsberg sykehus",
   "verifiedOn": "2026-11-30",
-  "lastVerified": "2026-11-30"
+  "lastVerified": "2026-11-30",
+  "listing": "course"
  },
  {
   "id": "masterclasses-in-dermatology-2027",
@@ -26949,34 +24585,6 @@ window.HOGGY_CONFERENCES = [
   "lastVerified": "2026-11-25"
  },
  {
-  "id": "vascular-anastomosis-techniques-course-glasgow-feb-2027-2027-02-18",
-  "name": "Vascular Anastomosis Techniques Course (Glasgow, Feb 2027)",
-  "organiser": "Royal College of Physicians and Surgeons of Glasgow",
-  "specialty": "Vascular Surgery",
-  "city": "Glasgow",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 55.86,
-  "lng": -4.25,
-  "start": "2027-02-18",
-  "end": "2027-02-18",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://rcpsg.ac.uk/education/vascular-anastomosis-techniques-course",
-  "blurb": "One-day RCPSG course at Royal College of Physicians and Surgeons of Glasgow.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://rcpsg.ac.uk/education/vascular-anastomosis-techniques-course?selected_date=2027-02-18",
-  "datesSourceUrl": "https://rcpsg.ac.uk/education/vascular-anastomosis-techniques-course?selected_date=2027-02-18",
-  "datesQuote": "18 February 2027 Royal College of Physicians and Surgeons of Glasgow",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
   "id": "xii-simposio-eas-2027-2027-02-18",
   "name": "XII Simposio EAS 2027",
   "organiser": "Sociedad Española de Reumatología",
@@ -27170,7 +24778,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://rcpsg.ac.uk/education/active-bystander-training-for-tackling-sexual-misconduct-in-healthcare",
   "datesQuote": "Education date 8 December 2026 27 January 2027 19 February 2027 9 March 2027 Royal College of Physicians and Surgeons of Glasgow",
   "verifiedOn": "2026-11-27",
-  "lastVerified": "2026-11-27"
+  "lastVerified": "2026-11-27",
+  "listing": "course"
  },
  {
   "dateStatus": "confirmed",
@@ -27424,7 +25033,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.rcsi.com/dublin/professional-cpd/cpdss/mental-health-emergencies/course-details",
   "datesQuote": "Course date 19 February 2027 Duration 7 hours Credits 7.5 Location RCSI Dublin",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "mer-neurology-psychiatry-for-primary-care-lake-buena-vista-2027-02-19",
@@ -27508,62 +25118,6 @@ window.HOGGY_CONFERENCES = [
   "sourceUrl": "https://www.pcronline.com/Courses/PCR-Tokyo-Valves",
   "datesSourceUrl": "https://www.pcronline.com/Courses/PCR-Tokyo-Valves",
   "datesQuote": "19-21 February 2027",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
-  "id": "rcog-robust-assisted-birth-simulation-training-sheffield-feb-2027",
-  "name": "RCOG ROBuST Assisted Birth Simulation Training (Sheffield, Feb 2027)",
-  "organiser": "Royal College of Obstetricians and Gynaecologists (RCOG)",
-  "specialty": "Obstetrics & Gynaecology",
-  "city": "Sheffield",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 53.3811,
-  "lng": -1.4701,
-  "start": "2027-02-19",
-  "end": "2027-02-19",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://rcog.eventsair.com/robust-sheffield-teaching-hospitals-nhs-foundation-trust-19-february-2027",
-  "blurb": "A one-day RCOG hands-on course in assisted vaginal birth, in Sheffield.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://rcog.eventsair.com/robust-sheffield-teaching-hospitals-nhs-foundation-trust-19-february-2027",
-  "datesSourceUrl": "https://rcog.eventsair.com/robust-sheffield-teaching-hospitals-nhs-foundation-trust-19-february-2027",
-  "datesQuote": "RCOG Assisted Birth Simulation Training (ROBuST) Friday 19 February 2027 Location | Sheffield",
-  "verifiedOn": "2026-11-25",
-  "lastVerified": "2026-11-25"
- },
- {
-  "id": "rcs-england-care-of-the-critically-ill-surgical-patient-ccrisp-provi-2027-02-19",
-  "name": "RCS England Care of the Critically Ill Surgical Patient CCrISP Provider Course (London, 19 Feb 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Surgery",
-  "city": "London",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 51.5252,
-  "lng": -0.1286,
-  "start": "2027-02-19",
-  "end": "2027-02-20",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/care-of-the-critically-ill-surgical-patient-ccrisp-provider-course-05e/",
-  "blurb": "RCS England Care of the Critically Ill Surgical Patient CCrISP Provider course session in London, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/care-of-the-critically-ill-surgical-patient-ccrisp-provider-course-05e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/care-of-the-critically-ill-surgical-patient-ccrisp-provider-course-05e/",
-  "datesQuote": "Fri 19 Feb 2027 - Sat 20 Feb 2027 View £859.00 View LONDON, United Kingdom",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26"
  },
@@ -28057,34 +25611,6 @@ window.HOGGY_CONFERENCES = [
   "lastVerified": "2026-11-26"
  },
  {
-  "id": "rcs-england-surgical-skills-for-students-and-health-professionals-ss-2027-02-20",
-  "name": "RCS England Surgical Skills for Students and Health Professionals (SSSHP) Course (Manchester, 20 Feb 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Surgery",
-  "city": "Manchester",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 53.48,
-  "lng": -2.24,
-  "start": "2027-02-20",
-  "end": "2027-02-20",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/surgical-skills-for-students-and-health-professionals/",
-  "blurb": "RCS England Surgical Skills for Students and Health Professionals (SSSHP) course session in Manchester, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/surgical-skills-for-students-and-health-professionals/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/surgical-skills-for-students-and-health-professionals/",
-  "datesQuote": "Sat 20 Feb 2027 View £255.00 View Manchester, United Kingdom",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
   "id": "uc-san-diego-hospital-medicine-2027-emerging-trends-in-inpatient",
   "name": "UC San Diego Hospital Medicine 2027: Emerging Trends in Inpatient Medical Care",
   "organiser": "UC San Diego Health",
@@ -28205,35 +25731,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.legeforeningen.no/kurs/2026/11/37931/",
   "datesQuote": "ID. 37931 Det akutt syke barnet: Pediatrisk akuttmedisin utenfor sykehus (PAMUS) 21. feb. 2027 RS Sjøredningsskolen AS RS Noatun",
   "verifiedOn": "2026-11-30",
-  "lastVerified": "2026-11-30"
- },
- {
-  "id": "rcs-england-advanced-trauma-life-support-atls-reverification-course-2027-02-21",
-  "name": "RCS England Advanced Trauma Life Support (ATLS) Reverification Course (Manchester, 21 Feb 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Emergency Medicine",
-  "city": "Manchester",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 53.48,
-  "lng": -2.24,
-  "start": "2027-02-21",
-  "end": "2027-02-21",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-reverification-course-11e/",
-  "blurb": "RCS England Advanced Trauma Life Support (ATLS) Reverification course session in Manchester, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-reverification-course-11e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-reverification-course-11e/",
-  "datesQuote": "Sun 21 Feb 2027 View £645.00 View Manchester, United Kingdom",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-30",
+  "listing": "course"
  },
  {
   "id": "uafp-cme-and-ski-2027",
@@ -28290,34 +25789,6 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "15th Annual Primary Care Winter Conference Sheraton Maui Resort & Spa Feb 22 - 26, 2027",
   "verifiedOn": "2026-11-25",
   "lastVerified": "2026-11-25"
- },
- {
-  "id": "basic-surgery-cadaver-skills-basics-glasgow-feb-2027-2027-02-22",
-  "name": "Basic Surgery Cadaver Skills (BaSICS) (Glasgow, Feb 2027)",
-  "organiser": "Royal College of Physicians and Surgeons of Glasgow",
-  "specialty": "Surgery",
-  "city": "Glasgow",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 55.86,
-  "lng": -4.25,
-  "start": "2027-02-22",
-  "end": "2027-02-23",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://rcpsg.ac.uk/education/basic-surgery-cadaver-skills",
-  "blurb": "Multi-day RCPSG course at Clinical Anatomy Skills Centre.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://rcpsg.ac.uk/education/basic-surgery-cadaver-skills?selected_date=2027-02-22",
-  "datesSourceUrl": "https://rcpsg.ac.uk/education/basic-surgery-cadaver-skills?selected_date=2027-02-22",
-  "datesQuote": "22–23 February 2027 Clinical Anatomy Skills Centre",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
  },
  {
   "id": "bdc-facharztseminar-gefa-chirurgie-2027-2027-02-22",
@@ -28401,7 +25872,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.legeforeningen.no/kurs/2026/11/37932/",
   "datesQuote": "ID. 37932 Det akutt syke barnet: Pediatrisk akuttmedisin utenfor sykehus (PAMUS) 22. feb. 2027 Clarion Hotel Bergen Airport",
   "verifiedOn": "2026-11-30",
-  "lastVerified": "2026-11-30"
+  "lastVerified": "2026-11-30",
+  "listing": "course"
  },
  {
   "id": "dgav-theatrum-anatomicum-et-chirurgicum-2027-2027-02-22",
@@ -28457,7 +25929,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://dgiin.de/events/kategorie/dgiin-kurse/",
   "datesQuote": "22. Februar 2027 - 26. Februar 2027 ICU Beginner Kurs 2027 Hamburg mehr lesen 17.",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "dgppn-kompaktkurs-facharzt-berlin-2027-02-22",
@@ -28485,7 +25958,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.dgppnakademie.de/kompaktkurs-facharzt/",
   "datesQuote": "Auf einen Blick 22. bis 26. Februar 2027 Präsenz-Veranstaltung Deutscher Bauernverband, Claire-Waldoff-Str. 7, 10117 Berlin",
   "verifiedOn": "2026-11-29",
-  "lastVerified": "2026-11-29"
+  "lastVerified": "2026-11-29",
+  "listing": "course"
  },
  {
   "dateStatus": "confirmed",
@@ -28570,7 +26044,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.ircad.fr/course/2027-colorectal-surgery-intensive-course/",
   "datesQuote": "Waiting list: February 22-26, 2027",
   "verifiedOn": "2026-11-30",
-  "lastVerified": "2026-11-30"
+  "lastVerified": "2026-11-30",
+  "listing": "course"
  },
  {
   "id": "mayo-psychiatry-clinical-updates-2027",
@@ -28710,7 +26185,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://services.rcsed.ac.uk/events-courses/course-details-cosmos-consultation-skills-that-matter-for-surgeons-module-b",
   "datesQuote": "23 Feb 2027 - Enquire now",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "emta-conference-2027-2027-02-23",
@@ -28767,34 +26243,6 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Date 23–25 February 2027",
   "verifiedOn": "2026-11-25",
   "lastVerified": "2026-11-25"
- },
- {
-  "id": "rcs-england-basic-surgical-skills-bss-course-london-23-feb-2027-2027-02-23",
-  "name": "RCS England Basic Surgical Skills (BSS) Course (London, 23 Feb 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Surgery",
-  "city": "London",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 51.5252,
-  "lng": -0.1286,
-  "start": "2027-02-23",
-  "end": "2027-02-24",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/basic-surgical-skills-bss-course-07e/",
-  "blurb": "RCS England Basic Surgical Skills (BSS) course session in London, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/basic-surgical-skills-bss-course-07e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/basic-surgical-skills-bss-course-07e/",
-  "datesQuote": "Tue 23 Feb 2027 - Wed 24 Feb 2027 View £849.00 View LONDON, United Kingdom",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
  },
  {
   "id": "rsm-vascular-lipid-and-metabolic-medicine-liver-gut-axis-role-in-2027",
@@ -29099,35 +26547,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://ubccpd.ca/learn/learning-activities/hands-ultrasound-education-house-amb-vancouver-family-practice-review",
   "datesQuote": "Time and date Feb. 24, 2027 at 8:00 am - Feb. 24, 2027 at 5:00 pm In-Person Workshop Vancouver Marriott Pinnacle Downtown Hotel (1128 W Hastings St, Vancouver, BC",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
-  "id": "impact-glasgow-feb-2027-2027-02-24",
-  "name": "IMPACT (Glasgow, Feb 2027)",
-  "organiser": "Royal College of Physicians and Surgeons of Glasgow",
-  "specialty": "General Medicine",
-  "city": "Glasgow",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 55.86,
-  "lng": -4.25,
-  "start": "2027-02-24",
-  "end": "2027-02-25",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://rcpsg.ac.uk/education/impact",
-  "blurb": "Multi-day RCPSG course at Royal College of Physicians and Surgeons Glasgow.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://rcpsg.ac.uk/education/impact?selected_date=2027-02-24",
-  "datesSourceUrl": "https://rcpsg.ac.uk/education/impact?selected_date=2027-02-24",
-  "datesQuote": "24–25 February 2027 16–17 March 2027 Royal College of Physicians and Surgeons Glasgow",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "mayo-wound-care-symposium-with-primer-on-vascular-disease-2027",
@@ -29183,7 +26604,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.rcgp.org.uk/events?page=13",
   "datesQuote": "Date 24 February 2027 Start time 09:00",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "rcpch-st-david-s-day-conference-2027-2027-02-24",
@@ -29476,34 +26898,6 @@ window.HOGGY_CONFERENCES = [
   "sourceUrl": "https://www.myast.org/meetings",
   "datesSourceUrl": "https://www.myast.org/meetings",
   "datesQuote": "The next meeting will be held February 25 – February 27, 2027 in Scottsdale, AZ.",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
-  "id": "basic-surgical-skills-dublin-feb-2027-2027-02-25",
-  "name": "Basic Surgical Skills (Dublin, Feb 2027)",
-  "organiser": "Royal College of Surgeons in Ireland",
-  "specialty": "Surgery",
-  "city": "Dublin",
-  "country": "Ireland",
-  "countryCode": "IE",
-  "region": "Europe",
-  "lat": 53.35,
-  "lng": -6.26,
-  "start": "2027-02-25",
-  "end": "2027-02-26",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcsi.com/online/find-a-course/cpd/b/a/basic-surgical-skills-02-dublin",
-  "blurb": "Two-day RCSI course in open, endoscopic and laparoscopic basic surgical skills in Dublin.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcsi.com/online/find-a-course/cpd/b/a/basic-surgical-skills-02-dublin",
-  "datesSourceUrl": "https://www.rcsi.com/online/find-a-course/cpd/b/a/basic-surgical-skills-02-dublin",
-  "datesQuote": "Next start date 25/26 February 2027",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26"
  },
@@ -29897,34 +27291,6 @@ window.HOGGY_CONFERENCES = [
   "lastVerified": "2026-11-25"
  },
  {
-  "id": "minor-surgery-skills-entry-level-includes-dops-newcastle-feb-2027-2027-02-25",
-  "name": "Minor Surgery Skills – Entry Level (includes DOPS) (Newcastle, Feb 2027)",
-  "organiser": "Royal College of General Practitioners",
-  "specialty": "General Practice",
-  "city": "Newcastle",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 54.98,
-  "lng": -1.62,
-  "start": "2027-02-25",
-  "end": "2027-02-26",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://engage.rcgp.org.uk/event/a2kWS000000VNOX",
-  "blurb": "Two-day RCGP minor surgery skills course for GPs in Newcastle.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcgp.org.uk/events?page=14",
-  "datesSourceUrl": "https://www.rcgp.org.uk/events?page=14",
-  "datesQuote": "Date 25 February 2027 Start time 09:00",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
   "id": "neurological-disease-and-anaesthesia-seminar-2027-2027-02-25",
   "name": "Neurological Disease and Anaesthesia Seminar 2027",
   "organiser": "Association of Anaesthetists",
@@ -30034,91 +27400,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.pcds.org.uk/events/pcds-events",
   "datesQuote": "Dermoscopy for Absolute Beginners Thursday, 25 February 2027 Stratford upon Avon",
   "verifiedOn": "2026-11-29",
-  "lastVerified": "2026-11-29"
- },
- {
-  "id": "rcophth-glaucoma-simulated-surgery-skills-course-2027",
-  "name": "RCOphth Glaucoma Simulated Surgery Skills Course 2027",
-  "organiser": "Royal College of Ophthalmologists (RCOphth)",
-  "specialty": "Ophthalmology",
-  "city": "London",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 51.5072,
-  "lng": -0.1276,
-  "start": "2027-02-25",
-  "end": "2027-02-25",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcophth.ac.uk/courses-and-events/glaucoma-simulated-surgery-skills-course/",
-  "blurb": "A one-day Royal College of Ophthalmologists simulated trabeculectomy skills course, in London.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcophth.ac.uk/courses-and-events/glaucoma-simulated-surgery-skills-course/",
-  "datesSourceUrl": "https://www.rcophth.ac.uk/courses-and-events/glaucoma-simulated-surgery-skills-course/",
-  "datesQuote": "25 February 2027 Course",
-  "verifiedOn": "2026-11-25",
-  "lastVerified": "2026-11-25"
- },
- {
-  "id": "rcs-england-basic-surgical-skills-bss-course-london-25-feb-2027-2027-02-25",
-  "name": "RCS England Basic Surgical Skills (BSS) Course (London, 25 Feb 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Surgery",
-  "city": "London",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 51.5252,
-  "lng": -0.1286,
-  "start": "2027-02-25",
-  "end": "2027-02-26",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/basic-surgical-skills-bss-course-07e/",
-  "blurb": "RCS England Basic Surgical Skills (BSS) course session in London, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/basic-surgical-skills-bss-course-07e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/basic-surgical-skills-bss-course-07e/",
-  "datesQuote": "Thu 25 Feb 2027 - Fri 26 Feb 2027 View £849.00 View LONDON, United Kingdom",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
-  "id": "rcs-england-care-of-the-critically-ill-surgical-patient-ccrisp-provi-2027-02-25",
-  "name": "RCS England Care of the Critically Ill Surgical Patient CCrISP Provider Course (Norwich, 25 Feb 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Surgery",
-  "city": "Norwich",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 52.6286,
-  "lng": 1.2928,
-  "start": "2027-02-25",
-  "end": "2027-02-26",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/care-of-the-critically-ill-surgical-patient-ccrisp-provider-course-05e/",
-  "blurb": "RCS England Care of the Critically Ill Surgical Patient CCrISP Provider course session in Norwich, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/care-of-the-critically-ill-surgical-patient-ccrisp-provider-course-05e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/care-of-the-critically-ill-surgical-patient-ccrisp-provider-course-05e/",
-  "datesQuote": "Thu 25 Feb 2027 - Fri 26 Feb 2027 View £700.00 View NORWICH, United Kingdom",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-29",
+  "listing": "course"
  },
  {
   "id": "reunion-del-grupo-de-trabajo-de-andrologia-y-cirugia-reconstructiva-urologica-ae",
@@ -31862,62 +29145,6 @@ window.HOGGY_CONFERENCES = [
   "lastVerified": "2026-11-26"
  },
  {
-  "id": "baets-thyroid-and-parathyroid-masterclass-2027-2027-03-01",
-  "name": "BAETS Thyroid and Parathyroid Masterclass 2027",
-  "organiser": "British Association of Endocrine and Thyroid Surgeons (BAETS) with RCSEd",
-  "specialty": "Surgery",
-  "city": "Birmingham",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 52.4862,
-  "lng": -1.8904,
-  "start": "2027-03-01",
-  "end": "2027-03-02",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://services.rcsed.ac.uk/events-courses/baets-thyroid-masterclass/",
-  "blurb": "Two-day case-based masterclass in thyroid and parathyroid surgery at the RCSEd Birmingham centre.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://services.rcsed.ac.uk/events-courses/baets-thyroid-masterclass",
-  "datesSourceUrl": "https://services.rcsed.ac.uk/events-courses/baets-thyroid-masterclass",
-  "datesQuote": "The BAETS Thyroid and Parathyroid Masterclass is now running as two consecutive days (1st and 2nd of March 2027).",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
-  "id": "basic-laparoscopic-skills-course-glasgow-mar-2027-2027-03-01",
-  "name": "Basic Laparoscopic Skills Course (Glasgow, Mar 2027)",
-  "organiser": "Royal College of Physicians and Surgeons of Glasgow",
-  "specialty": "Paediatric Surgery",
-  "city": "Glasgow",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 55.86,
-  "lng": -4.25,
-  "start": "2027-03-01",
-  "end": "2027-03-01",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://rcpsg.ac.uk/education/basic-laparoscopic-skills-course",
-  "blurb": "One-day RCPSG course at Royal College of Physicians and Surgeons of Glasgow.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://rcpsg.ac.uk/education/basic-laparoscopic-skills-course?selected_date=2027-03-01",
-  "datesSourceUrl": "https://rcpsg.ac.uk/education/basic-laparoscopic-skills-course?selected_date=2027-03-01",
-  "datesQuote": "1 March 2027 Royal College of Physicians and Surgeons of Glasgow",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
   "id": "bsg-gut-microbiota-for-health-conference-2027",
   "name": "BSG Gut Microbiota for Health Conference 2027",
   "organiser": "British Society of Gastroenterology (BSG)",
@@ -31970,34 +29197,6 @@ window.HOGGY_CONFERENCES = [
   "sourceUrl": "https://online3.northwestseminars.com/conference/view/critical-care-the-team-approach/V2FYcQ",
   "datesSourceUrl": "https://online3.northwestseminars.com/conference/view/critical-care-the-team-approach/V2FYcQ",
   "datesQuote": "Critical Care: The Team Approach New Orleans, Louisiana March 1 - 4, 2027",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
-  "id": "edinburgh-head-and-neck-course-module-i-edinburgh-mar-2027-2027-03-01",
-  "name": "Edinburgh Head and Neck Course: Module I (Edinburgh, Mar 2027)",
-  "organiser": "Royal College of Surgeons of Edinburgh (RCSEd)",
-  "specialty": "Otolaryngology (ENT)",
-  "city": "Edinburgh",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 55.95,
-  "lng": -3.19,
-  "start": "2027-03-01",
-  "end": "2027-03-02",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://services.rcsed.ac.uk/events-courses/the-edinburgh-head-and-neck-course-module-i-resectional-tactics-in-head-and-neck-surgery/",
-  "blurb": "Two-day RCSEd module on resection techniques in head and neck surgery.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://services.rcsed.ac.uk/events-courses/the-edinburgh-head-and-neck-course-module-i-resectional-tactics-in-head-and-neck-surgery",
-  "datesSourceUrl": "https://services.rcsed.ac.uk/events-courses/the-edinburgh-head-and-neck-course-module-i-resectional-tactics-in-head-and-neck-surgery",
-  "datesQuote": "1 Mar 2027 - Book online",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26"
  },
@@ -32111,7 +29310,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.rcsi.com/dublin/professional-cpd/cpdss/national-robotic-surgery-training-9/course-details",
   "datesQuote": "Course date 01 March 2027 Duration 7 hours Credits 7 Location RCSI Dublin",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "uarizona-pch-50th-annual-melvin-l-cohen-md-pediatric-update-conference-2027-2027",
@@ -32166,62 +29366,6 @@ window.HOGGY_CONFERENCES = [
   "sourceUrl": "https://www.cmeseminars.com/events/cmes-2027-mar-wk1/",
   "datesSourceUrl": "https://www.cmeseminars.com/events/cmes-2027-mar-wk1/",
   "datesQuote": "Pediatric Emergency Medicine Mon Mar 01, 2027 - Thu Mar 04, 2027 Key Largo, Florida",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
-  "id": "rcs-england-advanced-trauma-life-support-atls-provider-course-eastbo-2027-03-01",
-  "name": "RCS England Advanced Trauma Life Support (ATLS) Provider Course (Eastbourne, 1 Mar 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Emergency Medicine",
-  "city": "Eastbourne",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 50.7664,
-  "lng": 0.2861,
-  "start": "2027-03-01",
-  "end": "2027-03-02",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "blurb": "RCS England Advanced Trauma Life Support (ATLS) Provider course session in Eastbourne, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "datesQuote": "Mon 01 Mar 2027 - Tue 02 Mar 2027 View £800.00 View EASTBOURNE, United Kingdom",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
-  "id": "rcs-england-core-skills-in-laparoscopic-surgery-course-london-1-mar-2027-03-01",
-  "name": "RCS England Core Skills in Laparoscopic Surgery Course (London, 1 Mar 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Surgery",
-  "city": "London",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 51.5252,
-  "lng": -0.1286,
-  "start": "2027-03-01",
-  "end": "2027-03-02",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/core-skills-in-laparoscopic-surgery/",
-  "blurb": "RCS England Core Skills in Laparoscopic Surgery course session in London, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/core-skills-in-laparoscopic-surgery/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/core-skills-in-laparoscopic-surgery/",
-  "datesQuote": "Mon 01 Mar 2027 - Tue 02 Mar 2027 View £945.00 View LONDON, United Kingdom",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26"
  },
@@ -32326,34 +29470,6 @@ window.HOGGY_CONFERENCES = [
   "lastVerified": "2026-11-26"
  },
  {
-  "id": "baets-parathyroid-masterclass-2027-birmingham-2027-03-02",
-  "name": "BAETS Parathyroid Masterclass 2027 (Birmingham)",
-  "organiser": "Royal College of Surgeons of Edinburgh with BAETS",
-  "specialty": "Surgery",
-  "city": "Birmingham",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 52.4862,
-  "lng": -1.8904,
-  "start": "2027-03-02",
-  "end": "2027-03-02",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://services.rcsed.ac.uk/events-courses/baets-parathyroid-masterclass/",
-  "blurb": "One-day parathyroid surgery masterclass of the British Association of Endocrine and Thyroid Surgeons, booked through RCSEd.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://services.rcsed.ac.uk/events-courses/baets-parathyroid-masterclass/",
-  "datesSourceUrl": "https://services.rcsed.ac.uk/events-courses/baets-parathyroid-masterclass/",
-  "datesQuote": "Birmingham 2 Mar 2027 - Book online",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
   "id": "british-heart-rhythm-sessions-march-2027",
   "name": "British Heart Rhythm Sessions March 2027",
   "organiser": "British Heart Rhythm Society (BHRS)",
@@ -32435,35 +29551,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.ohacep.org/aws/OACEP/pt/sp/calendar",
   "datesQuote": "March 2 - 3, 2027 Basic Emergency Medicine Ultrasound Course Embassy Suites by Hilton Columbus",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
-  "id": "rcs-england-advanced-trauma-life-support-atls-provider-course-harrog-2027-03-02",
-  "name": "RCS England Advanced Trauma Life Support (ATLS) Provider Course (Harrogate, 2 Mar 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Emergency Medicine",
-  "city": "Harrogate",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 53.99,
-  "lng": -1.54,
-  "start": "2027-03-02",
-  "end": "2027-03-03",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "blurb": "RCS England Advanced Trauma Life Support (ATLS) Provider course session in Harrogate, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "datesQuote": "Tue 02 Mar 2027 - Wed 03 Mar 2027 View £950.00 View HARROGATE, United Kingdom",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "sahm-annual-meeting-2027",
@@ -32799,34 +29888,6 @@ window.HOGGY_CONFERENCES = [
   "verifiedOn": "2026-11-25"
  },
  {
-  "id": "edinburgh-head-and-neck-course-module-ii-edinburgh-mar-2027-2027-03-03",
-  "name": "Edinburgh Head and Neck Course: Module II (Edinburgh, Mar 2027)",
-  "organiser": "Royal College of Surgeons of Edinburgh (RCSEd)",
-  "specialty": "Otolaryngology (ENT)",
-  "city": "Edinburgh",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 55.95,
-  "lng": -3.19,
-  "start": "2027-03-03",
-  "end": "2027-03-05",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://services.rcsed.ac.uk/events-courses/the-edinburgh-head-and-neck-course-module-ii-head-and-neck-reconstruction/",
-  "blurb": "Three-day hands-on RCSEd module on head and neck reconstruction.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://services.rcsed.ac.uk/events-courses/the-edinburgh-head-and-neck-course-module-ii-head-and-neck-reconstruction",
-  "datesSourceUrl": "https://services.rcsed.ac.uk/events-courses/the-edinburgh-head-and-neck-course-module-ii-head-and-neck-reconstruction",
-  "datesQuote": "3 Mar 2027 - Book online",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
   "dateStatus": "confirmed",
   "sourceUrl": "https://www.myesr.org/congress/about-ecr/",
   "id": "ecr-congress",
@@ -32938,7 +29999,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.rcgp.org.uk/events?page=14",
   "datesQuote": "Date 03 March 2027 Start time 09:00",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "rcpsych-faculty-of-forensic-psychiatry-conference-2027-2027-03-03",
@@ -32965,62 +30027,6 @@ window.HOGGY_CONFERENCES = [
   "sourceUrl": "https://www.rcpsych.ac.uk/events/conferences/detail/2027/03/03/default-calendar/faculty-of-forensic-psychiatry-conference-2027",
   "datesSourceUrl": "https://www.rcpsych.ac.uk/events/conferences/detail/2027/03/03/default-calendar/faculty-of-forensic-psychiatry-conference-2027",
   "datesQuote": "Faculty of Forensic Psychiatry Conference 2027 back to events 03 Mar Day One 04 Mar Day Two 05 Mar Day Three (half day)",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
-  "id": "rcs-england-intermediate-skills-in-laparoscopic-surgery-course-londo-2027-03-03",
-  "name": "RCS England Intermediate Skills in Laparoscopic Surgery Course (London, 3 Mar 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Surgery",
-  "city": "London",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 51.5252,
-  "lng": -0.1286,
-  "start": "2027-03-03",
-  "end": "2027-03-04",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/intermediate-skills-in-laparoscopic-surgery/",
-  "blurb": "RCS England Intermediate Skills in Laparoscopic Surgery course session in London, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/intermediate-skills-in-laparoscopic-surgery/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/intermediate-skills-in-laparoscopic-surgery/",
-  "datesQuote": "Wed 03 Mar 2027 - Thu 04 Mar 2027 View £899.00 View LONDON, United Kingdom",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
-  "id": "rcs-england-surgical-skills-for-students-and-health-professionals-ss-2027-03-03",
-  "name": "RCS England Surgical Skills for Students and Health Professionals (SSSHP) Course (London, 3 Mar 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Surgery",
-  "city": "London",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 51.5252,
-  "lng": -0.1286,
-  "start": "2027-03-03",
-  "end": "2027-03-03",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/surgical-skills-for-students-and-health-professionals/",
-  "blurb": "RCS England Surgical Skills for Students and Health Professionals (SSSHP) course session in London, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/surgical-skills-for-students-and-health-professionals/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/surgical-skills-for-students-and-health-professionals/",
-  "datesQuote": "Wed 03 Mar 2027 View £299.00 View LONDON, United Kingdom",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26"
  },
@@ -33195,7 +30201,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.legeforeningen.no/kurs/2026/9/37760/",
   "datesQuote": "ID. 37760 Akutt og kroniske syke barn. Vinterfestukekurs 2027 4-6. mar. 2027 Scandic Narvik Hotel",
   "verifiedOn": "2026-11-30",
-  "lastVerified": "2026-11-30"
+  "lastVerified": "2026-11-30",
+  "listing": "course"
  },
  {
   "dateStatus": "confirmed",
@@ -33253,34 +30260,6 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "2027 Midyear Educational Conference , Mar. 4-6, 2027, Omni Hotel Oklahoma City",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26"
- },
- {
-  "id": "basic-surgical-skills-course-glasgow-4-mar-2027-2027-03-04",
-  "name": "Basic Surgical Skills Course (Glasgow, 4 Mar 2027)",
-  "organiser": "Royal College of Physicians and Surgeons of Glasgow",
-  "specialty": "Surgery",
-  "city": "Glasgow",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 55.86,
-  "lng": -4.25,
-  "start": "2027-03-04",
-  "end": "2027-03-05",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://rcpsg.ac.uk/education/basic-surgical-skills-course?selected_date=2027-03-04",
-  "blurb": "RCPSG Basic Surgical Skills Course session at the College in Glasgow.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://rcpsg.ac.uk/education/basic-surgical-skills-course",
-  "datesSourceUrl": "https://rcpsg.ac.uk/education/basic-surgical-skills-course",
-  "datesQuote": "Education date 28–29 January 2027 4–5 March 2027 Royal College of Physicians and Surgeons of Glasgow",
-  "verifiedOn": "2026-11-27",
-  "lastVerified": "2026-11-27"
  },
  {
   "id": "chop-john-m-templeton-jr-md-trauma-symposium-2027",
@@ -33421,7 +30400,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.rcsi.com/dublin/professional-cpd/cpdss/intermediate-endoscopy-and-polypectomy-workshop/course-details",
   "datesQuote": "Course date 04 March 2027 Duration 7 hours Credits 7.5 Location RCSI Dublin",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "jefferson-26th-annual-cerebrovascular-update-2027",
@@ -33505,7 +30485,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.rcgp.org.uk/events?page=14",
   "datesQuote": "Date 04 March 2027 Start time 09:00",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "mer-neurology-psychiatry-for-primary-care-nassau-2027-03-04",
@@ -33536,62 +30517,6 @@ window.HOGGY_CONFERENCES = [
   "lastVerified": "2026-11-25"
  },
  {
-  "id": "rcs-england-atls-reverification-hull-2027-03-04",
-  "name": "RCS England Advanced Trauma Life Support (ATLS) Reverification Course (Hull, 4 Mar 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Emergency Medicine",
-  "city": "Hull",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 53.7444,
-  "lng": -0.3325,
-  "start": "2027-03-04",
-  "end": "2027-03-04",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-reverification-course-11e/",
-  "blurb": "RCS England Advanced Trauma Life Support (ATLS) Reverification course session in Hull, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-reverification-course-11e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-reverification-course-11e/",
-  "datesQuote": "Thu 04 Mar 2027 View £375.00 View Hull",
-  "verifiedOn": "2026-11-29",
-  "lastVerified": "2026-11-29"
- },
- {
-  "id": "rcs-england-basic-surgical-skills-bss-course-plymouth-4-mar-2027-2027-03-04",
-  "name": "RCS England Basic Surgical Skills (BSS) Course (Plymouth, 4 Mar 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Surgery",
-  "city": "Plymouth",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 50.3714,
-  "lng": -4.1422,
-  "start": "2027-03-04",
-  "end": "2027-03-05",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/basic-surgical-skills-bss-course-07e/",
-  "blurb": "RCS England Basic Surgical Skills (BSS) course session in Plymouth, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/basic-surgical-skills-bss-course-07e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/basic-surgical-skills-bss-course-07e/",
-  "datesQuote": "Thu 04 Mar 2027 - Fri 05 Mar 2027 View £650.00 View Plymouth, United Kingdom",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
   "id": "rcs-england-training-the-trainers-developing-ccrisp-instructors-lond-2027-03-04",
   "name": "RCS England Training the Trainers - Developing CCrISP Instructors (London, 4 Mar 2027)",
   "organiser": "Royal College of Surgeons of England",
@@ -33617,7 +30542,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/training-the-trainers-ccrisp/",
   "datesQuote": "Thu 04 Mar 2027 - Fri 05 Mar 2027 View £750.00 View LONDON, United Kingdom",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "rsm-digital-health-ai-in-diagnostic-imaging-pathology-and-image-2027",
@@ -34185,7 +31111,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.ircad.fr/course/2027-wrist-arthroscopy-courses/",
   "datesQuote": "Waiting list: March 5-6, 2027",
   "verifiedOn": "2026-11-30",
-  "lastVerified": "2026-11-30"
+  "lastVerified": "2026-11-30",
+  "listing": "course"
  },
  {
   "id": "mayo-headache-symposium-2027",
@@ -34270,34 +31197,6 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Date & Location Friday, March 5, 2027, 7:30 AM - Saturday, March 6, 2027, 3:00 PM, Hyatt Hotel, Charleston, SC",
   "verifiedOn": "2026-11-25",
   "lastVerified": "2026-11-25"
- },
- {
-  "id": "non-technical-skills-for-surgeons-notss-london-mar-2027-2027-03-05",
-  "name": "Non-Technical Skills for Surgeons (NOTSS) (London, Mar 2027)",
-  "organiser": "Royal College of Surgeons of Edinburgh",
-  "specialty": "Surgery",
-  "city": "London",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 51.5252,
-  "lng": -0.1286,
-  "start": "2027-03-05",
-  "end": "2027-03-05",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://services.rcsed.ac.uk/events-courses/course-details-non-technical-skills-for-surgeons-notss/",
-  "blurb": "One-day RCSEd course on non-technical skills in the operating theatre, held in London.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://services.rcsed.ac.uk/events-courses/course-details-non-technical-skills-for-surgeons-notss/",
-  "datesSourceUrl": "https://services.rcsed.ac.uk/events-courses/course-details-non-technical-skills-for-surgeons-notss/",
-  "datesQuote": "London 5 Mar 2027 - Book online",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
  },
  {
   "id": "primary-care-update-family-medicine-and-addiction-medicine-clearwater-beach-mar",
@@ -34805,7 +31704,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.rcsi.com/dublin/professional-cpd/cpdss/emergency-abdominal-surgery/course-details",
   "datesQuote": "Course date 06 March 2027 Duration 8 hours Credits 6 Location RCSI Dublin",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "mer-internal-medicine-for-primary-care-gastr-ko-olina-2027-03-06",
@@ -34889,7 +31789,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.legeforeningen.no/kurs/2026/11/37922/",
   "datesQuote": "ID. 37922 Obligatorisk kurs i akuttmedisin. Oppdalsuka 2027 6-7. mar. 2027 Quality Hotel Skifer, Oppdal",
   "verifiedOn": "2026-11-30",
-  "lastVerified": "2026-11-30"
+  "lastVerified": "2026-11-30",
+  "listing": "course"
  },
  {
   "id": "piedmont-heart-institute-augusta-cv-symposium-2027",
@@ -35137,7 +32038,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.legeforeningen.no/kurs/2026/11/37920/",
   "datesQuote": "ID. 37920 Klinisk emnekurs i pediatri. Oppdalsuka 2027 7-10. mar. 2027 Quality Hotel Skifer, Oppdal",
   "verifiedOn": "2026-11-30",
-  "lastVerified": "2026-11-30"
+  "lastVerified": "2026-11-30",
+  "listing": "course"
  },
  {
   "id": "wilderness-medical-society-winter-conference-2027",
@@ -35221,7 +32123,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.legeforeningen.no/kurs/2026/10/37865/",
   "datesQuote": "ID. 37865 Akuttmedisin for legevaktpersonell 8-9. mar. 2027 Garder Kurs og konferansesenter",
   "verifiedOn": "2026-11-30",
-  "lastVerified": "2026-11-30"
+  "lastVerified": "2026-11-30",
+  "listing": "course"
  },
  {
   "id": "akuttmedisinsk-ultralyd-pocus-oppdalsuka-2027-oppdal-8-mar-2027-2027-03-08",
@@ -35249,7 +32152,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.legeforeningen.no/kurs/2026/11/37921/",
   "datesQuote": "ID. 37921 Akuttmedisinsk ultralyd (POCUS). Oppdalsuka 2027 8. mar. 2027 Quality Hotel Skifer, Oppdal",
   "verifiedOn": "2026-11-30",
-  "lastVerified": "2026-11-30"
+  "lastVerified": "2026-11-30",
+  "listing": "course"
  },
  {
   "id": "allergologi-grunnkurs-del-i-bergen-8-mar-2027-2027-03-08",
@@ -35277,7 +32181,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.legeforeningen.no/kurs/2026/3/37475/",
   "datesQuote": "ID. 37475 Allergologi grunnkurs del I 8-12. mar. 2027 Thon Hotel Rosenkrantz",
   "verifiedOn": "2026-11-30",
-  "lastVerified": "2026-11-30"
+  "lastVerified": "2026-11-30",
+  "listing": "course"
  },
  {
   "id": "basic-skills-in-paediatric-surgery-edinburgh-mar-2027-2027-03-08",
@@ -35305,7 +32210,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://services.rcsed.ac.uk/events-courses/basic-skills-in-paediatric-surgery/",
   "datesQuote": "Edinburgh 8 Mar 2027 FULL",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "dsko-h-kursus-straleterapi-del-iii-aarhus-mar-2027",
@@ -35333,7 +32239,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://onkologi.dk/begivenhed/h-kursus-straaleterapi-del-iii/",
   "datesQuote": "Kurset afholdes i Aarhus den 8.-12. marts 2027",
   "verifiedOn": "2026-11-29",
-  "lastVerified": "2026-11-29"
+  "lastVerified": "2026-11-29",
+  "listing": "course"
  },
  {
   "id": "mer-internal-medicine-for-primary-care-neuro-seville-2027-03-08",
@@ -35388,34 +32295,6 @@ window.HOGGY_CONFERENCES = [
   "sourceUrl": "https://www.cmeseminars.com/events/cmes-2027-mar-wk2/",
   "datesSourceUrl": "https://www.cmeseminars.com/events/cmes-2027-mar-wk2/",
   "datesQuote": "Primary Care: Infectious Disease Topics Mon Mar 08, 2027 - Fri Mar 12, 2027 St. Pete Beach, Florida",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
-  "id": "rcs-england-advanced-trauma-life-support-atls-provider-course-london-2027-03-08",
-  "name": "RCS England Advanced Trauma Life Support (ATLS) Provider Course (London, 8 Mar 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Emergency Medicine",
-  "city": "London",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 51.5252,
-  "lng": -0.1286,
-  "start": "2027-03-08",
-  "end": "2027-03-09",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "blurb": "RCS England Advanced Trauma Life Support (ATLS) Provider course session in London, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "datesQuote": "Mon 08 Mar 2027 - Tue 09 Mar 2027 View £999.00 View LONDON, United Kingdom",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26"
  },
@@ -35529,7 +32408,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://rcpsg.ac.uk/education/active-bystander-training-for-tackling-sexual-misconduct-in-healthcare",
   "datesQuote": "Education date 8 December 2026 27 January 2027 19 February 2027 9 March 2027 Royal College of Physicians and Surgeons of Glasgow",
   "verifiedOn": "2026-11-27",
-  "lastVerified": "2026-11-27"
+  "lastVerified": "2026-11-27",
+  "listing": "course"
  },
  {
   "id": "bapm-neonatal-neurology-neonate-2027-bristol-2027-03-09",
@@ -35585,7 +32465,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://onkologi.dk/begivenhed/i-kursus-straaleterapi-2/",
   "datesQuote": "Kurset afholdes i Aarhus den 9.-10. marts 2027",
   "verifiedOn": "2026-11-29",
-  "lastVerified": "2026-11-29"
+  "lastVerified": "2026-11-29",
+  "listing": "course"
  },
  {
   "id": "grunnkurs-a-eu-kurs-1-allmennmedisin-oppdalsuka-2027-oppdal-9-mar-202-2027-03-09",
@@ -35613,7 +32494,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.legeforeningen.no/kurs/2026/11/37924/",
   "datesQuote": "ID. 37924 Grunnkurs A - EU-kurs 1 Allmennmedisin. Oppdalsuka 2027 9-12. mar. 2027 Quality Hotel Skifer, Oppdal",
   "verifiedOn": "2026-11-30",
-  "lastVerified": "2026-11-30"
+  "lastVerified": "2026-11-30",
+  "listing": "course"
  },
  {
   "id": "laparoscopy-certificate-dublin-mar-2027-2027-03-09",
@@ -35641,7 +32523,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.rcsi.com/dublin/professional-cpd/cpdss/laparoscopy-2/course-details",
   "datesQuote": "Course date 09 March 2027 Duration 2 days Credits 15 Location RCSI Dublin",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "ohio-acep-certifying-exam-preparation-course-mar-2027",
@@ -35669,7 +32552,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.ohacep.org/aws/OACEP/pt/sp/calendar",
   "datesQuote": "March 9, 2027 Certifying Exam Preparation Course Ohio University - Dublin Integrated Education Center",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "rcpsych-cbt-in-practice-a-primer-for-clinicians-mar-2027-2027-03-09",
@@ -36008,7 +32892,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://services.rcsed.ac.uk/events-courses/advanced-trauma-life-support-atls",
   "datesQuote": "10 Mar 2027 FULL",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "dateStatus": "estimated",
@@ -36060,7 +32945,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.bdi.de/fortbildung/seite-2/",
   "datesQuote": "10.03.2027 - 13.03.2027 Nürnberg Bayern Praktische Kurse Sonografie Grundkurs interdisziplinär (entspr. der DEGUM Qualitätsrichtlinien) Präsenzveranstaltung",
   "verifiedOn": "2026-11-29",
-  "lastVerified": "2026-11-29"
+  "lastVerified": "2026-11-29",
+  "listing": "course"
  },
  {
   "id": "beaumont-corewell-health-2027-behavioral-health-symposium",
@@ -36395,62 +33281,6 @@ window.HOGGY_CONFERENCES = [
   "lastVerified": "2026-11-30"
  },
  {
-  "id": "rcs-england-advanced-trauma-life-support-atls-provider-course-london-2027-03-10",
-  "name": "RCS England Advanced Trauma Life Support (ATLS) Provider Course (London, 10 Mar 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Emergency Medicine",
-  "city": "London",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 51.5252,
-  "lng": -0.1286,
-  "start": "2027-03-10",
-  "end": "2027-03-11",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "blurb": "RCS England Advanced Trauma Life Support (ATLS) Provider course session in London, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "datesQuote": "Wed 10 Mar 2027 - Thu 11 Mar 2027 View £999.00 View LONDON, United Kingdom",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
-  "id": "rcs-england-care-of-the-critically-ill-surgical-patient-ccrisp-provi-2027-03-10",
-  "name": "RCS England Care of the Critically Ill Surgical Patient CCrISP Provider Course (Liverpool, 10 Mar 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Surgery",
-  "city": "Liverpool",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 53.41,
-  "lng": -2.99,
-  "start": "2027-03-10",
-  "end": "2027-03-11",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/care-of-the-critically-ill-surgical-patient-ccrisp-provider-course-05e/",
-  "blurb": "RCS England Care of the Critically Ill Surgical Patient CCrISP Provider course session in Liverpool, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/care-of-the-critically-ill-surgical-patient-ccrisp-provider-course-05e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/care-of-the-critically-ill-surgical-patient-ccrisp-provider-course-05e/",
-  "datesQuote": "Wed 10 Mar 2027 - Thu 11 Mar 2027 View £795.00 View LIVERPOOL, United Kingdom",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
   "id": "rsm-pain-medicine-pain-perception-and-proof-chronic-pain-and-expert-2027",
   "name": "RSM Pain Medicine: Pain, perception and proof: chronic pain and expert evidence in court",
   "organiser": "Royal Society of Medicine",
@@ -36702,7 +33532,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.rcsi.com/dublin/professional-cpd/cpdss/basic-level-1-emergency-ultrasound-4/course-details",
   "datesQuote": "Course date 11 March 2027 Duration 7 hours Credits 7.5 Location RCSI Dublin",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "bsh-new-consultant-s-day-2027-2027-03-11",
@@ -36928,7 +33759,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.legeforeningen.no/kurs/2026/11/37942/",
   "datesQuote": "ID. 37942 Lungekurs for allmennleger 11-12. mar. 2027 Britannia Hotel",
   "verifiedOn": "2026-11-30",
-  "lastVerified": "2026-11-30"
+  "lastVerified": "2026-11-30",
+  "listing": "course"
  },
  {
   "id": "mayo-23rd-annual-women-s-health-update-2027",
@@ -37041,34 +33873,6 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "ID. 37835 Palliativ medisin for leger 11-13. mar. 2027 Scandic Victoria Lillehammer",
   "verifiedOn": "2026-11-30",
   "lastVerified": "2026-11-30"
- },
- {
-  "id": "procedural-skills-for-medical-trainees-glasgow-mar-2027-2027-03-11",
-  "name": "Procedural Skills for Medical Trainees (Glasgow, Mar 2027)",
-  "organiser": "Royal College of Physicians and Surgeons of Glasgow",
-  "specialty": "General Medicine",
-  "city": "Glasgow",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 55.86,
-  "lng": -4.25,
-  "start": "2027-03-11",
-  "end": "2027-03-11",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://rcpsg.ac.uk/education/procedural-skills-for-medical-trainees",
-  "blurb": "One-day RCPSG course at Royal College of Physicians and Surgeons of Glasgow.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://rcpsg.ac.uk/education/procedural-skills-for-medical-trainees?selected_date=2027-03-11",
-  "datesSourceUrl": "https://rcpsg.ac.uk/education/procedural-skills-for-medical-trainees?selected_date=2027-03-11",
-  "datesQuote": "11 March 2027 Royal College of Physicians and Surgeons of Glasgow",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
  },
  {
   "id": "rcpsg-frailty-conference-2027-2027-03-11",
@@ -37512,7 +34316,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.ae-gmbh.com/ae-veranstaltungen",
   "datesQuote": "12.03.2027 - 13.03.2027 München AE/DKG-Masterkurs Knieendoprothetik – Modul 3 für das Zertifikat Kniechirurg der DKG",
   "verifiedOn": "2026-11-27",
-  "lastVerified": "2026-11-27"
+  "lastVerified": "2026-11-27",
+  "listing": "course"
  },
  {
   "id": "allergy-asthma-and-immunology-society-of-south-carolina-2027-annual-meeting",
@@ -37987,34 +34792,6 @@ window.HOGGY_CONFERENCES = [
   "sourceUrl": "https://rcpsg.ac.uk/education/respiratory-conference?selected_date=2027-03-12",
   "datesSourceUrl": "https://rcpsg.ac.uk/education/respiratory-conference?selected_date=2027-03-12",
   "datesQuote": "12 March 2027 Royal College of Physicians and Surgeons of Glasgow",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
-  "id": "rcs-england-advanced-trauma-life-support-atls-provider-course-london-2027-03-12",
-  "name": "RCS England Advanced Trauma Life Support (ATLS) Provider Course (London, 12 Mar 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Emergency Medicine",
-  "city": "London",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 51.5252,
-  "lng": -0.1286,
-  "start": "2027-03-12",
-  "end": "2027-03-13",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "blurb": "RCS England Advanced Trauma Life Support (ATLS) Provider course session in London, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "datesQuote": "Fri 12 Mar 2027 - Sat 13 Mar 2027 View £999.00 View LONDON, United Kingdom",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26"
  },
@@ -38518,7 +35295,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.caep.ca/cpd-courses/aime-awake",
   "datesQuote": "AIME Awake Halifax, NS March 13, 2027",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "cooper-4th-annual-digestive-diseases-update-2027",
@@ -38602,7 +35380,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.britishburnassociation.org/calendar/",
   "datesQuote": "Emergency Management of Severe Burns (EMSB) Course 13 March 2027 at Pinderfields Hospital",
   "verifiedOn": "2026-11-29",
-  "lastVerified": "2026-11-29"
+  "lastVerified": "2026-11-29",
+  "listing": "course"
  },
  {
   "dateStatus": "confirmed",
@@ -38771,35 +35550,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
   "datesQuote": "Sat 13 Mar 2027 - Sun 14 Mar 2027 View £865.00 View MERTHYR TYDFIL, United Kingdom",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
-  "id": "rcs-england-advanced-trauma-life-support-atls-reverification-course-2027-03-13",
-  "name": "RCS England Advanced Trauma Life Support (ATLS) Reverification Course (Manchester, 13 Mar 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Emergency Medicine",
-  "city": "Manchester",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 53.48,
-  "lng": -2.24,
-  "start": "2027-03-13",
-  "end": "2027-03-13",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-reverification-course-11e/",
-  "blurb": "RCS England Advanced Trauma Life Support (ATLS) Reverification course session in Manchester, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-reverification-course-11e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-reverification-course-11e/",
-  "datesQuote": "Sat 13 Mar 2027 View £645.00 View Manchester, United Kingdom",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "spanza-update-meeting-2027",
@@ -39024,7 +35776,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.caep.ca/cpd-courses/aime-clinical-cadaver",
   "datesQuote": "AIME Clinical Cadaver Halifax, NS March 14, 2027",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "grunnkurs-c-allmennlegen-og-helsefremmende-arbeid-oppdalsuka-2027-opp-2027-03-14",
@@ -39052,7 +35805,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.legeforeningen.no/kurs/2026/11/37925/",
   "datesQuote": "ID. 37925 Grunnkurs C - Allmennlegen og helsefremmende arbeid. Oppdalsuka 2027 14-17. mar. 2027 Quality Hotel Skifer, Oppdal",
   "verifiedOn": "2026-11-30",
-  "lastVerified": "2026-11-30"
+  "lastVerified": "2026-11-30",
+  "listing": "course"
  },
  {
   "id": "hjerter-i-allmennpraksis-utfordringer-og-muligheter-oppdalsuka-2027-o-2027-03-14",
@@ -39081,34 +35835,6 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "ID. 37916 Hjerter i allmennpraksis - utfordringer og muligheter. Oppdalsuka 2027 14-17. mar. 2027 Quality Hotel Skifer, Oppdal",
   "verifiedOn": "2026-11-30",
   "lastVerified": "2026-11-30"
- },
- {
-  "id": "rcs-england-advanced-trauma-life-support-atls-reverification-course-2027-03-14",
-  "name": "RCS England Advanced Trauma Life Support (ATLS) Reverification Course (Manchester, 14 Mar 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Emergency Medicine",
-  "city": "Manchester",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 53.48,
-  "lng": -2.24,
-  "start": "2027-03-14",
-  "end": "2027-03-14",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-reverification-course-11e/",
-  "blurb": "RCS England Advanced Trauma Life Support (ATLS) Reverification course session in Manchester, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-reverification-course-11e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-reverification-course-11e/",
-  "datesQuote": "Sun 14 Mar 2027 View £645.00 View Manchester, United Kingdom",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
  },
  {
   "dateStatus": "confirmed",
@@ -39277,7 +36003,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.legeforeningen.no/kurs/2026/5/37580/",
   "datesQuote": "ID. 37580 Akuttmedisin for legevaktspersonell 15-16. mar. 2027 Quality Airport Hotel Værnes",
   "verifiedOn": "2026-11-30",
-  "lastVerified": "2026-11-30"
+  "lastVerified": "2026-11-30",
+  "listing": "course"
  },
  {
   "dateStatus": "estimated",
@@ -39385,7 +36112,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://akademie.divi.de/divi-veranstaltungen/3514-beginner-kurs-intensivmedizin-6",
   "datesQuote": "Dates 15. März 2027 - 19. März 2027 Veranstaltungsort DIVI Akademie, Schumannstraße 2, 10117 Berlin",
   "verifiedOn": "2026-11-30",
-  "lastVerified": "2026-11-30"
+  "lastVerified": "2026-11-30",
+  "listing": "course"
  },
  {
   "id": "fresh-tracks-in-anesthesia-breckenridge-mar-2027-2027",
@@ -39441,7 +36169,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.ircad.fr/course/2027-basic-gastrointestinal-endoscopy-course/",
   "datesQuote": "Available: March 15-17, 2027",
   "verifiedOn": "2026-11-30",
-  "lastVerified": "2026-11-30"
+  "lastVerified": "2026-11-30",
+  "listing": "course"
  },
  {
   "id": "kirurgi-i-allmennpraksis-bod-15-mar-2027-2027-03-15",
@@ -39470,62 +36199,6 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "ID. 37796 Kirurgi i allmennpraksis 15-16. mar. 2027 Quality Hotell Ramsalt Bodø",
   "verifiedOn": "2026-11-30",
   "lastVerified": "2026-11-30"
- },
- {
-  "id": "rcs-england-advanced-trauma-life-support-atls-provider-course-thornton-heath-15",
-  "name": "RCS England Advanced Trauma Life Support (ATLS) Provider Course (Thornton Heath, 15 Mar 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Emergency Medicine",
-  "city": "Thornton Heath",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 51.4002,
-  "lng": -0.1086,
-  "start": "2027-03-15",
-  "end": "2027-03-16",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "blurb": "Two-day ATLS provider course (11th edition) booked through the Royal College of Surgeons of England, at Thornton Heath.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "datesQuote": "Mon 15 Mar 2027 - Tue 16 Mar 2027 View £950.00 View THORNTON HEATH, United Kingdom",
-  "verifiedOn": "2026-11-29",
-  "lastVerified": "2026-11-29"
- },
- {
-  "id": "rcs-england-care-of-the-critically-ill-surgical-patient-ccrisp-provi-2027-03-15",
-  "name": "RCS England Care of the Critically Ill Surgical Patient CCrISP Provider Course (London, 15 Mar 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Surgery",
-  "city": "London",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 51.5252,
-  "lng": -0.1286,
-  "start": "2027-03-15",
-  "end": "2027-03-16",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/care-of-the-critically-ill-surgical-patient-ccrisp-provider-course-05e/",
-  "blurb": "RCS England Care of the Critically Ill Surgical Patient CCrISP Provider course session in London, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/care-of-the-critically-ill-surgical-patient-ccrisp-provider-course-05e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/care-of-the-critically-ill-surgical-patient-ccrisp-provider-course-05e/",
-  "datesQuote": "Mon 15 Mar 2027 - Tue 16 Mar 2027 View £859.00 View LONDON, United Kingdom",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
  },
  {
   "id": "roux-congress-2027-2027-03-15",
@@ -39776,7 +36449,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.dwg.org/veranstaltung/basiskurs-der-akademie-der-dwg-ggmbh-praxis-modul-3/",
   "datesQuote": "Ort: Hamburg Zeitraum: 16.–17.03.2027",
   "verifiedOn": "2026-11-27",
-  "lastVerified": "2026-11-27"
+  "lastVerified": "2026-11-27",
+  "listing": "course"
  },
  {
   "dateStatus": "confirmed",
@@ -39808,34 +36482,6 @@ window.HOGGY_CONFERENCES = [
   "provenance": "organiser-page"
  },
  {
-  "id": "impact-glasgow-mar-2027-2027-03-16",
-  "name": "IMPACT (Glasgow, Mar 2027)",
-  "organiser": "Royal College of Physicians and Surgeons of Glasgow",
-  "specialty": "General Medicine",
-  "city": "Glasgow",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 55.86,
-  "lng": -4.25,
-  "start": "2027-03-16",
-  "end": "2027-03-17",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://rcpsg.ac.uk/education/impact",
-  "blurb": "Multi-day RCPSG course at Royal College of Physicians and Surgeons Glasgow.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://rcpsg.ac.uk/education/impact?selected_date=2027-03-16",
-  "datesSourceUrl": "https://rcpsg.ac.uk/education/impact?selected_date=2027-03-16",
-  "datesQuote": "16–17 March 2027 Royal College of Physicians and Surgeons Glasgow",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
   "id": "milj-rettet-helsevern-smittevern-beredskap-og-planarbeid-obligatorisk-2027-03-16",
   "name": "Miljørettet helsevern, smittevern, beredskap og planarbeid. Obligatorisk kurs B i utdanningsprogrammet for spesialiteten samfunnsmedisin (Oslo, 16 Mar 2027)",
   "organiser": "Norsk samfunnsmedisinsk forening",
@@ -39861,7 +36507,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.legeforeningen.no/kurs/2026/10/37857/",
   "datesQuote": "ID. 37857 Miljørettet helsevern, smittevern, beredskap og planarbeid. Obligatorisk kurs B i utdanningsprogrammet for spesialiteten samfunnsmedisin 16-18. mar. 2027 Legenes hus, Oslo",
   "verifiedOn": "2026-11-30",
-  "lastVerified": "2026-11-30"
+  "lastVerified": "2026-11-30",
+  "listing": "course"
  },
  {
   "id": "rfa-kurs-kapillarmikroskopie-zurich-mar-2027",
@@ -39889,7 +36536,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.dgrh.de/finden/veranstaltungen/",
   "datesQuote": "16.03.2027 Zürich Eine Veranstaltung der Rheumatologischen Fortbildungsakademie GmbH",
   "verifiedOn": "2026-11-29",
-  "lastVerified": "2026-11-29"
+  "lastVerified": "2026-11-29",
+  "listing": "course"
  },
  {
   "id": "topics-in-anesthesia-tucson-mar-2027-2027",
@@ -40177,34 +36825,6 @@ window.HOGGY_CONFERENCES = [
   "lastVerified": "2026-11-25"
  },
  {
-  "id": "advanced-surgery-cadaver-skills-asics-glasgow-mar-2027-2027-03-17",
-  "name": "Advanced Surgery Cadaver Skills (ASiCS) (Glasgow, Mar 2027)",
-  "organiser": "Royal College of Physicians and Surgeons of Glasgow",
-  "specialty": "Surgery",
-  "city": "Glasgow",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 55.86,
-  "lng": -4.25,
-  "start": "2027-03-17",
-  "end": "2027-03-18",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://rcpsg.ac.uk/education/advanced-surgery-cadaver-skills",
-  "blurb": "Multi-day RCPSG course at Clinical Anatomy Skills Centre (CASC) Glasgow University.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://rcpsg.ac.uk/education/advanced-surgery-cadaver-skills?selected_date=2027-03-17",
-  "datesSourceUrl": "https://rcpsg.ac.uk/education/advanced-surgery-cadaver-skills?selected_date=2027-03-17",
-  "datesQuote": "17–18 March 2027 Clinical Anatomy Skills Centre (CASC) Glasgow University",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
   "dateStatus": "estimated",
   "sourceUrl": "https://anzba.org.au",
   "id": "anzba-asm-2027",
@@ -40227,34 +36847,6 @@ window.HOGGY_CONFERENCES = [
   "url": "https://anzba.org.au",
   "blurb": "The annual scientific meeting on burn care, usually hosted in Sydney though the host city rotates. Dates expected; not yet announced.",
   "datesConfirmed": false
- },
- {
-  "id": "basic-surgical-skills-edinburgh-mar-2027-2027-03-17",
-  "name": "Basic Surgical Skills (Edinburgh, Mar 2027)",
-  "organiser": "Royal College of Surgeons of Edinburgh (RCSEd)",
-  "specialty": "Surgery",
-  "city": "Edinburgh",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 55.95,
-  "lng": -3.19,
-  "start": "2027-03-17",
-  "end": "2027-03-18",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://services.rcsed.ac.uk/events-courses/course-details-basic-surgical-skills/",
-  "blurb": "Two-day RCSEd course in core surgical techniques for FY1 doctors and above.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://services.rcsed.ac.uk/events-courses/course-details-basic-surgical-skills",
-  "datesSourceUrl": "https://services.rcsed.ac.uk/events-courses/course-details-basic-surgical-skills",
-  "datesQuote": "17 Mar 2027 - Book online",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
  },
  {
   "dateStatus": "confirmed",
@@ -40339,7 +36931,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://dgiin.de/events/kategorie/dgiin-kurse/",
   "datesQuote": "17. März 2027 - 19. März 2027 ICU Beginner Kurs 2027 Würzburg mehr lesen 7. Juli",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "dgkn27-jahrestagung-der-deutschen-gesellschaft-fur-klinische-neuro-2027-03-17",
@@ -40395,7 +36988,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.dwg.org/veranstaltung/basiskurs-der-akademie-der-dwg-ggmbh-praxis-modul-4/",
   "datesQuote": "Ort: Hamburg Zeitraum: 17.–18.03.2027",
   "verifiedOn": "2026-11-27",
-  "lastVerified": "2026-11-27"
+  "lastVerified": "2026-11-27",
+  "listing": "course"
  },
  {
   "dateStatus": "confirmed",
@@ -40615,7 +37209,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.pcds.org.uk/events/pcds-events",
   "datesQuote": "Dermoscopy for Intermediates Wednesday, 17 March 2027 London",
   "verifiedOn": "2026-11-29",
-  "lastVerified": "2026-11-29"
+  "lastVerified": "2026-11-29",
+  "listing": "course"
  },
  {
   "id": "processed-eeg-peeg-for-anaesthetists-seminar-2027-2027-03-17",
@@ -40642,62 +37237,6 @@ window.HOGGY_CONFERENCES = [
   "sourceUrl": "https://anaesthetists.org/Home/Education-events/Events/Event-Details/eventDateId/1097",
   "datesSourceUrl": "https://anaesthetists.org/Home/Education-events/Events/Event-Details/eventDateId/1097",
   "datesQuote": "Date Wednesday 17 March 2027 Location The Association Of Anaesthetists",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
-  "id": "rcs-england-advanced-trauma-life-support-atls-reverification-course-2027-03-17",
-  "name": "RCS England Advanced Trauma Life Support (ATLS) Reverification Course (Harrogate, 17 Mar 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Emergency Medicine",
-  "city": "Harrogate",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 53.99,
-  "lng": -1.54,
-  "start": "2027-03-17",
-  "end": "2027-03-17",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-reverification-course-11e/",
-  "blurb": "RCS England Advanced Trauma Life Support (ATLS) Reverification course session in Harrogate, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-reverification-course-11e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-reverification-course-11e/",
-  "datesQuote": "Wed 17 Mar 2027 View £500.00 View HARROGATE, United Kingdom",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
-  "id": "rcs-england-care-of-the-critically-ill-surgical-patient-ccrisp-provi-2027-03-17",
-  "name": "RCS England Care of the Critically Ill Surgical Patient CCrISP Provider Course (London, 17 Mar 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Surgery",
-  "city": "London",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 51.5252,
-  "lng": -0.1286,
-  "start": "2027-03-17",
-  "end": "2027-03-18",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/care-of-the-critically-ill-surgical-patient-ccrisp-provider-course-05e/",
-  "blurb": "RCS England Care of the Critically Ill Surgical Patient CCrISP Provider course session in London, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/care-of-the-critically-ill-surgical-patient-ccrisp-provider-course-05e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/care-of-the-critically-ill-surgical-patient-ccrisp-provider-course-05e/",
-  "datesQuote": "Wed 17 Mar 2027 - Thu 18 Mar 2027 View £859.00 View LONDON, United Kingdom",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26"
  },
@@ -41170,7 +37709,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.ircad.fr/course/2027-advanced-course-in-proctological-surgery/",
   "datesQuote": "Available: March 18-19, 2027",
   "verifiedOn": "2026-11-30",
-  "lastVerified": "2026-11-30"
+  "lastVerified": "2026-11-30",
+  "listing": "course"
  },
  {
   "dateStatus": "estimated",
@@ -41365,7 +37905,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.pcds.org.uk/events/pcds-events",
   "datesQuote": "Dermoscopy for Absolute Beginners Thursday, 18 March 2027 London",
   "verifiedOn": "2026-11-29",
-  "lastVerified": "2026-11-29"
+  "lastVerified": "2026-11-29",
+  "listing": "course"
  },
  {
   "id": "rcp-update-in-medicine-london-2027",
@@ -41394,62 +37935,6 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "this one-day Update in medicine conference taking place on Thursday 18 March 2027.",
   "verifiedOn": "2026-11-25",
   "lastVerified": "2026-11-25"
- },
- {
-  "id": "rcs-england-advanced-trauma-life-support-atls-provider-course-chelms-2027-03-18",
-  "name": "RCS England Advanced Trauma Life Support (ATLS) Provider Course (Chelmsford, 18 Mar 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Emergency Medicine",
-  "city": "Chelmsford",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 51.7361,
-  "lng": 0.4798,
-  "start": "2027-03-18",
-  "end": "2027-03-19",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "blurb": "RCS England Advanced Trauma Life Support (ATLS) Provider course session in Chelmsford, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "datesQuote": "Thu 18 Mar 2027 - Fri 19 Mar 2027 View £925.00 View Greater London (Chelmsford), United Kingdom",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
-  "id": "rcs-england-advanced-trauma-life-support-atls-reverification-course-2027-03-18",
-  "name": "RCS England Advanced Trauma Life Support (ATLS) Reverification Course (Harrogate, 18 Mar 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Emergency Medicine",
-  "city": "Harrogate",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 53.99,
-  "lng": -1.54,
-  "start": "2027-03-18",
-  "end": "2027-03-18",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-reverification-course-11e/",
-  "blurb": "RCS England Advanced Trauma Life Support (ATLS) Reverification course session in Harrogate, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-reverification-course-11e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-reverification-course-11e/",
-  "datesQuote": "Thu 18 Mar 2027 View £500.00 View HARROGATE, United Kingdom",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
  },
  {
   "id": "rsm-cardiology-general-day-4-cardiac-ct-mri-and-nuclear-cardiology-2027",
@@ -41508,34 +37993,6 @@ window.HOGGY_CONFERENCES = [
   "lastVerified": "2026-11-25"
  },
  {
-  "id": "sam-famus-course-london-18-mar-2027",
-  "name": "SAM FAMUS Course (London, 18 Mar 2027)",
-  "organiser": "Society for Acute Medicine (SAM)",
-  "specialty": "Emergency Medicine",
-  "city": "London",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 51.5252,
-  "lng": -0.1286,
-  "start": "2027-03-18",
-  "end": "2027-03-18",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.acutemedicine.org.uk/famus/courses/",
-  "blurb": "One-day Focused Acute Medicine Ultrasound (FAMUS) course of the Society for Acute Medicine, in London.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.acutemedicine.org.uk/famus/courses/",
-  "datesSourceUrl": "https://www.acutemedicine.org.uk/famus/courses/",
-  "datesQuote": "18 Mar 2027 FAMUS course FAMUS Course London £395",
-  "verifiedOn": "2026-11-29",
-  "lastVerified": "2026-11-29"
- },
- {
   "id": "sfar-acces-vasculaires-superficiels-echoguides-nantes-18-mar-2027",
   "name": "SFAR Accès vasculaires superficiels échoguidés (Nantes, 18 Mar 2027)",
   "organiser": "Société Française d'Anesthésie et de Réanimation (SFAR)",
@@ -41561,7 +38018,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://sfar.org/evenement/acces-vasculaires-superficiels-echoguides-mars-2027/",
   "datesQuote": "Accès vasculaires superficiels échoguidés – Mars 2027 18 mars 2027 Type inscriptions Tarif Médecins, internes, FFI avec Pack éducationnel 2027 Gratuit",
   "verifiedOn": "2026-11-30",
-  "lastVerified": "2026-11-30"
+  "lastVerified": "2026-11-30",
+  "listing": "course"
  },
  {
   "dateStatus": "estimated",
@@ -41726,7 +38184,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.rcsi.com/dublin/professional-cpd/cpdss/vascular-surgery-skills-for-general-surgeons/course-details",
   "datesQuote": "Course date 18 March 2027 Duration 7 hours Credits 7.5 Location RCSI Dublin",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "youngdgp-bronchoskopie-fur-anfanger-2027-2027-03-18",
@@ -42875,7 +39334,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://asra.com/events-education/courses/ugra",
   "datesQuote": "Ultrasound-Guided Regional Anesthesia Course March 20-21, 2027 | University of North Carolina at Chapel Hill",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "hoag-diabetes-and-obesity-what-s-new-what-s-next-2027",
@@ -42987,34 +39447,6 @@ window.HOGGY_CONFERENCES = [
   "sourceUrl": "https://ohioacc.org/2027-spring-summit/",
   "datesSourceUrl": "https://ohioacc.org/2027-spring-summit/",
   "datesQuote": "2027 Ohio-ACC Spring Summit Saturday, March 20, 2027 Cleveland Marriott East 26300 Harvard Rd, Warrensville Heights, OH 44122",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
-  "id": "rcs-england-surgical-skills-for-students-and-health-professionals-ss-2027-03-20",
-  "name": "RCS England Surgical Skills for Students and Health Professionals (SSSHP) Course (Manchester, 20 Mar 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Surgery",
-  "city": "Manchester",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 53.48,
-  "lng": -2.24,
-  "start": "2027-03-20",
-  "end": "2027-03-20",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/surgical-skills-for-students-and-health-professionals/",
-  "blurb": "RCS England Surgical Skills for Students and Health Professionals (SSSHP) course session in Manchester, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/surgical-skills-for-students-and-health-professionals/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/surgical-skills-for-students-and-health-professionals/",
-  "datesQuote": "Sat 20 Mar 2027 View £255.00 View Manchester, United Kingdom",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26"
  },
@@ -43359,34 +39791,6 @@ window.HOGGY_CONFERENCES = [
   "lastVerified": "2026-11-25"
  },
  {
-  "id": "care-of-the-critically-ill-surgical-patient-ccrisp-glasgow-mar-202-2027-03-22",
-  "name": "Care of the Critically Ill Surgical Patient (CCrISP) (Glasgow, Mar 2027)",
-  "organiser": "Royal College of Physicians and Surgeons of Glasgow",
-  "specialty": "Surgery",
-  "city": "Glasgow",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 55.86,
-  "lng": -4.25,
-  "start": "2027-03-22",
-  "end": "2027-03-23",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://rcpsg.ac.uk/education/care-of-the-critically-ill-surgical-patient-CCrISP",
-  "blurb": "Multi-day RCPSG course at Royal College of Physicians and Surgeons of Glasgow.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://rcpsg.ac.uk/education/care-of-the-critically-ill-surgical-patient-CCrISP?selected_date=2027-03-22",
-  "datesSourceUrl": "https://rcpsg.ac.uk/education/care-of-the-critically-ill-surgical-patient-CCrISP?selected_date=2027-03-22",
-  "datesQuote": "22–23 March 2027 Royal College of Physicians and Surgeons of Glasgow",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
   "id": "esso-surgical-anatomy-course-on-pancreatic-cancer-2027",
   "name": "ESSO Surgical Anatomy Course on Pancreatic Cancer 2027",
   "organiser": "European Society of Surgical Oncology (ESSO)",
@@ -43440,7 +39844,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.ircad.fr/course/2027-from-fundamentals-to-advanced-gynecologic-surgical-practice/",
   "datesQuote": "Available: March 22-24, 2027",
   "verifiedOn": "2026-11-30",
-  "lastVerified": "2026-11-30"
+  "lastVerified": "2026-11-30",
+  "listing": "course"
  },
  {
   "id": "ispo-21st-world-congress-2027",
@@ -43523,62 +39928,6 @@ window.HOGGY_CONFERENCES = [
   "sourceUrl": "https://www.cmeseminars.com/events/cmes-2027-mar-wk4/",
   "datesSourceUrl": "https://www.cmeseminars.com/events/cmes-2027-mar-wk4/",
   "datesQuote": "Primary Care Potpourri Mon Mar 22, 2027 - Thu Mar 25, 2027 Sarasota, Florida",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
-  "id": "rcs-england-basic-surgical-skills-bss-course-london-22-mar-2027-2027-03-22",
-  "name": "RCS England Basic Surgical Skills (BSS) Course (London, 22 Mar 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Surgery",
-  "city": "London",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 51.5252,
-  "lng": -0.1286,
-  "start": "2027-03-22",
-  "end": "2027-03-23",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/basic-surgical-skills-bss-course-07e/",
-  "blurb": "RCS England Basic Surgical Skills (BSS) course session in London, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/basic-surgical-skills-bss-course-07e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/basic-surgical-skills-bss-course-07e/",
-  "datesQuote": "Mon 22 Mar 2027 - Tue 23 Mar 2027 View £849.00 View LONDON, United Kingdom",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
-  "id": "rcs-england-care-of-the-critically-ill-surgical-patient-ccrisp-provi-2027-03-22",
-  "name": "RCS England Care of the Critically Ill Surgical Patient CCrISP Provider Course (Glasgow, 22 Mar 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Surgery",
-  "city": "Glasgow",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 55.86,
-  "lng": -4.25,
-  "start": "2027-03-22",
-  "end": "2027-03-23",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/care-of-the-critically-ill-surgical-patient-ccrisp-provider-course-05e/",
-  "blurb": "RCS England Care of the Critically Ill Surgical Patient CCrISP Provider course session in Glasgow, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/care-of-the-critically-ill-surgical-patient-ccrisp-provider-course-05e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/care-of-the-critically-ill-surgical-patient-ccrisp-provider-course-05e/",
-  "datesQuote": "Mon 22 Mar 2027 - Tue 23 Mar 2027 View £690.00 View GLASGOW, United Kingdom",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26"
  },
@@ -43666,7 +40015,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.legeforeningen.no/kurs/2026/11/37933/",
   "datesQuote": "ID. 37933 Det akutt syke barnet: Pediatrisk akuttmedisin utenfor sykehus (PAMUS) 23. mar. 2027 Quality Hotel 33",
   "verifiedOn": "2026-11-30",
-  "lastVerified": "2026-11-30"
+  "lastVerified": "2026-11-30",
+  "listing": "course"
  },
  {
   "dateStatus": "confirmed",
@@ -43755,34 +40105,6 @@ window.HOGGY_CONFERENCES = [
   "lastVerified": "2026-11-25"
  },
  {
-  "id": "minor-surgery-skills-entry-level-includes-dops-leeds-mar-2027-2027-03-23",
-  "name": "Minor Surgery Skills – Entry Level (includes DOPS) (Leeds, Mar 2027)",
-  "organiser": "Royal College of General Practitioners",
-  "specialty": "General Practice",
-  "city": "Leeds",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 53.8,
-  "lng": -1.55,
-  "start": "2027-03-23",
-  "end": "2027-03-24",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://engage.rcgp.org.uk/event/a2kWS000000VNRl",
-  "blurb": "Two-day RCGP minor surgery skills course for GPs in Leeds.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcgp.org.uk/events?page=17",
-  "datesSourceUrl": "https://www.rcgp.org.uk/events?page=17",
-  "datesQuote": "Date 23 March 2027 Start time 09:00",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
   "id": "rcpe-aberdeen-symposium-2027-2027-03-23",
   "name": "RCPE Aberdeen Symposium 2027",
   "organiser": "Royal College of Physicians of Edinburgh",
@@ -43864,7 +40186,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/excellence-in-surgical-supervision-ess/",
   "datesQuote": "Tue 23 Mar 2027 View £280.00 View BURTON-ON-TRENT, United Kingdom",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "sfar-jeunes-journee-infectiologie-paris-23-mar-2027",
@@ -44028,7 +40351,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.legeforeningen.no/kurs/2026/11/37934/",
   "datesQuote": "ID. 37934 Det akutt syke barnet: Pediatrisk akuttmedisin utenfor sykehus (PAMUS) 24. mar. 2027 Clarion Hotel The Edge Tromsø",
   "verifiedOn": "2026-11-30",
-  "lastVerified": "2026-11-30"
+  "lastVerified": "2026-11-30",
+  "listing": "course"
  },
  {
   "id": "emergency-ent-skills-dublin-mar-2027-2027-03-24",
@@ -44056,7 +40380,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.rcsi.com/dublin/professional-cpd/cpdss/ent-skills-for-general-surgeons/course-details",
   "datesQuote": "Course date 24 March 2027 Duration 7 hours Credits 7.5 Location RCSI Dublin",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "dateStatus": "estimated",
@@ -44107,34 +40432,6 @@ window.HOGGY_CONFERENCES = [
   "sourceUrl": "https://www.oogheelkunde.org/themas/nog-congres/",
   "datesSourceUrl": "https://www.oogheelkunde.org/themas/nog-congres/",
   "datesQuote": "NOG-congres 2027 in Maastricht Het komend NOG-congres vindt plaats van 24 t/m 26 maart 2027 in het MECC Maastricht. Zet de datum a",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
-  "id": "rcs-england-basic-surgical-skills-bss-course-london-24-mar-2027-2027-03-24",
-  "name": "RCS England Basic Surgical Skills (BSS) Course (London, 24 Mar 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Surgery",
-  "city": "London",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 51.5252,
-  "lng": -0.1286,
-  "start": "2027-03-24",
-  "end": "2027-03-25",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/basic-surgical-skills-bss-course-07e/",
-  "blurb": "RCS England Basic Surgical Skills (BSS) course session in London, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/basic-surgical-skills-bss-course-07e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/basic-surgical-skills-bss-course-07e/",
-  "datesQuote": "Wed 24 Mar 2027 - Thu 25 Mar 2027 View £849.00 View LONDON, United Kingdom",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26"
  },
@@ -44417,7 +40714,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.rcgp.org.uk/events?page=17",
   "datesQuote": "Date 25 March 2027 Start time 09:00",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "tgd-pankreatobiliyer-okul-2027",
@@ -44774,35 +41072,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://services.rcsed.ac.uk/events-courses/basic-surgical-skills-cardiff",
   "datesQuote": "When is this course held? 13th and 14th February 2027, 27th and 28th March 2027, 22nd and 23rd May 2027, 10th and 11th July 2027, 6th and 7th November 2027",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
-  "id": "rcs-england-advanced-trauma-life-support-atls-provider-course-manche-2027-03-27",
-  "name": "RCS England Advanced Trauma Life Support (ATLS) Provider Course (Manchester, 27 Mar 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Emergency Medicine",
-  "city": "Manchester",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 53.48,
-  "lng": -2.24,
-  "start": "2027-03-27",
-  "end": "2027-03-28",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "blurb": "RCS England Advanced Trauma Life Support (ATLS) Provider course session in Manchester, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "datesQuote": "Sat 27 Mar 2027 - Sun 28 Mar 2027 View £1,075.00 View Manchester, United Kingdom",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "dateStatus": "estimated",
@@ -45050,34 +41321,6 @@ window.HOGGY_CONFERENCES = [
   "sourceUrl": "https://www.cmeseminars.com/events/cmes-2027-mar-wk5/",
   "datesSourceUrl": "https://www.cmeseminars.com/events/cmes-2027-mar-wk5/",
   "datesQuote": "Pediatric Emergency Medicine Review Tue Mar 30, 2027 - Fri Apr 02, 2027 Sarasota, Florida",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
-  "id": "rcs-england-basic-surgical-skills-bss-course-london-30-mar-2027-2027-03-30",
-  "name": "RCS England Basic Surgical Skills (BSS) Course (London, 30 Mar 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Surgery",
-  "city": "London",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 51.5252,
-  "lng": -0.1286,
-  "start": "2027-03-30",
-  "end": "2027-03-31",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/basic-surgical-skills-bss-course-07e/",
-  "blurb": "RCS England Basic Surgical Skills (BSS) course session in London, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/basic-surgical-skills-bss-course-07e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/basic-surgical-skills-bss-course-07e/",
-  "datesQuote": "Tue 30 Mar 2027 - Wed 31 Mar 2027 View £849.00 View LONDON, United Kingdom",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26"
  },
@@ -45448,34 +41691,6 @@ window.HOGGY_CONFERENCES = [
   "lastVerified": "2026-11-25"
  },
  {
-  "id": "advanced-trauma-life-support-atls-provider-course-sligo-apr-2027-2027-04-01",
-  "name": "Advanced Trauma Life Support (ATLS) Provider Course (Sligo, Apr 2027)",
-  "organiser": "Royal College of Surgeons in Ireland",
-  "specialty": "Emergency Medicine",
-  "city": "Sligo",
-  "country": "Ireland",
-  "countryCode": "IE",
-  "region": "Europe",
-  "lat": 54.2667,
-  "lng": -8.4833,
-  "start": "2027-04-01",
-  "end": "2027-04-02",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcsi.com/online/find-a-course/cpd/a/d/advanced-trauma-life-support-provider-03-sligo",
-  "blurb": "Two-day ATLS provider course run by RCSI in Sligo.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcsi.com/online/find-a-course/cpd/a/d/advanced-trauma-life-support-provider-03-sligo",
-  "datesSourceUrl": "https://www.rcsi.com/online/find-a-course/cpd/a/d/advanced-trauma-life-support-provider-03-sligo",
-  "datesQuote": "Next start date 1-2 April 2027",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
   "dateStatus": "confirmed",
   "sourceUrl": "https://www.apasl2027.org/venue",
   "id": "apasl-2027",
@@ -45756,34 +41971,6 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://possoncology.com/about-poss/",
   "datesQuote": "I welcome you to the Precision Oncology Saudi Summit (POSS 2027), which will be held from April 1-3, 2027, at the King Salman Congress Centre in the holy city of",
   "verifiedOn": "2026-11-25"
- },
- {
-  "id": "rcs-england-basic-surgical-skills-bss-course-london-1-apr-2027-2027-04-01",
-  "name": "RCS England Basic Surgical Skills (BSS) Course (London, 1 Apr 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Surgery",
-  "city": "London",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 51.5252,
-  "lng": -0.1286,
-  "start": "2027-04-01",
-  "end": "2027-04-02",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/basic-surgical-skills-bss-course-07e/",
-  "blurb": "RCS England Basic Surgical Skills (BSS) course session in London, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/basic-surgical-skills-bss-course-07e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/basic-surgical-skills-bss-course-07e/",
-  "datesQuote": "Thu 01 Apr 2027 - Fri 02 Apr 2027 View £849.00 View LONDON, United Kingdom",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
  },
  {
   "id": "vanderbilt-precision-management-of-the-deceased-organ-donor-2027",
@@ -46205,7 +42392,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.rcsi.com/dublin/professional-cpd/cpdss/laparoscopic-suturing/course-details",
   "datesQuote": "Course date 02 April 2027 Duration 7 hours Credits 7.5 Location RCSI Dublin",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "lo-mejor-del-ano-en-artritis-reumatoide-2027-2027-04-02",
@@ -46882,7 +43070,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.legeforeningen.no/kurs/2026/5/37581/",
   "datesQuote": "ID. 37581 Akuttmedisin for legevaktspersonell 5-6. apr. 2027 Birkebeineren hotel og apartments",
   "verifiedOn": "2026-11-30",
-  "lastVerified": "2026-11-30"
+  "lastVerified": "2026-11-30",
+  "listing": "course"
  },
  {
   "id": "baptist-health-13th-annual-symposium-on-magnetic-resonance-in-2027",
@@ -46962,7 +43151,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.dggg.de/veranstaltungen/intensivkurse-der-dagg",
   "datesQuote": "05.04.2027 Praktischer OP-Kurs Gynäkologie | April 2027 | Montag Veranstaltungsort: Unterhaching bei München",
   "verifiedOn": "2026-11-27",
-  "lastVerified": "2026-11-27"
+  "lastVerified": "2026-11-27",
+  "listing": "course"
  },
  {
   "id": "edwards-vaccinology-and-infectious-diseases-symposium-2027",
@@ -47018,7 +43208,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.legeforeningen.no/kurs/2026/6/37682/",
   "datesQuote": "ID. 37682 Grunnkurs C del 2: Allmennlegen og helsefremmende arbeid 5-7. apr. 2027 Thon Hotel Vika Atrium",
   "verifiedOn": "2026-11-30",
-  "lastVerified": "2026-11-30"
+  "lastVerified": "2026-11-30",
+  "listing": "course"
  },
  {
   "id": "mer-internal-medicine-for-primary-care-cardi-amsterdam-2027-04-05",
@@ -47074,7 +43265,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.rcsi.com/dublin/professional-cpd/cpdss/national-robotic-surgery-training-12/course-details",
   "datesQuote": "Course date 05 April 2027 Duration 7 hours Credits 7 Location RCSI Dublin",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "trauma-360-plus-high-fidelity-trauma-and-critical-skills-certifica-2027-04-05",
@@ -47102,7 +43294,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.rcsi.com/dublin/professional-cpd/cpdss/trauma-360-plus/course-details",
   "datesQuote": "Course date 05 April 2027 Duration 2 days Credits 15 Location RCSI Dublin",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "basic-level-1-emergency-ultrasound-dublin-apr-2027-2027-04-06",
@@ -47130,7 +43323,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.rcsi.com/dublin/professional-cpd/cpdss/basic-level-1-emergency-ultrasound-5/course-details",
   "datesQuote": "Course date 06 April 2027 Duration 7 hours Credits 7.5 Location RCSI Dublin",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "bdc-akademie-viszeralchirurgie-kompakt-kolorektale-chirurgie-berlin-6-2027-04-06",
@@ -47214,7 +43408,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.dggg.de/veranstaltungen/intensivkurse-der-dagg",
   "datesQuote": "06.04.2027 Praktischer OP-Kurs Gynäkologie | April 2027 | Dienstag Veranstaltungsort: Unterhaching bei München",
   "verifiedOn": "2026-11-27",
-  "lastVerified": "2026-11-27"
+  "lastVerified": "2026-11-27",
+  "listing": "course"
  },
  {
   "dateStatus": "confirmed",
@@ -47356,35 +43551,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.rcsi.com/dublin/professional-cpd/cpdss/mrcs-part-b-preparation/course-details",
   "datesQuote": "Course date 06 April 2027 Duration 7 hours Credits 6 Location RCSI Dublin",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
-  "id": "rcs-england-care-of-the-critically-ill-surgical-patient-ccrisp-provi-2027-04-06",
-  "name": "RCS England Care of the Critically Ill Surgical Patient CCrISP Provider Course (London, 6 Apr 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Surgery",
-  "city": "London",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 51.5252,
-  "lng": -0.1286,
-  "start": "2027-04-06",
-  "end": "2027-04-07",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/care-of-the-critically-ill-surgical-patient-ccrisp-provider-course-05e/",
-  "blurb": "RCS England Care of the Critically Ill Surgical Patient CCrISP Provider course session in London, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/care-of-the-critically-ill-surgical-patient-ccrisp-provider-course-05e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/care-of-the-critically-ill-surgical-patient-ccrisp-provider-course-05e/",
-  "datesQuote": "Tue 06 Apr 2027 - Wed 07 Apr 2027 View £859.00 View LONDON, United Kingdom",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "dateStatus": "confirmed",
@@ -47686,7 +43854,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.rcsi.com/dublin/professional-cpd/cpdss/basics-of-airway-management-3/course-details",
   "datesQuote": "Course date 07 April 2027 Duration 7 hours Credits 7.5 Location RCSI Dublin",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "dateStatus": "confirmed",
@@ -48162,34 +44331,6 @@ window.HOGGY_CONFERENCES = [
   "datesConfirmed": false
  },
  {
-  "id": "advanced-trauma-life-support-atls-provider-course-dublin-apr-2027-2027-04-08",
-  "name": "Advanced Trauma Life Support (ATLS) Provider Course (Dublin, Apr 2027)",
-  "organiser": "Royal College of Surgeons in Ireland",
-  "specialty": "Emergency Medicine",
-  "city": "Dublin",
-  "country": "Ireland",
-  "countryCode": "IE",
-  "region": "Europe",
-  "lat": 53.35,
-  "lng": -6.26,
-  "start": "2027-04-08",
-  "end": "2027-04-09",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcsi.com/online/find-a-course/cpd/a/d/advanced-trauma-life-support-provider-04-dublin",
-  "blurb": "Two-day ATLS provider course run by RCSI in Dublin.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcsi.com/online/find-a-course/cpd/a/d/advanced-trauma-life-support-provider-04-dublin",
-  "datesSourceUrl": "https://www.rcsi.com/online/find-a-course/cpd/a/d/advanced-trauma-life-support-provider-04-dublin",
-  "datesQuote": "Next start date 8/9 April 2027",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
   "id": "ae-masterkurs-knie-konzipiert-von-der-ae-comgen-bonn-8-apr-2027-2027-04-08",
   "name": "AE-Masterkurs Knie – konzipiert von der AE-ComGen (Bonn, 8 Apr 2027)",
   "organiser": "AE – Arbeitsgemeinschaft Endoprothetik",
@@ -48215,7 +44356,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.ae-gmbh.com/ae-veranstaltungen",
   "datesQuote": "08.04.2027 - 09.04.2027 Bonn AE-Masterkurs Knie – konzipiert von der AE-ComGen",
   "verifiedOn": "2026-11-27",
-  "lastVerified": "2026-11-27"
+  "lastVerified": "2026-11-27",
+  "listing": "course"
  },
  {
   "id": "aoao-2027-annual-spring-meeting",
@@ -48552,7 +44694,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.cirse.org/onsite/event-calendar/",
   "datesQuote": "Apr 08 2027 - Apr 09 2027 ESIR course – TACE and TARE Rome, Italy",
   "verifiedOn": "2026-11-29",
-  "lastVerified": "2026-11-29"
+  "lastVerified": "2026-11-29",
+  "listing": "course"
  },
  {
   "dateStatus": "confirmed",
@@ -48693,7 +44836,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.ircad.fr/course/2027-laparoscopy-in-newborns-infants-children-advanced-course/",
   "datesQuote": "Available: April 8-10, 2027",
   "verifiedOn": "2026-11-30",
-  "lastVerified": "2026-11-30"
+  "lastVerified": "2026-11-30",
+  "listing": "course"
  },
  {
   "dateStatus": "confirmed",
@@ -48943,63 +45087,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.legeforeningen.no/kurs/2026/11/37912/",
   "datesQuote": "ID. 37912 Praktisk kurs i ECT for psykiatere 8. apr. 2027 Radisson Blu Airport Hotel, Gardermoen",
   "verifiedOn": "2026-11-30",
-  "lastVerified": "2026-11-30"
- },
- {
-  "id": "rcs-england-bss-navi-mumbai-2027-04-08",
-  "name": "RCS England Basic Surgical Skills (BSS) Course (Navi Mumbai, 8 Apr 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Surgery",
-  "city": "Navi Mumbai",
-  "country": "India",
-  "countryCode": "IN",
-  "region": "Asia-Pacific",
-  "lat": 19.03,
-  "lng": 73.01,
-  "start": "2027-04-08",
-  "end": "2027-04-09",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/basic-surgical-skills-bss-course-07e/",
-  "blurb": "RCS England Basic Surgical Skills (BSS) course session in Navi Mumbai, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/basic-surgical-skills-bss-course-07e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/basic-surgical-skills-bss-course-07e/",
-  "datesQuote": "Thu 08 Apr 2027 - Fri 09 Apr 2027 View ₹25,000.00 View NAVI MUMBAI, India",
-  "verifiedOn": "2026-11-29",
-  "lastVerified": "2026-11-29"
- },
- {
-  "id": "rcs-england-care-of-the-critically-ill-surgical-patient-ccrisp-provi-2027-04-08",
-  "name": "RCS England Care of the Critically Ill Surgical Patient CCrISP Provider Course (London, 8 Apr 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Surgery",
-  "city": "London",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 51.5252,
-  "lng": -0.1286,
-  "start": "2027-04-08",
-  "end": "2027-04-09",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/care-of-the-critically-ill-surgical-patient-ccrisp-provider-course-05e/",
-  "blurb": "RCS England Care of the Critically Ill Surgical Patient CCrISP Provider course session in London, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/care-of-the-critically-ill-surgical-patient-ccrisp-provider-course-05e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/care-of-the-critically-ill-surgical-patient-ccrisp-provider-course-05e/",
-  "datesQuote": "Thu 08 Apr 2027 - Fri 09 Apr 2027 View £859.00 View LONDON, United Kingdom",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-30",
+  "listing": "course"
  },
  {
   "id": "rfa-sonografie-spezialkurs-polymyalgia-rheumatica-und-riesenzellarteriitis-bad-a",
@@ -49027,7 +45116,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.dgrh.de/finden/veranstaltungen/",
   "datesQuote": "08.04.2027 - 09.04.2027 Bad Abbach Eine Veranstaltung der Rheumatologischen Fortbildungsakademie GmbH",
   "verifiedOn": "2026-11-29",
-  "lastVerified": "2026-11-29"
+  "lastVerified": "2026-11-29",
+  "listing": "course"
  },
  {
   "id": "sidc-riyadh-2027",
@@ -49423,7 +45513,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.bdc.de/events/chirurginnen-auf-dem-weg-nach-oben-modul-2-durchsetzungsstrategien-im-klinikalltag-09-10-april-2027-berlin/",
   "datesQuote": "09.04. bis 10.04.2027 freie Plätze Anmelden Programm download Termin merken (.ics) Chirurginnen auf dem Weg nach oben: Modul 2 – Durchsetzungsstrategien im Klinikalltag Fachgebiete",
   "verifiedOn": "2026-11-27",
-  "lastVerified": "2026-11-27"
+  "lastVerified": "2026-11-27",
+  "listing": "course"
  },
  {
   "id": "berliner-fruhjahrssymposium-2027-2027-04-09",
@@ -50013,7 +46104,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.theairwaysite.com/calendar/",
   "datesQuote": "The Difficult Airway Course: Critical Care April 9 ‐ 11, 2027, Boston, MA",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "the-difficult-airway-course-emergency-boston-apr-2027",
@@ -50041,7 +46133,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.theairwaysite.com/calendar/",
   "datesQuote": "The Difficult Airway Course: Emergency April 9 ‐ 11, 2027, Boston, MA",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "ubc-men-s-health-conference-2027",
@@ -50349,7 +46442,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://services.rcsed.ac.uk/events-courses/course-details-the-edinburgh-mrcs-osce-preparation-course-edinburgh",
   "datesQuote": "10 Apr 2027 - Book online",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "keckusc-epilepsy-state-of-the-art-and-future-directions-2027-04",
@@ -50463,90 +46557,6 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Date & Location Saturday, April 10, 2027, 6:30 AM - 6:00 PM, Jordan Medical Education Center, Penn Medicine, 3400 Civic Center Boulevard, Philadelphia, PA Course Overview REVIVE: Mastering the Art",
   "verifiedOn": "2026-11-25",
   "lastVerified": "2026-11-25"
- },
- {
-  "id": "rcs-england-advanced-trauma-life-support-atls-provider-course-cirenc-2027-04-10",
-  "name": "RCS England Advanced Trauma Life Support (ATLS) Provider Course (Cirencester, 10 Apr 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Emergency Medicine",
-  "city": "Cirencester",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 51.719,
-  "lng": -1.968,
-  "start": "2027-04-10",
-  "end": "2027-04-11",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "blurb": "RCS England Advanced Trauma Life Support (ATLS) Provider course session in Cirencester, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "datesQuote": "Sat 10 Apr 2027 - Sun 11 Apr 2027 View £900.00 View Cirencester, United Kingdom",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
-  "id": "rcs-england-care-of-the-critically-ill-surgical-patient-ccrisp-provi-2027-04-10",
-  "name": "RCS England Care of the Critically Ill Surgical Patient CCrISP Provider Course (London, 10 Apr 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Surgery",
-  "city": "London",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 51.5252,
-  "lng": -0.1286,
-  "start": "2027-04-10",
-  "end": "2027-04-11",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/care-of-the-critically-ill-surgical-patient-ccrisp-provider-course-05e/",
-  "blurb": "RCS England Care of the Critically Ill Surgical Patient CCrISP Provider course session in London, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/care-of-the-critically-ill-surgical-patient-ccrisp-provider-course-05e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/care-of-the-critically-ill-surgical-patient-ccrisp-provider-course-05e/",
-  "datesQuote": "Sat 10 Apr 2027 - Sun 11 Apr 2027 View £859.00 View LONDON, United Kingdom",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
-  "id": "rcs-england-surgical-skills-for-students-and-health-professionals-ss-2027-04-10",
-  "name": "RCS England Surgical Skills for Students and Health Professionals (SSSHP) Course (Manchester, 10 Apr 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Surgery",
-  "city": "Manchester",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 53.48,
-  "lng": -2.24,
-  "start": "2027-04-10",
-  "end": "2027-04-10",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/surgical-skills-for-students-and-health-professionals/",
-  "blurb": "RCS England Surgical Skills for Students and Health Professionals (SSSHP) course session in Manchester, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/surgical-skills-for-students-and-health-professionals/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/surgical-skills-for-students-and-health-professionals/",
-  "datesQuote": "Sat 10 Apr 2027 View £255.00 View Manchester, United Kingdom",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
  },
  {
   "id": "texas-tech-simulation-course-for-maintenance-of-certification-in-2027",
@@ -50830,7 +46840,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://onkologi.dk/kalender/",
   "datesQuote": "Aalborg Kurset afholdes i Aalborg den 12.-13. april 2027",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "grunnkurs-a-del-2-allmennlegen-og-fastlegekontoret-trondheim-12-apr-2-2027-04-12",
@@ -50858,7 +46869,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.legeforeningen.no/kurs/2026/10/37882/",
   "datesQuote": "ID. 37882 Grunnkurs A - del 2 Allmennlegen og fastlegekontoret 12-15. apr. 2027 Britannia Hotel",
   "verifiedOn": "2026-11-30",
-  "lastVerified": "2026-11-30"
+  "lastVerified": "2026-11-30",
+  "listing": "course"
  },
  {
   "id": "cme-seminars-infectious-disease-malpractice-sarasota-2027-04-12",
@@ -50914,7 +46926,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.rcsi.com/dublin/professional-cpd/cpdss/managing-adverse-events-3/course-details",
   "datesQuote": "Course date 12 April 2027 Duration 7 hours Credits 6 Location RCSI Dublin",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "mayo-clinic-simulation-instructor-development-debriefing-beyond-2027-04-12",
@@ -50994,7 +47007,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.sfog.se/ogu-st/st/kurskalender/",
   "datesQuote": "12-15 april 2027 – ST Kurs Ultraljud Datum: 12-15 april 2027 Kursort och",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "winning-in-anesthesia-las-vegas-apr-2027-2027",
@@ -51275,7 +47289,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.ohacep.org/aws/OACEP/pt/sp/calendar",
   "datesQuote": "April 13 - 14, 2027 Basic Emergency Medicine Ultrasound Course Embassy Suites by Hilton Columbus",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "dateStatus": "confirmed",
@@ -51305,62 +47320,6 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://rcem.ac.uk/annual-conference-2027/",
   "datesQuote": "Conference and CPD Conference, the event will take place at Manchester Central from 13–15 April 2027 , creating a single destination for education, research, innovation and professional",
   "verifiedOn": "2026-11-18"
- },
- {
-  "id": "rcs-england-advanced-trauma-life-support-atls-provider-course-london-2027-04-13",
-  "name": "RCS England Advanced Trauma Life Support (ATLS) Provider Course (London, 13 Apr 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Emergency Medicine",
-  "city": "London",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 51.5252,
-  "lng": -0.1286,
-  "start": "2027-04-13",
-  "end": "2027-04-14",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "blurb": "RCS England Advanced Trauma Life Support (ATLS) Provider course session in London, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "datesQuote": "Tue 13 Apr 2027 - Wed 14 Apr 2027 View £999.00 View LONDON, United Kingdom",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
-  "id": "rcs-england-basic-surgical-skills-bss-course-colchester-13-apr-2027-2027-04-13",
-  "name": "RCS England Basic Surgical Skills (BSS) Course (Colchester, 13 Apr 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Surgery",
-  "city": "Colchester",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 51.8886,
-  "lng": 0.9036,
-  "start": "2027-04-13",
-  "end": "2027-04-14",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/basic-surgical-skills-bss-course-07e/",
-  "blurb": "RCS England Basic Surgical Skills (BSS) course session in Colchester, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/basic-surgical-skills-bss-course-07e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/basic-surgical-skills-bss-course-07e/",
-  "datesQuote": "Tue 13 Apr 2027 - Wed 14 Apr 2027 View £650.00 View COLCHESTER, United Kingdom",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
  },
  {
   "dateStatus": "confirmed",
@@ -51664,7 +47623,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.rcsi.com/dublin/professional-cpd/cpdss/casting-workshop-2/course-details",
   "datesQuote": "Course date 14 April 2027 Duration 7 hours Credits 7.5 Location RCSI Dublin",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "certificate-in-teaching-and-assessing-in-clinical-practice-dublin-2027-04-14",
@@ -51692,7 +47652,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.rcsi.com/dublin/professional-cpd/cpdss/teaching-and-assessing-in-clinical-practice-2/course-details",
   "datesQuote": "Course date 14 April 2027 Duration 3 days Credits 18 Location RCSI Dublin",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "cis-2027-annual-meeting",
@@ -51880,7 +47841,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.rcsi.com/dublin/professional-cpd/cpdss/paediatric-emergencies/course-details",
   "datesQuote": "Course date 14 April 2027 Duration 7 hours Credits 7.5 Location RCSI Dublin",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "dateStatus": "confirmed",
@@ -51964,34 +47926,6 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Faculty of Medical Psychotherapy Annual Conference 2027 back to events 14 Apr half-day 15 Apr day one 16 Apr day two",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26"
- },
- {
-  "id": "rcs-england-pre-hospital-and-emergency-department-resuscitative-thora-2027-04-14",
-  "name": "RCS England Pre-Hospital and Emergency Department Resuscitative Thoracotomy (PERT) Course (Liverpool, 14 Apr 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Emergency Medicine",
-  "city": "Liverpool",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 53.41,
-  "lng": -2.99,
-  "start": "2027-04-14",
-  "end": "2027-04-14",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/prehospital-and-emergency-department-resuscitative-thoracotomy/",
-  "blurb": "One-day RCS England course on resuscitative thoracotomy in trauma, with animal-tissue skills practice, in Liverpool.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/prehospital-and-emergency-department-resuscitative-thoracotomy/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/prehospital-and-emergency-department-resuscitative-thoracotomy/",
-  "datesQuote": "Wed 14 Apr 2027 £695.00 View LIVERPOOL, United Kingdom",
-  "verifiedOn": "2026-11-27",
-  "lastVerified": "2026-11-27"
  },
  {
   "id": "teams-based-quality-review-for-clinical-practice-tbqr-edinburgh-2027-04-14",
@@ -52297,7 +48231,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.ae-gmbh.com/ae-veranstaltungen",
   "datesQuote": "15.04.2027 - 16.04.2027 Berlin AE-Masterkurs Revisionseingriffe in der Hüftendoprothetik",
   "verifiedOn": "2026-11-27",
-  "lastVerified": "2026-11-27"
+  "lastVerified": "2026-11-27",
+  "listing": "course"
  },
  {
   "dateStatus": "estimated",
@@ -52373,7 +48308,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.asccp.org/event-category/comprehensive-colposcopy-course-live/",
   "datesQuote": "Apr 15, 2027 - Apr 17, 2027 Hyatt Regency McCormack Place, Chicago, IL",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "atrio-ventricular-academy-meeting-avam-2027-2027-04-15",
@@ -52429,7 +48365,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.bdi.de/fortbildung/seite-3/",
   "datesQuote": "15.04.2027 - 17.04.2027 Nürnberg Bayern Praktische Kurse Bronchoskopie Präsenzveranstaltung",
   "verifiedOn": "2026-11-27",
-  "lastVerified": "2026-11-27"
+  "lastVerified": "2026-11-27",
+  "listing": "course"
  },
  {
   "dateStatus": "confirmed",
@@ -52712,7 +48649,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.rcsi.com/dublin/professional-cpd/cpdss/resuscitation-simulation/course-details",
   "datesQuote": "Course date 15 April 2027 Duration 7 hours Credits 7.5 Location RCSI Dublin",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "mayo-cv-echo-fiesta-an-in-depth-review-of-echocardiography-for-sonograph-2027",
@@ -52853,63 +48791,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.ohacep.org/aws/OACEP/pt/sp/calendar",
   "datesQuote": "April 15, 2027 Advanced Emergency Medicine Ultrasound Course Embassy Suites by Hilton Columbus",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
-  "id": "rcs-england-advanced-trauma-life-support-atls-provider-course-london-2027-04-15",
-  "name": "RCS England Advanced Trauma Life Support (ATLS) Provider Course (London, 15 Apr 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Emergency Medicine",
-  "city": "London",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 51.5252,
-  "lng": -0.1286,
-  "start": "2027-04-15",
-  "end": "2027-04-16",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "blurb": "RCS England Advanced Trauma Life Support (ATLS) Provider course session in London, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "datesQuote": "Thu 15 Apr 2027 - Fri 16 Apr 2027 View £999.00 View LONDON, United Kingdom",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
-  "id": "rcs-england-basic-surgical-skills-bss-course-manchester-15-apr-2027-2027-04-15",
-  "name": "RCS England Basic Surgical Skills (BSS) Course (Manchester, 15 Apr 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Surgery",
-  "city": "Manchester",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 53.48,
-  "lng": -2.24,
-  "start": "2027-04-15",
-  "end": "2027-04-16",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/basic-surgical-skills-bss-course-07e/",
-  "blurb": "RCS England Basic Surgical Skills (BSS) course session in Manchester, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/basic-surgical-skills-bss-course-07e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/basic-surgical-skills-bss-course-07e/",
-  "datesQuote": "Thu 15 Apr 2027 - Fri 16 Apr 2027 View £624.00 View Manchester, United Kingdom",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "reunion-del-grupo-de-trabajo-de-urologia-oncologica-aeu-2027",
@@ -53382,7 +49265,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.caep.ca/cpd-courses/aime",
   "datesQuote": "AIME Athabasca, AB April 16, 2027",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "chop-pediatric-dermatology-for-the-practitioner-2027",
@@ -53608,63 +49492,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.ohacep.org/aws/OACEP/pt/sp/calendar",
   "datesQuote": "April 16, 2027 Ultrasound Guided Nerve Block Course Embassy Suites by Hilton Columbus",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
-  "id": "rcog-robust-assisted-birth-simulation-training-bishop-auckland-apr-2027",
-  "name": "RCOG ROBuST Assisted Birth Simulation Training (Bishop Auckland, Apr 2027)",
-  "organiser": "Royal College of Obstetricians and Gynaecologists (RCOG)",
-  "specialty": "Obstetrics & Gynaecology",
-  "city": "Bishop Auckland",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 54.664,
-  "lng": -1.677,
-  "start": "2027-04-16",
-  "end": "2027-04-16",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://rcog.eventsair.com/robust-nhs-health-education-england-north-east-april-2027",
-  "blurb": "A one-day RCOG hands-on course in assisted vaginal birth, at Bishop Auckland General Hospital.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://rcog.eventsair.com/robust-nhs-health-education-england-north-east-april-2027",
-  "datesSourceUrl": "https://rcog.eventsair.com/robust-nhs-health-education-england-north-east-april-2027",
-  "datesQuote": "RCOG Assisted Birth Simulation Training (ROBuST) Friday 16 April 2027 Location | Bishop Auckland",
-  "verifiedOn": "2026-11-25",
-  "lastVerified": "2026-11-25"
- },
- {
-  "id": "rcs-england-basic-surgical-skills-bss-course-hull-16-apr-2027-2027-04-16",
-  "name": "RCS England Basic Surgical Skills (BSS) Course (Hull, 16 Apr 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Surgery",
-  "city": "Hull",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 53.7444,
-  "lng": -0.3325,
-  "start": "2027-04-16",
-  "end": "2027-04-17",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/basic-surgical-skills-bss-course-07e/",
-  "blurb": "RCS England Basic Surgical Skills (BSS) course session in Hull, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/basic-surgical-skills-bss-course-07e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/basic-surgical-skills-bss-course-07e/",
-  "datesQuote": "Fri 16 Apr 2027 - Sat 17 Apr 2027 View £600.00 View HULL, United Kingdom",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "rheumatology-and-dermatology-for-primary-care-springdale-apr-2027",
@@ -54028,7 +49857,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.caep.ca/cpd-courses/aime",
   "datesQuote": "AIME Athabasca, AB April 17, 2027",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "emsb-course-belfast-apr-2027-2027-04-17",
@@ -54056,7 +49886,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.britishburnassociation.org/bba-annual-meeting/",
   "datesQuote": "Hospital Emergency Management of Severe Burns (EMSB) Course 17 April 2027 at Ulster Hospital, Belfast",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "dateStatus": "confirmed",
@@ -54115,34 +49946,6 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.abo.org.br/congressos/ix-congresso-internacional-de-odontologia-do-ceara-cioce",
   "datesQuote": "de 17/04/2027 a 20/04/2027",
   "verifiedOn": "2026-11-18"
- },
- {
-  "id": "rcs-england-advanced-trauma-life-support-atls-instructor-course-lond-2027-04-17",
-  "name": "RCS England Advanced Trauma Life Support (ATLS) Instructor Course (London, 17 Apr 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Emergency Medicine",
-  "city": "London",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 51.5252,
-  "lng": -0.1286,
-  "start": "2027-04-17",
-  "end": "2027-04-18",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-instructor-course-11e/",
-  "blurb": "RCS England Advanced Trauma Life Support (ATLS) Instructor course session in London, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-instructor-course-11e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-instructor-course-11e/",
-  "datesQuote": "Sat 17 Apr 2027 - Sun 18 Apr 2027 View £799.00 View LONDON, United Kingdom",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
  },
  {
   "id": "rome-congress-course-2027-infiltration-techniques-iclo-2027-04-17",
@@ -54445,7 +50248,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.legeforeningen.no/kurs/2026/9/37777/",
   "datesQuote": "ID. 37777 ADHD i allmennpraksis - Klinisk emnekurs i allmennmedisin 19-20. apr. 2027 Soria Moria Hotell og konferansesenter",
   "verifiedOn": "2026-11-30",
-  "lastVerified": "2026-11-30"
+  "lastVerified": "2026-11-30",
+  "listing": "course"
  },
  {
   "id": "cme-seminars-behavioral-health-neurology-and-geriatrics-for-primary-care-st-pete",
@@ -54530,7 +50334,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.rcsi.com/dublin/professional-cpd/cpdss/common-bile-duct-exploration/course-details",
   "datesQuote": "Course date 19 April 2027 Duration 7 hours Credits 7.5 Location RCSI Dublin",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "dermatoskopi-og-behandling-av-hudlesjoner-vestfoldkurset-larvik-19-ap-2027-04-19",
@@ -54558,7 +50363,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.legeforeningen.no/kurs/2026/11/37946/",
   "datesQuote": "ID. 37946 Dermatoskopi og behandling av hudlesjoner. Vestfoldkurset 19-20. apr. 2027 Farris Bad, Larvik",
   "verifiedOn": "2026-11-30",
-  "lastVerified": "2026-11-30"
+  "lastVerified": "2026-11-30",
+  "listing": "course"
  },
  {
   "id": "ircad-tips-and-tricks-for-therapeutic-eus-advanced-course-strasbourg-19-apr-2027",
@@ -54586,7 +50392,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.ircad.fr/course/2027-tips-tricks-for-therapeutic-eus-advanced-course/",
   "datesQuote": "Available: April 19-20, 2027",
   "verifiedOn": "2026-11-30",
-  "lastVerified": "2026-11-30"
+  "lastVerified": "2026-11-30",
+  "listing": "course"
  },
  {
   "dateStatus": "confirmed",
@@ -54671,62 +50478,6 @@ window.HOGGY_CONFERENCES = [
   "lastVerified": "2026-11-27"
  },
  {
-  "id": "rcs-england-advanced-trauma-life-support-atls-instructor-course-lond-2027-04-19",
-  "name": "RCS England Advanced Trauma Life Support (ATLS) Instructor Course (London, 19 Apr 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Emergency Medicine",
-  "city": "London",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 51.5252,
-  "lng": -0.1286,
-  "start": "2027-04-19",
-  "end": "2027-04-20",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-instructor-course-11e/",
-  "blurb": "RCS England Advanced Trauma Life Support (ATLS) Instructor course session in London, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-instructor-course-11e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-instructor-course-11e/",
-  "datesQuote": "Mon 19 Apr 2027 - Tue 20 Apr 2027 View £799.00 View LONDON, United Kingdom",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
-  "id": "rcs-england-basic-surgical-skills-bss-course-guildford-19-apr-2027-2027-04-19",
-  "name": "RCS England Basic Surgical Skills (BSS) Course (Guildford, 19 Apr 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Surgery",
-  "city": "Guildford",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 51.2354,
-  "lng": -0.5746,
-  "start": "2027-04-19",
-  "end": "2027-04-20",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/basic-surgical-skills-bss-course-07e/",
-  "blurb": "RCS England Basic Surgical Skills (BSS) course session in Guildford, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/basic-surgical-skills-bss-course-07e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/basic-surgical-skills-bss-course-07e/",
-  "datesQuote": "Mon 19 Apr 2027 - Tue 20 Apr 2027 View £700.00 View GUILDFORD, United Kingdom",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
   "id": "rsm-ai-in-medicine-introductory-course-uk-edition-2027",
   "name": "RSM AI in Medicine Introductory Course: UK Edition",
   "organiser": "Royal Society of Medicine",
@@ -54780,7 +50531,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.rcsi.com/dublin/professional-cpd/cpdss/train-the-trainer-4/course-details",
   "datesQuote": "Course date 19 April 2027 Duration 7 hours Credits 6 Location RCSI Dublin",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "dateStatus": "confirmed",
@@ -54922,35 +50674,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.pcds.org.uk/events/pcds-events",
   "datesQuote": "Dermatology from Scratch Tuesday, 20 April 2027 Manchester",
   "verifiedOn": "2026-11-29",
-  "lastVerified": "2026-11-29"
- },
- {
-  "id": "rcs-england-advanced-trauma-life-support-atls-instructor-course-harr-2027-04-20",
-  "name": "RCS England Advanced Trauma Life Support (ATLS) Instructor Course (Harrogate, 20 Apr 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Emergency Medicine",
-  "city": "Harrogate",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 53.99,
-  "lng": -1.54,
-  "start": "2027-04-20",
-  "end": "2027-04-21",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-instructor-course-11e/",
-  "blurb": "RCS England Advanced Trauma Life Support (ATLS) Instructor course session in Harrogate, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-instructor-course-11e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-instructor-course-11e/",
-  "datesQuote": "Tue 20 Apr 2027 - Wed 21 Apr 2027 View £799.00 View HARROGATE, United Kingdom",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-29",
+  "listing": "course"
  },
  {
   "id": "seventh-johns-hopkins-rehabilitation-network-limb-loss-and-2027",
@@ -55123,34 +50848,6 @@ window.HOGGY_CONFERENCES = [
   "verifiedOn": "2026-11-18",
   "lastVerified": "2026-11-18",
   "provenance": "organiser-page"
- },
- {
-  "id": "basic-surgical-skills-edinburgh-apr-2027-2027-04-21",
-  "name": "Basic Surgical Skills (Edinburgh, Apr 2027)",
-  "organiser": "Royal College of Surgeons of Edinburgh (RCSEd)",
-  "specialty": "Surgery",
-  "city": "Edinburgh",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 55.95,
-  "lng": -3.19,
-  "start": "2027-04-21",
-  "end": "2027-04-22",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://services.rcsed.ac.uk/events-courses/course-details-basic-surgical-skills/",
-  "blurb": "Two-day RCSEd course in core surgical techniques for FY1 doctors and above.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://services.rcsed.ac.uk/events-courses/course-details-basic-surgical-skills",
-  "datesSourceUrl": "https://services.rcsed.ac.uk/events-courses/course-details-basic-surgical-skills",
-  "datesQuote": "21 Apr 2027 - Book online",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
  },
  {
   "id": "britspine-2027",
@@ -55349,7 +51046,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.rcsi.com/dublin/professional-cpd/cpdss/management-of-complex-aortic-aneurysms/course-details",
   "datesQuote": "Course date 21 April 2027 Duration 7 hours Credits 7.5 Location RCSI Dublin",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "mayo-cv-heart-to-heart-advances-in-cardiovascular-critical-care-and-resu-2027",
@@ -55433,35 +51131,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.pcds.org.uk/events/pcds-events",
   "datesQuote": "Dermoscopy for Absolute Beginners Wednesday, 21 April 2027 Manchester",
   "verifiedOn": "2026-11-29",
-  "lastVerified": "2026-11-29"
- },
- {
-  "id": "rcs-england-advanced-trauma-life-support-atls-instructor-course-lond-2027-04-21",
-  "name": "RCS England Advanced Trauma Life Support (ATLS) Instructor Course (London, 21 Apr 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Emergency Medicine",
-  "city": "London",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 51.5252,
-  "lng": -0.1286,
-  "start": "2027-04-21",
-  "end": "2027-04-22",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-instructor-course-11e/",
-  "blurb": "RCS England Advanced Trauma Life Support (ATLS) Instructor course session in London, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-instructor-course-11e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-instructor-course-11e/",
-  "datesQuote": "Wed 21 Apr 2027 - Thu 22 Apr 2027 View £799.00 View LONDON, United Kingdom",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-29",
+  "listing": "course"
  },
  {
   "id": "skandinavisk-ct-kurs-i-vestfold-larvik-21-apr-2027-2027-04-21",
@@ -55489,7 +51160,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.legeforeningen.no/kurs/2026/8/37733/",
   "datesQuote": "ID. 37733 Skandinavisk CT-kurs i Vestfold 21-23. apr. 2027 Farris Bad, Larvik",
   "verifiedOn": "2026-11-30",
-  "lastVerified": "2026-11-30"
+  "lastVerified": "2026-11-30",
+  "listing": "course"
  },
  {
   "dateStatus": "estimated",
@@ -55627,7 +51299,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.ae-gmbh.com/ae-veranstaltungen",
   "datesQuote": "22.04.2027 - 24.04.2027 Baden-Baden AE-Basis-Kompaktkurs Standards in der Hüft- und Knieendoprothetik",
   "verifiedOn": "2026-11-27",
-  "lastVerified": "2026-11-27"
+  "lastVerified": "2026-11-27",
+  "listing": "course"
  },
  {
   "id": "basic-level-1-emergency-ultrasound-cork-apr-2027-2027-04-22",
@@ -55655,7 +51328,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.rcsi.com/dublin/professional-cpd/cpdss/basic-level-1-emergency-ultrasound-6/course-details",
   "datesQuote": "Course date 22 April 2027 Duration 7 hours Credits 7.5 Location Cork",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "dateStatus": "estimated",
@@ -55848,7 +51522,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.cirse.org/onsite/event-calendar/",
   "datesQuote": "Apr 22 2027 - Apr 23 2027 ESIR course – MSK Embolization Berlin, Germany",
   "verifiedOn": "2026-11-29",
-  "lastVerified": "2026-11-29"
+  "lastVerified": "2026-11-29",
+  "listing": "course"
  },
  {
   "id": "esot-hesperis-course-2027",
@@ -55988,7 +51663,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.npinstitute.com/courses/dermatologic-procedures-2027",
   "datesQuote": "Austin in April | DoubleTree by Hilton Austin April 22 - 23, 2027",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "npi-joint-exam-and-injections-with-an-introduction-to-ultrasound-guidance-th-2",
@@ -56016,7 +51692,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.npinstitute.com/courses/joint-exam-and-injections-with-ultrasound-guidance-the-first-step-2027",
   "datesQuote": "Austin in April | DoubleTree by Hilton Austin April 22 - 23, 2027",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "npi-point-of-care-ultrasound-pocus-austin-apr-2027-2027",
@@ -56044,7 +51721,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.npinstitute.com/courses/point-of-care-ultrasound-2027",
   "datesQuote": "Austin in April | DoubleTree by Hilton Austin April 22 - 23, 2027",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "pcds-dermoscopy-for-intermediates-manchester-22-apr-2027",
@@ -56072,7 +51750,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.pcds.org.uk/events/pcds-events",
   "datesQuote": "Dermoscopy for Intermediates Thursday, 22 April 2027 Manchester",
   "verifiedOn": "2026-11-29",
-  "lastVerified": "2026-11-29"
+  "lastVerified": "2026-11-29",
+  "listing": "course"
  },
  {
   "dateStatus": "estimated",
@@ -56825,34 +52504,6 @@ window.HOGGY_CONFERENCES = [
   "lastVerified": "2026-11-26"
  },
  {
-  "id": "rcophth-manual-small-incision-cataract-surgery-course-2027",
-  "name": "RCOphth Manual Small Incision Cataract Surgery Course 2027",
-  "organiser": "Royal College of Ophthalmologists (RCOphth)",
-  "specialty": "Ophthalmology",
-  "city": "London",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 51.5072,
-  "lng": -0.1276,
-  "start": "2027-04-23",
-  "end": "2027-04-23",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcophth.ac.uk/courses-and-events/manual-small-incision-cataract-surgery-2/",
-  "blurb": "A one-day Royal College of Ophthalmologists manual small incision cataract surgery course, in London.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcophth.ac.uk/courses-and-events/manual-small-incision-cataract-surgery-2/",
-  "datesSourceUrl": "https://www.rcophth.ac.uk/courses-and-events/manual-small-incision-cataract-surgery-2/",
-  "datesQuote": "23 April 2027 Course",
-  "verifiedOn": "2026-11-25",
-  "lastVerified": "2026-11-25"
- },
- {
   "id": "rcpsych-faculty-of-intellectual-disability-spring-conference-202-2027-04-23",
   "name": "RCPsych Faculty of Intellectual Disability Spring Conference 2027",
   "organiser": "Royal College of Psychiatrists (RCPsych)",
@@ -56906,7 +52557,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/training-the-trainers-developing-teaching-skills/",
   "datesQuote": "Fri 23 Apr 2027 View £750.00 View LONDON, United Kingdom",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "rfa-kurs-orthopadische-rheumatologie-fur-rheumatolog-innen-hannover-apr-2027",
@@ -56934,7 +52586,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.dgrh.de/finden/veranstaltungen/",
   "datesQuote": "23.04.2027 Hannover Eine Veranstaltung der Rheumatologischen Fortbildungsakademie GmbH",
   "verifiedOn": "2026-11-29",
-  "lastVerified": "2026-11-29"
+  "lastVerified": "2026-11-29",
+  "listing": "course"
  },
  {
   "id": "uchicago-beyond-the-basics-innovations-and-controversies-in-benign-2027",
@@ -57070,7 +52723,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.npinstitute.com/courses/exercise-stress-testing-2027",
   "datesQuote": "Austin in April | DoubleTree by Hilton Austin April 24 - 25, 2027",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "npi-musculoskeletal-ultrasound-scanning-and-injection-guidance-the-next-step-2",
@@ -57098,7 +52752,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.npinstitute.com/courses/musculoskeletal-ultrasound-scanning-and-injection-guidance-the-next-step-2027",
   "datesQuote": "Austin in April | DoubleTree by Hilton Austin April 24 - 25, 2027",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "npi-women-s-health-office-procedures-and-menopause-management-austin-apr-2027-20",
@@ -57126,35 +52781,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.npinstitute.com/courses/womens-health-procedures-and-menopause-management",
   "datesQuote": "Austin in April | DoubleTree by Hilton Austin April 24 - 25, 2027",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
-  "id": "rcs-england-advanced-trauma-life-support-atls-provider-course-manche-2027-04-24",
-  "name": "RCS England Advanced Trauma Life Support (ATLS) Provider Course (Manchester, 24 Apr 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Emergency Medicine",
-  "city": "Manchester",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 53.48,
-  "lng": -2.24,
-  "start": "2027-04-24",
-  "end": "2027-04-25",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "blurb": "RCS England Advanced Trauma Life Support (ATLS) Provider course session in Manchester, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "datesQuote": "Sat 24 Apr 2027 - Sun 25 Apr 2027 View £1,075.00 View Manchester, United Kingdom",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "rcs-england-training-the-trainers-developing-educator-skills-ttt-cou-2027-04-24",
@@ -57182,7 +52810,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/training-the-trainers-developing-teaching-skills/",
   "datesQuote": "Sat 24 Apr 2027 View £750.00 View LONDON, United Kingdom",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "vcu-31st-annual-virginia-liver-symposium-and-update-in-2027",
@@ -57377,35 +53006,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.rcsi.com/dublin/professional-cpd/cpdss/fundamentals-of-primary-total-hip-arthroplasty/course-details",
   "datesQuote": "Course date 26 April 2027 Duration 7 hours Credits 7.5 Location RCSI Dublin",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
-  "id": "hostile-environment-surgical-training-hest-uk-edinburgh-apr-2027-2027-04-26",
-  "name": "Hostile Environment Surgical Training (HEST-UK) (Edinburgh, Apr 2027)",
-  "organiser": "Royal College of Surgeons of Edinburgh (RCSEd)",
-  "specialty": "Surgery",
-  "city": "Edinburgh",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 55.95,
-  "lng": -3.19,
-  "start": "2027-04-26",
-  "end": "2027-04-30",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://services.rcsed.ac.uk/events-courses/hostile-environment-surgical-training-united-kingdom-hest-uk/",
-  "blurb": "Five-day cadaveric course at RCSEd on surgery in conflict and austere settings.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://services.rcsed.ac.uk/events-courses/hostile-environment-surgical-training-united-kingdom-hest-uk",
-  "datesSourceUrl": "https://services.rcsed.ac.uk/events-courses/hostile-environment-surgical-training-united-kingdom-hest-uk",
-  "datesQuote": "26 Apr 2027 - Enquire now",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "icit-klinisk-fordypning-for-fastleger-smerte-og-symptomforstaelse-og-2027-04-26",
@@ -57521,34 +53123,6 @@ window.HOGGY_CONFERENCES = [
   "lastVerified": "2026-11-18"
  },
  {
-  "id": "rcs-england-basic-surgical-skills-bss-course-london-26-apr-2027-2027-04-26",
-  "name": "RCS England Basic Surgical Skills (BSS) Course (London, 26 Apr 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Surgery",
-  "city": "London",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 51.5252,
-  "lng": -0.1286,
-  "start": "2027-04-26",
-  "end": "2027-04-27",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/basic-surgical-skills-bss-course-07e/",
-  "blurb": "RCS England Basic Surgical Skills (BSS) course session in London, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/basic-surgical-skills-bss-course-07e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/basic-surgical-skills-bss-course-07e/",
-  "datesQuote": "Mon 26 Apr 2027 - Tue 27 Apr 2027 View £849.00 View LONDON, United Kingdom",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
   "id": "rsm-psychiatry-rethinking-functional-neurological-disorder-a-2027",
   "name": "RSM Psychiatry: Rethinking functional neurological disorder: A transdiagnostic debate",
   "organiser": "Royal Society of Medicine",
@@ -57631,7 +53205,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.caep.ca/cpd-courses/aime",
   "datesQuote": "AIME Halifax, NS April 27, 2027 Pre-con to Rural & Remote",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "emsb-course-newcastle-upon-tyne-apr-2027",
@@ -57659,7 +53234,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.britishburnassociation.org/calendar/",
   "datesQuote": "Emergency Management of Severe Burns (EMSB) Course 27 April 2027 at Royal Victoria Infirmary",
   "verifiedOn": "2026-11-29",
-  "lastVerified": "2026-11-29"
+  "lastVerified": "2026-11-29",
+  "listing": "course"
  },
  {
   "id": "ipeg-2027-annual-meeting",
@@ -58002,7 +53578,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.caep.ca/cpd-courses/aime",
   "datesQuote": "AIME Halifax, NS April 28, 2027 Pre-con to Rural & Remote",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "dateStatus": "confirmed",
@@ -58185,62 +53762,6 @@ window.HOGGY_CONFERENCES = [
   "sourceUrl": "https://www.pri-med.com/cme-conferences/west",
   "datesSourceUrl": "https://www.pri-med.com/cme-conferences/west",
   "datesQuote": "Anaheim Convention Center | Anaheim , CA Wednesday−Friday, April 28−30, 2027",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
-  "id": "rcs-england-advanced-trauma-life-support-atls-provider-course-basild-2027-04-28",
-  "name": "RCS England Advanced Trauma Life Support (ATLS) Provider Course (Basildon, 28 Apr 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Emergency Medicine",
-  "city": "Basildon",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 51.5761,
-  "lng": 0.4886,
-  "start": "2027-04-28",
-  "end": "2027-04-29",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "blurb": "RCS England Advanced Trauma Life Support (ATLS) Provider course session in Basildon, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "datesQuote": "Wed 28 Apr 2027 - Thu 29 Apr 2027 View £795.00 View BASILDON, United Kingdom",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
-  "id": "rcs-england-basic-surgical-skills-bss-course-london-28-apr-2027-2027-04-28",
-  "name": "RCS England Basic Surgical Skills (BSS) Course (London, 28 Apr 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Surgery",
-  "city": "London",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 51.5252,
-  "lng": -0.1286,
-  "start": "2027-04-28",
-  "end": "2027-04-29",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/basic-surgical-skills-bss-course-07e/",
-  "blurb": "RCS England Basic Surgical Skills (BSS) course session in London, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/basic-surgical-skills-bss-course-07e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/basic-surgical-skills-bss-course-07e/",
-  "datesQuote": "Wed 28 Apr 2027 - Thu 29 Apr 2027 View £849.00 View LONDON, United Kingdom",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26"
  },
@@ -58554,7 +54075,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.bdc.de/events/vats-op-kurs-anatomische-segmentresektion-sleeve-lobektomie-29-30-april-2027-koeln/",
   "datesQuote": "29.04. bis 30.04.2027 freie Plätze Anmelden Termin merken (.ics) VATS OP Kurs: Anatomische Segmentresektion, Sleeve-Lobektomie Fachgebiete",
   "verifiedOn": "2026-11-27",
-  "lastVerified": "2026-11-27"
+  "lastVerified": "2026-11-27",
+  "listing": "course"
  },
  {
   "id": "bdi-innere-medizin-kompakt-meran-apr-2027-2027-04-29",
@@ -58880,34 +54402,6 @@ window.HOGGY_CONFERENCES = [
   "sourceUrl": "https://www.rcpsych.ac.uk/events/conferences/detail/2027/04/29/default-calendar/psychiatry--many-paths--one-profession.-rcpsych-psychiatric-residents--uk-conference-2027",
   "datesSourceUrl": "https://www.rcpsych.ac.uk/events/conferences/detail/2027/04/29/default-calendar/psychiatry--many-paths--one-profession.-rcpsych-psychiatric-residents--uk-conference-2027",
   "datesQuote": "Psychiatry: Many paths, one profession – RCPsych Psychiatric Residents’ UK Conference 2027 back to events 29 Apr 29 and 30 April 2027",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
-  "id": "rcs-england-advanced-trauma-life-support-atls-provider-course-hastin-2027-04-29",
-  "name": "RCS England Advanced Trauma Life Support (ATLS) Provider Course (Hastings, 29 Apr 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Emergency Medicine",
-  "city": "Hastings",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 50.855,
-  "lng": 0.5833,
-  "start": "2027-04-29",
-  "end": "2027-04-30",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "blurb": "RCS England Advanced Trauma Life Support (ATLS) Provider course session in Hastings, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "datesQuote": "Thu 29 Apr 2027 - Fri 30 Apr 2027 View £770.00 View Hastings, United Kingdom",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26"
  },
@@ -59326,34 +54820,6 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Eastern Spring Conference 2027 - Physical health with SMI/ Sport psychiatry/exercise/non-pharmacology prescribing back to events 30 Apr One Day Event",
   "verifiedOn": "2026-11-25",
   "lastVerified": "2026-11-25"
- },
- {
-  "id": "rcs-england-surgical-skills-for-students-and-health-professionals-ss-2027-04-30",
-  "name": "RCS England Surgical Skills for Students and Health Professionals (SSSHP) Course (London, 30 Apr 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Surgery",
-  "city": "London",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 51.5252,
-  "lng": -0.1286,
-  "start": "2027-04-30",
-  "end": "2027-04-30",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/surgical-skills-for-students-and-health-professionals/",
-  "blurb": "RCS England Surgical Skills for Students and Health Professionals (SSSHP) course session in London, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/surgical-skills-for-students-and-health-professionals/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/surgical-skills-for-students-and-health-professionals/",
-  "datesQuote": "Fri 30 Apr 2027 View £299.00 View LONDON, United Kingdom",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
  },
  {
   "id": "rcsed-qi-audit-symposium-2027",
@@ -60059,7 +55525,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.caep.ca/cpd-courses/aime-clinical-cadaver",
   "datesQuote": "AIME Clinical Cadaver Halifax, NS May 2, 2027",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "ccmg-2027-annual-scientific-meeting",
@@ -60314,7 +55781,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.gcus.com/ultrasound/live-course/POCUS-for-Family-Medicine-2027-1",
   "datesQuote": "DISCOUNT! POCUS for Family Medicine Dates: May 3 - 5, 2027",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "preventive-medicine-2027",
@@ -60426,7 +55894,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.dwg.org/veranstaltung/basiskurs-der-akademie-der-dwg-ggmbh-praxis-modul-5/",
   "datesQuote": "Ort: Berlin Zeitraum: 04.–05.05.2027",
   "verifiedOn": "2026-11-27",
-  "lastVerified": "2026-11-27"
+  "lastVerified": "2026-11-27",
+  "listing": "course"
  },
  {
   "id": "kqip-northwest-qi-event-2027-2027-05-04",
@@ -60535,35 +56004,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.gcus.com/ultrasound/live-course/POCUS-for-Internal-Medicine-2027-1",
   "datesQuote": "DISCOUNT! POCUS for Internal Medicine Dates: May 4 - 5, 2027",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
-  "id": "rcs-england-basic-surgical-skills-bss-course-london-4-may-2027-2027-05-04",
-  "name": "RCS England Basic Surgical Skills (BSS) Course (London, 4 May 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Surgery",
-  "city": "London",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 51.5252,
-  "lng": -0.1286,
-  "start": "2027-05-04",
-  "end": "2027-05-05",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/basic-surgical-skills-bss-course-07e/",
-  "blurb": "RCS England Basic Surgical Skills (BSS) course session in London, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/basic-surgical-skills-bss-course-07e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/basic-surgical-skills-bss-course-07e/",
-  "datesQuote": "Tue 04 May 2027 - Wed 05 May 2027 View £849.00 View LONDON, United Kingdom",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "sfar-acces-vasculaires-superficiels-echoguides-paris-4-may-2027",
@@ -60591,7 +56033,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://sfar.org/evenement/acces-vasculaires-superficiels-echoguides-mai-2027/",
   "datesQuote": "Accès vasculaires superficiels échoguidés – Mai 2027 4 mai 2027 - 5 mai 2027 Type inscriptions Tarif Médecins, internes, FFI avec Pack éducationnel",
   "verifiedOn": "2026-11-30",
-  "lastVerified": "2026-11-30"
+  "lastVerified": "2026-11-30",
+  "listing": "course"
  },
  {
   "dateStatus": "confirmed",
@@ -60902,7 +56345,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.dwg.org/veranstaltung/basiskurs-der-akademie-der-dwg-ggmbh-praxis-modul-6/",
   "datesQuote": "Ort: Berlin Zeitraum: 05.–06.05.2027",
   "verifiedOn": "2026-11-27",
-  "lastVerified": "2026-11-27"
+  "lastVerified": "2026-11-27",
+  "listing": "course"
  },
  {
   "dateStatus": "confirmed",
@@ -61476,7 +56920,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.rcsi.com/dublin/professional-cpd/cpdss/obstetrical-emergencies/course-details",
   "datesQuote": "Course date 06 May 2027 Duration 7 hours Credits 7.5 Location RCSI Dublin",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "musc-evidence-based-drug-therapy-update-2027",
@@ -61533,34 +56978,6 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Date & Location Thursday, May 6, 2027, 9:30 AM - Friday, May 7, 2027, 4:00 PM, Nationwide Children's Hospital Conference Center, Columbus, OH",
   "verifiedOn": "2026-11-25",
   "lastVerified": "2026-11-25"
- },
- {
-  "id": "rcs-england-specialty-skills-in-emergency-surgery-and-trauma-sset-co-2027-05-06",
-  "name": "RCS England Specialty Skills in Emergency Surgery and Trauma (SSET) Course (London, 6 May 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Surgery",
-  "city": "London",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 51.5252,
-  "lng": -0.1286,
-  "start": "2027-05-06",
-  "end": "2027-05-07",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/specialty-skills-in-emergency-surgery-and-trauma-sset/",
-  "blurb": "RCS England Specialty Skills in Emergency Surgery and Trauma (SSET) course session in London, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/specialty-skills-in-emergency-surgery-and-trauma-sset/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/specialty-skills-in-emergency-surgery-and-trauma-sset/",
-  "datesQuote": "Thu 06 May 2027 - Fri 07 May 2027 View £899.00 View LONDON, United Kingdom",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
  },
  {
   "id": "reunion-del-grupo-de-trabajo-de-urologia-funcional-femenina-y-urodinamica-aeu-20",
@@ -61816,7 +57233,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.bdi.de/fortbildung/seite-3/",
   "datesQuote": "07.05.2027 - 08.05.2027 Bayerisch Gmain Bayern Praktische Kurse Echokardiografie Kompaktkurs (entspr. der DEGUM Qualitätsrichtlinien) Präsenzveranstaltung",
   "verifiedOn": "2026-11-29",
-  "lastVerified": "2026-11-29"
+  "lastVerified": "2026-11-29",
+  "listing": "course"
  },
  {
   "dateStatus": "estimated",
@@ -62071,34 +57489,6 @@ window.HOGGY_CONFERENCES = [
   "provenance": "organiser-page"
  },
  {
-  "id": "rcs-england-advanced-trauma-life-support-atls-reverification-course-2027-05-09",
-  "name": "RCS England Advanced Trauma Life Support (ATLS) Reverification Course (Cirencester, 9 May 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Emergency Medicine",
-  "city": "Cirencester",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 51.719,
-  "lng": -1.968,
-  "start": "2027-05-09",
-  "end": "2027-05-09",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-reverification-course-11e/",
-  "blurb": "RCS England Advanced Trauma Life Support (ATLS) Reverification course session in Cirencester, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-reverification-course-11e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-reverification-course-11e/",
-  "datesQuote": "Sun 09 May 2027 View £660.00 View Cirencester, United Kingdom",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
   "id": "akuttmedisin-for-legevaktspersonell-gardermoen-10-may-2027-2027-05-10",
   "name": "Akuttmedisin for legevaktspersonell (Gardermoen, 10 May 2027)",
   "organiser": "Den norske legeforening (course catalogue)",
@@ -62124,7 +57514,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.legeforeningen.no/kurs/2026/5/37582/",
   "datesQuote": "ID. 37582 Akuttmedisin for legevaktspersonell 10-11. mai 2027 Garder Kurs og konferansesenter",
   "verifiedOn": "2026-11-30",
-  "lastVerified": "2026-11-30"
+  "lastVerified": "2026-11-30",
+  "listing": "course"
  },
  {
   "id": "bapen-edgbaston-clinical-nutrition-course-2027",
@@ -62153,34 +57544,6 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Start: 10 May, 2027 9:00 am End: 11 May, 2027 5:00 pm Edgbaston Park Hotel & Conference Centre, Birmingham",
   "verifiedOn": "2026-11-30",
   "lastVerified": "2026-11-30"
- },
- {
-  "id": "basic-surgical-skills-edinburgh-may-2027-2027-05-10",
-  "name": "Basic Surgical Skills (Edinburgh, May 2027)",
-  "organiser": "Royal College of Surgeons of Edinburgh (RCSEd)",
-  "specialty": "Surgery",
-  "city": "Edinburgh",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 55.95,
-  "lng": -3.19,
-  "start": "2027-05-10",
-  "end": "2027-05-11",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://services.rcsed.ac.uk/events-courses/course-details-basic-surgical-skills/",
-  "blurb": "Two-day RCSEd course in core surgical techniques for FY1 doctors and above.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://services.rcsed.ac.uk/events-courses/course-details-basic-surgical-skills",
-  "datesSourceUrl": "https://services.rcsed.ac.uk/events-courses/course-details-basic-surgical-skills",
-  "datesQuote": "10 May 2027 - Book online",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
  },
  {
   "id": "bssh-hand-wrist-arthroplasty-course-2027-2027-05-10",
@@ -62236,7 +57599,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.caep.ca/cpd-courses/aime",
   "datesQuote": "AIME Toronto, ON May 10, 2027 Pre-con to North York's EM Update",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "caep-trik-trauma-resuscitation-course-calgary-may-2027",
@@ -62264,7 +57628,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.caep.ca/cpd-courses/trik",
   "datesQuote": "TRIK 2-Day Calgary, AB KidSIM Pediatric Simulation Program May 10-11, 2027",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "eso-refresher-course-on-pancreatic-cancer-2027",
@@ -62375,7 +57740,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.ircad.fr/course/2027-hands-on-mastery-of-gynecologic-laparoscopic-complications/",
   "datesQuote": "Available: May 10-12, 2027",
   "verifiedOn": "2026-11-30",
-  "lastVerified": "2026-11-30"
+  "lastVerified": "2026-11-30",
+  "listing": "course"
  },
  {
   "id": "lower-limb-flaps-cadaver-lab-iclo-verona-may-2027-2027-05-10",
@@ -62403,7 +57769,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.iclo.eu/corsi/i-lembi-dellarto-inferiore-cadaver-lab/",
   "datesQuote": "INFORMAZIONI CORSO Data 10/05/2027 Luogo Verona Durata 2 giorni",
   "verifiedOn": "2026-11-30",
-  "lastVerified": "2026-11-30"
+  "lastVerified": "2026-11-30",
+  "listing": "course"
  },
  {
   "id": "mayo-47th-annual-practice-of-internal-medicine-2027",
@@ -62487,7 +57854,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.rcsi.com/dublin/professional-cpd/cpdss/national-robotic-surgery-training-16/course-details",
   "datesQuote": "Course date 10 May 2027 Duration 7 hours Credits 7 Location RCSI Dublin",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "dateStatus": "estimated",
@@ -62540,34 +57908,6 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Date: 10 May 2027 - 11 May 2027 Time: 09.30 - 15.15 Location Royal College of Paediatrics and Child Health 5-11 Theobalds Road London",
   "verifiedOn": "2026-11-27",
   "lastVerified": "2026-11-27"
- },
- {
-  "id": "rcs-england-advanced-trauma-life-support-atls-provider-course-rother-2027-05-10",
-  "name": "RCS England Advanced Trauma Life Support (ATLS) Provider Course (Rotherham, 10 May 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Emergency Medicine",
-  "city": "Rotherham",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 53.43,
-  "lng": -1.3572,
-  "start": "2027-05-10",
-  "end": "2027-05-11",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "blurb": "RCS England Advanced Trauma Life Support (ATLS) Provider course session in Rotherham, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "datesQuote": "Mon 10 May 2027 - Tue 11 May 2027 View £750.00 View ROTHERHAM, United Kingdom",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
  },
  {
   "id": "ems-vietnam-emergency-care-conference-2027",
@@ -62748,7 +58088,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.caep.ca/cpd-courses/aime",
   "datesQuote": "AIME Toronto, ON May 11, 2027 Pre-con to North York's EM Update",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "grunnkurs-c-del-2-helsefremmende-arbeid-stavanger-11-may-2027-2027-05-11",
@@ -62776,7 +58117,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.legeforeningen.no/kurs/2026/9/37771/",
   "datesQuote": "ID. 37771 Grunnkurs C, del 2 - Helsefremmende arbeid 11-13. mai 2027 Scandic Stavanger City",
   "verifiedOn": "2026-11-30",
-  "lastVerified": "2026-11-30"
+  "lastVerified": "2026-11-30",
+  "listing": "course"
  },
  {
   "dateStatus": "confirmed",
@@ -62856,34 +58198,6 @@ window.HOGGY_CONFERENCES = [
   "sourceUrl": "https://www.rcpsych.ac.uk/events/conferences/detail/2027/05/11/default-calendar/medical-education-conference-2027",
   "datesSourceUrl": "https://www.rcpsych.ac.uk/events/conferences/detail/2027/05/11/default-calendar/medical-education-conference-2027",
   "datesQuote": "Medical Education Conference 2027 back to events 11 May In-person event day one 12 May In-person event day two",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
-  "id": "rcs-england-care-of-the-critically-ill-surgical-patient-ccrisp-provi-2027-05-11",
-  "name": "RCS England Care of the Critically Ill Surgical Patient CCrISP Provider Course (London, 11 May 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Surgery",
-  "city": "London",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 51.5252,
-  "lng": -0.1286,
-  "start": "2027-05-11",
-  "end": "2027-05-12",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/care-of-the-critically-ill-surgical-patient-ccrisp-provider-course-05e/",
-  "blurb": "RCS England Care of the Critically Ill Surgical Patient CCrISP Provider course session in London, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/care-of-the-critically-ill-surgical-patient-ccrisp-provider-course-05e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/care-of-the-critically-ill-surgical-patient-ccrisp-provider-course-05e/",
-  "datesQuote": "Tue 11 May 2027 - Wed 12 May 2027 View £859.00 View LONDON, United Kingdom",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26"
  },
@@ -63078,7 +58392,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://services.rcsed.ac.uk/events-courses/advanced-trauma-life-support-atls",
   "datesQuote": "12 May 2027 FULL",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "dateStatus": "estimated",
@@ -63570,62 +58885,6 @@ window.HOGGY_CONFERENCES = [
   "datesConfirmed": false
  },
  {
-  "id": "rcs-england-care-of-the-critically-ill-surgical-patient-ccrisp-provi-2027-05-12",
-  "name": "RCS England Care of the Critically Ill Surgical Patient CCrISP Provider Course (Hastings, 12 May 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Surgery",
-  "city": "Hastings",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 50.855,
-  "lng": 0.5833,
-  "start": "2027-05-12",
-  "end": "2027-05-13",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/care-of-the-critically-ill-surgical-patient-ccrisp-provider-course-05e/",
-  "blurb": "RCS England Care of the Critically Ill Surgical Patient CCrISP Provider course session in Hastings, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/care-of-the-critically-ill-surgical-patient-ccrisp-provider-course-05e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/care-of-the-critically-ill-surgical-patient-ccrisp-provider-course-05e/",
-  "datesQuote": "Wed 12 May 2027 - Thu 13 May 2027 View £450.00 View Hastings, United Kingdom",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
-  "id": "rcs-england-surgical-skills-for-students-and-health-professionals-ss-2027-05-12",
-  "name": "RCS England Surgical Skills for Students and Health Professionals (SSSHP) Course (Liverpool, 12 May 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Surgery",
-  "city": "Liverpool",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 53.41,
-  "lng": -2.99,
-  "start": "2027-05-12",
-  "end": "2027-05-12",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/surgical-skills-for-students-and-health-professionals/",
-  "blurb": "RCS England Surgical Skills for Students and Health Professionals (SSSHP) course session in Liverpool, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/surgical-skills-for-students-and-health-professionals/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/surgical-skills-for-students-and-health-professionals/",
-  "datesQuote": "Wed 12 May 2027 View £170.00 View LIVERPOOL, United Kingdom",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
   "dateStatus": "estimated",
   "sourceUrl": "https://www.sidnet.org/",
   "id": "sid-annual-meeting-2027",
@@ -63959,34 +59218,6 @@ window.HOGGY_CONFERENCES = [
   "lastVerified": "2026-11-26"
  },
  {
-  "id": "advanced-trauma-life-support-atls-provider-course-kilkenny-may-202-2027-05-13",
-  "name": "Advanced Trauma Life Support (ATLS) Provider Course (Kilkenny, May 2027)",
-  "organiser": "Royal College of Surgeons in Ireland",
-  "specialty": "Emergency Medicine",
-  "city": "Kilkenny",
-  "country": "Ireland",
-  "countryCode": "IE",
-  "region": "Europe",
-  "lat": 52.6506,
-  "lng": -7.2514,
-  "start": "2027-05-13",
-  "end": "2027-05-14",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcsi.com/online/find-a-course/cpd/a/d/advanced-trauma-life-support-provider-05-kilkenny",
-  "blurb": "Two-day ATLS provider course run by RCSI in Kilkenny.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcsi.com/online/find-a-course/cpd/a/d/advanced-trauma-life-support-provider-05-kilkenny",
-  "datesSourceUrl": "https://www.rcsi.com/online/find-a-course/cpd/a/d/advanced-trauma-life-support-provider-05-kilkenny",
-  "datesQuote": "Next start date 13/14 May 2027",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
   "id": "anzaoms-asm-2027",
   "name": "ANZAOMS Annual Scientific Meeting 2027",
   "organiser": "Australian and New Zealand Association of Oral and Maxillofacial Surgeons",
@@ -64069,34 +59300,6 @@ window.HOGGY_CONFERENCES = [
   "verifiedOn": "2026-11-25"
  },
  {
-  "id": "care-of-the-critically-ill-surgical-patient-ccrisp-dublin-may-2027-2027-05-13",
-  "name": "Care of the Critically Ill Surgical Patient (CCrISP) (Dublin, May 2027)",
-  "organiser": "Royal College of Surgeons in Ireland",
-  "specialty": "Surgery",
-  "city": "Dublin",
-  "country": "Ireland",
-  "countryCode": "IE",
-  "region": "Europe",
-  "lat": 53.35,
-  "lng": -6.26,
-  "start": "2027-05-13",
-  "end": "2027-05-14",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcsi.com/online/find-a-course/cpd/c/a/care-of-the-critically-ill-surgical-patient-05-dublin",
-  "blurb": "Two-day RCSI CCrISP course in Dublin.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcsi.com/online/find-a-course/cpd/c/a/care-of-the-critically-ill-surgical-patient-05-dublin",
-  "datesSourceUrl": "https://www.rcsi.com/online/find-a-course/cpd/c/a/care-of-the-critically-ill-surgical-patient-05-dublin",
-  "datesQuote": "Next start date 13/14 May 2027",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
   "dateStatus": "estimated",
   "sourceUrl": "https://www.anmco.it/",
   "id": "anmco-congresso-2027",
@@ -64174,7 +59377,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.esgar.org/workshops/workshop-detail-view/liver-imaging-workshop-tromso",
   "datesQuote": "ESGAR presents Liver Imaging Workshop May 13 – 14, 2027 Tromsø, Norway",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "eshre-campus-fertility-preservation-edinburgh-2027",
@@ -64483,62 +59687,6 @@ window.HOGGY_CONFERENCES = [
   "sourceUrl": "https://www.rcpsych.ac.uk/events/conferences/detail/2027/05/13/default-calendar/pharmacology-and-pharmacogenetics---south-east-spring-conference-2027",
   "datesSourceUrl": "https://www.rcpsych.ac.uk/events/conferences/detail/2027/05/13/default-calendar/pharmacology-and-pharmacogenetics---south-east-spring-conference-2027",
   "datesQuote": "Pharmacology and pharmacogenetics - South East Spring Conference 2027 back to events 13 May One day event",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
-  "id": "rcs-england-advanced-trauma-life-support-atls-provider-course-peterb-2027-05-13",
-  "name": "RCS England Advanced Trauma Life Support (ATLS) Provider Course (Peterborough, 13 May 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Emergency Medicine",
-  "city": "Peterborough",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 52.5725,
-  "lng": -0.2431,
-  "start": "2027-05-13",
-  "end": "2027-05-14",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "blurb": "RCS England Advanced Trauma Life Support (ATLS) Provider course session in Peterborough, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "datesQuote": "Thu 13 May 2027 - Fri 14 May 2027 View £800.00 View PETERBOROUGH, United Kingdom",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
-  "id": "rcs-england-care-of-the-critically-ill-surgical-patient-ccrisp-provi-2027-05-13",
-  "name": "RCS England Care of the Critically Ill Surgical Patient CCrISP Provider Course (London, 13 May 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Surgery",
-  "city": "London",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 51.5252,
-  "lng": -0.1286,
-  "start": "2027-05-13",
-  "end": "2027-05-14",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/care-of-the-critically-ill-surgical-patient-ccrisp-provider-course-05e/",
-  "blurb": "RCS England Care of the Critically Ill Surgical Patient CCrISP Provider course session in London, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/care-of-the-critically-ill-surgical-patient-ccrisp-provider-course-05e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/care-of-the-critically-ill-surgical-patient-ccrisp-provider-course-05e/",
-  "datesQuote": "Thu 13 May 2027 - Fri 14 May 2027 View £859.00 View LONDON, United Kingdom",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26"
  },
@@ -64852,7 +60000,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.caep.ca/cpd-courses/aime",
   "datesQuote": "AIME Halifax, NS May 14, 2027 Pre-con to CAEP27",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "mer-cardiology-pulmonology-for-primary-care-san-diego-2027-05-14",
@@ -65073,7 +60222,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.ircad.fr/course/2027-wrist-arthroscopy-courses/",
   "datesQuote": "Available: May 14-15, 2027",
   "verifiedOn": "2026-11-30",
-  "lastVerified": "2026-11-30"
+  "lastVerified": "2026-11-30",
+  "listing": "course"
  },
  {
   "id": "iv-jornada-de-anestesiologia-do-centro-norte-jacen-2027",
@@ -65262,7 +60412,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.caep.ca/cpd-courses/aime",
   "datesQuote": "AIME Halifax, NS May 15, 2027 Pre-con to CAEP27",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "caep-aime-awake-halifax-15-may-2027",
@@ -65290,7 +60441,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.caep.ca/cpd-courses/aime-awake",
   "datesQuote": "AIME Awake Halifax, NS May 15, 2027",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "core-competencies-in-neurosurgery-cranial-dublin-may-2027-2027-05-15",
@@ -65318,7 +60470,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.rcsi.com/dublin/professional-cpd/cpdss/core-competencies-in-neurosurgery-2/course-details",
   "datesQuote": "Course date 15 May 2027 Duration 4 hours Credits 4 Location RCSI Dublin",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "dateStatus": "confirmed",
@@ -65404,90 +60557,6 @@ window.HOGGY_CONFERENCES = [
   "lastVerified": "2026-11-26"
  },
  {
-  "id": "rcs-england-advanced-trauma-life-support-atls-provider-course-merthy-2027-05-15",
-  "name": "RCS England Advanced Trauma Life Support (ATLS) Provider Course (Merthyr Tydfil, 15 May 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Emergency Medicine",
-  "city": "Merthyr Tydfil",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 51.7472,
-  "lng": -3.3781,
-  "start": "2027-05-15",
-  "end": "2027-05-16",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "blurb": "RCS England Advanced Trauma Life Support (ATLS) Provider course session in Merthyr Tydfil, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "datesQuote": "Sat 15 May 2027 - Sun 16 May 2027 View £865.00 View MERTHYR TYDFIL, United Kingdom",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
-  "id": "rcs-england-advanced-trauma-life-support-atls-reverification-course-2027-05-15",
-  "name": "RCS England Advanced Trauma Life Support (ATLS) Reverification Course (Manchester, 15 May 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Emergency Medicine",
-  "city": "Manchester",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 53.48,
-  "lng": -2.24,
-  "start": "2027-05-15",
-  "end": "2027-05-15",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-reverification-course-11e/",
-  "blurb": "RCS England Advanced Trauma Life Support (ATLS) Reverification course session in Manchester, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-reverification-course-11e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-reverification-course-11e/",
-  "datesQuote": "Sat 15 May 2027 View £645.00 View Manchester, United Kingdom",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
-  "id": "rcs-england-care-of-the-critically-ill-surgical-patient-ccrisp-provi-2027-05-15",
-  "name": "RCS England Care of the Critically Ill Surgical Patient CCrISP Provider Course (London, 15 May 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Surgery",
-  "city": "London",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 51.5252,
-  "lng": -0.1286,
-  "start": "2027-05-15",
-  "end": "2027-05-16",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/care-of-the-critically-ill-surgical-patient-ccrisp-provider-course-05e/",
-  "blurb": "RCS England Care of the Critically Ill Surgical Patient CCrISP Provider course session in London, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/care-of-the-critically-ill-surgical-patient-ccrisp-provider-course-05e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/care-of-the-critically-ill-surgical-patient-ccrisp-provider-course-05e/",
-  "datesQuote": "Sat 15 May 2027 - Sun 16 May 2027 View £859.00 View LONDON, United Kingdom",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
   "dateStatus": "confirmed",
   "sourceUrl": "https://www.caepconference.ca/registration-2027",
   "id": "caep-conference",
@@ -65546,34 +60615,6 @@ window.HOGGY_CONFERENCES = [
   "verifiedOn": "2026-11-18"
  },
  {
-  "id": "rcs-england-advanced-trauma-life-support-atls-reverification-course-2027-05-16",
-  "name": "RCS England Advanced Trauma Life Support (ATLS) Reverification Course (Manchester, 16 May 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Emergency Medicine",
-  "city": "Manchester",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 53.48,
-  "lng": -2.24,
-  "start": "2027-05-16",
-  "end": "2027-05-16",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-reverification-course-11e/",
-  "blurb": "RCS England Advanced Trauma Life Support (ATLS) Reverification course session in Manchester, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-reverification-course-11e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-reverification-course-11e/",
-  "datesQuote": "Sun 16 May 2027 View £645.00 View Manchester, United Kingdom",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
   "id": "introduction-to-adult-echocardiography-st-petersburg-may-2027-2027",
   "name": "Introduction to Adult Echocardiography (St. Petersburg, May 2027)",
   "organiser": "Gulfcoast Ultrasound Institute",
@@ -65599,7 +60640,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.gcus.com/ultrasound/live-course/introduction-to-adult-echocardiography-CME-course-2027-1",
   "datesQuote": "DISCOUNT! Introduction to Adult Echocardiography Dates: May 17 - 21, 2027",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "mayo-rhoton-de-oliveira-microsurgical-and-endoscopic-approaches-for-skull-b-2027",
@@ -65763,7 +60805,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://onkologi.dk/begivenhed/i-kursus-straaleterapi-3/",
   "datesQuote": "Kurset afholdes i Aarhus den 18.-19. maj 2027",
   "verifiedOn": "2026-11-29",
-  "lastVerified": "2026-11-29"
+  "lastVerified": "2026-11-29",
+  "listing": "course"
  },
  {
   "dateStatus": "confirmed",
@@ -65955,34 +60998,6 @@ window.HOGGY_CONFERENCES = [
   "lastVerified": "2026-11-27"
  },
  {
-  "id": "rcs-england-definitive-surgical-trauma-skills-dsts-course-nottingham-2027-05-18",
-  "name": "RCS England Definitive Surgical Trauma Skills (DSTS) Course (Nottingham, 18 May 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Surgery",
-  "city": "Nottingham",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 52.9548,
-  "lng": -1.1581,
-  "start": "2027-05-18",
-  "end": "2027-05-19",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/definitive-surgical-trauma-skills-dsts/",
-  "blurb": "RCS England Definitive Surgical Trauma Skills (DSTS) course session in Nottingham, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/definitive-surgical-trauma-skills-dsts/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/definitive-surgical-trauma-skills-dsts/",
-  "datesQuote": "Tue 18 May 2027 - Wed 19 May 2027 View £1,935.00 View NOTTINGHAM, United Kingdom",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
   "dateStatus": "confirmed",
   "sourceUrl": "https://www.saem.org/meetings-and-events/future-meetings",
   "id": "saem-annual-meeting",
@@ -66066,7 +61081,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.rcsi.com/dublin/professional-cpd/cpdss/ultrasound-level-1-sign-off/course-details",
   "datesQuote": "Course date 18 May 2027 Duration N/A Credits N/A Location RCSI Dublin",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "aeu-curso-de-cirugia-reconstructiva-uretral-madrid-19-may-2027",
@@ -66094,7 +61110,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.aeu.es/actividades/?tipo_evento=45",
   "datesQuote": "Cursos Presenciales Curso de cirugía reconstructiva uretral Madrid España Desde : 19/5/2027 Hasta : 20/5/2027",
   "verifiedOn": "2026-11-30",
-  "lastVerified": "2026-11-30"
+  "lastVerified": "2026-11-30",
+  "listing": "course"
  },
  {
   "dateStatus": "estimated",
@@ -66397,7 +61414,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.rcsi.com/dublin/professional-cpd/cpdss/microsurgery-and-traumatic-limb-exploration/course-details",
   "datesQuote": "Course date 19 May 2027 Duration 7 hours Credits 7.5 Location RCSI Dublin",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "orthopaedic-update-and-bcoa-annual-meeting-2027",
@@ -66453,7 +61471,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.pcds.org.uk/events/pcds-events",
   "datesQuote": "Dermoscopy for Intermediates Wednesday, 19 May 2027 Leicester",
   "verifiedOn": "2026-11-29",
-  "lastVerified": "2026-11-29"
+  "lastVerified": "2026-11-29",
+  "listing": "course"
  },
  {
   "dateStatus": "confirmed",
@@ -66485,34 +61504,6 @@ window.HOGGY_CONFERENCES = [
   "verifiedOn": "2026-11-18"
  },
  {
-  "id": "rcs-england-advanced-trauma-life-support-atls-provider-course-plymou-2027-05-19",
-  "name": "RCS England Advanced Trauma Life Support (ATLS) Provider Course (Plymouth, 19 May 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Emergency Medicine",
-  "city": "Plymouth",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 50.3714,
-  "lng": -4.1422,
-  "start": "2027-05-19",
-  "end": "2027-05-21",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "blurb": "RCS England Advanced Trauma Life Support (ATLS) Provider course session in Plymouth, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "datesQuote": "Wed 19 May 2027 - Fri 21 May 2027 View £880.00 View Plymouth, United Kingdom",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
   "id": "sfog-st-kurs-vulvasjukdomar-och-sti-malmo-may-2027",
   "name": "SFOG ST-kurs Vulvasjukdomar och STI (Malmö, May 2027)",
   "organiser": "Svensk Förening för Obstetrik och Gynekologi",
@@ -66538,7 +61529,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.sfog.se/ogu-st/st/kurskalender/",
   "datesQuote": "19-21 maj 2027 – ST Kurs Vulvasjukdomar och STI Datum: 19-21 maj 2027 Kursort och plats: S:t Gertruds Konferens, Malmö",
   "verifiedOn": "2026-11-29",
-  "lastVerified": "2026-11-29"
+  "lastVerified": "2026-11-29",
+  "listing": "course"
  },
  {
   "dateStatus": "confirmed",
@@ -66707,34 +61699,6 @@ window.HOGGY_CONFERENCES = [
   "datesConfirmed": true,
   "lastVerified": "2026-11-09",
   "legacyConfirmed": true
- },
- {
-  "id": "advanced-ear-surgery-dissection-course-glasgow-may-2027-2027-05-20",
-  "name": "Advanced Ear Surgery Dissection Course (Glasgow, May 2027)",
-  "organiser": "Royal College of Physicians and Surgeons of Glasgow",
-  "specialty": "Surgery",
-  "city": "Glasgow",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 55.86,
-  "lng": -4.25,
-  "start": "2027-05-20",
-  "end": "2027-05-21",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://rcpsg.ac.uk/education/advanced-ear-surgery-dissection-course",
-  "blurb": "Multi-day RCPSG course at Clinical Anatomy Skills Centre.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://rcpsg.ac.uk/education/advanced-ear-surgery-dissection-course?selected_date=2027-05-20",
-  "datesSourceUrl": "https://rcpsg.ac.uk/education/advanced-ear-surgery-dissection-course?selected_date=2027-05-20",
-  "datesQuote": "20–21 May 2027 Clinical Anatomy Skills Centre",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
  },
  {
   "dateStatus": "confirmed",
@@ -66989,7 +61953,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.legeforeningen.no/kurs/2026/11/37939/",
   "datesQuote": "ID. 37939 Klinisk emnekurs i stressmestring og egenomsorg 20-21. mai 2027 Villa Sana",
   "verifiedOn": "2026-11-30",
-  "lastVerified": "2026-11-30"
+  "lastVerified": "2026-11-30",
+  "listing": "course"
  },
  {
   "dateStatus": "estimated",
@@ -67093,63 +62058,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.pcds.org.uk/events/pcds-events",
   "datesQuote": "Dermoscopy for Absolute Beginners Thursday, 20 May 2027 Liverpool",
   "verifiedOn": "2026-11-29",
-  "lastVerified": "2026-11-29"
- },
- {
-  "id": "rcs-england-advanced-trauma-life-support-atls-provider-course-chelms-2027-05-20",
-  "name": "RCS England Advanced Trauma Life Support (ATLS) Provider Course (Chelmsford, 20 May 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Emergency Medicine",
-  "city": "Chelmsford",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 51.7361,
-  "lng": 0.4798,
-  "start": "2027-05-20",
-  "end": "2027-05-21",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "blurb": "RCS England Advanced Trauma Life Support (ATLS) Provider course session in Chelmsford, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "datesQuote": "Thu 20 May 2027 - Fri 21 May 2027 View £925.00 View Greater London (Chelmsford), United Kingdom",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
-  "id": "rcs-england-basic-surgical-skills-bss-course-larissa-20-may-2027-2027-05-20",
-  "name": "RCS England Basic Surgical Skills (BSS) Course (Larissa, 20 May 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Surgery",
-  "city": "Larissa",
-  "country": "Greece",
-  "countryCode": "GR",
-  "region": "Europe",
-  "lat": 39.6385,
-  "lng": 22.4131,
-  "start": "2027-05-20",
-  "end": "2027-05-21",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/basic-surgical-skills-bss-course-07e/",
-  "blurb": "RCS England Basic Surgical Skills (BSS) course session in Larissa, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/basic-surgical-skills-bss-course-07e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/basic-surgical-skills-bss-course-07e/",
-  "datesQuote": "Thu 20 May 2027 - Fri 21 May 2027 View €600.00 View LARISSA, Greece",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-29",
+  "listing": "course"
  },
  {
   "id": "rfa-sonografie-der-bewegungsorgane-aufbaukurs-koln-may-2027",
@@ -67177,7 +62087,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.dgrh.de/finden/veranstaltungen/",
   "datesQuote": "20.05.2027 - 22.05.2027 Köln Eine Veranstaltung der Rheumatologischen Fortbildungsakademie GmbH",
   "verifiedOn": "2026-11-29",
-  "lastVerified": "2026-11-29"
+  "lastVerified": "2026-11-29",
+  "listing": "course"
  },
  {
   "id": "rsm-dermatology-dermatology-clinical-cases-may-2027",
@@ -67434,7 +62345,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.academyofosteopathy.org/index.php?option=com_jevents&task=icalrepeat.detail&evid=135&Itemid=115&year=2027&month=05&day=21",
   "datesQuote": "Dublin, OH 43016 United States Friday, May 21, 2027 , 8:00 AM to Sunday, May 23, 2027",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "acm-qld-state-conference-2027",
@@ -68103,7 +63015,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://services.rcsed.ac.uk/events-courses/basic-surgical-skills-cardiff",
   "datesQuote": "When is this course held? 13th and 14th February 2027, 27th and 28th March 2027, 22nd and 23rd May 2027, 10th and 11th July 2027, 6th and 7th November 2027",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "emsb-course-chelmsford-may-2027",
@@ -68131,7 +63044,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.britishburnassociation.org/calendar/",
   "datesQuote": "Emergency Management of Severe Burns (EMSB) Course 22 May 2027 at Broomfield Hospital",
   "verifiedOn": "2026-11-29",
-  "lastVerified": "2026-11-29"
+  "lastVerified": "2026-11-29",
+  "listing": "course"
  },
  {
   "dateStatus": "confirmed",
@@ -68189,34 +63103,6 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Practice Owners Conference 2027 is being held at the Gold Coast Convention and Exhibition Centre (GCCEC) on Saturday 22 – Sunday 23 May 2027.",
   "verifiedOn": "2026-11-25",
   "lastVerified": "2026-11-25"
- },
- {
-  "id": "rcs-england-surgical-skills-for-students-and-health-professionals-ss-2027-05-22",
-  "name": "RCS England Surgical Skills for Students and Health Professionals (SSSHP) Course (Manchester, 22 May 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Surgery",
-  "city": "Manchester",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 53.48,
-  "lng": -2.24,
-  "start": "2027-05-22",
-  "end": "2027-05-22",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/surgical-skills-for-students-and-health-professionals/",
-  "blurb": "RCS England Surgical Skills for Students and Health Professionals (SSSHP) course session in Manchester, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/surgical-skills-for-students-and-health-professionals/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/surgical-skills-for-students-and-health-professionals/",
-  "datesQuote": "Sat 22 May 2027 View £255.00 View Manchester, United Kingdom",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
  },
  {
   "dateStatus": "confirmed",
@@ -68410,7 +63296,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://onkologi.dk/begivenhed/h-kursus-medicinsk-kraeftbehandling/",
   "datesQuote": "Kurset afholdes i Odense den 24.-27. maj 2027",
   "verifiedOn": "2026-11-29",
-  "lastVerified": "2026-11-29"
+  "lastVerified": "2026-11-29",
+  "listing": "course"
  },
  {
   "id": "cme-seminars-internal-medicine-and-geriatrics-for-primary-care-st-pete-beach-202",
@@ -68466,7 +63353,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.ircad.fr/course/2027-laparoscopic-general-surgery-intensive-course/",
   "datesQuote": "Available: May 24-28, 2027",
   "verifiedOn": "2026-11-30",
-  "lastVerified": "2026-11-30"
+  "lastVerified": "2026-11-30",
+  "listing": "course"
  },
  {
   "id": "klinisk-emnekurs-i-akuttmedisin-os-24-may-2027-2027-05-24",
@@ -68494,7 +63382,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.legeforeningen.no/kurs/2026/9/37765/",
   "datesQuote": "ID. 37765 Klinisk emnekurs i akuttmedisin 24-25. mai 2027 Solstrand Hotel&Bad",
   "verifiedOn": "2026-11-30",
-  "lastVerified": "2026-11-30"
+  "lastVerified": "2026-11-30",
+  "listing": "course"
  },
  {
   "id": "mayo-clinic-simulation-instructor-development-comprehensive-cour-2027-05-24",
@@ -68656,90 +63545,6 @@ window.HOGGY_CONFERENCES = [
   "url": "https://www.acsm.org/",
   "blurb": "ACSM Annual Meeting is the annual meeting of the American College of Sports Medicine; the host city rotates and Denver is an estimate. Dates expected; not yet announced.",
   "datesConfirmed": false
- },
- {
-  "id": "basic-surgical-skills-dublin-may-2027-2027-05-25",
-  "name": "Basic Surgical Skills (Dublin, May 2027)",
-  "organiser": "Royal College of Surgeons in Ireland",
-  "specialty": "Surgery",
-  "city": "Dublin",
-  "country": "Ireland",
-  "countryCode": "IE",
-  "region": "Europe",
-  "lat": 53.35,
-  "lng": -6.26,
-  "start": "2027-05-25",
-  "end": "2027-05-26",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcsi.com/online/find-a-course/cpd/b/a/basic-surgical-skills-05-dublin",
-  "blurb": "Two-day RCSI course in open, endoscopic and laparoscopic basic surgical skills in Dublin.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcsi.com/online/find-a-course/cpd/b/a/basic-surgical-skills-05-dublin",
-  "datesSourceUrl": "https://www.rcsi.com/online/find-a-course/cpd/b/a/basic-surgical-skills-05-dublin",
-  "datesQuote": "Next start date 25/26 May 2027",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
-  "id": "rcs-england-pre-hospital-and-emergency-department-resuscitative-thora-2027-05-25",
-  "name": "RCS England Pre-Hospital and Emergency Department Resuscitative Thoracotomy (PERT) Course (London, 25 May 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Emergency Medicine",
-  "city": "London",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 51.5252,
-  "lng": -0.1286,
-  "start": "2027-05-25",
-  "end": "2027-05-25",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/prehospital-and-emergency-department-resuscitative-thoracotomy/",
-  "blurb": "One-day RCS England course on resuscitative thoracotomy in trauma, with animal-tissue skills practice, in London.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/prehospital-and-emergency-department-resuscitative-thoracotomy/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/prehospital-and-emergency-department-resuscitative-thoracotomy/",
-  "datesQuote": "Tue 25 May 2027 £749.00 View LONDON, United Kingdom",
-  "verifiedOn": "2026-11-27",
-  "lastVerified": "2026-11-27"
- },
- {
-  "id": "rcs-england-surgical-skills-for-students-and-health-professionals-ss-2027-05-25",
-  "name": "RCS England Surgical Skills for Students and Health Professionals (SSSHP) Course (London, 25 May 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Surgery",
-  "city": "London",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 51.5252,
-  "lng": -0.1286,
-  "start": "2027-05-25",
-  "end": "2027-05-25",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/surgical-skills-for-students-and-health-professionals/",
-  "blurb": "RCS England Surgical Skills for Students and Health Professionals (SSSHP) course session in London, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/surgical-skills-for-students-and-health-professionals/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/surgical-skills-for-students-and-health-professionals/",
-  "datesQuote": "Tue 25 May 2027 View £299.00 View LONDON, United Kingdom",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
  },
  {
   "id": "14-o-congreso-aea-serod-2027-2027-05-26",
@@ -69054,7 +63859,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.legeforeningen.no/kurs/2026/9/37764/",
   "datesQuote": "ID. 37764 Klinisk emnekurs i smertemedisin 26-28. mai 2027 Solstrand Hotel&Bad",
   "verifiedOn": "2026-11-30",
-  "lastVerified": "2026-11-30"
+  "lastVerified": "2026-11-30",
+  "listing": "course"
  },
  {
   "dateStatus": "estimated",
@@ -69135,34 +63941,6 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "May 26 - 29, 2027 - Ritz-Carlton - Orlando, Florida",
   "verifiedOn": "2026-11-25",
   "lastVerified": "2026-11-25"
- },
- {
-  "id": "rcs-england-pre-hospital-and-emergency-department-resuscitative-thora-2027-05-26",
-  "name": "RCS England Pre-Hospital and Emergency Department Resuscitative Thoracotomy (PERT) Course (London, 26 May 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Emergency Medicine",
-  "city": "London",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 51.5252,
-  "lng": -0.1286,
-  "start": "2027-05-26",
-  "end": "2027-05-26",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/prehospital-and-emergency-department-resuscitative-thoracotomy/",
-  "blurb": "One-day RCS England course on resuscitative thoracotomy in trauma, with animal-tissue skills practice, in London.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/prehospital-and-emergency-department-resuscitative-thoracotomy/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/prehospital-and-emergency-department-resuscitative-thoracotomy/",
-  "datesQuote": "Wed 26 May 2027 £749.00 View LONDON, United Kingdom",
-  "verifiedOn": "2026-11-27",
-  "lastVerified": "2026-11-27"
  },
  {
   "id": "jges-113th-general-meeting-2027",
@@ -69559,34 +64337,6 @@ window.HOGGY_CONFERENCES = [
   "lastVerified": "2026-11-26"
  },
  {
-  "id": "rcs-england-basic-surgical-skills-bss-course-london-27-may-2027-2027-05-27",
-  "name": "RCS England Basic Surgical Skills (BSS) Course (London, 27 May 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Surgery",
-  "city": "London",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 51.5252,
-  "lng": -0.1286,
-  "start": "2027-05-27",
-  "end": "2027-05-28",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/basic-surgical-skills-bss-course-07e/",
-  "blurb": "RCS England Basic Surgical Skills (BSS) course session in London, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/basic-surgical-skills-bss-course-07e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/basic-surgical-skills-bss-course-07e/",
-  "datesQuote": "Thu 27 May 2027 - Fri 28 May 2027 View £849.00 View LONDON, United Kingdom",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
   "id": "rfa-sonografie-der-bewegungsorgane-abschlusskurs-bad-pyrmont-may-2027",
   "name": "RFA Sonografie der Bewegungsorgane: Abschlusskurs (Bad Pyrmont, May 2027)",
   "organiser": "Rheumatologische Fortbildungsakademie (DGRh)",
@@ -69612,7 +64362,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.dgrh.de/finden/veranstaltungen/",
   "datesQuote": "27.05.2027 - 28.05.2027 Bad Pyrmont Eine Veranstaltung der Rheumatologischen Fortbildungsakademie GmbH",
   "verifiedOn": "2026-11-29",
-  "lastVerified": "2026-11-29"
+  "lastVerified": "2026-11-29",
+  "listing": "course"
  },
  {
   "id": "rsm-digital-health-generative-ai-and-llms-in-healthcare-evidence-2027",
@@ -70093,34 +64844,6 @@ window.HOGGY_CONFERENCES = [
   "verifiedOn": "2026-11-25"
  },
  {
-  "id": "rcs-england-advanced-trauma-life-support-atls-provider-course-manche-2027-05-29",
-  "name": "RCS England Advanced Trauma Life Support (ATLS) Provider Course (Manchester, 29 May 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Emergency Medicine",
-  "city": "Manchester",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 53.48,
-  "lng": -2.24,
-  "start": "2027-05-29",
-  "end": "2027-05-30",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "blurb": "RCS England Advanced Trauma Life Support (ATLS) Provider course session in Manchester, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "datesQuote": "Sat 29 May 2027 - Sun 30 May 2027 View £1,075.00 View Manchester, United Kingdom",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
   "id": "bdi-innere-medizin-interdisziplinar-mallorca-may-2027-2027-05-30",
   "name": "BDI Innere Medizin interdisziplinär (Mallorca, May 2027)",
   "organiser": "Berufsverband Deutscher Internistinnen und Internisten (BDI)",
@@ -70230,7 +64953,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.legeforeningen.no/kurs/2026/7/37707/",
   "datesQuote": "ID. 37707 Grunnkurs B - Oslokongressen 2027 30. mai - 1. jun. 2027 Scandic Helsfyr",
   "verifiedOn": "2026-11-30",
-  "lastVerified": "2026-11-30"
+  "lastVerified": "2026-11-30",
+  "listing": "course"
  },
  {
   "id": "akuttmedisin-for-legevaktspersonell-gardermoen-31-may-2027-2027-05-31",
@@ -70258,7 +64982,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.legeforeningen.no/kurs/2026/6/37660/",
   "datesQuote": "ID. 37660 Akuttmedisin for legevaktspersonell 31. mai - 1. jun. 2027 Garder Kurs og konferansesenter",
   "verifiedOn": "2026-11-30",
-  "lastVerified": "2026-11-30"
+  "lastVerified": "2026-11-30",
+  "listing": "course"
  },
  {
   "dateStatus": "confirmed",
@@ -70313,7 +65038,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.ircad.fr/course/2027-laparoscopic-urologic-surgery-intensive-course/",
   "datesQuote": "Available: May 31 - June 4, 2027",
   "verifiedOn": "2026-11-30",
-  "lastVerified": "2026-11-30"
+  "lastVerified": "2026-11-30",
+  "listing": "course"
  },
  {
   "id": "klinisk-emnekurs-i-svangerskaps-og-barselomsorg-oslokongressen-2027-o-2027-05-31",
@@ -70341,7 +65067,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.legeforeningen.no/kurs/2026/9/37785/",
   "datesQuote": "ID. 37785 Klinisk emnekurs i svangerskaps og barselomsorg. Oslokongressen 2027 31. mai - 1. jun. 2027 Scandic Helsfyr",
   "verifiedOn": "2026-11-30",
-  "lastVerified": "2026-11-30"
+  "lastVerified": "2026-11-30",
+  "listing": "course"
  },
  {
   "id": "cme-seminars-primary-care-id-sports-medicine-em-delray-beach-2027-05-31",
@@ -70399,34 +65126,6 @@ window.HOGGY_CONFERENCES = [
   "verifiedOn": "2026-11-25",
   "lastVerified": "2026-11-25",
   "provenance": "organiser-page"
- },
- {
-  "id": "rcs-england-basic-surgical-skills-bss-course-london-1-jun-2027-2027-06-01",
-  "name": "RCS England Basic Surgical Skills (BSS) Course (London, 1 Jun 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Surgery",
-  "city": "London",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 51.5252,
-  "lng": -0.1286,
-  "start": "2027-06-01",
-  "end": "2027-06-02",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/basic-surgical-skills-bss-course-07e/",
-  "blurb": "RCS England Basic Surgical Skills (BSS) course session in London, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/basic-surgical-skills-bss-course-07e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/basic-surgical-skills-bss-course-07e/",
-  "datesQuote": "Tue 01 Jun 2027 - Wed 02 Jun 2027 View £849.00 View LONDON, United Kingdom",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
  },
  {
   "id": "11-reunion-nacional-de-grupos-de-interes-sef-2027-2027-06-02",
@@ -70914,7 +65613,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/training-the-trainers-ccrisp/",
   "datesQuote": "Wed 02 Jun 2027 - Thu 03 Jun 2027 View £750.00 View LONDON, United Kingdom",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "safe-paediatrics-course-yorkshire-2027-2027-06-02",
@@ -71132,7 +65832,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.ae-gmbh.com/ae-veranstaltungen",
   "datesQuote": "03.06.2027 - 04.06.2027 Frankfurt am Main AE-Masterkurs Hüfte",
   "verifiedOn": "2026-11-27",
-  "lastVerified": "2026-11-27"
+  "lastVerified": "2026-11-27",
+  "listing": "course"
  },
  {
   "id": "akuttmedisin-for-legevaktspersonell-gardermoen-3-jun-2027-2027-06-03",
@@ -71160,7 +65861,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.legeforeningen.no/kurs/2026/6/37661/",
   "datesQuote": "ID. 37661 Akuttmedisin for legevaktspersonell 3-4. jun. 2027 Garder Kurs og konferansesenter",
   "verifiedOn": "2026-11-30",
-  "lastVerified": "2026-11-30"
+  "lastVerified": "2026-11-30",
+  "listing": "course"
  },
  {
   "dateStatus": "estimated",
@@ -71377,7 +66079,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.cirse.org/onsite/event-calendar/",
   "datesQuote": "Jun 03 2027 - Jun 04 2027 ESIR course – Portovenous Interventions of Liver Düsseldorf, Germany",
   "verifiedOn": "2026-11-29",
-  "lastVerified": "2026-11-29"
+  "lastVerified": "2026-11-29",
+  "listing": "course"
  },
  {
   "id": "esvs-advanced-vascular-ultrasonography-cyprus-2027",
@@ -71517,7 +66220,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.legeforeningen.no/kurs/2026/10/37875/",
   "datesQuote": "ID. 37875 Klinisk emnekurs i atopisk eksem, håndeksem og urtikaria 3. jun. 2027 Meet Ullevaal",
   "verifiedOn": "2026-11-30",
-  "lastVerified": "2026-11-30"
+  "lastVerified": "2026-11-30",
+  "listing": "course"
  },
  {
   "id": "mayo-np-pa-surgical-updates-2027",
@@ -71573,7 +66277,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.pcds.org.uk/events/pcds-events",
   "datesQuote": "Dermoscopy for Absolute Beginners Thursday, 3 June 2027 London",
   "verifiedOn": "2026-11-29",
-  "lastVerified": "2026-11-29"
+  "lastVerified": "2026-11-29",
+  "listing": "course"
  },
  {
   "id": "praktisk-kurs-i-atopisk-eksem-oslo-3-jun-2027-2027-06-03",
@@ -71601,7 +66306,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.legeforeningen.no/kurs/2026/10/37826/",
   "datesQuote": "ID. 37826 Praktisk kurs i atopisk eksem 3. jun. 2027 Meet Ullevaal",
   "verifiedOn": "2026-11-30",
-  "lastVerified": "2026-11-30"
+  "lastVerified": "2026-11-30",
+  "listing": "course"
  },
  {
   "id": "psych-congress-elevate-2027",
@@ -71628,34 +66334,6 @@ window.HOGGY_CONFERENCES = [
   "sourceUrl": "https://www.hmpglobalevents.com/portfolio/psych-congress-portfolio",
   "datesSourceUrl": "https://www.hmpglobalevents.com/portfolio/psych-congress-portfolio",
   "datesQuote": "Early Career Psychiatry Clinicians (MD/DO, NP, PA) Jun 3-6, 2027 Las Vegas, NV",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
-  "id": "rcs-england-basic-surgical-skills-bss-course-london-3-jun-2027-2027-06-03",
-  "name": "RCS England Basic Surgical Skills (BSS) Course (London, 3 Jun 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Surgery",
-  "city": "London",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 51.5252,
-  "lng": -0.1286,
-  "start": "2027-06-03",
-  "end": "2027-06-04",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/basic-surgical-skills-bss-course-07e/",
-  "blurb": "RCS England Basic Surgical Skills (BSS) course session in London, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/basic-surgical-skills-bss-course-07e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/basic-surgical-skills-bss-course-07e/",
-  "datesQuote": "Thu 03 Jun 2027 - Fri 04 Jun 2027 View £849.00 View LONDON, United Kingdom",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26"
  },
@@ -72463,7 +67141,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.britishburnassociation.org/calendar/",
   "datesQuote": "Emergency Management of Severe Burns (EMSB) Course 5 June 2027 at Southmead Hospital",
   "verifiedOn": "2026-11-29",
-  "lastVerified": "2026-11-29"
+  "lastVerified": "2026-11-29",
+  "listing": "course"
  },
  {
   "dateStatus": "confirmed",
@@ -73030,62 +67709,6 @@ window.HOGGY_CONFERENCES = [
   "lastVerified": "2026-11-25"
  },
  {
-  "id": "rcs-england-advanced-trauma-life-support-atls-instructor-course-east-2027-06-07",
-  "name": "RCS England Advanced Trauma Life Support (ATLS) Instructor Course (Eastbourne, 7 Jun 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Emergency Medicine",
-  "city": "Eastbourne",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 50.7664,
-  "lng": 0.2861,
-  "start": "2027-06-07",
-  "end": "2027-06-08",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-instructor-course-11e/",
-  "blurb": "RCS England Advanced Trauma Life Support (ATLS) Instructor course session in Eastbourne, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-instructor-course-11e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-instructor-course-11e/",
-  "datesQuote": "Mon 07 Jun 2027 - Tue 08 Jun 2027 View £760.00 View EASTBOURNE, United Kingdom",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
-  "id": "rcs-england-core-skills-in-laparoscopic-surgery-course-london-7-jun-2027-06-07",
-  "name": "RCS England Core Skills in Laparoscopic Surgery Course (London, 7 Jun 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Surgery",
-  "city": "London",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 51.5252,
-  "lng": -0.1286,
-  "start": "2027-06-07",
-  "end": "2027-06-08",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/core-skills-in-laparoscopic-surgery/",
-  "blurb": "RCS England Core Skills in Laparoscopic Surgery course session in London, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/core-skills-in-laparoscopic-surgery/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/core-skills-in-laparoscopic-surgery/",
-  "datesQuote": "Mon 07 Jun 2027 - Tue 08 Jun 2027 View £945.00 View LONDON, United Kingdom",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
   "dateStatus": "confirmed",
   "sourceUrl": "https://www.ukio.org.uk/roc-partners/",
   "id": "ukio-2027",
@@ -73140,7 +67763,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.ircad.fr/course/2027-robotic-colorectal-surgery-course/",
   "datesQuote": "Waiting list: June 8-9, 2027",
   "verifiedOn": "2026-11-30",
-  "lastVerified": "2026-11-30"
+  "lastVerified": "2026-11-30",
+  "listing": "course"
  },
  {
   "id": "mayo-clinic-simulation-instructor-development-basic-course-june-2027-06-08",
@@ -73349,7 +67973,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.bdi.de/fortbildung/seite-3/",
   "datesQuote": "09.06.2027 - 12.06.2027 Nürnberg Bayern Praktische Kurse Sonografie-Aufbaukurs interdisziplinär (entspr. der DEGUM Qualitätsrichtlinien) Präsenzveranstaltung",
   "verifiedOn": "2026-11-29",
-  "lastVerified": "2026-11-29"
+  "lastVerified": "2026-11-29",
+  "listing": "course"
  },
  {
   "dateStatus": "confirmed",
@@ -73694,63 +68319,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.pcds.org.uk/events/pcds-events",
   "datesQuote": "Dermoscopy for Intermediates Wednesday, 9 June 2027 London",
   "verifiedOn": "2026-11-29",
-  "lastVerified": "2026-11-29"
- },
- {
-  "id": "rcs-england-intermediate-skills-in-laparoscopic-surgery-course-londo-2027-06-09",
-  "name": "RCS England Intermediate Skills in Laparoscopic Surgery Course (London, 9 Jun 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Surgery",
-  "city": "London",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 51.5252,
-  "lng": -0.1286,
-  "start": "2027-06-09",
-  "end": "2027-06-10",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/intermediate-skills-in-laparoscopic-surgery/",
-  "blurb": "RCS England Intermediate Skills in Laparoscopic Surgery course session in London, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/intermediate-skills-in-laparoscopic-surgery/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/intermediate-skills-in-laparoscopic-surgery/",
-  "datesQuote": "Wed 09 Jun 2027 - Thu 10 Jun 2027 View £899.00 View LONDON, United Kingdom",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
-  "id": "rcs-england-surgical-skills-for-students-and-health-professionals-ss-2027-06-09",
-  "name": "RCS England Surgical Skills for Students and Health Professionals (SSSHP) Course (London, 9 Jun 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Surgery",
-  "city": "London",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 51.5252,
-  "lng": -0.1286,
-  "start": "2027-06-09",
-  "end": "2027-06-09",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/surgical-skills-for-students-and-health-professionals/",
-  "blurb": "RCS England Surgical Skills for Students and Health Professionals (SSSHP) course session in London, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/surgical-skills-for-students-and-health-professionals/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/surgical-skills-for-students-and-health-professionals/",
-  "datesQuote": "Wed 09 Jun 2027 View £299.00 View LONDON, United Kingdom",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-29",
+  "listing": "course"
  },
  {
   "dateStatus": "estimated",
@@ -74059,7 +68629,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.ircad.fr/course/2027-laparoscopic-and-transanal-colorectal-supermaster-course/",
   "datesQuote": "Available: June 10-12, 2027",
   "verifiedOn": "2026-11-30",
-  "lastVerified": "2026-11-30"
+  "lastVerified": "2026-11-30",
+  "listing": "course"
  },
  {
   "dateStatus": "estimated",
@@ -74139,7 +68710,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.pcds.org.uk/events/pcds-events",
   "datesQuote": "Advanced Dermoscopy Thursday, 10 June 2027 London",
   "verifiedOn": "2026-11-29",
-  "lastVerified": "2026-11-29"
+  "lastVerified": "2026-11-29",
+  "listing": "course"
  },
  {
   "id": "rsm-digital-health-ethics-liability-and-health-equity-in-digital-2027",
@@ -74594,7 +69166,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.britishburnassociation.org/calendar/",
   "datesQuote": "Hospital Emergency Management of Severe Burns (EMSB) Course 11 June 2027 at Nottingham City Hospital",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "fsa-2027-annual-meeting-2027",
@@ -75250,34 +69823,6 @@ window.HOGGY_CONFERENCES = [
   "provenance": "organiser-page"
  },
  {
-  "id": "basic-surgical-skills-edinburgh-jun-2027-2027-06-14",
-  "name": "Basic Surgical Skills (Edinburgh, Jun 2027)",
-  "organiser": "Royal College of Surgeons of Edinburgh (RCSEd)",
-  "specialty": "Surgery",
-  "city": "Edinburgh",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 55.95,
-  "lng": -3.19,
-  "start": "2027-06-14",
-  "end": "2027-06-15",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://services.rcsed.ac.uk/events-courses/course-details-basic-surgical-skills/",
-  "blurb": "Two-day RCSEd course in core surgical techniques for FY1 doctors and above.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://services.rcsed.ac.uk/events-courses/course-details-basic-surgical-skills",
-  "datesSourceUrl": "https://services.rcsed.ac.uk/events-courses/course-details-basic-surgical-skills",
-  "datesQuote": "14 Jun 2027 - Book online",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
   "dateStatus": "estimated",
   "sourceUrl": "https://www.baus.org.uk/",
   "id": "baus-annual-meeting-2027",
@@ -75493,34 +70038,6 @@ window.HOGGY_CONFERENCES = [
   "url": "https://www.primary-care.or.jp/",
   "blurb": "Japan Primary Care Association Annual Conference organised by Japan Primary Care Association, expected in Osaka (host city is the usual venue and may rotate). Dates expected; not yet announced.",
   "datesConfirmed": false
- },
- {
-  "id": "rcs-england-care-of-the-critically-ill-surgical-patient-ccrisp-provi-2027-06-14",
-  "name": "RCS England Care of the Critically Ill Surgical Patient CCrISP Provider Course (London, 14 Jun 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Surgery",
-  "city": "London",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 51.5252,
-  "lng": -0.1286,
-  "start": "2027-06-14",
-  "end": "2027-06-15",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/care-of-the-critically-ill-surgical-patient-ccrisp-provider-course-05e/",
-  "blurb": "RCS England Care of the Critically Ill Surgical Patient CCrISP Provider course session in London, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/care-of-the-critically-ill-surgical-patient-ccrisp-provider-course-05e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/care-of-the-critically-ill-surgical-patient-ccrisp-provider-course-05e/",
-  "datesQuote": "Mon 14 Jun 2027 - Tue 15 Jun 2027 View £859.00 View LONDON, United Kingdom",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
  },
  {
   "dateStatus": "confirmed",
@@ -75984,7 +70501,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.dgai.de/fort-u-weiterbildung-veranstaltungen/veranstaltungen.html",
   "datesQuote": "Dreitägiger Kurs ECLS-Ausbildung 16. - 18. 06. 2027 03. - 05. 11. 2027 Getinge Experience Center Frankfurt am Main",
   "verifiedOn": "2026-11-27",
-  "lastVerified": "2026-11-27"
+  "lastVerified": "2026-11-27",
+  "listing": "course"
  },
  {
   "dateStatus": "confirmed",
@@ -76152,34 +70670,6 @@ window.HOGGY_CONFERENCES = [
   "lastVerified": "2026-11-26"
  },
  {
-  "id": "rcs-england-care-of-the-critically-ill-surgical-patient-ccrisp-provi-2027-06-16",
-  "name": "RCS England Care of the Critically Ill Surgical Patient CCrISP Provider Course (London, 16 Jun 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Surgery",
-  "city": "London",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 51.5252,
-  "lng": -0.1286,
-  "start": "2027-06-16",
-  "end": "2027-06-17",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/care-of-the-critically-ill-surgical-patient-ccrisp-provider-course-05e/",
-  "blurb": "RCS England Care of the Critically Ill Surgical Patient CCrISP Provider course session in London, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/care-of-the-critically-ill-surgical-patient-ccrisp-provider-course-05e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/care-of-the-critically-ill-surgical-patient-ccrisp-provider-course-05e/",
-  "datesQuote": "Wed 16 Jun 2027 - Thu 17 Jun 2027 View £859.00 View LONDON, United Kingdom",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
   "id": "31st-jami-spring-symposium-2027-2027-06-17",
   "name": "31st JAMI Spring Symposium 2027",
   "organiser": "Japan Association for Medical Informatics (JAMI)",
@@ -76318,7 +70808,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.bdc.de/events/hands-on-kurs-kindertraumatologie-17-18-juni-2027-berlin/",
   "datesQuote": "17.06. bis 18.06.2027 freie Plätze Anmelden Programm download Termin merken (.ics) Hands-on-Kurs Kindertraumatologie Fachgebiete",
   "verifiedOn": "2026-11-27",
-  "lastVerified": "2026-11-27"
+  "lastVerified": "2026-11-27",
+  "listing": "course"
  },
  {
   "id": "carol-nachman-symposium-2027",
@@ -76510,90 +71001,6 @@ window.HOGGY_CONFERENCES = [
   "provenance": "organiser-page"
  },
  {
-  "id": "rcs-england-advanced-trauma-life-support-atls-provider-course-merthy-2027-06-17",
-  "name": "RCS England Advanced Trauma Life Support (ATLS) Provider Course (Merthyr Tydfil, 17 Jun 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Emergency Medicine",
-  "city": "Merthyr Tydfil",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 51.7472,
-  "lng": -3.3781,
-  "start": "2027-06-17",
-  "end": "2027-06-18",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "blurb": "RCS England Advanced Trauma Life Support (ATLS) Provider course session in Merthyr Tydfil, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "datesQuote": "Thu 17 Jun 2027 - Fri 18 Jun 2027 View £865.00 View MERTHYR TYDFIL, United Kingdom",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
-  "id": "rcs-england-basic-surgical-skills-bss-course-manchester-17-jun-2027-2027-06-17",
-  "name": "RCS England Basic Surgical Skills (BSS) Course (Manchester, 17 Jun 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Surgery",
-  "city": "Manchester",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 53.48,
-  "lng": -2.24,
-  "start": "2027-06-17",
-  "end": "2027-06-18",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/basic-surgical-skills-bss-course-07e/",
-  "blurb": "RCS England Basic Surgical Skills (BSS) course session in Manchester, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/basic-surgical-skills-bss-course-07e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/basic-surgical-skills-bss-course-07e/",
-  "datesQuote": "Thu 17 Jun 2027 - Fri 18 Jun 2027 View £624.00 View Manchester, United Kingdom",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
-  "id": "rcs-england-care-of-the-critically-ill-surgical-patient-ccrisp-provi-2027-06-17",
-  "name": "RCS England Care of the Critically Ill Surgical Patient CCrISP Provider Course (Cambridge, 17 Jun 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Surgery",
-  "city": "Cambridge",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 52.2053,
-  "lng": 0.1218,
-  "start": "2027-06-17",
-  "end": "2027-06-18",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/care-of-the-critically-ill-surgical-patient-ccrisp-provider-course-05e/",
-  "blurb": "RCS England Care of the Critically Ill Surgical Patient CCrISP Provider course session in Cambridge, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/care-of-the-critically-ill-surgical-patient-ccrisp-provider-course-05e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/care-of-the-critically-ill-surgical-patient-ccrisp-provider-course-05e/",
-  "datesQuote": "Thu 17 Jun 2027 - Fri 18 Jun 2027 View £850.00 View CAMBRIDGE, United Kingdom",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
   "id": "rsm-dermatology-dermatology-clinical-cases-june-and-presidential-2027",
   "name": "RSM Dermatology: Dermatology clinical cases: June and Presidential address",
   "organiser": "Royal Society of Medicine",
@@ -76756,7 +71163,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.ae-gmbh.com/ae-veranstaltungen?page=1",
   "datesQuote": "18.06.2027 - 19.06.2027 Greifswald AE-Masterkurs: Die komplexe Hüfte: von Gelenkerhalt zu Gelenkersatz - mit Workshops an anatomischen Präparaten",
   "verifiedOn": "2026-11-27",
-  "lastVerified": "2026-11-27"
+  "lastVerified": "2026-11-27",
+  "listing": "course"
  },
  {
   "id": "bdc-akademie-chirurginnen-auf-dem-weg-nach-oben-modul-3-karrierestrat-2027-06-18",
@@ -76784,7 +71192,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.bdc.de/events/chirurginnen-auf-dem-weg-nach-oben-modul-3-karrierestrategie-in-eigener-sache-18-19-juni-2027-berlin/",
   "datesQuote": "18.06. bis 19.06.2027 freie Plätze Anmelden Programm download Termin merken (.ics) Chirurginnen auf dem Weg nach oben: Modul 3 – Karrierestrategie in eigener Sache Fachgebiete",
   "verifiedOn": "2026-11-27",
-  "lastVerified": "2026-11-27"
+  "lastVerified": "2026-11-27",
+  "listing": "course"
  },
  {
   "id": "emsb-course-preston-jun-2027",
@@ -76812,7 +71221,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.britishburnassociation.org/calendar/",
   "datesQuote": "Emergency Management of Severe Burns (EMSB) Course 18 June 2027 at Royal Preston Hospital",
   "verifiedOn": "2026-11-29",
-  "lastVerified": "2026-11-29"
+  "lastVerified": "2026-11-29",
+  "listing": "course"
  },
  {
   "id": "mer-internal-medicine-for-primary-care-addic-colorado-springs-2027-06-18",
@@ -76954,34 +71364,6 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Office Orthopedics for Primary Care meeting on Jun 18-20, 2027 in Loews Portofino Bay Hotel at Universal Orlando.",
   "verifiedOn": "2026-11-25",
   "lastVerified": "2026-11-25"
- },
- {
-  "id": "rcs-england-care-of-the-critically-ill-surgical-patient-ccrisp-provi-2027-06-18",
-  "name": "RCS England Care of the Critically Ill Surgical Patient CCrISP Provider Course (London, 18 Jun 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Surgery",
-  "city": "London",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 51.5252,
-  "lng": -0.1286,
-  "start": "2027-06-18",
-  "end": "2027-06-19",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/care-of-the-critically-ill-surgical-patient-ccrisp-provider-course-05e/",
-  "blurb": "RCS England Care of the Critically Ill Surgical Patient CCrISP Provider course session in London, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/care-of-the-critically-ill-surgical-patient-ccrisp-provider-course-05e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/care-of-the-critically-ill-surgical-patient-ccrisp-provider-course-05e/",
-  "datesQuote": "Fri 18 Jun 2027 - Sat 19 Jun 2027 View £859.00 View LONDON, United Kingdom",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
  },
  {
   "dateStatus": "confirmed",
@@ -77207,62 +71589,6 @@ window.HOGGY_CONFERENCES = [
   "lastVerified": "2026-11-18"
  },
  {
-  "id": "rcs-england-advanced-trauma-life-support-atls-provider-course-merthy-2027-06-19",
-  "name": "RCS England Advanced Trauma Life Support (ATLS) Provider Course (Merthyr Tydfil, 19 Jun 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Emergency Medicine",
-  "city": "Merthyr Tydfil",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 51.7472,
-  "lng": -3.3781,
-  "start": "2027-06-19",
-  "end": "2027-06-20",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "blurb": "RCS England Advanced Trauma Life Support (ATLS) Provider course session in Merthyr Tydfil, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "datesQuote": "Sat 19 Jun 2027 - Sun 20 Jun 2027 View £865.00 View MERTHYR TYDFIL, United Kingdom",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
-  "id": "rcs-england-surgical-skills-for-students-and-health-professionals-ss-2027-06-19",
-  "name": "RCS England Surgical Skills for Students and Health Professionals (SSSHP) Course (Manchester, 19 Jun 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Surgery",
-  "city": "Manchester",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 53.48,
-  "lng": -2.24,
-  "start": "2027-06-19",
-  "end": "2027-06-19",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/surgical-skills-for-students-and-health-professionals/",
-  "blurb": "RCS England Surgical Skills for Students and Health Professionals (SSSHP) course session in Manchester, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/surgical-skills-for-students-and-health-professionals/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/surgical-skills-for-students-and-health-professionals/",
-  "datesQuote": "Sat 19 Jun 2027 View £255.00 View Manchester, United Kingdom",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
   "id": "27th-eortc-workshop-on-methods-in-clinical-cancer-research-mccr-2027-06-20",
   "name": "27th EORTC Workshop on Methods in Clinical Cancer Research (MCCR)",
   "organiser": "European Organisation for Research and Treatment of Cancer (EORTC)",
@@ -77424,7 +71750,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.dgppnakademie.de/kompaktkurs-facharzt/",
   "datesQuote": "21. bis 25. Juni 2027 | Die Anmeldung öffnet am 01.03.2027",
   "verifiedOn": "2026-11-29",
-  "lastVerified": "2026-11-29"
+  "lastVerified": "2026-11-29",
+  "listing": "course"
  },
  {
   "dateStatus": "confirmed",
@@ -77964,7 +72291,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.ihu-strasbourg.eu/cours-itec-2027-echoendoscopie/",
   "datesQuote": "Du 23 au 25 juin 2027",
   "verifiedOn": "2026-11-30",
-  "lastVerified": "2026-11-30"
+  "lastVerified": "2026-11-30",
+  "listing": "course"
  },
  {
   "id": "mcg-seizures-spells-and-shakes-neurology-for-the-non-neurologist-2027",
@@ -78656,34 +72984,6 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Thursday−Friday, June 24–25 | Nashville, TN Pri-Med Nashville | Regional CME/CE Medical Conference",
   "verifiedOn": "2026-11-27",
   "lastVerified": "2026-11-27"
- },
- {
-  "id": "rcs-england-advanced-trauma-life-support-atls-instructor-course-lond-2027-06-24",
-  "name": "RCS England Advanced Trauma Life Support (ATLS) Instructor Course (London, 24 Jun 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Emergency Medicine",
-  "city": "London",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 51.5252,
-  "lng": -0.1286,
-  "start": "2027-06-24",
-  "end": "2027-06-25",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-instructor-course-11e/",
-  "blurb": "RCS England Advanced Trauma Life Support (ATLS) Instructor course session in London, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-instructor-course-11e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-instructor-course-11e/",
-  "datesQuote": "Thu 24 Jun 2027 - Fri 25 Jun 2027 View £799.00 View LONDON, United Kingdom",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
  },
  {
   "id": "rdaq-conference-2027",
@@ -79388,62 +73688,6 @@ window.HOGGY_CONFERENCES = [
   "lastVerified": "2026-11-27"
  },
  {
-  "id": "rcs-england-advanced-trauma-life-support-atls-instructor-course-lond-2027-06-26",
-  "name": "RCS England Advanced Trauma Life Support (ATLS) Instructor Course (London, 26 Jun 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Emergency Medicine",
-  "city": "London",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 51.5252,
-  "lng": -0.1286,
-  "start": "2027-06-26",
-  "end": "2027-06-27",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-instructor-course-11e/",
-  "blurb": "RCS England Advanced Trauma Life Support (ATLS) Instructor course session in London, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-instructor-course-11e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-instructor-course-11e/",
-  "datesQuote": "Sat 26 Jun 2027 - Sun 27 Jun 2027 View £799.00 View LONDON, United Kingdom",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
-  "id": "rcs-england-advanced-trauma-life-support-atls-provider-course-manche-2027-06-26",
-  "name": "RCS England Advanced Trauma Life Support (ATLS) Provider Course (Manchester, 26 Jun 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Emergency Medicine",
-  "city": "Manchester",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 53.48,
-  "lng": -2.24,
-  "start": "2027-06-26",
-  "end": "2027-06-27",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "blurb": "RCS England Advanced Trauma Life Support (ATLS) Provider course session in Manchester, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "datesQuote": "Sat 26 Jun 2027 - Sun 27 Jun 2027 View £1,075.00 View Manchester, United Kingdom",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
   "dateStatus": "confirmed",
   "sourceUrl": "https://asmbs.org/professional-development/meetings-of-interest/",
   "id": "asmbs-annual-meeting-2027",
@@ -79612,7 +73856,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.eacts.org/?eacts-event-type=in-person",
   "datesQuote": "28 - 29 Jun 2027 Leuven, Belgium In Person Robotics Revascularisation Training",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "ircad-laparoscopic-general-surgery-intensive-course-strasbourg-28-jun-2027",
@@ -79640,7 +73885,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.ircad.fr/course/2027-laparoscopic-general-surgery-intensive-course/",
   "datesQuote": "Available: June 28 - July 2, 2027",
   "verifiedOn": "2026-11-30",
-  "lastVerified": "2026-11-30"
+  "lastVerified": "2026-11-30",
+  "listing": "course"
  },
  {
   "id": "pri-med-southwest-2027-2027",
@@ -79667,34 +73913,6 @@ window.HOGGY_CONFERENCES = [
   "sourceUrl": "https://www.pri-med.com/cme-conferences/southwest",
   "datesSourceUrl": "https://www.pri-med.com/cme-conferences/southwest",
   "datesQuote": "George R. Brown Convention Center | Houston , TX Monday−Wednesday, June 28−30, 2027",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
-  "id": "rcs-england-advanced-trauma-life-support-atls-instructor-course-lond-2027-06-28",
-  "name": "RCS England Advanced Trauma Life Support (ATLS) Instructor Course (London, 28 Jun 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Emergency Medicine",
-  "city": "London",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 51.5252,
-  "lng": -0.1286,
-  "start": "2027-06-28",
-  "end": "2027-06-29",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-instructor-course-11e/",
-  "blurb": "RCS England Advanced Trauma Life Support (ATLS) Instructor course session in London, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-instructor-course-11e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-instructor-course-11e/",
-  "datesQuote": "Mon 28 Jun 2027 - Tue 29 Jun 2027 View £799.00 View LONDON, United Kingdom",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26"
  },
@@ -79811,7 +74029,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.dwg.org/veranstaltung/basiskurs-der-akademie-der-dwg-ggmbh-praxis-modul-7/",
   "datesQuote": "Ort: Frankfurt am Main Zeitraum: 30.06.–01.07.2027",
   "verifiedOn": "2026-11-27",
-  "lastVerified": "2026-11-27"
+  "lastVerified": "2026-11-27",
+  "listing": "course"
  },
  {
   "dateStatus": "confirmed",
@@ -79982,7 +74201,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.ae-gmbh.com/ae-veranstaltungen?page=1",
   "datesQuote": "01.07.2027 - 02.07.2027 München AE-Masterkurs Hüfte: Besondere Herausforderungen (mit Live-OP)",
   "verifiedOn": "2026-11-27",
-  "lastVerified": "2026-11-27"
+  "lastVerified": "2026-11-27",
+  "listing": "course"
  },
  {
   "id": "dwg-akademie-basiskurs-praxis-modul-frankfurt-1-jul-2027-2027-07-01",
@@ -80010,7 +74230,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.dwg.org/veranstaltung/basiskurs-der-akademie-der-dwg-ggmbh-praxis-modul-8/",
   "datesQuote": "Ort: Frankfurt am Main Zeitraum: 01.07.–02.07.2027",
   "verifiedOn": "2026-11-27",
-  "lastVerified": "2026-11-27"
+  "lastVerified": "2026-11-27",
+  "listing": "course"
  },
  {
   "dateStatus": "estimated",
@@ -80176,34 +74397,6 @@ window.HOGGY_CONFERENCES = [
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
   "provenance": "organiser-page"
- },
- {
-  "id": "auc-kindertraumatologie-modul-d-munchen-jul-2027-2027-07-04",
-  "name": "AUC Kindertraumatologie Modul D (München, Jul 2027)",
-  "organiser": "AUC – Akademie der Unfallchirurgie (DGU)",
-  "specialty": "Orthopaedics",
-  "city": "Munich",
-  "country": "Germany",
-  "countryCode": "DE",
-  "region": "Europe",
-  "lat": 48.1375,
-  "lng": 11.575,
-  "start": "2027-07-04",
-  "end": "2027-07-05",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://kurse.auc-online.de/terminuebersicht/kindertraumatologie-18.html",
-  "blurb": "Paediatric trauma course module of the German trauma surgery academy (AUC), in Munich.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://kurse.auc-online.de/terminuebersicht/kindertraumatologie-18.html",
-  "datesSourceUrl": "https://kurse.auc-online.de/terminuebersicht/kindertraumatologie-18.html",
-  "datesQuote": "04. - 05.07.2027 München 590,- EUR Mwst.-frei Kursdetails Ort: AUC - Akademie der Unfallchirurgie",
-  "verifiedOn": "2026-11-27",
-  "lastVerified": "2026-11-27"
  },
  {
   "dateStatus": "confirmed",
@@ -80438,34 +74631,6 @@ window.HOGGY_CONFERENCES = [
   "provenance": "organiser-page"
  },
  {
-  "id": "rcs-england-step-up-your-surgical-responsibility-clinical-skills-and-2027-07-05",
-  "name": "RCS England Step up your surgical responsibility - clinical skills and confident decision making (London, 5 Jul 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Surgery",
-  "city": "London",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 51.5252,
-  "lng": -0.1286,
-  "start": "2027-07-05",
-  "end": "2027-07-06",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/step-up-your-surgical-responsibility-clinical-skills-and-confident-decision-making-01e/",
-  "blurb": "RCS England Step up your surgical responsibility - clinical skills and confident decision making course session in London, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/step-up-your-surgical-responsibility-clinical-skills-and-confident-decision-making-01e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/step-up-your-surgical-responsibility-clinical-skills-and-confident-decision-making-01e/",
-  "datesQuote": "Mon 05 Jul 2027 - Tue 06 Jul 2027 View £899.00 View LONDON, United Kingdom",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
   "dateStatus": "estimated",
   "sourceUrl": "https://jssr.jp/",
   "id": "jssr-tokyo-2027-expected",
@@ -80652,35 +74817,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://dgiin.de/events/kategorie/dgiin-kurse/",
   "datesQuote": "7. Juli 2027 - 9. Juli 2027 ICU Beginner Kurs 2027 Freiburg mehr lesen 30.",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
-  "id": "rcs-england-basic-surgical-skills-bss-course-london-7-jul-2027-2027-07-07",
-  "name": "RCS England Basic Surgical Skills (BSS) Course (London, 7 Jul 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Surgery",
-  "city": "London",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 51.5252,
-  "lng": -0.1286,
-  "start": "2027-07-07",
-  "end": "2027-07-08",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/basic-surgical-skills-bss-course-07e/",
-  "blurb": "RCS England Basic Surgical Skills (BSS) course session in London, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/basic-surgical-skills-bss-course-07e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/basic-surgical-skills-bss-course-07e/",
-  "datesQuote": "Wed 07 Jul 2027 - Thu 08 Jul 2027 View £849.00 View LONDON, United Kingdom",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "spd-52nd-annual-meeting-2027",
@@ -80736,7 +74874,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.ae-gmbh.com/ae-veranstaltungen?page=1",
   "datesQuote": "08.07.2027 - 09.07.2027 Essen 4. AE-Knie- und Hüftkurs - mit Workshops an anatomischen Präparaten",
   "verifiedOn": "2026-11-27",
-  "lastVerified": "2026-11-27"
+  "lastVerified": "2026-11-27",
+  "listing": "course"
  },
  {
   "dateStatus": "confirmed",
@@ -80926,7 +75065,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.ircad.fr/course/2027-advanced-course-in-complex-biliary-surgery/",
   "datesQuote": "Available: July 8-9, 2027",
   "verifiedOn": "2026-11-30",
-  "lastVerified": "2026-11-30"
+  "lastVerified": "2026-11-30",
+  "listing": "course"
  },
  {
   "id": "mayo-genito-urinary-oncology-summit-2027",
@@ -80955,62 +75095,6 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "July 8-10, 2027 - Gaylord Pacific Resort & Convention Center - Chula Vista, California",
   "verifiedOn": "2026-11-25",
   "lastVerified": "2026-11-25"
- },
- {
-  "id": "rcs-england-advanced-trauma-life-support-atls-provider-course-norwic-2027-07-08",
-  "name": "RCS England Advanced Trauma Life Support (ATLS) Provider Course (Norwich, 8 Jul 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Emergency Medicine",
-  "city": "Norwich",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 52.6286,
-  "lng": 1.2928,
-  "start": "2027-07-08",
-  "end": "2027-07-09",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "blurb": "RCS England Advanced Trauma Life Support (ATLS) Provider course session in Norwich, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "datesQuote": "Thu 08 Jul 2027 - Fri 09 Jul 2027 View £795.00 View NORWICH, United Kingdom",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
-  "id": "rcs-england-ccrisp-provider-navi-mumbai-2027-07-08",
-  "name": "RCS England Care of the Critically Ill Surgical Patient (CCrISP) Provider Course (Navi Mumbai, 8 Jul 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Surgery",
-  "city": "Navi Mumbai",
-  "country": "India",
-  "countryCode": "IN",
-  "region": "Asia-Pacific",
-  "lat": 19.03,
-  "lng": 73.01,
-  "start": "2027-07-08",
-  "end": "2027-07-09",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/care-of-the-critically-ill-surgical-patient-ccrisp-provider-course-05e/",
-  "blurb": "RCS England Care of the Critically Ill Surgical Patient (CCrISP) provider course session in Navi Mumbai, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/care-of-the-critically-ill-surgical-patient-ccrisp-provider-course-05e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/care-of-the-critically-ill-surgical-patient-ccrisp-provider-course-05e/",
-  "datesQuote": "Thu 08 Jul 2027 - Fri 09 Jul 2027 View ₹30,000.00 View NAVI MUMBAI, India",
-  "verifiedOn": "2026-11-29",
-  "lastVerified": "2026-11-29"
  },
  {
   "id": "rsm-digital-health-implementing-digital-health-evaluation-procurement-2027",
@@ -81401,35 +75485,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://services.rcsed.ac.uk/events-courses/basic-surgical-skills-cardiff",
   "datesQuote": "When is this course held? 13th and 14th February 2027, 27th and 28th March 2027, 22nd and 23rd May 2027, 10th and 11th July 2027, 6th and 7th November 2027",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
-  "id": "rcs-england-advanced-trauma-life-support-atls-reverification-course-2027-07-10",
-  "name": "RCS England Advanced Trauma Life Support (ATLS) Reverification Course (Manchester, 10 Jul 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Emergency Medicine",
-  "city": "Manchester",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 53.48,
-  "lng": -2.24,
-  "start": "2027-07-10",
-  "end": "2027-07-10",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-reverification-course-11e/",
-  "blurb": "RCS England Advanced Trauma Life Support (ATLS) Reverification course session in Manchester, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-reverification-course-11e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-reverification-course-11e/",
-  "datesQuote": "Sat 10 Jul 2027 View £645.00 View Manchester, United Kingdom",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "128th-hokuriku-branch-meeting-of-the-japan-gastroenterological-endoscopy-society",
@@ -81545,34 +75602,6 @@ window.HOGGY_CONFERENCES = [
   "lastVerified": "2026-11-25"
  },
  {
-  "id": "rcs-england-advanced-trauma-life-support-atls-reverification-course-2027-07-11",
-  "name": "RCS England Advanced Trauma Life Support (ATLS) Reverification Course (Manchester, 11 Jul 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Emergency Medicine",
-  "city": "Manchester",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 53.48,
-  "lng": -2.24,
-  "start": "2027-07-11",
-  "end": "2027-07-11",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-reverification-course-11e/",
-  "blurb": "RCS England Advanced Trauma Life Support (ATLS) Reverification course session in Manchester, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-reverification-course-11e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-reverification-course-11e/",
-  "datesQuote": "Sun 11 Jul 2027 View £645.00 View Manchester, United Kingdom",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
   "id": "cec-essentials-primary-care-summer-palm-coast-2027",
   "name": "18th Annual Essentials in Primary Care Summer Conference",
   "organiser": "Continuing Education Company",
@@ -81682,34 +75711,6 @@ window.HOGGY_CONFERENCES = [
   "datesConfirmed": true,
   "lastVerified": "2026-11-07",
   "legacyConfirmed": true
- },
- {
-  "id": "basic-surgical-skills-edinburgh-jul-2027-2027-07-12",
-  "name": "Basic Surgical Skills (Edinburgh, Jul 2027)",
-  "organiser": "Royal College of Surgeons of Edinburgh (RCSEd)",
-  "specialty": "Surgery",
-  "city": "Edinburgh",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 55.95,
-  "lng": -3.19,
-  "start": "2027-07-12",
-  "end": "2027-07-13",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://services.rcsed.ac.uk/events-courses/course-details-basic-surgical-skills/",
-  "blurb": "Two-day RCSEd course in core surgical techniques for FY1 doctors and above.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://services.rcsed.ac.uk/events-courses/course-details-basic-surgical-skills",
-  "datesSourceUrl": "https://services.rcsed.ac.uk/events-courses/course-details-basic-surgical-skills",
-  "datesQuote": "12 Jul 2027 - Book online",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
  },
  {
   "id": "cincinnati-children-s-49th-annual-aspen-conference-on-pediatric-2027",
@@ -82170,7 +76171,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.npinstitute.com/courses/dermatologic-procedures-2027",
   "datesQuote": "Austin in July | Austin Marriott South July 15 - 16, 2027",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "npi-joint-exam-and-injections-with-an-introduction-to-ultrasound-guidance-th-3",
@@ -82198,7 +76200,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.npinstitute.com/courses/joint-exam-and-injections-with-ultrasound-guidance-the-first-step-2027",
   "datesQuote": "Austin in July | Austin Marriott South July 15 - 16, 2027",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "dateStatus": "estimated",
@@ -82252,34 +76255,6 @@ window.HOGGY_CONFERENCES = [
   "verifiedOn": "2026-11-30",
   "lastVerified": "2026-11-30",
   "provenance": "organiser-page"
- },
- {
-  "id": "rcs-england-basic-surgical-skills-bss-course-hull-15-jul-2027-2027-07-15",
-  "name": "RCS England Basic Surgical Skills (BSS) Course (Hull, 15 Jul 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Surgery",
-  "city": "Hull",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 53.7444,
-  "lng": -0.3325,
-  "start": "2027-07-15",
-  "end": "2027-07-16",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/basic-surgical-skills-bss-course-07e/",
-  "blurb": "RCS England Basic Surgical Skills (BSS) course session in Hull, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/basic-surgical-skills-bss-course-07e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/basic-surgical-skills-bss-course-07e/",
-  "datesQuote": "Thu 15 Jul 2027 - Fri 16 Jul 2027 View £600.00 View HULL, United Kingdom",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
  },
  {
   "dateStatus": "estimated",
@@ -82443,7 +76418,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.npinstitute.com/courses/egd-colonoscopy",
   "datesQuote": "Austin in July | Austin Marriott South July 16 - 18, 2027",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "primary-care-update-south-yarmouth-jul-2027",
@@ -82583,7 +76559,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.npinstitute.com/courses/aesthetic-procedures-2027",
   "datesQuote": "Austin in July | Austin Marriott South July 17 - 18, 2027",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "npi-musculoskeletal-ultrasound-scanning-and-injection-guidance-the-next-step-3",
@@ -82611,7 +76588,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.npinstitute.com/courses/musculoskeletal-ultrasound-scanning-and-injection-guidance-the-next-step-2027",
   "datesQuote": "Austin in July | Austin Marriott South July 17 - 18, 2027",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "qld-ace-sanctuary-symposium-2027",
@@ -82640,34 +76618,6 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "17 - 18 July 2027",
   "verifiedOn": "2026-11-18",
   "lastVerified": "2026-11-18"
- },
- {
-  "id": "rcs-england-surgical-skills-for-students-and-health-professionals-ss-2027-07-17",
-  "name": "RCS England Surgical Skills for Students and Health Professionals (SSSHP) Course (Manchester, 17 Jul 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Surgery",
-  "city": "Manchester",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 53.48,
-  "lng": -2.24,
-  "start": "2027-07-17",
-  "end": "2027-07-17",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/surgical-skills-for-students-and-health-professionals/",
-  "blurb": "RCS England Surgical Skills for Students and Health Professionals (SSSHP) course session in Manchester, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/surgical-skills-for-students-and-health-professionals/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/surgical-skills-for-students-and-health-professionals/",
-  "datesQuote": "Sat 17 Jul 2027 View £255.00 View Manchester, United Kingdom",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
  },
  {
   "dateStatus": "confirmed",
@@ -83275,34 +77225,6 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Pri-Med Charleston | Regional CME/CE Conference will be held on Thursday–Friday, July 22–23, 2027, at the Charleston Marriott",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26"
- },
- {
-  "id": "rcs-england-advanced-trauma-life-support-atls-provider-course-chelmsford-22-jul",
-  "name": "RCS England Advanced Trauma Life Support (ATLS) Provider Course (Chelmsford, 22 Jul 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Emergency Medicine",
-  "city": "Chelmsford",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 51.7361,
-  "lng": 0.4798,
-  "start": "2027-07-22",
-  "end": "2027-07-23",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "blurb": "Two-day ATLS provider course (11th edition) booked through the Royal College of Surgeons of England, at Chelmsford.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "datesQuote": "Thu 22 Jul 2027 - Fri 23 Jul 2027 View £925.00 View Greater London (Chelmsford), United Kingdom",
-  "verifiedOn": "2026-11-29",
-  "lastVerified": "2026-11-29"
  },
  {
   "dateStatus": "estimated",
@@ -84668,34 +78590,6 @@ window.HOGGY_CONFERENCES = [
   "provenance": "organiser-page"
  },
  {
-  "id": "rcs-england-advanced-trauma-life-support-atls-provider-course-manche-2027-07-31",
-  "name": "RCS England Advanced Trauma Life Support (ATLS) Provider Course (Manchester, 31 Jul 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Emergency Medicine",
-  "city": "Manchester",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 53.48,
-  "lng": -2.24,
-  "start": "2027-07-31",
-  "end": "2027-08-01",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "blurb": "RCS England Advanced Trauma Life Support (ATLS) Provider course session in Manchester, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "datesQuote": "Sat 31 Jul 2027 - Sun 01 Aug 2027 View £1,075.00 View Manchester, United Kingdom",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
   "dateStatus": "confirmed",
   "sourceUrl": "https://anzsomasm.org.au",
   "id": "anzsom-asm-2027",
@@ -85801,34 +79695,6 @@ window.HOGGY_CONFERENCES = [
   "lastVerified": "2026-11-25"
  },
  {
-  "id": "advanced-trauma-life-support-atls-provider-course-drogheda-aug-202-2027-08-12",
-  "name": "Advanced Trauma Life Support (ATLS) Provider Course (Drogheda, Aug 2027)",
-  "organiser": "Royal College of Surgeons in Ireland",
-  "specialty": "Emergency Medicine",
-  "city": "Drogheda",
-  "country": "Ireland",
-  "countryCode": "IE",
-  "region": "Europe",
-  "lat": 53.715,
-  "lng": -6.3525,
-  "start": "2027-08-12",
-  "end": "2027-08-13",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcsi.com/online/find-a-course/cpd/a/d/advanced-trauma-life-support-provider-08-drogheda",
-  "blurb": "Two-day ATLS provider course run by RCSI in Drogheda.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcsi.com/online/find-a-course/cpd/a/d/advanced-trauma-life-support-provider-08-drogheda",
-  "datesSourceUrl": "https://www.rcsi.com/online/find-a-course/cpd/a/d/advanced-trauma-life-support-provider-08-drogheda",
-  "datesQuote": "Next start date 12 -13 August 2027",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
   "id": "ages-perioperative-surgical-meeting-2027",
   "name": "AGES Perioperative Surgical Meeting 2027",
   "organiser": "Australasian Gynaecological Endoscopy & Surgery Society",
@@ -86209,62 +80075,6 @@ window.HOGGY_CONFERENCES = [
   "lastVerified": "2026-11-27"
  },
  {
-  "id": "rcs-england-advanced-trauma-life-support-atls-reverification-course-2027-08-14",
-  "name": "RCS England Advanced Trauma Life Support (ATLS) Reverification Course (Manchester, 14 Aug 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Emergency Medicine",
-  "city": "Manchester",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 53.48,
-  "lng": -2.24,
-  "start": "2027-08-14",
-  "end": "2027-08-14",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-reverification-course-11e/",
-  "blurb": "RCS England Advanced Trauma Life Support (ATLS) Reverification course session in Manchester, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-reverification-course-11e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-reverification-course-11e/",
-  "datesQuote": "Sat 14 Aug 2027 View £645.00 View Manchester, United Kingdom",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
-  "id": "rcs-england-advanced-trauma-life-support-atls-reverification-course-2027-08-15",
-  "name": "RCS England Advanced Trauma Life Support (ATLS) Reverification Course (Manchester, 15 Aug 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Emergency Medicine",
-  "city": "Manchester",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 53.48,
-  "lng": -2.24,
-  "start": "2027-08-15",
-  "end": "2027-08-15",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-reverification-course-11e/",
-  "blurb": "RCS England Advanced Trauma Life Support (ATLS) Reverification course session in Manchester, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-reverification-course-11e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-reverification-course-11e/",
-  "datesQuote": "Sun 15 Aug 2027 View £645.00 View Manchester, United Kingdom",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
   "id": "cme-seminars-internal-medicine-and-cardiology-for-primary-care-san-diego-2027-08",
   "name": "Internal Medicine and Cardiology for Primary Care (San Diego, Aug 2027)",
   "organiser": "CME Seminars",
@@ -86318,7 +80128,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.gcus.com/ultrasound/live-course/introduction-to-critical-care-ultrasound-2027-2",
   "datesQuote": "Introduction to Critical Care Ultrasound Dates: August 16 - 18, 2027",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "introduction-to-emergency-medicine-ultrasound-st-petersburg-aug-2027-2027",
@@ -86346,7 +80157,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.gcus.com/ultrasound/live-course/introduction-to-emergency-medicine-ultrasound-2027-2",
   "datesQuote": "Introduction to Emergency Medicine Ultrasound Dates: August 16 - 18, 2027",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "topics-in-emergency-medicine-canmore-aug-2027-2027",
@@ -86695,7 +80507,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.gcus.com/ultrasound/live-course/advanced-critical-care-ultrasound-CME-course-2027-2",
   "datesQuote": "DISCOUNT! Advanced Critical Care Ultrasound Dates: August 19 - 20, 2027",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "advanced-emergency-medicine-ultrasound-st-petersburg-aug-2027-2027",
@@ -86723,7 +80536,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.gcus.com/ultrasound/live-course/advanced-emergency-medicine-ultrasound-2027-2",
   "datesQuote": "DISCOUNT! Advanced Emergency Medicine Ultrasound Dates: August 19 - 20, 2027",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "aqua-queenstown-2027",
@@ -87143,34 +80957,6 @@ window.HOGGY_CONFERENCES = [
   "lastVerified": "2026-11-25"
  },
  {
-  "id": "rcs-england-surgical-skills-for-students-and-health-professionals-ss-2027-08-21",
-  "name": "RCS England Surgical Skills for Students and Health Professionals (SSSHP) Course (Manchester, 21 Aug 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Surgery",
-  "city": "Manchester",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 53.48,
-  "lng": -2.24,
-  "start": "2027-08-21",
-  "end": "2027-08-21",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/surgical-skills-for-students-and-health-professionals/",
-  "blurb": "RCS England Surgical Skills for Students and Health Professionals (SSSHP) course session in Manchester, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/surgical-skills-for-students-and-health-professionals/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/surgical-skills-for-students-and-health-professionals/",
-  "datesQuote": "Sat 21 Aug 2027 View £255.00 View Manchester, United Kingdom",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
   "id": "bdi-innere-medizin-kompakt-portschach-am-worthersee-aug-2027-2027-08-22",
   "name": "BDI Innere Medizin kompakt (Pörtschach am Wörthersee, Aug 2027)",
   "organiser": "Berufsverband Deutscher Internistinnen und Internisten (BDI)",
@@ -87301,7 +81087,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.legeforeningen.no/kurs/2026/5/37583/",
   "datesQuote": "ID. 37583 Akuttmedisin for legevaktspersonell 23-24. aug. 2027 Garder Kurs og konferansesenter",
   "verifiedOn": "2026-11-30",
-  "lastVerified": "2026-11-30"
+  "lastVerified": "2026-11-30",
+  "listing": "course"
  },
  {
   "id": "bdi-echokardiografie-grundkurs-portschach-am-worthersee-aug-2027",
@@ -87329,7 +81116,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.bdi.de/fortbildung/seite-4/",
   "datesQuote": "23.08.2027 - 27.08.2027 Pörtschach am Wörthersee Praktische Kurse Echokardiografie Grundkurs (entspr. KBV-Richtlinien) Präsenzveranstaltung",
   "verifiedOn": "2026-11-29",
-  "lastVerified": "2026-11-29"
+  "lastVerified": "2026-11-29",
+  "listing": "course"
  },
  {
   "dateStatus": "estimated",
@@ -87902,7 +81690,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.ae-gmbh.com/ae-veranstaltungen?page=1",
   "datesQuote": "26.08.2027 - 27.08.2027 Leipzig AE-Masterkurs Hüfte",
   "verifiedOn": "2026-11-27",
-  "lastVerified": "2026-11-27"
+  "lastVerified": "2026-11-27",
+  "listing": "course"
  },
  {
   "dateStatus": "confirmed",
@@ -88354,34 +82143,6 @@ window.HOGGY_CONFERENCES = [
   "lastVerified": "2026-11-25"
  },
  {
-  "id": "rcs-england-advanced-trauma-life-support-atls-provider-course-manche-2027-08-28",
-  "name": "RCS England Advanced Trauma Life Support (ATLS) Provider Course (Manchester, 28 Aug 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Emergency Medicine",
-  "city": "Manchester",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 53.48,
-  "lng": -2.24,
-  "start": "2027-08-28",
-  "end": "2027-08-29",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "blurb": "RCS England Advanced Trauma Life Support (ATLS) Provider course session in Manchester, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "datesQuote": "Sat 28 Aug 2027 - Sun 29 Aug 2027 View £1,075.00 View Manchester, United Kingdom",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
   "id": "tennessee-state-pediatric-conference-2027",
   "name": "Tennessee State Pediatric Conference 2027",
   "organiser": "Tennessee Chapter, American Academy of Pediatrics (TNAAP)",
@@ -88434,34 +82195,6 @@ window.HOGGY_CONFERENCES = [
   "sourceUrl": "https://www.bvkj.de/fortbildungen/veranstaltung/werkstatt-paediatrie-in-luebeck-2027/",
   "datesSourceUrl": "https://www.bvkj.de/fortbildungen/veranstaltung/werkstatt-paediatrie-in-luebeck-2027/",
   "datesQuote": "Präsenz-Veranstaltung Werkstatt Pädiatrie in Lübeck 2027 28.08.2027 - 29.08.2027 Lübeck Information",
-  "verifiedOn": "2026-11-27",
-  "lastVerified": "2026-11-27"
- },
- {
-  "id": "auc-kindertraumatologie-modul-munchen-aug-2027-2027-08-29",
-  "name": "AUC Kindertraumatologie Modul (München, Aug 2027)",
-  "organiser": "AUC – Akademie der Unfallchirurgie (DGU)",
-  "specialty": "Orthopaedics",
-  "city": "Munich",
-  "country": "Germany",
-  "countryCode": "DE",
-  "region": "Europe",
-  "lat": 48.1375,
-  "lng": 11.575,
-  "start": "2027-08-29",
-  "end": "2027-08-30",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://kurse.auc-online.de/terminuebersicht/kindertraumatologie-18.html",
-  "blurb": "Paediatric trauma course module of the German trauma surgery academy (AUC), in Munich.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://kurse.auc-online.de/terminuebersicht/kindertraumatologie-18.html",
-  "datesSourceUrl": "https://kurse.auc-online.de/terminuebersicht/kindertraumatologie-18.html",
-  "datesQuote": "29. - 30.08.2027 München 590,- EUR Mwst.-frei Kursdetails Ort: AUC - Akademie der Unfallchirurgie",
   "verifiedOn": "2026-11-27",
   "lastVerified": "2026-11-27"
  },
@@ -88520,7 +82253,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.dgppnakademie.de/kompaktkurs-facharzt/",
   "datesQuote": "30. August bis 03. September 2027",
   "verifiedOn": "2026-11-29",
-  "lastVerified": "2026-11-29"
+  "lastVerified": "2026-11-29",
+  "listing": "course"
  },
  {
   "id": "23rd-aagl-international-congress-2027",
@@ -89016,7 +82750,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.ae-gmbh.com/ae-veranstaltungen?page=1",
   "datesQuote": "02.09.2027 - 03.09.2027 Braunschweig AE/DKG-Masterkurs Knieendoprothetik – Modul 3 für das Zertifikat Kniechirurg der DKG",
   "verifiedOn": "2026-11-27",
-  "lastVerified": "2026-11-27"
+  "lastVerified": "2026-11-27",
+  "listing": "course"
  },
  {
   "id": "apdw-2027",
@@ -89807,7 +83542,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://onkologi.dk/kalender/kategori/i-kurser/",
   "datesQuote": "Stråleterapi Kurset afholdes i Aarhus den 7.-8. september 2027",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "28th-annual-fall-conference-on-integrative-medicine-in-women-s-health-sedona-202",
@@ -90307,7 +84043,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.ae-gmbh.com/ae-veranstaltungen?page=1",
   "datesQuote": "09.09.2027 - 10.09.2027 Köln AE-Masterkurs Hüfte",
   "verifiedOn": "2026-11-27",
-  "lastVerified": "2026-11-27"
+  "lastVerified": "2026-11-27",
+  "listing": "course"
  },
  {
   "dateStatus": "estimated",
@@ -90332,34 +84069,6 @@ window.HOGGY_CONFERENCES = [
   "url": "https://professional.heart.org/",
   "blurb": "AHA Hypertension Scientific Sessions is the annual meeting of the American Heart Association; the host city rotates and Chicago is an estimate. Dates expected; not yet announced.",
   "datesConfirmed": false
- },
- {
-  "id": "basic-surgical-skills-edinburgh-sep-2027-2027-09-09",
-  "name": "Basic Surgical Skills (Edinburgh, Sep 2027)",
-  "organiser": "Royal College of Surgeons of Edinburgh (RCSEd)",
-  "specialty": "Surgery",
-  "city": "Edinburgh",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 55.95,
-  "lng": -3.19,
-  "start": "2027-09-09",
-  "end": "2027-09-10",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://services.rcsed.ac.uk/events-courses/course-details-basic-surgical-skills/",
-  "blurb": "Two-day RCSEd course in core surgical techniques for FY1 doctors and above.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://services.rcsed.ac.uk/events-courses/course-details-basic-surgical-skills",
-  "datesSourceUrl": "https://services.rcsed.ac.uk/events-courses/course-details-basic-surgical-skills",
-  "datesQuote": "9 Sep 2027 - Book online",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
  },
  {
   "id": "bdc-akademie-mic-2-nahttechniken-und-endoskopische-hernienchirurgie-b-2027-09-09",
@@ -90498,7 +84207,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.cirse.org/onsite/event-calendar/",
   "datesQuote": "Sep 09 2027 - Sep 10 2027 ESIR course – MSK Embolization Strasbourg, France",
   "verifiedOn": "2026-11-29",
-  "lastVerified": "2026-11-29"
+  "lastVerified": "2026-11-29",
+  "listing": "course"
  },
  {
   "id": "mer-internal-medicine-for-primary-care-cardi-lake-buena-vista-2027-09-09",
@@ -90634,7 +84344,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.pcds.org.uk/events/pcds-events",
   "datesQuote": "Dermoscopy for Absolute Beginners Thursday, 9 September 2027 Stirling",
   "verifiedOn": "2026-11-29",
-  "lastVerified": "2026-11-29"
+  "lastVerified": "2026-11-29",
+  "listing": "course"
  },
  {
   "id": "rcs-england-training-the-trainers-developing-educator-skills-ttt-cou-2027-09-09",
@@ -90662,7 +84373,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/training-the-trainers-developing-teaching-skills/",
   "datesQuote": "Thu 09 Sep 2027 View £580.00 View LIVERPOOL, United Kingdom",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "52nd-annual-texas-meeting-2027-tsge",
@@ -91307,34 +85019,6 @@ window.HOGGY_CONFERENCES = [
   "lastVerified": "2026-11-27"
  },
  {
-  "id": "rcs-england-advanced-trauma-life-support-atls-reverification-course-2027-09-11",
-  "name": "RCS England Advanced Trauma Life Support (ATLS) Reverification Course (Manchester, 11 Sep 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Emergency Medicine",
-  "city": "Manchester",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 53.48,
-  "lng": -2.24,
-  "start": "2027-09-11",
-  "end": "2027-09-11",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-reverification-course-11e/",
-  "blurb": "RCS England Advanced Trauma Life Support (ATLS) Reverification course session in Manchester, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-reverification-course-11e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-reverification-course-11e/",
-  "datesQuote": "Sat 11 Sep 2027 View £645.00 View Manchester, United Kingdom",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
   "id": "stanford-mri-clinical-updates-and-practical-physics-2027",
   "name": "Stanford MRI: Clinical Updates and Practical Physics",
   "organiser": "Stanford Medicine CME",
@@ -91441,34 +85125,6 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Internal Medicine for Primary Care: Cardio/Endo/Onc/Psych meeting on Sep 12-16, 2027 in Andaz Maui at Wailea Resort.",
   "verifiedOn": "2026-11-25",
   "lastVerified": "2026-11-25"
- },
- {
-  "id": "rcs-england-advanced-trauma-life-support-atls-reverification-course-2027-09-12",
-  "name": "RCS England Advanced Trauma Life Support (ATLS) Reverification Course (Manchester, 12 Sep 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Emergency Medicine",
-  "city": "Manchester",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 53.48,
-  "lng": -2.24,
-  "start": "2027-09-12",
-  "end": "2027-09-12",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-reverification-course-11e/",
-  "blurb": "RCS England Advanced Trauma Life Support (ATLS) Reverification course session in Manchester, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-reverification-course-11e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-reverification-course-11e/",
-  "datesQuote": "Sun 12 Sep 2027 View £645.00 View Manchester, United Kingdom",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
  },
  {
   "dateStatus": "confirmed",
@@ -91580,7 +85236,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.ircad.fr/course/2027-endometriosis-surgery-from-a-to-z/",
   "datesQuote": "Available: September 13-15, 2027",
   "verifiedOn": "2026-11-30",
-  "lastVerified": "2026-11-30"
+  "lastVerified": "2026-11-30",
+  "listing": "course"
  },
  {
   "id": "isuog-world-congress-2027",
@@ -91664,7 +85321,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.gcus.com/ultrasound/live-course/introduction-to-musculoskeletal-ultrasound-CME-course-2027-2",
   "datesQuote": "DISCOUNT! Musculoskeletal Ultrasound: The Basics Dates: September 13 - 15, 2027",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "cme-seminars-primary-care-emergency-medicine-hot-topics-sarasota-2027-09-13",
@@ -92582,7 +86240,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.pcds.org.uk/events/pcds-events",
   "datesQuote": "Essential Dermatology Series 1 Wednesday, 15 September 2027 London",
   "verifiedOn": "2026-11-29",
-  "lastVerified": "2026-11-29"
+  "lastVerified": "2026-11-29",
+  "listing": "course"
  },
  {
   "id": "psych-congress-2027",
@@ -92609,62 +86268,6 @@ window.HOGGY_CONFERENCES = [
   "sourceUrl": "https://www.hmpglobalevents.com/portfolio/psych-congress-portfolio",
   "datesSourceUrl": "https://www.hmpglobalevents.com/portfolio/psych-congress-portfolio",
   "datesQuote": "Psychiatry Clinicians (MD/DO, NP, PA), Psychologists, Primary Care Clinicians Sep 15-19, 2027 Orlando, FL",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
-  "id": "rcs-england-advanced-trauma-life-support-atls-provider-course-poole-2027-09-15",
-  "name": "RCS England Advanced Trauma Life Support (ATLS) Provider Course (Poole, 15 Sep 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Emergency Medicine",
-  "city": "Poole",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 50.7167,
-  "lng": -1.9833,
-  "start": "2027-09-15",
-  "end": "2027-09-16",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "blurb": "RCS England Advanced Trauma Life Support (ATLS) Provider course session in Poole, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "datesQuote": "Wed 15 Sep 2027 - Thu 16 Sep 2027 View £755.00 View POOLE, United Kingdom",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
-  "id": "rcs-england-basic-surgical-skills-bss-course-liverpool-15-sep-2027-2027-09-15",
-  "name": "RCS England Basic Surgical Skills (BSS) Course (Liverpool, 15 Sep 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Surgery",
-  "city": "Liverpool",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 53.41,
-  "lng": -2.99,
-  "start": "2027-09-15",
-  "end": "2027-09-16",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/basic-surgical-skills-bss-course-07e/",
-  "blurb": "RCS England Basic Surgical Skills (BSS) course session in Liverpool, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/basic-surgical-skills-bss-course-07e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/basic-surgical-skills-bss-course-07e/",
-  "datesQuote": "Wed 15 Sep 2027 - Thu 16 Sep 2027 View £670.00 View LIVERPOOL, United Kingdom",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26"
  },
@@ -93177,7 +86780,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.ircad.fr/course/2027-robotic-gynecologic-surgery/",
   "datesQuote": "Available: September 16-17, 2027",
   "verifiedOn": "2026-11-30",
-  "lastVerified": "2026-11-30"
+  "lastVerified": "2026-11-30",
+  "listing": "course"
  },
  {
   "dateStatus": "confirmed",
@@ -93290,7 +86894,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.gcus.com/ultrasound/live-course/advanced-and-interventional-and-regenerative-medicine-musculoskeletal-ultrasound-CME-course-2027-2",
   "datesQuote": "Regenerative Medicine & Advanced Techniques Dates: September 16 - 17, 2027",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "npi-dermatologic-procedures-austin-sep-2027-2027",
@@ -93318,7 +86923,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.npinstitute.com/courses/dermatologic-procedures-2027",
   "datesQuote": "Austin in September | Austin Marriott South September 16 - 17, 2027",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "npi-joint-exam-and-injections-with-an-introduction-to-ultrasound-guidance-th-4",
@@ -93346,7 +86952,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.npinstitute.com/courses/joint-exam-and-injections-with-ultrasound-guidance-the-first-step-2027",
   "datesQuote": "Austin in September | Austin Marriott South September 16 - 17, 2027",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "npi-point-of-care-ultrasound-pocus-austin-sep-2027-2027",
@@ -93374,7 +86981,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.npinstitute.com/courses/point-of-care-ultrasound-2027",
   "datesQuote": "Austin in September | Austin Marriott South September 16 - 17, 2027",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "dateStatus": "confirmed",
@@ -93483,34 +87091,6 @@ window.HOGGY_CONFERENCES = [
   "sourceUrl": "https://www.rcpsych.ac.uk/events/conferences/detail/2027/09/16/default-calendar/faculty-of-neuropsychiatry-annual-conference-2027",
   "datesSourceUrl": "https://www.rcpsych.ac.uk/events/conferences/detail/2027/09/16/default-calendar/faculty-of-neuropsychiatry-annual-conference-2027",
   "datesQuote": "Faculty of Neuropsychiatry Annual Conference 2027 back to events 16 Sep Day 1 17 Sep Day 2",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
-  "id": "rcs-england-basic-surgical-skills-bss-course-manchester-16-sep-2027-2027-09-16",
-  "name": "RCS England Basic Surgical Skills (BSS) Course (Manchester, 16 Sep 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Surgery",
-  "city": "Manchester",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 53.48,
-  "lng": -2.24,
-  "start": "2027-09-16",
-  "end": "2027-09-17",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/basic-surgical-skills-bss-course-07e/",
-  "blurb": "RCS England Basic Surgical Skills (BSS) course session in Manchester, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/basic-surgical-skills-bss-course-07e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/basic-surgical-skills-bss-course-07e/",
-  "datesQuote": "Thu 16 Sep 2027 - Fri 17 Sep 2027 View £624.00 View Manchester, United Kingdom",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26"
  },
@@ -94308,7 +87888,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.npinstitute.com/courses/hospitalist-procedures",
   "datesQuote": "Austin in September | Austin Marriott South September 18 - 19, 2027",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "npi-musculoskeletal-ultrasound-scanning-and-injection-guidance-the-next-step-4",
@@ -94336,7 +87917,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.npinstitute.com/courses/musculoskeletal-ultrasound-scanning-and-injection-guidance-the-next-step-2027",
   "datesQuote": "Austin in September | Austin Marriott South September 18 - 19, 2027",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "npi-women-s-health-office-procedures-and-menopause-management-austin-sep-2027-20",
@@ -94364,35 +87946,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.npinstitute.com/courses/womens-health-procedures-and-menopause-management",
   "datesQuote": "Austin in September | Austin Marriott South September 18 - 19, 2027",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
-  "id": "rcs-england-surgical-skills-for-students-and-health-professionals-ss-2027-09-18",
-  "name": "RCS England Surgical Skills for Students and Health Professionals (SSSHP) Course (Manchester, 18 Sep 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Surgery",
-  "city": "Manchester",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 53.48,
-  "lng": -2.24,
-  "start": "2027-09-18",
-  "end": "2027-09-18",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/surgical-skills-for-students-and-health-professionals/",
-  "blurb": "RCS England Surgical Skills for Students and Health Professionals (SSSHP) course session in Manchester, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/surgical-skills-for-students-and-health-professionals/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/surgical-skills-for-students-and-health-professionals/",
-  "datesQuote": "Sat 18 Sep 2027 View £255.00 View Manchester, United Kingdom",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "cec-national-hospital-medicine-palm-springs-2027",
@@ -94672,7 +88227,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.ircad.fr/course/2027-laparoscopic-general-surgery-intensive-course/",
   "datesQuote": "Available: September 20-24, 2027",
   "verifiedOn": "2026-11-30",
-  "lastVerified": "2026-11-30"
+  "lastVerified": "2026-11-30",
+  "listing": "course"
  },
  {
   "id": "mayo-clinic-simulation-instructor-development-comprehensive-cour-2027-09-20",
@@ -94782,7 +88338,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.ohacep.org/aws/OACEP/pt/sp/calendar",
   "datesQuote": "September 21 - 22, 2027 Basic Emergency Medicine Ultrasound Course Embassy Suites by Hilton Columbus",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "14th-annual-fall-conference-on-neonatal-care-napa-2027",
@@ -95376,7 +88933,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.pcds.org.uk/events/pcds-events",
   "datesQuote": "Dermoscopy for Absolute Beginners Wednesday, 22 September 2027 Manchester",
   "verifiedOn": "2026-11-29",
-  "lastVerified": "2026-11-29"
+  "lastVerified": "2026-11-29",
+  "listing": "course"
  },
  {
   "id": "rcpe-introduction-to-clinical-research-for-resident-doctors-2027-2027-09-22",
@@ -95799,34 +89357,6 @@ window.HOGGY_CONFERENCES = [
   "lastVerified": "2026-11-26"
  },
  {
-  "id": "rcs-england-care-of-the-critically-ill-surgical-patient-ccrisp-provi-2027-09-23",
-  "name": "RCS England Care of the Critically Ill Surgical Patient CCrISP Provider Course (Norwich, 23 Sep 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Surgery",
-  "city": "Norwich",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 52.6286,
-  "lng": 1.2928,
-  "start": "2027-09-23",
-  "end": "2027-09-24",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/care-of-the-critically-ill-surgical-patient-ccrisp-provider-course-05e/",
-  "blurb": "RCS England Care of the Critically Ill Surgical Patient CCrISP Provider course session in Norwich, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/care-of-the-critically-ill-surgical-patient-ccrisp-provider-course-05e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/care-of-the-critically-ill-surgical-patient-ccrisp-provider-course-05e/",
-  "datesQuote": "Thu 23 Sep 2027 - Fri 24 Sep 2027 View £700.00 View NORWICH, United Kingdom",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
   "id": "sgaim-herbstkongress-2027-2027-09-23",
   "name": "SGAIM Herbstkongress 2027",
   "organiser": "Swiss Society of General Internal Medicine",
@@ -96078,34 +89608,6 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "24.09. bis 24.09.2027 freie Plätze Anmelden Termin merken (.ics) Unfallbegutachtung in der gesetzlichen Unfallversicherung Fachgebiete",
   "verifiedOn": "2026-11-27",
   "lastVerified": "2026-11-27"
- },
- {
-  "id": "bdi-sonografie-grundkurs-berlin-sep-2027",
-  "name": "BDI Sonografie Grundkurs (Berlin, Sep 2027)",
-  "organiser": "Berufsverband Deutscher Internistinnen und Internisten (BDI)",
-  "specialty": "Radiology",
-  "city": "Berlin",
-  "country": "Germany",
-  "countryCode": "DE",
-  "region": "Europe",
-  "lat": 52.52,
-  "lng": 13.405,
-  "start": "2027-09-24",
-  "end": "2027-09-26",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.bdi.de/fortbildung/seite-4/",
-  "blurb": "In-person hands-on ultrasound course of the BDI (Berufsverband Deutscher Internisten) in Berlin.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.bdi.de/fortbildung/seite-4/",
-  "datesSourceUrl": "https://www.bdi.de/fortbildung/seite-4/",
-  "datesQuote": "24.09.2027 - 26.09.2027 Berlin Berlin Praktische Kurse Sonografie Grundkurs (entspr. der DEGUM und KBV Qualitätsrichtlinien) Präsenzveranstaltung",
-  "verifiedOn": "2026-11-29",
-  "lastVerified": "2026-11-29"
  },
  {
   "id": "csanz-aae-echo-asia-2027",
@@ -96563,34 +90065,6 @@ window.HOGGY_CONFERENCES = [
   "lastVerified": "2026-11-27"
  },
  {
-  "id": "rcs-england-advanced-trauma-life-support-atls-provider-course-manche-2027-09-25",
-  "name": "RCS England Advanced Trauma Life Support (ATLS) Provider Course (Manchester, 25 Sep 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Emergency Medicine",
-  "city": "Manchester",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 53.48,
-  "lng": -2.24,
-  "start": "2027-09-25",
-  "end": "2027-09-26",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "blurb": "RCS England Advanced Trauma Life Support (ATLS) Provider course session in Manchester, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "datesQuote": "Sat 25 Sep 2027 - Sun 26 Sep 2027 View £1,075.00 View Manchester, United Kingdom",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
   "dateStatus": "estimated",
   "sourceUrl": "https://www.cfps.org.sg",
   "id": "sfpc-singapore-family-physicians",
@@ -96829,7 +90303,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.esgar.org/workshops/workshop-detail-view/liver-imaging-workshop-bordeaux",
   "datesQuote": "ESGAR presents Liver Imaging Workshop September 27 – 28, 2027 Bordeaux, France",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "mayo-cv-copy-echo-orlando-the-sound-under-the-sun-2027",
@@ -96972,7 +90447,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.pcds.org.uk/events/pcds-events",
   "datesQuote": "Essential Dermatology Series 1 Tuesday, 28 September 2027 Manchester",
   "verifiedOn": "2026-11-29",
-  "lastVerified": "2026-11-29"
+  "lastVerified": "2026-11-29",
+  "listing": "course"
  },
  {
   "id": "133e-congres-de-la-sforl-2027-2027-09-29",
@@ -97253,7 +90729,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.pcds.org.uk/events/pcds-events",
   "datesQuote": "Dermoscopy for Intermediates Wednesday, 29 September 2027 Manchester",
   "verifiedOn": "2026-11-29",
-  "lastVerified": "2026-11-29"
+  "lastVerified": "2026-11-29",
+  "listing": "course"
  },
  {
   "dateStatus": "confirmed",
@@ -97503,7 +90980,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.pcds.org.uk/events/pcds-events",
   "datesQuote": "Advanced Dermoscopy Thursday, 30 September 2027 Manchester",
   "verifiedOn": "2026-11-29",
-  "lastVerified": "2026-11-29"
+  "lastVerified": "2026-11-29",
+  "listing": "course"
  },
  {
   "id": "rcpsych-faculty-of-child-and-adolescent-psychiatry-annual-conference-2027",
@@ -97559,7 +91037,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.dgrh.de/finden/veranstaltungen/",
   "datesQuote": "30.09.2027 - 02.10.2027 Sendenhorst Eine Veranstaltung der Rheumatologischen Fortbildungsakademie GmbH",
   "verifiedOn": "2026-11-29",
-  "lastVerified": "2026-11-29"
+  "lastVerified": "2026-11-29",
+  "listing": "course"
  },
  {
   "id": "sao-swso-2027-constituent-meeting-orthodontics",
@@ -98150,7 +91629,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.ircad.fr/course/2027-laparoscopic-urologic-surgery-intensive-course/",
   "datesQuote": "Available: October 4-8, 2027",
   "verifiedOn": "2026-11-30",
-  "lastVerified": "2026-11-30"
+  "lastVerified": "2026-11-30",
+  "listing": "course"
  },
  {
   "id": "acccn-asm-2027",
@@ -98235,34 +91715,6 @@ window.HOGGY_CONFERENCES = [
   "lastVerified": "2026-11-09",
   "provenance": "organiser-page",
   "legacyConfirmed": true
- },
- {
-  "id": "rcs-england-care-of-the-critically-ill-surgical-patient-ccrisp-provi-2027-10-05",
-  "name": "RCS England Care of the Critically Ill Surgical Patient CCrISP Provider Course (Liverpool, 5 Oct 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Surgery",
-  "city": "Liverpool",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 53.41,
-  "lng": -2.99,
-  "start": "2027-10-05",
-  "end": "2027-10-06",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/care-of-the-critically-ill-surgical-patient-ccrisp-provider-course-05e/",
-  "blurb": "RCS England Care of the Critically Ill Surgical Patient CCrISP Provider course session in Liverpool, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/care-of-the-critically-ill-surgical-patient-ccrisp-provider-course-05e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/care-of-the-critically-ill-surgical-patient-ccrisp-provider-course-05e/",
-  "datesQuote": "Tue 05 Oct 2027 - Wed 06 Oct 2027 View £795.00 View LIVERPOOL, United Kingdom",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
  },
  {
   "id": "srlf-formation-reagir-soins-critiques-soutenables-paris-oct-2027",
@@ -99154,7 +92606,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.ae-gmbh.com/ae-veranstaltungen?page=1",
   "datesQuote": "07.10.2027 - 08.10.2027 München AE-Masterkurs Revisionseingriffe in der Hüftendoprothetik",
   "verifiedOn": "2026-11-27",
-  "lastVerified": "2026-11-27"
+  "lastVerified": "2026-11-27",
+  "listing": "course"
  },
  {
   "dateStatus": "confirmed",
@@ -99238,34 +92691,6 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "APSAVD CONGRESS 2027 will be held on 7-8 October 2027 in Pattaya, Thailand.",
   "verifiedOn": "2026-11-25",
   "provenance": "organiser-page"
- },
- {
-  "id": "auc-masterkurs-alterstraumatologie-fur-unfallchirurgen-2027-2027-10-07",
-  "name": "AUC Masterkurs Alterstraumatologie für Unfallchirurgen 2027",
-  "organiser": "AUC – Akademie der Unfallchirurgie (DGU)",
-  "specialty": "Orthopaedics",
-  "city": "Karlsruhe",
-  "country": "Germany",
-  "countryCode": "DE",
-  "region": "Europe",
-  "lat": 49.0167,
-  "lng": 8.4,
-  "start": "2027-10-07",
-  "end": "2027-10-08",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://kurse.auc-online.de/terminuebersicht/alterstraumatologie-3.html",
-  "blurb": "AUC master course in geriatric trauma and fracture care for trauma surgeons, in Karlsruhe.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://kurse.auc-online.de/terminuebersicht/alterstraumatologie-3.html",
-  "datesSourceUrl": "https://kurse.auc-online.de/terminuebersicht/alterstraumatologie-3.html",
-  "datesQuote": "07. - 08.10.2027 Karlsruhe 800,- EUR Mwst.-frei Kursdetails Ort: Städtisches Klinikum Karlsruhe",
-  "verifiedOn": "2026-11-27",
-  "lastVerified": "2026-11-27"
  },
  {
   "id": "bdc-akademie-viszeralchirurgie-kompakt-schilddrusenchirurgie-cologne-2027-10-07",
@@ -100419,7 +93844,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://onkologi.dk/kalender/kategori/i-kurser/",
   "datesQuote": "værktøjskasse, OUH Kurset afholdes i Odense den 11.-12. oktober 2027",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "cme-seminars-emergency-medicine-and-critical-care-for-primary-care-st-pete-beach",
@@ -100583,7 +94009,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.ircad.fr/course/2027-robotic-hepatic-and-pancreatic-surgery-advanced-course/",
   "datesQuote": "Available: October 12-13, 2027",
   "verifiedOn": "2026-11-30",
-  "lastVerified": "2026-11-30"
+  "lastVerified": "2026-11-30",
+  "listing": "course"
  },
  {
   "id": "rcophth-research-changes-lives-2027",
@@ -101192,7 +94619,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.pcds.org.uk/events/pcds-events",
   "datesQuote": "Essential Dermatology Series 2 Wednesday, 13 October 2027 London",
   "verifiedOn": "2026-11-29",
-  "lastVerified": "2026-11-29"
+  "lastVerified": "2026-11-29",
+  "listing": "course"
  },
  {
   "dateStatus": "estimated",
@@ -101357,7 +94785,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://rise.aana.org/Shared_Content/Events/Event_Display.aspx?EventKey=2027_1707&WebsiteKey=cd6bb180-abf2-4c07-97f0-19b0861e9f21",
   "datesQuote": "When 10/14/2027 10:00 AM - 10/16/2027 5:00 PM Central Daylight Time Where The Orthopaedic Learning Center (OLC) 9400 W. Higgins Road, Suite 100 Rosemont, IL",
   "verifiedOn": "2026-11-27",
-  "lastVerified": "2026-11-27"
+  "lastVerified": "2026-11-27",
+  "listing": "course"
  },
  {
   "dateStatus": "estimated",
@@ -101439,34 +94868,6 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Annual Meeting: Thursday, October 14 - Saturday, October 16, 2027",
   "verifiedOn": "2026-11-18",
   "lastVerified": "2026-11-18"
- },
- {
-  "id": "basic-surgical-skills-edinburgh-oct-2027-2027-10-14",
-  "name": "Basic Surgical Skills (Edinburgh, Oct 2027)",
-  "organiser": "Royal College of Surgeons of Edinburgh (RCSEd)",
-  "specialty": "Surgery",
-  "city": "Edinburgh",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 55.95,
-  "lng": -3.19,
-  "start": "2027-10-14",
-  "end": "2027-10-15",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://services.rcsed.ac.uk/events-courses/course-details-basic-surgical-skills/",
-  "blurb": "Two-day RCSEd course in core surgical techniques for FY1 doctors and above.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://services.rcsed.ac.uk/events-courses/course-details-basic-surgical-skills",
-  "datesSourceUrl": "https://services.rcsed.ac.uk/events-courses/course-details-basic-surgical-skills",
-  "datesQuote": "14 Oct 2027 - Book online",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
  },
  {
   "dateStatus": "confirmed",
@@ -101603,7 +95004,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.ircad.fr/course/2027-hepatobiliary-and-pancreatic-surgery-advanced-course/",
   "datesQuote": "Available: October 14-16, 2027",
   "verifiedOn": "2026-11-30",
-  "lastVerified": "2026-11-30"
+  "lastVerified": "2026-11-30",
+  "listing": "course"
  },
  {
   "dateStatus": "confirmed",
@@ -101792,7 +95194,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.pcds.org.uk/events/pcds-events",
   "datesQuote": "Dermoscopy for Absolute Beginners Thursday, 14 October 2027 London",
   "verifiedOn": "2026-11-29",
-  "lastVerified": "2026-11-29"
+  "lastVerified": "2026-11-29",
+  "listing": "course"
  },
  {
   "dateStatus": "confirmed",
@@ -101822,34 +95225,6 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.ranzcr.com/events/annual-scientific-meetings/",
   "datesQuote": "RANZCR ASM 2027 14-16 October, Gold Coast Convention & Exhibition Centre, Gold Coast, QLD",
   "verifiedOn": "2026-11-25"
- },
- {
-  "id": "rcs-england-basic-surgical-skills-bss-course-manchester-14-oct-2027-2027-10-14",
-  "name": "RCS England Basic Surgical Skills (BSS) Course (Manchester, 14 Oct 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Surgery",
-  "city": "Manchester",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 53.48,
-  "lng": -2.24,
-  "start": "2027-10-14",
-  "end": "2027-10-15",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/basic-surgical-skills-bss-course-07e/",
-  "blurb": "RCS England Basic Surgical Skills (BSS) course session in Manchester, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/basic-surgical-skills-bss-course-07e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/basic-surgical-skills-bss-course-07e/",
-  "datesQuote": "Thu 14 Oct 2027 - Fri 15 Oct 2027 View £624.00 View Manchester, United Kingdom",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
  },
  {
   "dateStatus": "estimated",
@@ -102681,34 +96056,6 @@ window.HOGGY_CONFERENCES = [
   "legacyConfirmed": true
  },
  {
-  "id": "rcs-england-surgical-skills-for-students-and-health-professionals-ss-2027-10-16",
-  "name": "RCS England Surgical Skills for Students and Health Professionals (SSSHP) Course (Manchester, 16 Oct 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Surgery",
-  "city": "Manchester",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 53.48,
-  "lng": -2.24,
-  "start": "2027-10-16",
-  "end": "2027-10-16",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/surgical-skills-for-students-and-health-professionals/",
-  "blurb": "RCS England Surgical Skills for Students and Health Professionals (SSSHP) course session in Manchester, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/surgical-skills-for-students-and-health-professionals/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/surgical-skills-for-students-and-health-professionals/",
-  "datesQuote": "Sat 16 Oct 2027 View £255.00 View Manchester, United Kingdom",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
   "dateStatus": "confirmed",
   "sourceUrl": "https://ueg.eu/week",
   "id": "ueg-week",
@@ -102863,7 +96210,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://onkologi.dk/kalender/kategori/h-kurser/",
   "datesQuote": "& komorbiditet Kurset afholdes i København den 18.-20. oktober 2027",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "ircad-minimally-invasive-esophagogastric-surgery-advanced-course-strasbourg-18-o",
@@ -102891,7 +96239,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.ircad.fr/course/2027-minimally-invasive-esophagogastric-surgery-advanced-course/",
   "datesQuote": "Available: October 18-20, 2027",
   "verifiedOn": "2026-11-30",
-  "lastVerified": "2026-11-30"
+  "lastVerified": "2026-11-30",
+  "listing": "course"
  },
  {
   "id": "keys-in-anesthesia-key-west-oct-2027-2027",
@@ -103198,7 +96547,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.ae-gmbh.com/ae-veranstaltungen?page=1",
   "datesQuote": "20.10.2027 - 22.10.2027 Berlin AE-Basis-Kompaktkurs Standards in der Hüft- und Knieendoprothetik beim DKOU",
   "verifiedOn": "2026-11-27",
-  "lastVerified": "2026-11-27"
+  "lastVerified": "2026-11-27",
+  "listing": "course"
  },
  {
   "id": "aeu-curso-de-cirugia-reconstructiva-uretral-madrid-20-oct-2027",
@@ -103226,7 +96576,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.aeu.es/actividades/?tipo_evento=45",
   "datesQuote": "Cursos Presenciales Curso de cirugía reconstructiva uretral Madrid España Desde : 20/10/2027 Hasta : 21/10/2027",
   "verifiedOn": "2026-11-30",
-  "lastVerified": "2026-11-30"
+  "lastVerified": "2026-11-30",
+  "listing": "course"
  },
  {
   "dateStatus": "estimated",
@@ -103326,7 +96677,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.asccp.org/event-category/comprehensive-colposcopy-course-live/",
   "datesQuote": "Oct 20, 2027 - Oct 23, 2027 Renaissance Baltimore Harborplace, Baltimore, MD",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "dateStatus": "estimated",
@@ -104466,7 +97818,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.ircad.fr/course/2027-advanced-course-in-robotic-assisted-thoracic-surgery-2/",
   "datesQuote": "Available: October 21-22, 2027",
   "verifiedOn": "2026-11-30",
-  "lastVerified": "2026-11-30"
+  "lastVerified": "2026-11-30",
+  "listing": "course"
  },
  {
   "dateStatus": "confirmed",
@@ -104631,34 +97984,6 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "October 21 – 24, 2027 PCSO/RMSO 2027 Constituent Meeting Grand Hyatt Deer Valley | Deer Valley, UT",
   "verifiedOn": "2026-11-27",
   "lastVerified": "2026-11-27"
- },
- {
-  "id": "rcs-england-bss-navi-mumbai-2027-10-21",
-  "name": "RCS England Basic Surgical Skills (BSS) Course (Navi Mumbai, 21 Oct 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Surgery",
-  "city": "Navi Mumbai",
-  "country": "India",
-  "countryCode": "IN",
-  "region": "Asia-Pacific",
-  "lat": 19.03,
-  "lng": 73.01,
-  "start": "2027-10-21",
-  "end": "2027-10-22",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/basic-surgical-skills-bss-course-07e/",
-  "blurb": "RCS England Basic Surgical Skills (BSS) course session in Navi Mumbai, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/basic-surgical-skills-bss-course-07e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/basic-surgical-skills-bss-course-07e/",
-  "datesQuote": "Thu 21 Oct 2027 - Fri 22 Oct 2027 View ₹25,000.00 View NAVI MUMBAI, India",
-  "verifiedOn": "2026-11-29",
-  "lastVerified": "2026-11-29"
  },
  {
   "dateStatus": "estimated",
@@ -105061,7 +98386,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.cirse.org/onsite/event-calendar/",
   "datesQuote": "Oct 23 2027 - Oct 24 2027 ESIR course – Prostatic Artery Embolization Cairo, Egypt",
   "verifiedOn": "2026-11-29",
-  "lastVerified": "2026-11-29"
+  "lastVerified": "2026-11-29",
+  "listing": "course"
  },
  {
   "dateStatus": "confirmed",
@@ -105453,7 +98779,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.ircad.fr/course/2027-colorectal-surgery-intensive-course/",
   "datesQuote": "Available: October 25-29, 2027",
   "verifiedOn": "2026-11-30",
-  "lastVerified": "2026-11-30"
+  "lastVerified": "2026-11-30",
+  "listing": "course"
  },
  {
   "dateStatus": "confirmed",
@@ -105727,7 +99054,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.bdi.de/fortbildung/seite-5/",
   "datesQuote": "27.10.2027 - 30.10.2027 Nürnberg Bayern Praktische Kurse Sonografie Grundkurs interdisziplinär (entspr. der DEGUM Qualitätsrichtlinien) Präsenzveranstaltung",
   "verifiedOn": "2026-11-29",
-  "lastVerified": "2026-11-29"
+  "lastVerified": "2026-11-29",
+  "listing": "course"
  },
  {
   "dateStatus": "estimated",
@@ -106494,34 +99822,6 @@ window.HOGGY_CONFERENCES = [
   "datesConfirmed": false
  },
  {
-  "id": "rcs-england-advanced-trauma-life-support-atls-provider-course-manche-2027-10-30",
-  "name": "RCS England Advanced Trauma Life Support (ATLS) Provider Course (Manchester, 30 Oct 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Emergency Medicine",
-  "city": "Manchester",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 53.48,
-  "lng": -2.24,
-  "start": "2027-10-30",
-  "end": "2027-10-31",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "blurb": "RCS England Advanced Trauma Life Support (ATLS) Provider course session in Manchester, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "datesQuote": "Sat 30 Oct 2027 - Sun 31 Oct 2027 View £1,075.00 View Manchester, United Kingdom",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
   "dateStatus": "confirmed",
   "sourceUrl": "https://societyfp.org/learning/annual-meeting/",
   "id": "sfp-annual-meeting-2027",
@@ -107019,7 +100319,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.dgai.de/fort-u-weiterbildung-veranstaltungen/veranstaltungen.html",
   "datesQuote": "Dreitägiger Kurs ECLS-Ausbildung 16. - 18. 06. 2027 03. - 05. 11. 2027 Getinge Experience Center Frankfurt am Main",
   "verifiedOn": "2026-11-27",
-  "lastVerified": "2026-11-27"
+  "lastVerified": "2026-11-27",
+  "listing": "course"
  },
  {
   "dateStatus": "confirmed",
@@ -107129,7 +100430,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.ohacep.org/aws/OACEP/pt/sp/calendar",
   "datesQuote": "November 3 - 4, 2027 Basic Emergency Medicine Ultrasound Course Embassy Suites by Hilton Columbus",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "dateStatus": "estimated",
@@ -107403,34 +100705,6 @@ window.HOGGY_CONFERENCES = [
   "lastVerified": "2026-11-26"
  },
  {
-  "id": "basic-surgical-skills-edinburgh-nov-2027-2027-11-04",
-  "name": "Basic Surgical Skills (Edinburgh, Nov 2027)",
-  "organiser": "Royal College of Surgeons of Edinburgh (RCSEd)",
-  "specialty": "Surgery",
-  "city": "Edinburgh",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 55.95,
-  "lng": -3.19,
-  "start": "2027-11-04",
-  "end": "2027-11-05",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://services.rcsed.ac.uk/events-courses/course-details-basic-surgical-skills/",
-  "blurb": "Two-day RCSEd course in core surgical techniques for FY1 doctors and above.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://services.rcsed.ac.uk/events-courses/course-details-basic-surgical-skills",
-  "datesSourceUrl": "https://services.rcsed.ac.uk/events-courses/course-details-basic-surgical-skills",
-  "datesQuote": "4 Nov 2027 - Book online",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
   "dateStatus": "estimated",
   "sourceUrl": "https://sboc.org.br",
   "id": "sboc-congresso-2027",
@@ -107504,7 +100778,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.cirse.org/onsite/event-calendar/",
   "datesQuote": "Nov 04 2027 - Nov 05 2027 ESIR course – Interventional MRI Strasbourg, France",
   "verifiedOn": "2026-11-29",
-  "lastVerified": "2026-11-29"
+  "lastVerified": "2026-11-29",
+  "listing": "course"
  },
  {
   "id": "fortbildungstagung-der-osterreichischen-gesellschaft-fur-urologie-2027-11-04",
@@ -107696,7 +100971,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.pcds.org.uk/events/pcds-events",
   "datesQuote": "Dermoscopy for Absolute Beginners Thursday, 4 November 2027 High Wycombe",
   "verifiedOn": "2026-11-29",
-  "lastVerified": "2026-11-29"
+  "lastVerified": "2026-11-29",
+  "listing": "course"
  },
  {
   "id": "rcpsych-annual-ect-and-neuromodulation-conference-2027-2027-11-04",
@@ -107888,7 +101164,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.ae-gmbh.com/ae-veranstaltungen?page=1",
   "datesQuote": "05.11.2027 - 06.11.2027 St. Gallen AE-Masterkurs Knie",
   "verifiedOn": "2026-11-27",
-  "lastVerified": "2026-11-27"
+  "lastVerified": "2026-11-27",
+  "listing": "course"
  },
  {
   "id": "bvou-landeskongress-mecklenburg-vorpommern-2027-2027-11-05",
@@ -108137,7 +101414,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.ohacep.org/aws/OACEP/pt/sp/calendar",
   "datesQuote": "November 5, 2027 Ultrasound Guided Nerve Block Course Embassy Suites by Hilton Columbus",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "dateStatus": "confirmed",
@@ -108194,7 +101472,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://services.rcsed.ac.uk/events-courses/basic-surgical-skills-cardiff",
   "datesQuote": "When is this course held? 13th and 14th February 2027, 27th and 28th March 2027, 22nd and 23rd May 2027, 10th and 11th July 2027, 6th and 7th November 2027",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "dateStatus": "confirmed",
@@ -108503,7 +101782,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.cmeseminars.com/events/cmes-2027-nov-wk2/",
   "datesQuote": "Family Medicine/Geriatrics/POCUS for the Primary Care Physician Mon Nov 08, 2027 - Thu Nov 11, 2027 Sarasota, Florida",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "dateStatus": "estimated",
@@ -109355,62 +102635,6 @@ window.HOGGY_CONFERENCES = [
   "datesConfirmed": false
  },
  {
-  "id": "rcs-england-advanced-trauma-life-support-atls-provider-course-plymou-2027-11-10",
-  "name": "RCS England Advanced Trauma Life Support (ATLS) Provider Course (Plymouth, 10 Nov 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Emergency Medicine",
-  "city": "Plymouth",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 50.3714,
-  "lng": -4.1422,
-  "start": "2027-11-10",
-  "end": "2027-11-12",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "blurb": "RCS England Advanced Trauma Life Support (ATLS) Provider course session in Plymouth, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "datesQuote": "Wed 10 Nov 2027 - Fri 12 Nov 2027 View £880.00 View Plymouth, United Kingdom",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
-  "id": "rcs-england-pre-hospital-and-emergency-department-resuscitative-thora-2027-11-10",
-  "name": "RCS England Pre-Hospital and Emergency Department Resuscitative Thoracotomy (PERT) Course (Liverpool, 10 Nov 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Emergency Medicine",
-  "city": "Liverpool",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 53.41,
-  "lng": -2.99,
-  "start": "2027-11-10",
-  "end": "2027-11-10",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/prehospital-and-emergency-department-resuscitative-thoracotomy/",
-  "blurb": "One-day RCS England course on resuscitative thoracotomy in trauma, with animal-tissue skills practice, in Liverpool.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/prehospital-and-emergency-department-resuscitative-thoracotomy/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/prehospital-and-emergency-department-resuscitative-thoracotomy/",
-  "datesQuote": "Wed 10 Nov 2027 £695.00 View LIVERPOOL, United Kingdom",
-  "verifiedOn": "2026-11-27",
-  "lastVerified": "2026-11-27"
- },
- {
   "id": "svin-2027-annual-meeting",
   "name": "SVIN 2027 Annual Meeting",
   "organiser": "Society of Vascular and Interventional Neurology (SVIN)",
@@ -109648,7 +102872,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://rise.aana.org/Shared_Content/Events/Event_Display.aspx?EventKey=2027_1706&WebsiteKey=cd6bb180-abf2-4c07-97f0-19b0861e9f21",
   "datesQuote": "When 11/11/2027 10:00 AM - 11/13/2027 5:00 PM Central Standard Time Where The Orthopaedic Learning Center (OLC) 9400 W. Higgins Road, Suite 100 Rosemont, IL",
   "verifiedOn": "2026-11-27",
-  "lastVerified": "2026-11-27"
+  "lastVerified": "2026-11-27",
+  "listing": "course"
  },
  {
   "dateStatus": "confirmed",
@@ -109762,7 +102987,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.bdc.de/events/modul-3-robotische-chirurgie-hospitation-roboterassistierte-kolorektale-chirurgie-11-12-november-2027-koeln/",
   "datesQuote": "11.11. bis 12.11.2027 freie Plätze Anmelden Termin merken (.ics) Modul 3 – Robotische Chirurgie: Hospitation roboterassistierte kolorektale Chirurgie Zertifikat Fachgebiete",
   "verifiedOn": "2026-11-27",
-  "lastVerified": "2026-11-27"
+  "lastVerified": "2026-11-27",
+  "listing": "course"
  },
  {
   "id": "bdi-bronchoskopie-nurnberg-nov-2027-2027-11-11",
@@ -109790,7 +103016,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.bdi.de/fortbildung/seite-6/",
   "datesQuote": "11.11.2027 - 13.11.2027 Nürnberg Bayern Praktische Kurse Bronchoskopie Präsenzveranstaltung",
   "verifiedOn": "2026-11-27",
-  "lastVerified": "2026-11-27"
+  "lastVerified": "2026-11-27",
+  "listing": "course"
  },
  {
   "dateStatus": "estimated",
@@ -110010,7 +103237,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.pcds.org.uk/events/pcds-events",
   "datesQuote": "Dermoscopy for Intermediates Thursday, 11 November 2027 High Wycombe",
   "verifiedOn": "2026-11-29",
-  "lastVerified": "2026-11-29"
+  "lastVerified": "2026-11-29",
+  "listing": "course"
  },
  {
   "dateStatus": "confirmed",
@@ -110266,7 +103494,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.bdc.de/events/15-dresdner-handkurs-wiederherstellung-der-handfunktion-12-13-november-2027-dresden/",
   "datesQuote": "12.11. bis 13.11.2027 freie Plätze Anmelden Termin merken (.ics) 15. Dresdner Handkurs: Wiederherstellung der Handfunktion Fachgebiete",
   "verifiedOn": "2026-11-27",
-  "lastVerified": "2026-11-27"
+  "lastVerified": "2026-11-27",
+  "listing": "course"
  },
  {
   "id": "bdc-akademie-chirurginnen-auf-dem-weg-nach-oben-modul-4-gesprachsstra-2027-11-12",
@@ -110294,7 +103523,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.bdc.de/events/chirurginnen-auf-dem-weg-nach-oben-modul-4-gespraechsstrategie-souveraen-klartext-reden-12-13-november-2027-berlin/",
   "datesQuote": "12.11. bis 13.11.2027 freie Plätze Anmelden Programm download Termin merken (.ics) Chirurginnen auf dem Weg nach oben: Modul 4 – Gesprächsstrategie – souverän Klartext reden Fachgebiete",
   "verifiedOn": "2026-11-27",
-  "lastVerified": "2026-11-27"
+  "lastVerified": "2026-11-27",
+  "listing": "course"
  },
  {
   "id": "bdc-akademie-viszeralchirurgie-kompakt-adipositas-und-metabolische-ch-2027-11-12",
@@ -110350,7 +103580,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.bdi.de/fortbildung/seite-6/",
   "datesQuote": "12.11.2027 - 13.11.2027 Bayerisch Gmain Bayern Praktische Kurse Echokardiografie Kompaktkurs (entspr. der DEGUM Qualitätslinien) Präsenzveranstaltung",
   "verifiedOn": "2026-11-29",
-  "lastVerified": "2026-11-29"
+  "lastVerified": "2026-11-29",
+  "listing": "course"
  },
  {
   "dateStatus": "estimated",
@@ -110455,34 +103686,6 @@ window.HOGGY_CONFERENCES = [
   "url": "https://ranzco.edu",
   "blurb": "The college congress for ophthalmologists in Australia and New Zealand; the 2026 edition is in Auckland.",
   "datesConfirmed": false
- },
- {
-  "id": "rcs-england-ccrisp-provider-navi-mumbai-2027-11-12",
-  "name": "RCS England Care of the Critically Ill Surgical Patient (CCrISP) Provider Course (Navi Mumbai, 12 Nov 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Surgery",
-  "city": "Navi Mumbai",
-  "country": "India",
-  "countryCode": "IN",
-  "region": "Asia-Pacific",
-  "lat": 19.03,
-  "lng": 73.01,
-  "start": "2027-11-12",
-  "end": "2027-11-13",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/care-of-the-critically-ill-surgical-patient-ccrisp-provider-course-05e/",
-  "blurb": "RCS England Care of the Critically Ill Surgical Patient (CCrISP) provider course session in Navi Mumbai, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/care-of-the-critically-ill-surgical-patient-ccrisp-provider-course-05e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/care-of-the-critically-ill-surgical-patient-ccrisp-provider-course-05e/",
-  "datesQuote": "Fri 12 Nov 2027 - Sat 13 Nov 2027 View ₹30,000.00 View NAVI MUMBAI, India",
-  "verifiedOn": "2026-11-29",
-  "lastVerified": "2026-11-29"
  },
  {
   "dateStatus": "estimated",
@@ -110752,34 +103955,6 @@ window.HOGGY_CONFERENCES = [
   "provenance": "organiser-page"
  },
  {
-  "id": "rcs-england-advanced-trauma-life-support-atls-reverification-course-2027-11-13",
-  "name": "RCS England Advanced Trauma Life Support (ATLS) Reverification Course (Manchester, 13 Nov 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Emergency Medicine",
-  "city": "Manchester",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 53.48,
-  "lng": -2.24,
-  "start": "2027-11-13",
-  "end": "2027-11-13",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-reverification-course-11e/",
-  "blurb": "RCS England Advanced Trauma Life Support (ATLS) Reverification course session in Manchester, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-reverification-course-11e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-reverification-course-11e/",
-  "datesQuote": "Sat 13 Nov 2027 View £645.00 View Manchester, United Kingdom",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
   "id": "mer-internal-medicine-for-primary-care-ortho-ka-anapali-2027-11-14",
   "name": "Internal Medicine for Primary Care: Ortho/Pulm/Rheum/Tox (Ka'anapali, Nov 2027)",
   "organiser": "Medical Education Resources (MER)",
@@ -110835,34 +104010,6 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.ispor.org/conferences-education/conferences/upcoming-conferences/ispor-europe-2027",
   "datesQuote": "14-17 November 2027 | Milan | Italy",
   "verifiedOn": "2026-11-18"
- },
- {
-  "id": "rcs-england-advanced-trauma-life-support-atls-reverification-course-2027-11-14",
-  "name": "RCS England Advanced Trauma Life Support (ATLS) Reverification Course (Manchester, 14 Nov 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Emergency Medicine",
-  "city": "Manchester",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 53.48,
-  "lng": -2.24,
-  "start": "2027-11-14",
-  "end": "2027-11-14",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-reverification-course-11e/",
-  "blurb": "RCS England Advanced Trauma Life Support (ATLS) Reverification course session in Manchester, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-reverification-course-11e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-reverification-course-11e/",
-  "datesQuote": "Sun 14 Nov 2027 View £645.00 View Manchester, United Kingdom",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
  },
  {
   "dateStatus": "confirmed",
@@ -110947,7 +104094,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://onkologi.dk/kalender/kategori/h-kurser/",
   "datesQuote": "behandling Kurset afholdes i Odense den 15.-18. november 2027",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "dateStatus": "estimated",
@@ -110999,7 +104147,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.ircad.fr/course/2027-laparoscopic-general-surgery-intensive-course/",
   "datesQuote": "Available: November 15-19, 2027",
   "verifiedOn": "2026-11-30",
-  "lastVerified": "2026-11-30"
+  "lastVerified": "2026-11-30",
+  "listing": "course"
  },
  {
   "id": "mayo-clinic-care-of-the-older-adult-2027",
@@ -111876,7 +105025,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.bdc.de/events/modul-3-robotische-chirurgie-hospitation-roboterassistierte-onkologische-chirurgie-18-19-november-2027-koeln/",
   "datesQuote": "18.11. bis 19.11.2027 freie Plätze Anmelden Termin merken (.ics) Modul 3 – Robotische Chirurgie: Hospitation roboterassistierte onkologische Chirurgie Zertifikat Fachgebiete",
   "verifiedOn": "2026-11-27",
-  "lastVerified": "2026-11-27"
+  "lastVerified": "2026-11-27",
+  "listing": "course"
  },
  {
   "id": "bdc-akademie-viszeralchirurgie-kompakt-rektum-und-analfistelchirurgie-2027-11-18",
@@ -112069,7 +105219,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.cirse.org/onsite/event-calendar/",
   "datesQuote": "Nov 18 2027 - Nov 19 2027 ESIR course – Image-guided pain intervention techniques: spine, joints, nerves and pelvic Wuppertal, Germany",
   "verifiedOn": "2026-11-29",
-  "lastVerified": "2026-11-29"
+  "lastVerified": "2026-11-29",
+  "listing": "course"
  },
  {
   "id": "mer-internal-medicine-for-primary-care-cardi-key-west-2027-11-18",
@@ -112178,34 +105329,6 @@ window.HOGGY_CONFERENCES = [
   "url": "https://www.psaonline.org/",
   "blurb": "Philippine Society of Anesthesiologists Annual Convention organised by Philippine Society of Anesthesiologists, expected in Manila (host city is the usual venue and may rotate). Dates expected; not yet announced.",
   "datesConfirmed": false
- },
- {
-  "id": "rcs-england-advanced-trauma-life-support-atls-provider-course-norwic-2027-11-18",
-  "name": "RCS England Advanced Trauma Life Support (ATLS) Provider Course (Norwich, 18 Nov 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Emergency Medicine",
-  "city": "Norwich",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 52.6286,
-  "lng": 1.2928,
-  "start": "2027-11-18",
-  "end": "2027-11-19",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "blurb": "RCS England Advanced Trauma Life Support (ATLS) Provider course session in Norwich, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "datesQuote": "Thu 18 Nov 2027 - Fri 19 Nov 2027 View £795.00 View NORWICH, United Kingdom",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
  },
  {
   "dateStatus": "confirmed",
@@ -112513,34 +105636,6 @@ window.HOGGY_CONFERENCES = [
   "lastVerified": "2026-11-25"
  },
  {
-  "id": "rcs-england-basic-surgical-skills-bss-course-hull-19-nov-2027-2027-11-19",
-  "name": "RCS England Basic Surgical Skills (BSS) Course (Hull, 19 Nov 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Surgery",
-  "city": "Hull",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 53.7444,
-  "lng": -0.3325,
-  "start": "2027-11-19",
-  "end": "2027-11-20",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/basic-surgical-skills-bss-course-07e/",
-  "blurb": "RCS England Basic Surgical Skills (BSS) course session in Hull, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/basic-surgical-skills-bss-course-07e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/basic-surgical-skills-bss-course-07e/",
-  "datesQuote": "Fri 19 Nov 2027 - Sat 20 Nov 2027 View £600.00 View HULL, United Kingdom",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
   "id": "rfa-kurs-labordiagnostik-rheumatischer-erkrankungen-hannover-nov-2027",
   "name": "RFA Kurs Labordiagnostik rheumatischer Erkrankungen (Hannover, Nov 2027)",
   "organiser": "Rheumatologische Fortbildungsakademie (DGRh)",
@@ -112566,7 +105661,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.dgrh.de/finden/veranstaltungen/",
   "datesQuote": "19.11.2027 - 20.11.2027 Hannover Eine Veranstaltung der Rheumatologischen Fortbildungsakademie GmbH",
   "verifiedOn": "2026-11-29",
-  "lastVerified": "2026-11-29"
+  "lastVerified": "2026-11-29",
+  "listing": "course"
  },
  {
   "id": "bremer-gyntag-2027-2027-11-20",
@@ -112735,34 +105831,6 @@ window.HOGGY_CONFERENCES = [
   "provenance": "organiser-page"
  },
  {
-  "id": "advanced-trauma-life-support-atls-edinburgh-nov-2027-2027-11-24",
-  "name": "Advanced Trauma Life Support (ATLS) (Edinburgh, Nov 2027)",
-  "organiser": "Royal College of Surgeons of Edinburgh (RCSEd)",
-  "specialty": "Surgery",
-  "city": "Edinburgh",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 55.95,
-  "lng": -3.19,
-  "start": "2027-11-24",
-  "end": "2027-11-26",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://services.rcsed.ac.uk/events-courses/advanced-trauma-life-support-atls/",
-  "blurb": "ATLS provider course at RCSEd for the early care of trauma patients, run over two and a half days.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://services.rcsed.ac.uk/events-courses/advanced-trauma-life-support-atls",
-  "datesSourceUrl": "https://services.rcsed.ac.uk/events-courses/advanced-trauma-life-support-atls",
-  "datesQuote": "24 Nov 2027 - Book online",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
   "dateStatus": "confirmed",
   "sourceUrl": "https://www.brit-thoracic.org.uk/education-and-events/meeting-dates-and-programmes/",
   "id": "bts-winter-meeting-2027",
@@ -112917,7 +105985,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.ircad.fr/course/2027-respiration-in-anesthesia-and-in-intensive-care-from-airway-management-to-cellular-respiration/",
   "datesQuote": "Available: November 24-25, 2027",
   "verifiedOn": "2026-11-30",
-  "lastVerified": "2026-11-30"
+  "lastVerified": "2026-11-30",
+  "listing": "course"
  },
  {
   "id": "itec-international-therapeutic-eus-course-ihu-strasbourg-nov-2027-2027-11-24",
@@ -112945,7 +106014,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.ihu-strasbourg.eu/cours-itec-2027-echoendoscopie/",
   "datesQuote": "Du 24 au 26 novembre 2027",
   "verifiedOn": "2026-11-30",
-  "lastVerified": "2026-11-30"
+  "lastVerified": "2026-11-30",
+  "listing": "course"
  },
  {
   "dateStatus": "estimated",
@@ -113025,63 +106095,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.pcds.org.uk/events/pcds-events",
   "datesQuote": "Dermatology from Scratch Wednesday, 24 November 2027 London",
   "verifiedOn": "2026-11-29",
-  "lastVerified": "2026-11-29"
- },
- {
-  "id": "rcs-england-atls-provider-carlisle-2027-11-24",
-  "name": "RCS England Advanced Trauma Life Support (ATLS) Provider Course (Carlisle, 24 Nov 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Emergency Medicine",
-  "city": "Carlisle",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 54.8947,
-  "lng": -2.9364,
-  "start": "2027-11-24",
-  "end": "2027-11-26",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "blurb": "RCS England Advanced Trauma Life Support (ATLS) Provider course session in Carlisle, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "datesQuote": "Wed 24 Nov 2027 - Fri 26 Nov 2027 View £850.00 View Advanced Trauma Skills @ Carlisle",
-  "verifiedOn": "2026-11-29",
-  "lastVerified": "2026-11-29"
- },
- {
-  "id": "rcs-england-surgical-skills-for-students-and-health-professionals-ss-2027-11-24",
-  "name": "RCS England Surgical Skills for Students and Health Professionals (SSSHP) Course (Liverpool, 24 Nov 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Surgery",
-  "city": "Liverpool",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 53.41,
-  "lng": -2.99,
-  "start": "2027-11-24",
-  "end": "2027-11-24",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/surgical-skills-for-students-and-health-professionals/",
-  "blurb": "RCS England Surgical Skills for Students and Health Professionals (SSSHP) course session in Liverpool, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/surgical-skills-for-students-and-health-professionals/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/surgical-skills-for-students-and-health-professionals/",
-  "datesQuote": "Wed 24 Nov 2027 View £170.00 View LIVERPOOL, United Kingdom",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-29",
+  "listing": "course"
  },
  {
   "id": "106-congresso-nazionale-soi-2027-2027-11-25",
@@ -113193,7 +106208,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.bdc.de/events/vats-op-kurs-anatomische-segmentresektion-sleeve-lobektomie-25-26-november-2027-koeln/",
   "datesQuote": "25.11. bis 26.11.2027 freie Plätze Anmelden Termin merken (.ics) VATS OP Kurs: Anatomische Segmentresektion, Sleeve-Lobektomie Fachgebiete",
   "verifiedOn": "2026-11-27",
-  "lastVerified": "2026-11-27"
+  "lastVerified": "2026-11-27",
+  "listing": "course"
  },
  {
   "id": "pcds-dermoscopy-for-intermediates-london-25-nov-2027",
@@ -113221,35 +106237,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.pcds.org.uk/events/pcds-events",
   "datesQuote": "Dermoscopy for Intermediates Thursday, 25 November 2027 London",
   "verifiedOn": "2026-11-29",
-  "lastVerified": "2026-11-29"
- },
- {
-  "id": "rcs-england-advanced-trauma-life-support-atls-provider-course-rother-2027-11-25",
-  "name": "RCS England Advanced Trauma Life Support (ATLS) Provider Course (Rotherham, 25 Nov 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Emergency Medicine",
-  "city": "Rotherham",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 53.43,
-  "lng": -1.3572,
-  "start": "2027-11-25",
-  "end": "2027-11-26",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "blurb": "RCS England Advanced Trauma Life Support (ATLS) Provider course session in Rotherham, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "datesQuote": "Thu 25 Nov 2027 - Fri 26 Nov 2027 View £750.00 View ROTHERHAM, United Kingdom",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-29",
+  "listing": "course"
  },
  {
   "id": "rfa-sonografie-der-bewegungsorgane-abschlusskurs-berlin-nov-2027",
@@ -113277,7 +106266,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.dgrh.de/finden/veranstaltungen/",
   "datesQuote": "25.11.2027 - 26.11.2027 Berlin Eine Veranstaltung der Rheumatologischen Fortbildungsakademie GmbH",
   "verifiedOn": "2026-11-29",
-  "lastVerified": "2026-11-29"
+  "lastVerified": "2026-11-29",
+  "listing": "course"
  },
  {
   "id": "16-jahreskongress-der-deutschen-kniegesellschaft-2027-2027-11-26",
@@ -113336,34 +106326,6 @@ window.HOGGY_CONFERENCES = [
   "lastVerified": "2026-11-26"
  },
  {
-  "id": "auc-kindertraumatologie-modul-munchen-26-nov-2027-2027-11-26",
-  "name": "AUC Kindertraumatologie Modul (München, 26 Nov 2027)",
-  "organiser": "AUC – Akademie der Unfallchirurgie (DGU)",
-  "specialty": "Orthopaedics",
-  "city": "Munich",
-  "country": "Germany",
-  "countryCode": "DE",
-  "region": "Europe",
-  "lat": 48.1375,
-  "lng": 11.575,
-  "start": "2027-11-26",
-  "end": "2027-11-27",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://kurse.auc-online.de/terminuebersicht/kindertraumatologie-18.html",
-  "blurb": "Paediatric trauma course module on growth disturbances and corrections, AUC, in Munich.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://kurse.auc-online.de/terminuebersicht/kindertraumatologie-18.html",
-  "datesSourceUrl": "https://kurse.auc-online.de/terminuebersicht/kindertraumatologie-18.html",
-  "datesQuote": "26. - 27.11.2027 München 590,- EUR Mwst.-frei Kursdetails Ort: AUC - Akademie der Unfallchirurgie",
-  "verifiedOn": "2026-11-27",
-  "lastVerified": "2026-11-27"
- },
- {
   "id": "emsb-course-liverpool-nov-2027",
   "name": "EMSB Course (Liverpool, Nov 2027)",
   "organiser": "British Burn Association",
@@ -113389,7 +106351,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.britishburnassociation.org/calendar/",
   "datesQuote": "Emergency Management of Severe Burns (EMSB) Course 26 November 2027 at Alder Hey Children’s Hospital",
   "verifiedOn": "2026-11-29",
-  "lastVerified": "2026-11-29"
+  "lastVerified": "2026-11-29",
+  "listing": "course"
  },
  {
   "id": "ircad-wrist-arthroscopy-course-strasbourg-26-nov-2027",
@@ -113417,7 +106380,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.ircad.fr/course/2027-wrist-arthroscopy-courses/",
   "datesQuote": "Available: November 26-27, 2027",
   "verifiedOn": "2026-11-30",
-  "lastVerified": "2026-11-30"
+  "lastVerified": "2026-11-30",
+  "listing": "course"
  },
  {
   "id": "isbt-delhi-regional-congress-2027",
@@ -113448,34 +106412,6 @@ window.HOGGY_CONFERENCES = [
   "lastVerified": "2026-11-18"
  },
  {
-  "id": "rcs-england-advanced-trauma-life-support-atls-provider-course-manche-2027-11-27",
-  "name": "RCS England Advanced Trauma Life Support (ATLS) Provider Course (Manchester, 27 Nov 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Emergency Medicine",
-  "city": "Manchester",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 53.48,
-  "lng": -2.24,
-  "start": "2027-11-27",
-  "end": "2027-11-28",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "blurb": "RCS England Advanced Trauma Life Support (ATLS) Provider course session in Manchester, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "datesQuote": "Sat 27 Nov 2027 - Sun 28 Nov 2027 View £1,075.00 View Manchester, United Kingdom",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
   "id": "werkstatt-padiatrie-des-lv-bayern-2027-2027-11-27",
   "name": "Werkstatt Pädiatrie des LV Bayern 2027",
   "organiser": "Berufsverband der Kinder- und Jugendärzt*innen (BVKJ)",
@@ -113500,34 +106436,6 @@ window.HOGGY_CONFERENCES = [
   "sourceUrl": "https://www.bvkj.de/fortbildungen/veranstaltung/werkstatt-paediatrie-2027/",
   "datesSourceUrl": "https://www.bvkj.de/fortbildungen/veranstaltung/werkstatt-paediatrie-2027/",
   "datesQuote": "Präsenz-Veranstaltung Werkstatt Pädiatrie des LV Bayern 2027 27.11.2027 Bamberg Information",
-  "verifiedOn": "2026-11-27",
-  "lastVerified": "2026-11-27"
- },
- {
-  "id": "auc-kindertraumatologie-modul-munchen-28-nov-2027-2027-11-28",
-  "name": "AUC Kindertraumatologie Modul (München, 28 Nov 2027)",
-  "organiser": "AUC – Akademie der Unfallchirurgie (DGU)",
-  "specialty": "Orthopaedics",
-  "city": "Munich",
-  "country": "Germany",
-  "countryCode": "DE",
-  "region": "Europe",
-  "lat": 48.1375,
-  "lng": 11.575,
-  "start": "2027-11-28",
-  "end": "2027-11-29",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://kurse.auc-online.de/terminuebersicht/kindertraumatologie-18.html",
-  "blurb": "Paediatric trauma course module on growth disturbances and corrections, AUC, in Munich.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://kurse.auc-online.de/terminuebersicht/kindertraumatologie-18.html",
-  "datesSourceUrl": "https://kurse.auc-online.de/terminuebersicht/kindertraumatologie-18.html",
-  "datesQuote": "28. - 29.11.2027 München 590,- EUR Mwst.-frei Kursdetails Ort: AUC - Akademie der Unfallchirurgie",
   "verifiedOn": "2026-11-27",
   "lastVerified": "2026-11-27"
  },
@@ -113640,7 +106548,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.ircad.fr/course/2027-laparoscopic-urologic-surgery-intensive-course/",
   "datesQuote": "Available: November 29 - December 3, 2027",
   "verifiedOn": "2026-11-30",
-  "lastVerified": "2026-11-30"
+  "lastVerified": "2026-11-30",
+  "listing": "course"
  },
  {
   "id": "topics-in-emergency-medicine-amelia-island-nov-2027-2027",
@@ -113753,7 +106662,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://onkologi.dk/kalender/kategori/i-kurser/",
   "datesQuote": "Stråleterapi Kurset afholdes i Aarhus den 30. november-1. december 2027",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "id": "33-jahrestagung-der-deutschen-gesellschaft-fur-perinatale-medizin-2027-12-01",
@@ -113835,34 +106745,6 @@ window.HOGGY_CONFERENCES = [
   "url": "https://www.bapras.org.uk/",
   "blurb": "BAPRAS Winter Scientific Meeting is the annual meeting of the British Association of Plastic Reconstructive and Aesthetic Surgeons, usually held in December; London is the likely host city. Dates expected; not yet announced.",
   "datesConfirmed": false
- },
- {
-  "id": "basic-surgical-skills-edinburgh-dec-2027-2027-12-01",
-  "name": "Basic Surgical Skills (Edinburgh, Dec 2027)",
-  "organiser": "Royal College of Surgeons of Edinburgh (RCSEd)",
-  "specialty": "Surgery",
-  "city": "Edinburgh",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 55.95,
-  "lng": -3.19,
-  "start": "2027-12-01",
-  "end": "2027-12-02",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://services.rcsed.ac.uk/events-courses/course-details-basic-surgical-skills/",
-  "blurb": "Two-day RCSEd course in core surgical techniques for FY1 doctors and above.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://services.rcsed.ac.uk/events-courses/course-details-basic-surgical-skills",
-  "datesSourceUrl": "https://services.rcsed.ac.uk/events-courses/course-details-basic-surgical-skills",
-  "datesQuote": "1 Dec 2027 - Book online",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
  },
  {
   "id": "cme-vacations-hospital-medicine-update-waikiki-dec-2027",
@@ -113995,7 +106877,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.cirse.org/onsite/event-calendar/",
   "datesQuote": "Dec 01 2027 - Dec 03 2027 ESIR course – Essentials of embolization: Coils, plugs, liquids and particles Vienna, Austria",
   "verifiedOn": "2026-11-29",
-  "lastVerified": "2026-11-29"
+  "lastVerified": "2026-11-29",
+  "listing": "course"
  },
  {
   "dateStatus": "estimated",
@@ -114688,7 +107571,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.gcus.com/ultrasound/live-course/introduction-to-adult-echocardiography-course-2027-2",
   "datesQuote": "DISCOUNT! Introduction to Adult Echocardiography Dates: December 6 - 10, 2027",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "dateStatus": "estimated",
@@ -115452,7 +108336,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.ircad.fr/course/2027-from-fundamentals-to-advanced-gynecologic-surgical-practice/",
   "datesQuote": "Available: December 13-15, 2027",
   "verifiedOn": "2026-11-30",
-  "lastVerified": "2026-11-30"
+  "lastVerified": "2026-11-30",
+  "listing": "course"
  },
  {
   "id": "cme-seminars-primary-care-internal-medicine-potpourri-sarasota-2027-12-13",
@@ -115644,7 +108529,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://onkologi.dk/kalender/kategori/h-kurser/",
   "datesQuote": "H-kursus: MDT Kurset afholdes i Aalborg den 15.-17. december 2027",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "dateStatus": "confirmed",
@@ -115840,34 +108726,6 @@ window.HOGGY_CONFERENCES = [
   "datesConfirmed": false
  },
  {
-  "id": "rcs-england-advanced-trauma-life-support-atls-provider-course-manche-2027-12-18",
-  "name": "RCS England Advanced Trauma Life Support (ATLS) Provider Course (Manchester, 18 Dec 2027)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Emergency Medicine",
-  "city": "Manchester",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 53.48,
-  "lng": -2.24,
-  "start": "2027-12-18",
-  "end": "2027-12-19",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "blurb": "RCS England Advanced Trauma Life Support (ATLS) Provider course session in Manchester, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "datesQuote": "Sat 18 Dec 2027 - Sun 19 Dec 2027 View £1,075.00 View Manchester, United Kingdom",
-  "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
- },
- {
   "dateStatus": "estimated",
   "sourceUrl": "https://www.asi.org.in",
   "id": "asicon-2027",
@@ -115973,7 +108831,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://onkologi.dk/kalender/kategori/h-kurser/",
   "datesQuote": "Stråleterapi del I Kurset afholdes i Aarhus den 10.-14. januar 2028",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "dateStatus": "confirmed",
@@ -116054,7 +108913,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.asccp.org/event-category/comprehensive-colposcopy-course-live/",
   "datesQuote": "Jan 12, 2028 - Jan 15, 2028 Hilton Long Beach, Long Beach, CA",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "dateStatus": "estimated",
@@ -116835,7 +109695,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://onkologi.dk/begivenhed/h-kursus-straaleterapi-del-ii-2/",
   "datesQuote": "Kurset afholdes i Aarhus den 7.-11. februar 2028",
   "verifiedOn": "2026-11-29",
-  "lastVerified": "2026-11-29"
+  "lastVerified": "2026-11-29",
+  "listing": "course"
  },
  {
   "id": "mayo-clinic-simulation-instructor-development-basic-course-febru-2028-02-07",
@@ -118225,7 +111086,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://onkologi.dk/begivenhed/h-kursus-straaleterapi-del-iii-2/",
   "datesQuote": "Kurset afholdes i Aarhus den 6.-10. marts 2028",
   "verifiedOn": "2026-11-29",
-  "lastVerified": "2026-11-29"
+  "lastVerified": "2026-11-29",
+  "listing": "course"
  },
  {
   "id": "tht-2028-technology-and-heart-failure-therapeutics",
@@ -122613,34 +115475,6 @@ window.HOGGY_CONFERENCES = [
   "provenance": "organiser-page"
  },
  {
-  "id": "rcs-england-atls-provider-carlisle-2028-04-26",
-  "name": "RCS England Advanced Trauma Life Support (ATLS) Provider Course (Carlisle, 26 Apr 2028)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Emergency Medicine",
-  "city": "Carlisle",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 54.8947,
-  "lng": -2.9364,
-  "start": "2028-04-26",
-  "end": "2028-04-28",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "blurb": "RCS England Advanced Trauma Life Support (ATLS) Provider course session in Carlisle, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "datesQuote": "Wed 26 Apr 2028 - Fri 28 Apr 2028 View £900.00 View Advanced Trauma Skills @ Carlisle",
-  "verifiedOn": "2026-11-29",
-  "lastVerified": "2026-11-29"
- },
- {
   "id": "wonca-rural-conference-2028",
   "name": "WONCA Rural Conference 2028",
   "organiser": "WONCA (World Organization of Family Doctors)",
@@ -122752,7 +115586,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.asccp.org/event-category/comprehensive-colposcopy-course-live/",
   "datesQuote": "Apr 27, 2028 - Apr 29, 2028 Marriott Portland Downtown Waterfront",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "dateStatus": "confirmed",
@@ -124886,7 +117721,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://onkologi.dk/begivenhed/h-kursus-medicinsk-kraeftbehandling-2/",
   "datesQuote": "Kurset afholdes i Odense den 15.-18. maj 2028",
   "verifiedOn": "2026-11-29",
-  "lastVerified": "2026-11-29"
+  "lastVerified": "2026-11-29",
+  "listing": "course"
  },
  {
   "dateStatus": "estimated",
@@ -135970,7 +128806,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.asccp.org/event-category/comprehensive-colposcopy-course-live/",
   "datesQuote": "Oct 18, 2028 - Oct 21, 2028 Renaissance Baltimore Harborplace, Baltimore, MD",
   "verifiedOn": "2026-11-26",
-  "lastVerified": "2026-11-26"
+  "lastVerified": "2026-11-26",
+  "listing": "course"
  },
  {
   "dateStatus": "confirmed",
@@ -137110,7 +129947,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://onkologi.dk/begivenhed/h-kursus-intern-medicin-komorbiditet-3/",
   "datesQuote": "Kurset afholdes i København den 23.-25. oktober 2028",
   "verifiedOn": "2026-11-29",
-  "lastVerified": "2026-11-29"
+  "lastVerified": "2026-11-29",
+  "listing": "course"
  },
  {
   "dateStatus": "estimated",
@@ -139582,7 +132420,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://onkologi.dk/begivenhed/h-kursus-understoettende-behandling-3/",
   "datesQuote": "Kurset afholdes i Odense den 13.-16. november 2028",
   "verifiedOn": "2026-11-29",
-  "lastVerified": "2026-11-29"
+  "lastVerified": "2026-11-29",
+  "listing": "course"
  },
  {
   "dateStatus": "estimated",
@@ -140439,34 +133278,6 @@ window.HOGGY_CONFERENCES = [
   "url": "https://www.sls.se/",
   "blurb": "Läkarstamman is the annual meeting of the Svenska Läkaresallskapet, usually held in November; Stockholm is the likely host city. Dates expected; not yet announced.",
   "datesConfirmed": false
- },
- {
-  "id": "rcs-england-atls-provider-carlisle-2028-11-22",
-  "name": "RCS England Advanced Trauma Life Support (ATLS) Provider Course (Carlisle, 22 Nov 2028)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Emergency Medicine",
-  "city": "Carlisle",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 54.8947,
-  "lng": -2.9364,
-  "start": "2028-11-22",
-  "end": "2028-11-24",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "blurb": "RCS England Advanced Trauma Life Support (ATLS) Provider course session in Carlisle, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "datesQuote": "Wed 22 Nov 2028 - Fri 24 Nov 2028 View £900.00 View Advanced Trauma Skills @ Carlisle",
-  "verifiedOn": "2026-11-29",
-  "lastVerified": "2026-11-29"
  },
  {
   "id": "107-congresso-nazionale-soi-2028-2028-11-23",
@@ -142366,34 +135177,6 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "2029 AAPOS 54th Annual Meeting April 25 - 29, 2029 | New York, NY - USA",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26"
- },
- {
-  "id": "rcs-england-atls-provider-carlisle-2029-04-25",
-  "name": "RCS England Advanced Trauma Life Support (ATLS) Provider Course (Carlisle, 25 Apr 2029)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Emergency Medicine",
-  "city": "Carlisle",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 54.8947,
-  "lng": -2.9364,
-  "start": "2029-04-25",
-  "end": "2029-04-27",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "blurb": "RCS England Advanced Trauma Life Support (ATLS) Provider course session in Carlisle, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "datesQuote": "Wed 25 Apr 2029 - Fri 27 Apr 2029 View £900.00 View Advanced Trauma Skills @ Carlisle",
-  "verifiedOn": "2026-11-29",
-  "lastVerified": "2026-11-29"
  },
  {
   "id": "acp-internal-medicine-meeting-2029",
@@ -144694,34 +137477,6 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "2029 Annual Meeting and Instructional Course November 28 - December 1, 2029 - JW Marriott Tampa Water Street, Tampa, FL",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26"
- },
- {
-  "id": "rcs-england-atls-provider-carlisle-2029-11-28",
-  "name": "RCS England Advanced Trauma Life Support (ATLS) Provider Course (Carlisle, 28 Nov 2029)",
-  "organiser": "Royal College of Surgeons of England",
-  "specialty": "Emergency Medicine",
-  "city": "Carlisle",
-  "country": "United Kingdom",
-  "countryCode": "GB",
-  "region": "Europe",
-  "lat": 54.8947,
-  "lng": -2.9364,
-  "start": "2029-11-28",
-  "end": "2029-11-30",
-  "format": "In-person",
-  "cpdHours": 0,
-  "cpdBody": "",
-  "priceFrom": 0,
-  "attendees": 0,
-  "url": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "blurb": "RCS England Advanced Trauma Life Support (ATLS) Provider course session in Carlisle, booked through the College.",
-  "datesConfirmed": true,
-  "dateStatus": "confirmed",
-  "sourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "datesSourceUrl": "https://www.rcseng.ac.uk/education-and-exams/courses/search/advanced-trauma-life-support-atls-provider-course-11e/",
-  "datesQuote": "Wed 28 Nov 2029 - Fri 30 Nov 2029 View £900.00 View Advanced Trauma Skills @ Carlisle",
-  "verifiedOn": "2026-11-29",
-  "lastVerified": "2026-11-29"
  },
  {
   "id": "108-congresso-nazionale-soi-2029",
