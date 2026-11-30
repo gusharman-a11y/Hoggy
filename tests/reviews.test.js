@@ -60,7 +60,7 @@ test('receipt match: names the conference and sits in the date window', () => {
 async function startServer(t, dir, extra = {}) {
   const port = 20000 + Math.floor(Math.random() * 30000);
   let srv; t.after(() => srv.kill());
-  const env = { ...process.env, PORT: String(port), HOGGY_DATA: dir, HOST: '127.0.0.1', HOGGY_ADMIN_KEY: 'test-admin-key', HOGGY_ADMINS: 'admin@example.com', HOGGY_REPORT_MIN_AGE_H: '0', ...TDB.isolate(t), ...extra };
+  const env = { ...process.env, PORT: String(port), HOGGY_DATA: dir, HOST: '127.0.0.1', HOGGY_ADMIN_KEY: 'test-admin-key', HOGGY_ADMINS: 'admin@example.com', HOGGY_REPORT_MIN_AGE_H: '0', HOGGY_MAIL_LIVE: '1', ...TDB.isolate(t), ...extra };
   srv = spawn(process.execPath, [path.join(ROOT, 'server.js')], { env, stdio: ['ignore', 'pipe', 'pipe'] });
   let out = ''; srv.stdout.on('data', d => out += d); srv.stderr.on('data', d => out += d);
   const B = `http://127.0.0.1:${port}`;

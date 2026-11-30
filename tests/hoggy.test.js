@@ -34,7 +34,7 @@ test('conference dataset: schema, unique ids, valid dates, https urls', () => {
 test('server API', async (t) => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'hoggy-')), port = 20000 + Math.floor(Math.random() * 20000);
   let srv; t.after(() => { srv.kill(); });
-  const env = { ...process.env, PORT: String(port), HOGGY_DATA: dir, HOST: '127.0.0.1', HOGGY_ADMIN_KEY: 'k', HOGGY_ADMINS: 'x@example.com', HOGGY_REPORT_MIN_AGE_H: '0', ...TDB.isolate(t) };
+  const env = { ...process.env, PORT: String(port), HOGGY_DATA: dir, HOST: '127.0.0.1', HOGGY_ADMIN_KEY: 'k', HOGGY_ADMINS: 'x@example.com', HOGGY_REPORT_MIN_AGE_H: '0', HOGGY_MAIL_LIVE: '1', ...TDB.isolate(t) };
   srv = spawn(process.execPath, [path.join(__dirname, '..', 'server.js')], { env, stdio: 'ignore' });
   const B = `http://127.0.0.1:${port}`, H = { 'X-Requested-With': 'hoggy', 'Content-Type': 'application/json' };
   for (let i = 0; i < 50; i++) { try { await fetch(B + '/api/ratings'); break; } catch (e) { await new Promise(r => setTimeout(r, 100)); } }

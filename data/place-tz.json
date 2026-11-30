@@ -1,5 +1,5 @@
 {
-  "source": "Compiled by hand for Hoggy from the IANA tz database (zone.tab, https://raw.githubusercontent.com/eggert/tz/main/zone.tab, public domain): each place is assigned the zone of its state or territory as zone.tab describes it (Australia/Broken_Hill for Broken Hill, which keeps South Australian time; Australia/Lord_Howe and Pacific/Chatham for their islands). Border towns are listed on purpose: Tweed Heads and Kingscliff are in NSW (Sydney time) beside Gold Coast Airport (Brisbane time). Covers every Australian and New Zealand city in data/conferences.js on 30 Nov 2026, the state capitals, and towns that host medical meetings. A state or country name stands for places that give only that (single-zone states only: never New South Wales). Lookups for other places fall back to the nearest airport in data/airports.json in the same country within 100 km (lib/itinerary.js).",
+  "source": "Compiled by hand for Hoggy from the IANA tz database (zone.tab, https://raw.githubusercontent.com/eggert/tz/main/zone.tab, public domain): each place is assigned the zone of its state or territory as zone.tab describes it (Australia/Broken_Hill for Broken Hill, which keeps South Australian time; Australia/Lord_Howe and Pacific/Chatham for their islands). Border towns are listed on purpose: Tweed Heads and Kingscliff are in NSW (Sydney time) beside Gold Coast Airport (Brisbane time). Covers every Australian and New Zealand city in data/conferences.js on 30 Nov 2026, the state capitals, and towns that host medical meetings. A state or country name stands for places that give only that (single-zone states only: never New South Wales). \"ambiguous\" lists names also used for large places overseas, or twice in Australia and New Zealand: without a country they place nothing. Norfolk, Christmas and Cocos islands are listed by name. Lookups for other places fall back to the nearest airport in data/airports.json in the same country within 100 km (lib/itinerary.js).",
   "licence": "Public domain (CC0 1.0). The zone assignments are facts from the public-domain IANA tz database.",
   "fields": ["place", "country", "state", "tz"],
   "rows": [
@@ -197,7 +197,12 @@
     ["Whitianga", "NZ", "", "Pacific/Auckland"],
     ["Matakana", "NZ", "", "Pacific/Auckland"],
     ["New Zealand", "NZ", "", "Pacific/Auckland"],
-    ["Chatham Islands", "NZ", "", "Pacific/Chatham"]
+    ["Chatham Islands", "NZ", "", "Pacific/Chatham"],
+    ["Norfolk Island", "NF", "", "Pacific/Norfolk"],
+    ["Christmas Island", "CX", "", "Indian/Christmas"],
+    ["Cocos (Keeling) Islands", "CC", "", "Indian/Cocos"],
+    ["Cocos Islands", "CC", "", "Indian/Cocos"]
   ],
-  "aliases": {"Tamaki Makaurau Auckland": "Auckland", "Tamaki Makaurau": "Auckland", "Te Whanganui-a-Tara": "Wellington", "Te Whanganui-a-Tara Wellington": "Wellington", "Otautahi": "Christchurch", "Otautahi Christchurch": "Christchurch", "Otepoti": "Dunedin", "Otepoti Dunedin": "Dunedin", "Kirikiriroa": "Hamilton", "Tahuna": "Queenstown", "Uluru-Kata Tjuta": "Uluru", "Gold Coast Airport": "Coolangatta", "Brisbane City": "Brisbane", "Sydney CBD": "Sydney", "Melbourne CBD": "Melbourne", "ACT": "Canberra", "QLD": "Queensland", "VIC": "Victoria", "SA": "South Australia", "WA": "Western Australia", "NT": "Northern Territory", "TAS": "Tasmania"}
+  "aliases": {"Tamaki Makaurau Auckland": "Auckland", "Tamaki Makaurau": "Auckland", "Te Whanganui-a-Tara": "Wellington", "Te Whanganui-a-Tara Wellington": "Wellington", "Otautahi": "Christchurch", "Otautahi Christchurch": "Christchurch", "Otepoti": "Dunedin", "Otepoti Dunedin": "Dunedin", "Kirikiriroa": "Hamilton", "Tahuna": "Queenstown", "Uluru-Kata Tjuta": "Uluru", "Gold Coast Airport": "Coolangatta", "Brisbane City": "Brisbane", "Sydney CBD": "Sydney", "Melbourne CBD": "Melbourne", "ACT": "Canberra", "QLD": "Queensland", "VIC": "Victoria", "SA": "South Australia", "WA": "Western Australia", "NT": "Northern Territory", "TAS": "Tasmania"},
+  "ambiguous": ["Hamilton", "Newcastle", "Richmond", "Victoria"]
 }

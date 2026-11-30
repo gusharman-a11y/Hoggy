@@ -356,7 +356,8 @@ async function readJson(req, limit) { const b = await readBody(req, limit); try 
 function cookies(req) { const o = {}; String(req.headers.cookie || '').split(';').forEach(p => { const i = p.indexOf('='); if (i > 0) { const v = p.slice(i + 1).trim(); try { o[p.slice(0, i).trim()] = decodeURIComponent(v); } catch (e) { o[p.slice(0, i).trim()] = v; } } }); return o; }
 async function setSession(res, uid) { const sid = rid(24), exp = now() + 30 * 864e5; await db.run('INSERT INTO sessions(sid,user_id,expires) VALUES(?,?,?)', sha(sid), uid, exp); res.setHeader('Set-Cookie', `hoggy_sid=${sid}; HttpOnly; SameSite=Lax; Path=/; Max-Age=${30 * 86400}${SECURE ? '; Secure' : ''}`); }
 async function userOf(req) { const sid = cookies(req).hoggy_sid; if (!sid) return null; const r = await db.get('SELECT u.id,u.email,u.name,u.inbox,s.expires FROM sessions s JOIN users u ON u.id=s.user_id WHERE s.sid=?', sha(sid)); if (!r || r.expires < now()) return null; return r; }
-const pub = u => ({ id: u.id, email: u.email, name: u.name, inbox: `${u.inbox}@${MAIL_DOMAIN}`, admin: ADMINS.has(String(u.email).toLowerCase()) });
+/* the forwarding address only while mail is live: an address on a domain Hoggy may not control is never handed out */
+const pub = u => ({ id: u.id, email: u.email, name: u.name, inbox: MAIL_LIVE ? `${u.inbox}@${MAIL_DOMAIN}` : null, admin: ADMINS.has(String(u.email).toLowerCase()) });
 const MSG = {
   email: 'Enter a valid email address.',
   pwLen: `Use at least ${PW_MIN} characters for your password.`,

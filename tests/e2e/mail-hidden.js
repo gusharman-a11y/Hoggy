@@ -14,7 +14,7 @@ async function startServer(live) {
   const srv = spawn(process.execPath, [path.join(ROOT, 'server.js')], { env, stdio: ['ignore', 'pipe', 'pipe'] });
   let log = ''; srv.stdout.on('data', d => log += d); srv.stderr.on('data', d => log += d);
   const B = `http://127.0.0.1:${port}`;
-  for (let i = 0; i < 150; i++) { try { if ((await fetch(B + '/healthz')).ok) return { B, srv, log: () => log }; } catch (e) { } await new Promise(r => setTimeout(r, 100)); }
+  for (let i = 0; i < 150; i++) { try { if ((await fetch(B + '/healthz')).ok) return { B, dir, srv, log: () => log }; } catch (e) { } await new Promise(r => setTimeout(r, 100)); }
   throw new Error('server did not start: ' + log);
 }
 
@@ -24,7 +24,9 @@ async function run(browser, live) {
     const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } }), p = await ctx.newPage();
     p.on('console', m => { if (m.type() === 'error') errors.push(m.text()); }); p.on('pageerror', e => errors.push('pageerror ' + e.message)); p.on('dialog', d => d.accept());
     const reg = await (await ctx.request.post(S.B + '/api/register', { headers: { 'X-Requested-With': 'hoggy' }, data: { email: `mail.${live ? 'on' : 'off'}.${Date.now()}@example.com`, password: 'correct-horse-battery', name: 'Dr Sam' } })).json();
-    const addr = reg.user.inbox, local = addr.split('@')[0];
+    /* the address from the database: while mail is not live the API returns inbox: null */
+    if (!live) assert.equal(reg.user.inbox, null, 'register returns no address');
+    const { DatabaseSync } = require('node:sqlite'), d = new DatabaseSync(path.join(S.dir, 'hoggy.db')), local = d.prepare('SELECT inbox FROM users WHERE id=?').get(reg.user.id).inbox; d.close();
     await p.goto(S.B + '/#/discover'); await p.waitForSelector('.card[data-id]');
     const id = await p.locator('.card[data-id]').first().getAttribute('data-id');
     await p.click(`.card[data-id="${id}"]`); await p.click(`.sheet [data-act="plan"][data-id="${id}"]`); await p.waitForTimeout(400);

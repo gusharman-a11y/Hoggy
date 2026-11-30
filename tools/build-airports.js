@@ -12,7 +12,7 @@
    with scheduled service; medium airports with scheduled service in the Pacific islands, which AU/NZ doctors fly to for
    meetings and outreach, and Christmas and Cocos islands; in Russia only Moscow's and St Petersburg's. Time zone:
    Australia and New Zealand by state (two airports by code), the US and Canada by state or province (a few airports by
-   code, where a state is split), Spain, Papua New Guinea and Brazil by region, Germany, China and Kosovo one zone each,
+   code, where a state is split), Spain, Papua New Guinea, Brazil, Indonesia, DR Congo and Chile by region, French Polynesia by code, Germany, China and Kosovo one zone each,
    everywhere else the zone of that country whose principal location is nearest. Every zone must be one Node's Intl accepts, and SPOT below must hold. */
 const fs = require('node:fs'), path = require('node:path');
 const OUT = path.join(__dirname, '..', 'data', 'airports.json');
@@ -35,11 +35,20 @@ const COUNTRY = { DE: 'Europe/Berlin', CN: 'Asia/Shanghai', XK: 'Europe/Belgrade
 /* split countries where the nearest principal location picks the wrong side of a line: by region */
 const REGION = { 'ES-CN': 'Atlantic/Canary', 'PG-NSB': 'Pacific/Bougainville', 'BR-MS': 'America/Campo_Grande', 'BR-MT': 'America/Cuiaba', 'BR-AM': 'America/Manaus', 'BR-RO': 'America/Porto_Velho', 'BR-RR': 'America/Boa_Vista', 'BR-AC': 'America/Rio_Branco' };
 const REGION_ELSE = { ES: 'Europe/Madrid', PG: 'Pacific/Port_Moresby', BR: 'America/Sao_Paulo' }; /* the rest of Brazil keeps Brasília time */
+/* review r1, fix 4: four more split countries by region or code, never by nearest location (that rule put Ambon,
+   Kisangani, Puerto Montt, Fangatau and Hao in the wrong zone). An unknown region stops the build. */
+const BY_REGION = {
+  ID: { Jakarta: 'AC SU SB RI KR JA BE SS BB LA BT JK JB JT YO JI', Pontianak: 'KB KT', Makassar: 'BA NB NT KS KI KU SN ST SG SR SA GO', Jayapura: 'MA MU PA PB PT PS PD PE PP' },
+  CD: { 'Africa/Kinshasa': 'KN BC KG KL MN EQ MO NU SU', 'Africa/Lubumbashi': 'KS KE LO SK TO HK HL LU TA BU HU IT MA NK SK' },
+  CL: { 'America/Punta_Arenas': 'MA', 'America/Coyhaique': 'AI', 'America/Santiago': 'AN AP AR AT BI CO LI LL LR ML NB RM TA VS' }
+};
+const BY_CODE = { IPC: 'Pacific/Easter', NHV: 'Pacific/Marquesas', AUQ: 'Pacific/Marquesas', UAP: 'Pacific/Marquesas', UAH: 'Pacific/Marquesas', GMR: 'Pacific/Gambier' };
+const CODE_ELSE = { PF: 'Pacific/Tahiti' }; /* French Polynesia: Marquesas and Gambier by code, the rest on Tahiti time */
 /* Russia: only Moscow's and St Petersburg's airports; the rest sit in a patchwork of regional zones this rule cannot place */
 const RU_KEEP = new Set(['SVO', 'DME', 'VKO', 'LED']);
 const PACIFIC = new Set(['CX', 'CC', 'FJ', 'NC', 'VU', 'PG', 'SB', 'TO', 'WS', 'AS', 'CK', 'PF', 'NU', 'KI', 'TV', 'NR', 'FM', 'PW', 'MH', 'GU', 'MP', 'WF', 'NF', 'TL']);
 /* known answers: a wrong zone for any of these stops the build */
-const SPOT = { SYD: 'Australia/Sydney', CBR: 'Australia/Sydney', BNE: 'Australia/Brisbane', OOL: 'Australia/Brisbane', CNS: 'Australia/Brisbane', MEL: 'Australia/Melbourne', MQL: 'Australia/Melbourne', ADL: 'Australia/Adelaide',
+const SPOT = { AMQ: 'Asia/Jayapura', FKI: 'Africa/Lubumbashi', PMC: 'America/Santiago', FGU: 'Pacific/Tahiti', HOI: 'Pacific/Tahiti', DJJ: 'Asia/Jayapura', PUQ: 'America/Punta_Arenas', IPC: 'Pacific/Easter', NHV: 'Pacific/Marquesas', GMR: 'Pacific/Gambier', PPT: 'Pacific/Tahiti', FIH: 'Africa/Kinshasa', GOM: 'Africa/Lubumbashi', KNO: 'Asia/Jakarta', SYD: 'Australia/Sydney', CBR: 'Australia/Sydney', BNE: 'Australia/Brisbane', OOL: 'Australia/Brisbane', CNS: 'Australia/Brisbane', MEL: 'Australia/Melbourne', MQL: 'Australia/Melbourne', ADL: 'Australia/Adelaide',
   PER: 'Australia/Perth', DRW: 'Australia/Darwin', ASP: 'Australia/Darwin', HBA: 'Australia/Hobart', LST: 'Australia/Hobart', BHQ: 'Australia/Broken_Hill', AKL: 'Pacific/Auckland', ZQN: 'Pacific/Auckland', CHC: 'Pacific/Auckland',
   WLG: 'Pacific/Auckland', LAX: 'America/Los_Angeles', SFO: 'America/Los_Angeles', JFK: 'America/New_York', ORD: 'America/Chicago', DFW: 'America/Chicago', DEN: 'America/Denver', PHX: 'America/Phoenix', HNL: 'Pacific/Honolulu',
   ELP: 'America/Denver', YVR: 'America/Vancouver', YYZ: 'America/Toronto', SIN: 'Asia/Singapore', HKG: 'Asia/Hong_Kong', NRT: 'Asia/Tokyo', HND: 'Asia/Tokyo', DXB: 'Asia/Dubai', DOH: 'Asia/Qatar', LHR: 'Europe/London',
@@ -77,6 +86,9 @@ async function get(src, local) { if (local) return fs.readFileSync(local, 'utf8'
     if (cc === 'US' && (US_CODE[code] || US_FULL[st] || US[st])) return US_CODE[code] || US_FULL[st] || 'America/' + US[st];
     if (cc === 'CA' && (CA_CODE[code] || CA[st])) return CA_CODE[code] || 'America/' + CA[st];
     if (COUNTRY[cc]) return COUNTRY[cc];
+    if (BY_CODE[code]) return BY_CODE[code];
+    if (CODE_ELSE[cc]) return CODE_ELSE[cc];
+    if (BY_REGION[cc]) { for (const [z, list] of Object.entries(BY_REGION[cc])) if (list.split(' ').includes(st)) return z.includes('/') ? z : 'Asia/' + z; return null; }
     if (REGION[r.iso_region]) return REGION[r.iso_region];
     if (REGION_ELSE[cc]) return REGION_ELSE[cc];
     if (cc === 'RU') return 'Europe/Moscow';

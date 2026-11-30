@@ -123,7 +123,7 @@ test('001_init.sql: runs on a fresh database, runs again, RLS on with no policie
 function instance(t, env, name) {
   const port = 20000 + Math.floor(Math.random() * 30000);
   const code = `const h = require(${JSON.stringify(path.join(ROOT, 'api', 'index.js'))}); require('node:http').createServer(h).listen(${port}, '127.0.0.1', () => console.log('listening'));`;
-  const p = spawn(process.execPath, ['-e', code], { env: { ...process.env, VERCEL: '1', HOGGY_ADMIN_KEY: 'k2', HOGGY_ADMINS: 'boss@example.com', HOGGY_REPORT_MIN_AGE_H: '0', ...env }, stdio: ['ignore', 'pipe', 'pipe'] });
+  const p = spawn(process.execPath, ['-e', code], { env: { ...process.env, VERCEL: '1', HOGGY_ADMIN_KEY: 'k2', HOGGY_ADMINS: 'boss@example.com', HOGGY_REPORT_MIN_AGE_H: '0', HOGGY_MAIL_LIVE: '1', ...env }, stdio: ['ignore', 'pipe', 'pipe'] });
   let out = ''; p.stdout.on('data', d => out += d); p.stderr.on('data', d => out += d); t.after(() => p.kill());
   return { B: `http://127.0.0.1:${port}`, name, log: () => out };
 }
