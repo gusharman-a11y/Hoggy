@@ -7888,6 +7888,89 @@
    "cpdHours": 0,
    "verified": true,
    "cpdNote": "check provider",
+   "id": "atls-acs",
+   "name": "Advanced Trauma Life Support (ATLS), American College of Surgeons programme (outside the UK)",
+   "certifyingBody": "American College of Surgeons Committee on Trauma",
+   "providers": [
+    {
+     "name": "RCSI (ATLS Ireland)",
+     "url": "https://www.rcsi.com/online/find-a-course/cpd/a/d/advanced-trauma-life-support-provider-04-dublin",
+     "verified": true
+    },
+    {
+     "name": "South Dakota Department of Health (SD Trauma Education)",
+     "url": "https://doh.sd.gov/healthcare-professionals/ems-trauma/trauma-system/trauma-education-symposiums/",
+     "verified": true
+    },
+    {
+     "name": "AUC - Akademie der Unfallchirurgie (ATLS Germany)",
+     "url": "https://kurse.auc-online.de/",
+     "calendar": "https://kurse.auc-online.de/terminuebersicht.html",
+     "verified": true
+    },
+    {
+     "name": "ATLS Sverige",
+     "url": "https://atls.se/",
+     "calendar": "https://atls.se/grundkurser/",
+     "verified": true
+    },
+    {
+     "name": "ATLS India (course sites approved by ATLS India)",
+     "url": "https://www.atls.in/",
+     "calendar": "https://www.atls.in/coursecalenders.aspx?type=prov",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "AT",
+    "DE",
+    "IE",
+    "IN",
+    "SE",
+    "US"
+   ],
+   "typicalLength": "2 days",
+   "formatEvidence": {
+    "sourceUrl": "https://www.rcsi.com/online/find-a-course/cpd/a/d/advanced-trauma-life-support-provider-04-dublin",
+    "quote": "You will receive the ATLS Provider course manual and access to the ATLS learning platform where 13 one-hour modules must be completed prior to being allowed attend the two-day face-to-face course.",
+    "lastVerified": "2026-12-01"
+   },
+   "relatedCourses": [
+    "atls",
+    "emst"
+   ],
+   "notes": "The ACS ATLS provider course as run by national chapters and course sites outside the UK (UK courses are under \"atls\", run by RCS England / RCSEd). RCSI says applicants must practise in Ireland and be registered with the Medical Council of Ireland. AUC (ATLS Germany) describes its provider course as \"Schockraummanagement für Ärzte aller Fachrichtungen\" (for doctors of all specialties).",
+   "lastVerified": "2026-12-01",
+   "fromSource": "courses14"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "famus",
+   "name": "FAMUS: Focused Acute Medicine Ultrasound (SAM-approved courses)",
+   "certifyingBody": "Society for Acute Medicine (SAM)",
+   "providers": [
+    {
+     "name": "Society for Acute Medicine; courses run by approved course centres",
+     "url": "https://www.acutemedicine.org.uk/famus/courses/",
+     "calendar": "https://www.acutemedicine.org.uk/famus/courses/",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "GB",
+    "IE"
+   ],
+   "typicalLength": "1–3 days",
+   "notes": "Point-of-care ultrasound courses approved for the FAMUS accreditation pathway (SAM says attendance at a FAMUS-approved course is strongly recommended). Some runs are combined with FUSIC or RCEM POCUS; the variant is the course name on the listing.",
+   "lastVerified": "2026-12-01",
+   "fromSource": "courses14"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
    "id": "aha-acls",
    "name": "Advanced Cardiovascular Life Support (ACLS), American Heart Association",
    "certifyingBody": "American Heart Association",
@@ -7951,82 +8034,6 @@
    ],
    "notes": "AHA instructor-led PALS classes listed with dates by the training centre (HK, US, DE). The core \"pals\" entry (AU/NZ, AHA site blocked) is kept separate and unverified.",
    "lastVerified": "2026-12-01",
-   "fromSource": "courses14"
-  },
-  {
-   "cpdHours": 0,
-   "verified": true,
-   "cpdNote": "check provider",
-   "id": "atls-acs",
-   "name": "Advanced Trauma Life Support (ATLS), American College of Surgeons programme (outside the UK)",
-   "certifyingBody": "American College of Surgeons Committee on Trauma",
-   "providers": [
-    {
-     "name": "RCSI (ATLS Ireland)",
-     "url": "https://www.rcsi.com/online/find-a-course/cpd/a/d/advanced-trauma-life-support-provider-04-dublin",
-     "verified": true
-    },
-    {
-     "name": "South Dakota Department of Health (SD Trauma Education)",
-     "url": "https://doh.sd.gov/healthcare-professionals/ems-trauma/trauma-system/trauma-education-symposiums/",
-     "verified": true
-    },
-    {
-     "name": "AUC - Akademie der Unfallchirurgie (ATLS Germany)",
-     "url": "https://kurse.auc-online.de/",
-     "calendar": "https://kurse.auc-online.de/terminuebersicht.html",
-     "verified": true
-    },
-    {
-     "name": "ATLS Sverige",
-     "url": "https://atls.se/",
-     "calendar": "https://atls.se/grundkurser/",
-     "verified": true
-    }
-   ],
-   "countries": [
-    "AT",
-    "DE",
-    "IE",
-    "SE",
-    "US"
-   ],
-   "typicalLength": "2 days",
-   "formatEvidence": {
-    "sourceUrl": "https://www.rcsi.com/online/find-a-course/cpd/a/d/advanced-trauma-life-support-provider-04-dublin",
-    "quote": "You will receive the ATLS Provider course manual and access to the ATLS learning platform where 13 one-hour modules must be completed prior to being allowed attend the two-day face-to-face course.",
-    "lastVerified": "2026-11-30"
-   },
-   "relatedCourses": [
-    "atls",
-    "emst"
-   ],
-   "notes": "The ACS ATLS provider course as run by national chapters and course sites outside the UK (UK courses are under \"atls\", run by RCS England / RCSEd). RCSI says applicants must practise in Ireland and be registered with the Medical Council of Ireland. AUC (ATLS Germany) describes its provider course as \"Schockraummanagement für Ärzte aller Fachrichtungen\" (for doctors of all specialties).",
-   "lastVerified": "2026-11-30",
-   "fromSource": "courses14"
-  },
-  {
-   "cpdHours": 0,
-   "verified": true,
-   "cpdNote": "check provider",
-   "id": "famus",
-   "name": "FAMUS: Focused Acute Medicine Ultrasound (SAM-approved courses)",
-   "certifyingBody": "Society for Acute Medicine (SAM)",
-   "providers": [
-    {
-     "name": "Society for Acute Medicine; courses run by approved course centres",
-     "url": "https://www.acutemedicine.org.uk/famus/courses/",
-     "calendar": "https://www.acutemedicine.org.uk/famus/courses/",
-     "verified": true
-    }
-   ],
-   "countries": [
-    "GB",
-    "IE"
-   ],
-   "typicalLength": "1–3 days",
-   "notes": "Point-of-care ultrasound courses approved for the FAMUS accreditation pathway (SAM says attendance at a FAMUS-approved course is strongly recommended). Some runs are combined with FUSIC or RCEM POCUS; the variant is the course name on the listing.",
-   "lastVerified": "2026-11-30",
    "fromSource": "courses14"
   },
   {
@@ -14184,6 +14191,252 @@
    },
    "relatedCourses": [],
    "notes": "AAFP's course in managing obstetric emergencies, for physicians, residents and the pregnancy care team: online modules, then an in-person skills day. Dates, places and fees from AAFP's course pages. Instructor courses are not included.",
+   "lastVerified": "2026-12-01",
+   "fromSource": "courses18"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "rcpsg-principles-of-casting-for-orthopaedic-trainees",
+   "name": "Principles of Casting for Orthopaedic Trainees, Royal College of Physicians and Surgeons of Glasgow",
+   "providers": [
+    {
+     "name": "Royal College of Physicians and Surgeons of Glasgow",
+     "url": "https://rcpsg.ac.uk/education",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "GB"
+   ],
+   "typicalLength": "1 day",
+   "formatEvidence": {
+    "sourceUrl": "https://rcpsg.ac.uk/education?&sort=earliest&page=3",
+    "quote": "Learn skills in covering upper and lower body casting techniques in our one-day Principles of Casting for Orthopaedic Trainees Course.",
+    "lastVerified": "2026-12-01"
+   },
+   "relatedCourses": [],
+   "notes": "A course run by the Royal College of Physicians and Surgeons of Glasgow for doctors in training; the college's summary: \"Learn skills in covering upper and lower body casting techniques in our one-day Principles of Casting for Orthopaedic Trainees Course.\" Dates and venue from RCPSG's education listing.",
+   "lastVerified": "2026-12-01",
+   "fromSource": "courses18"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "rcpsg-gi-anastomosis-techniques",
+   "name": "GI Anastomosis Techniques, Royal College of Physicians and Surgeons of Glasgow",
+   "providers": [
+    {
+     "name": "Royal College of Physicians and Surgeons of Glasgow",
+     "url": "https://rcpsg.ac.uk/education",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "GB"
+   ],
+   "typicalLength": "1 day",
+   "formatEvidence": {
+    "sourceUrl": "https://rcpsg.ac.uk/education?&sort=earliest&page=4",
+    "quote": "This one day techniques course introduces participants to the theoretical principles and practical techniques of GI anastomosis.",
+    "lastVerified": "2026-12-01"
+   },
+   "relatedCourses": [],
+   "notes": "A course run by the Royal College of Physicians and Surgeons of Glasgow for doctors in training; the college's summary: \"This one day techniques course introduces participants to the theoretical principles and practical techniques of GI anastomosis.\" Dates and venue from RCPSG's education listing.",
+   "lastVerified": "2026-12-01",
+   "fromSource": "courses18"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "rcpsg-vascular-anastomosis-techniques",
+   "name": "Vascular Anastomosis Techniques, Royal College of Physicians and Surgeons of Glasgow",
+   "providers": [
+    {
+     "name": "Royal College of Physicians and Surgeons of Glasgow",
+     "url": "https://rcpsg.ac.uk/education",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "GB"
+   ],
+   "typicalLength": "1 day",
+   "formatEvidence": {
+    "sourceUrl": "https://rcpsg.ac.uk/education?&sort=earliest&page=4",
+    "quote": "This one day techniques course introduces participants to the theoretical principles and practical techniques of vascular anastomosis.",
+    "lastVerified": "2026-12-01"
+   },
+   "relatedCourses": [],
+   "notes": "A course run by the Royal College of Physicians and Surgeons of Glasgow for doctors in training; the college's summary: \"This one day techniques course introduces participants to the theoretical principles and practical techniques of vascular anastomosis.\" Dates and venue from RCPSG's education listing.",
+   "lastVerified": "2026-12-01",
+   "fromSource": "courses18"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "rcpsg-impact",
+   "name": "IMPACT (Ill Medical Patients' Acute Care and Treatment), Royal College of Physicians and Surgeons of Glasgow",
+   "providers": [
+    {
+     "name": "Royal College of Physicians and Surgeons of Glasgow",
+     "url": "https://rcpsg.ac.uk/education",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "GB"
+   ],
+   "typicalLength": "2 days",
+   "formatEvidence": {
+    "sourceUrl": "https://rcpsg.ac.uk/education?&sort=earliest&page=4",
+    "quote": "The IMPACT course is a two-day course introducing the principles and practice of acute medical care and related knowledge, skills, understanding and attitudes.",
+    "lastVerified": "2026-12-01"
+   },
+   "relatedCourses": [],
+   "notes": "A course run by the Royal College of Physicians and Surgeons of Glasgow for doctors in training; the college's summary: \"The IMPACT course is a two-day course introducing the principles and practice of acute medical care and related knowledge, skills, understanding and attitudes.\" Dates and venue from RCPSG's education listing.",
+   "lastVerified": "2026-12-01",
+   "fromSource": "courses18"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "rcpsg-procedural-skills-for-medical-trainees",
+   "name": "Procedural Skills for Medical Trainees, Royal College of Physicians and Surgeons of Glasgow",
+   "providers": [
+    {
+     "name": "Royal College of Physicians and Surgeons of Glasgow",
+     "url": "https://rcpsg.ac.uk/education",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "GB"
+   ],
+   "typicalLength": "1 day",
+   "formatEvidence": {
+    "sourceUrl": "https://rcpsg.ac.uk/education?&sort=earliest&page=5",
+    "quote": "Develop your practical skills and gain knowledge in common IMT procedures.",
+    "lastVerified": "2026-12-01"
+   },
+   "relatedCourses": [],
+   "notes": "A course run by the Royal College of Physicians and Surgeons of Glasgow for doctors in training; the college's summary: \"Develop your practical skills and gain knowledge in common IMT procedures.\" Dates and venue from RCPSG's education listing.",
+   "lastVerified": "2026-12-01",
+   "fromSource": "courses18"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "rcpsg-advanced-surgery-cadaver-skills-asics",
+   "name": "Advanced Surgery Cadaver Skills (ASiCS), Royal College of Physicians and Surgeons of Glasgow",
+   "providers": [
+    {
+     "name": "Royal College of Physicians and Surgeons of Glasgow",
+     "url": "https://rcpsg.ac.uk/education",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "GB"
+   ],
+   "typicalLength": "2 days",
+   "formatEvidence": {
+    "sourceUrl": "https://rcpsg.ac.uk/education?&sort=earliest&page=5",
+    "quote": "This 2 day cadaver course provides intense hands-on practical training in upper and lower gastrointestinal surgery for surgical trainees. The course is aimed at ST3-6 level and delegates should have completed a BaSiCS course, or have a letter of support from their programme director that they are at an appropriate state in their training for this course.",
+    "lastVerified": "2026-12-01"
+   },
+   "relatedCourses": [],
+   "notes": "A course run by the Royal College of Physicians and Surgeons of Glasgow for doctors in training; the college's summary: \"This 2 day cadaver course provides intense hands-on practical training in upper and lower gastrointestinal surgery for surgical trainees. The course is aimed at ST3-6 level and delegates should have completed a BaSiCS course, or have a letter of support from their programme director that they are at an appropriate state in their training for this course.\" Dates and venue from RCPSG's education listing.",
+   "lastVerified": "2026-12-01",
+   "fromSource": "courses18"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "bhb-ultrasound-abdomen-basic",
+   "name": "Abdominal ultrasound basic course (Grundkurs Abdomen), BHB Sonokurse Salzburg",
+   "providers": [
+    {
+     "name": "BHB Sonokurse, Salzburg",
+     "url": "https://www.bhb-sonokurse.at/",
+     "calendar": "https://www.bhb-sonokurse.at/termine.htm",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "AT"
+   ],
+   "typicalLength": "2 days",
+   "formatEvidence": {
+    "sourceUrl": "https://www.bhb-sonokurse.at/kurse.htm",
+    "quote": "20 DFP",
+    "lastVerified": "2026-12-01"
+   },
+   "relatedCourses": [],
+   "notes": "A two-day ultrasound course for doctors in Salzburg, Austria, run by hospital radiologists and listed on the Austrian ultrasound society (ÖGUM) calendar; the abdominal basic course carries 20 DFP points (the Austrian Medical Chamber's CPD for doctors). Dates from the organiser's 2027 course list; taught in German.",
+   "lastVerified": "2026-12-01",
+   "fromSource": "courses18"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "bhb-ultrasound-gi-tract",
+   "name": "Gastrointestinal tract ultrasound course, BHB Sonokurse Salzburg",
+   "providers": [
+    {
+     "name": "BHB Sonokurse, Salzburg",
+     "url": "https://www.bhb-sonokurse.at/",
+     "calendar": "https://www.bhb-sonokurse.at/termine.htm",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "AT"
+   ],
+   "typicalLength": "2 days",
+   "formatEvidence": {
+    "sourceUrl": "https://www.bhb-sonokurse.at/kurse.htm",
+    "quote": "20 DFP",
+    "lastVerified": "2026-12-01"
+   },
+   "relatedCourses": [],
+   "notes": "A two-day ultrasound course for doctors in Salzburg, Austria, run by hospital radiologists and listed on the Austrian ultrasound society (ÖGUM) calendar; the abdominal basic course carries 20 DFP points (the Austrian Medical Chamber's CPD for doctors). Dates from the organiser's 2027 course list; taught in German.",
+   "lastVerified": "2026-12-01",
+   "fromSource": "courses18"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "bhb-ultrasound-vascular-small-parts",
+   "name": "Vascular basics and small parts ultrasound course, BHB Sonokurse Salzburg",
+   "providers": [
+    {
+     "name": "BHB Sonokurse, Salzburg",
+     "url": "https://www.bhb-sonokurse.at/",
+     "calendar": "https://www.bhb-sonokurse.at/termine.htm",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "AT"
+   ],
+   "typicalLength": "2 days",
+   "formatEvidence": {
+    "sourceUrl": "https://www.bhb-sonokurse.at/kurse.htm",
+    "quote": "20 DFP",
+    "lastVerified": "2026-12-01"
+   },
+   "relatedCourses": [],
+   "notes": "A two-day ultrasound course for doctors in Salzburg, Austria, run by hospital radiologists and listed on the Austrian ultrasound society (ÖGUM) calendar; the abdominal basic course carries 20 DFP points (the Austrian Medical Chamber's CPD for doctors). Dates from the organiser's 2027 course list; taught in German.",
    "lastVerified": "2026-12-01",
    "fromSource": "courses18"
   },

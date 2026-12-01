@@ -909,6 +909,243 @@
    "relatedCourses": [],
    "notes": "AAFP's course in managing obstetric emergencies, for physicians, residents and the pregnancy care team: online modules, then an in-person skills day. Dates, places and fees from AAFP's course pages. Instructor courses are not included.",
    "lastVerified": "2026-12-01"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "rcpsg-principles-of-casting-for-orthopaedic-trainees",
+   "name": "Principles of Casting for Orthopaedic Trainees, Royal College of Physicians and Surgeons of Glasgow",
+   "providers": [
+    {
+     "name": "Royal College of Physicians and Surgeons of Glasgow",
+     "url": "https://rcpsg.ac.uk/education",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "GB"
+   ],
+   "typicalLength": "1 day",
+   "formatEvidence": {
+    "sourceUrl": "https://rcpsg.ac.uk/education?&sort=earliest&page=3",
+    "quote": "Learn skills in covering upper and lower body casting techniques in our one-day Principles of Casting for Orthopaedic Trainees Course.",
+    "lastVerified": "2026-12-01"
+   },
+   "relatedCourses": [],
+   "notes": "A course run by the Royal College of Physicians and Surgeons of Glasgow for doctors in training; the college's summary: \"Learn skills in covering upper and lower body casting techniques in our one-day Principles of Casting for Orthopaedic Trainees Course.\" Dates and venue from RCPSG's education listing.",
+   "lastVerified": "2026-12-01"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "rcpsg-gi-anastomosis-techniques",
+   "name": "GI Anastomosis Techniques, Royal College of Physicians and Surgeons of Glasgow",
+   "providers": [
+    {
+     "name": "Royal College of Physicians and Surgeons of Glasgow",
+     "url": "https://rcpsg.ac.uk/education",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "GB"
+   ],
+   "typicalLength": "1 day",
+   "formatEvidence": {
+    "sourceUrl": "https://rcpsg.ac.uk/education?&sort=earliest&page=4",
+    "quote": "This one day techniques course introduces participants to the theoretical principles and practical techniques of GI anastomosis.",
+    "lastVerified": "2026-12-01"
+   },
+   "relatedCourses": [],
+   "notes": "A course run by the Royal College of Physicians and Surgeons of Glasgow for doctors in training; the college's summary: \"This one day techniques course introduces participants to the theoretical principles and practical techniques of GI anastomosis.\" Dates and venue from RCPSG's education listing.",
+   "lastVerified": "2026-12-01"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "rcpsg-vascular-anastomosis-techniques",
+   "name": "Vascular Anastomosis Techniques, Royal College of Physicians and Surgeons of Glasgow",
+   "providers": [
+    {
+     "name": "Royal College of Physicians and Surgeons of Glasgow",
+     "url": "https://rcpsg.ac.uk/education",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "GB"
+   ],
+   "typicalLength": "1 day",
+   "formatEvidence": {
+    "sourceUrl": "https://rcpsg.ac.uk/education?&sort=earliest&page=4",
+    "quote": "This one day techniques course introduces participants to the theoretical principles and practical techniques of vascular anastomosis.",
+    "lastVerified": "2026-12-01"
+   },
+   "relatedCourses": [],
+   "notes": "A course run by the Royal College of Physicians and Surgeons of Glasgow for doctors in training; the college's summary: \"This one day techniques course introduces participants to the theoretical principles and practical techniques of vascular anastomosis.\" Dates and venue from RCPSG's education listing.",
+   "lastVerified": "2026-12-01"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "rcpsg-impact",
+   "name": "IMPACT (Ill Medical Patients' Acute Care and Treatment), Royal College of Physicians and Surgeons of Glasgow",
+   "providers": [
+    {
+     "name": "Royal College of Physicians and Surgeons of Glasgow",
+     "url": "https://rcpsg.ac.uk/education",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "GB"
+   ],
+   "typicalLength": "2 days",
+   "formatEvidence": {
+    "sourceUrl": "https://rcpsg.ac.uk/education?&sort=earliest&page=4",
+    "quote": "The IMPACT course is a two-day course introducing the principles and practice of acute medical care and related knowledge, skills, understanding and attitudes.",
+    "lastVerified": "2026-12-01"
+   },
+   "relatedCourses": [],
+   "notes": "A course run by the Royal College of Physicians and Surgeons of Glasgow for doctors in training; the college's summary: \"The IMPACT course is a two-day course introducing the principles and practice of acute medical care and related knowledge, skills, understanding and attitudes.\" Dates and venue from RCPSG's education listing.",
+   "lastVerified": "2026-12-01"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "rcpsg-procedural-skills-for-medical-trainees",
+   "name": "Procedural Skills for Medical Trainees, Royal College of Physicians and Surgeons of Glasgow",
+   "providers": [
+    {
+     "name": "Royal College of Physicians and Surgeons of Glasgow",
+     "url": "https://rcpsg.ac.uk/education",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "GB"
+   ],
+   "typicalLength": "1 day",
+   "formatEvidence": {
+    "sourceUrl": "https://rcpsg.ac.uk/education?&sort=earliest&page=5",
+    "quote": "Develop your practical skills and gain knowledge in common IMT procedures.",
+    "lastVerified": "2026-12-01"
+   },
+   "relatedCourses": [],
+   "notes": "A course run by the Royal College of Physicians and Surgeons of Glasgow for doctors in training; the college's summary: \"Develop your practical skills and gain knowledge in common IMT procedures.\" Dates and venue from RCPSG's education listing.",
+   "lastVerified": "2026-12-01"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "rcpsg-advanced-surgery-cadaver-skills-asics",
+   "name": "Advanced Surgery Cadaver Skills (ASiCS), Royal College of Physicians and Surgeons of Glasgow",
+   "providers": [
+    {
+     "name": "Royal College of Physicians and Surgeons of Glasgow",
+     "url": "https://rcpsg.ac.uk/education",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "GB"
+   ],
+   "typicalLength": "2 days",
+   "formatEvidence": {
+    "sourceUrl": "https://rcpsg.ac.uk/education?&sort=earliest&page=5",
+    "quote": "This 2 day cadaver course provides intense hands-on practical training in upper and lower gastrointestinal surgery for surgical trainees. The course is aimed at ST3-6 level and delegates should have completed a BaSiCS course, or have a letter of support from their programme director that they are at an appropriate state in their training for this course.",
+    "lastVerified": "2026-12-01"
+   },
+   "relatedCourses": [],
+   "notes": "A course run by the Royal College of Physicians and Surgeons of Glasgow for doctors in training; the college's summary: \"This 2 day cadaver course provides intense hands-on practical training in upper and lower gastrointestinal surgery for surgical trainees. The course is aimed at ST3-6 level and delegates should have completed a BaSiCS course, or have a letter of support from their programme director that they are at an appropriate state in their training for this course.\" Dates and venue from RCPSG's education listing.",
+   "lastVerified": "2026-12-01"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "bhb-ultrasound-abdomen-basic",
+   "name": "Abdominal ultrasound basic course (Grundkurs Abdomen), BHB Sonokurse Salzburg",
+   "providers": [
+    {
+     "name": "BHB Sonokurse, Salzburg",
+     "url": "https://www.bhb-sonokurse.at/",
+     "calendar": "https://www.bhb-sonokurse.at/termine.htm",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "AT"
+   ],
+   "typicalLength": "2 days",
+   "formatEvidence": {
+    "sourceUrl": "https://www.bhb-sonokurse.at/kurse.htm",
+    "quote": "20 DFP",
+    "lastVerified": "2026-12-01"
+   },
+   "relatedCourses": [],
+   "notes": "A two-day ultrasound course for doctors in Salzburg, Austria, run by hospital radiologists and listed on the Austrian ultrasound society (ÖGUM) calendar; the abdominal basic course carries 20 DFP points (the Austrian Medical Chamber's CPD for doctors). Dates from the organiser's 2027 course list; taught in German.",
+   "lastVerified": "2026-12-01"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "bhb-ultrasound-gi-tract",
+   "name": "Gastrointestinal tract ultrasound course, BHB Sonokurse Salzburg",
+   "providers": [
+    {
+     "name": "BHB Sonokurse, Salzburg",
+     "url": "https://www.bhb-sonokurse.at/",
+     "calendar": "https://www.bhb-sonokurse.at/termine.htm",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "AT"
+   ],
+   "typicalLength": "2 days",
+   "formatEvidence": {
+    "sourceUrl": "https://www.bhb-sonokurse.at/kurse.htm",
+    "quote": "20 DFP",
+    "lastVerified": "2026-12-01"
+   },
+   "relatedCourses": [],
+   "notes": "A two-day ultrasound course for doctors in Salzburg, Austria, run by hospital radiologists and listed on the Austrian ultrasound society (ÖGUM) calendar; the abdominal basic course carries 20 DFP points (the Austrian Medical Chamber's CPD for doctors). Dates from the organiser's 2027 course list; taught in German.",
+   "lastVerified": "2026-12-01"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "bhb-ultrasound-vascular-small-parts",
+   "name": "Vascular basics and small parts ultrasound course, BHB Sonokurse Salzburg",
+   "providers": [
+    {
+     "name": "BHB Sonokurse, Salzburg",
+     "url": "https://www.bhb-sonokurse.at/",
+     "calendar": "https://www.bhb-sonokurse.at/termine.htm",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "AT"
+   ],
+   "typicalLength": "2 days",
+   "formatEvidence": {
+    "sourceUrl": "https://www.bhb-sonokurse.at/kurse.htm",
+    "quote": "20 DFP",
+    "lastVerified": "2026-12-01"
+   },
+   "relatedCourses": [],
+   "notes": "A two-day ultrasound course for doctors in Salzburg, Austria, run by hospital radiologists and listed on the Austrian ultrasound society (ÖGUM) calendar; the abdominal basic course carries 20 DFP points (the Austrian Medical Chamber's CPD for doctors). Dates from the organiser's 2027 course list; taught in German.",
+   "lastVerified": "2026-12-01"
   }
  ]
 }

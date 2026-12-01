@@ -26,7 +26,8 @@
      Added in courses wave 17: FranziskusSIM, St. Franziskus-Hospital Münster (sfh-muenster.de/.../fortbildungsangebote/
        acls-providerkurs-aha, pals-providerkurs-aha): blended AHA courses (AHA e-learning, then two days in person).
      Added in courses wave 18: the KACPR course schedule (Korea; www.kacpr.org/education/application-list.php, one page per day; parser
-       in courses18-kacpr.js): AHA ACLS and PALS provider courses at training sites tagged with a metropolitan city. */
+       in courses18-kacpr.js): AHA ACLS and PALS provider courses at training sites tagged with a metropolitan city.
+     Added in courses wave 18: ATLS India (www.atls.in/detailscourse.aspx?id=N; ids in courses18-atlsin.txt): ATLS provider runs in India. */
 const fs = require('node:fs'), path = require('node:path');
 const MON = { jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6, jul: 7, aug: 8, sep: 9, oct: 10, nov: 11, dec: 12 };
 const iso = (y, m, d) => `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
@@ -156,6 +157,36 @@ module.exports = ({ lines, has, html, warn }) => {
           quote: `2027 ATLS Courses | ${L[i]} | Providers: $875.00`, sourceKind: 'South Dakota Department of Health trauma education page (2027 ATLS courses)' });
       }
     }
+    /* courses wave 18: ATLS India provider course calendar (www.atls.in). The calendar page is an ASP.NET form (one month per postback);
+       the months December 2026 to December 2027 were read once to list the course ids (scratch script, robots.txt checked: none),
+       and each run is read from its own page, detailscourse.aspx?id=N: dates ("17-19" / "December, 2026"), title ("Provider Course
+       17 Dec 2026"), site and address. The city must be named in the site name or the address block; names, phones and e-mails on
+       the page are not copied. A run whose two date lines disagree is left out. */
+    {
+      const ids = fs.readFileSync(path.join(__dirname, 'courses18-atlsin.txt'), 'utf8').split('\n').map(x => x.trim()).filter(x => /^\d+$/.test(x));
+      const CITIES = ['Pune', 'Secunderabad', 'Hyderabad', 'Panjim', 'Ranipet', 'Kochi', 'Patna', 'Ahmedabad', 'Mumbai', 'Bangalore', 'Bengaluru', 'Kolkata', 'Pondicherry', 'Puducherry', 'Guwahati',
+        'Lucknow', 'Manipal', 'New Delhi', 'Chennai', 'Nagpur', 'Bhopal', 'Jodhpur', 'Rishikesh', 'Bareilly', 'Vellore', 'Mangalore', 'Chandigarh', 'Visakhapatnam', 'Bhubaneswar', 'Jaipur', 'Coimbatore'];
+      const MO = { January: 1, February: 2, March: 3, April: 4, May: 5, June: 6, July: 7, August: 8, September: 9, October: 10, November: 11, December: 12 };
+      const MS = { Jan: 1, Feb: 2, Mar: 3, March: 3, Apr: 4, April: 4, May: 5, June: 6, Jun: 6, July: 7, Jul: 7, Aug: 8, August: 8, Sep: 9, Sept: 9, Oct: 10, Nov: 11, Dec: 12 };
+      for (const id of ids) {
+        const u = `https://www.atls.in/detailscourse.aspx?id=${id}`; if (!has(u)) continue;
+        const L = lines(u), i = L.indexOf('Course Detail'); if (i < 0) continue;
+        const dd = (L[i + 1] || '').match(/^(\d{1,2})-(\d{1,2})$/), my = (L[i + 2] || '').match(/^(\w+), (20\d\d)$/), tt = (L[i + 3] || '').match(/^Provider Course (\d{1,2}) (\w+) (20\d\d)$/), site = L[i + 4];
+        if (!dd || !my || !tt || !MO[my[1]] || !MS[tt[2]]) { warn(`atls india ${id}: date lines not read`); continue; }
+        const m1 = MO[my[1]], y = +my[2], d1 = +dd[1], d2 = +dd[2];
+        if (+tt[1] !== d1 || MS[tt[2]] !== m1 || +tt[3] !== y) { warn(`atls india ${id}: dates disagree (${L[i + 1]} ${L[i + 2]} / ${L[i + 3]}), left out`); continue; }
+        const start = iso(y, m1, d1), end = d2 >= d1 ? iso(y, m1, d2) : iso(m1 === 12 ? y + 1 : y, m1 === 12 ? 1 : m1 + 1, d2);
+        const a = L.indexOf('ADDRESS INFORMATION'), b = L.findIndex((x, j) => j > a && /^(E-?mail|Email|COURSE FEE|Fees|Tel|Mob)/i.test(x));
+        const block = [site].concat(a > 0 ? L.slice(a + 1, b > a ? b : a + 8) : []).join(' | ');
+        const city = CITIES.find(c => new RegExp('\\b' + c + '\\b', 'i').test(block)); if (!city) { warn(`atls india ${id}: no city in the site name or address (${site})`); continue; }
+        const fee = L.find(x => /^(?:COURSE FEE DETAILS:)?Rs\.? ?[\d,]+\/-$/.test(x));
+        atlsUsed.push('IN');
+        sess({ id: slug('atls-acs', 'in', city, start, id), courseId: 'atls-acs', provider: `${site.replace(/\.$/, '')} (ATLS India site)`, city, region: 'IN', country: 'IN', venue: site.replace(/\.$/, ''),
+          start, end, ...(fee ? { priceFrom: +fee.replace(/[^\d]/g, ''), currency: 'INR', priceNote: 'course fee on the ATLS India course page (participants from India and SAARC countries)' } : {}),
+          src: u, quote: [L[i + 1], L[i + 2], L[i + 3], site].join(' | '), sourceKind: 'ATLS India course page (dates, site, address)', sourceRef: 'atls-in:' + id,
+          bookingUrlNote: 'ATLS India: registration form and fee go to the course site; contact the site before paying' });
+      }
+    }
     /* courses wave 15: AUC - Akademie der Unfallchirurgie (ATLS Germany / Austria) course overview, "Providerkurs ATLS®" blocks:
        title | subtitle | places | "09. - 10.01.2027" | city | fee; venue from the "Ort:" lines that follow */
     const AUC = 'https://kurse.auc-online.de/terminuebersicht.html';
@@ -203,7 +234,8 @@ module.exports = ({ lines, has, html, warn }) => {
       providers: [{ name: 'RCSI (ATLS Ireland)', url: 'https://www.rcsi.com/online/find-a-course/cpd/a/d/advanced-trauma-life-support-provider-04-dublin', verified: true },
         { name: 'South Dakota Department of Health (SD Trauma Education)', url: SDU, verified: true },
         ...(atlsUsed.some(c => c === 'DE' || c === 'AT') ? [{ name: 'AUC - Akademie der Unfallchirurgie (ATLS Germany)', url: 'https://kurse.auc-online.de/', calendar: AUC, verified: true }] : []),
-        ...(atlsUsed.includes('SE') ? [{ name: 'ATLS Sverige', url: 'https://atls.se/', calendar: 'https://atls.se/grundkurser/', verified: true }] : [])],
+        ...(atlsUsed.includes('SE') ? [{ name: 'ATLS Sverige', url: 'https://atls.se/', calendar: 'https://atls.se/grundkurser/', verified: true }] : []),
+        ...(atlsUsed.includes('IN') ? [{ name: 'ATLS India (course sites approved by ATLS India)', url: 'https://www.atls.in/', calendar: 'https://www.atls.in/coursecalenders.aspx?type=prov', verified: true }] : [])],
       countries: [...new Set(atlsUsed)].sort(), typicalLength: '2 days',
       formatEvidence: { sourceUrl: 'https://www.rcsi.com/online/find-a-course/cpd/a/d/advanced-trauma-life-support-provider-04-dublin', quote: 'You will receive the ATLS Provider course manual and access to the ATLS learning platform where 13 one-hour modules must be completed prior to being allowed attend the two-day face-to-face course.' },
       relatedCourses: ['atls', 'emst'], notes: 'The ACS ATLS provider course as run by national chapters and course sites outside the UK (UK courses are under "atls", run by RCS England / RCSEd). RCSI says applicants must practise in Ireland and be registered with the Medical Council of Ireland. AUC (ATLS Germany) describes its provider course as "Schockraummanagement für Ärzte aller Fachrichtungen" (for doctors of all specialties).' });

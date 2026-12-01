@@ -23,6 +23,10 @@
        ultrasound courses with a date and venue; online events are left out.
      AAFP ALSO course pages (www.aafp.org/cme-and-events/topics/maternity-reproductive-womens-health/<place>-also-<month>-2027, found
        through AAFP's sitemap; instructor courses left out).
+     RCPSG education listing (rcpsg.ac.uk/education?&sort=earliest&page=N): the college's own in-person courses for doctors held in
+       Glasgow (at the college or at its Clinical Anatomy Skills Centre where the listing names Glasgow University).
+     BHB Sonokurse, Salzburg (www.bhb-sonokurse.at/termine.htm, kurse.htm, anreise.htm): ultrasound courses listed on the ÖGUM
+       calendar (courses-17 lead); 2027 dates from the organiser's own list.
      (The Difficult Airway Course calendar was read too, but its two physician runs, Boston April 2027, are already conference rows.) */
 const fs = require('node:fs'), path = require('node:path'), { execFileSync } = require('node:child_process');
 const kacpr = require('./courses18-kacpr');
@@ -55,7 +59,7 @@ module.exports = ({ has, html, lines, file, warn }) => {
     let id = o.id, n = 2; while (ids.has(id)) id = `${o.id}-${n++}`; ids.add(id);
     sessions.push({
       id, courseId: o.courseId, variant: o.variant || 'full', provider: o.provider, city: o.city, region: o.region, country: o.country,
-      venue: o.venue || null, ...(o.cityNote ? { cityNote: o.cityNote } : {}),
+      venue: o.venue || null, ...(o.venueNote ? { venueNote: o.venueNote } : {}), ...(o.cityNote ? { cityNote: o.cityNote } : {}),
       start: o.start, end: o.end || o.start, endInferred: !!o.endInferred,
       priceFrom: o.priceFrom || null, currency: o.priceFrom ? o.currency : null, ...(o.priceFrom && o.priceNote ? { priceNote: o.priceNote } : {}),
       seatsStatus: o.seatsStatus || null, ...(o.availabilityText ? { availabilityText: o.availabilityText } : {}),
@@ -246,6 +250,63 @@ module.exports = ({ has, html, lines, file, warn }) => {
       providers: [{ name: 'American Academy of Family Physicians (AAFP)', url: 'https://www.aafp.org/cme/programs/also', verified: true }], countries: countries(id), typicalLength: '1 day in person (after online modules)',
       ...(aud ? { formatEvidence: aud } : {}), relatedCourses: [],
       notes: 'AAFP\'s course in managing obstetric emergencies, for physicians, residents and the pregnancy care team: online modules, then an in-person skills day. Dates, places and fees from AAFP\'s course pages. Instructor courses are not included.' });
+  }
+
+  /* ================= RCPSG (Glasgow): college courses for doctors ================= */
+  {
+    const PAGES = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map(i => `https://rcpsg.ac.uk/education?&sort=earliest&page=${i}`);
+    const MO = { January: 1, February: 2, March: 3, April: 4, May: 5, June: 6, July: 7, August: 8, September: 9, October: 10, November: 11, December: 12 };
+    /* titles kept (doctors' courses); everything else on the listing (webinars, conferences, exam and interview preparation, dental,
+       podiatry and non-clinical workshops, symposia, update days) is left out. BSS and CCrISP belong to intl (rcpsg centre rows). */
+    const KEEP = { 'Basic Laparoscopic Skills Course': '1 day', 'Principles of Casting for Orthopaedic Trainees Course': '1 day', 'Basic Orthopaedic Procedural Skills Course': '1 day',
+      'GI Anastomosis Techniques Course': '1 day', 'Vascular Anastomosis Techniques Course': '1 day', 'IMPACT': '2 days', 'Procedural Skills for Medical Trainees': '1 day',
+      'Advanced Surgery Cadaver Skills (ASiCS)': '2 days' };
+    const VENUE = /^(Royal College of Physicians and Surgeons (?:of )?Glasgow|Clinical Anatomy Skills Centre \(CASC\) Glasgow University)$/;
+    const seen = new Set();
+    for (const u of PAGES) {
+      if (!has(u)) continue;
+      const L = lines(u);
+      for (let i = 4; i < L.length; i++) {
+        if (L[i] !== 'Find out more') continue;
+        const title = L[i - 4], blurb = L[i - 3], dl = L[i - 2], vl = L[i - 1];
+        if (!KEEP[title] || !VENUE.test(vl)) continue;
+        const m = dl.match(/^(\d{1,2})(?:–(\d{1,2}))? (\w+) (20\d\d)$/); if (!m || !MO[m[3]]) continue;
+        const start = iso(m[4], MO[m[3]], m[1]), end = iso(m[4], MO[m[3]], m[2] || m[1]); if (seen.has(title + start)) continue; seen.add(title + start);
+        const id = 'rcpsg-' + slug(title.replace(/ Course$/, ''));
+        sess({ id: slug(id, 'glasgow', start), courseId: id, provider: 'Royal College of Physicians and Surgeons of Glasgow (RCPSG)', city: 'Glasgow', region: 'GB', country: 'GB', venue: vl,
+          start, end, languages: ['English'], src: u, quote: [title, blurb, dl, vl].join(' | '), sourceKind: 'RCPSG education listing (title, summary, dates, venue)', bookingUrl: 'https://rcpsg.ac.uk/education',
+          bookingUrlNote: 'RCPSG education listing; each course has its own booking page' });
+        if (!courses.some(c => c.id === id)) course({ id, name: `${title.replace(/ Course$/, '')}${title === 'IMPACT' ? ' (Ill Medical Patients\' Acute Care and Treatment)' : ''}, Royal College of Physicians and Surgeons of Glasgow`,
+          providers: [{ name: 'Royal College of Physicians and Surgeons of Glasgow', url: 'https://rcpsg.ac.uk/education', verified: true }], countries: ['GB'], typicalLength: KEEP[title],
+          formatEvidence: { sourceUrl: u, quote: blurb }, relatedCourses: [],
+          notes: `A course run by the Royal College of Physicians and Surgeons of Glasgow for doctors in training; the college's summary: "${blurb}" Dates and venue from RCPSG's education listing.` });
+      }
+    }
+  }
+
+  /* ================= BHB Sonokurse, Salzburg (ÖGUM-listed ultrasound courses) ================= */
+  {
+    const T = 'https://www.bhb-sonokurse.at/termine.htm', K = 'https://www.bhb-sonokurse.at/kurse.htm', A = 'https://www.bhb-sonokurse.at/anreise.htm';
+    const C = { 'Ultraschall Grundkurs Abdomen': ['bhb-ultrasound-abdomen-basic', 'Abdominal ultrasound basic course (Grundkurs Abdomen), BHB Sonokurse Salzburg', '2 days'],
+      'Ultraschall Kurs Gastrointestinaltrakt': ['bhb-ultrasound-gi-tract', 'Gastrointestinal tract ultrasound course, BHB Sonokurse Salzburg', '2 days'],
+      'Ultraschall Gefäßbasiskurs/Small Parts Kurs': ['bhb-ultrasound-vascular-small-parts', 'Vascular basics and small parts ultrasound course, BHB Sonokurse Salzburg', '2 days'] };
+    if (need(T) && need(A)) {
+      const L = lines(T), addr = lines(A).find(x => /^Die Adresse \(für ihr Navi\) lautet: Adolf Kolping Strasse 10, 5020 Salzburg$/.test(x)), dfp = has(K) && lines(K).includes('20 DFP');
+      const y0 = L.indexOf('Kursübersicht 2027');
+      for (let i = y0 + 1; addr && y0 >= 0 && i < L.length - 1 && !/^Kursübersicht/.test(L[i]); i++) {
+        const m = L[i].match(/^(\d\d)\.(\d\d)\. - (\d\d)\.(\d\d)\.(20\d\d)$/), c = m && C[L[i + 1]]; if (!c) continue;
+        const start = iso(m[5], m[2], m[1]), end = iso(m[5], m[4], m[3]);
+        sess({ id: slug(c[0], 'salzburg', start), courseId: c[0], provider: 'BHB Sonokurse (Salzburg)', city: 'Salzburg', region: 'AT', country: 'AT', venue: 'Kolpinghaus Salzburg, Adolf Kolping Strasse 10, 5020 Salzburg',
+          venueNote: 'venue from the organiser\'s directions page (anreise.htm)', start, end, languages: ['German'], src: T, quote: ['Kursübersicht 2027', L[i], L[i + 1]].join(' | '),
+          sourceKind: 'course organiser\'s date list (Kursübersicht 2027)', bookingUrl: 'https://www.bhb-sonokurse.at/anmeldung.htm' });
+      }
+      for (const k of Object.keys(C)) {
+        const [id, name, len] = C[k]; if (!used(id)) continue;
+        course({ id, name, providers: [{ name: 'BHB Sonokurse, Salzburg', url: 'https://www.bhb-sonokurse.at/', calendar: T, verified: true }], countries: ['AT'], typicalLength: len,
+          ...(dfp ? { formatEvidence: { sourceUrl: K, quote: '20 DFP' } } : {}), relatedCourses: [],
+          notes: 'A two-day ultrasound course for doctors in Salzburg, Austria, run by hospital radiologists and listed on the Austrian ultrasound society (ÖGUM) calendar; the abdominal basic course carries 20 DFP points (the Austrian Medical Chamber\'s CPD for doctors). Dates from the organiser\'s 2027 course list; taught in German.' });
+      }
+    }
   }
 
   return { courses, sessions };
