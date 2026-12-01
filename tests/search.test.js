@@ -105,3 +105,33 @@ test('app wiring: Discover and the course list use the matcher; the script ships
   assert.ok(html.indexOf('lib/search.js') > 0 && html.indexOf('lib/search.js') < html.indexOf('courses.js'));
   assert.match(srv, /'lib\/search\.js'/);
 });
+
+/* ---------- round 1b (docs/pm/improve-review-r1.md F5 to F7) ---------- */
+test('F5: everyday words score as the specialty: top 10 all that specialty, AU/NZ first', () => {
+  const MAP = { anaesthetics: 'Anaesthesia', anaesthetic: 'Anaesthesia', anaes: 'Anaesthesia', derm: 'Dermatology', psych: 'Psychiatry', paeds: 'Paediatrics',
+    obs: 'Obstetrics & Gynaecology', gynae: 'Obstetrics & Gynaecology', 'O&G': 'Obstetrics & Gynaecology', obgyn: 'Obstetrics & Gynaecology', haem: 'Haematology',
+    rheum: 'Rheumatology', geri: 'Geriatrics', ortho: 'Orthopaedics', ophthal: 'Ophthalmology', eyes: 'Ophthalmology', ICU: 'Critical Care', ED: 'Emergency Medicine', GP: 'General Practice', ENT: 'Otolaryngology (ENT)' };
+  for (const [q, spec] of Object.entries(MAP)) {
+    const top = find(q).rows.slice(0, 10);
+    assert.equal(top.length, 10, q);
+    assert.ok(top.every(c => c.specialty === spec), `${q}: ${top.map(c => c.specialty).join(', ')}`);
+    const k = top.map(anz); assert.ok(k.indexOf(false) === -1 || k.lastIndexOf(true) < k.indexOf(false), `${q}: AU/NZ first ${top.map(c => c.countryCode)}`);
+  }
+  assert.ok(find('anaesthetics').rows.length >= 200, String(find('anaesthetics').rows.length));
+  assert.equal(find('obs and gynae').exact, true);
+});
+
+test('F6: apostrophes and joins: womens = women\'s = women’s; O&G = O & G', () => {
+  const ids = q => find(q).rows.map(c => c.id).join();
+  assert.equal(find('womens health').exact, true);
+  assert.equal(ids('womens health'), ids("women's health")); assert.equal(ids('womens health'), ids('women’s health'));
+  assert.ok(find('womens health').rows.length >= 10);
+  assert.equal(ids('O&G'), ids('O & G'));
+});
+
+test('F7: "ALS": ALS1 and ALS2 first in Australia, CORE first in New Zealand, no German "als" in the conferences', () => {
+  assert.deepEqual(courses('ALS').slice(0, 2).map(c => c.id).sort(), ['als1', 'als2']);
+  assert.deepEqual(courses('ALS', { country: 'New Zealand' }).slice(0, 2).map(c => c.id).sort(), ['nzrc-core-advanced', 'nzrc-core-immediate']);
+  assert.ok(!find('ALS').rows.some(c => /\bals\b/.test(c.name)), 'a lower-case "als" in a name is German, not ALS');
+  for (const w of ['die', 'der', 'und']) assert.ok(!find(w).rows.some(c => new RegExp('\\b' + w + '\\b').test(c.name)), w);
+});

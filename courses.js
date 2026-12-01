@@ -213,10 +213,11 @@ function nearSessions(sessions, courseId, region, today, n, country) {
 const searchLib = () => typeof require === 'function' ? require('./lib/search.js') : root.HoggySearch;
 function searchCourses(cat, q, summary, opts) {
   q = String(q || '').trim(); if (q.length < 2) return [];
-  const HS = searchLib(), L = (cat && cat.courses) || [];
+  const HS = searchLib(), L = (cat && cat.courses) || [], home = opts && opts.country ? (countryCodeOf(opts.country) || opts.country) : '';
   if (!HS) { q = q.toLowerCase(); return L.filter(c => [c.name, shortName(c), equivalentLabel(cat, c)].join(' ').toLowerCase().includes(q)); }
   return HS.searchCourses(L, q, c => ({ name: c.name, short: shortName(c), equivalent: equivalentLabel(cat, c), body: [bodyLabel(c.id), c.certifyingBody || ''].join(' '),
-    providers: (c.providers || []).map(p => p.name), codes: c.countries || [], countries: (c.countries || []).map(countryName), places: (summary && summary[c.id] && summary[c.id].places) || [] }), opts);
+    providers: (c.providers || []).map(p => p.name), codes: c.countries || [], countries: (c.countries || []).map(countryName), places: (summary && summary[c.id] && summary[c.id].places) || [],
+    homeSessions: home ? countFor(summary && summary[c.id], home, 'any').n : 0 }), opts);
 }
 /* Curator notes (improve item 2): what the data team wrote for itself ("Arlo template lists…", "Check before showing a nurse
    price", "See cpdByCollege") stays in data/courses/*.json for the next refresh, and is taken out before anything is served
