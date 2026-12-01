@@ -616,13 +616,6 @@
   "note": "global-18 2026-12-01: one dated run of a course (no course session in data/courses)"
  },
  {
-  "id": "fmc-action-prediabete-et-syndrome-metabolique-en-medecine-generale-to-2026-12-12",
-  "set": {
-   "listing": "course"
-  },
-  "note": "global-18 2026-12-01: one dated run of a course (no course session in data/courses)"
- },
- {
   "id": "fmc-action-echographie-abdominale-saint-etienne-2-apr-2027-2027-04-02",
   "set": {
    "listing": "course"
@@ -1484,6 +1477,41 @@
   "note": "global-18 2026-12-01: one dated run of a course (no course session in data/courses)"
  },
  {
+  "id": "fmc-action-echographie-en-medecine-generale-initiation-avignon-5-feb-2027-02-05",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-18 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "ak-baden-wurttemberg-wiedereinstieg-in-den-arztberuf-block-1-karlsruh-2027-06-24",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-18 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "ak-karnten-basiskurs-schmerztherapie-b-bad-kleinkirchheim-jan-2027-2027-01-11",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-18 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "ak-karnten-basiskurs-schmerztherapie-a-portschach-am-worthersee-jun-2-2027-06-21",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-18 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "ak-karnten-intensivkurs-fallorientierte-schmerztherapie-bad-kleinkirc-2027-09-09",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-18 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
   "id": "red-whale-gp-update-face-to-face-manchester-16-apr-2027-2027-04-16",
   "set": {
    "listing": "course"
@@ -1527,6 +1555,62 @@
  },
  {
   "id": "red-whale-gp-update-face-to-face-london-12-nov-2027-2027-11-12",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-18 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "sgmo-curriculum-breast-cancer-bern-9-sep-2027-2027-09-09",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-18 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "sgmo-curriculum-gastrointestinal-cancers-bern-15-apr-2027-2027-04-15",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-18 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "sgmo-curriculum-genitourinary-cancer-bern-3-dec-2026-2026-12-03",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-18 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "sgmo-curriculum-genitourinary-cancers-bern-24-jun-2027-2027-06-24",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-18 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "sgmo-curriculum-gynecologic-cancers-bern-4-mar-2027-2027-03-04",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-18 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "sgmo-curriculum-hemato-oncology-part-iv-myeloma-bern-3-dec-2026-2026-12-03",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-18 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "sgmo-curriculum-hemato-oncology-v-and-vi-bern-4-nov-2027-2027-11-04",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-18 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "sgmo-curriculum-thoracic-malignancies-iii-and-iv-bern-20-may-2027-2027-05-20",
   "set": {
    "listing": "course"
   },
