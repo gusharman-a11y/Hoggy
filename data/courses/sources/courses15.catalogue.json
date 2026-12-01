@@ -1,7 +1,32 @@
 {
- "generated": "2026-11-30",
+ "generated": "2026-12-01",
  "note": "Courses wave 15 (30 Nov 2026): course sessions read from providers' own pages (tools/courses/x10/courses15-build.js).",
  "courses": [
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "degum-anaesthesia-echo",
+   "name": "DEGUM-certified ultrasound course: anaesthesia echocardiography (TTE / TOE)",
+   "certifyingBody": "Deutsche Gesellschaft für Ultraschall in der Medizin (DEGUM)",
+   "providers": [
+    {
+     "name": "Courses certified by DEGUM, listed by the Ultraschall-Akademie der DEGUM GmbH",
+     "url": "https://www.degum.de/fachgebiete/arbeitskreise/echokardiografie/kurscurriculum/zertifizierte-veranstaltungen.html",
+     "calendar": "https://www.ultraschall-akademie.de/kursportal/kursliste",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "DE"
+   ],
+   "typicalLength": "1–5 days (Grundkurs / Aufbaukurs / Abschlusskurs, modules)",
+   "relatedCourses": [
+    "famus"
+   ],
+   "notes": "Ultrasound courses certified by the German Society for Ultrasound in Medicine (DEGUM) in its multi-level training scheme (basic, advanced and final courses, modules); DEGUM says its certified courses are aimed at doctors of the various specialties. Dates, format, venue and fee from each course's page on the Ultraschall-Akademie course portal; courses held online only are left out, and courses with theory online and practical exercises on site are marked. Taught in German unless the page says otherwise; the organiser is named on the course page.",
+   "lastVerified": "2026-12-01"
+  },
   {
    "cpdHours": 0,
    "verified": true,
@@ -496,36 +521,6 @@
    "cpdNote": "check provider",
    "id": "degum-surgery",
    "name": "DEGUM-certified ultrasound course: surgical ultrasound",
-   "certifyingBody": "Deutsche Gesellschaft für Ultraschall in der Medizin (DEGUM)",
-   "providers": [
-    {
-     "name": "Courses certified by DEGUM, listed by the Ultraschall-Akademie der DEGUM GmbH",
-     "url": "https://www.degum.de/fachgebiete/arbeitskreise/echokardiografie/kurscurriculum/zertifizierte-veranstaltungen.html",
-     "calendar": "https://www.ultraschall-akademie.de/kursportal/kursliste",
-     "verified": true
-    }
-   ],
-   "countries": [
-    "DE"
-   ],
-   "typicalLength": "1–5 days (Grundkurs / Aufbaukurs / Abschlusskurs, modules)",
-   "formatEvidence": {
-    "sourceUrl": "https://www.degum.de/fachgebiete/arbeitskreise/echokardiografie/kurscurriculum/zertifizierte-veranstaltungen.html",
-    "quote": "Die Angebote richten sich an Ärztinnen und Ärzte verschiedener Fachrichtungen und umfassen Grund-, Aufbau- und Abschlusskurse sowie weitere Veranstaltungs­formate.",
-    "lastVerified": "2026-11-30"
-   },
-   "relatedCourses": [
-    "famus"
-   ],
-   "notes": "Ultrasound courses certified by the German Society for Ultrasound in Medicine (DEGUM) in its multi-level training scheme (basic, advanced and final courses, modules); DEGUM says its certified courses are aimed at doctors of the various specialties. Dates, format, venue and fee from each course's page on the Ultraschall-Akademie course portal; courses held online only are left out, and courses with theory online and practical exercises on site are marked. Taught in German unless the page says otherwise; the organiser is named on the course page.",
-   "lastVerified": "2026-11-30"
-  },
-  {
-   "cpdHours": 0,
-   "verified": true,
-   "cpdNote": "check provider",
-   "id": "degum-anaesthesia-echo",
-   "name": "DEGUM-certified ultrasound course: anaesthesia echocardiography (TTE / TOE)",
    "certifyingBody": "Deutsche Gesellschaft für Ultraschall in der Medizin (DEGUM)",
    "providers": [
     {

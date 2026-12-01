@@ -46,7 +46,8 @@ async function axe(p) {
       await p.evaluate(() => { location.hash = '#/discover?do='; }); await p.waitForSelector('#results .card'); await p.fill('#q', 'ANZGOG'); await p.waitForTimeout(300);
       await p.click('#results [data-act=open][data-id="anzgog-asm-2027"] >> nth=0'); await p.waitForSelector('#mtrip .xp');
       await p.click('#mtrip [data-act=pinexp] >> nth=0'); await p.waitForSelector('#mtrip [aria-pressed=true]'); await check('conference: make a trip of it');
-      await p.keyboard.press('Escape'); await p.evaluate(() => { location.hash = '#/trips'; }); await p.waitForSelector('.tplan[open] .days'); await check('trip builder');
+      await p.keyboard.press('Escape'); await p.evaluate(() => { location.hash = '#/trips'; }); await p.click('a.ticket-link >> nth=0'); await p.waitForSelector('.it-tl'); await check('trip page: itinerary');
+      await p.click('nav.subnav a:text("Plan & costs")'); await p.waitForSelector('.tplan[open] .days'); await check('trip builder');
       await p.evaluate(() => { location.hash = '#/discover'; }); await p.fill('#q', ''); await p.waitForTimeout(200);
       if (vp.width < 900) { await p.click('[data-act="filters"]'); await p.waitForSelector('#fRegion'); await check('filter sheet'); await p.keyboard.press('Escape'); }
       const signin = p.locator('[data-act=signin]:visible').first();

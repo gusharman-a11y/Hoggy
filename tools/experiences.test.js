@@ -37,9 +37,15 @@ test('extraDays widens the window and reports the days needed', () => {
   const r = run(c, { extraDays: 3 }).find(e => e.id === 'syd-vivid');
   assert.ok(r); assert.equal(r.match.during, false); assert.equal(r.match.extraDaysAfter, 3); assert.equal(r.match.overlapStart, '2027-05-28');
   assert.ok(!ids(run(c, { extraDays: 2 })).includes('syd-vivid'));
-  assert.ok(ids(run(c, { extraDays: 99 })).includes('syd-vivid'), 'extraDays is capped at 7, still enough here');
-  const far = conf('Sydney', 'AU', -33.87, 151.21, '2027-05-10', '2027-05-11');
-  assert.ok(!ids(run(far, { extraDays: 99 })).includes('syd-vivid'), 'cap of 7 days holds');
+  assert.ok(ids(run(c, { extraDays: 99 })).includes('syd-vivid'), 'extraDays is capped at 30, still enough here');
+  /* slice 2: trips up to 30 days either side (was 7) */
+  const mid = conf('Sydney', 'AU', -33.87, 151.21, '2027-05-10', '2027-05-11');
+  assert.equal(run(mid, { extraDays: 17 }).find(e => e.id === 'syd-vivid').match.extraDaysAfter, 17, 'a window beyond 7 days reaches Vivid 17 days out');
+  assert.ok(!ids(run(mid, { extraDays: 16 })).includes('syd-vivid'));
+  assert.ok(ids(run(mid, { before: 0, after: 17 })).includes('syd-vivid'), 'the trip window: days after only');
+  assert.ok(!ids(run(mid, { before: 17, after: 0 })).includes('syd-vivid'), 'days before do not reach an event after');
+  const far = conf('Sydney', 'AU', -33.87, 151.21, '2027-04-20', '2027-04-21');
+  assert.ok(!ids(run(far, { extraDays: 99 })).includes('syd-vivid'), 'cap of 30 days holds (Vivid is 37 days out)');
 });
 
 test('southern summer wraps the year end (December and February both match, June does not)', () => {

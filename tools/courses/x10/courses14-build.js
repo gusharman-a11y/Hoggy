@@ -8,7 +8,11 @@
    Every quote (pieces joined with " | " must each be on the page) is checked against the cached page text; a row whose quote is not
    on its page is dropped and listed. Nothing is fetched here and nothing is invented: rows carry only what the page says.
    Writes data/courses/sources/courses14.{catalogue,sessions}.json.
-   Usage: node tools/courses/x10/courses14-build.js --cache DIR [--drafts FILE] [--today YYYY-MM-DD] */
+   Usage: node tools/courses/x10/courses14-build.js --cache DIR [--drafts FILE] [--today YYYY-MM-DD] [--keep-unread]
+   --keep-unread (courses wave 17): a partial rebuild. Rows already in courses14.sessions.json whose source page is not in this cache
+   (so were not re-read) are kept as they are, with their own lastVerified, while they have not finished and no re-read row has the
+   same id or the same course, variant, start and city; their catalogue entries are kept too. Lets a later wave add a centre's
+   runs to a course type courses14 owns without re-reading every NAEMT page; a full rebuild (whole cache, no flag) still works. */
 const fs = require('node:fs'), path = require('node:path');
 const { text } = require('../util');
 const arg = k => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : null; };
@@ -39,15 +43,27 @@ for (const s of drafts.sessions || []) {
   if (s.end < today) continue;
   sessions.push({ variant: 'full', venue: null, endInferred: false, priceFrom: null, currency: null, seatsStatus: null, bookingUrl: s.sourceUrl, ...s, datesQuote: s.datesQuote.slice(0, 200), lastVerified: today, datesConfirmed: true });
 }
+const SRC = n => path.join(ROOT, 'data', 'courses', 'sources', `courses14.${n}.json`);
+const prevCat = process.argv.includes('--keep-unread') && fs.existsSync(SRC('catalogue')) ? JSON.parse(fs.readFileSync(SRC('catalogue'), 'utf8')).courses : null;
+let kept = 0;
+if (prevCat) {
+  const nk = s => [s.courseId, s.variant || 'full', s.start, String(s.city).toLowerCase()].join('|');
+  const ids = new Set(sessions.map(s => s.id)), keys = new Set(sessions.map(nk));
+  for (const s of JSON.parse(fs.readFileSync(SRC('sessions'), 'utf8')).sessions)
+    if (!idx.has(s.sourceUrl) && s.end >= today && !ids.has(s.id) && !keys.has(nk(s))) { sessions.push(s); kept++; }
+}
 const used = new Set(sessions.map(s => s.courseId));
-const courses = (drafts.courses || []).filter(c => used.has(c.id)).map(c => {
+const draftIds = new Set((drafts.courses || []).map(c => c.id));
+const courses = (drafts.courses || []).concat(prevCat ? prevCat.filter(c => !draftIds.has(c.id)) : []).filter(c => used.has(c.id)).map(c => {
+  if (prevCat && !draftIds.has(c.id)) return c; /* kept as it was: not re-read this run */
   const o = { cpdHours: 0, verified: true, cpdNote: 'check provider', ...c, lastVerified: today };
   if (o.formatEvidence && !onPage(o.formatEvidence.sourceUrl, o.formatEvidence.quote, c.id + ' formatEvidence')) delete o.formatEvidence;
   else if (o.formatEvidence) o.formatEvidence.lastVerified = today;
+  if (prevCat) o.countries = [...new Set(sessions.filter(s => s.courseId === c.id).map(s => s.country))].sort();
   return o;
 });
 const note = 'Courses wave 14 (30 Nov 2026): course sessions read from providers\' own pages (tools/courses/x10/courses14-build.js).';
 fs.writeFileSync(path.join(ROOT, 'data', 'courses', 'sources', 'courses14.catalogue.json'), JSON.stringify({ generated: today, note, courses }, null, 1) + '\n');
 fs.writeFileSync(path.join(ROOT, 'data', 'courses', 'sources', 'courses14.sessions.json'), JSON.stringify({ generated: today, note, sessions }, null, 1) + '\n');
 for (const b of bad) console.error('drop ' + b);
-console.log(`course types ${courses.length}, sessions ${sessions.length}, dropped ${bad.length}`);
+console.log(`course types ${courses.length}, sessions ${sessions.length}${prevCat ? ` (${kept} kept from the last build, not re-read)` : ''}, dropped ${bad.length}`);

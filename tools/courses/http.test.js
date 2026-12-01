@@ -1,6 +1,6 @@
 'use strict';
 const test = require('node:test'), assert = require('node:assert/strict');
-const { robotsRules, robotsAllows, makeClient, BlockedError, UA } = require('./http');
+const { robotsRules, robotsAllows, robotsCrawlDelay, makeClient, BlockedError, UA } = require('./http');
 
 test('robots: * and Claude/Anthropic groups apply; others do not', () => {
   const r = robotsRules('User-agent: SemrushBot\nDisallow: /\n\nUser-agent: *\nDisallow: /calendar/action~*/\nAllow: /calendar/action~agenda/ok\n\nUser-agent: ClaudeBot\nUser-agent: anthropic-ai\nDisallow: /private\n');
@@ -52,4 +52,10 @@ test('wave 15: the body is decoded by its declared charset (Shift-JIS from the h
   assert.equal(await c.get('https://j.example/hdr'), '日本');
   assert.ok((await c.get('https://j.example/meta')).endsWith('日本'));
   assert.equal(await c.get('https://j.example/utf8'), 'Größe 日本');
+});
+
+test('wave 17: Crawl-delay from a group that applies to us is honoured; other groups\' delays are not ours', () => {
+  assert.equal(robotsCrawlDelay('User-agent: *\nCrawl-delay: 10\nDisallow: /x\n'), 10);
+  assert.equal(robotsCrawlDelay('User-agent: bingbot\nCrawl-delay: 30\n\nUser-agent: *\nDisallow:\n'), 0);
+  assert.equal(robotsCrawlDelay('User-agent: ClaudeBot\nCrawl-delay: 5\n\nUser-agent: *\nCrawl-delay: 2\n'), 5);
 });

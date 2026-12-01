@@ -392,3 +392,118 @@ test('fix 8: 200 items per trip, on create and on a move into the trip', async (
   const one = (await a.call('/api/itinerary?trip=full'))[1].items[0];
   assert.equal((await a.call('/api/itinerary/items/' + one.id, { method: 'PATCH', body: JSON.stringify({ version: 1, tripId: 'full', confirm: true }) }))[0], 200, 'an item already in the full trip can still be edited');
 });
+
+/* ---------- slice 2: trip page ---------- */
+test('directions (5.5): Google and Apple URLs, every part encoded, the best stored place, "From here" leaves the origin out', () => {
+  const hotel = { name: "O'Reilly's Hotel & Spa #2", addr: '1 Ann St, Brisbane QLD 4000' };
+  const d = I.directions({ code: 'BNE' }, hotel, 'taxi');
+  assert.equal(d.google, "https://www.google.com/maps/dir/?api=1&origin=Brisbane%20International%20Airport%20(BNE)&destination=O'Reilly's%20Hotel%20%26%20Spa%20%232%2C%201%20Ann%20St%2C%20Brisbane%20QLD%204000&travelmode=driving");
+  assert.equal(d.apple, "https://maps.apple.com/?saddr=Brisbane%20International%20Airport%20(BNE)&daddr=O'Reilly's%20Hotel%20%26%20Spa%20%232%2C%201%20Ann%20St%2C%20Brisbane%20QLD%204000&dirflg=d");
+  assert.equal(I.directions(null, { name: '東京国際フォーラム' }, 'walk').google, 'https://www.google.com/maps/dir/?api=1&destination=%E6%9D%B1%E4%BA%AC%E5%9B%BD%E9%9A%9B%E3%83%95%E3%82%A9%E3%83%BC%E3%83%A9%E3%83%A0&travelmode=walking');
+  assert.equal(I.directions(null, { lat: -27.4698, lng: 153.0251, name: 'Venue' }, 'train').apple, 'https://maps.apple.com/?daddr=-27.4698%2C153.0251&dirflg=r', 'coordinates win when the source gave them');
+  assert.equal(I.directions({ code: 'SYD' }, hotel).google.includes('travelmode'), false, 'no mode: none sent');
+  assert.equal(I.directions({ city: 'Brisbane' }, hotel), null, 'an unknown origin: no button');
+  assert.equal(I.directions({ code: 'BNE' }, { city: 'Brisbane', country: 'AU' }), null, 'no city centre standing in for a venue');
+  assert.equal(I.directions({ code: 'BNE' }, {}), null);
+});
+
+test('r1b 3.1 and 3.2 at the model: the country default resolves a hotel; a conflict stays unknown and the picked zone is kept with no review', () => {
+  const stay = (to, extra) => I.validate({ kind: 'stay', title: to.name, to, startLocal: '2027-02-16', endLocal: '2027-02-19', ...extra }, { now: NOW, typed: true });
+  assert.equal(stay({ name: 'Sofitel Brisbane Central' }).item.startTz, null, 'without a country: unknown');
+  const sof = stay({ name: 'Sofitel Brisbane Central', country: 'AU' }); assert.deepEqual([sof.item.startTz, sof.review], ['Australia/Brisbane', false]);
+  for (const n of ['Hotel Grand Chancellor Hobart', 'Pullman Melbourne on the Park']) assert.ok(stay({ name: n, country: 'AU' }).item.startTz, n);
+  assert.equal(stay({ name: 'Station Hotel', addr: 'Perth', country: 'GB' }).item.startTz, null, 'a UK trip: not Perth, Australia');
+  assert.equal(stay({ name: 'Darwin Hotel Sydney', country: 'AU' }).item.startTz, null, 'a conflict wins over the default');
+  const picked = stay({ name: 'Darwin Hotel Sydney', country: 'AU' }, { startTz: 'Australia/Sydney', endTz: 'Australia/Sydney' });
+  assert.deepEqual([picked.item.startTz, picked.review], ['Australia/Sydney', false]);
+  assert.equal(stay({ name: 'Sofitel Brisbane Central', country: 'AU' }, { startTz: 'Australia/Perth' }).item.startTz, 'Australia/Brisbane', 'a picked zone never overrides one Hoggy can work out');
+});
+
+test('trip length (Angus): up to 30 days either side, exact dates, the claim split on a long trip, folded days, Match my flights', () => {
+  const C = { id: 'c', name: 'C', city: 'Brisbane', countryCode: 'AU', start: '2027-02-17', end: '2027-02-19' };
+  assert.equal(T.MAX_EXTRA, 30);
+  assert.deepEqual(T.normPlan({ before: 12, after: 30 }), { before: 12, after: 30, travel: [], pins: [], fares: 'auto' });
+  assert.equal(T.normPlan({ after: 31 }).after, 30);
+  /* exact dates -> before and after; validation */
+  assert.deepEqual(T.planFromDates(C, '2027-02-05', '2027-03-01'), { before: 12, after: 10 });
+  assert.deepEqual(T.planFromDates(C, '2027-02-17', '2027-02-19'), { before: 0, after: 0 });
+  assert.deepEqual(T.planFromDates(C, '2027-02-18', '2027-02-19'), { error: 'Arrive by the first conference day', field: 'arrive' });
+  assert.deepEqual(T.planFromDates(C, '2027-02-16', '2027-02-18'), { error: 'Leave after the last conference day', field: 'leave' });
+  assert.deepEqual(T.planFromDates(C, '2027-01-17', '2027-02-19'), { error: 'At most 30 days before', field: 'arrive' });
+  assert.deepEqual(T.planFromDates(C, '2027-02-17', '2027-03-22'), { error: 'At most 30 days after', field: 'leave' });
+  assert.equal(T.planFromDates(C, '2027-02-30', '2027-03-01').error, 'Check the date');
+  assert.equal(T.planFromDates(C, '', '2027-03-01').field, 'arrive');
+  /* the longest trip: 30 + 3 + 30 days, all listed */
+  const long = T.days(C, { before: 30, after: 30 }); assert.equal(long.length, 63); assert.equal(long[0].date, '2027-01-18'); assert.equal(long[62].date, '2027-03-21');
+  /* the claim split on a long trip: 3 work days of 25, fares apportioned, conference nights work */
+  const plan = { before: 10, after: 12 }, s = T.split(C, plan, [{ category: 'Flights', amount: 2500 }, { category: 'Accommodation', amount: 2400 }, { category: 'Meals', amount: 100, date: '2027-02-10' }, { category: 'Meals', amount: 50, date: '2027-02-18' }]);
+  assert.deepEqual(s.counts, { work: 3, personal: 22, travel: 0 });
+  assert.equal(s.fare.mode, 'apportion'); assert.equal(s.lines[0].work, 300); assert.equal(s.lines[0].personal, 2200);
+  assert.deepEqual(s.nights, { work: 3, total: 24 }); assert.equal(s.lines[1].work, 300);
+  assert.deepEqual([s.lines[2].work, s.lines[2].personal, s.lines[3].work], [0, 100, 50]);
+  assert.equal(s.work, 650); assert.equal(s.personal, 4400);
+  const travel = T.split(C, { before: 10, after: 12, travel: ['2027-02-07', '2027-03-03'] }, [{ category: 'Flights', amount: 2500 }]);
+  assert.equal(travel.counts.travel, 2);
+  /* the day list folds runs of three or more plain personal days */
+  const f = T.foldDays(T.days(C, { before: 12, after: 2, pins: [{ id: 'x', day: '2027-02-10' }] }));
+  assert.deepEqual(f.map(d => d.run ? `run ${d.days.length} ${d.from}..${d.to}` : `${d.kind} ${d.date}`), ['run 5 2027-02-05..2027-02-09', 'personal 2027-02-10', 'run 6 2027-02-11..2027-02-16', 'work 2027-02-17', 'work 2027-02-18', 'work 2027-02-19', 'personal 2027-02-20', 'personal 2027-02-21']);
+  /* Match my flights: first departure and last arrival, local dates; cancelled flights ignored; nothing without flights */
+  const fl = (s, e, st) => ({ kind: 'flight', startLocal: s, endLocal: e, status: st || 'active' });
+  assert.deepEqual(T.matchFlights(C, [fl('2027-02-16T07:05', '2027-02-16T07:35'), fl('2027-02-20T22:30', '2027-02-21T06:10'), fl('2027-02-10T09:00', '2027-02-10T11:00', 'cancelled'), { kind: 'stay', startLocal: '2027-02-01', endLocal: '2027-02-28' }]),
+    { arrive: '2027-02-16', leave: '2027-02-21', before: 1, after: 2 }, 'an overnight return lands the next day: that day counts');
+  assert.equal(T.matchFlights(C, [{ kind: 'stay', startLocal: '2027-02-16', endLocal: '2027-02-19' }]), null);
+  assert.deepEqual(T.matchFlights(C, [fl('2027-02-18T10:00', '2027-02-18T11:00')]), { arrive: '2027-02-17', leave: '2027-02-19', before: 0, after: 0 }, 'a flight inside the conference never shortens it');
+  assert.equal(T.matchFlights(C, [fl('2026-12-01T10:00', '2026-12-01T12:00')]).error, 'At most 30 days before');
+  /* ideas use the trip window: the experience matcher takes before and after */
+  const X = require('../lib/experiences.js');
+  assert.equal(X.MAX_EXTRA_DAYS, 30);
+});
+
+test('trip page wiring: the itinerary library loads, the airport tables do not (first load), routes and the app hooks', async (t) => {
+  const idx = read('index.html'), src = read('app.js');
+  assert.match(idx, /<script src="lib\/trip\.js"><\/script>\n<script src="lib\/itinerary\.js"><\/script>/);
+  assert.doesNotMatch(idx + src.slice(0, src.indexOf('function itData')), /airports\.json|place-tz\.json/, 'the tables are fetched only by itData()');
+  assert.match(src, /r === 'trips' && \/\^\[A-Za-z0-9_-\]\{1,40\}\$\/\.test\(parts\[1\] \|\| ''\)/, '#/trips/<id> and #/trips/<id>/plan');
+  assert.match(src, /if \(a\.startsWith\('it-'\) && await itAct\(a, el\)\) return;/);
+  /* every item field reaches the page through esc(): no ${i.…} or ${d.…} interpolated raw in the row and sheet templates */
+  const block = src.slice(src.indexOf('/* ---------- itinerary: the trip page'), src.indexOf('/* ---------- trip length'));
+  assert.deepEqual([...block.matchAll(/\$\{(?:i|d|r|it)\.(?:title|provider|providerRef|from|to|details|startLocal|endLocal|venue|seat|addr|name)\b/g)].map(m => m[0]), [], 'item fields always go through esc()');
+  /* the server: the tables gzipped and cached, the airport lookup */
+  const S = await startServer(t);
+  const r = await fetch(S.B + '/data/airports.json', { headers: { 'Accept-Encoding': 'gzip' } });
+  assert.equal(r.status, 200); assert.equal(r.headers.get('content-encoding'), 'gzip'); assert.match(r.headers.get('cache-control'), /max-age=86400/);
+  assert.ok((await r.json()).rows.length > 1000);
+  assert.equal((await fetch(S.B + '/data/place-tz.json')).status, 200); assert.equal((await fetch(S.B + '/lib/itinerary.js')).status, 200);
+  const q = await (await fetch(S.B + '/api/airports?q=bne')).json(); assert.equal(q.airports[0].iata, 'BNE'); assert.equal(q.airports[0].tz, 'Australia/Brisbane');
+  assert.ok((await (await fetch(S.B + '/api/airports?q=auckland')).json()).airports.some(a => a.iata === 'AKL'));
+  assert.deepEqual((await (await fetch(S.B + '/api/airports?q=a')).json()).airports, []);
+});
+
+/* ---------- review r3 fixes (docs/pm/itinerary-review-r3.md) ---------- */
+test('r3 fix 2: the day chip is the trip conference\'s day; a typed one-day event does not take it; the conference row comes first', () => {
+  const conf = { id: 'c4', name: 'Four Day Congress', start: '2027-10-02', end: '2027-10-05', city: 'Sydney', countryCode: 'AU', country: 'Australia' };
+  const dinner = { ...I.validate({ kind: 'event', title: 'Faculty dinner', to: { name: 'Harbour Room', country: 'AU' }, startLocal: '2027-10-04', endLocal: '2027-10-04' }, { now: NOW, typed: true }).item, id: '000dinner', status: 'active' };
+  const days = I.timeline([dinner], { conf }), d3 = days.find(d => d.date === '2027-10-04');
+  assert.deepEqual(d3.conf, { n: 3, of: 4 }, 'Day 3 of 4, not Day 1 of 1');
+  assert.deepEqual(d3.rows.map(r => r.item.conference ? 'conference' : r.item.title), ['conference', 'Faculty dinner'], 'the conference first, whatever the ids');
+  assert.match(read('app.js'), /never "Day 1 of 1" for a typed one-day event/);
+});
+
+test('r3 fix 5: airports by code, town or name, the same in the app and from /api/airports', async (t) => {
+  assert.deepEqual(I.searchAirports('Sydney').map(a => a.iata).slice(0, 1), ['SYD']);
+  assert.deepEqual(I.searchAirports('sunshine').map(a => a.iata), ['MCY']);
+  assert.deepEqual(I.searchAirports('bne').map(a => a.iata)[0], 'BNE');
+  assert.deepEqual(I.searchAirports('s'), [], 'from two characters');
+  assert.deepEqual(I.searchAirports('qqqqzz'), []);
+  const S = await startServer(t);
+  for (const q of ['Sydney', 'sunshine', 'auckland', 'bne']) assert.deepEqual((await (await fetch(S.B + '/api/airports?q=' + q)).json()).airports.map(a => a.iata), I.searchAirports(q).map(a => a.iata), q);
+});
+
+test('r3 fixes 3 and 4 at the model: a picked zone is kept on edit; "Not listed" saves with no zone and waits in review', () => {
+  const v = I.validate({ kind: 'stay', title: 'Halekulani', to: { name: 'Halekulani', addr: 'Honolulu', country: 'AU' }, startLocal: '2027-02-20', endLocal: '2027-02-21' }, { now: NOW, typed: true });
+  assert.deepEqual([v.item.startTz, v.review, v.problems.zone], [null, true, 'Pick a time zone']);
+  const picked = I.validate({ ...v.item, startTz: 'Pacific/Honolulu' }, { now: NOW, typed: true }); assert.deepEqual([picked.item.startTz, picked.review], ['Pacific/Honolulu', false]);
+  assert.equal(I.validate({ kind: 'event', title: 'Faculty dinner', startLocal: '2027-10-04' }, { now: NOW, typed: true }).review, false, 'no place at all: nothing to ask');
+  const src = read('app.js');
+  assert.match(src, /data-stored="\$\{esc\(stored \|\| ''\)\}"/); assert.match(src, /<option value="none">Not listed<\/option>/); assert.match(src, /z && z !== 'none' \? z : undefined/);
+});

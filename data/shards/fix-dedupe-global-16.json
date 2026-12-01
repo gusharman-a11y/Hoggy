@@ -1,0 +1,236 @@
+[
+ {
+  "id": "advanced-burn-life-support-abls-live-philadelphia-8-jan-2027-2027-01-08",
+  "remove": true,
+  "duplicateOfSession": "abls-philadelphia-2027-01-08",
+  "note": "dedupe-global-16: same course date as course session abls-philadelphia-2027-01-08 (abls, Philadelphia, 2027-01-08); data/courses/sessions.json is the home for course dates. Row was \"Advanced Burn Life Support (ABLS) Live (Philadelphia, 8 Jan 2027)\" (Philadelphia, 2027-01-08)."
+ },
+ {
+  "id": "advanced-burn-life-support-abls-live-lake-jackson-9-jan-2027-2027-01-09",
+  "remove": true,
+  "duplicateOfSession": "abls-lake-jackson-2027-01-09",
+  "note": "dedupe-global-16: same course date as course session abls-lake-jackson-2027-01-09 (abls, Lake Jackson, 2027-01-09); data/courses/sessions.json is the home for course dates. Row was \"Advanced Burn Life Support (ABLS) Live (Lake Jackson, 9 Jan 2027)\" (Lake Jackson, 2027-01-09)."
+ },
+ {
+  "id": "advanced-burn-life-support-abls-live-minneapolis-11-jan-2027-2027-01-11",
+  "remove": true,
+  "duplicateOfSession": "abls-minneapolis-2027-01-11",
+  "note": "dedupe-global-16: same course date as course session abls-minneapolis-2027-01-11 (abls, Minneapolis, 2027-01-11); data/courses/sessions.json is the home for course dates. Row was \"Advanced Burn Life Support (ABLS) Live (Minneapolis, 11 Jan 2027)\" (Minneapolis, 2027-01-11)."
+ },
+ {
+  "id": "advanced-burn-life-support-abls-live-seattle-12-jan-2027-2027-01-12",
+  "remove": true,
+  "duplicateOfSession": "abls-seattle-2027-01-12",
+  "note": "dedupe-global-16: same course date as course session abls-seattle-2027-01-12 (abls, Seattle, 2027-01-12); data/courses/sessions.json is the home for course dates. Row was \"Advanced Burn Life Support (ABLS) Live (Seattle, 12 Jan 2027)\" (Seattle, 2027-01-12)."
+ },
+ {
+  "id": "advanced-burn-life-support-abls-live-san-antonio-13-jan-2027-2027-01-13",
+  "remove": true,
+  "duplicateOfSession": "abls-san-antonio-2027-01-13",
+  "note": "dedupe-global-16: same course date as course session abls-san-antonio-2027-01-13 (abls, San Antonio, 2027-01-13); data/courses/sessions.json is the home for course dates. Row was \"Advanced Burn Life Support (ABLS) Live (San Antonio, 13 Jan 2027)\" (San Antonio, 2027-01-13)."
+ },
+ {
+  "id": "advanced-burn-life-support-abls-live-mobile-20-jan-2027-2027-01-20",
+  "remove": true,
+  "duplicateOfSession": "abls-mobile-2027-01-20",
+  "note": "dedupe-global-16: same course date as course session abls-mobile-2027-01-20 (abls, Mobile, 2027-01-20); data/courses/sessions.json is the home for course dates. Row was \"Advanced Burn Life Support (ABLS) Live (Mobile, 20 Jan 2027)\" (Mobile, 2027-01-20)."
+ },
+ {
+  "id": "advanced-burn-life-support-abls-live-calgary-22-jan-2027-2027-01-22",
+  "remove": true,
+  "duplicateOfSession": "abls-calgary-2027-01-22",
+  "note": "dedupe-global-16: same course date as course session abls-calgary-2027-01-22 (abls, Calgary, 2027-01-22); data/courses/sessions.json is the home for course dates. Row was \"Advanced Burn Life Support (ABLS) Live (Calgary, 22 Jan 2027)\" (Calgary, 2027-01-22)."
+ },
+ {
+  "id": "advanced-burn-life-support-abls-live-indianapolis-22-jan-2027-2027-01-22",
+  "remove": true,
+  "duplicateOfSession": "abls-indianapolis-2027-01-22",
+  "note": "dedupe-global-16: same course date as course session abls-indianapolis-2027-01-22 (abls, Indianapolis, 2027-01-22); data/courses/sessions.json is the home for course dates. Row was \"Advanced Burn Life Support (ABLS) Live (Indianapolis, 22 Jan 2027)\" (Indianapolis, 2027-01-22)."
+ },
+ {
+  "id": "advanced-burn-life-support-abls-live-washington-25-jan-2027-2027-01-25",
+  "remove": true,
+  "duplicateOfSession": "abls-washington-2027-01-25",
+  "note": "dedupe-global-16: same course date as course session abls-washington-2027-01-25 (abls, Washington, 2027-01-25); data/courses/sessions.json is the home for course dates. Row was \"Advanced Burn Life Support (ABLS) Live (Washington, 25 Jan 2027)\" (Washington, 2027-01-25)."
+ },
+ {
+  "id": "advanced-burn-life-support-abls-live-chicago-29-jan-2027-2027-01-29",
+  "remove": true,
+  "duplicateOfSession": "abls-chicago-2027-01-29",
+  "note": "dedupe-global-16: same course date as course session abls-chicago-2027-01-29 (abls, Chicago, 2027-01-29); data/courses/sessions.json is the home for course dates. Row was \"Advanced Burn Life Support (ABLS) Live (Chicago, 29 Jan 2027)\" (Chicago, 2027-01-29)."
+ },
+ {
+  "id": "advanced-burn-life-support-abls-live-minneapolis-1-feb-2027-2027-02-01",
+  "remove": true,
+  "duplicateOfSession": "abls-minneapolis-2027-02-01",
+  "note": "dedupe-global-16: same course date as course session abls-minneapolis-2027-02-01 (abls, Minneapolis, 2027-02-01); data/courses/sessions.json is the home for course dates. Row was \"Advanced Burn Life Support (ABLS) Live (Minneapolis, 1 Feb 2027)\" (Minneapolis, 2027-02-01)."
+ },
+ {
+  "id": "advanced-burn-life-support-abls-live-tulsa-12-feb-2027-2027-02-12",
+  "remove": true,
+  "duplicateOfSession": "abls-tulsa-2027-02-12",
+  "note": "dedupe-global-16: same course date as course session abls-tulsa-2027-02-12 (abls, Tulsa, 2027-02-12); data/courses/sessions.json is the home for course dates. Row was \"Advanced Burn Life Support (ABLS) Live (Tulsa, 12 Feb 2027)\" (Tulsa, 2027-02-12)."
+ },
+ {
+  "id": "advanced-burn-life-support-abls-live-sacramento-16-feb-2027-2027-02-16",
+  "remove": true,
+  "duplicateOfSession": "abls-sacramento-2027-02-16",
+  "note": "dedupe-global-16: same course date as course session abls-sacramento-2027-02-16 (abls, Sacramento, 2027-02-16); data/courses/sessions.json is the home for course dates. Row was \"Advanced Burn Life Support (ABLS) Live (Sacramento, 16 Feb 2027)\" (Sacramento, 2027-02-16)."
+ },
+ {
+  "id": "advanced-burn-life-support-abls-live-akron-24-feb-2027-2027-02-24",
+  "remove": true,
+  "duplicateOfSession": "abls-akron-2027-02-24",
+  "note": "dedupe-global-16: same course date as course session abls-akron-2027-02-24 (abls, Akron, 2027-02-24); data/courses/sessions.json is the home for course dates. Row was \"Advanced Burn Life Support (ABLS) Live (Akron, 24 Feb 2027)\" (Akron, 2027-02-24)."
+ },
+ {
+  "id": "advanced-burn-life-support-abls-live-eureka-springs-4-mar-2027-2027-03-04",
+  "remove": true,
+  "duplicateOfSession": "abls-eureka-springs-2027-03-04",
+  "note": "dedupe-global-16: same course date as course session abls-eureka-springs-2027-03-04 (abls, Eureka Springs, 2027-03-04); data/courses/sessions.json is the home for course dates. Row was \"Advanced Burn Life Support (ABLS) Live (Eureka Springs, 4 Mar 2027)\" (Eureka Springs, 2027-03-04)."
+ },
+ {
+  "id": "advanced-burn-life-support-abls-live-augusta-5-mar-2027-2027-03-05",
+  "remove": true,
+  "duplicateOfSession": "abls-augusta-2027-03-05",
+  "note": "dedupe-global-16: same course date as course session abls-augusta-2027-03-05 (abls, Augusta, 2027-03-05); data/courses/sessions.json is the home for course dates. Row was \"Advanced Burn Life Support (ABLS) Live (Augusta, 5 Mar 2027)\" (Augusta, 2027-03-05)."
+ },
+ {
+  "id": "advanced-burn-life-support-abls-live-minneapolis-8-mar-2027-2027-03-08",
+  "remove": true,
+  "duplicateOfSession": "abls-minneapolis-2027-03-08",
+  "note": "dedupe-global-16: same course date as course session abls-minneapolis-2027-03-08 (abls, Minneapolis, 2027-03-08); data/courses/sessions.json is the home for course dates. Row was \"Advanced Burn Life Support (ABLS) Live (Minneapolis, 8 Mar 2027)\" (Minneapolis, 2027-03-08)."
+ },
+ {
+  "id": "advanced-burn-life-support-abls-live-sacramento-9-mar-2027-2027-03-09",
+  "remove": true,
+  "duplicateOfSession": "abls-sacramento-2027-03-09",
+  "note": "dedupe-global-16: same course date as course session abls-sacramento-2027-03-09 (abls, Sacramento, 2027-03-09); data/courses/sessions.json is the home for course dates. Row was \"Advanced Burn Life Support (ABLS) Live (Sacramento, 9 Mar 2027)\" (Sacramento, 2027-03-09)."
+ },
+ {
+  "id": "advanced-burn-life-support-abls-live-santa-clara-12-mar-2027-2027-03-12",
+  "remove": true,
+  "duplicateOfSession": "abls-santa-clara-2027-03-12",
+  "note": "dedupe-global-16: same course date as course session abls-santa-clara-2027-03-12 (abls, Santa Clara, 2027-03-12); data/courses/sessions.json is the home for course dates. Row was \"Advanced Burn Life Support (ABLS) Live (Santa Clara, 12 Mar 2027)\" (Santa Clara, 2027-03-12)."
+ },
+ {
+  "id": "advanced-burn-life-support-abls-live-san-antonio-24-mar-2027-2027-03-24",
+  "remove": true,
+  "duplicateOfSession": "abls-san-antonio-2027-03-24",
+  "note": "dedupe-global-16: same course date as course session abls-san-antonio-2027-03-24 (abls, San Antonio, 2027-03-24); data/courses/sessions.json is the home for course dates. Row was \"Advanced Burn Life Support (ABLS) Live (San Antonio, 24 Mar 2027)\" (San Antonio, 2027-03-24)."
+ },
+ {
+  "id": "advanced-burn-life-support-abls-live-seattle-30-mar-2027-2027-03-30",
+  "remove": true,
+  "duplicateOfSession": "abls-seattle-2027-03-30",
+  "note": "dedupe-global-16: same course date as course session abls-seattle-2027-03-30 (abls, Seattle, 2027-03-30); data/courses/sessions.json is the home for course dates. Row was \"Advanced Burn Life Support (ABLS) Live (Seattle, 30 Mar 2027)\" (Seattle, 2027-03-30)."
+ },
+ {
+  "id": "advanced-burn-life-support-abls-live-minneapolis-5-apr-2027-2027-04-05",
+  "remove": true,
+  "duplicateOfSession": "abls-minneapolis-2027-04-05",
+  "note": "dedupe-global-16: same course date as course session abls-minneapolis-2027-04-05 (abls, Minneapolis, 2027-04-05); data/courses/sessions.json is the home for course dates. Row was \"Advanced Burn Life Support (ABLS) Live (Minneapolis, 5 Apr 2027)\" (Minneapolis, 2027-04-05)."
+ },
+ {
+  "id": "advanced-burn-life-support-abls-live-biloxi-6-apr-2027-2027-04-06",
+  "remove": true,
+  "duplicateOfSession": "abls-biloxi-2027-04-06",
+  "note": "dedupe-global-16: same course date as course session abls-biloxi-2027-04-06 (abls, Biloxi, 2027-04-06); data/courses/sessions.json is the home for course dates. Row was \"Advanced Burn Life Support (ABLS) Live (Biloxi, 6 Apr 2027)\" (Biloxi, 2027-04-06)."
+ },
+ {
+  "id": "advanced-burn-life-support-abls-live-tulsa-16-apr-2027-2027-04-16",
+  "remove": true,
+  "duplicateOfSession": "abls-tulsa-2027-04-16",
+  "note": "dedupe-global-16: same course date as course session abls-tulsa-2027-04-16 (abls, Tulsa, 2027-04-16); data/courses/sessions.json is the home for course dates. Row was \"Advanced Burn Life Support (ABLS) Live (Tulsa, 16 Apr 2027)\" (Tulsa, 2027-04-16)."
+ },
+ {
+  "id": "advanced-burn-life-support-abls-live-lubbock-21-apr-2027-2027-04-21",
+  "remove": true,
+  "duplicateOfSession": "abls-lubbock-2027-04-21",
+  "note": "dedupe-global-16: same course date as course session abls-lubbock-2027-04-21 (abls, Lubbock, 2027-04-21); data/courses/sessions.json is the home for course dates. Row was \"Advanced Burn Life Support (ABLS) Live (Lubbock, 21 Apr 2027)\" (Lubbock, 2027-04-21)."
+ },
+ {
+  "id": "advanced-burn-life-support-abls-live-sacramento-4-may-2027-2027-05-04",
+  "remove": true,
+  "duplicateOfSession": "abls-sacramento-2027-05-04",
+  "note": "dedupe-global-16: same course date as course session abls-sacramento-2027-05-04 (abls, Sacramento, 2027-05-04); data/courses/sessions.json is the home for course dates. Row was \"Advanced Burn Life Support (ABLS) Live (Sacramento, 4 May 2027)\" (Sacramento, 2027-05-04)."
+ },
+ {
+  "id": "advanced-burn-life-support-abls-live-dayton-5-may-2027-2027-05-05",
+  "remove": true,
+  "duplicateOfSession": "abls-dayton-2027-05-05",
+  "note": "dedupe-global-16: same course date as course session abls-dayton-2027-05-05 (abls, Dayton, 2027-05-05); data/courses/sessions.json is the home for course dates. Row was \"Advanced Burn Life Support (ABLS) Live (Dayton, 5 May 2027)\" (Dayton, 2027-05-05)."
+ },
+ {
+  "id": "advanced-burn-life-support-abls-live-minneapolis-10-may-2027-2027-05-10",
+  "remove": true,
+  "duplicateOfSession": "abls-minneapolis-2027-05-10",
+  "note": "dedupe-global-16: same course date as course session abls-minneapolis-2027-05-10 (abls, Minneapolis, 2027-05-10); data/courses/sessions.json is the home for course dates. Row was \"Advanced Burn Life Support (ABLS) Live (Minneapolis, 10 May 2027)\" (Minneapolis, 2027-05-10)."
+ },
+ {
+  "id": "advanced-burn-life-support-abls-live-mobile-21-jul-2027-2027-07-21",
+  "remove": true,
+  "duplicateOfSession": "abls-mobile-2027-07-21",
+  "note": "dedupe-global-16: same course date as course session abls-mobile-2027-07-21 (abls, Mobile, 2027-07-21); data/courses/sessions.json is the home for course dates. Row was \"Advanced Burn Life Support (ABLS) Live (Mobile, 21 Jul 2027)\" (Mobile, 2027-07-21)."
+ },
+ {
+  "id": "advanced-burn-life-support-abls-live-santa-clara-13-aug-2027-2027-08-13",
+  "remove": true,
+  "duplicateOfSession": "abls-santa-clara-2027-08-13",
+  "note": "dedupe-global-16: same course date as course session abls-santa-clara-2027-08-13 (abls, Santa Clara, 2027-08-13); data/courses/sessions.json is the home for course dates. Row was \"Advanced Burn Life Support (ABLS) Live (Santa Clara, 13 Aug 2027)\" (Santa Clara, 2027-08-13)."
+ },
+ {
+  "id": "advanced-burn-life-support-abls-live-tulsa-20-aug-2027-2027-08-20",
+  "remove": true,
+  "duplicateOfSession": "abls-tulsa-2027-08-20",
+  "note": "dedupe-global-16: same course date as course session abls-tulsa-2027-08-20 (abls, Tulsa, 2027-08-20); data/courses/sessions.json is the home for course dates. Row was \"Advanced Burn Life Support (ABLS) Live (Tulsa, 20 Aug 2027)\" (Tulsa, 2027-08-20)."
+ },
+ {
+  "id": "advanced-burn-life-support-abls-live-akron-8-sep-2027-2027-09-08",
+  "remove": true,
+  "duplicateOfSession": "abls-akron-2027-09-08",
+  "note": "dedupe-global-16: same course date as course session abls-akron-2027-09-08 (abls, Akron, 2027-09-08); data/courses/sessions.json is the home for course dates. Row was \"Advanced Burn Life Support (ABLS) Live (Akron, 8 Sep 2027)\" (Akron, 2027-09-08)."
+ },
+ {
+  "id": "advanced-burn-life-support-abls-live-minneapolis-13-sep-2027-2027-09-13",
+  "remove": true,
+  "duplicateOfSession": "abls-minneapolis-2027-09-13",
+  "note": "dedupe-global-16: same course date as course session abls-minneapolis-2027-09-13 (abls, Minneapolis, 2027-09-13); data/courses/sessions.json is the home for course dates. Row was \"Advanced Burn Life Support (ABLS) Live (Minneapolis, 13 Sep 2027)\" (Minneapolis, 2027-09-13)."
+ },
+ {
+  "id": "advanced-burn-life-support-abls-live-dayton-15-sep-2027-2027-09-15",
+  "remove": true,
+  "duplicateOfSession": "abls-dayton-2027-09-15",
+  "note": "dedupe-global-16: same course date as course session abls-dayton-2027-09-15 (abls, Dayton, 2027-09-15); data/courses/sessions.json is the home for course dates. Row was \"Advanced Burn Life Support (ABLS) Live (Dayton, 15 Sep 2027)\" (Dayton, 2027-09-15)."
+ },
+ {
+  "id": "advanced-burn-life-support-abls-live-seattle-21-sep-2027-2027-09-21",
+  "remove": true,
+  "duplicateOfSession": "abls-seattle-2027-09-21",
+  "note": "dedupe-global-16: same course date as course session abls-seattle-2027-09-21 (abls, Seattle, 2027-09-21); data/courses/sessions.json is the home for course dates. Row was \"Advanced Burn Life Support (ABLS) Live (Seattle, 21 Sep 2027)\" (Seattle, 2027-09-21)."
+ },
+ {
+  "id": "advanced-burn-life-support-abls-live-sacramento-12-oct-2027-2027-10-12",
+  "remove": true,
+  "duplicateOfSession": "abls-sacramento-2027-10-12",
+  "note": "dedupe-global-16: same course date as course session abls-sacramento-2027-10-12 (abls, Sacramento, 2027-10-12); data/courses/sessions.json is the home for course dates. Row was \"Advanced Burn Life Support (ABLS) Live (Sacramento, 12 Oct 2027)\" (Sacramento, 2027-10-12)."
+ },
+ {
+  "id": "advanced-burn-life-support-abls-live-mobile-3-nov-2027-2027-11-03",
+  "remove": true,
+  "duplicateOfSession": "abls-mobile-2027-11-03",
+  "note": "dedupe-global-16: same course date as course session abls-mobile-2027-11-03 (abls, Mobile, 2027-11-03); data/courses/sessions.json is the home for course dates. Row was \"Advanced Burn Life Support (ABLS) Live (Mobile, 3 Nov 2027)\" (Mobile, 2027-11-03)."
+ },
+ {
+  "id": "advanced-burn-life-support-abls-live-seattle-9-nov-2027-2027-11-09",
+  "remove": true,
+  "duplicateOfSession": "abls-seattle-2027-11-09",
+  "note": "dedupe-global-16: same course date as course session abls-seattle-2027-11-09 (abls, Seattle, 2027-11-09); data/courses/sessions.json is the home for course dates. Row was \"Advanced Burn Life Support (ABLS) Live (Seattle, 9 Nov 2027)\" (Seattle, 2027-11-09)."
+ },
+ {
+  "id": "advanced-burn-life-support-abls-live-tulsa-12-nov-2027-2027-11-12",
+  "remove": true,
+  "duplicateOfSession": "abls-tulsa-2027-11-12",
+  "note": "dedupe-global-16: same course date as course session abls-tulsa-2027-11-12 (abls, Tulsa, 2027-11-12); data/courses/sessions.json is the home for course dates. Row was \"Advanced Burn Life Support (ABLS) Live (Tulsa, 12 Nov 2027)\" (Tulsa, 2027-11-12)."
+ }
+]

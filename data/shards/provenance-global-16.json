@@ -1,0 +1,29 @@
+[
+ {
+  "id": "sboc-congresso-2027",
+  "verified": true,
+  "start": "2027-11-11",
+  "end": "2027-11-13",
+  "sourceUrl": "https://sboc.org.br/eventos/congresso-sboc-2027/",
+  "datesSourceUrl": "https://sboc.org.br/eventos/congresso-sboc-2027/",
+  "datesQuote": "Data: de 11/11/2027 a 13/11/2027 Horário: 8h Local: Rio de Janeiro (RJ)",
+  "verifiedOn": "2026-11-30",
+  "city": "Rio de Janeiro",
+  "country": "Brazil",
+  "countryCode": "BR",
+  "lat": -22.907,
+  "lng": -43.173,
+  "note": "global-16 2026-11-30: organiser's page gives 2027-11-11 to 2027-11-13 in Rio de Janeiro (was an estimate: 04/11, São Paulo)"
+ },
+ {
+  "id": "smfm-pregnancy-meeting-2028",
+  "verified": true,
+  "start": "2028-04-23",
+  "end": "2028-04-28",
+  "sourceUrl": "https://www.smfm.org/events/2028-pregnancy-meeting",
+  "datesSourceUrl": "https://www.smfm.org/events/2028-pregnancy-meeting",
+  "datesQuote": "SMFM 2028 Pregnancy Meeting Sunday, April 23, 2028 to Friday, April 28, 2028 Caesars Forum 3655 South Las Vegas Boulevard Las Vegas, NV",
+  "verifiedOn": "2026-11-30",
+  "note": "global-16 2026-11-30: organiser's page gives 2028-04-23 to 2028-04-28 in Las Vegas (was an estimate: 31/01)"
+ }
+]
