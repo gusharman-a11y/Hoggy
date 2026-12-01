@@ -351,7 +351,16 @@ function pubReview(r, me) {
 }
 const DIMS = RV.DIMS;
 const HOSP = makeHospitalApi({ db, now: () => now(), clean: (v, n) => clean(v, n), emailOk: e => emailOk(e), limited: (k, n, w) => limited(k, n, w), readJson: (r, l) => readJson(r, l), json: (r, c, o) => json(r, c, o), err: (r, c, msg) => err(r, c, msg), getConfs: () => getConfs(), isUnique: DB.isUnique });
-const ITIN = makeItineraryApi({ db, now: () => now(), rid: n => rid(n), readJson: (r, l) => readJson(r, l), json: (r, c, o) => json(r, c, o), err: (r, c, msg) => err(r, c, msg), limited: (k, n, w) => limited(k, n, w) });
+/* a doctor's trip as the itinerary needs it: id, plan and the conference (a course trip carries its event) */
+async function tripOf(uid, tripId) {
+  const st = await db.get('SELECT json FROM state WHERE user_id=?', uid); if (!st) return null;
+  let trips = []; try { trips = JSON.parse(st.json).trips || []; } catch (e) { return null; }
+  const t = trips.find(x => x && x.id === tripId); if (!t) return null;
+  let conf = null; try { conf = (await getConfs()).list.find(c => c.id === t.confId) || null; } catch (e) { }
+  if (!conf && t.event && t.event.start) conf = { id: t.confId, name: t.event.name, start: t.event.start, end: t.event.end || t.event.start, city: t.event.city, country: t.event.country, countryCode: t.event.countryCode };
+  return { id: t.id, plan: t.plan || {}, tag: t.tag || null, conf: conf && { id: conf.id, name: conf.name, start: conf.start, end: conf.end, city: conf.city, country: conf.country, countryCode: conf.countryCode } };
+}
+const ITIN = makeItineraryApi({ db, now: () => now(), rid: n => rid(n), readJson: (r, l) => readJson(r, l), json: (r, c, o) => json(r, c, o), err: (r, c, msg) => err(r, c, msg), limited: (k, n, w) => limited(k, n, w), tripOf, pdfText });
 /* housekeeping: every 10 minutes per process, and on the first request after that on a serverless instance */
 let lastHk = 0;
 async function housekeep() {
@@ -866,7 +875,7 @@ async function backup() {
 /* ---------- static ---------- */
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.ico': 'image/x-icon', '.woff2': 'font/woff2' };
 const ICONS = new Set(['icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png', 'icons/og.png']);
-const PUBLIC = new Set(['index.html', 'app.js', 'parse.js', 'pack.js', 'stats.js', 'courses.js', 'data/courses/catalogue.json', 'data/courses/sessions.json', 'styles.css', 'lib/series.js', 'lib/coverage.js', 'lib/specialties.js', 'lib/listings.js', 'lib/art.js', 'lib/experiences.js', 'lib/trip.js', 'lib/itinerary.js', 'data/experiences/experiences.json', 'motion.js', 'fonts/plex-sans-condensed-700.woff2', 'data/conferences.js', 'data/holidays.js', 'data/cpd-nz.js', 'admin.html', 'admin.js']);
+const PUBLIC = new Set(['index.html', 'app.js', 'parse.js', 'pack.js', 'stats.js', 'courses.js', 'data/courses/catalogue.json', 'data/courses/sessions.json', 'styles.css', 'lib/series.js', 'lib/coverage.js', 'lib/specialties.js', 'lib/listings.js', 'lib/art.js', 'lib/experiences.js', 'lib/trip.js', 'lib/itinerary.js', 'itin-doors.js', 'data/experiences/experiences.json', 'motion.js', 'fonts/plex-sans-condensed-700.woff2', 'data/conferences.js', 'data/holidays.js', 'data/cpd-nz.js', 'admin.html', 'admin.js']);
 const DEMO_BODY = '<body data-demo="1">'; /* the app shows the "Preview" line under You, not over the page */
 /* the itinerary's airport and place tables: fetched by the app only when a trip page opens (never in the first load),
    gzipped once per process, cached for a day */

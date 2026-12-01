@@ -32,7 +32,7 @@ try { ({ CRITICAL, criticalOf } = require('../lib/itinerary.js')); } catch (e) {
     }
   };
 }
-/* the reader: lib/itinerary-ingest.js from slice 3 on. Until then nothing is read and every count is zero. */
+/* the reader: lib/itinerary-ingest.js (slice 3 on): each fixture read as an upload on a trip that holds it */
 let reader = null;
 try { reader = require('../lib/itinerary-ingest.js'); } catch (e) { if (e.code !== 'MODULE_NOT_FOUND' || !/itinerary-ingest/.test(e.message)) throw e; }
 
@@ -94,11 +94,11 @@ function scoreOne(fx, found) {
   return { id: fx.id, type: fx.expected.type, expected: exp.length, found: found.length, crit, critOk, wrongFiled, extra, countOk: found.length === exp.length, rows };
 }
 
-function run(dir) {
+async function run(dir) {
   const { out, problems } = listFixtures(dir), results = [];
   for (const fx of out) {
     let found = [];
-    if (reader) { try { found = reader.ingestFixture(fs.readFileSync(fx.file), { name: fx.name, expected: undefined }).items || []; } catch (e) { found = []; fx.error = e.message; } }
+    if (reader) { try { found = (await reader.ingestFixture(fs.readFileSync(fx.file), { name: fx.name })).items || []; } catch (e) { found = []; fx.error = e.message; } }
     results.push({ ...scoreOne(fx, found), error: fx.error || null });
   }
   const sum = k => results.reduce((a, r) => a + r[k], 0), crit = sum('crit'), critOk = sum('critOk');
@@ -125,12 +125,12 @@ function table(r) {
   return L.join('\n');
 }
 
-if (require.main === module) {
+if (require.main === module) (async () => {
   const a = process.argv.slice(2), at = a.indexOf('--dir');
   const dir = at >= 0 ? path.resolve(a[at + 1] || '') : ROOT;
-  const r = run(dir);
+  const r = await run(dir);
   console.log(a.includes('--json') ? JSON.stringify(r, null, 2) : table(r));
   const gateFail = a.includes('--gate') && Object.values(r.gate).some(v => !v);
   process.exit(r.problems.length || gateFail ? 1 : 0);
-}
+})();
 module.exports = { run, table, checkExpected, scoreOne, ROOT };

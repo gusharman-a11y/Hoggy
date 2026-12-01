@@ -190,7 +190,7 @@ test('dedupe keys (4.3) and critical fields', () => {
   assert.equal(k({ kind: 'rail', provider: 'NSW TrainLink', from: { name: 'Central' }, startLocal: '2027-03-04T09:00' }), 'rail|nsw trainlink|central|2027-03-04T09:00');
   assert.equal(k({ kind: 'event', title: 'CSANZ ASM', details: { conf_id: 'csanz-2027' }, startLocal: '2027-08-05' }), 'event|csanz-2027|2027-08-05');
   assert.deepEqual(Object.keys(I.criticalOf({ kind: 'car', from: {}, to: {} })), I.CRITICAL.car);
-  assert.equal(require('../tools/itinerary-score.js').run(require('../tools/itinerary-score.js').ROOT).problems.length, 0, 'the score tool reads CRITICAL from lib/itinerary.js');
+  assert.deepEqual(require('../tools/itinerary-score.js').checkExpected({ provenance: 'synthetic', type: 'booking', items: [{ kind: 'car', critical: Object.fromEntries(I.CRITICAL.car.map(k => [k, 'x'])) }] }), null, 'the score tool reads CRITICAL from lib/itinerary.js');
 });
 
 test('connectors: airport -> hotel (hire car preset), hotel -> venue on Day 1, hotel -> airport; a dismissed one stays gone', () => {

@@ -659,7 +659,7 @@ const MODE_LABEL = { flight: 'Flight', train: 'Train', car: 'Hire car', taxi: 'T
 
 /* ---------- S4: one booking, read and edit ---------- */
 const findItem = id => (IT.items || []).find(i => i.id === id) || null;
-function srcLabel(i, k) { const s = (i.fieldsSrc || {})[k]; return !s || s.how === 'user' ? 'You' : s.how === 'claude' ? 'Read by Claude' : s.how === 'ics' ? 'Calendar file' : 'Email'; }
+function srcLabel(i, k) { const s = (i.fieldsSrc || {})[k]; return !s || s.how === 'user' ? 'You' : s.how === 'claude' ? 'Read by Claude' : s.label || (s.how === 'ics' ? 'Calendar file' : 'Email'); }
 function itemSheet(id, tripId) {
   const i = findItem(id), t = S.trips.find(x => x.id === tripId); if (!i || !t) return;
   const d = i.details || {}, off = NET.offline || IT.stale, dis = off ? ' disabled' : '';
@@ -675,8 +675,8 @@ function itemSheet(id, tripId) {
   const others = S.trips.filter(x => x.id !== t.id && ofTrip(x));
   openOverlay(`<div class="sheet it-sheet" role="dialog" aria-modal="true" aria-label="${esc(itemName(i))}"><div class="it-sh">
     <div class="row it-sh-top"><h2>${esc(itemName(i))}</h2><button type="button" class="icon-btn" data-act="close" aria-label="Close">${icon('x')}</button></div>
-    ${i.review ? `<p class="it-flag-line"><span class="it-flag">Check</span>${(i.reasons || []).map(esc).join(' · ')}</p>` : ''}${i.status === 'cancelled' ? '<p class="it-flag-line"><span class="it-flag x">Cancelled</span></p>' : ''}
-    <dl class="ledger it-dl">${fields.map(([k, v]) => row(k, v)).join('')}${row('Ref', i.providerRef)}<div><dt>Source</dt><dd>${esc(srcLabel(i, 'startLocal'))}</dd></div></dl>
+    ${i.review ? `<p class="it-flag-line"><span class="it-flag">Check</span>${(i.reasons || []).map(esc).join(' · ')}</p>${HI.whyLines(i).map(w => `<p class="it-why">${esc(w)}</p>`).join('')}` : ''}${i.status === 'cancelled' ? '<p class="it-flag-line"><span class="it-flag x">Cancelled</span></p>' : ''}
+    <dl class="ledger it-dl">${fields.map(([k, v]) => row(k, v)).join('')}${row('Ref', i.providerRef)}<div><dt>Source</dt><dd>${esc(srcLabel(i, 'startLocal'))}${i.firstSourceId && !i.local ? ` · <a class="u" href="/api/itinerary/sources/${esc(i.firstSourceId)}/file" download>Original</a>` : ''}</dd></div></dl>
     ${hist ? `<h3 class="sub-h">History</h3><ul class="it-hist">${hist}</ul>` : ''}
     <div class="row it-sh-acts">${i.review ? `<button class="btn primary" data-act="it-ok" data-id="${esc(i.id)}" data-trip="${esc(t.id)}"${dis}>Looks right</button>` : ''}<button class="btn${i.review ? '' : ' primary'}" data-act="it-edit" data-id="${esc(i.id)}" data-trip="${esc(t.id)}"${dis}>Edit</button>${i.kind !== 'flight' && (HI.placeQuery(i.to) || HI.placeQuery(i.from)) ? `<button class="btn" data-act="it-dir" data-id="${esc(i.id)}" data-trip="${esc(t.id)}">${icon('pin')} Directions</button>` : ''}</div>
     ${!i.local ? `<div class="field it-move"><label for="itMove">Move to another trip</label><div class="row"><select id="itMove"${dis}><option value="">Choose a trip</option>${others.map(x => `<option value="${esc(x.id)}">${esc(ofTrip(x).name)}</option>`).join('')}<option value="-">No trip</option></select><button class="btn sm" data-act="it-move" data-id="${esc(i.id)}" data-trip="${esc(t.id)}"${dis}>Move</button></div></div>
@@ -728,7 +728,7 @@ function editSheet(tripId, kind, item) {
   const inp = (id, label, v, type = 'text', extra = '') => field(id, label, `<input id="${id}" name="${id}" type="${type}" value="${esc(v || '')}" aria-describedby="${id}-e" ${extra}><p class="field-hint bad" id="${id}-e" hidden></p>`);
   /* the zone picker: the short list, then "Not listed"; an edit opens with the zone stored on the item (review r3 fixes 3, 4) */
   const picker = (zid, stored) => `<div class="it-pick" id="${zid}-p" hidden><label for="${zid}-s">Pick a time zone</label><select id="${zid}-s" data-stored="${esc(stored || '')}" aria-describedby="f_form-e"><option value="">Pick a time zone</option></select></div>`;
-  const timed = (id, label, v, zid) => `<div class="field"><label for="${id}">${label}</label><div class="it-time"><input id="${id}" name="${id}" type="datetime-local" value="${esc(v || '')}" aria-describedby="${id}-e ${zid}"><span class="it-z" id="${zid}" aria-live="polite"></span></div>${picker(zid, item && (zid === 'z_end' ? i.endTz : i.startTz))}<p class="field-hint bad" id="${id}-e" hidden></p></div>`;
+  const timed = (id, label, v, zid) => `<div class="field"><label for="${id}">${label}</label><div class="it-time"><input id="${id}" name="${id}" type="datetime-local" value="${esc(v || '')}" aria-describedby="${id}-e ${zid}"><span class="it-z" id="${zid}" aria-live="polite"></span></div>${picker(zid, item && ((zid === 'z_end' ? i.endTz : i.startTz) || ((zid === 'z_end' ? placeIn(i.to) : placeIn(i.from)) ? 'none' : '')))}<p class="field-hint bad" id="${id}-e" hidden></p></div>`;
   const dated = (id, label, v) => inp(id, label, v, 'date');
   const ccSel = `<div class="field"><label for="f_cc">Country</label><select id="f_cc" name="f_cc">${[[c && c.countryCode, c && c.country], ['AU', 'Australia'], ['NZ', 'New Zealand'], ['GB', 'United Kingdom'], ['US', 'United States'], ['SG', 'Singapore'], ['', 'Other']].filter((x, n, a) => x[0] !== undefined && a.findIndex(y => y[0] === x[0]) === n && (x[0] || n === a.length - 1)).map(([v, l]) => `<option value="${esc(v || '')}" ${v === cc ? 'selected' : ''}>${esc(l || v)}</option>`).join('')}</select></div>`;
   const ap = 'autocomplete="off" list="itAir" maxlength="40"';
@@ -738,7 +738,7 @@ function editSheet(tripId, kind, item) {
       ${timed('f_start', 'Departs', i.startLocal, 'z_start')}${timed('f_end', 'Arrives', i.endLocal, 'z_end')}
       <div class="two">${inp('f_ref', 'Booking ref', i.providerRef, 'text', 'maxlength="20" autocapitalize="characters"')}${inp('f_seat', 'Seat', d.seat, 'text', 'maxlength="6"')}</div>`,
     stay: `${inp('f_name', 'Property', (i.to || {}).name || i.title, 'text', 'maxlength="120"')}${inp('f_addr', 'Address', (i.to || {}).addr, 'text', 'maxlength="200"')}${ccSel}
-      <div class="it-zline"><span class="it-z" id="z_stay" aria-live="polite"></span></div>${picker('z_stay', item && i.startTz)}
+      <div class="it-zline"><span class="it-z" id="z_stay" aria-live="polite"></span></div>${picker('z_stay', item && (i.startTz || (placeIn(i.to) ? 'none' : '')))}
       <div class="two">${dated('f_sd', 'Check in', i.startLocal)}${dated('f_ed', 'Check out', i.endLocal)}</div>
       <div class="two">${inp('f_ci', 'Check-in time', d.checkin_time, 'time')}${inp('f_co', 'Check-out time', d.checkout_time, 'time')}</div>${inp('f_ref', 'Booking ref', i.providerRef, 'text', 'maxlength="20"')}`,
     event: `${inp('f_title', 'Name', i.title, 'text', 'maxlength="120"')}<div class="two">${inp('f_venue', 'Venue', d.venue, 'text', 'maxlength="120"')}${inp('f_vaddr', 'Venue address', d.venue_addr, 'text', 'maxlength="120"')}</div>${ccSel}
@@ -756,7 +756,9 @@ function editSheet(tripId, kind, item) {
     <div class="row it-sh-top"><h2>${item ? 'Edit' : 'Add'} ${esc(KIND_LABEL[k].toLowerCase())}</h2><button type="button" class="icon-btn" data-act="close" aria-label="Close">${icon('x')}</button></div>
     ${forms[k]}<datalist id="itAir"></datalist><p class="field-hint bad" id="f_form-e" role="alert" hidden></p>
     <div class="row it-sh-acts"><button class="btn primary" type="submit">Save</button><button class="btn" type="button" data-act="close">Cancel</button></div></form></div>`);
-  const f = $('#itf'); f.addEventListener('input', () => itForm(f, false)); f.addEventListener('change', () => itForm(f, false)); f.addEventListener('submit', e => { e.preventDefault(); itSave(f); });
+  const f = $('#itf'); f.addEventListener('input', () => itForm(f, false));
+  /* leaving a From or To box with a town that has exactly one airport fills its code (review r3b C) */
+  for (const id of ['f_from', 'f_to']) { const el = f.querySelector('#' + id); if (el && k === 'flight') el.addEventListener('blur', () => { const raw = el.value.trim(); if (!raw || (/^[A-Za-z]{3}$/.test(raw) && HI.airport(raw))) return; const hits = HI.searchAirports(raw, 2); if (hits.length === 1) { el.value = hits[0].iata; itForm(f, false); } }); } f.addEventListener('change', () => itForm(f, false)); f.addEventListener('submit', e => { e.preventDefault(); itSave(f); });
   itForm(f, false);
 }
 const placeIn = p => !p ? '' : p.code || [p.name, p.addr].filter(Boolean).join(', ');
@@ -800,7 +802,7 @@ function itForm(f, final) {
     if (box) {
       box.hidden = !ask;
       if (ask && sel.options.length <= 1) {
-        const stored = sel.dataset.stored, list = [tz0, stored, ...PICK_ZONES].filter((z, n, a) => z && a.indexOf(z) === n);
+        const stored = sel.dataset.stored, list = [tz0, stored, ...PICK_ZONES].filter((z, n, a) => z && z !== 'none' && a.indexOf(z) === n); /* "none": Not listed, kept as chosen (review r3b A) */
         sel.insertAdjacentHTML('beforeend', list.map(z => `<option value="${esc(z)}">${esc(zoneName(z))}</option>`).join('') + '<option value="none">Not listed</option>');
         if (stored && !sel.value) sel.value = stored;
       }
@@ -814,7 +816,8 @@ function itForm(f, final) {
   let airportBad = null;
   if (k === 'flight') for (const id of ['f_from', 'f_to']) {
     const raw = f.querySelector('#' + id).value.trim(); if (!raw || (/^[A-Za-z]{3}$/.test(raw) && HI.airport(raw))) continue;
-    const key = id === 'f_from' ? 'from' : 'to', msg = /^[A-Za-z]{3}$/.test(raw) || !HI.searchAirports(raw).length ? HI.MSG.unknownAirport : 'Choose an airport from the list';
+    const key = id === 'f_from' ? 'from' : 'to', hits = /^[A-Za-z]{3}$/.test(raw) ? [] : HI.searchAirports(raw, 3);
+    const msg = !hits.length ? HI.MSG.unknownAirport : 'Choose an airport: ' + hits.map(a => a.iata).join(', '); /* names the matches (review r3b C) */
     say(key, msg); if (msg !== HI.MSG.unknownAirport || !/^[A-Za-z]{3}$/.test(raw)) airportBad = airportBad || id;
   }
   for (const [key, msg] of Object.entries(v.problems)) if (key !== 'critical' && msg !== HI.MSG.noZone) say(key, msg);
@@ -848,15 +851,40 @@ document.addEventListener('input', e => {
   const q = el.value.trim().toLowerCase(), dl = $('#itAir'); if (!dl || q.length < 2) return;
   dl.innerHTML = HI.searchAirports(q, 8).map(a => `<option value="${esc(a.iata)}">${esc(a.city)} · ${esc(a.name)}</option>`).join('');
 });
+/* a PATCH with the item's version; the page's copy follows the answer */
+async function itPatch(iid, body) {
+  const cur = findItem(iid); if (!cur) return {};
+  const r = await api('/api/itinerary/items/' + iid, { method: 'PATCH', body: { version: cur.version, ...body } });
+  if (r.item) { IT.items = IT.items.map(x => x.id === iid ? r.item : x); if (NET.user) itWrite(IT_SAVED, { uid: NET.user.id, items: IT.items, at: Date.now() }); }
+  else toast(r.error === 'offline' ? 'Offline' : r.status === 409 ? 'Changed on another device' : r.error || 'Not saved');
+  return r;
+}
+async function itRemove(iid) {
+  const r = await api('/api/itinerary/items/' + iid, { method: 'DELETE' });
+  if (r.error && r.status !== 404) { toast(r.error === 'offline' ? 'Offline' : 'Not removed'); return false; }
+  IT.items = (IT.items || []).filter(x => x.id !== iid); if (NET.user) itWrite(IT_SAVED, { uid: NET.user.id, items: IT.items, at: Date.now() }); return true;
+}
+/* The Add sheet (S3) and Needs review (S5) live in itin-doors.js, loaded the first time they open (first-load budget).
+   window.HoggyApp is the small bridge it works through. */
+window.HoggyApp = { esc, icon, $, openOverlay, closeOverlay, toast, render: () => render(), api, fwdAddr, itemName, dayHead, clock, flightLabel, placeLabel,
+  whyLines: i => HI.whyLines(i), signedIn: () => !!NET.user, trip: id => S.trips.find(t => t.id === id) || null, currentTrip: () => (route() === 'trips' && hashParts().parts[1]) || null,
+  trips: () => S.trips.filter(t => ofTrip(t)).map(t => ({ id: t.id, name: ofTrip(t).name })), items: () => IT.items || [], item: findItem, patch: itPatch, remove: itRemove,
+  mergeItems: list => { IT.items = (IT.items || []).filter(x => !list.some(y => y.id === x.id)).concat(list); if (NET.user) itWrite(IT_SAVED, { uid: NET.user.id, items: IT.items, at: Date.now() }); },
+  typeIn: async tid => { await itData(); kindPicker(tid); },
+  edit: async (iid, tid) => { await itData(); const i = findItem(iid), t = S.trips.find(x => x.id === (tid || (i && i.tripId))) || S.trips[0]; if (i && t) editSheet(t.id, i.kind, i); } };
+let DOORS = null;
+const doors = () => DOORS || (DOORS = new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'itin-doors.js'; s.onload = () => window.HoggyDoors ? res(window.HoggyDoors) : rej(new Error('doors')); s.onerror = () => { DOORS = null; rej(new Error('doors')); }; document.head.appendChild(s); }));
 /* the actions on the page and its sheets */
 async function itAct(a, el) {
   const id = el.dataset.id, tid = el.dataset.trip;
+  if (a.startsWith('it-rv-') || a === 'it-read' || a === 'it-type') { try { return await (await doors()).act(a, el); } catch (e) { toast('Can\u2019t connect'); return true; } }
+  if (a === 'it-unfiled') { try { await itData(); (await doors()).reviewSheet(null); } catch (e) { toast('Can\u2019t connect'); } return true; }
   const patch = async (iid, body) => { const cur = findItem(iid); const r = await api('/api/itinerary/items/' + iid, { method: 'PATCH', body: { version: cur.version, ...body } }); if (r.item) { IT.items = IT.items.map(x => x.id === iid ? r.item : x); itWrite(IT_SAVED, { uid: NET.user.id, items: IT.items, at: Date.now() }); } else toast(r.error === 'offline' ? 'Offline' : r.status === 409 ? 'Changed on another device' : r.error || 'Not saved'); return r; };
   if (a === 'it-retry') { IT.error = false; IT.dataFailed = false; render(); await Promise.all([itLoad(true), itData()]); render(); return true; }
-  if (a === 'it-add') { await itData(); kindPicker(id); return true; }
+  if (a === 'it-add') { await itData(); try { (await doors()).addSheet(id); } catch (e) { kindPicker(id); } return true; }
   if (a === 'it-kind') { await itData(); editSheet(tid, el.dataset.k, null); return true; }
   if (a === 'it-open') { itemSheet(id, tid); return true; }
-  if (a === 'it-review') { const t = S.trips.find(x => x.id === id), first = t && tripItems(t).find(i => i.review && i.status !== 'cancelled'); if (first) itemSheet(first.id, id); return true; }
+  if (a === 'it-review') { try { (await doors()).reviewSheet(id); } catch (e) { toast('Can\u2019t connect'); } return true; }
   if (a === 'it-edit') { const i = findItem(id); if (i) { await itData(); editSheet(tid, i.kind, i); } return true; }
   if (a === 'it-dir') { dirSheet(id, tid, el.dataset.end); return true; }
   if (a === 'it-ok') { if (findItem(id).local) { const loc = localItems().map(x => x.id === id ? { ...x, review: 0, reasons: [] } : x); itWrite(IT_LOCAL, loc); IT.items = loc; } else await patch(id, { confirm: true }); closeOverlay(); render(); return true; }
@@ -998,7 +1026,9 @@ const VIEWS = {
   trips() {
     const hp = hashParts().parts; if (hp[1]) return tripPage(hp[1], hp[2]);
     const ts = S.trips.slice().sort((a, b) => ofTrip(a).start.localeCompare(ofTrip(b).start));
+    const unfiled = (IT.items || []).filter(i => !i.tripId && i.status !== 'cancelled').length;
     return `<div class="page-head"><div><h1>Trips</h1></div><a class="btn primary" href="#/discover">${icon('plus')} Add conference</a></div>` +
+      (unfiled ? `<button class="it-banner" data-act="it-unfiled">${icon('check')}<span>${plural(unfiled, 'booking')} without a trip</span></button>` : '') +
       (ts.length ? ts.map(t => { const c = ofTrip(t), spent = S.receipts.filter(r => r.tripId === t.id).reduce((a, r) => a + homeAmt(r), 0), booked = (t.bookings || []).reduce((a, b) => a + Number(b.amount || 0), 0);
         const d = HC.daysBetween(today(), c.start), when = t.status === 'attended' ? '' : d > 0 ? `in ${plural(d, 'day')}` : c.end >= today() ? 'on now' : '';
         const nu = HI ? nextUp(t) : '', rc = toCheck(t);
