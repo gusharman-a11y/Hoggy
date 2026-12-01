@@ -105,6 +105,13 @@
   "note": "global-18 2026-12-01: one dated run of a course (no course session in data/courses)"
  },
  {
+  "id": "aksh-schulungstag-kompetenzzentrum-weiterbildung-allgemeinmedizin-bad-2026-12-10",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-18 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
   "id": "aksh-pais-postinfektiose-syndrome-im-klinischen-spektrum-post-covid-m-2026-12-16",
   "set": {
    "listing": "course"
@@ -134,6 +141,13 @@
  },
  {
   "id": "aksh-kindernotfalle-kindertrainingszirkel-kitz-atemwege-atmung-a-b-pr-2027-02-03",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-18 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "aksh-schulungstag-kompetenzzentrum-weiterbildung-allgemeinmedizin-bad-2027-02-11",
   "set": {
    "listing": "course"
   },
@@ -210,6 +224,13 @@
   "note": "global-18 2026-12-01: one dated run of a course (no course session in data/courses)"
  },
  {
+  "id": "aksh-schulungstag-kompetenzzentrum-weiterbildung-allgemeinmedizin-bad-2027-05-27",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-18 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
   "id": "aksh-suchtmedizinische-grundversorgung-bad-segeberg-jun-2027-2027-06-14",
   "set": {
    "listing": "course"
@@ -273,6 +294,13 @@
   "note": "global-18 2026-12-01: one dated run of a course (no course session in data/courses)"
  },
  {
+  "id": "aksh-schulungstag-kompetenzzentrum-weiterbildung-allgemeinmedizin-bad-2027-09-30",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-18 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
   "id": "aksh-kindernotfalle-kindertrainingszirkel-kitz-wiederbelebung-bad-seg-2027-10-06",
   "set": {
    "listing": "course"
@@ -309,6 +337,13 @@
  },
  {
   "id": "aksh-kurs-weiterbildung-notfallmedizin-bad-segeberg-dec-2027-2027-12-04",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-18 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "aksh-schulungstag-kompetenzzentrum-weiterbildung-allgemeinmedizin-bad-2027-12-16",
   "set": {
    "listing": "course"
   },
