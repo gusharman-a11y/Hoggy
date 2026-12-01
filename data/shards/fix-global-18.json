@@ -1,0 +1,26 @@
+[
+ {
+  "id": "spa-annual-meeting-2027",
+  "set": {
+   "name": "SPA-AAP Pediatric Anesthesiology 2027",
+   "blurb": "Joint annual meeting of the Society for Pediatric Anesthesia and the American Academy of Pediatrics anesthesiology section, at Atlantis Paradise Island, Nassau."
+  },
+  "note": "global-18 2026-12-01: name and blurb after the dates were confirmed"
+ },
+ {
+  "id": "cfas-annual-meeting-2027",
+  "set": {
+   "name": "CFAS 73rd Annual Meeting 2027",
+   "blurb": "73rd annual meeting of the Canadian Fertility and Andrology Society at the Metro Toronto Convention Centre."
+  },
+  "note": "global-18 2026-12-01: name and blurb after the dates were confirmed"
+ },
+ {
+  "id": "congresso-brasileiro-de-dor-2027",
+  "set": {
+   "name": "18º CBDor – Congresso Brasileiro de Dor 2027",
+   "blurb": "18th Brazilian Pain Congress of the Sociedade Brasileira para o Estudo da Dor (SBED), at the Centro de Convenções Frei Caneca in São Paulo."
+  },
+  "note": "global-18 2026-12-01: name and blurb after the dates were confirmed"
+ }
+]

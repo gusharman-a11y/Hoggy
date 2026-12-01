@@ -1,0 +1,45 @@
+[
+ {
+  "id": "spa-annual-meeting-2027",
+  "verified": true,
+  "start": "2027-03-05",
+  "end": "2027-03-07",
+  "sourceUrl": "https://pedsanesthesia.org/education-and-meetings/upcoming-meetings/",
+  "datesSourceUrl": "https://pedsanesthesia.org/education-and-meetings/upcoming-meetings/",
+  "datesQuote": "SPA-AAP Pediatric Anesthesiology 2027 March 5-7, 2027 Atlantis Paradise Island Nassau, Bahamas",
+  "verifiedOn": "2026-12-01",
+  "city": "Nassau",
+  "country": "Bahamas",
+  "countryCode": "BS",
+  "lat": 25.0443,
+  "lng": -77.3504,
+  "note": "global-18 2026-12-01: organiser's page gives 2027-03-05 to 2027-03-07 in Nassau (was an estimate: 18/03, Nashville)"
+ },
+ {
+  "id": "cfas-annual-meeting-2027",
+  "verified": true,
+  "start": "2027-09-23",
+  "end": "2027-09-25",
+  "sourceUrl": "https://cfas.ca/en-CA/education/events/73rd-annual-meeting-2027",
+  "datesSourceUrl": "https://cfas.ca/en-CA/education/events/73rd-annual-meeting-2027",
+  "datesQuote": "73rd Annual Meeting - Precision with Purpose: Where Multiomics, AI and Human Values Converge Sep 23–25 8:00 a.m. - 5:00 p.m. Metro Toronto Convention Centre",
+  "verifiedOn": "2026-12-01",
+  "city": "Toronto",
+  "country": "Canada",
+  "countryCode": "CA",
+  "lat": 43.65,
+  "lng": -79.38,
+  "note": "global-18 2026-12-01: organiser's page gives 2027-09-23 to 2027-09-25 in Toronto (was an estimate: 13/10, Vancouver)"
+ },
+ {
+  "id": "congresso-brasileiro-de-dor-2027",
+  "verified": true,
+  "start": "2027-05-26",
+  "end": "2027-05-29",
+  "sourceUrl": "https://www.sbed.org.br/eventos/4/18-cbdor-congresso-brasileiro-de-dor",
+  "datesSourceUrl": "https://www.sbed.org.br/eventos/4/18-cbdor-congresso-brasileiro-de-dor",
+  "datesQuote": "Reserve na sua agenda 26 a 29 de maio 2027 Centro de Convenções Frei Caneca São Paulo",
+  "verifiedOn": "2026-12-01",
+  "note": "global-18 2026-12-01: organiser's page gives 2027-05-26 to 2027-05-29 in São Paulo (was an estimate: 20/10)"
+ }
+]
