@@ -350,6 +350,69 @@
   "note": "global-18 2026-12-01: one dated run of a course (no course session in data/courses)"
  },
  {
+  "id": "fmc-action-endometriose-sopk-et-douleurs-pelviennes-tours-18-dec-2026-2026-12-18",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-18 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "fmc-action-spirometrie-niveau-1-comment-les-realiser-au-cabinet-montp-2026-12-02",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-18 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "fmc-action-analogues-glp-1-et-amaigrissement-tours-12-dec-2026-2026-12-12",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-18 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "fmc-action-prediabete-et-syndrome-metabolique-en-medecine-generale-to-2026-12-12",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-18 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "fmc-action-dermatoscopie-en-medecine-generale-niveau-2-perfectionneme-2027-05-21",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-18 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "fmc-action-echographie-cardiaque-ciblee-en-medecine-generale-avignon-2027-05-22",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-18 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "fmc-action-les-nouveaux-traitements-de-l-obesite-montpellier-12-mar-2-2027-03-12",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-18 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "fmc-action-sopk-endometriose-douleurs-pelviennes-les-bons-reflexes-en-2026-12-11",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-18 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "fmc-action-dermatoscopie-niveau-2-strasbourg-17-dec-2026-2026-12-17",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-18 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
   "id": "fomf-allgemeinmedizin-update-refresher-graz-27-jan-2027-2027-01-27",
   "set": {
    "listing": "course"
@@ -581,7 +644,28 @@
   "note": "global-18 2026-12-01: one dated run of a course (no course session in data/courses)"
  },
  {
+  "id": "fomf-hausarzt-fortbildungstage-basel-9-sep-2027-2027-09-09",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-18 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "fomf-hausarzt-fortbildungstage-bern-16-sep-2027-2027-09-16",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-18 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
   "id": "fomf-hamato-onko-refresher-stuttgart-12-nov-2027-2027-11-12",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-18 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "fomf-hausarzt-fortbildungstage-bern-25-feb-2027-2027-02-25",
   "set": {
    "listing": "course"
   },
@@ -595,7 +679,21 @@
   "note": "global-18 2026-12-01: one dated run of a course (no course session in data/courses)"
  },
  {
+  "id": "fomf-hausarzt-fortbildungstage-lucerne-23-sep-2027-2027-09-23",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-18 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
   "id": "fomf-hausarzt-refresher-leipzig-12-mar-2027-2027-03-12",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-18 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "fomf-hausarzt-fortbildungstage-st-gallen-4-mar-2027-2027-03-04",
   "set": {
    "listing": "course"
   },
@@ -610,6 +708,13 @@
  },
  {
   "id": "fomf-innere-medizin-refresher-berlin-27-jan-2027-2027-01-27",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-18 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "fomf-medecin-generaliste-journees-de-formation-continue-montreux-16-s-2027-09-16",
   "set": {
    "listing": "course"
   },
@@ -771,6 +876,55 @@
  },
  {
   "id": "22-allgemeinmedizin-kompakt-mainz-mar-2027-2027-03-04",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-18 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "red-whale-gp-update-face-to-face-manchester-16-apr-2027-2027-04-16",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-18 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "red-whale-gp-update-face-to-face-london-22-apr-2027-2027-04-22",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-18 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "red-whale-gp-update-face-to-face-london-23-apr-2027-2027-04-23",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-18 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "red-whale-gp-update-face-to-face-manchester-14-oct-2027-2027-10-14",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-18 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "red-whale-gp-update-face-to-face-london-15-oct-2027-2027-10-15",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-18 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "red-whale-gp-update-face-to-face-london-11-nov-2027-2027-11-11",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-18 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "red-whale-gp-update-face-to-face-london-12-nov-2027-2027-11-12",
   "set": {
    "listing": "course"
   },

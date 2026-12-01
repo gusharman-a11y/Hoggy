@@ -2819,6 +2819,35 @@ window.HOGGY_CONFERENCES = [
   "lastVerified": "2026-11-27"
  },
  {
+  "id": "fmc-action-spirometrie-niveau-1-comment-les-realiser-au-cabinet-montp-2026-12-02",
+  "name": "fmc-ActioN: Spirométrie - niveau 1 : comment les réaliser au cabinet (Montpellier, 2 Dec 2026)",
+  "organiser": "fmc-ActioN (formation médicale continue des médecins généralistes)",
+  "specialty": "Respiratory",
+  "city": "Montpellier",
+  "country": "France",
+  "countryCode": "FR",
+  "region": "Europe",
+  "lat": 43.6109,
+  "lng": 3.8772,
+  "start": "2026-12-02",
+  "end": "2026-12-02",
+  "format": "In-person",
+  "cpdHours": 0,
+  "cpdBody": "",
+  "priceFrom": 0,
+  "attendees": 0,
+  "url": "https://www.fmcaction.org/formation.php?idf=12184/spirometrie-niveau-1-comment-les-realiser-au-cabinet",
+  "blurb": "In-person CME session for general practitioners (19h30 - 23h) run by fmc-ActioN in Montpellier.",
+  "datesConfirmed": true,
+  "dateStatus": "confirmed",
+  "sourceUrl": "https://www.fmcaction.org/formation.php?idf=12184/spirometrie-niveau-1-comment-les-realiser-au-cabinet",
+  "datesSourceUrl": "https://www.fmcaction.org/formation.php?idf=12184/spirometrie-niveau-1-comment-les-realiser-au-cabinet",
+  "datesQuote": "FAF Spirométrie - niveau 1 : comment les réaliser au cabinet MONTPELLIER Mercredi 02 Décembre 19h30 - 23h Date limite d'inscription : 01/12/2026",
+  "verifiedOn": "2026-12-01",
+  "lastVerified": "2026-12-01",
+  "listing": "course"
+ },
+ {
   "id": "fomf-allgemeinmedizin-refresher-berlin-2-dec-2026-2026-12-02",
   "name": "FOMF Allgemeinmedizin Refresher (Berlin, 2 Dec 2026)",
   "organiser": "FOMF – Forum für medizinische Fortbildung",
@@ -7852,6 +7881,35 @@ window.HOGGY_CONFERENCES = [
   "lastVerified": "2026-11-26"
  },
  {
+  "id": "fmc-action-sopk-endometriose-douleurs-pelviennes-les-bons-reflexes-en-2026-12-11",
+  "name": "fmc-ActioN: SOPK, endométriose, douleurs pelviennes : les bons réflexes en consultation (Strasbourg, 11 Dec 2026)",
+  "organiser": "fmc-ActioN (formation médicale continue des médecins généralistes)",
+  "specialty": "Obstetrics & Gynaecology",
+  "city": "Strasbourg",
+  "country": "France",
+  "countryCode": "FR",
+  "region": "Europe",
+  "lat": 48.58,
+  "lng": 7.75,
+  "start": "2026-12-11",
+  "end": "2026-12-11",
+  "format": "In-person",
+  "cpdHours": 0,
+  "cpdBody": "",
+  "priceFrom": 0,
+  "attendees": 0,
+  "url": "https://www.fmcaction.org/formation.php?idf=12246/sopk-endometriose-douleurs-pelviennes-les-bons-reflexes-en-consultation",
+  "blurb": "In-person CME session for general practitioners (13h - 20h) run by fmc-ActioN in Strasbourg.",
+  "datesConfirmed": true,
+  "dateStatus": "confirmed",
+  "sourceUrl": "https://www.fmcaction.org/formation.php?idf=12246/sopk-endometriose-douleurs-pelviennes-les-bons-reflexes-en-consultation",
+  "datesSourceUrl": "https://www.fmcaction.org/formation.php?idf=12246/sopk-endometriose-douleurs-pelviennes-les-bons-reflexes-en-consultation",
+  "datesQuote": "FAF SOPK, endométriose, douleurs pelviennes : les bons réflexes en consultation STRASBOURG Vendredi 11 Décembre 13h - 20h Date limite d'inscription : 10/12/2026",
+  "verifiedOn": "2026-12-01",
+  "lastVerified": "2026-12-01",
+  "listing": "course"
+ },
+ {
   "id": "fomf-neurologie-refresher-hamburg-11-dec-2026-2026-12-11",
   "name": "FOMF Neurologie Refresher (Hamburg, 11 Dec 2026)",
   "organiser": "FOMF – Forum für medizinische Fortbildung",
@@ -8471,6 +8529,35 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Course date 12 December 2026 Duration 4 hours Credits 4 Location RCSI Dublin",
   "verifiedOn": "2026-11-26",
   "lastVerified": "2026-11-26",
+  "listing": "course"
+ },
+ {
+  "id": "fmc-action-analogues-glp-1-et-amaigrissement-tours-12-dec-2026-2026-12-12",
+  "name": "fmc-ActioN: Analogues GLP-1 et amaigrissement (Tours, 12 Dec 2026)",
+  "organiser": "fmc-ActioN (formation médicale continue des médecins généralistes)",
+  "specialty": "Endocrinology",
+  "city": "Tours",
+  "country": "France",
+  "countryCode": "FR",
+  "region": "Europe",
+  "lat": 47.3928,
+  "lng": 0.6883,
+  "start": "2026-12-12",
+  "end": "2026-12-12",
+  "format": "In-person",
+  "cpdHours": 0,
+  "cpdBody": "",
+  "priceFrom": 0,
+  "attendees": 0,
+  "url": "https://www.fmcaction.org/formation.php?idf=12196/analogues-glp-1-et-amaigrissement",
+  "blurb": "In-person CME session for general practitioners (14h - 17h) run by fmc-ActioN in Tours.",
+  "datesConfirmed": true,
+  "dateStatus": "confirmed",
+  "sourceUrl": "https://www.fmcaction.org/formation.php?idf=12196/analogues-glp-1-et-amaigrissement",
+  "datesSourceUrl": "https://www.fmcaction.org/formation.php?idf=12196/analogues-glp-1-et-amaigrissement",
+  "datesQuote": "DPC Analogues GLP-1 et amaigrissement TOURS Samedi 12 Décembre 14h - 17h Date limite d'inscription : 11/12/2026",
+  "verifiedOn": "2026-12-01",
+  "lastVerified": "2026-12-01",
   "listing": "course"
  },
  {
@@ -9407,6 +9494,35 @@ window.HOGGY_CONFERENCES = [
   "provenance": "organiser-page"
  },
  {
+  "id": "fmc-action-dermatoscopie-niveau-2-strasbourg-17-dec-2026-2026-12-17",
+  "name": "fmc-ActioN: Dermatoscopie niveau 2 (Strasbourg, 17 Dec 2026)",
+  "organiser": "fmc-ActioN (formation médicale continue des médecins généralistes)",
+  "specialty": "Dermatology",
+  "city": "Strasbourg",
+  "country": "France",
+  "countryCode": "FR",
+  "region": "Europe",
+  "lat": 48.58,
+  "lng": 7.75,
+  "start": "2026-12-17",
+  "end": "2026-12-17",
+  "format": "In-person",
+  "cpdHours": 0,
+  "cpdBody": "",
+  "priceFrom": 0,
+  "attendees": 0,
+  "url": "https://www.fmcaction.org/formation.php?idf=12249/dermatoscopie-niveau-2",
+  "blurb": "In-person CME session for general practitioners (9h - 17h) run by fmc-ActioN in Strasbourg.",
+  "datesConfirmed": true,
+  "dateStatus": "confirmed",
+  "sourceUrl": "https://www.fmcaction.org/formation.php?idf=12249/dermatoscopie-niveau-2",
+  "datesSourceUrl": "https://www.fmcaction.org/formation.php?idf=12249/dermatoscopie-niveau-2",
+  "datesQuote": "FAF Dermatoscopie niveau 2 STRASBOURG Jeudi 17 Décembre 9h - 17h Date limite d'inscription : 16/12/2026",
+  "verifiedOn": "2026-12-01",
+  "lastVerified": "2026-12-01",
+  "listing": "course"
+ },
+ {
   "dateStatus": "confirmed",
   "sourceUrl": "https://www.sfcardio.fr/congres-detail/",
   "id": "jhta-2026",
@@ -9574,6 +9690,35 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Cardiology & Pulmonology for Primary Care meeting on Dec 18-20, 2026 in New York Marriott Marquis.",
   "verifiedOn": "2026-11-25",
   "lastVerified": "2026-11-25"
+ },
+ {
+  "id": "fmc-action-endometriose-sopk-et-douleurs-pelviennes-tours-18-dec-2026-2026-12-18",
+  "name": "fmc-ActioN: Endométriose, SOPK et douleurs pelviennes (Tours, 18 Dec 2026)",
+  "organiser": "fmc-ActioN (formation médicale continue des médecins généralistes)",
+  "specialty": "Obstetrics & Gynaecology",
+  "city": "Tours",
+  "country": "France",
+  "countryCode": "FR",
+  "region": "Europe",
+  "lat": 47.3928,
+  "lng": 0.6883,
+  "start": "2026-12-18",
+  "end": "2026-12-18",
+  "format": "In-person",
+  "cpdHours": 0,
+  "cpdBody": "",
+  "priceFrom": 0,
+  "attendees": 0,
+  "url": "https://www.fmcaction.org/formation.php?idf=12166/endometriose-sopk-et-douleurs-pelviennes",
+  "blurb": "In-person CME session for general practitioners (9h - 17h30) run by fmc-ActioN in Tours.",
+  "datesConfirmed": true,
+  "dateStatus": "confirmed",
+  "sourceUrl": "https://www.fmcaction.org/formation.php?idf=12166/endometriose-sopk-et-douleurs-pelviennes",
+  "datesSourceUrl": "https://www.fmcaction.org/formation.php?idf=12166/endometriose-sopk-et-douleurs-pelviennes",
+  "datesQuote": "DPC Endométriose, SOPK et douleurs pelviennes TOURS Vendredi 18 Décembre 9h - 17h30 Date limite d'inscription : 17/12/2026",
+  "verifiedOn": "2026-12-01",
+  "lastVerified": "2026-12-01",
+  "listing": "course"
  },
  {
   "id": "neurological-safety-and-crisis-management-in-spine-surgery-iclo-veron-2026-12-18",
@@ -15097,6 +15242,34 @@ window.HOGGY_CONFERENCES = [
   "datesQuote": "Date & Location Saturday, January 23, 2027, 7:15 AM - 5:00 PM PT, Hotel Casa Del Mar, 1910 Ocean Way, Santa Monica, CA",
   "verifiedOn": "2026-11-25",
   "lastVerified": "2026-11-25"
+ },
+ {
+  "id": "osterreichischer-impftag-2027-2027-01-23",
+  "name": "Österreichischer Impftag 2027",
+  "organiser": "Österreichische Akademie der Ärzte",
+  "specialty": "Infectious Disease",
+  "city": "Vienna",
+  "country": "Austria",
+  "countryCode": "AT",
+  "region": "Europe",
+  "lat": 48.21,
+  "lng": 16.37,
+  "start": "2027-01-23",
+  "end": "2027-01-23",
+  "format": "Hybrid",
+  "cpdHours": 0,
+  "cpdBody": "",
+  "priceFrom": 190,
+  "attendees": 0,
+  "url": "https://www.arztakademie.at/impftag",
+  "blurb": "Austria's national vaccination day for doctors, run by the Austrian Academy of Physicians at the Austria Center Vienna, also online.",
+  "datesConfirmed": true,
+  "dateStatus": "confirmed",
+  "sourceUrl": "https://www.arztakademie.at/impftag",
+  "datesSourceUrl": "https://www.arztakademie.at/impftag",
+  "datesQuote": "Impftag 2027: Impfen, eine unendliche Geschichte 23. Jänner 2027, hybride Tagung Veranstaltungsort Austria Center Vienna",
+  "verifiedOn": "2026-12-01",
+  "lastVerified": "2026-12-01"
  },
  {
   "id": "pcds-dermatology-from-scratch-oxford-23-jan-2027",
@@ -29364,7 +29537,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.fomf.ch/content/hausarzt-fortbildungstage-bern-250227",
   "datesQuote": "Hausarzt Fortbildungstage 25. Februar 2027 - 26. Februar 2027 Bern Hybrid (Livestream & vor Ort)",
   "verifiedOn": "2026-12-01",
-  "lastVerified": "2026-12-01"
+  "lastVerified": "2026-12-01",
+  "listing": "course"
  },
  {
   "id": "mer-internal-medicine-for-primary-care-gastr-fort-lauderdale-2027-02-25",
@@ -33188,7 +33362,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.fomf.ch/content/hausarzt-fortbildungstage-st-gallen-040327",
   "datesQuote": "Hausarzt Fortbildungstage 04. März 2027 - 05. März 2027 St. Gallen Hybrid (Livestream & vor Ort)",
   "verifiedOn": "2026-12-01",
-  "lastVerified": "2026-12-01"
+  "lastVerified": "2026-12-01",
+  "listing": "course"
  },
  {
   "id": "fomf-jungarzte-update-refresher-vienna-4-mar-2027-2027-03-04",
@@ -37760,6 +37935,35 @@ window.HOGGY_CONFERENCES = [
   "datesConfirmed": true,
   "lastVerified": "2026-11-07",
   "legacyConfirmed": true
+ },
+ {
+  "id": "fmc-action-les-nouveaux-traitements-de-l-obesite-montpellier-12-mar-2-2027-03-12",
+  "name": "fmc-ActioN: Les nouveaux traitements de l’obésité (Montpellier, 12 Mar 2027)",
+  "organiser": "fmc-ActioN (formation médicale continue des médecins généralistes)",
+  "specialty": "Obesity Medicine",
+  "city": "Montpellier",
+  "country": "France",
+  "countryCode": "FR",
+  "region": "Europe",
+  "lat": 43.6109,
+  "lng": 3.8772,
+  "start": "2027-03-12",
+  "end": "2027-03-12",
+  "format": "In-person",
+  "cpdHours": 0,
+  "cpdBody": "",
+  "priceFrom": 0,
+  "attendees": 0,
+  "url": "https://www.fmcaction.org/formation.php?idf=12239/les-nouveaux-traitements-de-lobesite",
+  "blurb": "In-person CME session for general practitioners (14h - 18h) run by fmc-ActioN in Montpellier.",
+  "datesConfirmed": true,
+  "dateStatus": "confirmed",
+  "sourceUrl": "https://www.fmcaction.org/formation.php?idf=12239/les-nouveaux-traitements-de-lobesite",
+  "datesSourceUrl": "https://www.fmcaction.org/formation.php?idf=12239/les-nouveaux-traitements-de-lobesite",
+  "datesQuote": "DPC Les nouveaux traitements de l’obésité MONTPELLIER Vendredi 12 Mars 14h - 18h Date limite d'inscription : 11/03/2027",
+  "verifiedOn": "2026-12-01",
+  "lastVerified": "2026-12-01",
+  "listing": "course"
  },
  {
   "id": "fomf-hausarzt-refresher-leipzig-12-mar-2027-2027-03-12",
@@ -54232,7 +54436,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.redwhale.co.uk/learn/courses/face-to-face/gp-update-face-to-face",
   "datesQuote": "16th April 2027 9.30am Manchester",
   "verifiedOn": "2026-12-01",
-  "lastVerified": "2026-12-01"
+  "lastVerified": "2026-12-01",
+  "listing": "course"
  },
  {
   "id": "rheumatology-and-dermatology-for-primary-care-springdale-apr-2027",
@@ -56858,7 +57063,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.redwhale.co.uk/learn/courses/face-to-face/gp-update-face-to-face",
   "datesQuote": "22nd April 2027 9.30am London",
   "verifiedOn": "2026-12-01",
-  "lastVerified": "2026-12-01"
+  "lastVerified": "2026-12-01",
+  "listing": "course"
  },
  {
   "id": "rsm-digital-health-digital-health-and-the-shift-to-community-care-2027",
@@ -57810,7 +58016,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.redwhale.co.uk/learn/courses/face-to-face/gp-update-face-to-face",
   "datesQuote": "23rd April 2027 9.30am London",
   "verifiedOn": "2026-12-01",
-  "lastVerified": "2026-12-01"
+  "lastVerified": "2026-12-01",
+  "listing": "course"
  },
  {
   "id": "rfa-kurs-orthopadische-rheumatologie-fur-rheumatolog-innen-hannover-apr-2027",
@@ -68658,6 +68865,35 @@ window.HOGGY_CONFERENCES = [
   "datesConfirmed": false
  },
  {
+  "id": "fmc-action-dermatoscopie-en-medecine-generale-niveau-2-perfectionneme-2027-05-21",
+  "name": "fmc-ActioN: Dermatoscopie en médecine générale – niveau 2 : perfectionnement des pratiques (Avignon, 21 May 2027)",
+  "organiser": "fmc-ActioN (formation médicale continue des médecins généralistes)",
+  "specialty": "Dermatology",
+  "city": "Avignon",
+  "country": "France",
+  "countryCode": "FR",
+  "region": "Europe",
+  "lat": 43.9486,
+  "lng": 4.8083,
+  "start": "2027-05-21",
+  "end": "2027-05-21",
+  "format": "In-person",
+  "cpdHours": 0,
+  "cpdBody": "",
+  "priceFrom": 0,
+  "attendees": 0,
+  "url": "https://www.fmcaction.org/formation.php?idf=12236/dermatoscopie-en-medecine-generale-niveau-2-perfectionnement-des-pratiques",
+  "blurb": "In-person CME session for general practitioners (9h - 17h30) run by fmc-ActioN in Avignon.",
+  "datesConfirmed": true,
+  "dateStatus": "confirmed",
+  "sourceUrl": "https://www.fmcaction.org/formation.php?idf=12236/dermatoscopie-en-medecine-generale-niveau-2-perfectionnement-des-pratiques",
+  "datesSourceUrl": "https://www.fmcaction.org/formation.php?idf=12236/dermatoscopie-en-medecine-generale-niveau-2-perfectionnement-des-pratiques",
+  "datesQuote": "DPC Dermatoscopie en médecine générale – niveau 2 : perfectionnement des pratiques AVIGNON Vendredi 21 Mai 9h - 17h30 Date limite d'inscription : 20/05/2027",
+  "verifiedOn": "2026-12-01",
+  "lastVerified": "2026-12-01",
+  "listing": "course"
+ },
+ {
   "id": "mer-geriatric-medicine-for-primary-care-card-las-vegas-2027-05-21",
   "name": "Geriatric Medicine for Primary Care: Cardio/Geri/Rheum (Las Vegas, May 2027)",
   "organiser": "Medical Education Resources (MER)",
@@ -69163,6 +69399,35 @@ window.HOGGY_CONFERENCES = [
   "verifiedOn": "2026-11-18"
  },
  {
+  "id": "fmc-action-echographie-cardiaque-ciblee-en-medecine-generale-avignon-2027-05-22",
+  "name": "fmc-ActioN: Échographie cardiaque ciblée en médecine générale (Avignon, 22 May 2027)",
+  "organiser": "fmc-ActioN (formation médicale continue des médecins généralistes)",
+  "specialty": "General Practice",
+  "city": "Avignon",
+  "country": "France",
+  "countryCode": "FR",
+  "region": "Europe",
+  "lat": 43.9486,
+  "lng": 4.8083,
+  "start": "2027-05-22",
+  "end": "2027-05-22",
+  "format": "In-person",
+  "cpdHours": 0,
+  "cpdBody": "",
+  "priceFrom": 0,
+  "attendees": 0,
+  "url": "https://www.fmcaction.org/formation.php?idf=12238/echographie-cardiaque-ciblee-en-medecine-generale-depistage-de-lhvg-chez-le-patient-hypertendu-et-recherche-dun-epanchement-pericardique",
+  "blurb": "In-person CME session for general practitioners (9h - 17h30) run by fmc-ActioN in Avignon.",
+  "datesConfirmed": true,
+  "dateStatus": "confirmed",
+  "sourceUrl": "https://www.fmcaction.org/formation.php?idf=12238/echographie-cardiaque-ciblee-en-medecine-generale-depistage-de-lhvg-chez-le-patient-hypertendu-et-recherche-dun-epanchement-pericardique",
+  "datesSourceUrl": "https://www.fmcaction.org/formation.php?idf=12238/echographie-cardiaque-ciblee-en-medecine-generale-depistage-de-lhvg-chez-le-patient-hypertendu-et-recherche-dun-epanchement-pericardique",
+  "datesQuote": "DPC Échographie cardiaque ciblée en médecine générale : dépistage de l’HVG chez le patient hypertendu et recherche d’un épanchement péricardique AVIGNON Samedi 22 Mai 9h - 17h30 Date limite d'inscript",
+  "verifiedOn": "2026-12-01",
+  "lastVerified": "2026-12-01",
+  "listing": "course"
+ },
+ {
   "id": "racgp-practice-owners-conference-2027",
   "name": "RACGP Practice Owners Conference 2027",
   "organiser": "The Royal Australian College of General Practitioners",
@@ -69218,6 +69483,34 @@ window.HOGGY_CONFERENCES = [
   "verifiedOn": "2026-11-25",
   "lastVerified": "2026-11-25",
   "provenance": "organiser-page"
+ },
+ {
+  "id": "36-arztetage-grado-2027-2027-05-23",
+  "name": "36. Ärztetage Grado 2027",
+  "organiser": "Österreichische Akademie der Ärzte",
+  "specialty": "General Practice",
+  "city": "Grado",
+  "country": "Italy",
+  "countryCode": "IT",
+  "region": "Europe",
+  "lat": 45.6833,
+  "lng": 13.4,
+  "start": "2027-05-23",
+  "end": "2027-05-29",
+  "format": "In-person",
+  "cpdHours": 0,
+  "cpdBody": "",
+  "priceFrom": 0,
+  "attendees": 0,
+  "url": "https://www.arztakademie.at/grado",
+  "blurb": "Week-long CME meeting of the Austrian Academy of Physicians for Austrian doctors, held in the Italian seaside town of Grado.",
+  "datesConfirmed": true,
+  "dateStatus": "confirmed",
+  "sourceUrl": "https://www.arztakademie.at/grado",
+  "datesSourceUrl": "https://www.arztakademie.at/grado",
+  "datesQuote": "Die 36. Ärztetage Grado finden von 23. bis 29. Mai 2027 statt.",
+  "verifiedOn": "2026-12-01",
+  "lastVerified": "2026-12-01"
  },
  {
   "id": "mer-internal-medicine-for-primary-care-cardi-ka-anapali-2027-05-23",
@@ -92743,7 +93036,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.fomf.ch/content/hausarzt-fortbildungstage-basel-090927",
   "datesQuote": "Hausarzt Fortbildungstage 09. September 2027 - 10. September 2027 Basel Hybrid (Livestream & vor Ort)",
   "verifiedOn": "2026-12-01",
-  "lastVerified": "2026-12-01"
+  "lastVerified": "2026-12-01",
+  "listing": "course"
  },
  {
   "id": "mer-internal-medicine-for-primary-care-cardi-lake-buena-vista-2027-09-09",
@@ -95487,7 +95781,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.fomf.ch/content/hausarzt-fortbildungstage-bern-160927",
   "datesQuote": "Hausarzt Fortbildungstage 16. September 2027 - 17. September 2027 Bern Hybrid (Livestream & vor Ort)",
   "verifiedOn": "2026-12-01",
-  "lastVerified": "2026-12-01"
+  "lastVerified": "2026-12-01",
+  "listing": "course"
  },
  {
   "id": "fomf-medecin-generaliste-journees-de-formation-continue-montreux-16-s-2027-09-16",
@@ -95515,7 +95810,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.fomf.ch/content/medecin-generaliste-fortbildungstage-montreux-160927",
   "datesQuote": "Médecin généraliste Journées de formation continue 16 septembre 2027 - 17 septembre 2027 Montreux hybride (diffusion en direct et sur place )",
   "verifiedOn": "2026-12-01",
-  "lastVerified": "2026-12-01"
+  "lastVerified": "2026-12-01",
+  "listing": "course"
  },
  {
   "id": "heartland-conference-on-ai-modeling-and-simulation-in-cardiovascular-medicine-20",
@@ -98177,7 +98473,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.fomf.ch/content/hausarzt-fortbildungstage-luzern-230927",
   "datesQuote": "Hausarzt Fortbildungstage 23. September 2027 - 24. September 2027 Luzern Hybrid (Livestream & vor Ort)",
   "verifiedOn": "2026-12-01",
-  "lastVerified": "2026-12-01"
+  "lastVerified": "2026-12-01",
+  "listing": "course"
  },
  {
   "id": "mayo-27th-annual-nutrition-and-wellness-in-health-and-disease-2027",
@@ -105142,7 +105439,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.redwhale.co.uk/learn/courses/face-to-face/gp-update-face-to-face",
   "datesQuote": "14th October 2027 9.30am Manchester",
   "verifiedOn": "2026-12-01",
-  "lastVerified": "2026-12-01"
+  "lastVerified": "2026-12-01",
+  "listing": "course"
  },
  {
   "dateStatus": "estimated",
@@ -105835,7 +106133,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.redwhale.co.uk/learn/courses/face-to-face/gp-update-face-to-face",
   "datesQuote": "15th October 2027 9.30am London",
   "verifiedOn": "2026-12-01",
-  "lastVerified": "2026-12-01"
+  "lastVerified": "2026-12-01",
+  "listing": "course"
  },
  {
   "dateStatus": "estimated",
@@ -113679,7 +113978,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.redwhale.co.uk/learn/courses/face-to-face/gp-update-face-to-face",
   "datesQuote": "11th November 2027 9.30am London",
   "verifiedOn": "2026-12-01",
-  "lastVerified": "2026-12-01"
+  "lastVerified": "2026-12-01",
+  "listing": "course"
  },
  {
   "dateStatus": "confirmed",
@@ -114324,7 +114624,8 @@ window.HOGGY_CONFERENCES = [
   "datesSourceUrl": "https://www.redwhale.co.uk/learn/courses/face-to-face/gp-update-face-to-face",
   "datesQuote": "12th November 2027 9.30am London",
   "verifiedOn": "2026-12-01",
-  "lastVerified": "2026-12-01"
+  "lastVerified": "2026-12-01",
+  "listing": "course"
  },
  {
   "dateStatus": "estimated",
