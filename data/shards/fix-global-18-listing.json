@@ -1,5 +1,89 @@
 [
  {
+  "id": "ak-bremen-12-std-aktualisierungskurs-im-strahlenschutz-zum-erhalt-der-2027-03-13",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-18 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "ak-bremen-8-stundiger-aktualisierungskurs-im-strahlenschutz-zum-erhal-2027-03-13",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-18 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "ak-bremen-emdr-fortbildung-teil-1-bremen-oct-2027-2027-10-07",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-18 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "ak-bremen-emdr-fortbildung-teil-2-bremen-feb-2027-2027-02-04",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-18 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "ak-bremen-fit-durch-die-weiterbildung-allgemeinmedizin-kopfschmerzen-2027-01-27",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-18 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "ak-bremen-hygiene-refresher-2027-fur-hygienebeauftragte-arzt-innen-un-2027-04-21",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-18 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "ak-bremen-hygiene-refresher-2027-fur-hygienebeauftragte-arzt-innen-un-2027-06-30",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-18 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "ak-bremen-hygiene-refresher-2027-fur-hygienebeauftragte-arzt-innen-un-2027-10-13",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-18 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "ak-bremen-hygiene-refresher-2027-fur-hygienebeauftragte-arzt-innen-un-2027-09-01",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-18 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "ak-bremen-psychodynamisch-imaginative-traumatherapie-pitt-bremen-jun-2027-06-17",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-18 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "ak-bremen-curriculum-psychosomatische-grundversorgung-50-std-patiente-2027-09-03",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-18 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "ak-bremen-qualifikation-transfusionsverantwortliche-r-transfusionsbea-2027-02-26",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-18 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
   "id": "aksh-grundkurs-abs-beauftragter-arzt-antibiotic-stewardship-bad-segeb-2027-03-12",
   "set": {
    "listing": "course"
@@ -253,6 +337,13 @@
  },
  {
   "id": "dgav-komplexe-hernien-26-opw-083-wei-enfels-dec-2026-2026-12-10",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-18 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "ae-masterkurs-die-komplexe-hufte-von-gelenkerhalt-zu-gelenkersatz-gre-2027-06-18",
   "set": {
    "listing": "course"
   },
