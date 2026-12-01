@@ -275,9 +275,27 @@ function courseBody(cc, id, all) {
   if (!cc.packed.has(id)) { if (cc.packed.size > 400) cc.packed.clear(); cc.packed.set(id, cc.pack({ course: id, sessions: cc.byCourse.get(id) || [] })); }
   return cc.packed.get(id);
 }
+/* improve item 3: ?view=slim is the list the app loads first (stats.js slimConference: what cards, filters and search
+   read), packed and compressed once per list version, ETag + no-cache so a change is seen at once and an unchanged list
+   costs a 304. ?ids=a,b,c gives the full rows for one conference page or a doctor's trips (at most 60). */
+const HSTATS = require('./stats.js');
+function confView(req, res, cc, view, ids) {
+  const fb = cc.fallback ? { 'X-Hoggy-Fallback': 'bundled' } : {};
+  if (ids != null) {
+    const want = new Set(String(ids).split(',').map(x => x.trim()).filter(x => /^[a-z0-9-]{1,80}$/.test(x)).slice(0, 60));
+    const by = cc.byId || (cc.byId = new Map(cc.list.map(c => [c.id, c])));
+    return json(res, 200, { conferences: [...want].map(id => by.get(id)).filter(Boolean) }, fb);
+  }
+  if (!cc.slim) cc.slim = packBody(JSON.stringify({ updated: cc.updated, ...(cc.fallback ? { fallback: 'bundled' } : {}), conferences: cc.list.map(HSTATS.slimConference) }), 'application/json; charset=utf-8');
+  return sendPacked(req, res, cc.slim, 'no-cache', fb);
+}
 /* The conference list bundled with the deploy (data/conferences.js): served when the database cannot answer, so the app's
    public pages keep working. Organiser listings approved at the admin desk live only in the database and are missing then. */
-function bundledConfs(res) { return json(res, 200, { updated: 0, fallback: 'bundled', conferences: PAGES.bundledConfs() }, { 'X-Hoggy-Fallback': 'bundled' }); }
+let BUNDLED_CC = null;
+function bundledConfs(res, req, url) {
+  const v = url && url.searchParams.get('view'), ids = url && url.searchParams.get('ids');
+  if (req && (v === 'slim' || ids != null)) return confView(req, res, BUNDLED_CC || (BUNDLED_CC = { list: PAGES.bundledConfs(), updated: 0, fallback: true }), v, ids);
+  return json(res, 200, { updated: 0, fallback: 'bundled', conferences: PAGES.bundledConfs() }, { 'X-Hoggy-Fallback': 'bundled' }); }
 /* country code -> { name, region }, from the bundled list (one spelling per country) */
 let COUNTRIES = null;
 const countries = () => COUNTRIES || (COUNTRIES = LST.countryMap(PAGES.bundledConfs()));
@@ -429,7 +447,9 @@ async function api(req, res, url) {
   if (p === '/api/logout' && m === 'POST') { const sid = cookies(req).hoggy_sid; if (sid) await db.run('DELETE FROM sessions WHERE sid=?', sha(sid)); res.setHeader('Set-Cookie', 'hoggy_sid=; HttpOnly; SameSite=Lax; Path=/; Max-Age=0'); return json(res, 200, { ok: true }); }
 
   if (p === '/api/conferences' && m === 'GET') {
-    let cc; try { cc = await getConfs(); } catch (e) { console.error('conference list from the database failed, serving the bundled list:', e.message); return bundledConfs(res); }
+    const view = url.searchParams.get('view'), ids = url.searchParams.get('ids');
+    let cc; try { cc = await getConfs(); } catch (e) { console.error('conference list from the database failed, serving the bundled list:', e.message); return bundledConfs(res, req, url); }
+    if (ids != null || view === 'slim') return confView(req, res, cc, view, ids);
     if (req.headers['if-none-match'] === cc.etag) { res.writeHead(304, { ETag: cc.etag }); return res.end(); }
     return json(res, 200, { updated: cc.updated, conferences: cc.list }, { ETag: cc.etag });
   }
@@ -864,6 +884,56 @@ const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; cha
 const ICONS = new Set(['icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png', 'icons/og.png']);
 const PUBLIC = new Set(['index.html', 'app.js', 'parse.js', 'pack.js', 'stats.js', 'courses.js', 'data/courses/catalogue.json', 'data/courses/sessions.json', 'styles.css', 'lib/series.js', 'lib/coverage.js', 'lib/specialties.js', 'lib/listings.js', 'lib/search.js', 'lib/art.js', 'lib/experiences.js', 'lib/trip.js', 'data/experiences/experiences.json', 'motion.js', 'fonts/plex-sans-condensed-700.woff2', 'data/conferences.js', 'data/holidays.js', 'data/cpd-nz.js', 'admin.html', 'admin.js']);
 const DEMO_BODY = '<body data-demo="1">'; /* the app shows the "Preview" line under You, not over the page */
+/* ---------- first load (improve item 3): content hashes, ETags, compression ----------
+   Every public file gets a content hash. index.html is rewritten to ask for /app.js?v=<hash> and so on; a request whose
+   v= matches the file's hash is cached for a year (immutable), because a new deploy changes the hash and so the URL.
+   Anything else (index.html itself, an old or missing v=) is no-cache with an ETag: the browser asks again and gets a
+   304 when nothing changed, so a deploy is never hidden behind a stale copy. Text is sent brotli or gzip, compressed
+   once per process. */
+const ENC_TEXT = /^(text\/|application\/(json|javascript|manifest|xml))|svg/;
+function packBody(body, type) {
+  const buf = Buffer.isBuffer(body) ? body : Buffer.from(body), hash = sha(buf).slice(0, 16);
+  return { body: buf, hash, etag: '"' + hash + '"', type, text: ENC_TEXT.test(type), br: null, gz: null };
+}
+const pickEnc = req => { const ae = String(req.headers['accept-encoding'] || ''); return /\bbr\b/.test(ae) ? 'br' : /\bgzip\b/.test(ae) ? 'gzip' : ''; };
+function encoded(pk, enc) {
+  if (!pk.text || !enc || pk.body.length < 1024) return null;
+  /* a large body (the conference list): quality 6 at once, quality 11 worked out off the main thread and used once ready */
+  const q = n => ({ params: { [zlib.constants.BROTLI_PARAM_QUALITY]: n, [zlib.constants.BROTLI_PARAM_SIZE_HINT]: pk.body.length } });
+  if (enc === 'br' && !pk.br && pk.body.length > 256e3) { pk.br = zlib.brotliCompressSync(pk.body, q(6)); zlib.brotliCompress(pk.body, q(11), (e, z) => { if (!e && z.length < pk.br.length) pk.br = z; }); }
+  if (enc === 'br') return pk.br || (pk.br = zlib.brotliCompressSync(pk.body, q(11)));
+  return pk.gz || (pk.gz = zlib.gzipSync(pk.body, { level: 9 }));
+}
+/* send a packed body: 304 when the ETag matches, else the body in the smallest encoding the client takes */
+function sendPacked(req, res, pk, cache, extra = {}) {
+  const h = { 'Cache-Control': cache, ETag: pk.etag, Vary: 'Accept-Encoding', ...extra };
+  if (String(req.headers['if-none-match'] || '').split(/\s*,\s*/).includes(pk.etag)) { res.writeHead(304, h); return res.end(); }
+  const enc = pickEnc(req), z = encoded(pk, enc), out = z || pk.body;
+  res.writeHead(200, { ...h, 'Content-Type': pk.type, 'Content-Length': out.length, ...(z ? { 'Content-Encoding': enc } : {}) });
+  res.end(req.method === 'HEAD' ? undefined : out);
+}
+const ASSETS = new Map();
+function asset(rel) {
+  if (!ASSETS.has(rel)) { const f = path.join(__dirname, rel); ASSETS.set(rel, fs.existsSync(f) ? packBody(rel === 'data/courses/catalogue.json' || rel === 'data/courses/sessions.json' ? publicCourseFile(rel) : fs.readFileSync(f), MIME[path.extname(f)] || 'application/octet-stream') : null); }
+  return ASSETS.get(rel);
+}
+/* index.html as served (once per process): its scripts joined, in order, into one /bundle.js?v=<hash> (one request
+   instead of 17: on HTTP/1.1 the browser fetched them one after another), the stylesheet at its hashed URL. The files
+   themselves stay as they are; each still works on its own (tests, server pages, admin). */
+let INDEX_SRC = null;
+function indexSource() {
+  if (INDEX_SRC) return INDEX_SRC;
+  let t = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');
+  const tags = [...t.matchAll(/<script src="\/?([a-z0-9/._-]+\.js)"><\/script>\n?/g)].filter(m => PUBLIC.has(m[1]) && fs.existsSync(path.join(__dirname, m[1])));
+  if (tags.length) {
+    const b = packBody(tags.map(m => fs.readFileSync(path.join(__dirname, m[1]), 'utf8')).join('\n;\n'), MIME['.js']); ASSETS.set('bundle.js', b);
+    tags.forEach(m => { t = t.replace(m[0], ''); });
+    t = t.replace('</head>', `<script src="/bundle.js?v=${b.hash}" defer></script>\n</head>`);
+  }
+  return (INDEX_SRC = t.replace(/(href)="\/?([a-z0-9/._-]+\.css)"/g, (m, attr, rel) => { const a = PUBLIC.has(rel) && asset(rel); return a ? `${attr}="/${rel}?v=${a.hash}"` : m; }));
+}
+const assetCache = (rel, v, a) => v && v === a.hash ? 'public, max-age=31536000, immutable' : rel.startsWith('fonts/') ? 'public, max-age=31536000, immutable' : ICONS.has(rel) ? 'public, max-age=86400' : 'no-cache';
+
 /* the bundled course files (the app's fallback on a static host): served without the curator notes, built once */
 const COURSE_FILES = new Map();
 function publicCourseFile(rel) {
@@ -874,10 +944,14 @@ function serveStatic(req, res, url) {
   let rel; try { rel = decodeURIComponent(url.pathname).replace(/^\/+/, '') || 'index.html'; } catch (e) { return html(req, res, 400, PAGES.notFound(req)); }
   if (rel === 'favicon.ico') rel = 'icons/icon-192.png';
   /* anything else is the friendly 404 page (the API answers JSON 404s itself) */
-  if (!PUBLIC.has(rel) && !ICONS.has(rel)) return html(req, res, 404, PAGES.notFound(req));
-  const f = path.join(__dirname, rel);
-  if (rel === 'data/courses/catalogue.json' || rel === 'data/courses/sessions.json') return send(req, res, MIME['.json'], publicCourseFile(rel));
-  fs.readFile(f, (e, d) => { if (e) return html(req, res, 404, PAGES.notFound(req)); if (rel === 'index.html') { let t = String(d).replace(/%ORIGIN%/g, PAGES.originOf(req)); if (DEMO) t = t.replace('<body>', DEMO_BODY); d = Buffer.from(t); } res.writeHead(200, { 'Content-Type': MIME[path.extname(f)] || 'application/octet-stream', 'Cache-Control': rel.startsWith('fonts/') ? 'public, max-age=31536000, immutable' : ICONS.has(rel) ? 'public, max-age=86400' : 'no-cache' }); res.end(req.method === 'HEAD' ? undefined : d); });
+  if (rel === 'bundle.js') indexSource(); /* built with index.html */
+  if (!PUBLIC.has(rel) && !ICONS.has(rel) && !(rel === 'bundle.js' && ASSETS.get(rel))) return html(req, res, 404, PAGES.notFound(req));
+  if (rel === 'index.html') {
+    let t = indexSource().replace(/%ORIGIN%/g, PAGES.originOf(req)); if (DEMO) t = t.replace('<body>', DEMO_BODY);
+    return sendPacked(req, res, packBody(t, MIME['.html']), 'no-cache');
+  }
+  const a = asset(rel); if (!a) return html(req, res, 404, PAGES.notFound(req));
+  return sendPacked(req, res, a, assetCache(rel, url.searchParams.get('v'), a));
 }
 
 function html(req, res, code, body, extra = {}) { res.writeHead(code, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-cache', ...extra }); res.end(req.method === 'HEAD' ? undefined : body); }
@@ -919,7 +993,7 @@ async function handler(req, res) {
     if (dynamic && p !== '/api/courses') {
       try { await whenReady(); } catch (e) {
         console.error('startup failed', e.message);
-        if (p === '/api/conferences' && req.method === 'GET') return bundledConfs(res); /* the public list still works */
+        if (p === '/api/conferences' && req.method === 'GET') return bundledConfs(res, req, url); /* the public list still works */
         return err(res, 503, 'database unavailable, try again shortly');
       }
       if (now() - lastHk > 600e3) housekeep();

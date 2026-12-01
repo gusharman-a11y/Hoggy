@@ -2,6 +2,11 @@
 (function () {
 'use strict';
 const CONFS = (window.HOGGY_CONFERENCES || []).slice();
+/* improve item 3: the page draws before the conference list arrives (skeleton shelves); the list is the slim one
+   (stats.js slimConference) and a conference page fetches its full row. ready: the list is in; full: rows are complete. */
+const DATA = { ready: CONFS.length > 0, full: CONFS.length > 0 };
+/* asked for before anything is drawn, so it downloads while the first screen renders (loadConferences waits for it) */
+const LIST = DATA.ready ? null : fetch('/api/conferences?view=slim', { headers: { 'X-Requested-With': 'hoggy' }, credentials: 'same-origin' }).catch(() => null);
 const $ = (s, r = document) => r.querySelector(s);
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
@@ -92,7 +97,7 @@ const COURSES = { cat: null, summary: {}, sessions: [], have: new Set(), full: f
 const CEV = new Map();
 const byId = id => CONFS.find(c => c.id === id) || CEV.get(id);
 /* a trip stays while its conference is known, or when it is a course trip carrying its own copy of the session */
-const keepTrip = t => { if (t && t.event && t.event.kind === 'course' && t.confId === t.event.id && !CEV.has(t.confId)) CEV.set(t.confId, t.event); return !!byId(t.confId); };
+const keepTrip = t => { if (t && t.event && t.event.kind === 'course' && t.confId === t.event.id && !CEV.has(t.confId)) CEV.set(t.confId, t.event); return !CONFS.length || !!byId(t.confId); }; /* no list at all: keep everything */
 const ofTrip = t => byId(t.confId);
 const stars = r => '★'.repeat(Math.round(r)) + '☆'.repeat(5 - Math.round(r));
 const csv = rows => rows.map(r => r.map(v => { v = String(v ?? ''); if (/^[=+\-@\t\r]/.test(v)) v = "'" + v; return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }).join(',')).join('\r\n');
@@ -264,7 +269,7 @@ function bgRender() {
   const y = window.scrollY; render(); if (window.scrollY !== y) window.scrollTo(0, y);
 }
 const MOTION = window.HoggyMotion || null;
-function render() { applyTheme(); renderNav(); const r = route(); document.body.dataset.route = r; { const k = hashParts().parts.join('/'); if (FS.route !== k) { FS.open = false; FS.route = k; } } document.body.classList.toggle('filters-open', FS.open); $('#main').innerHTML = netBanner() + VIEWS[r]() + appFooter(); (AFTER[r] || (() => { }))(); document.title = r === 'home' ? 'Hoggy · Medical conferences and courses' : `${r === 'settings' ? 'Settings' : ROUTES[r][0]} · Hoggy`; const h1 = $('#main h1'), st = $('#sideTitle'); if (st) st.textContent = r === 'home' || !h1 ? '' : h1.textContent; onScroll(); if (MOTION) MOTION.scan($('#main')); }
+function render() { applyTheme(); renderNav(); const r = route(); document.body.dataset.route = r; { const k = hashParts().parts.join('/'); if (FS.route !== k) { FS.open = false; FS.route = k; } } document.body.classList.toggle('filters-open', FS.open); $('#main').innerHTML = netBanner() + (!DATA.ready && S.trips.length && !['settings', 'list-event', 'discover', 'courses'].includes(r) ? `<div class="page-head"><div><h1>${r === 'home' ? 'Welcome back' : esc(ROUTES[r][0])}</h1></div></div><div class="grid" aria-busy="true">${skelCards(4)}</div>` : VIEWS[r]()) + appFooter(); (AFTER[r] || (() => { }))(); document.title = r === 'home' ? 'Hoggy · Medical conferences and courses' : `${r === 'settings' ? 'Settings' : ROUTES[r][0]} · Hoggy`; const h1 = $('#main h1'), st = $('#sideTitle'); if (st) st.textContent = r === 'home' || !h1 ? '' : h1.textContent; onScroll(); if (MOTION) MOTION.scan($('#main')); }
 /* phones: the large title scrolls away and its name settles, small and centred, in the translucent bar (Apple) */
 function onScroll() { const h = $('#main h1'), y = h ? h.getBoundingClientRect().bottom : 0; document.body.classList.toggle('scrolled', window.scrollY > 4 && y < 44); }
 { let raf = 0; window.addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; onScroll(); }); }, { passive: true }); }
@@ -299,6 +304,9 @@ const dialSvg = (pct, cls = '') => `<svg class="dial ${cls}" viewBox="0 0 120 12
 const count = (n, text) => `<span data-count="${Number(n) || 0}">${text == null ? Number(n).toLocaleString('en-AU') : text}</span>`;
 /* a swipeable shelf of cards with a ruled heading; nothing at all when it would be empty */
 const shelf = (title, items, more = '', id = '', cls = '') => items ? `<section class="shelf-sec${cls ? ' ' + cls : ''}"${id ? ` aria-labelledby="${id}"` : ''}><div class="section"><h2${id ? ` id="${id}"` : ''}>${title}</h2>${more}</div><div class="grid ex shelf">${items}</div></section>` : '';
+/* placeholders while the list loads (improve item 3): the same boxes as the cards, so nothing jumps when it arrives */
+const skelCards = n => '<div class="card skel" aria-hidden="true"><div class="art"></div><div class="card-body"><i></i><i></i></div></div>'.repeat(n);
+const skelShelf = (title, id) => `<section class="shelf-sec" aria-labelledby="${id}" aria-busy="true"><div class="section"><h2 id="${id}">${title}</h2></div><div class="grid ex shelf">${skelCards(6)}</div></section>`;
 
 /* ---------- cards ---------- */
 const holPill = c => { if (typeof holHits !== 'function') return ''; const h = holHits(c, 'ANZ'); return h.length ? `<span class="tag" title="${esc(h.map(r => r.name).join(', '))}">School hols: ${esc(h.map(r => r.code).join(' '))}</span>` : ''; };
@@ -471,7 +479,10 @@ function tripShelf(spec, interest) {
 function fillTripShelf() { const h = $('#tripShelf'); if (!h) return; const spec = h.dataset.spec || ''; const html = tripShelf(spec, 'food'); if (html) { h.outerHTML = html; if (MOTION) MOTION.scan($('#main')); } }
 
 /* ---------- views ---------- */
-const upcoming = () => CONFS.filter(c => new Date(c.end + 'T23:59:59') >= new Date()).sort((a, b) => a.start.localeCompare(b.start));
+/* upcoming conferences, soonest first: worked out once per list and day (Home and Discover ask many times per render).
+   A copy each time, as before, so callers may sort or filter it. */
+const UPC = { key: '', list: [] };
+const upcoming = () => { const d = today(), k = d + '|' + CONFS.length + '|' + (CONFS[0] && CONFS[0].id); if (UPC.key !== k) { UPC.key = k; UPC.list = CONFS.filter(c => c.end >= d).sort((a, b) => a.start.localeCompare(b.start)); } return UPC.list.slice(); };
 const matchScore = c => (c.specialty === S.profile.specialty ? 50 : 0) + (c.country === S.profile.country ? 25 : 0) + (c.region === 'Asia-Pacific' ? 5 : 0) + c.cpdHours;
 const VIEWS = {
   home() {
@@ -530,15 +541,15 @@ const VIEWS = {
     const live = st && st.conferences ? `<section class="live" aria-labelledby="liveH"><div class="live-head"><h2 id="liveH">By the numbers</h2></div>
       <dl class="live-grid"><div><dt>Upcoming conferences</dt><dd>${count(st.conferences)}</dd></div><div><dt>Countries</dt><dd>${count(st.countries)}</dd></div><div><dt>Specialties</dt><dd>${count(st.specialties)}</dd></div>${ct && ct.sessions ? `<div><dt>Course sessions</dt><dd>${count(ct.sessions)}<span class="live-sub">${n(ct.types)} course types · ${n(ct.countries)} countries</span></dd></div>` : ''}
       <div class="live-dates"><dt>Conference dates</dt><dd class="split-bar" aria-hidden="true"><i class="ok" style="flex:${st.confirmed}"></i><i class="mid" style="flex:${st.unchecked}"></i><i class="est" style="flex:${st.estimated}"></i></dd><dd class="split"><span class="ok"><b>${n(st.confirmed)}</b> confirmed</span><span class="mid"><b>${n(st.unchecked)}</b> re-checking</span><span class="est"><b>${n(st.estimated)}</b> estimates</span></dd></div></dl></section>` : '';
-    const ex = shelf(examples.every(c => dateEv(c) === 'confirmed') ? 'Coming up, dates confirmed' : 'Coming up', examples.slice(0, 10).map(c => card(c, null, 'tall')).join(''), '<a href="#/discover">Show all</a>', 'exH');
+    const ex = !DATA.ready ? skelShelf('Coming up', 'exH') : shelf(examples.every(c => dateEv(c) === 'confirmed') ? 'Coming up, dates confirmed' : 'Coming up', examples.slice(0, 10).map(c => card(c, null, 'tall')).join(''), '<a href="#/discover">Show all</a>', 'exH');
     const top = topSection(); /* nothing at all until a series has 3 reviews */
     return active ? dash + top + live : hero + ex + tripsH('') + holShelf + top + how + live;
   },
   discover() {
-    { const hq = hashParts().q, d = hq.get('do'), sp = hq.get('spec'), ho = hq.get('hol'); if (d != null) UI.do = HT && HT.INTERESTS.some(i => i.key === d) ? d : ''; if (sp) UI.spec = CONFS.some(c => c.specialty === sp) ? sp : 'All'; if (ho) UI.hol = HOL.length ? ho : ''; }
+    { const hq = hashParts().q, d = hq.get('do'), sp = hq.get('spec'), ho = hq.get('hol'); if (d != null) UI.do = HT && HT.INTERESTS.some(i => i.key === d) ? d : ''; if (sp) UI.spec = !DATA.ready || CONFS.some(c => c.specialty === sp) ? sp : 'All'; if (ho) UI.hol = HOL.length ? ho : ''; }
     const ctry = [...new Set(CONFS.map(c => c.country))].sort();
     const HS = window.HoggyStats, ds = HS && HS.discoverSummary ? HS.discoverSummary(CONFS, today()) : null, n = v => Number(v).toLocaleString('en-AU');
-    const sub = ds && ds.conferences ? `${n(ds.conferences)} conferences · ${n(ds.countries)} countries` : `${n(upcoming().length)} conferences`;
+    const sub = !DATA.ready ? '&nbsp;' : ds && ds.conferences ? `${n(ds.conferences)} conferences · ${n(ds.countries)} countries` : `${n(upcoming().length)} conferences`;
     return `<div class="page-head"><div><h1>Discover</h1><p class="note">${sub}</p></div><a class="btn sm ghost" href="#/list-event">List your event</a></div>${segToggle('discover')}
     <div class="filters"><div class="spill" role="search">${icon('search')}<div class="spill-t"><label class="search"><span class="sr-only">Search conferences and courses</span><input id="q" type="search" placeholder="Where to?" autocomplete="off"></label><button type="button" class="spill-sub" id="spillSub" data-act="searchsheet" aria-haspopup="dialog">${esc(subLine())}</button></div>
       <button type="button" class="spill-f" data-act="filters" aria-expanded="${FS.open}" aria-controls="fsheet" aria-label="Filters">${icon('sliders')}<span class="badge" id="fN" hidden></span></button></div>
@@ -993,6 +1004,8 @@ function searchSheet() {
   syncFilters(); results();
 }
 function results() {
+  if (!DATA.ready) { drawTopList(); const R = $('#results'); if (R) { R.setAttribute('aria-busy', 'true'); R.innerHTML = skelCards(8); $('#count').textContent = 'Loading…'; } return; }
+  if ($('#results')) $('#results').removeAttribute('aria-busy');
   let L = upcoming();
   const q = UI.q.trim();
   if (UI.spec !== 'All') L = L.filter(c => c.specialty === UI.spec);
@@ -1037,7 +1050,7 @@ function results() {
   $('#results').innerHTML = mixed.join('') + (L.length > UI.limit ? `<div class="more-row"><button class="btn" data-act="more">Show ${L.length - UI.limit} more</button></div>` : '') || (cm.length ? '' : `<div class="empty wide"><h2>No conferences match</h2><p style="margin-top:16px"><button class="btn primary" data-act="clearfilters">Clear filters</button></p></div>`);
 }
 const AFTER = {
-  home() { if ($('#tripShelf')) loadExp().then(ok => { if (ok && route() === 'home') fillTripShelf(); }); },
+  home() { if ($('#tripShelf') && DATA.ready) loadExp().then(ok => { if (ok && route() === 'home') fillTripShelf(); }); },
   courses() {
     const hp = hashParts().parts; if (hp[1]) needSessions([hp[1]]);
     if (!$('#sessList')) { /* the list page */
@@ -1318,6 +1331,7 @@ const dtBook = (c, action, extra = '') => `<aside class="dt-book" aria-label="Pl
 function detail(id, fetchReviews = true) {
   const c = byId(id); if (!c) return;
   if (c.kind === 'course') return sessionSheet(c.sessionId, c);
+  if (!DATA.full && !FULL.has(id)) { hydrate([id]).then(() => detail(id, fetchReviews)); return; } /* the full row first (dates quote, source, blurb) */
   const on = S.saved.includes(id), trip = S.trips.find(t => t.confId === id), L = links(c), R = reviewsFor(c), sc = scoreOf(c), ev = dateEv(c), hol = holHits(c, 'ANZ');
   const src = ev === 'confirmed' && safeUrl(c.datesSourceUrl) !== '#' ? ` · <a class="u" target="_blank" rel="noopener noreferrer" href="${esc(safeUrl(c.datesSourceUrl))}">${esc(hostOf(c.datesSourceUrl))} ↗</a>` : '';
   const honest = `<div class="honest card-meta quality" aria-label="Quality signals">${{ confirmed: '<span class="pill g">Confirmed</span>', unchecked: '<span class="pill">Re-checking</span>', estimated: '<span class="pill w">Estimate</span>' }[ev]}<span>${ev === 'confirmed' ? 'Checked ' + esc(fmtD(c.verifiedOn)) + src : ev === 'estimated' ? 'Check organiser' : 'Source not yet re-checked'}</span>${c.cpdBody && c.cpdVerified ? `<span class="pill g">Accreditation: ${esc(c.cpdBody)}</span>` : '<span class="pill w">Accreditation: check organiser</span>'}${orgPill(c)}${destTags(c)}${sc && sc.avg != null ? `<button type="button" class="tag" data-act="toreviews"><span class="stars" aria-hidden="true">★</span> ${sc.avg.toFixed(1)} · ${plural(sc.n, 'review')}</button>` : ''}</div>`;
@@ -1708,10 +1722,40 @@ async function pullInbox(manual) {
   }
   if (n) { save(); toast(`${n} receipt${n > 1 ? 's' : ''} arrived by email`); bgRender(); } else if (manual) toast('Inbox is empty');
 }
+/* the list, once: /api/conferences?view=slim (preloaded by index.html, ETag-cached). Offline or on a static host, the list
+   bundled with the app (data/conferences.js) is loaded instead, only then. */
+const slimDefaults = c => { if (c.cpdHours == null) c.cpdHours = 0; if (c.cpdBody == null) c.cpdBody = ''; if (c.priceFrom == null) c.priceFrom = 0; if (c.attendees == null) c.attendees = 0; return c; };
+const loadScript = src => new Promise(res => { const s = document.createElement('script'); s.src = src; s.onload = () => res(true); s.onerror = () => res(false); document.head.appendChild(s); });
+let listUsed = false;
 async function loadConferences() {
-  const r = await api('/api/conferences');
-  if (!r.error && Array.isArray(r.conferences) && r.conferences.length >= 10) { CONFS.length = 0; r.conferences.forEach(c => CONFS.push(c)); NET.confUpdated = r.updated; if (r.fallback) noteTrouble(true); }
+  /* the request made at start-up, once; a later call (Try again) asks again */
+  const first = LIST && !listUsed ? (listUsed = true, await LIST) : null;
+  const r = first && first.ok ? await first.json().catch(() => ({ error: 'offline' })) : await api('/api/conferences?view=slim');
+  if (!r.error && Array.isArray(r.conferences) && r.conferences.length >= 10) { CONFS.length = 0; r.conferences.forEach(c => CONFS.push(slimDefaults(c))); UPC.key = ''; FULL.clear(); DATA.full = false; NET.confUpdated = r.updated; if (r.fallback) noteTrouble(true); }
+  else if (!CONFS.length && (await loadScript('/data/conferences.js')) && Array.isArray(window.HOGGY_CONFERENCES)) { window.HOGGY_CONFERENCES.forEach(c => CONFS.push(c)); DATA.full = true; }
+  confsReady();
+}
+/* first time the list is in: drop saved ids that are gone, fetch the full rows of the doctor's trips and saved
+   conferences, open a waiting deep link, redraw */
+function confsReady() {
+  const first = !DATA.ready; DATA.ready = true;
+  if (first && CONFS.length) { S.trips = S.trips.filter(keepTrip); S.saved = S.saved.filter(id => CONFS.some(c => c.id === id)); }
+  hydrate(S.trips.map(t => t.confId).concat(S.saved)).then(n => { if (n && NET.started) bgRender(); });
   if (DEEP.wait) { const f = DEEP.wait; DEEP.wait = null; f(); }
+  if (first) setTimeout(startExp, 0);
+  if (first && NET.started) { if (route() === 'discover') { const a = document.activeElement, id = a && a.id, pos = a && a.selectionStart; render(); const n = id && document.getElementById(id); if (n) { n.focus({ preventScroll: true }); try { n.setSelectionRange(pos, pos); } catch (e) { } } } else bgRender(); }
+}
+/* full rows for conferences the page is about to show (a conference page, trips): one request for up to 60 ids.
+   Resolves to the number of rows filled in. A failure leaves the slim row (it is still marked, so nothing loops). */
+const FULL = new Set();
+async function hydrate(ids) {
+  if (DATA.full) return 0;
+  const want = [...new Set(ids)].filter(id => id && !FULL.has(id) && CONFS.some(c => c.id === id)).slice(0, 60); if (!want.length) return 0;
+  want.forEach(id => FULL.add(id));
+  const r = await api('/api/conferences?ids=' + want.map(encodeURIComponent).join(','));
+  if (r.error || !Array.isArray(r.conferences)) return 0;
+  let n = 0; for (const f of r.conferences) { const c = CONFS.find(x => x.id === f.id); if (c) { Object.assign(c, f); n++; } }
+  return n;
 }
 /* courses: the catalogue with per-course counts first; a course's sessions when a page needs them. A static host (no API) gets the
    bundled files whole, and the counts are worked out here. */
@@ -1748,8 +1792,8 @@ async function boot() {
   try { await boot0(); } finally { NET.booting = false; }
 }
 async function boot0() {
-  if (!COURSES.loaded) loadCourses();
   await loadConferences();
+  if (!COURSES.loaded) loadCourses(); /* after the conference list: it would share the line with it */
   const me = await api('/api/me');
   if (me.error) { NET.online = false; if (me.status >= 500) noteTrouble(true); renderAcct(); syncFiles(); bgRender(); return; }
   NET.online = true; NET.user = me.user; NET.mail = me.mail || { live: false }; noteTrouble(false); await Promise.all([loadRatings(), loadTop('')]);
@@ -2056,12 +2100,13 @@ document.addEventListener('keydown', e => {
   if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('.card, .sess')) { e.preventDefault(); const d = e.target.dataset; if (d.act === 'opencourse') location.hash = '#/courses/' + d.id; else if (d.act === 'session') sessionSheet(d.id); else detail(d.id); }
 });
 window.addEventListener('hashchange', () => { if (deepLink()) return; if (reviewHash()) { closeOverlay(true); render(); return openReviewLink(); } if (!knownRoute()) return; if (HOSP_ROUTES.some(([k]) => k === route())) { HOSP.pend = HOSP.team = HOSP.finance = null; } closeOverlay(); const go = () => { render(); $('#main').focus({ preventScroll: true }); window.scrollTo(0, 0); }; if (MOTION && FS.route !== hashParts().parts.join('/')) MOTION.swap(go); else go(); });
-if (!CONFS.length) console.warn('Hoggy: no conference data loaded (data/conferences.js)');
-S.certs = Array.isArray(S.certs) ? S.certs : []; S.trips = S.trips.filter(keepTrip); S.saved = S.saved.filter(id => CONFS.some(c => c.id === id));
+S.certs = Array.isArray(S.certs) ? S.certs : []; /* trips and saved ids are checked against the list when it arrives (confsReady) */
 NET.offline = navigator.onLine === false;
 if (!deepLink()) render();
 NET.started = true;
 boot();
-/* what's on around each conference: fetched once the page is up, so Home's shelf and the conference sheet have it ready */
-(window.requestIdleCallback || (f => setTimeout(f, 1200)))(() => loadExp().then(ok => { if (ok && route() === 'home') fillTripShelf(); }), { timeout: 4000 });
+/* what's on around each conference: fetched once the list is in and drawn (confsReady), so it never shares the line with
+   the list or delays the first cards; Home's shelf and the conference sheet then have it ready */
+function startExp() { (window.requestIdleCallback || (f => setTimeout(f, 1200)))(() => loadExp().then(ok => { if (ok && route() === 'home') fillTripShelf(); }), { timeout: 4000 }); }
+if (DATA.ready) startExp();
 })();

@@ -72,6 +72,38 @@ async function search(p, q) { await p.fill('#q', q); await p.waitForTimeout(350)
         await p.evaluate(() => window.scrollTo(0, document.body.scrollHeight)); await shot(p, `${tag}-2-courses-foot`);
       }
 
+      if (want(3)) {
+        /* the shell first: hold the list back 1.5 s and look at the page meanwhile */
+        const p3 = await ctx.newPage(), lists = [];
+        p3.on('console', m => { if (m.type() === 'error') errors.push(m.text()); }); p3.on('pageerror', e => errors.push(String(e)));
+        p3.on('request', q => { if (/\/api\/conferences|data\/conferences\.js/.test(q.url())) lists.push(q.url()); });
+        await p3.route('**/api/conferences?view=slim', async r => { await new Promise(x => setTimeout(x, 1500)); await r.continue(); });
+        await p3.goto(B + '/#/home'); await p3.waitForSelector('#main h1');
+        const skel = await p3.locator('#main .card.skel').count();
+        check(3, tag, 'Home draws its title and skeleton shelves before the list arrives', skel > 0 && await p3.locator('#hq').count() === 1, skel + ' placeholders');
+        await shot(p3, `${tag}-3-home-skeleton`);
+        await p3.waitForSelector('#main .shelf article.card:not(.skel)', { timeout: 15000 }); await shot(p3, `${tag}-3-home-loaded`);
+        await p3.waitForTimeout(1500);
+        check(3, tag, 'the conference list is requested once', lists.filter(u => /view=slim|data\/conferences\.js/.test(u)).length === 1, lists.join(' '));
+        /* a conference page fetches its full row: dates quote and source */
+        await p3.evaluate(() => { location.hash = '#/discover'; }); await p3.waitForSelector('#results article.card');
+        await p3.fill('#q', 'emergency sydney'); await p3.waitForTimeout(400);
+        await p3.click('#results article.card[data-id="swan-trauma-conference-2027"] .card-link'); await p3.waitForSelector('#overlay .dt');
+        const sheet = await p3.textContent('#overlay');
+        check(3, tag, 'conference page has the full row (quote, blurb)', /“.+”/.test(sheet) && lists.some(u => /ids=swan-trauma-conference-2027/.test(u)), sheet.slice(0, 0));
+        await p3.click('#overlay [data-act=plan]'); await p3.waitForTimeout(500);
+        await p3.reload(); await p3.waitForSelector('#main h1'); await p3.evaluate(() => { location.hash = '#/trips'; }); await p3.waitForTimeout(2500);
+        const kept = await p3.evaluate(() => JSON.parse(localStorage.getItem('hoggy.v1')).trips.map(t => t.confId));
+        check(3, tag, 'a planned trip survives a reload (not dropped before the list arrives)', kept.includes('swan-trauma-conference-2027') && /SWAN/.test(await p3.textContent('#main')), kept.join(','));
+        await p3.close();
+        /* no API: the bundled list, loaded only then */
+        const p4 = await ctx.newPage(); p4.on('pageerror', e => errors.push(String(e)));
+        await p4.route('**/api/conferences?view=slim', r => r.abort());
+        await p4.goto(B + '/#/discover'); await p4.waitForSelector('#results article.card:not(.skel)', { timeout: 30000 });
+        check(3, tag, 'API down: the bundled list is used', await p4.locator('#results article.card').count() > 0);
+        await p4.close();
+      }
+
       check(0, tag, 'no sideways scroll', await noSideScroll(p));
       check(0, tag, '0 console errors', errors.length === 0, errors.slice(0, 3).join(' | '));
       await ctx.close();

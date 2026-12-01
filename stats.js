@@ -9,6 +9,7 @@
    'estimated'  not confirmed. */
 function dateEvidence(c) {
   if (!c || c.datesConfirmed === false) return 'estimated';
+  if (c.ev && !c.datesQuote) return c.ev; /* a slim list row carries the server's answer (slimConference) */
   if (c.datesSourceUrl && c.datesQuote && c.verifiedOn && !c.legacyConfirmed && !c.estimateReason) return 'confirmed';
   return 'unchecked';
 }
@@ -39,7 +40,7 @@ function discoverSummary(list, todayIso) {
    then (only to fill the row) confirmed rows whose source has not been re-checked. The caller labels the section from the result. */
 function exampleConfs(list, todayIso, n) {
   const seen = new Set(), out = [], k = n || 4;
-  const L = (Array.isArray(list) ? list : []).filter(c => c && c.end >= todayIso && c.sourceUrl).sort((a, b) => a.start.localeCompare(b.start));
+  const L = (Array.isArray(list) ? list : []).filter(c => c && c.end >= todayIso && (c.sourceUrl || c.ev)).sort((a, b) => a.start.localeCompare(b.start));
   for (const want of ['confirmed', 'unchecked']) for (const c of L) {
     if (out.length >= k) break;
     if (dateEvidence(c) !== want || seen.has(c.specialty)) continue; seen.add(c.specialty); out.push(c);
@@ -56,6 +57,19 @@ function travelLinks(c, from) {
     stays: `https://www.google.com/travel/hotels/${q(c.city)}?q=${q('hotels in ' + where)}&dates=${out},${back}`
   };
 }
-const api = { dateEvidence, homeStats, discoverSummary, exampleConfs, travelLinks, addDays };
+/* The list the app downloads first (improve item 3): what cards, shelves, filters, search and sorting read, nothing else.
+   The page of one conference fetches the full row (GET /api/conferences?ids=). Long text (blurb, quotes), URLs and
+   evidence fields stay on the server; `ev` is dateEvidence() worked out there. Zero and empty values are left out. */
+const SLIM_KEEP = ['id', 'name', 'organiser', 'specialty', 'city', 'country', 'countryCode', 'region', 'lat', 'lng', 'start', 'end', 'format', 'tags', 'schedule', 'organiserType', 'kind', 'listing', 'listingType', 'flagged'];
+function slimConference(c) {
+  const o = { ev: dateEvidence(c) };
+  for (const k of SLIM_KEEP) if (c[k] != null && c[k] !== '' && !(Array.isArray(c[k]) && !c[k].length)) o[k] = c[k];
+  if (c.datesConfirmed === false) o.datesConfirmed = false;
+  if (c.cpdVerified) { o.cpdVerified = true; o.cpdHours = c.cpdHours || 0; if (c.cpdBody) o.cpdBody = c.cpdBody; }
+  if (c.priceFrom > 0 && c.priceSourceUrl) { o.priceFrom = c.priceFrom; o.priceSourceUrl = c.priceSourceUrl; }
+  if (c.attendees > 0 && c.attendeesSourceUrl) { o.attendees = c.attendees; o.attendeesSourceUrl = c.attendeesSourceUrl; }
+  return o;
+}
+const api = { slimConference, SLIM_KEEP, dateEvidence, homeStats, discoverSummary, exampleConfs, travelLinks, addDays };
 if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.HoggyStats = api;
 })(typeof window !== 'undefined' ? window : globalThis);
