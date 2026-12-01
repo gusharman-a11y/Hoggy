@@ -41,7 +41,8 @@ async function visit(page, cdp, url) {
   let last = reqs.length, quiet = 0; while (quiet < 2000 && Date.now() - t0 < 120000) { await page.waitForTimeout(250); if (reqs.length !== last || open.size) { last = reqs.length; quiet = 0; } else quiet += 250; }
   cdp.off('Network.requestWillBeSent', onReq); cdp.off('Network.loadingFinished', onFin); cdp.off('Network.loadingFailed', onFail);
   const total = [...bytes.values()].reduce((a, b) => a + b, 0);
-  return { h1: Math.round(h1), card: Math.round(card), kb: Math.round(total / 1024), requests: reqs.length, listRequests: reqs.filter(u => /\/api\/conferences|data\/conferences\.js/.test(u)).length };
+  return { h1: Math.round(h1), card: Math.round(card), kb: Math.round(total / 1024), requests: reqs.length, listRequests: reqs.filter(u => /\/api\/conferences\?view=slim(&part=anz)?$|data\/conferences\.js/.test(u)).length, listParts: reqs.filter(u => /\/api\/conferences\?view=slim/.test(u)).length };
+  /* listRequests: how many times the list was fetched (its two parts, AU/NZ and the rest, count once together) */
 }
 
 (async () => {

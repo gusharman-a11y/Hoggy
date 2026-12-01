@@ -149,6 +149,8 @@ a.u:hover,.linkbtn:hover{color:var(--accent)}
 @media (pointer:coarse){.segc.scope button{min-height:44px}}
 /* loading placeholders (improve item 3): the card's own boxes in the secondary fill, no animation */
 .card.skel{cursor:default}
+.row-wait{color:var(--muted)}
+.row-fail .linkbtn{font:inherit;text-decoration:underline;min-height:44px}
 .card.skel .art{background:var(--card-2);aspect-ratio:4/3;border-radius:16px}
 .shelf>.card.skel .art{aspect-ratio:4/5;border-radius:12px}
 .card.skel i{display:block;height:13px;margin:4px 0;border-radius:6px;background:var(--card-2)}

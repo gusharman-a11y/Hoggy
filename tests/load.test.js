@@ -41,7 +41,8 @@ test('server: one hashed script, immutable when the hash matches, revalidated ot
   const m = scripts[0].match(/^\/bundle\.js\?v=([0-9a-f]{16})$/); assert.ok(m, scripts[0]);
   /* the hash is the content's: a deploy that changes any script changes the URL, so a year-long cache is safe */
   const src = read('index.html'), parts = [...src.matchAll(/<script src="([^"]+)"><\/script>/g)].map(x => read(x[1]));
-  assert.equal(crypto.createHash('sha256').update(parts.join('\n;\n')).digest('hex').slice(0, 16), m[1]);
+  const { stripLineComments } = require('../server.js');
+  assert.equal(crypto.createHash('sha256').update(stripLineComments(parts.join('\n;\n'))).digest('hex').slice(0, 16), m[1]);
   const b = await fetch(B + scripts[0], { headers: { 'Accept-Encoding': 'br' } });
   assert.equal(b.headers.get('cache-control'), 'public, max-age=31536000, immutable');
   assert.equal(b.headers.get('content-encoding'), 'br');
@@ -65,6 +66,11 @@ test('server: /api/conferences?view=slim once, ETag 304, compressed; ?ids= gives
   const wire = +r.headers.get('content-length');
   assert.ok(wire > 0 && wire < 260e3, `slim list on the wire: ${wire} bytes`);
   assert.equal((await fetch(B + '/api/conferences?view=slim', { headers: { 'If-None-Match': r.headers.get('etag') } })).status, 304, 'second visit: 304');
+  /* the two parts are the list split: every row once */
+  const pa = await (await fetch(B + '/api/conferences?view=slim&part=anz')).json(), pb = await (await fetch(B + '/api/conferences?view=slim&part=rest')).json();
+  assert.ok(pa.conferences.length > 50 && pa.conferences.every(c => c.countryCode === 'AU' || c.countryCode === 'NZ'));
+  assert.ok(pb.conferences.every(c => c.countryCode !== 'AU' && c.countryCode !== 'NZ'));
+  assert.deepEqual(pa.conferences.concat(pb.conferences).map(c => c.id).sort(), j.conferences.map(c => c.id).sort(), 'no row twice, none missing');
   const one = await (await fetch(B + '/api/conferences?ids=ranzcog-asm,swan-trauma-conference-2027,nope')).json();
   assert.deepEqual(one.conferences.map(c => c.id).sort(), ['ranzcog-asm', 'swan-trauma-conference-2027']);
   assert.ok(one.conferences.every(c => c.datesQuote && c.sourceUrl), 'full rows');
@@ -73,9 +79,22 @@ test('server: /api/conferences?view=slim once, ETag 304, compressed; ?ids= gives
 test('app: the list is requested once at start-up, the bundled file only as a fallback; trips wait for the list', () => {
   const app = read('app.js'), html = read('index.html');
   assert.doesNotMatch(html, /data\/conferences\.js/);
-  assert.equal((app.match(/fetch\('\/api\/conferences\?view=slim'/g) || []).length, 1);
+  assert.equal((app.match(/fetch\('\/api\/conferences\?view=slim&part=' \+ p/g) || []).length, 1, 'one place asks for the list');
+  assert.match(app, /const LIST = DATA\.ready \? null : \[listPart\('anz'\), listPart\('rest'\)\];/, 'its two parts, once, at start-up');
   assert.match(app, /loadScript\('\/data\/conferences\.js'\)/);
   assert.match(app, /return !CONFS\.length \|\| !!byId\(t\.confId\)/, 'trips are never dropped because the list has not arrived');
   assert.doesNotMatch(app, /S\.trips = S\.trips\.filter\(keepTrip\); S\.saved = S\.saved\.filter\(id => CONFS\.some\(c => c\.id === id\)\);\nNET\.offline/, 'not filtered at start-up');
-  assert.match(app, /if \(!DATA\.full && !FULL\.has\(id\)\) \{ hydrate\(\[id\]\)/, 'a conference page fetches its full row first');
+  assert.match(app, /const rs = rowState\(id\), full = rs === 'ok'; if \(rs === 'loading' && !FULL\.has\(id\)\) fillRow\(id\);/, 'a conference page draws at once and fetches its full row');
+});
+
+test('bundle: only comments on their own lines are taken out; strings and templates are untouched', () => {
+  const { stripLineComments } = require('../server.js');
+  const src = ["'use strict';", '/* a comment', '   over two lines */', 'const a = 1; /* kept: after code */', '// a line comment', 'const t = `<p>', '/* inside a template */', '// also inside', '</p>`;', '/* a */ const b = 2;', 'const s = "/* in a string */";'].join('\n');
+  const out = stripLineComments(src);
+  // the line comment after the kept trailing comment stays too: that line does not end in code, so the rule stays safe
+  assert.equal(out, ["'use strict';", 'const a = 1; /* kept: after code */', '// a line comment', 'const t = `<p>', '/* inside a template */', '// also inside', '</p>`;', '/* a */ const b = 2;', 'const s = "/* in a string */";'].join('\n'));
+  const html = read('index.html'), all = [...html.matchAll(/<script src="([^"]+)"><\/script>/g)].map(m => read(m[1])).join('\n;\n');
+  const stripped = stripLineComments(all);
+  assert.doesNotThrow(() => new vm.Script(stripped), 'the bundle still parses');
+  assert.ok(stripped.length < all.length * 0.95);
 });

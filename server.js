@@ -232,7 +232,7 @@ async function init() {
   if (!ON_VERCEL && db.kind === 'sqlite') { await backup(); setInterval(backup, 6 * 3600e3).unref(); } /* /tmp backups on Vercel would vanish with the instance; Supabase backs up Postgres */
 }
 let ready = null;
-const whenReady = () => ready || (ready = init().catch(e => { ready = null; throw e; }));
+const whenReady = () => ready || (ready = init().then(r => { setImmediate(warmList); return r; }).catch(e => { ready = null; throw e; }));
 
 const ingest = makeIngest({ db, now: () => Date.now() });
 let ingesting = false;
@@ -279,6 +279,15 @@ function courseBody(cc, id, all) {
    read), packed and compressed once per list version, ETag + no-cache so a change is seen at once and an unchanged list
    costs a 304. ?ids=a,b,c gives the full rows for one conference page or a doctor's trips (at most 60). */
 const HSTATS = require('./stats.js');
+const PART = new Set(['anz', 'rest']);
+function slimPack(cc, part) {
+  const key = 'slim:' + part;
+  if (!cc[key]) { const L = part === 'all' ? cc.list : cc.list.filter(c => HSTATS.isANZ(c) === (part === 'anz')); cc[key] = packBody(JSON.stringify({ updated: cc.updated, part, ...(cc.fallback ? { fallback: 'bundled' } : {}), conferences: L.map(HSTATS.slimConference) }), 'application/json; charset=utf-8'); }
+  return cc[key];
+}
+/* after start-up: build the two list parts and compress them at the top brotli level off the main thread, so the first
+   visitor already gets the small copy (quality 11 takes seconds on the 1.7 MB part; a request never waits for it) */
+function warmList() { getConfs().then(cc => { for (const p of ['anz', 'rest']) { const pk = slimPack(cc, p); if (!pk.br11) { pk.br11 = true; zlib.brotliCompress(pk.body, { params: { [zlib.constants.BROTLI_PARAM_QUALITY]: 11, [zlib.constants.BROTLI_PARAM_SIZE_HINT]: pk.body.length } }, (e, z) => { if (!e && (!pk.br || z.length < pk.br.length)) pk.br = z; }); } } }).catch(() => { }); }
 function confView(req, res, cc, view, ids) {
   const fb = cc.fallback ? { 'X-Hoggy-Fallback': 'bundled' } : {};
   if (ids != null) {
@@ -286,14 +295,15 @@ function confView(req, res, cc, view, ids) {
     const by = cc.byId || (cc.byId = new Map(cc.list.map(c => [c.id, c])));
     return json(res, 200, { conferences: [...want].map(id => by.get(id)).filter(Boolean) }, fb);
   }
-  if (!cc.slim) cc.slim = packBody(JSON.stringify({ updated: cc.updated, ...(cc.fallback ? { fallback: 'bundled' } : {}), conferences: cc.list.map(HSTATS.slimConference) }), 'application/json; charset=utf-8');
-  return sendPacked(req, res, cc.slim, 'no-cache', fb);
+  /* part=anz: the Australian and NZ rows (about 15 KB, so Home's first shelf draws early); part=rest: every other row.
+     The two parts are the list split, never a row twice; no part: the whole list */
+  return sendPacked(req, res, slimPack(cc, PART.has(req.part) ? req.part : 'all'), 'no-cache', fb);
 }
 /* The conference list bundled with the deploy (data/conferences.js): served when the database cannot answer, so the app's
    public pages keep working. Organiser listings approved at the admin desk live only in the database and are missing then. */
 let BUNDLED_CC = null;
 function bundledConfs(res, req, url) {
-  const v = url && url.searchParams.get('view'), ids = url && url.searchParams.get('ids');
+  const v = url && url.searchParams.get('view'), ids = url && url.searchParams.get('ids'); if (req && url) req.part = url.searchParams.get('part');
   if (req && (v === 'slim' || ids != null)) return confView(req, res, BUNDLED_CC || (BUNDLED_CC = { list: PAGES.bundledConfs(), updated: 0, fallback: true }), v, ids);
   return json(res, 200, { updated: 0, fallback: 'bundled', conferences: PAGES.bundledConfs() }, { 'X-Hoggy-Fallback': 'bundled' }); }
 /* country code -> { name, region }, from the bundled list (one spelling per country) */
@@ -447,7 +457,7 @@ async function api(req, res, url) {
   if (p === '/api/logout' && m === 'POST') { const sid = cookies(req).hoggy_sid; if (sid) await db.run('DELETE FROM sessions WHERE sid=?', sha(sid)); res.setHeader('Set-Cookie', 'hoggy_sid=; HttpOnly; SameSite=Lax; Path=/; Max-Age=0'); return json(res, 200, { ok: true }); }
 
   if (p === '/api/conferences' && m === 'GET') {
-    const view = url.searchParams.get('view'), ids = url.searchParams.get('ids');
+    const view = url.searchParams.get('view'), ids = url.searchParams.get('ids'); req.part = url.searchParams.get('part');
     let cc; try { cc = await getConfs(); } catch (e) { console.error('conference list from the database failed, serving the bundled list:', e.message); return bundledConfs(res, req, url); }
     if (ids != null || view === 'slim') return confView(req, res, cc, view, ids);
     if (req.headers['if-none-match'] === cc.etag) { res.writeHead(304, { ETag: cc.etag }); return res.end(); }
@@ -905,7 +915,7 @@ function encoded(pk, enc) {
   if (!pk.text || !enc || pk.body.length < 1024) return null;
   /* a large body (the conference list): quality 6 at once, quality 11 worked out off the main thread and used once ready */
   const q = n => ({ params: { [zlib.constants.BROTLI_PARAM_QUALITY]: n, [zlib.constants.BROTLI_PARAM_SIZE_HINT]: pk.body.length } });
-  if (enc === 'br' && !pk.br && pk.body.length > 256e3) { pk.br = zlib.brotliCompressSync(pk.body, q(6)); zlib.brotliCompress(pk.body, q(11), (e, z) => { if (!e && z.length < pk.br.length) pk.br = z; }); }
+  if (enc === 'br' && !pk.br && pk.body.length > 256e3) { pk.br = zlib.brotliCompressSync(pk.body, q(6)); if (!pk.br11) { pk.br11 = true; zlib.brotliCompress(pk.body, q(11), (e, z) => { if (!e && z.length < pk.br.length) pk.br = z; }); } }
   if (enc === 'br') return pk.br || (pk.br = zlib.brotliCompressSync(pk.body, q(11)));
   return pk.gz || (pk.gz = zlib.gzipSync(pk.body, { level: 9 }));
 }
@@ -925,13 +935,32 @@ function asset(rel) {
 /* index.html as served (once per process): its scripts joined, in order, into one /bundle.js?v=<hash> (one request
    instead of 17: on HTTP/1.1 the browser fetched them one after another), the stylesheet at its hashed URL. The files
    themselves stay as they are; each still works on its own (tests, server pages, admin). */
+/* Comments that stand on their own lines come out of the bundle (about 19 KB of 135 KB brotli, 0.1 s on slow 4G before
+   the first screen). Only a comment that starts a line, ends its own line, and follows a line that ends code (; { } , ( )
+   or another such comment) is taken: so nothing inside a multi-line string or HTML template is touched. Comments after
+   code on the same line stay. The source files are unchanged. */
+function stripLineComments(src) {
+  const L = src.split('\n'), out = []; let prevEndsCode = true;
+  for (let i = 0; i < L.length; i++) {
+    const t = L[i].trim();
+    if (prevEndsCode && t.startsWith('//')) continue;
+    if (prevEndsCode && t.startsWith('/*')) {
+      let j = i, end = L[i].indexOf('*/', L[i].indexOf('/*') + 2);
+      while (end < 0 && j + 1 < L.length) { j++; end = L[j].indexOf('*/'); }
+      if (end >= 0 && !L[j].slice(end + 2).trim()) { i = j; continue; }
+    }
+    out.push(L[i]);
+    if (t) prevEndsCode = /[;{}(),]$/.test(t) || /^'use strict';?$/.test(t);
+  }
+  return out.join('\n');
+}
 let INDEX_SRC = null;
 function indexSource() {
   if (INDEX_SRC) return INDEX_SRC;
   let t = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');
   const tags = [...t.matchAll(/<script src="\/?([a-z0-9/._-]+\.js)"><\/script>\n?/g)].filter(m => PUBLIC.has(m[1]) && fs.existsSync(path.join(__dirname, m[1])));
   if (tags.length) {
-    const b = packBody(tags.map(m => fs.readFileSync(path.join(__dirname, m[1]), 'utf8')).join('\n;\n'), MIME['.js']); ASSETS.set('bundle.js', b);
+    const b = packBody(stripLineComments(tags.map(m => fs.readFileSync(path.join(__dirname, m[1]), 'utf8')).join('\n;\n')), MIME['.js']); ASSETS.set('bundle.js', b);
     tags.forEach(m => { t = t.replace(m[0], ''); });
     t = t.replace('</head>', `<script src="/bundle.js?v=${b.hash}" defer></script>\n</head>`);
   }
@@ -1038,4 +1067,4 @@ if (require.main === module) server.listen(PORT, HOST, () => {
   console.log(`Hoggy running at http://${HOST}:${PORT} (${PG ? `postgres, schema ${db.schema}` : 'sqlite ' + path.join(DATA, 'hoggy.db')})`);
   console.log(`Inbound email webhook: POST /api/inbound/email with header X-Hoggy-Secret (${process.env.HOGGY_INBOUND_SECRET ? 'HOGGY_INBOUND_SECRET' : PG ? 'meta.inbound_secret in the database' : 'see ' + secretFile}); mail domain ${MAIL_DOMAIN}${MAIL_LIVE ? '' : ' (address hidden in the app: HOGGY_MAIL_LIVE is not 1)'}`);
 });
-module.exports = { handler, server, ready: whenReady, db };
+module.exports = { stripLineComments, handler, server, ready: whenReady, db };

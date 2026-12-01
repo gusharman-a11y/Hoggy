@@ -1,12 +1,15 @@
 'use strict';
 /* Improve round 1 (docs/pm/improve-backlog.md items 1 to 5) in a real browser, at 390x844 and 1280x900: each item's
    done-check, 0 console errors, no sideways scroll, screenshots in docs/pm/shots/improve-r1/ (deviceScaleFactor 1).
-   Not part of npm test:  node tests/e2e/improve-r1.js [item numbers, default all]
+   Not part of npm test:  node tests/e2e/improve-r1.js [item numbers, default all] [screenshot folder]
+   Items: 1 to 5 (round 1), 6 = round 1b (page errors over cold loads, the instant sheet, New Zealand, Back extras).
+   A folder argument gets the screenshots; without one they go to docs/pm/shots/improve-r1/.
    Starts its own server on a throwaway SQLite folder. Exits 1 on any failed check. */
 const { chromium } = require('playwright');
 const { spawn } = require('node:child_process'), path = require('node:path'), fs = require('node:fs'), os = require('node:os');
-const ROOT = path.join(__dirname, '..', '..'), SHOTS = path.join(ROOT, 'docs/pm/shots/improve-r1');
-const ITEMS = process.argv.slice(2).map(Number).filter(Boolean);
+const ROOT = path.join(__dirname, '..', '..'), ARGS = process.argv.slice(2);
+const SHOTS = path.resolve(ARGS.find(a => !/^\d+$/.test(a)) || path.join(ROOT, 'docs/pm/shots/improve-r1'));
+const ITEMS = ARGS.filter(a => /^\d+$/.test(a)).map(Number);
 const want = n => !ITEMS.length || ITEMS.includes(n);
 const SIZES = [['phone', { width: 390, height: 844 }], ['desktop', { width: 1280, height: 900 }]];
 
@@ -38,6 +41,7 @@ async function search(p, q) { await p.fill('#q', q); await p.waitForTimeout(350)
       if (want(1)) {
         await p.evaluate(() => { location.hash = '#/discover'; }); await p.waitForSelector('#results .card');
         let r = await search(p, 'APLS Brisbane');
+        await p.waitForSelector('#results [data-id="apls"]', { timeout: 10000 }).catch(() => { }); r = await search(p, 'APLS Brisbane'); /* the course catalogue may answer after the list */
         check(1, tag, '"APLS Brisbane" shows the APLS course', await p.locator('#results [data-id="apls"]').count() > 0, r.count); await shot(p, `${tag}-1-search-apls-brisbane`);
         r = await search(p, 'emergency sydney');
         check(1, tag, '"emergency sydney" shows SWAN 2027 first', r.cards[0] === 'swan-trauma-conference-2027', r.count + ' ' + r.cards[0]); await shot(p, `${tag}-1-search-emergency-sydney`);
@@ -77,14 +81,14 @@ async function search(p, q) { await p.fill('#q', q); await p.waitForTimeout(350)
         const p3 = await ctx.newPage(), lists = [];
         p3.on('console', m => { if (m.type() === 'error') errors.push(m.text()); }); p3.on('pageerror', e => errors.push(String(e)));
         p3.on('request', q => { if (/\/api\/conferences|data\/conferences\.js/.test(q.url())) lists.push(q.url()); });
-        await p3.route('**/api/conferences?view=slim', async r => { await new Promise(x => setTimeout(x, 1500)); await r.continue(); });
+        await p3.route('**/api/conferences?view=slim*', async r => { await new Promise(x => setTimeout(x, 1500)); await r.continue(); });
         await p3.goto(B + '/#/home'); await p3.waitForSelector('#main h1');
         const skel = await p3.locator('#main .card.skel').count();
         check(3, tag, 'Home draws its title and skeleton shelves before the list arrives', skel > 0 && await p3.locator('#hq').count() === 1, skel + ' placeholders');
         await shot(p3, `${tag}-3-home-skeleton`);
         await p3.waitForSelector('#main .shelf article.card:not(.skel)', { timeout: 15000 }); await shot(p3, `${tag}-3-home-loaded`);
         await p3.waitForTimeout(1500);
-        check(3, tag, 'the conference list is requested once', lists.filter(u => /view=slim|data\/conferences\.js/.test(u)).length === 1, lists.join(' '));
+        check(3, tag, 'the conference list is requested once', lists.filter(u => /view=slim&part=anz|view=slim$|data\/conferences\.js/.test(u)).length === 1 && lists.filter(u => /part=rest/.test(u)).length === 1, lists.join(' '));
         /* a conference page fetches its full row: dates quote and source */
         await p3.evaluate(() => { location.hash = '#/discover'; }); await p3.waitForSelector('#results article.card');
         await p3.fill('#q', 'emergency sydney'); await p3.waitForTimeout(400);
@@ -98,7 +102,7 @@ async function search(p, q) { await p.fill('#q', q); await p.waitForTimeout(350)
         await p3.close();
         /* no API: the bundled list, loaded only then */
         const p4 = await ctx.newPage(); p4.on('pageerror', e => errors.push(String(e)));
-        await p4.route('**/api/conferences?view=slim', r => r.abort());
+        await p4.route('**/api/conferences?view=slim*', r => r.abort());
         await p4.goto(B + '/#/discover'); await p4.waitForSelector('#results article.card:not(.skel)', { timeout: 30000 });
         check(3, tag, 'API down: the bundled list is used', await p4.locator('#results article.card').count() > 0);
         await p4.close();
@@ -197,6 +201,45 @@ async function search(p, q) { await p.fill('#q', q); await p.waitForTimeout(350)
         check(5, tag, 'Back from a loaded conference: Discover', !r3.open && /^#\/discover/.test(r3.hash), r3.hash);
         check(5, tag, 'no sideways scroll', await p5.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1));
         await ctx5.close();
+      }
+
+      if (want(6)) {
+        /* F2: ten cold loads of Home, no page error (the skipped view transition) */
+        const errs6 = [];
+        for (let i = 0; i < 10; i++) {
+          const c6 = await browser.newContext({ viewport: vp, deviceScaleFactor: 1, timezoneId: 'Australia/Sydney' }), q6 = await c6.newPage();
+          q6.on('pageerror', e => errs6.push(String(e))); q6.on('console', m => { if (m.type() === 'error') errs6.push(m.text()); });
+          await q6.goto(B + '/'); await q6.waitForSelector('#main .shelf article.card:not(.skel)');
+          await q6.evaluate(() => { location.hash = '#/discover'; }); await q6.evaluate(() => { location.hash = '#/courses'; }); await q6.waitForTimeout(600);
+          await c6.close();
+        }
+        check(6, tag, 'F2: 10 cold loads of Home (and two quick route changes each): 0 page errors', errs6.length === 0, errs6.slice(0, 2).join(' | '));
+        /* F3: the sheet opens at once from the list row while the full row is held 3 s */
+        const c3 = await browser.newContext({ viewport: vp, deviceScaleFactor: 1, timezoneId: 'Australia/Sydney' }), q3 = await c3.newPage();
+        q3.on('pageerror', e => errors.push(String(e)));
+        let hold = 'slow', idsCalls = 0;
+        await q3.route('**/api/conferences?ids=*', async r => { idsCalls++; if (hold === 'fail') return r.abort(); await new Promise(x => setTimeout(x, 3000)); await r.continue(); });
+        await q3.goto(B + '/#/discover?q=emergency%20sydney'); await q3.waitForSelector('#results > article.card[data-id="swan-trauma-conference-2027"]');
+        /* timed in the page: from the tap (pointerdown) to the sheet's title in the DOM */
+        await q3.evaluate(() => { window.__t = null; document.addEventListener('pointerdown', () => { window.__t0 = performance.now(); }, { capture: true, once: true }); new MutationObserver((m, o) => { if (document.querySelector('#overlay .dt h2')) { window.__t = performance.now() - window.__t0; o.disconnect(); } }).observe(document.querySelector('#overlay'), { childList: true, subtree: true }); });
+        await q3.click('#results > article.card[data-id="swan-trauma-conference-2027"] .card-link'); await q3.waitForSelector('#overlay .dt h2', { timeout: 2000 }); const ms = Math.round(await q3.evaluate(() => window.__t));
+        const wait = await q3.textContent('#overlay');
+        check(6, tag, 'F3: the sheet is open within 300 ms with the row held 3 s', ms < 300 && /SWAN 2027/.test(wait) && /Loading details/.test(wait) && !/Checked —|“”/.test(wait), ms + ' ms');
+        await shot(q3, `${tag}-6-sheet-loading`);
+        await q3.waitForFunction(() => /“.+”/.test(document.querySelector('#overlay').textContent), null, { timeout: 8000 });
+        check(6, tag, 'F3: the dates quote fills in when the row arrives', true);
+        await q3.click('#overlay [data-act=close]'); await q3.waitForTimeout(300);
+        hold = 'fail'; await q3.fill('#q', 'ANZCA Annual'); await q3.waitForTimeout(400);
+        await q3.click('#results > article.card[data-id="anzca-asm"] .card-link'); await q3.waitForSelector('#overlay .row-fail', { timeout: 5000 });
+        const bad = await q3.textContent('#overlay');
+        check(6, tag, 'F3: row request fails: "Can\u2019t load details · Try again", no "Checked —", no empty quote', /Can\u2019t load details/.test(bad) && !/Checked —|“”|Checked Invalid/.test(bad), '');
+        await shot(q3, `${tag}-6-sheet-failed`);
+        hold = 'ok'; await q3.unroute('**/api/conferences?ids=*'); const n0 = idsCalls;
+        const req = q3.waitForRequest(u => /\/api\/conferences\?ids=anzca-asm/.test(u.url()), { timeout: 5000 });
+        await q3.click('#overlay [data-act=rowretry]'); await req;
+        await q3.waitForFunction(() => /“.+”/.test(document.querySelector('#overlay').textContent), null, { timeout: 8000 });
+        check(6, tag, 'F3: Try again refetches and fills the page', !(await q3.locator('#overlay .row-fail').count()), String(n0));
+        await c3.close();
       }
 
       check(0, tag, 'no sideways scroll', await noSideScroll(p));
