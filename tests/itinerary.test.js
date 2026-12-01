@@ -498,3 +498,12 @@ test('r3 fix 5: airports by code, town or name, the same in the app and from /ap
   const S = await startServer(t);
   for (const q of ['Sydney', 'sunshine', 'auckland', 'bne']) assert.deepEqual((await (await fetch(S.B + '/api/airports?q=' + q)).json()).airports.map(a => a.iata), I.searchAirports(q).map(a => a.iata), q);
 });
+
+test('r3 fixes 3 and 4 at the model: a picked zone is kept on edit; "Not listed" saves with no zone and waits in review', () => {
+  const v = I.validate({ kind: 'stay', title: 'Halekulani', to: { name: 'Halekulani', addr: 'Honolulu', country: 'AU' }, startLocal: '2027-02-20', endLocal: '2027-02-21' }, { now: NOW, typed: true });
+  assert.deepEqual([v.item.startTz, v.review, v.problems.zone], [null, true, 'Pick a time zone']);
+  const picked = I.validate({ ...v.item, startTz: 'Pacific/Honolulu' }, { now: NOW, typed: true }); assert.deepEqual([picked.item.startTz, picked.review], ['Pacific/Honolulu', false]);
+  assert.equal(I.validate({ kind: 'event', title: 'Faculty dinner', startLocal: '2027-10-04' }, { now: NOW, typed: true }).review, false, 'no place at all: nothing to ask');
+  const src = read('app.js');
+  assert.match(src, /data-stored="\$\{esc\(stored \|\| ''\)\}"/); assert.match(src, /<option value="none">Not listed<\/option>/); assert.match(src, /z && z !== 'none' \? z : undefined/);
+});

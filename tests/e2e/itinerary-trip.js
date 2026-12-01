@@ -41,6 +41,10 @@ async function run(browser, B, vp, scheme, tag) {
       if (w !== vp.width) await p.setViewportSize(vp);
     }
   };
+  /* review r3 fixes 1 and 7: a control's right edge inside the viewport, at the run's width and at 360 on phones */
+  const inView = async (sel, what) => { for (const w of vp.width < 900 ? [vp.width, 360] : [vp.width]) { if (w !== vp.width) await p.setViewportSize({ width: w, height: vp.height }); const r = await p.locator(sel).first().evaluate(e => [Math.round(e.getBoundingClientRect().right), innerWidth]); assert.ok(r[0] <= r[1], `${tag} ${what} @${w}: right edge ${r[0]} > ${r[1]}`); if (w !== vp.width) await p.setViewportSize(vp); } };
+  /* review r3 fix 6: tap targets 44 px or more */
+  const tall = async (sel, what) => { const hs = await p.locator(sel).evaluateAll(es => es.filter(e => e.offsetParent).map(e => Math.round(e.getBoundingClientRect().height))); assert.ok(hs.length, what + ' present'); assert.ok(hs.every(h => h >= 44), `${tag} ${what}: heights ${hs}`); };
   const axe = async where => { await p.waitForTimeout(300); await p.addScriptTag({ path: AXE }); const v = await p.evaluate(async () => (await window.axe.run(document, { resultTypes: ['violations'] })).violations.filter(v => ['serious', 'critical'].includes(v.impact)).map(v => v.id + ' ' + v.nodes.slice(0, 3).map(n => n.target.join(' ')).join(' | '))); for (const x of v) axeHits.push(`${where}: ${x}`); };
   const shot = async name => { await p.waitForSelector('.toast', { state: 'detached' }).catch(() => { }); await p.screenshot({ path: path.join(OUT, `${name}-${tag}.png`) }); };
   const go = async hash => { await p.evaluate(h => { location.hash = h; }, hash); await p.waitForTimeout(300); };
@@ -68,6 +72,12 @@ async function run(browser, B, vp, scheme, tag) {
   const addKind = async k => { await p.click('[data-act="it-add"] >> nth=0'); await p.click(`[data-act="it-kind"][data-k="${k}"]`); await p.waitForSelector('#itf'); };
   /* a flight: Sydney 07:05 AEDT -> Brisbane 07:35 AEST (1 h 30 min), the day before the conference */
   await addKind('flight'); await axe('edit sheet: flight');
+  /* review r3 fix 5: From and To search by town and airport name; a choice fills the code; nothing found says so */
+  await p.fill('#f_from', 'Sydney'); assert.equal(await p.locator('#itAir option').first().getAttribute('value'), 'SYD');
+  await p.fill('#f_to', 'sunshine'); assert.deepEqual(await p.locator('#itAir option').evaluateAll(o => o.map(x => x.value)), ['MCY']);
+  await p.fill('#f_to', 'Atlantis'); await p.click('#itf [type=submit]'); assert.equal(await p.textContent('#f_to-e'), 'Unknown airport');
+  await p.fill('#f_to', 'Sydney'); await p.click('#itf [type=submit]'); assert.equal(await p.textContent('#f_to-e'), 'Choose an airport from the list');
+  assert.equal(await p.locator('#itf').count(), 1, 'not saved');
   await p.fill('#f_flight', 'qf 504'); await p.fill('#f_provider', 'Qantas'); await p.fill('#f_from', 'SYD'); await p.fill('#f_to', 'BNE');
   await p.fill('#f_start', '2027-02-16T07:05'); await p.fill('#f_end', '2027-02-16T07:35');
   await p.fill('#f_ref', 'q7xk2m'); await p.fill('#f_seat', '14C');
@@ -76,7 +86,11 @@ async function run(browser, B, vp, scheme, tag) {
   /* arrival before departure is refused under the field */
   await p.fill('#f_end', '2027-02-16T05:00'); await p.click('#itf [type=submit]');
   assert.equal(await p.textContent('#f_end-e'), 'Arrives before it leaves');
-  await p.fill('#f_end', '2027-02-16T07:35'); await p.click('#itf [type=submit]'); await p.waitForSelector('#itf', { state: 'detached' });
+  /* review r3 fix 9: the message is tied to its box */
+  assert.equal(await p.getAttribute('#f_end', 'aria-invalid'), 'true'); assert.match(await p.getAttribute('#f_end', 'aria-describedby'), /\bf_end-e\b/);
+  assert.deepEqual(await p.locator('#itf input:not([type=hidden])').evaluateAll(es => es.filter(e => !e.getAttribute('aria-describedby')).map(e => e.id)), [], 'every input points at its message');
+  await p.fill('#f_end', '2027-02-16T07:35'); assert.equal(await p.getAttribute('#f_end', 'aria-invalid'), null, 'cleared once fixed');
+  await p.click('#itf [type=submit]'); await p.waitForSelector('#itf', { state: 'detached' });
 
   /* a stay, typed on an Australian trip: the country default resolves it (review r1b 3.1), no picker */
   await addKind('stay');
@@ -104,6 +118,10 @@ async function run(browser, B, vp, scheme, tag) {
   assert.deepEqual(await p.locator('.it-day').evaluateAll(ds => ds.map(d => d.dataset.date)), ['2027-02-16', '2027-02-17', '2027-02-18', '2027-02-19']);
   assert.deepEqual(await p.locator('.it-day[data-date="2027-02-19"] .it-rows > li').evaluateAll(ls => ls.map(l => l.dataset.role)), ['checkout', 'confday', 'return']);
   await noScroll('timeline'); await axe('timeline'); await shot('r3-timeline');
+  if (vp.width < 900) {
+    await tall('.it-seg a', 'Itinerary and Plan & costs'); await tall('.it-conn [data-act=it-mode]', 'Set transport'); await tall('.it-maps a', 'Google and Apple Maps');
+    await tall('[data-act=it-dir]', 'Directions'); await tall('[data-act=it-venue]', 'Add venue');
+  }
   await p.locator('.it-day[data-date="2027-02-16"]').scrollIntoViewIfNeeded(); await shot('r3-timeline-day1');
 
   /* the stay's directions sheet: from the airport and from here */
@@ -116,6 +134,7 @@ async function run(browser, B, vp, scheme, tag) {
   /* the detail sheet (S4) */
   await p.click('.it-row[data-role=leg] .it-main'); await p.waitForSelector('.it-sheet .it-dl');
   assert.match(await p.textContent('.it-dl'), /FlightQF 504/); assert.match(await p.textContent('.it-dl'), /SourceYou/);
+  if (vp.width < 900) await tall('.it-sheet [data-act=it-move], .it-sheet .btn', 'sheet buttons, Move');
   await axe('detail sheet'); await shot('r3-detail'); await p.click('.it-sheet [data-act=close]');
 
   /* review r1b 3.2: a hotel name in two cities gets the picker at once; picking Sydney saves it with review 0 */
@@ -129,6 +148,19 @@ async function run(browser, B, vp, scheme, tag) {
   assert.deepEqual([dh.startTz, dh.review], ['Australia/Sydney', 0]);
   assert.equal(all.find(i => i.title === HOTEL.name).startTz, 'Australia/Brisbane');
   assert.deepEqual(all.map(i => i.review), [0, 0, 0, 0], 'nothing waits in review');
+  /* review r3 fix 3: Edit keeps the picked zone; adding a reference saves without touching the picker */
+  await p.click('.it-row[data-id="' + dh.id + '"] .it-main >> nth=0'); await p.click('.it-sheet [data-act=it-edit]'); await p.waitForSelector('#itf');
+  assert.equal(await p.inputValue('#z_stay-s'), 'Australia/Sydney', 'the stored zone is selected');
+  await p.fill('#f_ref', 'DH4455'); await p.click('#itf [type=submit]'); await p.waitForSelector('#itf', { state: 'detached' });
+  const dh2 = (await api('GET', '/api/itinerary?trip=' + tripId)).items.find(i => i.id === dh.id);
+  assert.deepEqual([dh2.providerRef, dh2.startTz, dh2.review], ['DH4455', 'Australia/Sydney', 0]);
+  /* review r3 fix 4: a place outside the short list: "Not listed" saves it with no zone, shown with Check */
+  await addKind('stay'); await p.fill('#f_name', 'Halekulani'); await p.fill('#f_addr', 'Honolulu'); await p.fill('#f_sd', '2027-02-20'); await p.fill('#f_ed', '2027-02-21');
+  assert.equal(await p.locator('#z_stay-s option').last().textContent(), 'Not listed');
+  await p.selectOption('#z_stay-s', 'none'); await p.click('#itf [type=submit]'); await p.waitForSelector('#itf', { state: 'detached' });
+  const hk = (await api('GET', '/api/itinerary?trip=' + tripId)).items.find(i => i.title === 'Halekulani');
+  assert.deepEqual([hk.startTz, hk.review], [null, 1]);
+  assert.match(await p.textContent('.it-row[data-id="' + hk.id + '"][data-role=checkin]'), /Check/);
   /* review r1b 3.1: on a UK trip, "Station Hotel, Perth" is not Perth, Australia */
   await go('#/trips/' + ukId); await p.waitForSelector('.it-empty');
   await p.click('[data-act="it-add"]'); await p.click('[data-act="it-kind"][data-k="stay"]'); await p.waitForSelector('#itf');
@@ -148,6 +180,7 @@ async function run(browser, B, vp, scheme, tag) {
   /* Next up on the ticket and on Home */
   await go('#/trips'); await p.waitForSelector(`.ticket[data-trip="${tripId}"] .next-up`);
   assert.match(await p.textContent(`.ticket[data-trip="${tripId}"] .next-up`), /Next up QF 504 · Tue 16 Feb · 7:05 am AEDT/);
+  assert.match(await p.textContent(`.ticket[data-trip="${tripId}"] .it-badge`), /1 to check/); await inView(`.ticket[data-trip="${tripId}"] .it-badge`, 'N to check badge');
   await noScroll('trips'); await axe('trips'); await shot('r3-trips');
   await go('#/home'); await p.waitForSelector('.dash-s.next-up'); assert.match(await p.textContent('.dash-s.next-up'), /Next up QF 504/);
 
@@ -165,6 +198,7 @@ async function run(browser, B, vp, scheme, tag) {
   /* trip length: dates beyond 7 days, folded personal days, Match my flights (asks first) */
   await go(`#/trips/${tripId}/plan`); await p.waitForSelector('.tplan');
   if (!(await p.locator('.tplan[open]').count())) await p.click('.tplan summary');
+  await inView('[data-act=tpick]', 'Pick dates');
   await p.click('[data-act=tpick]'); await p.fill(`#tp-${tripId}-a`, '2027-02-05'); await p.press(`#tp-${tripId}-a`, 'Tab');
   await p.waitForSelector('.day-run summary'); assert.match(await p.textContent('.day-run summary'), /12 personal days\s*5 Feb – 16 Feb/);
   await p.fill(`#tp-${tripId}-l`, '2027-03-25'); await p.press(`#tp-${tripId}-l`, 'Tab');
@@ -177,6 +211,12 @@ async function run(browser, B, vp, scheme, tag) {
   await p.click('#sf [type=submit]'); await p.waitForTimeout(300);
   assert.deepEqual(await p.evaluate(id => { const pl = JSON.parse(localStorage.getItem('hoggy.v1')).trips.find(t => t.id === id).plan; return [pl.before, pl.after]; }, tripId), [1, 0]);
   assert.equal(await p.locator('.day-run').count(), 0);
+
+  /* review r3 fix 8: removing the trip removes its bookings, after a confirm that names them */
+  const n = (await api('GET', '/api/itinerary?trip=' + tripId)).items.length; assert.equal(n, 6);
+  await go('#/trips'); dialogs.length = 0; await p.click(`.ticket[data-trip="${tripId}"] [data-act=rmtrip]`); await p.waitForSelector(`.ticket[data-trip="${tripId}"]`, { state: 'detached' });
+  assert.deepEqual(dialogs, ['Remove this trip and its 6 bookings? Receipts stay, unlinked.']);
+  assert.deepEqual((await api('GET', '/api/itinerary?trip=' + tripId)).items, [], 'none left on the server');
 
   assert.deepEqual(errors, [], tag + ': console errors');
   assert.deepEqual(axeHits, [], tag + ': axe');
