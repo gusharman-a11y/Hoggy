@@ -1,0 +1,1646 @@
+[
+ {
+  "id": "rcs-england-advanced-trauma-life-support-atls-provider-course-glasgo-2026-12-02",
+  "remove": true,
+  "duplicateOfSession": "atls-full-glasgow-2026-12-02-regional",
+  "note": "dedupe-2026-12: same course date as course session atls-full-glasgow-2026-12-02-regional (atls, Glasgow, 2026-12-02); data/courses/sessions.json is the home for course dates. Row was \"RCS England Advanced Trauma Life Support (ATLS) Provider Course (Glasgow, 2 Dec 2026)\" (Glasgow, 2026-12-02)."
+ },
+ {
+  "id": "rcs-england-advanced-trauma-life-support-atls-provider-course-cambri-2026-12-03",
+  "remove": true,
+  "duplicateOfSession": "atls-full-cambridge-2026-12-03-regional",
+  "note": "dedupe-2026-12: same course date as course session atls-full-cambridge-2026-12-03-regional (atls, Cambridge, 2026-12-03); data/courses/sessions.json is the home for course dates. Row was \"RCS England Advanced Trauma Life Support (ATLS) Provider Course (Cambridge, 3 Dec 2026)\" (Cambridge, 2026-12-03)."
+ },
+ {
+  "id": "rcs-england-intermediate-skills-in-laparoscopic-surgery-course-londo-2026-12-03",
+  "remove": true,
+  "duplicateOfSession": "rcseng-islap-full-london-2026-12-03-rcs",
+  "note": "dedupe-2026-12: same course date as course session rcseng-islap-full-london-2026-12-03-rcs (rcseng-islap, London, 2026-12-03); data/courses/sessions.json is the home for course dates. Row was \"RCS England Intermediate Skills in Laparoscopic Surgery Course (London, 3 Dec 2026)\" (London, 2026-12-03)."
+ },
+ {
+  "id": "rcs-england-advanced-trauma-life-support-atls-reverification-course-2026-12-04",
+  "remove": true,
+  "duplicateOfSession": "atls-reverification-coventry-2026-12-04-regional",
+  "note": "dedupe-2026-12: same course date as course session atls-reverification-coventry-2026-12-04-regional (atls / reverification, Coventry, 2026-12-04); data/courses/sessions.json is the home for course dates. Row was \"RCS England Advanced Trauma Life Support (ATLS) Reverification Course (Coventry, 4 Dec 2026)\" (Coventry, 2026-12-04)."
+ },
+ {
+  "id": "rcs-england-advanced-trauma-life-support-atls-provider-course-ketter-2026-12-05",
+  "remove": true,
+  "duplicateOfSession": "atls-full-kettering-2026-12-05-regional",
+  "note": "dedupe-2026-12: same course date as course session atls-full-kettering-2026-12-05-regional (atls, Kettering, 2026-12-05); data/courses/sessions.json is the home for course dates. Row was \"RCS England Advanced Trauma Life Support (ATLS) Provider Course (Kettering, 5 Dec 2026)\" (Kettering, 2026-12-05)."
+ },
+ {
+  "id": "hostile-environment-surgical-training-hest-uk-edinburgh-dec-2026-2026-12-07",
+  "remove": true,
+  "duplicateOfSession": "rcsed-hest-edinburgh-2026-12-07-rcsed",
+  "note": "dedupe-2026-12: same course date as course session rcsed-hest-edinburgh-2026-12-07-rcsed (rcsed-hest, Edinburgh, 2026-12-07); data/courses/sessions.json is the home for course dates. Row was \"Hostile Environment Surgical Training (HEST-UK) (Edinburgh, Dec 2026)\" (Edinburgh, 2026-12-07)."
+ },
+ {
+  "id": "rcs-england-basic-surgical-skills-bss-course-london-7-dec-2026-2026-12-07",
+  "remove": true,
+  "duplicateOfSession": "bss-full-london-2026-12-07-rcs",
+  "note": "dedupe-2026-12: same course date as course session bss-full-london-2026-12-07-rcs (bss, London, 2026-12-07); data/courses/sessions.json is the home for course dates. Row was \"RCS England Basic Surgical Skills (BSS) Course (London, 7 Dec 2026)\" (London, 2026-12-07)."
+ },
+ {
+  "id": "minor-surgery-skills-entry-level-includes-dops-manchester-dec-2026-2026-12-08",
+  "remove": true,
+  "duplicateOfSession": "rcgp-minor-surgery-entry-manchester-2026-12-08",
+  "note": "dedupe-2026-12: same course date as course session rcgp-minor-surgery-entry-manchester-2026-12-08 (rcgp-minor-surgery-entry, Manchester, 2026-12-08); data/courses/sessions.json is the home for course dates. Row was \"Minor Surgery Skills – Entry Level (includes DOPS) (Manchester, Dec 2026)\" (Manchester, 2026-12-08)."
+ },
+ {
+  "id": "rcs-england-advanced-trauma-life-support-atls-instructor-course-harr-2026-12-08",
+  "remove": true,
+  "duplicateOfSession": "atls-instructor-harrogate-2026-12-08-regional",
+  "note": "dedupe-2026-12: same course date as course session atls-instructor-harrogate-2026-12-08-regional (atls / instructor, Harrogate, 2026-12-08); data/courses/sessions.json is the home for course dates. Row was \"RCS England Advanced Trauma Life Support (ATLS) Instructor Course (Harrogate, 8 Dec 2026)\" (Harrogate, 2026-12-08)."
+ },
+ {
+  "id": "rcs-england-basic-surgical-skills-bss-course-london-9-dec-2026-2026-12-09",
+  "remove": true,
+  "duplicateOfSession": "bss-full-london-2026-12-09-rcs",
+  "note": "dedupe-2026-12: same course date as course session bss-full-london-2026-12-09-rcs (bss, London, 2026-12-09); data/courses/sessions.json is the home for course dates. Row was \"RCS England Basic Surgical Skills (BSS) Course (London, 9 Dec 2026)\" (London, 2026-12-09)."
+ },
+ {
+  "id": "advanced-trauma-life-support-atls-provider-course-cork-dec-2026-2026-12-10",
+  "remove": true,
+  "duplicateOfSession": "atls-acs-ie-cork-2026-12-10-rcsi",
+  "note": "dedupe-2026-12: same course date as course session atls-acs-ie-cork-2026-12-10-rcsi (atls-acs, Cork, 2026-12-10); data/courses/sessions.json is the home for course dates. Row was \"Advanced Trauma Life Support (ATLS) Provider Course (Cork, Dec 2026)\" (Cork, 2026-12-10)."
+ },
+ {
+  "id": "advanced-trauma-life-support-atls-provider-course-galway-dec-2026-2026-12-10",
+  "remove": true,
+  "duplicateOfSession": "atls-acs-ie-galway-2026-12-10-rcsi",
+  "note": "dedupe-2026-12: same course date as course session atls-acs-ie-galway-2026-12-10-rcsi (atls-acs, Galway, 2026-12-10); data/courses/sessions.json is the home for course dates. Row was \"Advanced Trauma Life Support (ATLS) Provider Course (Galway, Dec 2026)\" (Galway, 2026-12-10)."
+ },
+ {
+  "id": "rcs-england-basic-surgical-skills-bss-course-leeds-10-dec-2026-2026-12-10",
+  "remove": true,
+  "duplicateOfSession": "bss-full-leeds-2026-12-10-regional",
+  "note": "dedupe-2026-12: same course date as course session bss-full-leeds-2026-12-10-regional (bss, Leeds, 2026-12-10); data/courses/sessions.json is the home for course dates. Row was \"RCS England Basic Surgical Skills (BSS) Course (Leeds, 10 Dec 2026)\" (Leeds, 2026-12-10)."
+ },
+ {
+  "id": "sam-famus-course-london-dec-2026-2026-12-10",
+  "remove": true,
+  "duplicateOfSession": "famus-famus-course-london-2026-12-10",
+  "note": "dedupe-2026-12: same course date as course session famus-famus-course-london-2026-12-10 (famus / famus-course, London, 2026-12-10); data/courses/sessions.json is the home for course dates. Row was \"SAM FAMUS Course (London, Dec 2026)\" (London, 2026-12-10)."
+ },
+ {
+  "id": "rcophth-minimally-invasive-glaucoma-surgery-migs-course-2026",
+  "remove": true,
+  "duplicateOfSession": "rcophth-migs-london-2026-12-11",
+  "note": "dedupe-2026-12: same course date as course session rcophth-migs-london-2026-12-11 (rcophth-migs, London, 2026-12-11); data/courses/sessions.json is the home for course dates. Row was \"RCOphth Minimally Invasive Glaucoma Surgery (MIGS) Course 2026\" (London, 2026-12-11)."
+ },
+ {
+  "id": "rcs-england-bss-baghdad-2026-12-11",
+  "remove": true,
+  "duplicateOfSession": "bss-full-bahgad-2026-12-11-rcs",
+  "note": "dedupe-2026-12: same course date as course session bss-full-bahgad-2026-12-11-rcs (bss, Bahgad, 2026-12-11); data/courses/sessions.json is the home for course dates. Row was \"RCS England Basic Surgical Skills (BSS) Course (Baghdad, 11 Dec 2026)\" (Baghdad, 2026-12-11)."
+ },
+ {
+  "id": "sam-ultrasound-assisted-lumbar-puncture-course-london-dec-2026-2026-12-11",
+  "remove": true,
+  "duplicateOfSession": "famus-ultrasound-assisted-lumbar-puncture-course-london-2026-12-11",
+  "note": "dedupe-2026-12: same course date as course session famus-ultrasound-assisted-lumbar-puncture-course-london-2026-12-11 (famus / ultrasound-assisted-lumbar-puncture-course, London, 2026-12-11); data/courses/sessions.json is the home for course dates. Row was \"SAM Ultrasound-Assisted Lumbar Puncture Course (London, Dec 2026)\" (London, 2026-12-11)."
+ },
+ {
+  "id": "rcs-england-advanced-trauma-life-support-atls-provider-course-manche-2026-12-12",
+  "remove": true,
+  "duplicateOfSession": "atls-full-manchester-2026-12-12-regional",
+  "note": "dedupe-2026-12: same course date as course session atls-full-manchester-2026-12-12-regional (atls, Manchester, 2026-12-12); data/courses/sessions.json is the home for course dates. Row was \"RCS England Advanced Trauma Life Support (ATLS) Provider Course (Manchester, 12 Dec 2026)\" (Manchester, 2026-12-12)."
+ },
+ {
+  "id": "rcs-england-care-of-the-critically-ill-surgical-patient-ccrisp-provi-2026-12-13",
+  "remove": true,
+  "duplicateOfSession": "ccrisp-full-riffa-2026-12-13-rcs",
+  "note": "dedupe-2026-12: same course date as course session ccrisp-full-riffa-2026-12-13-rcs (ccrisp, Riffa, 2026-12-13); data/courses/sessions.json is the home for course dates. Row was \"RCS England Care of the Critically Ill Surgical Patient CCrISP Provider Course (Riffa, 13 Dec 2026)\" (Riffa, 2026-12-13)."
+ },
+ {
+  "id": "basic-laparoscopic-skills-course-glasgow-dec-2026-2026-12-15",
+  "remove": true,
+  "duplicateOfSession": "rcpsg-basic-laparoscopic-skills-glasgow-2026-12-15-rcpsg",
+  "note": "dedupe-2026-12: same course date as course session rcpsg-basic-laparoscopic-skills-glasgow-2026-12-15-rcpsg (rcpsg-basic-laparoscopic-skills, Glasgow, 2026-12-15); data/courses/sessions.json is the home for course dates. Row was \"Basic Laparoscopic Skills Course (Glasgow, Dec 2026)\" (Glasgow, 2026-12-15)."
+ },
+ {
+  "id": "core-skills-in-orthopaedic-surgery-edinburgh-dec-2026-2026-12-15",
+  "remove": true,
+  "duplicateOfSession": "rcsed-core-ortho-edinburgh-2026-12-15-rcsed",
+  "note": "dedupe-2026-12: same course date as course session rcsed-core-ortho-edinburgh-2026-12-15-rcsed (rcsed-core-ortho, Edinburgh, 2026-12-15); data/courses/sessions.json is the home for course dates. Row was \"Core Skills in Orthopaedic Surgery (Edinburgh, Dec 2026)\" (Edinburgh, 2026-12-15)."
+ },
+ {
+  "id": "rcs-england-advanced-trauma-life-support-atls-provider-course-london-2026-12-15",
+  "remove": true,
+  "duplicateOfSession": "atls-full-london-2026-12-15-rcs",
+  "note": "dedupe-2026-12: same course date as course session atls-full-london-2026-12-15-rcs (atls, London, 2026-12-15); data/courses/sessions.json is the home for course dates. Row was \"RCS England Advanced Trauma Life Support (ATLS) Provider Course (London, 15 Dec 2026)\" (London, 2026-12-15)."
+ },
+ {
+  "id": "rcs-england-advanced-trauma-life-support-atls-instructor-course-lond-2026-12-17",
+  "remove": true,
+  "duplicateOfSession": "atls-instructor-london-2026-12-17-rcs",
+  "note": "dedupe-2026-12: same course date as course session atls-instructor-london-2026-12-17-rcs (atls / instructor, London, 2026-12-17); data/courses/sessions.json is the home for course dates. Row was \"RCS England Advanced Trauma Life Support (ATLS) Instructor Course (London, 17 Dec 2026)\" (London, 2026-12-17)."
+ },
+ {
+  "id": "rcs-england-advanced-trauma-nursing-course-atnc-instructor-course-lo-2026-12-17",
+  "remove": true,
+  "duplicateOfSession": "atnc-instructor-london-2026-12-17-rcs",
+  "note": "dedupe-2026-12: same course date as course session atnc-instructor-london-2026-12-17-rcs (atnc / instructor, London, 2026-12-17); data/courses/sessions.json is the home for course dates. Row was \"RCS England Advanced Trauma Nursing Course (ATNC) Instructor Course (London, 17 Dec 2026)\" (London, 2026-12-17)."
+ },
+ {
+  "id": "rcs-england-advanced-trauma-life-support-atls-instructor-course-lond-2026-12-19",
+  "remove": true,
+  "duplicateOfSession": "atls-instructor-london-2026-12-19-rcs",
+  "note": "dedupe-2026-12: same course date as course session atls-instructor-london-2026-12-19-rcs (atls / instructor, London, 2026-12-19); data/courses/sessions.json is the home for course dates. Row was \"RCS England Advanced Trauma Life Support (ATLS) Instructor Course (London, 19 Dec 2026)\" (London, 2026-12-19)."
+ },
+ {
+  "id": "rcs-england-advanced-trauma-life-support-atls-provider-course-manche-2026-12-19",
+  "remove": true,
+  "duplicateOfSession": "atls-full-manchester-2026-12-19-regional",
+  "note": "dedupe-2026-12: same course date as course session atls-full-manchester-2026-12-19-regional (atls, Manchester, 2026-12-19); data/courses/sessions.json is the home for course dates. Row was \"RCS England Advanced Trauma Life Support (ATLS) Provider Course (Manchester, 19 Dec 2026)\" (Manchester, 2026-12-19)."
+ },
+ {
+  "id": "rcs-england-advanced-trauma-life-support-atls-instructor-course-lond-2026-12-21",
+  "remove": true,
+  "duplicateOfSession": "atls-instructor-london-2026-12-21-rcs",
+  "note": "dedupe-2026-12: same course date as course session atls-instructor-london-2026-12-21-rcs (atls / instructor, London, 2026-12-21); data/courses/sessions.json is the home for course dates. Row was \"RCS England Advanced Trauma Life Support (ATLS) Instructor Course (London, 21 Dec 2026)\" (London, 2026-12-21)."
+ },
+ {
+  "id": "rcs-england-care-of-the-critically-ill-surgical-patient-ccrisp-provi-2026-12-27",
+  "remove": true,
+  "duplicateOfSession": "ccrisp-full-cairo-2026-12-27-rcs",
+  "note": "dedupe-2026-12: same course date as course session ccrisp-full-cairo-2026-12-27-rcs (ccrisp, Cairo, 2026-12-27); data/courses/sessions.json is the home for course dates. Row was \"RCS England Care of the Critically Ill Surgical Patient CCrISP Provider Course (Cairo, 27 Dec 2026)\" (Cairo, 2026-12-27)."
+ },
+ {
+  "id": "rcs-england-advanced-trauma-life-support-atls-provider-course-london-2027-01-05",
+  "remove": true,
+  "duplicateOfSession": "atls-full-london-2027-01-05-rcs",
+  "note": "dedupe-2026-12: same course date as course session atls-full-london-2027-01-05-rcs (atls, London, 2027-01-05); data/courses/sessions.json is the home for course dates. Row was \"RCS England Advanced Trauma Life Support (ATLS) Provider Course (London, 5 Jan 2027)\" (London, 2027-01-05)."
+ },
+ {
+  "id": "rcs-england-advanced-trauma-life-support-atls-provider-course-london-2027-01-07",
+  "remove": true,
+  "duplicateOfSession": "atls-full-london-2027-01-07-rcs",
+  "note": "dedupe-2026-12: same course date as course session atls-full-london-2027-01-07-rcs (atls, London, 2027-01-07); data/courses/sessions.json is the home for course dates. Row was \"RCS England Advanced Trauma Life Support (ATLS) Provider Course (London, 7 Jan 2027)\" (London, 2027-01-07)."
+ },
+ {
+  "id": "rcs-england-advanced-trauma-life-support-atls-reverification-course-2027-01-09",
+  "remove": true,
+  "duplicateOfSession": "atls-reverification-cirencester-2027-01-09-regional",
+  "note": "dedupe-2026-12: same course date as course session atls-reverification-cirencester-2027-01-09-regional (atls / reverification, Cirencester, 2027-01-09); data/courses/sessions.json is the home for course dates. Row was \"RCS England Advanced Trauma Life Support (ATLS) Reverification Course (Cirencester, 9 Jan 2027)\" (Cirencester, 2027-01-09)."
+ },
+ {
+  "id": "rcs-england-advanced-trauma-life-support-atls-reverification-course-2027-01-10",
+  "remove": true,
+  "duplicateOfSession": "atls-reverification-cirencester-2027-01-10-regional",
+  "note": "dedupe-2026-12: same course date as course session atls-reverification-cirencester-2027-01-10-regional (atls / reverification, Cirencester, 2027-01-10); data/courses/sessions.json is the home for course dates. Row was \"RCS England Advanced Trauma Life Support (ATLS) Reverification Course (Cirencester, 10 Jan 2027)\" (Cirencester, 2027-01-10)."
+ },
+ {
+  "id": "care-of-the-critically-ill-surgical-patient-ccrisp-glasgow-jan-202-2027-01-11",
+  "remove": true,
+  "duplicateOfSession": "ccrisp-full-glasgow-2027-01-11-regional",
+  "note": "dedupe-2026-12: same course date as course session ccrisp-full-glasgow-2027-01-11-regional (ccrisp, Glasgow, 2027-01-11); data/courses/sessions.json is the home for course dates. Row was \"Care of the Critically Ill Surgical Patient (CCrISP) (Glasgow, Jan 2027)\" (Glasgow, 2027-01-11)."
+ },
+ {
+  "id": "rcs-england-care-of-the-critically-ill-surgical-patient-ccrisp-provi-2027-01-11",
+  "remove": true,
+  "duplicateOfSession": "ccrisp-full-glasgow-2027-01-11-regional",
+  "note": "dedupe-2026-12: same course date as course session ccrisp-full-glasgow-2027-01-11-regional (ccrisp, Glasgow, 2027-01-11); data/courses/sessions.json is the home for course dates. Row was \"RCS England Care of the Critically Ill Surgical Patient CCrISP Provider Course (Glasgow, 11 Jan 2027)\" (Glasgow, 2027-01-11)."
+ },
+ {
+  "id": "rcs-england-care-of-the-critically-ill-surgical-patient-ccrisp-provi-2027-01-13",
+  "remove": true,
+  "duplicateOfSession": "ccrisp-full-london-2027-01-13-rcs",
+  "note": "dedupe-2026-12: same course date as course session ccrisp-full-london-2027-01-13-rcs (ccrisp, London, 2027-01-13); data/courses/sessions.json is the home for course dates. Row was \"RCS England Care of the Critically Ill Surgical Patient CCrISP Provider Course (London, 13 Jan 2027)\" (London, 2027-01-13)."
+ },
+ {
+  "id": "rcs-england-advanced-trauma-life-support-atls-provider-course-chelms-2027-01-14",
+  "remove": true,
+  "duplicateOfSession": "atls-full-greater-london-chelmsford-2027-01-14-regional",
+  "note": "dedupe-2026-12: same course date as course session atls-full-greater-london-chelmsford-2027-01-14-regional (atls, Greater London (Chelmsford), 2027-01-14); data/courses/sessions.json is the home for course dates. Row was \"RCS England Advanced Trauma Life Support (ATLS) Provider Course (Chelmsford, 14 Jan 2027)\" (Chelmsford, 2027-01-14)."
+ },
+ {
+  "id": "rcs-england-basic-surgical-skills-bss-course-manchester-14-jan-2027-2027-01-14",
+  "remove": true,
+  "duplicateOfSession": "bss-full-manchester-2027-01-14-regional",
+  "note": "dedupe-2026-12: same course date as course session bss-full-manchester-2027-01-14-regional (bss, Manchester, 2027-01-14); data/courses/sessions.json is the home for course dates. Row was \"RCS England Basic Surgical Skills (BSS) Course (Manchester, 14 Jan 2027)\" (Manchester, 2027-01-14)."
+ },
+ {
+  "id": "rcs-england-advanced-trauma-life-support-atls-provider-course-cheste-2027-01-16",
+  "remove": true,
+  "duplicateOfSession": "atls-full-chesterfield-2027-01-16-regional",
+  "note": "dedupe-2026-12: same course date as course session atls-full-chesterfield-2027-01-16-regional (atls, Chesterfield, 2027-01-16); data/courses/sessions.json is the home for course dates. Row was \"RCS England Advanced Trauma Life Support (ATLS) Provider Course (Chesterfield, 16 Jan 2027)\" (Chesterfield, 2027-01-16)."
+ },
+ {
+  "id": "rcs-england-basic-surgical-skills-bss-course-kettering-16-jan-2027-2027-01-16",
+  "remove": true,
+  "duplicateOfSession": "bss-full-kettering-2027-01-16-regional",
+  "note": "dedupe-2026-12: same course date as course session bss-full-kettering-2027-01-16-regional (bss, Kettering, 2027-01-16); data/courses/sessions.json is the home for course dates. Row was \"RCS England Basic Surgical Skills (BSS) Course (Kettering, 16 Jan 2027)\" (Kettering, 2027-01-16)."
+ },
+ {
+  "id": "rcs-england-basic-surgical-skills-bss-course-guildford-18-jan-2027-2027-01-18",
+  "remove": true,
+  "duplicateOfSession": "bss-full-guildford-2027-01-18-regional",
+  "note": "dedupe-2026-12: same course date as course session bss-full-guildford-2027-01-18-regional (bss, Guildford, 2027-01-18); data/courses/sessions.json is the home for course dates. Row was \"RCS England Basic Surgical Skills (BSS) Course (Guildford, 18 Jan 2027)\" (Guildford, 2027-01-18)."
+ },
+ {
+  "id": "sam-famus-course-london-18-jan-2027",
+  "remove": true,
+  "duplicateOfSession": "famus-famus-course-london-2027-01-18",
+  "note": "dedupe-2026-12: same course date as course session famus-famus-course-london-2027-01-18 (famus / famus-course, London, 2027-01-18); data/courses/sessions.json is the home for course dates. Row was \"SAM FAMUS Course (London, 18 Jan 2027)\" (London, 2027-01-18)."
+ },
+ {
+  "id": "rcs-england-basic-surgical-skills-bss-course-london-20-jan-2027-2027-01-20",
+  "remove": true,
+  "duplicateOfSession": "bss-full-london-2027-01-20-rcs",
+  "note": "dedupe-2026-12: same course date as course session bss-full-london-2027-01-20-rcs (bss, London, 2027-01-20); data/courses/sessions.json is the home for course dates. Row was \"RCS England Basic Surgical Skills (BSS) Course (London, 20 Jan 2027)\" (London, 2027-01-20)."
+ },
+ {
+  "id": "rcog-basic-practical-skills-course-nottingham-jan-2027",
+  "remove": true,
+  "duplicateOfSession": "rcog-basic-practical-skills-nottingham-2027-01-21",
+  "note": "dedupe-2026-12: same course date as course session rcog-basic-practical-skills-nottingham-2027-01-21 (rcog-basic-practical-skills, Nottingham, 2027-01-21); data/courses/sessions.json is the home for course dates. Row was \"RCOG Basic Practical Skills Course (Nottingham, Jan 2027)\" (Nottingham, 2027-01-21)."
+ },
+ {
+  "id": "rcog-basic-practical-skills-course-pune-jan-2027",
+  "remove": true,
+  "duplicateOfSession": "rcog-basic-practical-skills-pune-2027-01-22",
+  "note": "dedupe-2026-12: same course date as course session rcog-basic-practical-skills-pune-2027-01-22 (rcog-basic-practical-skills, Pune, 2027-01-22); data/courses/sessions.json is the home for course dates. Row was \"RCOG Basic Practical Skills Course (Pune, Jan 2027)\" (Pune, 2027-01-22)."
+ },
+ {
+  "id": "rcs-england-basic-surgical-skills-bss-course-london-22-jan-2027-2027-01-22",
+  "remove": true,
+  "duplicateOfSession": "bss-full-london-2027-01-22-rcs",
+  "note": "dedupe-2026-12: same course date as course session bss-full-london-2027-01-22-rcs (bss, London, 2027-01-22); data/courses/sessions.json is the home for course dates. Row was \"RCS England Basic Surgical Skills (BSS) Course (London, 22 Jan 2027)\" (London, 2027-01-22)."
+ },
+ {
+  "id": "oncoplastic-breast-surgery-course-ajman-jan-2027-2027-01-23",
+  "remove": true,
+  "duplicateOfSession": "rcsed-oncoplastic-breast-ajman-2027-01-23-rcsed",
+  "note": "dedupe-2026-12: same course date as course session rcsed-oncoplastic-breast-ajman-2027-01-23-rcsed (rcsed-oncoplastic-breast, Ajman, 2027-01-23); data/courses/sessions.json is the home for course dates. Row was \"Oncoplastic Breast Surgery Course (Ajman, Jan 2027)\" (Ajman, 2027-01-23)."
+ },
+ {
+  "id": "rcog-robust-assisted-birth-simulation-training-abu-dhabi-jan-2027",
+  "remove": true,
+  "duplicateOfSession": "rcog-robust-abu-dhabi-2027-01-23",
+  "note": "dedupe-2026-12: same course date as course session rcog-robust-abu-dhabi-2027-01-23 (rcog-robust, Abu Dhabi, 2027-01-23); data/courses/sessions.json is the home for course dates. Row was \"RCOG ROBuST Assisted Birth Simulation Training (Abu Dhabi, Jan 2027)\" (Abu Dhabi, 2027-01-23)."
+ },
+ {
+  "id": "rcog-robust-assisted-birth-simulation-training-pune-jan-2027",
+  "remove": true,
+  "duplicateOfSession": "rcog-robust-pune-2027-01-23",
+  "note": "dedupe-2026-12: same course date as course session rcog-robust-pune-2027-01-23 (rcog-robust, Pune, 2027-01-23); data/courses/sessions.json is the home for course dates. Row was \"RCOG ROBuST Assisted Birth Simulation Training (Pune, Jan 2027)\" (Pune, 2027-01-23)."
+ },
+ {
+  "id": "rcs-england-surgical-skills-for-students-and-health-professionals-ss-2027-01-23",
+  "remove": true,
+  "duplicateOfSession": "rcseng-ssshp-full-manchester-2027-01-23-regional",
+  "note": "dedupe-2026-12: same course date as course session rcseng-ssshp-full-manchester-2027-01-23-regional (rcseng-ssshp, Manchester, 2027-01-23); data/courses/sessions.json is the home for course dates. Row was \"RCS England Surgical Skills for Students and Health Professionals (SSSHP) Course (Manchester, 23 Jan 2027)\" (Manchester, 2027-01-23)."
+ },
+ {
+  "id": "rcs-england-ccrisp-provider-hull-2027-01-25",
+  "remove": true,
+  "duplicateOfSession": "ccrisp-full-hull-2027-01-25-regional",
+  "note": "dedupe-2026-12: same course date as course session ccrisp-full-hull-2027-01-25-regional (ccrisp, Hull, 2027-01-25); data/courses/sessions.json is the home for course dates. Row was \"RCS England Care of the Critically Ill Surgical Patient (CCrISP) Provider Course (Hull, 25 Jan 2027)\" (Hull, 2027-01-25)."
+ },
+ {
+  "id": "rcs-england-core-skills-in-laparoscopic-surgery-course-london-25-jan-2027-01-25",
+  "remove": true,
+  "duplicateOfSession": "rcseng-cslap-full-london-2027-01-25-rcs",
+  "note": "dedupe-2026-12: same course date as course session rcseng-cslap-full-london-2027-01-25-rcs (rcseng-cslap, London, 2027-01-25); data/courses/sessions.json is the home for course dates. Row was \"RCS England Core Skills in Laparoscopic Surgery Course (London, 25 Jan 2027)\" (London, 2027-01-25)."
+ },
+ {
+  "id": "rcs-england-specialty-skills-in-emergency-surgery-and-trauma-sset-co-2027-01-26",
+  "remove": true,
+  "duplicateOfSession": "rcseng-sset-full-london-2027-01-26-rcs",
+  "note": "dedupe-2026-12: same course date as course session rcseng-sset-full-london-2027-01-26-rcs (rcseng-sset, London, 2027-01-26); data/courses/sessions.json is the home for course dates. Row was \"RCS England Specialty Skills in Emergency Surgery and Trauma (SSET) Course (London, 26 Jan 2027)\" (London, 2027-01-26)."
+ },
+ {
+  "id": "head-and-neck-dissection-course-glasgow-jan-2027-2027-01-27",
+  "remove": true,
+  "duplicateOfSession": "rcpsg-head-neck-dissection-glasgow-2027-01-27-rcpsg",
+  "note": "dedupe-2026-12: same course date as course session rcpsg-head-neck-dissection-glasgow-2027-01-27-rcpsg (rcpsg-head-neck-dissection, Glasgow, 2027-01-27); data/courses/sessions.json is the home for course dates. Row was \"Head and Neck Dissection Course (Glasgow, Jan 2027)\" (Glasgow, 2027-01-27)."
+ },
+ {
+  "id": "rcog-basic-practical-skills-course-london-27-jan-2027-2027-01-27",
+  "remove": true,
+  "duplicateOfSession": "rcog-basic-practical-skills-london-2027-01-27",
+  "note": "dedupe-2026-12: same course date as course session rcog-basic-practical-skills-london-2027-01-27 (rcog-basic-practical-skills, London, 2027-01-27); data/courses/sessions.json is the home for course dates. Row was \"RCOG Basic Practical Skills Course (London, 27 Jan 2027)\" (London, 2027-01-27)."
+ },
+ {
+  "id": "rcs-england-definitive-surgical-trauma-skills-dsts-course-brighton-2-2027-01-27",
+  "remove": true,
+  "duplicateOfSession": "dsts-full-brighton-2027-01-27-regional",
+  "note": "dedupe-2026-12: same course date as course session dsts-full-brighton-2027-01-27-regional (dsts, Brighton, 2027-01-27); data/courses/sessions.json is the home for course dates. Row was \"RCS England Definitive Surgical Trauma Skills (DSTS) Course (Brighton, 27 Jan 2027)\" (Brighton, 2027-01-27)."
+ },
+ {
+  "id": "basic-surgical-skills-course-glasgow-28-jan-2027-2027-01-28",
+  "remove": true,
+  "duplicateOfSession": "bss-glasgow-2027-01-28-rcpsg",
+  "note": "dedupe-2026-12: same course date as course session bss-glasgow-2027-01-28-rcpsg (bss, Glasgow, 2027-01-28); data/courses/sessions.json is the home for course dates. Row was \"Basic Surgical Skills Course (Glasgow, 28 Jan 2027)\" (Glasgow, 2027-01-28)."
+ },
+ {
+  "id": "minor-surgery-skills-entry-level-includes-dops-swindon-jan-2027-2027-01-28",
+  "remove": true,
+  "duplicateOfSession": "rcgp-minor-surgery-entry-swindon-2027-01-28",
+  "note": "dedupe-2026-12: same course date as course session rcgp-minor-surgery-entry-swindon-2027-01-28 (rcgp-minor-surgery-entry, Swindon, 2027-01-28); data/courses/sessions.json is the home for course dates. Row was \"Minor Surgery Skills – Entry Level (includes DOPS) (Swindon, Jan 2027)\" (Swindon, 2027-01-28)."
+ },
+ {
+  "id": "rcog-basic-practical-skills-course-london-28-jan-2027-2027-01-28",
+  "remove": true,
+  "duplicateOfSession": "rcog-basic-practical-skills-london-2027-01-28",
+  "note": "dedupe-2026-12: same course date as course session rcog-basic-practical-skills-london-2027-01-28 (rcog-basic-practical-skills, London, 2027-01-28); data/courses/sessions.json is the home for course dates. Row was \"RCOG Basic Practical Skills Course (London, 28 Jan 2027)\" (London, 2027-01-28)."
+ },
+ {
+  "id": "rcs-england-advanced-trauma-life-support-atls-provider-course-cherts-2027-01-28",
+  "remove": true,
+  "duplicateOfSession": "atls-full-chertsey-2027-01-28-regional",
+  "note": "dedupe-2026-12: same course date as course session atls-full-chertsey-2027-01-28-regional (atls, Chertsey, 2027-01-28); data/courses/sessions.json is the home for course dates. Row was \"RCS England Advanced Trauma Life Support (ATLS) Provider Course (Chertsey, 28 Jan 2027)\" (Chertsey, 2027-01-28)."
+ },
+ {
+  "id": "rcs-england-pre-hospital-and-emergency-department-resuscitative-thora-2027-01-28",
+  "remove": true,
+  "duplicateOfSession": "rcseng-pert-full-london-2027-01-28-rcs",
+  "note": "dedupe-2026-12: same course date as course session rcseng-pert-full-london-2027-01-28-rcs (rcseng-pert, London, 2027-01-28); data/courses/sessions.json is the home for course dates. Row was \"RCS England Pre-Hospital and Emergency Department Resuscitative Thoracotomy (PERT) Course (London, 28 Jan 2027)\" (London, 2027-01-28)."
+ },
+ {
+  "id": "rcs-england-surgical-skills-for-students-and-health-professionals-ss-2027-01-28",
+  "remove": true,
+  "duplicateOfSession": "rcseng-ssshp-full-london-2027-01-28-rcs",
+  "note": "dedupe-2026-12: same course date as course session rcseng-ssshp-full-london-2027-01-28-rcs (rcseng-ssshp, London, 2027-01-28); data/courses/sessions.json is the home for course dates. Row was \"RCS England Surgical Skills for Students and Health Professionals (SSSHP) Course (London, 28 Jan 2027)\" (London, 2027-01-28)."
+ },
+ {
+  "id": "sam-famus-course-london-28-jan-2027",
+  "remove": true,
+  "duplicateOfSession": "famus-famus-course-london-2027-01-28",
+  "note": "dedupe-2026-12: same course date as course session famus-famus-course-london-2027-01-28 (famus / famus-course, London, 2027-01-28); data/courses/sessions.json is the home for course dates. Row was \"SAM FAMUS Course (London, 28 Jan 2027)\" (London, 2027-01-28)."
+ },
+ {
+  "id": "rcs-england-advanced-trauma-life-support-atls-provider-course-manche-2027-01-30",
+  "remove": true,
+  "duplicateOfSession": "atls-full-manchester-2027-01-30-regional",
+  "note": "dedupe-2026-12: same course date as course session atls-full-manchester-2027-01-30-regional (atls, Manchester, 2027-01-30); data/courses/sessions.json is the home for course dates. Row was \"RCS England Advanced Trauma Life Support (ATLS) Provider Course (Manchester, 30 Jan 2027)\" (Manchester, 2027-01-30)."
+ },
+ {
+  "id": "edinburgh-hand-course-edinburgh-feb-2027-2027-02-01",
+  "remove": true,
+  "duplicateOfSession": "rcsed-hand-edinburgh-2027-02-01-rcsed",
+  "note": "dedupe-2026-12: same course date as course session rcsed-hand-edinburgh-2027-02-01-rcsed (rcsed-hand, Edinburgh, 2027-02-01); data/courses/sessions.json is the home for course dates. Row was \"Edinburgh Hand Course (Edinburgh, Feb 2027)\" (Edinburgh, 2027-02-01)."
+ },
+ {
+  "id": "rcog-robust-assisted-birth-simulation-training-pune-feb-2027",
+  "remove": true,
+  "duplicateOfSession": "rcog-robust-pune-2027-02-01",
+  "note": "dedupe-2026-12: same course date as course session rcog-robust-pune-2027-02-01 (rcog-robust, Pune, 2027-02-01); data/courses/sessions.json is the home for course dates. Row was \"RCOG ROBuST Assisted Birth Simulation Training (Pune, Feb 2027)\" (Pune, 2027-02-01)."
+ },
+ {
+  "id": "rcophth-human-factors-in-action-cataract-complication-simulation-2027",
+  "remove": true,
+  "duplicateOfSession": "rcophth-cataract-complications-simulation-london-2027-02-02",
+  "note": "dedupe-2026-12: same course date as course session rcophth-cataract-complications-simulation-london-2027-02-02 (rcophth-cataract-complications-simulation, London, 2027-02-02); data/courses/sessions.json is the home for course dates. Row was \"RCOphth Human Factors in Action: Cataract Complication Simulation 2027\" (London, 2027-02-02)."
+ },
+ {
+  "id": "rcs-england-advanced-trauma-life-support-atls-provider-course-london-2027-02-02",
+  "remove": true,
+  "duplicateOfSession": "atls-full-london-2027-02-02-rcs",
+  "note": "dedupe-2026-12: same course date as course session atls-full-london-2027-02-02-rcs (atls, London, 2027-02-02); data/courses/sessions.json is the home for course dates. Row was \"RCS England Advanced Trauma Life Support (ATLS) Provider Course (London, 2 Feb 2027)\" (London, 2027-02-02)."
+ },
+ {
+  "id": "minor-surgery-skills-entry-level-includes-dops-london-feb-2027-2027-02-04",
+  "remove": true,
+  "duplicateOfSession": "rcgp-minor-surgery-entry-london-2027-02-04",
+  "note": "dedupe-2026-12: same course date as course session rcgp-minor-surgery-entry-london-2027-02-04 (rcgp-minor-surgery-entry, London, 2027-02-04); data/courses/sessions.json is the home for course dates. Row was \"Minor Surgery Skills – Entry Level (includes DOPS) (London, Feb 2027)\" (London, 2027-02-04)."
+ },
+ {
+  "id": "rcs-england-advanced-trauma-life-support-atls-provider-course-london-2027-02-04",
+  "remove": true,
+  "duplicateOfSession": "atls-full-london-2027-02-04-rcs",
+  "note": "dedupe-2026-12: same course date as course session atls-full-london-2027-02-04-rcs (atls, London, 2027-02-04); data/courses/sessions.json is the home for course dates. Row was \"RCS England Advanced Trauma Life Support (ATLS) Provider Course (London, 4 Feb 2027)\" (London, 2027-02-04)."
+ },
+ {
+  "id": "rcs-england-basic-surgical-skills-bss-course-hastings-4-feb-2027-2027-02-04",
+  "remove": true,
+  "duplicateOfSession": "bss-full-hastings-2027-02-04-regional",
+  "note": "dedupe-2026-12: same course date as course session bss-full-hastings-2027-02-04-regional (bss, Hastings, 2027-02-04); data/courses/sessions.json is the home for course dates. Row was \"RCS England Basic Surgical Skills (BSS) Course (Hastings, 4 Feb 2027)\" (Hastings, 2027-02-04)."
+ },
+ {
+  "id": "bdi-sonografie-grundkurs-berlin-feb-2027",
+  "remove": true,
+  "duplicateOfSession": "degum-internal-medicine-grundkurs-berlin-2027-02-05",
+  "note": "dedupe-2026-12: same course date as course session degum-internal-medicine-grundkurs-berlin-2027-02-05 (degum-internal-medicine / grundkurs-abdomen-und-retroperitoneum-e-fast-erweitertes-fokussiertes-assessemen, Berlin, 2027-02-05); data/courses/sessions.json is the home for course dates. Row was \"BDI Sonografie Grundkurs (Berlin, Feb 2027)\" (Berlin, 2027-02-05). Matched by hand: translated name: BDI Sonografie Grundkurs = DEGUM internal-medicine Grundkurs held at BDI e.V., Robert-Koch-Platz 9, Berlin, same dates."
+ },
+ {
+  "id": "principles-of-casting-for-orthopaedic-trainees-course-glasgow-feb-2027-02-05",
+  "remove": true,
+  "duplicateOfSession": "rcpsg-casting-orthopaedic-trainees-glasgow-2027-02-05-rcpsg",
+  "note": "dedupe-2026-12: same course date as course session rcpsg-casting-orthopaedic-trainees-glasgow-2027-02-05-rcpsg (rcpsg-casting-orthopaedic-trainees, Glasgow, 2027-02-05); data/courses/sessions.json is the home for course dates. Row was \"Principles of Casting for Orthopaedic Trainees Course (Glasgow, Feb 2027)\" (Glasgow, 2027-02-05)."
+ },
+ {
+  "id": "rcs-england-advanced-trauma-life-support-atls-provider-course-london-2027-02-06",
+  "remove": true,
+  "duplicateOfSession": "atls-full-london-2027-02-06-rcs",
+  "note": "dedupe-2026-12: same course date as course session atls-full-london-2027-02-06-rcs (atls, London, 2027-02-06); data/courses/sessions.json is the home for course dates. Row was \"RCS England Advanced Trauma Life Support (ATLS) Provider Course (London, 6 Feb 2027)\" (London, 2027-02-06)."
+ },
+ {
+  "id": "deviser-definitive-vascular-injury-surgical-evaluation-and-recon-2027-02-08",
+  "remove": true,
+  "duplicateOfSession": "rcsed-deviser-edinburgh-2027-02-08-rcsed",
+  "note": "dedupe-2026-12: same course date as course session rcsed-deviser-edinburgh-2027-02-08-rcsed (rcsed-deviser, Edinburgh, 2027-02-08); data/courses/sessions.json is the home for course dates. Row was \"DEVISER: Definitive Vascular Injury Surgical Evaluation and Reconstruction (Edinburgh, Feb 2027)\" (Edinburgh, 2027-02-08)."
+ },
+ {
+  "id": "rcs-england-advanced-trauma-life-support-atls-instructor-course-lond-2027-02-08",
+  "remove": true,
+  "duplicateOfSession": "atls-instructor-london-2027-02-08-rcs",
+  "note": "dedupe-2026-12: same course date as course session atls-instructor-london-2027-02-08-rcs (atls / instructor, London, 2027-02-08); data/courses/sessions.json is the home for course dates. Row was \"RCS England Advanced Trauma Life Support (ATLS) Instructor Course (London, 8 Feb 2027)\" (London, 2027-02-08)."
+ },
+ {
+  "id": "minor-surgery-skills-entry-level-includes-dops-birmingham-feb-2027-2027-02-09",
+  "remove": true,
+  "duplicateOfSession": "rcgp-minor-surgery-entry-birmingham-2027-02-09",
+  "note": "dedupe-2026-12: same course date as course session rcgp-minor-surgery-entry-birmingham-2027-02-09 (rcgp-minor-surgery-entry, Birmingham, 2027-02-09); data/courses/sessions.json is the home for course dates. Row was \"Minor Surgery Skills – Entry Level (includes DOPS) (Birmingham, Feb 2027)\" (Birmingham, 2027-02-09)."
+ },
+ {
+  "id": "rcs-england-advanced-trauma-life-support-atls-instructor-course-harr-2027-02-09",
+  "remove": true,
+  "duplicateOfSession": "atls-instructor-harrogate-2027-02-09-regional",
+  "note": "dedupe-2026-12: same course date as course session atls-instructor-harrogate-2027-02-09-regional (atls / instructor, Harrogate, 2027-02-09); data/courses/sessions.json is the home for course dates. Row was \"RCS England Advanced Trauma Life Support (ATLS) Instructor Course (Harrogate, 9 Feb 2027)\" (Harrogate, 2027-02-09)."
+ },
+ {
+  "id": "rcs-england-advanced-trauma-life-support-atls-instructor-course-lond-2027-02-10",
+  "remove": true,
+  "duplicateOfSession": "atls-instructor-london-2027-02-10-rcs",
+  "note": "dedupe-2026-12: same course date as course session atls-instructor-london-2027-02-10-rcs (atls / instructor, London, 2027-02-10); data/courses/sessions.json is the home for course dates. Row was \"RCS England Advanced Trauma Life Support (ATLS) Instructor Course (London, 10 Feb 2027)\" (London, 2027-02-10)."
+ },
+ {
+  "id": "rcs-england-advanced-trauma-nursing-course-atnc-instructor-course-lo-2027-02-10",
+  "remove": true,
+  "duplicateOfSession": "atnc-instructor-london-2027-02-10-rcs",
+  "note": "dedupe-2026-12: same course date as course session atnc-instructor-london-2027-02-10-rcs (atnc / instructor, London, 2027-02-10); data/courses/sessions.json is the home for course dates. Row was \"RCS England Advanced Trauma Nursing Course (ATNC) Instructor Course (London, 10 Feb 2027)\" (London, 2027-02-10)."
+ },
+ {
+  "id": "rcs-england-basic-surgical-skills-bss-course-liverpool-10-feb-2027-2027-02-10",
+  "remove": true,
+  "duplicateOfSession": "bss-full-liverpool-2027-02-10-regional",
+  "note": "dedupe-2026-12: same course date as course session bss-full-liverpool-2027-02-10-regional (bss, Liverpool, 2027-02-10); data/courses/sessions.json is the home for course dates. Row was \"RCS England Basic Surgical Skills (BSS) Course (Liverpool, 10 Feb 2027)\" (Liverpool, 2027-02-10)."
+ },
+ {
+  "id": "rcs-england-advanced-trauma-life-support-atls-provider-course-cambri-2027-02-11",
+  "remove": true,
+  "duplicateOfSession": "atls-full-cambridge-2027-02-11-regional",
+  "note": "dedupe-2026-12: same course date as course session atls-full-cambridge-2027-02-11-regional (atls, Cambridge, 2027-02-11); data/courses/sessions.json is the home for course dates. Row was \"RCS England Advanced Trauma Life Support (ATLS) Provider Course (Cambridge, 11 Feb 2027)\" (Cambridge, 2027-02-11)."
+ },
+ {
+  "id": "basic-orthopaedic-procedural-skills-course-glasgow-feb-2027-2027-02-12",
+  "remove": true,
+  "duplicateOfSession": "rcpsg-basic-orthopaedic-procedural-skills-glasgow-2027-02-12-rcpsg",
+  "note": "dedupe-2026-12: same course date as course session rcpsg-basic-orthopaedic-procedural-skills-glasgow-2027-02-12-rcpsg (rcpsg-basic-orthopaedic-procedural-skills, Glasgow, 2027-02-12); data/courses/sessions.json is the home for course dates. Row was \"Basic Orthopaedic Procedural Skills Course (Glasgow, Feb 2027)\" (Glasgow, 2027-02-12)."
+ },
+ {
+  "id": "rcs-england-advanced-trauma-life-support-atls-instructor-course-lond-2027-02-12",
+  "remove": true,
+  "duplicateOfSession": "atls-instructor-london-2027-02-12-rcs",
+  "note": "dedupe-2026-12: same course date as course session atls-instructor-london-2027-02-12-rcs (atls / instructor, London, 2027-02-12); data/courses/sessions.json is the home for course dates. Row was \"RCS England Advanced Trauma Life Support (ATLS) Instructor Course (London, 12 Feb 2027)\" (London, 2027-02-12)."
+ },
+ {
+  "id": "rcs-england-care-of-the-critically-ill-surgical-patient-ccrisp-provi-2027-02-12",
+  "remove": true,
+  "duplicateOfSession": "ccrisp-full-navi-mumbai-2027-02-12-rcs",
+  "note": "dedupe-2026-12: same course date as course session ccrisp-full-navi-mumbai-2027-02-12-rcs (ccrisp, Navi Mumbai, 2027-02-12); data/courses/sessions.json is the home for course dates. Row was \"RCS England Care of the Critically Ill Surgical Patient CCrISP Provider Course (Navi Mumbai, 12 Feb 2027)\" (Navi Mumbai, 2027-02-12)."
+ },
+ {
+  "id": "sam-famus-course-london-12-feb-2027",
+  "remove": true,
+  "duplicateOfSession": "famus-famus-course-london-2027-02-12",
+  "note": "dedupe-2026-12: same course date as course session famus-famus-course-london-2027-02-12 (famus / famus-course, London, 2027-02-12); data/courses/sessions.json is the home for course dates. Row was \"SAM FAMUS Course (London, 12 Feb 2027)\" (London, 2027-02-12)."
+ },
+ {
+  "id": "rcs-england-advanced-trauma-life-support-atls-provider-course-manche-2027-02-13",
+  "remove": true,
+  "duplicateOfSession": "atls-full-manchester-2027-02-13-regional",
+  "note": "dedupe-2026-12: same course date as course session atls-full-manchester-2027-02-13-regional (atls, Manchester, 2027-02-13); data/courses/sessions.json is the home for course dates. Row was \"RCS England Advanced Trauma Life Support (ATLS) Provider Course (Manchester, 13 Feb 2027)\" (Manchester, 2027-02-13)."
+ },
+ {
+  "id": "rcs-england-care-of-the-critically-ill-surgical-patient-ccrisp-provi-2027-02-15",
+  "remove": true,
+  "duplicateOfSession": "ccrisp-full-london-2027-02-15-rcs",
+  "note": "dedupe-2026-12: same course date as course session ccrisp-full-london-2027-02-15-rcs (ccrisp, London, 2027-02-15); data/courses/sessions.json is the home for course dates. Row was \"RCS England Care of the Critically Ill Surgical Patient CCrISP Provider Course (London, 15 Feb 2027)\" (London, 2027-02-15)."
+ },
+ {
+  "id": "rcs-england-care-of-the-critically-ill-surgical-patient-ccrisp-provi-2027-02-17",
+  "remove": true,
+  "duplicateOfSession": "ccrisp-full-london-2027-02-17-rcs",
+  "note": "dedupe-2026-12: same course date as course session ccrisp-full-london-2027-02-17-rcs (ccrisp, London, 2027-02-17); data/courses/sessions.json is the home for course dates. Row was \"RCS England Care of the Critically Ill Surgical Patient CCrISP Provider Course (London, 17 Feb 2027)\" (London, 2027-02-17)."
+ },
+ {
+  "id": "gi-anastomosis-techniques-course-glasgow-feb-2027-2027-02-18",
+  "remove": true,
+  "duplicateOfSession": "rcpsg-gi-anastomosis-glasgow-2027-02-18-rcpsg",
+  "note": "dedupe-2026-12: same course date as course session rcpsg-gi-anastomosis-glasgow-2027-02-18-rcpsg (rcpsg-gi-anastomosis, Glasgow, 2027-02-18); data/courses/sessions.json is the home for course dates. Row was \"GI Anastomosis Techniques Course (Glasgow, Feb 2027)\" (Glasgow, 2027-02-18)."
+ },
+ {
+  "id": "vascular-anastomosis-techniques-course-glasgow-feb-2027-2027-02-18",
+  "remove": true,
+  "duplicateOfSession": "rcpsg-vascular-anastomosis-glasgow-2027-02-18-rcpsg",
+  "note": "dedupe-2026-12: same course date as course session rcpsg-vascular-anastomosis-glasgow-2027-02-18-rcpsg (rcpsg-vascular-anastomosis, Glasgow, 2027-02-18); data/courses/sessions.json is the home for course dates. Row was \"Vascular Anastomosis Techniques Course (Glasgow, Feb 2027)\" (Glasgow, 2027-02-18)."
+ },
+ {
+  "id": "rcog-robust-assisted-birth-simulation-training-sheffield-feb-2027",
+  "remove": true,
+  "duplicateOfSession": "rcog-robust-sheffield-2027-02-19",
+  "note": "dedupe-2026-12: same course date as course session rcog-robust-sheffield-2027-02-19 (rcog-robust, Sheffield, 2027-02-19); data/courses/sessions.json is the home for course dates. Row was \"RCOG ROBuST Assisted Birth Simulation Training (Sheffield, Feb 2027)\" (Sheffield, 2027-02-19)."
+ },
+ {
+  "id": "rcs-england-care-of-the-critically-ill-surgical-patient-ccrisp-provi-2027-02-19",
+  "remove": true,
+  "duplicateOfSession": "ccrisp-full-london-2027-02-19-rcs",
+  "note": "dedupe-2026-12: same course date as course session ccrisp-full-london-2027-02-19-rcs (ccrisp, London, 2027-02-19); data/courses/sessions.json is the home for course dates. Row was \"RCS England Care of the Critically Ill Surgical Patient CCrISP Provider Course (London, 19 Feb 2027)\" (London, 2027-02-19)."
+ },
+ {
+  "id": "rcs-england-surgical-skills-for-students-and-health-professionals-ss-2027-02-20",
+  "remove": true,
+  "duplicateOfSession": "rcseng-ssshp-full-manchester-2027-02-20-regional",
+  "note": "dedupe-2026-12: same course date as course session rcseng-ssshp-full-manchester-2027-02-20-regional (rcseng-ssshp, Manchester, 2027-02-20); data/courses/sessions.json is the home for course dates. Row was \"RCS England Surgical Skills for Students and Health Professionals (SSSHP) Course (Manchester, 20 Feb 2027)\" (Manchester, 2027-02-20)."
+ },
+ {
+  "id": "rcs-england-advanced-trauma-life-support-atls-reverification-course-2027-02-21",
+  "remove": true,
+  "duplicateOfSession": "atls-reverification-manchester-2027-02-21-regional",
+  "note": "dedupe-2026-12: same course date as course session atls-reverification-manchester-2027-02-21-regional (atls / reverification, Manchester, 2027-02-21); data/courses/sessions.json is the home for course dates. Row was \"RCS England Advanced Trauma Life Support (ATLS) Reverification Course (Manchester, 21 Feb 2027)\" (Manchester, 2027-02-21)."
+ },
+ {
+  "id": "basic-surgery-cadaver-skills-basics-glasgow-feb-2027-2027-02-22",
+  "remove": true,
+  "duplicateOfSession": "rcpsg-basics-cadaver-glasgow-2027-02-22-rcpsg",
+  "note": "dedupe-2026-12: same course date as course session rcpsg-basics-cadaver-glasgow-2027-02-22-rcpsg (rcpsg-basics-cadaver, Glasgow, 2027-02-22); data/courses/sessions.json is the home for course dates. Row was \"Basic Surgery Cadaver Skills (BaSICS) (Glasgow, Feb 2027)\" (Glasgow, 2027-02-22)."
+ },
+ {
+  "id": "rcs-england-basic-surgical-skills-bss-course-london-23-feb-2027-2027-02-23",
+  "remove": true,
+  "duplicateOfSession": "bss-full-london-2027-02-23-rcs",
+  "note": "dedupe-2026-12: same course date as course session bss-full-london-2027-02-23-rcs (bss, London, 2027-02-23); data/courses/sessions.json is the home for course dates. Row was \"RCS England Basic Surgical Skills (BSS) Course (London, 23 Feb 2027)\" (London, 2027-02-23)."
+ },
+ {
+  "id": "impact-glasgow-feb-2027-2027-02-24",
+  "remove": true,
+  "duplicateOfSession": "impact-acute-medicine-glasgow-2027-02-24-rcpsg",
+  "note": "dedupe-2026-12: same course date as course session impact-acute-medicine-glasgow-2027-02-24-rcpsg (impact-acute-medicine, Glasgow, 2027-02-24); data/courses/sessions.json is the home for course dates. Row was \"IMPACT (Glasgow, Feb 2027)\" (Glasgow, 2027-02-24)."
+ },
+ {
+  "id": "basic-surgical-skills-dublin-feb-2027-2027-02-25",
+  "remove": true,
+  "duplicateOfSession": "bss-dublin-2027-02-25-rcsi",
+  "note": "dedupe-2026-12: same course date as course session bss-dublin-2027-02-25-rcsi (bss, Dublin, 2027-02-25); data/courses/sessions.json is the home for course dates. Row was \"Basic Surgical Skills (Dublin, Feb 2027)\" (Dublin, 2027-02-25)."
+ },
+ {
+  "id": "minor-surgery-skills-entry-level-includes-dops-newcastle-feb-2027-2027-02-25",
+  "remove": true,
+  "duplicateOfSession": "rcgp-minor-surgery-entry-newcastle-2027-02-25",
+  "note": "dedupe-2026-12: same course date as course session rcgp-minor-surgery-entry-newcastle-2027-02-25 (rcgp-minor-surgery-entry, Newcastle, 2027-02-25); data/courses/sessions.json is the home for course dates. Row was \"Minor Surgery Skills – Entry Level (includes DOPS) (Newcastle, Feb 2027)\" (Newcastle, 2027-02-25)."
+ },
+ {
+  "id": "rcophth-glaucoma-simulated-surgery-skills-course-2027",
+  "remove": true,
+  "duplicateOfSession": "rcophth-glaucoma-simulated-surgery-london-2027-02-25",
+  "note": "dedupe-2026-12: same course date as course session rcophth-glaucoma-simulated-surgery-london-2027-02-25 (rcophth-glaucoma-simulated-surgery, London, 2027-02-25); data/courses/sessions.json is the home for course dates. Row was \"RCOphth Glaucoma Simulated Surgery Skills Course 2027\" (London, 2027-02-25)."
+ },
+ {
+  "id": "rcs-england-basic-surgical-skills-bss-course-london-25-feb-2027-2027-02-25",
+  "remove": true,
+  "duplicateOfSession": "bss-full-london-2027-02-25-rcs",
+  "note": "dedupe-2026-12: same course date as course session bss-full-london-2027-02-25-rcs (bss, London, 2027-02-25); data/courses/sessions.json is the home for course dates. Row was \"RCS England Basic Surgical Skills (BSS) Course (London, 25 Feb 2027)\" (London, 2027-02-25)."
+ },
+ {
+  "id": "rcs-england-care-of-the-critically-ill-surgical-patient-ccrisp-provi-2027-02-25",
+  "remove": true,
+  "duplicateOfSession": "ccrisp-full-norwich-2027-02-25-regional",
+  "note": "dedupe-2026-12: same course date as course session ccrisp-full-norwich-2027-02-25-regional (ccrisp, Norwich, 2027-02-25); data/courses/sessions.json is the home for course dates. Row was \"RCS England Care of the Critically Ill Surgical Patient CCrISP Provider Course (Norwich, 25 Feb 2027)\" (Norwich, 2027-02-25)."
+ },
+ {
+  "id": "baets-thyroid-and-parathyroid-masterclass-2027-2027-03-01",
+  "remove": true,
+  "duplicateOfSession": "rcsed-baets-thyroid-birmingham-2027-03-01-rcsed",
+  "note": "dedupe-2026-12: same course date as course session rcsed-baets-thyroid-birmingham-2027-03-01-rcsed (rcsed-baets-thyroid, Birmingham, 2027-03-01); data/courses/sessions.json is the home for course dates. Row was \"BAETS Thyroid and Parathyroid Masterclass 2027\" (Birmingham, 2027-03-01). Matched by hand: same RCSEd page and start as the BAETS Thyroid Masterclass session (1 Mar); day 2 is the BAETS Parathyroid Masterclass session (2 Mar), held as its own session."
+ },
+ {
+  "id": "basic-laparoscopic-skills-course-glasgow-mar-2027-2027-03-01",
+  "remove": true,
+  "duplicateOfSession": "rcpsg-basic-laparoscopic-skills-glasgow-2027-03-01-rcpsg",
+  "note": "dedupe-2026-12: same course date as course session rcpsg-basic-laparoscopic-skills-glasgow-2027-03-01-rcpsg (rcpsg-basic-laparoscopic-skills, Glasgow, 2027-03-01); data/courses/sessions.json is the home for course dates. Row was \"Basic Laparoscopic Skills Course (Glasgow, Mar 2027)\" (Glasgow, 2027-03-01)."
+ },
+ {
+  "id": "edinburgh-head-and-neck-course-module-i-edinburgh-mar-2027-2027-03-01",
+  "remove": true,
+  "duplicateOfSession": "rcsed-head-neck-module-1-edinburgh-2027-03-01-rcsed",
+  "note": "dedupe-2026-12: same course date as course session rcsed-head-neck-module-1-edinburgh-2027-03-01-rcsed (rcsed-head-neck / module-1, Edinburgh, 2027-03-01); data/courses/sessions.json is the home for course dates. Row was \"Edinburgh Head and Neck Course: Module I (Edinburgh, Mar 2027)\" (Edinburgh, 2027-03-01). Matched by hand: same RCSEd Module I page and start; the token rule skips it because the course name lists Module I / Module II."
+ },
+ {
+  "id": "rcs-england-advanced-trauma-life-support-atls-provider-course-eastbo-2027-03-01",
+  "remove": true,
+  "duplicateOfSession": "atls-full-eastbourne-2027-03-01-regional",
+  "note": "dedupe-2026-12: same course date as course session atls-full-eastbourne-2027-03-01-regional (atls, Eastbourne, 2027-03-01); data/courses/sessions.json is the home for course dates. Row was \"RCS England Advanced Trauma Life Support (ATLS) Provider Course (Eastbourne, 1 Mar 2027)\" (Eastbourne, 2027-03-01)."
+ },
+ {
+  "id": "rcs-england-core-skills-in-laparoscopic-surgery-course-london-1-mar-2027-03-01",
+  "remove": true,
+  "duplicateOfSession": "rcseng-cslap-full-london-2027-03-01-rcs",
+  "note": "dedupe-2026-12: same course date as course session rcseng-cslap-full-london-2027-03-01-rcs (rcseng-cslap, London, 2027-03-01); data/courses/sessions.json is the home for course dates. Row was \"RCS England Core Skills in Laparoscopic Surgery Course (London, 1 Mar 2027)\" (London, 2027-03-01)."
+ },
+ {
+  "id": "baets-parathyroid-masterclass-2027-birmingham-2027-03-02",
+  "remove": true,
+  "duplicateOfSession": "rcsed-baets-parathyroid-birmingham-2027-03-02-rcsed",
+  "note": "dedupe-2026-12: same course date as course session rcsed-baets-parathyroid-birmingham-2027-03-02-rcsed (rcsed-baets-parathyroid, Birmingham, 2027-03-02); data/courses/sessions.json is the home for course dates. Row was \"BAETS Parathyroid Masterclass 2027 (Birmingham)\" (Birmingham, 2027-03-02)."
+ },
+ {
+  "id": "rcs-england-advanced-trauma-life-support-atls-provider-course-harrog-2027-03-02",
+  "remove": true,
+  "duplicateOfSession": "atls-full-harrogate-2027-03-02-regional",
+  "note": "dedupe-2026-12: same course date as course session atls-full-harrogate-2027-03-02-regional (atls, Harrogate, 2027-03-02); data/courses/sessions.json is the home for course dates. Row was \"RCS England Advanced Trauma Life Support (ATLS) Provider Course (Harrogate, 2 Mar 2027)\" (Harrogate, 2027-03-02)."
+ },
+ {
+  "id": "edinburgh-head-and-neck-course-module-ii-edinburgh-mar-2027-2027-03-03",
+  "remove": true,
+  "duplicateOfSession": "rcsed-head-neck-module-2-edinburgh-2027-03-03-rcsed",
+  "note": "dedupe-2026-12: same course date as course session rcsed-head-neck-module-2-edinburgh-2027-03-03-rcsed (rcsed-head-neck / module-2, Edinburgh, 2027-03-03); data/courses/sessions.json is the home for course dates. Row was \"Edinburgh Head and Neck Course: Module II (Edinburgh, Mar 2027)\" (Edinburgh, 2027-03-03)."
+ },
+ {
+  "id": "rcs-england-intermediate-skills-in-laparoscopic-surgery-course-londo-2027-03-03",
+  "remove": true,
+  "duplicateOfSession": "rcseng-islap-full-london-2027-03-03-rcs",
+  "note": "dedupe-2026-12: same course date as course session rcseng-islap-full-london-2027-03-03-rcs (rcseng-islap, London, 2027-03-03); data/courses/sessions.json is the home for course dates. Row was \"RCS England Intermediate Skills in Laparoscopic Surgery Course (London, 3 Mar 2027)\" (London, 2027-03-03)."
+ },
+ {
+  "id": "rcs-england-surgical-skills-for-students-and-health-professionals-ss-2027-03-03",
+  "remove": true,
+  "duplicateOfSession": "rcseng-ssshp-full-london-2027-03-03-rcs",
+  "note": "dedupe-2026-12: same course date as course session rcseng-ssshp-full-london-2027-03-03-rcs (rcseng-ssshp, London, 2027-03-03); data/courses/sessions.json is the home for course dates. Row was \"RCS England Surgical Skills for Students and Health Professionals (SSSHP) Course (London, 3 Mar 2027)\" (London, 2027-03-03)."
+ },
+ {
+  "id": "basic-surgical-skills-course-glasgow-4-mar-2027-2027-03-04",
+  "remove": true,
+  "duplicateOfSession": "bss-glasgow-2027-03-04-rcpsg",
+  "note": "dedupe-2026-12: same course date as course session bss-glasgow-2027-03-04-rcpsg (bss, Glasgow, 2027-03-04); data/courses/sessions.json is the home for course dates. Row was \"Basic Surgical Skills Course (Glasgow, 4 Mar 2027)\" (Glasgow, 2027-03-04)."
+ },
+ {
+  "id": "rcs-england-atls-reverification-hull-2027-03-04",
+  "remove": true,
+  "duplicateOfSession": "atls-reverification-hull-2027-03-04-regional",
+  "note": "dedupe-2026-12: same course date as course session atls-reverification-hull-2027-03-04-regional (atls / reverification, Hull, 2027-03-04); data/courses/sessions.json is the home for course dates. Row was \"RCS England Advanced Trauma Life Support (ATLS) Reverification Course (Hull, 4 Mar 2027)\" (Hull, 2027-03-04)."
+ },
+ {
+  "id": "rcs-england-basic-surgical-skills-bss-course-plymouth-4-mar-2027-2027-03-04",
+  "remove": true,
+  "duplicateOfSession": "bss-full-plymouth-2027-03-04-regional",
+  "note": "dedupe-2026-12: same course date as course session bss-full-plymouth-2027-03-04-regional (bss, Plymouth, 2027-03-04); data/courses/sessions.json is the home for course dates. Row was \"RCS England Basic Surgical Skills (BSS) Course (Plymouth, 4 Mar 2027)\" (Plymouth, 2027-03-04)."
+ },
+ {
+  "id": "non-technical-skills-for-surgeons-notss-london-mar-2027-2027-03-05",
+  "remove": true,
+  "duplicateOfSession": "rcsed-notss-london-2027-03-05-rcsed",
+  "note": "dedupe-2026-12: same course date as course session rcsed-notss-london-2027-03-05-rcsed (rcsed-notss, London, 2027-03-05); data/courses/sessions.json is the home for course dates. Row was \"Non-Technical Skills for Surgeons (NOTSS) (London, Mar 2027)\" (London, 2027-03-05)."
+ },
+ {
+  "id": "rcs-england-advanced-trauma-life-support-atls-provider-course-london-2027-03-08",
+  "remove": true,
+  "duplicateOfSession": "atls-full-london-2027-03-08-rcs",
+  "note": "dedupe-2026-12: same course date as course session atls-full-london-2027-03-08-rcs (atls, London, 2027-03-08); data/courses/sessions.json is the home for course dates. Row was \"RCS England Advanced Trauma Life Support (ATLS) Provider Course (London, 8 Mar 2027)\" (London, 2027-03-08)."
+ },
+ {
+  "id": "rcs-england-advanced-trauma-life-support-atls-provider-course-london-2027-03-10",
+  "remove": true,
+  "duplicateOfSession": "atls-full-london-2027-03-10-rcs",
+  "note": "dedupe-2026-12: same course date as course session atls-full-london-2027-03-10-rcs (atls, London, 2027-03-10); data/courses/sessions.json is the home for course dates. Row was \"RCS England Advanced Trauma Life Support (ATLS) Provider Course (London, 10 Mar 2027)\" (London, 2027-03-10)."
+ },
+ {
+  "id": "rcs-england-care-of-the-critically-ill-surgical-patient-ccrisp-provi-2027-03-10",
+  "remove": true,
+  "duplicateOfSession": "ccrisp-full-liverpool-2027-03-10-regional",
+  "note": "dedupe-2026-12: same course date as course session ccrisp-full-liverpool-2027-03-10-regional (ccrisp, Liverpool, 2027-03-10); data/courses/sessions.json is the home for course dates. Row was \"RCS England Care of the Critically Ill Surgical Patient CCrISP Provider Course (Liverpool, 10 Mar 2027)\" (Liverpool, 2027-03-10)."
+ },
+ {
+  "id": "procedural-skills-for-medical-trainees-glasgow-mar-2027-2027-03-11",
+  "remove": true,
+  "duplicateOfSession": "rcpsg-procedural-skills-medical-trainees-glasgow-2027-03-11-rcpsg",
+  "note": "dedupe-2026-12: same course date as course session rcpsg-procedural-skills-medical-trainees-glasgow-2027-03-11-rcpsg (rcpsg-procedural-skills-medical-trainees, Glasgow, 2027-03-11); data/courses/sessions.json is the home for course dates. Row was \"Procedural Skills for Medical Trainees (Glasgow, Mar 2027)\" (Glasgow, 2027-03-11)."
+ },
+ {
+  "id": "rcs-england-advanced-trauma-life-support-atls-provider-course-london-2027-03-12",
+  "remove": true,
+  "duplicateOfSession": "atls-full-london-2027-03-12-rcs",
+  "note": "dedupe-2026-12: same course date as course session atls-full-london-2027-03-12-rcs (atls, London, 2027-03-12); data/courses/sessions.json is the home for course dates. Row was \"RCS England Advanced Trauma Life Support (ATLS) Provider Course (London, 12 Mar 2027)\" (London, 2027-03-12)."
+ },
+ {
+  "id": "rcs-england-advanced-trauma-life-support-atls-reverification-course-2027-03-13",
+  "remove": true,
+  "duplicateOfSession": "atls-reverification-manchester-2027-03-13-regional",
+  "note": "dedupe-2026-12: same course date as course session atls-reverification-manchester-2027-03-13-regional (atls / reverification, Manchester, 2027-03-13); data/courses/sessions.json is the home for course dates. Row was \"RCS England Advanced Trauma Life Support (ATLS) Reverification Course (Manchester, 13 Mar 2027)\" (Manchester, 2027-03-13)."
+ },
+ {
+  "id": "rcs-england-advanced-trauma-life-support-atls-reverification-course-2027-03-14",
+  "remove": true,
+  "duplicateOfSession": "atls-reverification-manchester-2027-03-14-regional",
+  "note": "dedupe-2026-12: same course date as course session atls-reverification-manchester-2027-03-14-regional (atls / reverification, Manchester, 2027-03-14); data/courses/sessions.json is the home for course dates. Row was \"RCS England Advanced Trauma Life Support (ATLS) Reverification Course (Manchester, 14 Mar 2027)\" (Manchester, 2027-03-14)."
+ },
+ {
+  "id": "rcs-england-advanced-trauma-life-support-atls-provider-course-thornton-heath-15",
+  "remove": true,
+  "duplicateOfSession": "atls-full-thornton-heath-2027-03-15-regional",
+  "note": "dedupe-2026-12: same course date as course session atls-full-thornton-heath-2027-03-15-regional (atls, Thornton Heath, 2027-03-15); data/courses/sessions.json is the home for course dates. Row was \"RCS England Advanced Trauma Life Support (ATLS) Provider Course (Thornton Heath, 15 Mar 2027)\" (Thornton Heath, 2027-03-15)."
+ },
+ {
+  "id": "rcs-england-care-of-the-critically-ill-surgical-patient-ccrisp-provi-2027-03-15",
+  "remove": true,
+  "duplicateOfSession": "ccrisp-full-london-2027-03-15-rcs",
+  "note": "dedupe-2026-12: same course date as course session ccrisp-full-london-2027-03-15-rcs (ccrisp, London, 2027-03-15); data/courses/sessions.json is the home for course dates. Row was \"RCS England Care of the Critically Ill Surgical Patient CCrISP Provider Course (London, 15 Mar 2027)\" (London, 2027-03-15)."
+ },
+ {
+  "id": "impact-glasgow-mar-2027-2027-03-16",
+  "remove": true,
+  "duplicateOfSession": "impact-acute-medicine-glasgow-2027-03-16-rcpsg",
+  "note": "dedupe-2026-12: same course date as course session impact-acute-medicine-glasgow-2027-03-16-rcpsg (impact-acute-medicine, Glasgow, 2027-03-16); data/courses/sessions.json is the home for course dates. Row was \"IMPACT (Glasgow, Mar 2027)\" (Glasgow, 2027-03-16)."
+ },
+ {
+  "id": "advanced-surgery-cadaver-skills-asics-glasgow-mar-2027-2027-03-17",
+  "remove": true,
+  "duplicateOfSession": "rcpsg-asics-cadaver-glasgow-2027-03-17-rcpsg",
+  "note": "dedupe-2026-12: same course date as course session rcpsg-asics-cadaver-glasgow-2027-03-17-rcpsg (rcpsg-asics-cadaver, Glasgow, 2027-03-17); data/courses/sessions.json is the home for course dates. Row was \"Advanced Surgery Cadaver Skills (ASiCS) (Glasgow, Mar 2027)\" (Glasgow, 2027-03-17)."
+ },
+ {
+  "id": "basic-surgical-skills-edinburgh-mar-2027-2027-03-17",
+  "remove": true,
+  "duplicateOfSession": "bss-edinburgh-2027-03-17-rcsed",
+  "note": "dedupe-2026-12: same course date as course session bss-edinburgh-2027-03-17-rcsed (bss, Edinburgh, 2027-03-17); data/courses/sessions.json is the home for course dates. Row was \"Basic Surgical Skills (Edinburgh, Mar 2027)\" (Edinburgh, 2027-03-17)."
+ },
+ {
+  "id": "rcs-england-advanced-trauma-life-support-atls-reverification-course-2027-03-17",
+  "remove": true,
+  "duplicateOfSession": "atls-reverification-harrogate-2027-03-17-regional",
+  "note": "dedupe-2026-12: same course date as course session atls-reverification-harrogate-2027-03-17-regional (atls / reverification, Harrogate, 2027-03-17); data/courses/sessions.json is the home for course dates. Row was \"RCS England Advanced Trauma Life Support (ATLS) Reverification Course (Harrogate, 17 Mar 2027)\" (Harrogate, 2027-03-17)."
+ },
+ {
+  "id": "rcs-england-care-of-the-critically-ill-surgical-patient-ccrisp-provi-2027-03-17",
+  "remove": true,
+  "duplicateOfSession": "ccrisp-full-london-2027-03-17-rcs",
+  "note": "dedupe-2026-12: same course date as course session ccrisp-full-london-2027-03-17-rcs (ccrisp, London, 2027-03-17); data/courses/sessions.json is the home for course dates. Row was \"RCS England Care of the Critically Ill Surgical Patient CCrISP Provider Course (London, 17 Mar 2027)\" (London, 2027-03-17)."
+ },
+ {
+  "id": "rcs-england-advanced-trauma-life-support-atls-provider-course-chelms-2027-03-18",
+  "remove": true,
+  "duplicateOfSession": "atls-full-greater-london-chelmsford-2027-03-18-regional",
+  "note": "dedupe-2026-12: same course date as course session atls-full-greater-london-chelmsford-2027-03-18-regional (atls, Greater London (Chelmsford), 2027-03-18); data/courses/sessions.json is the home for course dates. Row was \"RCS England Advanced Trauma Life Support (ATLS) Provider Course (Chelmsford, 18 Mar 2027)\" (Chelmsford, 2027-03-18)."
+ },
+ {
+  "id": "rcs-england-advanced-trauma-life-support-atls-reverification-course-2027-03-18",
+  "remove": true,
+  "duplicateOfSession": "atls-reverification-harrogate-2027-03-18-regional",
+  "note": "dedupe-2026-12: same course date as course session atls-reverification-harrogate-2027-03-18-regional (atls / reverification, Harrogate, 2027-03-18); data/courses/sessions.json is the home for course dates. Row was \"RCS England Advanced Trauma Life Support (ATLS) Reverification Course (Harrogate, 18 Mar 2027)\" (Harrogate, 2027-03-18)."
+ },
+ {
+  "id": "sam-famus-course-london-18-mar-2027",
+  "remove": true,
+  "duplicateOfSession": "famus-famus-course-london-2027-03-18",
+  "note": "dedupe-2026-12: same course date as course session famus-famus-course-london-2027-03-18 (famus / famus-course, London, 2027-03-18); data/courses/sessions.json is the home for course dates. Row was \"SAM FAMUS Course (London, 18 Mar 2027)\" (London, 2027-03-18)."
+ },
+ {
+  "id": "rcs-england-surgical-skills-for-students-and-health-professionals-ss-2027-03-20",
+  "remove": true,
+  "duplicateOfSession": "rcseng-ssshp-full-manchester-2027-03-20-regional",
+  "note": "dedupe-2026-12: same course date as course session rcseng-ssshp-full-manchester-2027-03-20-regional (rcseng-ssshp, Manchester, 2027-03-20); data/courses/sessions.json is the home for course dates. Row was \"RCS England Surgical Skills for Students and Health Professionals (SSSHP) Course (Manchester, 20 Mar 2027)\" (Manchester, 2027-03-20)."
+ },
+ {
+  "id": "care-of-the-critically-ill-surgical-patient-ccrisp-glasgow-mar-202-2027-03-22",
+  "remove": true,
+  "duplicateOfSession": "ccrisp-full-glasgow-2027-03-22-regional",
+  "note": "dedupe-2026-12: same course date as course session ccrisp-full-glasgow-2027-03-22-regional (ccrisp, Glasgow, 2027-03-22); data/courses/sessions.json is the home for course dates. Row was \"Care of the Critically Ill Surgical Patient (CCrISP) (Glasgow, Mar 2027)\" (Glasgow, 2027-03-22)."
+ },
+ {
+  "id": "rcs-england-basic-surgical-skills-bss-course-london-22-mar-2027-2027-03-22",
+  "remove": true,
+  "duplicateOfSession": "bss-full-london-2027-03-22-rcs",
+  "note": "dedupe-2026-12: same course date as course session bss-full-london-2027-03-22-rcs (bss, London, 2027-03-22); data/courses/sessions.json is the home for course dates. Row was \"RCS England Basic Surgical Skills (BSS) Course (London, 22 Mar 2027)\" (London, 2027-03-22)."
+ },
+ {
+  "id": "rcs-england-care-of-the-critically-ill-surgical-patient-ccrisp-provi-2027-03-22",
+  "remove": true,
+  "duplicateOfSession": "ccrisp-full-glasgow-2027-03-22-regional",
+  "note": "dedupe-2026-12: same course date as course session ccrisp-full-glasgow-2027-03-22-regional (ccrisp, Glasgow, 2027-03-22); data/courses/sessions.json is the home for course dates. Row was \"RCS England Care of the Critically Ill Surgical Patient CCrISP Provider Course (Glasgow, 22 Mar 2027)\" (Glasgow, 2027-03-22)."
+ },
+ {
+  "id": "minor-surgery-skills-entry-level-includes-dops-leeds-mar-2027-2027-03-23",
+  "remove": true,
+  "duplicateOfSession": "rcgp-minor-surgery-entry-leeds-2027-03-23",
+  "note": "dedupe-2026-12: same course date as course session rcgp-minor-surgery-entry-leeds-2027-03-23 (rcgp-minor-surgery-entry, Leeds, 2027-03-23); data/courses/sessions.json is the home for course dates. Row was \"Minor Surgery Skills – Entry Level (includes DOPS) (Leeds, Mar 2027)\" (Leeds, 2027-03-23)."
+ },
+ {
+  "id": "rcs-england-basic-surgical-skills-bss-course-london-24-mar-2027-2027-03-24",
+  "remove": true,
+  "duplicateOfSession": "bss-full-london-2027-03-24-rcs",
+  "note": "dedupe-2026-12: same course date as course session bss-full-london-2027-03-24-rcs (bss, London, 2027-03-24); data/courses/sessions.json is the home for course dates. Row was \"RCS England Basic Surgical Skills (BSS) Course (London, 24 Mar 2027)\" (London, 2027-03-24)."
+ },
+ {
+  "id": "rcs-england-advanced-trauma-life-support-atls-provider-course-manche-2027-03-27",
+  "remove": true,
+  "duplicateOfSession": "atls-full-manchester-2027-03-27-regional",
+  "note": "dedupe-2026-12: same course date as course session atls-full-manchester-2027-03-27-regional (atls, Manchester, 2027-03-27); data/courses/sessions.json is the home for course dates. Row was \"RCS England Advanced Trauma Life Support (ATLS) Provider Course (Manchester, 27 Mar 2027)\" (Manchester, 2027-03-27)."
+ },
+ {
+  "id": "rcs-england-basic-surgical-skills-bss-course-london-30-mar-2027-2027-03-30",
+  "remove": true,
+  "duplicateOfSession": "bss-full-london-2027-03-30-rcs",
+  "note": "dedupe-2026-12: same course date as course session bss-full-london-2027-03-30-rcs (bss, London, 2027-03-30); data/courses/sessions.json is the home for course dates. Row was \"RCS England Basic Surgical Skills (BSS) Course (London, 30 Mar 2027)\" (London, 2027-03-30)."
+ },
+ {
+  "id": "advanced-trauma-life-support-atls-provider-course-sligo-apr-2027-2027-04-01",
+  "remove": true,
+  "duplicateOfSession": "atls-acs-ie-sligo-2027-04-01-rcsi",
+  "note": "dedupe-2026-12: same course date as course session atls-acs-ie-sligo-2027-04-01-rcsi (atls-acs, Sligo, 2027-04-01); data/courses/sessions.json is the home for course dates. Row was \"Advanced Trauma Life Support (ATLS) Provider Course (Sligo, Apr 2027)\" (Sligo, 2027-04-01)."
+ },
+ {
+  "id": "rcs-england-basic-surgical-skills-bss-course-london-1-apr-2027-2027-04-01",
+  "remove": true,
+  "duplicateOfSession": "bss-full-london-2027-04-01-rcs",
+  "note": "dedupe-2026-12: same course date as course session bss-full-london-2027-04-01-rcs (bss, London, 2027-04-01); data/courses/sessions.json is the home for course dates. Row was \"RCS England Basic Surgical Skills (BSS) Course (London, 1 Apr 2027)\" (London, 2027-04-01)."
+ },
+ {
+  "id": "rcs-england-care-of-the-critically-ill-surgical-patient-ccrisp-provi-2027-04-06",
+  "remove": true,
+  "duplicateOfSession": "ccrisp-full-london-2027-04-06-rcs",
+  "note": "dedupe-2026-12: same course date as course session ccrisp-full-london-2027-04-06-rcs (ccrisp, London, 2027-04-06); data/courses/sessions.json is the home for course dates. Row was \"RCS England Care of the Critically Ill Surgical Patient CCrISP Provider Course (London, 6 Apr 2027)\" (London, 2027-04-06)."
+ },
+ {
+  "id": "advanced-trauma-life-support-atls-provider-course-dublin-apr-2027-2027-04-08",
+  "remove": true,
+  "duplicateOfSession": "atls-acs-ie-dublin-2027-04-08-rcsi",
+  "note": "dedupe-2026-12: same course date as course session atls-acs-ie-dublin-2027-04-08-rcsi (atls-acs, Dublin, 2027-04-08); data/courses/sessions.json is the home for course dates. Row was \"Advanced Trauma Life Support (ATLS) Provider Course (Dublin, Apr 2027)\" (Dublin, 2027-04-08)."
+ },
+ {
+  "id": "rcs-england-bss-navi-mumbai-2027-04-08",
+  "remove": true,
+  "duplicateOfSession": "bss-full-navi-mumbai-2027-04-08-rcs",
+  "note": "dedupe-2026-12: same course date as course session bss-full-navi-mumbai-2027-04-08-rcs (bss, Navi Mumbai, 2027-04-08); data/courses/sessions.json is the home for course dates. Row was \"RCS England Basic Surgical Skills (BSS) Course (Navi Mumbai, 8 Apr 2027)\" (Navi Mumbai, 2027-04-08)."
+ },
+ {
+  "id": "rcs-england-care-of-the-critically-ill-surgical-patient-ccrisp-provi-2027-04-08",
+  "remove": true,
+  "duplicateOfSession": "ccrisp-full-london-2027-04-08-rcs",
+  "note": "dedupe-2026-12: same course date as course session ccrisp-full-london-2027-04-08-rcs (ccrisp, London, 2027-04-08); data/courses/sessions.json is the home for course dates. Row was \"RCS England Care of the Critically Ill Surgical Patient CCrISP Provider Course (London, 8 Apr 2027)\" (London, 2027-04-08)."
+ },
+ {
+  "id": "rcs-england-advanced-trauma-life-support-atls-provider-course-cirenc-2027-04-10",
+  "remove": true,
+  "duplicateOfSession": "atls-full-cirencester-2027-04-10-regional",
+  "note": "dedupe-2026-12: same course date as course session atls-full-cirencester-2027-04-10-regional (atls, Cirencester, 2027-04-10); data/courses/sessions.json is the home for course dates. Row was \"RCS England Advanced Trauma Life Support (ATLS) Provider Course (Cirencester, 10 Apr 2027)\" (Cirencester, 2027-04-10)."
+ },
+ {
+  "id": "rcs-england-care-of-the-critically-ill-surgical-patient-ccrisp-provi-2027-04-10",
+  "remove": true,
+  "duplicateOfSession": "ccrisp-full-london-2027-04-10-rcs",
+  "note": "dedupe-2026-12: same course date as course session ccrisp-full-london-2027-04-10-rcs (ccrisp, London, 2027-04-10); data/courses/sessions.json is the home for course dates. Row was \"RCS England Care of the Critically Ill Surgical Patient CCrISP Provider Course (London, 10 Apr 2027)\" (London, 2027-04-10)."
+ },
+ {
+  "id": "rcs-england-surgical-skills-for-students-and-health-professionals-ss-2027-04-10",
+  "remove": true,
+  "duplicateOfSession": "rcseng-ssshp-full-manchester-2027-04-10-regional",
+  "note": "dedupe-2026-12: same course date as course session rcseng-ssshp-full-manchester-2027-04-10-regional (rcseng-ssshp, Manchester, 2027-04-10); data/courses/sessions.json is the home for course dates. Row was \"RCS England Surgical Skills for Students and Health Professionals (SSSHP) Course (Manchester, 10 Apr 2027)\" (Manchester, 2027-04-10)."
+ },
+ {
+  "id": "rcs-england-advanced-trauma-life-support-atls-provider-course-london-2027-04-13",
+  "remove": true,
+  "duplicateOfSession": "atls-full-london-2027-04-13-rcs",
+  "note": "dedupe-2026-12: same course date as course session atls-full-london-2027-04-13-rcs (atls, London, 2027-04-13); data/courses/sessions.json is the home for course dates. Row was \"RCS England Advanced Trauma Life Support (ATLS) Provider Course (London, 13 Apr 2027)\" (London, 2027-04-13)."
+ },
+ {
+  "id": "rcs-england-basic-surgical-skills-bss-course-colchester-13-apr-2027-2027-04-13",
+  "remove": true,
+  "duplicateOfSession": "bss-full-colchester-2027-04-13-regional",
+  "note": "dedupe-2026-12: same course date as course session bss-full-colchester-2027-04-13-regional (bss, Colchester, 2027-04-13); data/courses/sessions.json is the home for course dates. Row was \"RCS England Basic Surgical Skills (BSS) Course (Colchester, 13 Apr 2027)\" (Colchester, 2027-04-13)."
+ },
+ {
+  "id": "rcs-england-pre-hospital-and-emergency-department-resuscitative-thora-2027-04-14",
+  "remove": true,
+  "duplicateOfSession": "rcseng-pert-full-liverpool-2027-04-14-regional",
+  "note": "dedupe-2026-12: same course date as course session rcseng-pert-full-liverpool-2027-04-14-regional (rcseng-pert, Liverpool, 2027-04-14); data/courses/sessions.json is the home for course dates. Row was \"RCS England Pre-Hospital and Emergency Department Resuscitative Thoracotomy (PERT) Course (Liverpool, 14 Apr 2027)\" (Liverpool, 2027-04-14)."
+ },
+ {
+  "id": "rcs-england-advanced-trauma-life-support-atls-provider-course-london-2027-04-15",
+  "remove": true,
+  "duplicateOfSession": "atls-full-london-2027-04-15-rcs",
+  "note": "dedupe-2026-12: same course date as course session atls-full-london-2027-04-15-rcs (atls, London, 2027-04-15); data/courses/sessions.json is the home for course dates. Row was \"RCS England Advanced Trauma Life Support (ATLS) Provider Course (London, 15 Apr 2027)\" (London, 2027-04-15)."
+ },
+ {
+  "id": "rcs-england-basic-surgical-skills-bss-course-manchester-15-apr-2027-2027-04-15",
+  "remove": true,
+  "duplicateOfSession": "bss-full-manchester-2027-04-15-regional",
+  "note": "dedupe-2026-12: same course date as course session bss-full-manchester-2027-04-15-regional (bss, Manchester, 2027-04-15); data/courses/sessions.json is the home for course dates. Row was \"RCS England Basic Surgical Skills (BSS) Course (Manchester, 15 Apr 2027)\" (Manchester, 2027-04-15)."
+ },
+ {
+  "id": "rcog-robust-assisted-birth-simulation-training-bishop-auckland-apr-2027",
+  "remove": true,
+  "duplicateOfSession": "rcog-robust-bishop-auckland-2027-04-16",
+  "note": "dedupe-2026-12: same course date as course session rcog-robust-bishop-auckland-2027-04-16 (rcog-robust, Bishop Auckland, 2027-04-16); data/courses/sessions.json is the home for course dates. Row was \"RCOG ROBuST Assisted Birth Simulation Training (Bishop Auckland, Apr 2027)\" (Bishop Auckland, 2027-04-16)."
+ },
+ {
+  "id": "rcs-england-basic-surgical-skills-bss-course-hull-16-apr-2027-2027-04-16",
+  "remove": true,
+  "duplicateOfSession": "bss-full-hull-2027-04-16-regional",
+  "note": "dedupe-2026-12: same course date as course session bss-full-hull-2027-04-16-regional (bss, Hull, 2027-04-16); data/courses/sessions.json is the home for course dates. Row was \"RCS England Basic Surgical Skills (BSS) Course (Hull, 16 Apr 2027)\" (Hull, 2027-04-16)."
+ },
+ {
+  "id": "rcs-england-advanced-trauma-life-support-atls-instructor-course-lond-2027-04-17",
+  "remove": true,
+  "duplicateOfSession": "atls-instructor-london-2027-04-17-rcs",
+  "note": "dedupe-2026-12: same course date as course session atls-instructor-london-2027-04-17-rcs (atls / instructor, London, 2027-04-17); data/courses/sessions.json is the home for course dates. Row was \"RCS England Advanced Trauma Life Support (ATLS) Instructor Course (London, 17 Apr 2027)\" (London, 2027-04-17)."
+ },
+ {
+  "id": "rcs-england-advanced-trauma-life-support-atls-instructor-course-lond-2027-04-19",
+  "remove": true,
+  "duplicateOfSession": "atls-instructor-london-2027-04-19-rcs",
+  "note": "dedupe-2026-12: same course date as course session atls-instructor-london-2027-04-19-rcs (atls / instructor, London, 2027-04-19); data/courses/sessions.json is the home for course dates. Row was \"RCS England Advanced Trauma Life Support (ATLS) Instructor Course (London, 19 Apr 2027)\" (London, 2027-04-19)."
+ },
+ {
+  "id": "rcs-england-basic-surgical-skills-bss-course-guildford-19-apr-2027-2027-04-19",
+  "remove": true,
+  "duplicateOfSession": "bss-full-guildford-2027-04-19-regional",
+  "note": "dedupe-2026-12: same course date as course session bss-full-guildford-2027-04-19-regional (bss, Guildford, 2027-04-19); data/courses/sessions.json is the home for course dates. Row was \"RCS England Basic Surgical Skills (BSS) Course (Guildford, 19 Apr 2027)\" (Guildford, 2027-04-19)."
+ },
+ {
+  "id": "rcs-england-advanced-trauma-life-support-atls-instructor-course-harr-2027-04-20",
+  "remove": true,
+  "duplicateOfSession": "atls-instructor-harrogate-2027-04-20-regional",
+  "note": "dedupe-2026-12: same course date as course session atls-instructor-harrogate-2027-04-20-regional (atls / instructor, Harrogate, 2027-04-20); data/courses/sessions.json is the home for course dates. Row was \"RCS England Advanced Trauma Life Support (ATLS) Instructor Course (Harrogate, 20 Apr 2027)\" (Harrogate, 2027-04-20)."
+ },
+ {
+  "id": "basic-surgical-skills-edinburgh-apr-2027-2027-04-21",
+  "remove": true,
+  "duplicateOfSession": "bss-edinburgh-2027-04-21-rcsed",
+  "note": "dedupe-2026-12: same course date as course session bss-edinburgh-2027-04-21-rcsed (bss, Edinburgh, 2027-04-21); data/courses/sessions.json is the home for course dates. Row was \"Basic Surgical Skills (Edinburgh, Apr 2027)\" (Edinburgh, 2027-04-21)."
+ },
+ {
+  "id": "rcs-england-advanced-trauma-life-support-atls-instructor-course-lond-2027-04-21",
+  "remove": true,
+  "duplicateOfSession": "atls-instructor-london-2027-04-21-rcs",
+  "note": "dedupe-2026-12: same course date as course session atls-instructor-london-2027-04-21-rcs (atls / instructor, London, 2027-04-21); data/courses/sessions.json is the home for course dates. Row was \"RCS England Advanced Trauma Life Support (ATLS) Instructor Course (London, 21 Apr 2027)\" (London, 2027-04-21)."
+ },
+ {
+  "id": "rcophth-manual-small-incision-cataract-surgery-course-2027",
+  "remove": true,
+  "duplicateOfSession": "rcophth-msics-london-2027-04-23",
+  "note": "dedupe-2026-12: same course date as course session rcophth-msics-london-2027-04-23 (rcophth-msics, London, 2027-04-23); data/courses/sessions.json is the home for course dates. Row was \"RCOphth Manual Small Incision Cataract Surgery Course 2027\" (London, 2027-04-23)."
+ },
+ {
+  "id": "rcs-england-advanced-trauma-life-support-atls-provider-course-manche-2027-04-24",
+  "remove": true,
+  "duplicateOfSession": "atls-full-manchester-2027-04-24-regional",
+  "note": "dedupe-2026-12: same course date as course session atls-full-manchester-2027-04-24-regional (atls, Manchester, 2027-04-24); data/courses/sessions.json is the home for course dates. Row was \"RCS England Advanced Trauma Life Support (ATLS) Provider Course (Manchester, 24 Apr 2027)\" (Manchester, 2027-04-24)."
+ },
+ {
+  "id": "hostile-environment-surgical-training-hest-uk-edinburgh-apr-2027-2027-04-26",
+  "remove": true,
+  "duplicateOfSession": "rcsed-hest-edinburgh-2027-04-26-rcsed",
+  "note": "dedupe-2026-12: same course date as course session rcsed-hest-edinburgh-2027-04-26-rcsed (rcsed-hest, Edinburgh, 2027-04-26); data/courses/sessions.json is the home for course dates. Row was \"Hostile Environment Surgical Training (HEST-UK) (Edinburgh, Apr 2027)\" (Edinburgh, 2027-04-26)."
+ },
+ {
+  "id": "rcs-england-basic-surgical-skills-bss-course-london-26-apr-2027-2027-04-26",
+  "remove": true,
+  "duplicateOfSession": "bss-full-london-2027-04-26-rcs",
+  "note": "dedupe-2026-12: same course date as course session bss-full-london-2027-04-26-rcs (bss, London, 2027-04-26); data/courses/sessions.json is the home for course dates. Row was \"RCS England Basic Surgical Skills (BSS) Course (London, 26 Apr 2027)\" (London, 2027-04-26)."
+ },
+ {
+  "id": "rcs-england-advanced-trauma-life-support-atls-provider-course-basild-2027-04-28",
+  "remove": true,
+  "duplicateOfSession": "atls-full-basildon-2027-04-28-regional",
+  "note": "dedupe-2026-12: same course date as course session atls-full-basildon-2027-04-28-regional (atls, Basildon, 2027-04-28); data/courses/sessions.json is the home for course dates. Row was \"RCS England Advanced Trauma Life Support (ATLS) Provider Course (Basildon, 28 Apr 2027)\" (Basildon, 2027-04-28)."
+ },
+ {
+  "id": "rcs-england-basic-surgical-skills-bss-course-london-28-apr-2027-2027-04-28",
+  "remove": true,
+  "duplicateOfSession": "bss-full-london-2027-04-28-rcs",
+  "note": "dedupe-2026-12: same course date as course session bss-full-london-2027-04-28-rcs (bss, London, 2027-04-28); data/courses/sessions.json is the home for course dates. Row was \"RCS England Basic Surgical Skills (BSS) Course (London, 28 Apr 2027)\" (London, 2027-04-28)."
+ },
+ {
+  "id": "rcs-england-advanced-trauma-life-support-atls-provider-course-hastin-2027-04-29",
+  "remove": true,
+  "duplicateOfSession": "atls-full-hastings-2027-04-29-regional",
+  "note": "dedupe-2026-12: same course date as course session atls-full-hastings-2027-04-29-regional (atls, Hastings, 2027-04-29); data/courses/sessions.json is the home for course dates. Row was \"RCS England Advanced Trauma Life Support (ATLS) Provider Course (Hastings, 29 Apr 2027)\" (Hastings, 2027-04-29)."
+ },
+ {
+  "id": "rcs-england-surgical-skills-for-students-and-health-professionals-ss-2027-04-30",
+  "remove": true,
+  "duplicateOfSession": "rcseng-ssshp-full-london-2027-04-30-rcs",
+  "note": "dedupe-2026-12: same course date as course session rcseng-ssshp-full-london-2027-04-30-rcs (rcseng-ssshp, London, 2027-04-30); data/courses/sessions.json is the home for course dates. Row was \"RCS England Surgical Skills for Students and Health Professionals (SSSHP) Course (London, 30 Apr 2027)\" (London, 2027-04-30)."
+ },
+ {
+  "id": "rcs-england-basic-surgical-skills-bss-course-london-4-may-2027-2027-05-04",
+  "remove": true,
+  "duplicateOfSession": "bss-full-london-2027-05-04-rcs",
+  "note": "dedupe-2026-12: same course date as course session bss-full-london-2027-05-04-rcs (bss, London, 2027-05-04); data/courses/sessions.json is the home for course dates. Row was \"RCS England Basic Surgical Skills (BSS) Course (London, 4 May 2027)\" (London, 2027-05-04)."
+ },
+ {
+  "id": "rcs-england-specialty-skills-in-emergency-surgery-and-trauma-sset-co-2027-05-06",
+  "remove": true,
+  "duplicateOfSession": "rcseng-sset-full-london-2027-05-06-rcs",
+  "note": "dedupe-2026-12: same course date as course session rcseng-sset-full-london-2027-05-06-rcs (rcseng-sset, London, 2027-05-06); data/courses/sessions.json is the home for course dates. Row was \"RCS England Specialty Skills in Emergency Surgery and Trauma (SSET) Course (London, 6 May 2027)\" (London, 2027-05-06)."
+ },
+ {
+  "id": "rcs-england-advanced-trauma-life-support-atls-reverification-course-2027-05-09",
+  "remove": true,
+  "duplicateOfSession": "atls-reverification-cirencester-2027-05-09-regional",
+  "note": "dedupe-2026-12: same course date as course session atls-reverification-cirencester-2027-05-09-regional (atls / reverification, Cirencester, 2027-05-09); data/courses/sessions.json is the home for course dates. Row was \"RCS England Advanced Trauma Life Support (ATLS) Reverification Course (Cirencester, 9 May 2027)\" (Cirencester, 2027-05-09)."
+ },
+ {
+  "id": "basic-surgical-skills-edinburgh-may-2027-2027-05-10",
+  "remove": true,
+  "duplicateOfSession": "bss-edinburgh-2027-05-10-rcsed",
+  "note": "dedupe-2026-12: same course date as course session bss-edinburgh-2027-05-10-rcsed (bss, Edinburgh, 2027-05-10); data/courses/sessions.json is the home for course dates. Row was \"Basic Surgical Skills (Edinburgh, May 2027)\" (Edinburgh, 2027-05-10)."
+ },
+ {
+  "id": "rcs-england-advanced-trauma-life-support-atls-provider-course-rother-2027-05-10",
+  "remove": true,
+  "duplicateOfSession": "atls-full-rotherham-2027-05-10-regional",
+  "note": "dedupe-2026-12: same course date as course session atls-full-rotherham-2027-05-10-regional (atls, Rotherham, 2027-05-10); data/courses/sessions.json is the home for course dates. Row was \"RCS England Advanced Trauma Life Support (ATLS) Provider Course (Rotherham, 10 May 2027)\" (Rotherham, 2027-05-10)."
+ },
+ {
+  "id": "rcs-england-care-of-the-critically-ill-surgical-patient-ccrisp-provi-2027-05-11",
+  "remove": true,
+  "duplicateOfSession": "ccrisp-full-london-2027-05-11-rcs",
+  "note": "dedupe-2026-12: same course date as course session ccrisp-full-london-2027-05-11-rcs (ccrisp, London, 2027-05-11); data/courses/sessions.json is the home for course dates. Row was \"RCS England Care of the Critically Ill Surgical Patient CCrISP Provider Course (London, 11 May 2027)\" (London, 2027-05-11)."
+ },
+ {
+  "id": "rcs-england-care-of-the-critically-ill-surgical-patient-ccrisp-provi-2027-05-12",
+  "remove": true,
+  "duplicateOfSession": "ccrisp-full-hastings-2027-05-12-regional",
+  "note": "dedupe-2026-12: same course date as course session ccrisp-full-hastings-2027-05-12-regional (ccrisp, Hastings, 2027-05-12); data/courses/sessions.json is the home for course dates. Row was \"RCS England Care of the Critically Ill Surgical Patient CCrISP Provider Course (Hastings, 12 May 2027)\" (Hastings, 2027-05-12)."
+ },
+ {
+  "id": "rcs-england-surgical-skills-for-students-and-health-professionals-ss-2027-05-12",
+  "remove": true,
+  "duplicateOfSession": "rcseng-ssshp-full-liverpool-2027-05-12-regional",
+  "note": "dedupe-2026-12: same course date as course session rcseng-ssshp-full-liverpool-2027-05-12-regional (rcseng-ssshp, Liverpool, 2027-05-12); data/courses/sessions.json is the home for course dates. Row was \"RCS England Surgical Skills for Students and Health Professionals (SSSHP) Course (Liverpool, 12 May 2027)\" (Liverpool, 2027-05-12)."
+ },
+ {
+  "id": "advanced-trauma-life-support-atls-provider-course-kilkenny-may-202-2027-05-13",
+  "remove": true,
+  "duplicateOfSession": "atls-acs-ie-kilkenny-2027-05-13-rcsi",
+  "note": "dedupe-2026-12: same course date as course session atls-acs-ie-kilkenny-2027-05-13-rcsi (atls-acs, Kilkenny, 2027-05-13); data/courses/sessions.json is the home for course dates. Row was \"Advanced Trauma Life Support (ATLS) Provider Course (Kilkenny, May 2027)\" (Kilkenny, 2027-05-13)."
+ },
+ {
+  "id": "care-of-the-critically-ill-surgical-patient-ccrisp-dublin-may-2027-2027-05-13",
+  "remove": true,
+  "duplicateOfSession": "ccrisp-dublin-2027-05-13-rcsi",
+  "note": "dedupe-2026-12: same course date as course session ccrisp-dublin-2027-05-13-rcsi (ccrisp, Dublin, 2027-05-13); data/courses/sessions.json is the home for course dates. Row was \"Care of the Critically Ill Surgical Patient (CCrISP) (Dublin, May 2027)\" (Dublin, 2027-05-13)."
+ },
+ {
+  "id": "rcs-england-advanced-trauma-life-support-atls-provider-course-peterb-2027-05-13",
+  "remove": true,
+  "duplicateOfSession": "atls-full-peterborough-2027-05-13-regional",
+  "note": "dedupe-2026-12: same course date as course session atls-full-peterborough-2027-05-13-regional (atls, Peterborough, 2027-05-13); data/courses/sessions.json is the home for course dates. Row was \"RCS England Advanced Trauma Life Support (ATLS) Provider Course (Peterborough, 13 May 2027)\" (Peterborough, 2027-05-13)."
+ },
+ {
+  "id": "rcs-england-care-of-the-critically-ill-surgical-patient-ccrisp-provi-2027-05-13",
+  "remove": true,
+  "duplicateOfSession": "ccrisp-full-london-2027-05-13-rcs",
+  "note": "dedupe-2026-12: same course date as course session ccrisp-full-london-2027-05-13-rcs (ccrisp, London, 2027-05-13); data/courses/sessions.json is the home for course dates. Row was \"RCS England Care of the Critically Ill Surgical Patient CCrISP Provider Course (London, 13 May 2027)\" (London, 2027-05-13)."
+ },
+ {
+  "id": "rcs-england-advanced-trauma-life-support-atls-provider-course-merthy-2027-05-15",
+  "remove": true,
+  "duplicateOfSession": "atls-full-merthyr-tydfil-2027-05-15-regional",
+  "note": "dedupe-2026-12: same course date as course session atls-full-merthyr-tydfil-2027-05-15-regional (atls, Merthyr Tydfil, 2027-05-15); data/courses/sessions.json is the home for course dates. Row was \"RCS England Advanced Trauma Life Support (ATLS) Provider Course (Merthyr Tydfil, 15 May 2027)\" (Merthyr Tydfil, 2027-05-15)."
+ },
+ {
+  "id": "rcs-england-advanced-trauma-life-support-atls-reverification-course-2027-05-15",
+  "remove": true,
+  "duplicateOfSession": "atls-reverification-manchester-2027-05-15-regional",
+  "note": "dedupe-2026-12: same course date as course session atls-reverification-manchester-2027-05-15-regional (atls / reverification, Manchester, 2027-05-15); data/courses/sessions.json is the home for course dates. Row was \"RCS England Advanced Trauma Life Support (ATLS) Reverification Course (Manchester, 15 May 2027)\" (Manchester, 2027-05-15)."
+ },
+ {
+  "id": "rcs-england-care-of-the-critically-ill-surgical-patient-ccrisp-provi-2027-05-15",
+  "remove": true,
+  "duplicateOfSession": "ccrisp-full-london-2027-05-15-rcs",
+  "note": "dedupe-2026-12: same course date as course session ccrisp-full-london-2027-05-15-rcs (ccrisp, London, 2027-05-15); data/courses/sessions.json is the home for course dates. Row was \"RCS England Care of the Critically Ill Surgical Patient CCrISP Provider Course (London, 15 May 2027)\" (London, 2027-05-15)."
+ },
+ {
+  "id": "rcs-england-advanced-trauma-life-support-atls-reverification-course-2027-05-16",
+  "remove": true,
+  "duplicateOfSession": "atls-reverification-manchester-2027-05-16-regional",
+  "note": "dedupe-2026-12: same course date as course session atls-reverification-manchester-2027-05-16-regional (atls / reverification, Manchester, 2027-05-16); data/courses/sessions.json is the home for course dates. Row was \"RCS England Advanced Trauma Life Support (ATLS) Reverification Course (Manchester, 16 May 2027)\" (Manchester, 2027-05-16)."
+ },
+ {
+  "id": "rcs-england-definitive-surgical-trauma-skills-dsts-course-nottingham-2027-05-18",
+  "remove": true,
+  "duplicateOfSession": "dsts-full-nottingham-2027-05-18-regional",
+  "note": "dedupe-2026-12: same course date as course session dsts-full-nottingham-2027-05-18-regional (dsts, Nottingham, 2027-05-18); data/courses/sessions.json is the home for course dates. Row was \"RCS England Definitive Surgical Trauma Skills (DSTS) Course (Nottingham, 18 May 2027)\" (Nottingham, 2027-05-18)."
+ },
+ {
+  "id": "rcs-england-advanced-trauma-life-support-atls-provider-course-plymou-2027-05-19",
+  "remove": true,
+  "duplicateOfSession": "atls-full-plymouth-2027-05-19-regional",
+  "note": "dedupe-2026-12: same course date as course session atls-full-plymouth-2027-05-19-regional (atls, Plymouth, 2027-05-19); data/courses/sessions.json is the home for course dates. Row was \"RCS England Advanced Trauma Life Support (ATLS) Provider Course (Plymouth, 19 May 2027)\" (Plymouth, 2027-05-19)."
+ },
+ {
+  "id": "advanced-ear-surgery-dissection-course-glasgow-may-2027-2027-05-20",
+  "remove": true,
+  "duplicateOfSession": "rcpsg-advanced-ear-dissection-glasgow-2027-05-20-rcpsg",
+  "note": "dedupe-2026-12: same course date as course session rcpsg-advanced-ear-dissection-glasgow-2027-05-20-rcpsg (rcpsg-advanced-ear-dissection, Glasgow, 2027-05-20); data/courses/sessions.json is the home for course dates. Row was \"Advanced Ear Surgery Dissection Course (Glasgow, May 2027)\" (Glasgow, 2027-05-20)."
+ },
+ {
+  "id": "rcs-england-advanced-trauma-life-support-atls-provider-course-chelms-2027-05-20",
+  "remove": true,
+  "duplicateOfSession": "atls-full-greater-london-chelmsford-2027-05-20-regional",
+  "note": "dedupe-2026-12: same course date as course session atls-full-greater-london-chelmsford-2027-05-20-regional (atls, Greater London (Chelmsford), 2027-05-20); data/courses/sessions.json is the home for course dates. Row was \"RCS England Advanced Trauma Life Support (ATLS) Provider Course (Chelmsford, 20 May 2027)\" (Chelmsford, 2027-05-20)."
+ },
+ {
+  "id": "rcs-england-basic-surgical-skills-bss-course-larissa-20-may-2027-2027-05-20",
+  "remove": true,
+  "duplicateOfSession": "bss-full-larissa-2027-05-20-rcs",
+  "note": "dedupe-2026-12: same course date as course session bss-full-larissa-2027-05-20-rcs (bss, Larissa, 2027-05-20); data/courses/sessions.json is the home for course dates. Row was \"RCS England Basic Surgical Skills (BSS) Course (Larissa, 20 May 2027)\" (Larissa, 2027-05-20)."
+ },
+ {
+  "id": "rcs-england-surgical-skills-for-students-and-health-professionals-ss-2027-05-22",
+  "remove": true,
+  "duplicateOfSession": "rcseng-ssshp-full-manchester-2027-05-22-regional",
+  "note": "dedupe-2026-12: same course date as course session rcseng-ssshp-full-manchester-2027-05-22-regional (rcseng-ssshp, Manchester, 2027-05-22); data/courses/sessions.json is the home for course dates. Row was \"RCS England Surgical Skills for Students and Health Professionals (SSSHP) Course (Manchester, 22 May 2027)\" (Manchester, 2027-05-22)."
+ },
+ {
+  "id": "basic-surgical-skills-dublin-may-2027-2027-05-25",
+  "remove": true,
+  "duplicateOfSession": "bss-dublin-2027-05-25-rcsi",
+  "note": "dedupe-2026-12: same course date as course session bss-dublin-2027-05-25-rcsi (bss, Dublin, 2027-05-25); data/courses/sessions.json is the home for course dates. Row was \"Basic Surgical Skills (Dublin, May 2027)\" (Dublin, 2027-05-25)."
+ },
+ {
+  "id": "rcs-england-pre-hospital-and-emergency-department-resuscitative-thora-2027-05-25",
+  "remove": true,
+  "duplicateOfSession": "rcseng-pert-full-london-2027-05-25-rcs",
+  "note": "dedupe-2026-12: same course date as course session rcseng-pert-full-london-2027-05-25-rcs (rcseng-pert, London, 2027-05-25); data/courses/sessions.json is the home for course dates. Row was \"RCS England Pre-Hospital and Emergency Department Resuscitative Thoracotomy (PERT) Course (London, 25 May 2027)\" (London, 2027-05-25)."
+ },
+ {
+  "id": "rcs-england-surgical-skills-for-students-and-health-professionals-ss-2027-05-25",
+  "remove": true,
+  "duplicateOfSession": "rcseng-ssshp-full-london-2027-05-25-rcs",
+  "note": "dedupe-2026-12: same course date as course session rcseng-ssshp-full-london-2027-05-25-rcs (rcseng-ssshp, London, 2027-05-25); data/courses/sessions.json is the home for course dates. Row was \"RCS England Surgical Skills for Students and Health Professionals (SSSHP) Course (London, 25 May 2027)\" (London, 2027-05-25)."
+ },
+ {
+  "id": "rcs-england-pre-hospital-and-emergency-department-resuscitative-thora-2027-05-26",
+  "remove": true,
+  "duplicateOfSession": "rcseng-pert-full-london-2027-05-26-rcs",
+  "note": "dedupe-2026-12: same course date as course session rcseng-pert-full-london-2027-05-26-rcs (rcseng-pert, London, 2027-05-26); data/courses/sessions.json is the home for course dates. Row was \"RCS England Pre-Hospital and Emergency Department Resuscitative Thoracotomy (PERT) Course (London, 26 May 2027)\" (London, 2027-05-26)."
+ },
+ {
+  "id": "rcs-england-basic-surgical-skills-bss-course-london-27-may-2027-2027-05-27",
+  "remove": true,
+  "duplicateOfSession": "bss-full-london-2027-05-27-rcs",
+  "note": "dedupe-2026-12: same course date as course session bss-full-london-2027-05-27-rcs (bss, London, 2027-05-27); data/courses/sessions.json is the home for course dates. Row was \"RCS England Basic Surgical Skills (BSS) Course (London, 27 May 2027)\" (London, 2027-05-27)."
+ },
+ {
+  "id": "rcs-england-advanced-trauma-life-support-atls-provider-course-manche-2027-05-29",
+  "remove": true,
+  "duplicateOfSession": "atls-full-manchester-2027-05-29-regional",
+  "note": "dedupe-2026-12: same course date as course session atls-full-manchester-2027-05-29-regional (atls, Manchester, 2027-05-29); data/courses/sessions.json is the home for course dates. Row was \"RCS England Advanced Trauma Life Support (ATLS) Provider Course (Manchester, 29 May 2027)\" (Manchester, 2027-05-29)."
+ },
+ {
+  "id": "rcs-england-basic-surgical-skills-bss-course-london-1-jun-2027-2027-06-01",
+  "remove": true,
+  "duplicateOfSession": "bss-full-london-2027-06-01-rcs",
+  "note": "dedupe-2026-12: same course date as course session bss-full-london-2027-06-01-rcs (bss, London, 2027-06-01); data/courses/sessions.json is the home for course dates. Row was \"RCS England Basic Surgical Skills (BSS) Course (London, 1 Jun 2027)\" (London, 2027-06-01)."
+ },
+ {
+  "id": "rcs-england-basic-surgical-skills-bss-course-london-3-jun-2027-2027-06-03",
+  "remove": true,
+  "duplicateOfSession": "bss-full-london-2027-06-03-rcs",
+  "note": "dedupe-2026-12: same course date as course session bss-full-london-2027-06-03-rcs (bss, London, 2027-06-03); data/courses/sessions.json is the home for course dates. Row was \"RCS England Basic Surgical Skills (BSS) Course (London, 3 Jun 2027)\" (London, 2027-06-03)."
+ },
+ {
+  "id": "rcs-england-advanced-trauma-life-support-atls-instructor-course-east-2027-06-07",
+  "remove": true,
+  "duplicateOfSession": "atls-instructor-eastbourne-2027-06-07-regional",
+  "note": "dedupe-2026-12: same course date as course session atls-instructor-eastbourne-2027-06-07-regional (atls / instructor, Eastbourne, 2027-06-07); data/courses/sessions.json is the home for course dates. Row was \"RCS England Advanced Trauma Life Support (ATLS) Instructor Course (Eastbourne, 7 Jun 2027)\" (Eastbourne, 2027-06-07)."
+ },
+ {
+  "id": "rcs-england-core-skills-in-laparoscopic-surgery-course-london-7-jun-2027-06-07",
+  "remove": true,
+  "duplicateOfSession": "rcseng-cslap-full-london-2027-06-07-rcs",
+  "note": "dedupe-2026-12: same course date as course session rcseng-cslap-full-london-2027-06-07-rcs (rcseng-cslap, London, 2027-06-07); data/courses/sessions.json is the home for course dates. Row was \"RCS England Core Skills in Laparoscopic Surgery Course (London, 7 Jun 2027)\" (London, 2027-06-07)."
+ },
+ {
+  "id": "rcs-england-intermediate-skills-in-laparoscopic-surgery-course-londo-2027-06-09",
+  "remove": true,
+  "duplicateOfSession": "rcseng-islap-full-london-2027-06-09-rcs",
+  "note": "dedupe-2026-12: same course date as course session rcseng-islap-full-london-2027-06-09-rcs (rcseng-islap, London, 2027-06-09); data/courses/sessions.json is the home for course dates. Row was \"RCS England Intermediate Skills in Laparoscopic Surgery Course (London, 9 Jun 2027)\" (London, 2027-06-09)."
+ },
+ {
+  "id": "rcs-england-surgical-skills-for-students-and-health-professionals-ss-2027-06-09",
+  "remove": true,
+  "duplicateOfSession": "rcseng-ssshp-full-london-2027-06-09-rcs",
+  "note": "dedupe-2026-12: same course date as course session rcseng-ssshp-full-london-2027-06-09-rcs (rcseng-ssshp, London, 2027-06-09); data/courses/sessions.json is the home for course dates. Row was \"RCS England Surgical Skills for Students and Health Professionals (SSSHP) Course (London, 9 Jun 2027)\" (London, 2027-06-09)."
+ },
+ {
+  "id": "basic-surgical-skills-edinburgh-jun-2027-2027-06-14",
+  "remove": true,
+  "duplicateOfSession": "bss-edinburgh-2027-06-14-rcsed",
+  "note": "dedupe-2026-12: same course date as course session bss-edinburgh-2027-06-14-rcsed (bss, Edinburgh, 2027-06-14); data/courses/sessions.json is the home for course dates. Row was \"Basic Surgical Skills (Edinburgh, Jun 2027)\" (Edinburgh, 2027-06-14)."
+ },
+ {
+  "id": "rcs-england-care-of-the-critically-ill-surgical-patient-ccrisp-provi-2027-06-14",
+  "remove": true,
+  "duplicateOfSession": "ccrisp-full-london-2027-06-14-rcs",
+  "note": "dedupe-2026-12: same course date as course session ccrisp-full-london-2027-06-14-rcs (ccrisp, London, 2027-06-14); data/courses/sessions.json is the home for course dates. Row was \"RCS England Care of the Critically Ill Surgical Patient CCrISP Provider Course (London, 14 Jun 2027)\" (London, 2027-06-14)."
+ },
+ {
+  "id": "rcs-england-care-of-the-critically-ill-surgical-patient-ccrisp-provi-2027-06-16",
+  "remove": true,
+  "duplicateOfSession": "ccrisp-full-london-2027-06-16-rcs",
+  "note": "dedupe-2026-12: same course date as course session ccrisp-full-london-2027-06-16-rcs (ccrisp, London, 2027-06-16); data/courses/sessions.json is the home for course dates. Row was \"RCS England Care of the Critically Ill Surgical Patient CCrISP Provider Course (London, 16 Jun 2027)\" (London, 2027-06-16)."
+ },
+ {
+  "id": "rcs-england-advanced-trauma-life-support-atls-provider-course-merthy-2027-06-17",
+  "remove": true,
+  "duplicateOfSession": "atls-full-merthyr-tydfil-2027-06-17-regional",
+  "note": "dedupe-2026-12: same course date as course session atls-full-merthyr-tydfil-2027-06-17-regional (atls, Merthyr Tydfil, 2027-06-17); data/courses/sessions.json is the home for course dates. Row was \"RCS England Advanced Trauma Life Support (ATLS) Provider Course (Merthyr Tydfil, 17 Jun 2027)\" (Merthyr Tydfil, 2027-06-17)."
+ },
+ {
+  "id": "rcs-england-basic-surgical-skills-bss-course-manchester-17-jun-2027-2027-06-17",
+  "remove": true,
+  "duplicateOfSession": "bss-full-manchester-2027-06-17-regional",
+  "note": "dedupe-2026-12: same course date as course session bss-full-manchester-2027-06-17-regional (bss, Manchester, 2027-06-17); data/courses/sessions.json is the home for course dates. Row was \"RCS England Basic Surgical Skills (BSS) Course (Manchester, 17 Jun 2027)\" (Manchester, 2027-06-17)."
+ },
+ {
+  "id": "rcs-england-care-of-the-critically-ill-surgical-patient-ccrisp-provi-2027-06-17",
+  "remove": true,
+  "duplicateOfSession": "ccrisp-full-cambridge-2027-06-17-regional",
+  "note": "dedupe-2026-12: same course date as course session ccrisp-full-cambridge-2027-06-17-regional (ccrisp, Cambridge, 2027-06-17); data/courses/sessions.json is the home for course dates. Row was \"RCS England Care of the Critically Ill Surgical Patient CCrISP Provider Course (Cambridge, 17 Jun 2027)\" (Cambridge, 2027-06-17)."
+ },
+ {
+  "id": "rcs-england-care-of-the-critically-ill-surgical-patient-ccrisp-provi-2027-06-18",
+  "remove": true,
+  "duplicateOfSession": "ccrisp-full-london-2027-06-18-rcs",
+  "note": "dedupe-2026-12: same course date as course session ccrisp-full-london-2027-06-18-rcs (ccrisp, London, 2027-06-18); data/courses/sessions.json is the home for course dates. Row was \"RCS England Care of the Critically Ill Surgical Patient CCrISP Provider Course (London, 18 Jun 2027)\" (London, 2027-06-18)."
+ },
+ {
+  "id": "rcs-england-advanced-trauma-life-support-atls-provider-course-merthy-2027-06-19",
+  "remove": true,
+  "duplicateOfSession": "atls-full-merthyr-tydfil-2027-06-19-regional",
+  "note": "dedupe-2026-12: same course date as course session atls-full-merthyr-tydfil-2027-06-19-regional (atls, Merthyr Tydfil, 2027-06-19); data/courses/sessions.json is the home for course dates. Row was \"RCS England Advanced Trauma Life Support (ATLS) Provider Course (Merthyr Tydfil, 19 Jun 2027)\" (Merthyr Tydfil, 2027-06-19)."
+ },
+ {
+  "id": "rcs-england-surgical-skills-for-students-and-health-professionals-ss-2027-06-19",
+  "remove": true,
+  "duplicateOfSession": "rcseng-ssshp-full-manchester-2027-06-19-regional",
+  "note": "dedupe-2026-12: same course date as course session rcseng-ssshp-full-manchester-2027-06-19-regional (rcseng-ssshp, Manchester, 2027-06-19); data/courses/sessions.json is the home for course dates. Row was \"RCS England Surgical Skills for Students and Health Professionals (SSSHP) Course (Manchester, 19 Jun 2027)\" (Manchester, 2027-06-19)."
+ },
+ {
+  "id": "rcs-england-advanced-trauma-life-support-atls-instructor-course-lond-2027-06-24",
+  "remove": true,
+  "duplicateOfSession": "atls-instructor-london-2027-06-24-rcs",
+  "note": "dedupe-2026-12: same course date as course session atls-instructor-london-2027-06-24-rcs (atls / instructor, London, 2027-06-24); data/courses/sessions.json is the home for course dates. Row was \"RCS England Advanced Trauma Life Support (ATLS) Instructor Course (London, 24 Jun 2027)\" (London, 2027-06-24)."
+ },
+ {
+  "id": "rcs-england-advanced-trauma-life-support-atls-instructor-course-lond-2027-06-26",
+  "remove": true,
+  "duplicateOfSession": "atls-instructor-london-2027-06-26-rcs",
+  "note": "dedupe-2026-12: same course date as course session atls-instructor-london-2027-06-26-rcs (atls / instructor, London, 2027-06-26); data/courses/sessions.json is the home for course dates. Row was \"RCS England Advanced Trauma Life Support (ATLS) Instructor Course (London, 26 Jun 2027)\" (London, 2027-06-26)."
+ },
+ {
+  "id": "rcs-england-advanced-trauma-life-support-atls-provider-course-manche-2027-06-26",
+  "remove": true,
+  "duplicateOfSession": "atls-full-manchester-2027-06-26-regional",
+  "note": "dedupe-2026-12: same course date as course session atls-full-manchester-2027-06-26-regional (atls, Manchester, 2027-06-26); data/courses/sessions.json is the home for course dates. Row was \"RCS England Advanced Trauma Life Support (ATLS) Provider Course (Manchester, 26 Jun 2027)\" (Manchester, 2027-06-26)."
+ },
+ {
+  "id": "rcs-england-advanced-trauma-life-support-atls-instructor-course-lond-2027-06-28",
+  "remove": true,
+  "duplicateOfSession": "atls-instructor-london-2027-06-28-rcs",
+  "note": "dedupe-2026-12: same course date as course session atls-instructor-london-2027-06-28-rcs (atls / instructor, London, 2027-06-28); data/courses/sessions.json is the home for course dates. Row was \"RCS England Advanced Trauma Life Support (ATLS) Instructor Course (London, 28 Jun 2027)\" (London, 2027-06-28)."
+ },
+ {
+  "id": "auc-kindertraumatologie-modul-d-munchen-jul-2027-2027-07-04",
+  "remove": true,
+  "duplicateOfSession": "auc-paediatric-trauma-d-muenchen-2027-07-04",
+  "note": "dedupe-2026-12: same course date as course session auc-paediatric-trauma-d-muenchen-2027-07-04 (auc-paediatric-trauma / modul-d, München, 2027-07-04); data/courses/sessions.json is the home for course dates. Row was \"AUC Kindertraumatologie Modul D (München, Jul 2027)\" (Munich, 2027-07-04)."
+ },
+ {
+  "id": "rcs-england-step-up-your-surgical-responsibility-clinical-skills-and-2027-07-05",
+  "remove": true,
+  "duplicateOfSession": "rcseng-step-up-full-london-2027-07-05-rcs",
+  "note": "dedupe-2026-12: same course date as course session rcseng-step-up-full-london-2027-07-05-rcs (rcseng-step-up, London, 2027-07-05); data/courses/sessions.json is the home for course dates. Row was \"RCS England Step up your surgical responsibility - clinical skills and confident decision making (London, 5 Jul 2027)\" (London, 2027-07-05)."
+ },
+ {
+  "id": "rcs-england-basic-surgical-skills-bss-course-london-7-jul-2027-2027-07-07",
+  "remove": true,
+  "duplicateOfSession": "bss-full-london-2027-07-07-rcs",
+  "note": "dedupe-2026-12: same course date as course session bss-full-london-2027-07-07-rcs (bss, London, 2027-07-07); data/courses/sessions.json is the home for course dates. Row was \"RCS England Basic Surgical Skills (BSS) Course (London, 7 Jul 2027)\" (London, 2027-07-07)."
+ },
+ {
+  "id": "rcs-england-advanced-trauma-life-support-atls-provider-course-norwic-2027-07-08",
+  "remove": true,
+  "duplicateOfSession": "atls-full-norwich-2027-07-08-regional",
+  "note": "dedupe-2026-12: same course date as course session atls-full-norwich-2027-07-08-regional (atls, Norwich, 2027-07-08); data/courses/sessions.json is the home for course dates. Row was \"RCS England Advanced Trauma Life Support (ATLS) Provider Course (Norwich, 8 Jul 2027)\" (Norwich, 2027-07-08)."
+ },
+ {
+  "id": "rcs-england-ccrisp-provider-navi-mumbai-2027-07-08",
+  "remove": true,
+  "duplicateOfSession": "ccrisp-full-navi-mumbai-2027-07-08-rcs",
+  "note": "dedupe-2026-12: same course date as course session ccrisp-full-navi-mumbai-2027-07-08-rcs (ccrisp, Navi Mumbai, 2027-07-08); data/courses/sessions.json is the home for course dates. Row was \"RCS England Care of the Critically Ill Surgical Patient (CCrISP) Provider Course (Navi Mumbai, 8 Jul 2027)\" (Navi Mumbai, 2027-07-08)."
+ },
+ {
+  "id": "rcs-england-advanced-trauma-life-support-atls-reverification-course-2027-07-10",
+  "remove": true,
+  "duplicateOfSession": "atls-reverification-manchester-2027-07-10-regional",
+  "note": "dedupe-2026-12: same course date as course session atls-reverification-manchester-2027-07-10-regional (atls / reverification, Manchester, 2027-07-10); data/courses/sessions.json is the home for course dates. Row was \"RCS England Advanced Trauma Life Support (ATLS) Reverification Course (Manchester, 10 Jul 2027)\" (Manchester, 2027-07-10)."
+ },
+ {
+  "id": "rcs-england-advanced-trauma-life-support-atls-reverification-course-2027-07-11",
+  "remove": true,
+  "duplicateOfSession": "atls-reverification-manchester-2027-07-11-regional",
+  "note": "dedupe-2026-12: same course date as course session atls-reverification-manchester-2027-07-11-regional (atls / reverification, Manchester, 2027-07-11); data/courses/sessions.json is the home for course dates. Row was \"RCS England Advanced Trauma Life Support (ATLS) Reverification Course (Manchester, 11 Jul 2027)\" (Manchester, 2027-07-11)."
+ },
+ {
+  "id": "basic-surgical-skills-edinburgh-jul-2027-2027-07-12",
+  "remove": true,
+  "duplicateOfSession": "bss-edinburgh-2027-07-12-rcsed",
+  "note": "dedupe-2026-12: same course date as course session bss-edinburgh-2027-07-12-rcsed (bss, Edinburgh, 2027-07-12); data/courses/sessions.json is the home for course dates. Row was \"Basic Surgical Skills (Edinburgh, Jul 2027)\" (Edinburgh, 2027-07-12)."
+ },
+ {
+  "id": "rcs-england-basic-surgical-skills-bss-course-hull-15-jul-2027-2027-07-15",
+  "remove": true,
+  "duplicateOfSession": "bss-full-hull-2027-07-15-regional",
+  "note": "dedupe-2026-12: same course date as course session bss-full-hull-2027-07-15-regional (bss, Hull, 2027-07-15); data/courses/sessions.json is the home for course dates. Row was \"RCS England Basic Surgical Skills (BSS) Course (Hull, 15 Jul 2027)\" (Hull, 2027-07-15)."
+ },
+ {
+  "id": "rcs-england-surgical-skills-for-students-and-health-professionals-ss-2027-07-17",
+  "remove": true,
+  "duplicateOfSession": "rcseng-ssshp-full-manchester-2027-07-17-regional",
+  "note": "dedupe-2026-12: same course date as course session rcseng-ssshp-full-manchester-2027-07-17-regional (rcseng-ssshp, Manchester, 2027-07-17); data/courses/sessions.json is the home for course dates. Row was \"RCS England Surgical Skills for Students and Health Professionals (SSSHP) Course (Manchester, 17 Jul 2027)\" (Manchester, 2027-07-17)."
+ },
+ {
+  "id": "rcs-england-advanced-trauma-life-support-atls-provider-course-chelmsford-22-jul",
+  "remove": true,
+  "duplicateOfSession": "atls-full-greater-london-chelmsford-2027-07-22-regional",
+  "note": "dedupe-2026-12: same course date as course session atls-full-greater-london-chelmsford-2027-07-22-regional (atls, Greater London (Chelmsford), 2027-07-22); data/courses/sessions.json is the home for course dates. Row was \"RCS England Advanced Trauma Life Support (ATLS) Provider Course (Chelmsford, 22 Jul 2027)\" (Chelmsford, 2027-07-22)."
+ },
+ {
+  "id": "rcs-england-advanced-trauma-life-support-atls-provider-course-manche-2027-07-31",
+  "remove": true,
+  "duplicateOfSession": "atls-full-manchester-2027-07-31-regional",
+  "note": "dedupe-2026-12: same course date as course session atls-full-manchester-2027-07-31-regional (atls, Manchester, 2027-07-31); data/courses/sessions.json is the home for course dates. Row was \"RCS England Advanced Trauma Life Support (ATLS) Provider Course (Manchester, 31 Jul 2027)\" (Manchester, 2027-07-31)."
+ },
+ {
+  "id": "advanced-trauma-life-support-atls-provider-course-drogheda-aug-202-2027-08-12",
+  "remove": true,
+  "duplicateOfSession": "atls-acs-ie-drogheda-2027-08-12-rcsi",
+  "note": "dedupe-2026-12: same course date as course session atls-acs-ie-drogheda-2027-08-12-rcsi (atls-acs, Drogheda, 2027-08-12); data/courses/sessions.json is the home for course dates. Row was \"Advanced Trauma Life Support (ATLS) Provider Course (Drogheda, Aug 2027)\" (Drogheda, 2027-08-12)."
+ },
+ {
+  "id": "rcs-england-advanced-trauma-life-support-atls-reverification-course-2027-08-14",
+  "remove": true,
+  "duplicateOfSession": "atls-reverification-manchester-2027-08-14-regional",
+  "note": "dedupe-2026-12: same course date as course session atls-reverification-manchester-2027-08-14-regional (atls / reverification, Manchester, 2027-08-14); data/courses/sessions.json is the home for course dates. Row was \"RCS England Advanced Trauma Life Support (ATLS) Reverification Course (Manchester, 14 Aug 2027)\" (Manchester, 2027-08-14)."
+ },
+ {
+  "id": "rcs-england-advanced-trauma-life-support-atls-reverification-course-2027-08-15",
+  "remove": true,
+  "duplicateOfSession": "atls-reverification-manchester-2027-08-15-regional",
+  "note": "dedupe-2026-12: same course date as course session atls-reverification-manchester-2027-08-15-regional (atls / reverification, Manchester, 2027-08-15); data/courses/sessions.json is the home for course dates. Row was \"RCS England Advanced Trauma Life Support (ATLS) Reverification Course (Manchester, 15 Aug 2027)\" (Manchester, 2027-08-15)."
+ },
+ {
+  "id": "rcs-england-surgical-skills-for-students-and-health-professionals-ss-2027-08-21",
+  "remove": true,
+  "duplicateOfSession": "rcseng-ssshp-full-manchester-2027-08-21-regional",
+  "note": "dedupe-2026-12: same course date as course session rcseng-ssshp-full-manchester-2027-08-21-regional (rcseng-ssshp, Manchester, 2027-08-21); data/courses/sessions.json is the home for course dates. Row was \"RCS England Surgical Skills for Students and Health Professionals (SSSHP) Course (Manchester, 21 Aug 2027)\" (Manchester, 2027-08-21)."
+ },
+ {
+  "id": "rcs-england-advanced-trauma-life-support-atls-provider-course-manche-2027-08-28",
+  "remove": true,
+  "duplicateOfSession": "atls-full-manchester-2027-08-28-regional",
+  "note": "dedupe-2026-12: same course date as course session atls-full-manchester-2027-08-28-regional (atls, Manchester, 2027-08-28); data/courses/sessions.json is the home for course dates. Row was \"RCS England Advanced Trauma Life Support (ATLS) Provider Course (Manchester, 28 Aug 2027)\" (Manchester, 2027-08-28)."
+ },
+ {
+  "id": "auc-kindertraumatologie-modul-munchen-aug-2027-2027-08-29",
+  "remove": true,
+  "duplicateOfSession": "auc-paediatric-trauma-e-muenchen-2027-08-29",
+  "note": "dedupe-2026-12: same course date as course session auc-paediatric-trauma-e-muenchen-2027-08-29 (auc-paediatric-trauma / modul-e, München, 2027-08-29); data/courses/sessions.json is the home for course dates. Row was \"AUC Kindertraumatologie Modul (München, Aug 2027)\" (Munich, 2027-08-29)."
+ },
+ {
+  "id": "basic-surgical-skills-edinburgh-sep-2027-2027-09-09",
+  "remove": true,
+  "duplicateOfSession": "bss-edinburgh-2027-09-09-rcsed",
+  "note": "dedupe-2026-12: same course date as course session bss-edinburgh-2027-09-09-rcsed (bss, Edinburgh, 2027-09-09); data/courses/sessions.json is the home for course dates. Row was \"Basic Surgical Skills (Edinburgh, Sep 2027)\" (Edinburgh, 2027-09-09)."
+ },
+ {
+  "id": "rcs-england-advanced-trauma-life-support-atls-reverification-course-2027-09-11",
+  "remove": true,
+  "duplicateOfSession": "atls-reverification-manchester-2027-09-11-regional",
+  "note": "dedupe-2026-12: same course date as course session atls-reverification-manchester-2027-09-11-regional (atls / reverification, Manchester, 2027-09-11); data/courses/sessions.json is the home for course dates. Row was \"RCS England Advanced Trauma Life Support (ATLS) Reverification Course (Manchester, 11 Sep 2027)\" (Manchester, 2027-09-11)."
+ },
+ {
+  "id": "rcs-england-advanced-trauma-life-support-atls-reverification-course-2027-09-12",
+  "remove": true,
+  "duplicateOfSession": "atls-reverification-manchester-2027-09-12-regional",
+  "note": "dedupe-2026-12: same course date as course session atls-reverification-manchester-2027-09-12-regional (atls / reverification, Manchester, 2027-09-12); data/courses/sessions.json is the home for course dates. Row was \"RCS England Advanced Trauma Life Support (ATLS) Reverification Course (Manchester, 12 Sep 2027)\" (Manchester, 2027-09-12)."
+ },
+ {
+  "id": "rcs-england-advanced-trauma-life-support-atls-provider-course-poole-2027-09-15",
+  "remove": true,
+  "duplicateOfSession": "atls-full-poole-2027-09-15-regional",
+  "note": "dedupe-2026-12: same course date as course session atls-full-poole-2027-09-15-regional (atls, Poole, 2027-09-15); data/courses/sessions.json is the home for course dates. Row was \"RCS England Advanced Trauma Life Support (ATLS) Provider Course (Poole, 15 Sep 2027)\" (Poole, 2027-09-15)."
+ },
+ {
+  "id": "rcs-england-basic-surgical-skills-bss-course-liverpool-15-sep-2027-2027-09-15",
+  "remove": true,
+  "duplicateOfSession": "bss-full-liverpool-2027-09-15-regional",
+  "note": "dedupe-2026-12: same course date as course session bss-full-liverpool-2027-09-15-regional (bss, Liverpool, 2027-09-15); data/courses/sessions.json is the home for course dates. Row was \"RCS England Basic Surgical Skills (BSS) Course (Liverpool, 15 Sep 2027)\" (Liverpool, 2027-09-15)."
+ },
+ {
+  "id": "rcs-england-basic-surgical-skills-bss-course-manchester-16-sep-2027-2027-09-16",
+  "remove": true,
+  "duplicateOfSession": "bss-full-manchester-2027-09-16-regional",
+  "note": "dedupe-2026-12: same course date as course session bss-full-manchester-2027-09-16-regional (bss, Manchester, 2027-09-16); data/courses/sessions.json is the home for course dates. Row was \"RCS England Basic Surgical Skills (BSS) Course (Manchester, 16 Sep 2027)\" (Manchester, 2027-09-16)."
+ },
+ {
+  "id": "rcs-england-surgical-skills-for-students-and-health-professionals-ss-2027-09-18",
+  "remove": true,
+  "duplicateOfSession": "rcseng-ssshp-full-manchester-2027-09-18-regional",
+  "note": "dedupe-2026-12: same course date as course session rcseng-ssshp-full-manchester-2027-09-18-regional (rcseng-ssshp, Manchester, 2027-09-18); data/courses/sessions.json is the home for course dates. Row was \"RCS England Surgical Skills for Students and Health Professionals (SSSHP) Course (Manchester, 18 Sep 2027)\" (Manchester, 2027-09-18)."
+ },
+ {
+  "id": "rcs-england-care-of-the-critically-ill-surgical-patient-ccrisp-provi-2027-09-23",
+  "remove": true,
+  "duplicateOfSession": "ccrisp-full-norwich-2027-09-23-regional",
+  "note": "dedupe-2026-12: same course date as course session ccrisp-full-norwich-2027-09-23-regional (ccrisp, Norwich, 2027-09-23); data/courses/sessions.json is the home for course dates. Row was \"RCS England Care of the Critically Ill Surgical Patient CCrISP Provider Course (Norwich, 23 Sep 2027)\" (Norwich, 2027-09-23)."
+ },
+ {
+  "id": "bdi-sonografie-grundkurs-berlin-sep-2027",
+  "remove": true,
+  "duplicateOfSession": "degum-internal-medicine-grundkurs-berlin-2027-09-24",
+  "note": "dedupe-2026-12: same course date as course session degum-internal-medicine-grundkurs-berlin-2027-09-24 (degum-internal-medicine / grundkurs-abdomen-und-retroperitoneum-e-fast-erweitertes-fokussiertes-assessemen, Berlin, 2027-09-24); data/courses/sessions.json is the home for course dates. Row was \"BDI Sonografie Grundkurs (Berlin, Sep 2027)\" (Berlin, 2027-09-24). Matched by hand: translated name: BDI Sonografie Grundkurs = DEGUM internal-medicine Grundkurs held at BDI e.V., Robert-Koch-Platz 9, Berlin, same dates."
+ },
+ {
+  "id": "rcs-england-advanced-trauma-life-support-atls-provider-course-manche-2027-09-25",
+  "remove": true,
+  "duplicateOfSession": "atls-full-manchester-2027-09-25-regional",
+  "note": "dedupe-2026-12: same course date as course session atls-full-manchester-2027-09-25-regional (atls, Manchester, 2027-09-25); data/courses/sessions.json is the home for course dates. Row was \"RCS England Advanced Trauma Life Support (ATLS) Provider Course (Manchester, 25 Sep 2027)\" (Manchester, 2027-09-25)."
+ },
+ {
+  "id": "rcs-england-care-of-the-critically-ill-surgical-patient-ccrisp-provi-2027-10-05",
+  "remove": true,
+  "duplicateOfSession": "ccrisp-full-liverpool-2027-10-05-regional",
+  "note": "dedupe-2026-12: same course date as course session ccrisp-full-liverpool-2027-10-05-regional (ccrisp, Liverpool, 2027-10-05); data/courses/sessions.json is the home for course dates. Row was \"RCS England Care of the Critically Ill Surgical Patient CCrISP Provider Course (Liverpool, 5 Oct 2027)\" (Liverpool, 2027-10-05)."
+ },
+ {
+  "id": "auc-masterkurs-alterstraumatologie-fur-unfallchirurgen-2027-2027-10-07",
+  "remove": true,
+  "duplicateOfSession": "auc-geriatric-trauma-master-unfallchirurgen-karlsruhe-2027-10-07",
+  "note": "dedupe-2026-12: same course date as course session auc-geriatric-trauma-master-unfallchirurgen-karlsruhe-2027-10-07 (auc-geriatric-trauma-master / unfallchirurgen, Karlsruhe, 2027-10-07); data/courses/sessions.json is the home for course dates. Row was \"AUC Masterkurs Alterstraumatologie für Unfallchirurgen 2027\" (Karlsruhe, 2027-10-07). Matched by hand: German name: AUC Masterkurs Alterstraumatologie für Unfallchirurgen = AUC geriatric trauma master course, Unfallchirurgen variant, Karlsruhe 7-8 Oct 2027."
+ },
+ {
+  "id": "basic-surgical-skills-edinburgh-oct-2027-2027-10-14",
+  "remove": true,
+  "duplicateOfSession": "bss-edinburgh-2027-10-14-rcsed",
+  "note": "dedupe-2026-12: same course date as course session bss-edinburgh-2027-10-14-rcsed (bss, Edinburgh, 2027-10-14); data/courses/sessions.json is the home for course dates. Row was \"Basic Surgical Skills (Edinburgh, Oct 2027)\" (Edinburgh, 2027-10-14)."
+ },
+ {
+  "id": "rcs-england-basic-surgical-skills-bss-course-manchester-14-oct-2027-2027-10-14",
+  "remove": true,
+  "duplicateOfSession": "bss-full-manchester-2027-10-14-regional",
+  "note": "dedupe-2026-12: same course date as course session bss-full-manchester-2027-10-14-regional (bss, Manchester, 2027-10-14); data/courses/sessions.json is the home for course dates. Row was \"RCS England Basic Surgical Skills (BSS) Course (Manchester, 14 Oct 2027)\" (Manchester, 2027-10-14)."
+ },
+ {
+  "id": "rcs-england-surgical-skills-for-students-and-health-professionals-ss-2027-10-16",
+  "remove": true,
+  "duplicateOfSession": "rcseng-ssshp-full-manchester-2027-10-16-regional",
+  "note": "dedupe-2026-12: same course date as course session rcseng-ssshp-full-manchester-2027-10-16-regional (rcseng-ssshp, Manchester, 2027-10-16); data/courses/sessions.json is the home for course dates. Row was \"RCS England Surgical Skills for Students and Health Professionals (SSSHP) Course (Manchester, 16 Oct 2027)\" (Manchester, 2027-10-16)."
+ },
+ {
+  "id": "rcs-england-bss-navi-mumbai-2027-10-21",
+  "remove": true,
+  "duplicateOfSession": "bss-full-navi-mumbai-2027-10-21-rcs",
+  "note": "dedupe-2026-12: same course date as course session bss-full-navi-mumbai-2027-10-21-rcs (bss, Navi Mumbai, 2027-10-21); data/courses/sessions.json is the home for course dates. Row was \"RCS England Basic Surgical Skills (BSS) Course (Navi Mumbai, 21 Oct 2027)\" (Navi Mumbai, 2027-10-21)."
+ },
+ {
+  "id": "rcs-england-advanced-trauma-life-support-atls-provider-course-manche-2027-10-30",
+  "remove": true,
+  "duplicateOfSession": "atls-full-manchester-2027-10-30-regional",
+  "note": "dedupe-2026-12: same course date as course session atls-full-manchester-2027-10-30-regional (atls, Manchester, 2027-10-30); data/courses/sessions.json is the home for course dates. Row was \"RCS England Advanced Trauma Life Support (ATLS) Provider Course (Manchester, 30 Oct 2027)\" (Manchester, 2027-10-30)."
+ },
+ {
+  "id": "basic-surgical-skills-edinburgh-nov-2027-2027-11-04",
+  "remove": true,
+  "duplicateOfSession": "bss-edinburgh-2027-11-04-rcsed",
+  "note": "dedupe-2026-12: same course date as course session bss-edinburgh-2027-11-04-rcsed (bss, Edinburgh, 2027-11-04); data/courses/sessions.json is the home for course dates. Row was \"Basic Surgical Skills (Edinburgh, Nov 2027)\" (Edinburgh, 2027-11-04)."
+ },
+ {
+  "id": "rcs-england-advanced-trauma-life-support-atls-provider-course-plymou-2027-11-10",
+  "remove": true,
+  "duplicateOfSession": "atls-full-plymouth-2027-11-10-regional",
+  "note": "dedupe-2026-12: same course date as course session atls-full-plymouth-2027-11-10-regional (atls, Plymouth, 2027-11-10); data/courses/sessions.json is the home for course dates. Row was \"RCS England Advanced Trauma Life Support (ATLS) Provider Course (Plymouth, 10 Nov 2027)\" (Plymouth, 2027-11-10)."
+ },
+ {
+  "id": "rcs-england-pre-hospital-and-emergency-department-resuscitative-thora-2027-11-10",
+  "remove": true,
+  "duplicateOfSession": "rcseng-pert-full-liverpool-2027-11-10-regional",
+  "note": "dedupe-2026-12: same course date as course session rcseng-pert-full-liverpool-2027-11-10-regional (rcseng-pert, Liverpool, 2027-11-10); data/courses/sessions.json is the home for course dates. Row was \"RCS England Pre-Hospital and Emergency Department Resuscitative Thoracotomy (PERT) Course (Liverpool, 10 Nov 2027)\" (Liverpool, 2027-11-10)."
+ },
+ {
+  "id": "rcs-england-ccrisp-provider-navi-mumbai-2027-11-12",
+  "remove": true,
+  "duplicateOfSession": "ccrisp-full-navi-mumbai-2027-11-12-rcs",
+  "note": "dedupe-2026-12: same course date as course session ccrisp-full-navi-mumbai-2027-11-12-rcs (ccrisp, Navi Mumbai, 2027-11-12); data/courses/sessions.json is the home for course dates. Row was \"RCS England Care of the Critically Ill Surgical Patient (CCrISP) Provider Course (Navi Mumbai, 12 Nov 2027)\" (Navi Mumbai, 2027-11-12)."
+ },
+ {
+  "id": "rcs-england-advanced-trauma-life-support-atls-reverification-course-2027-11-13",
+  "remove": true,
+  "duplicateOfSession": "atls-reverification-manchester-2027-11-13-regional",
+  "note": "dedupe-2026-12: same course date as course session atls-reverification-manchester-2027-11-13-regional (atls / reverification, Manchester, 2027-11-13); data/courses/sessions.json is the home for course dates. Row was \"RCS England Advanced Trauma Life Support (ATLS) Reverification Course (Manchester, 13 Nov 2027)\" (Manchester, 2027-11-13)."
+ },
+ {
+  "id": "rcs-england-advanced-trauma-life-support-atls-reverification-course-2027-11-14",
+  "remove": true,
+  "duplicateOfSession": "atls-reverification-manchester-2027-11-14-regional",
+  "note": "dedupe-2026-12: same course date as course session atls-reverification-manchester-2027-11-14-regional (atls / reverification, Manchester, 2027-11-14); data/courses/sessions.json is the home for course dates. Row was \"RCS England Advanced Trauma Life Support (ATLS) Reverification Course (Manchester, 14 Nov 2027)\" (Manchester, 2027-11-14)."
+ },
+ {
+  "id": "rcs-england-advanced-trauma-life-support-atls-provider-course-norwic-2027-11-18",
+  "remove": true,
+  "duplicateOfSession": "atls-full-norwich-2027-11-18-regional",
+  "note": "dedupe-2026-12: same course date as course session atls-full-norwich-2027-11-18-regional (atls, Norwich, 2027-11-18); data/courses/sessions.json is the home for course dates. Row was \"RCS England Advanced Trauma Life Support (ATLS) Provider Course (Norwich, 18 Nov 2027)\" (Norwich, 2027-11-18)."
+ },
+ {
+  "id": "rcs-england-basic-surgical-skills-bss-course-hull-19-nov-2027-2027-11-19",
+  "remove": true,
+  "duplicateOfSession": "bss-full-hull-2027-11-19-regional",
+  "note": "dedupe-2026-12: same course date as course session bss-full-hull-2027-11-19-regional (bss, Hull, 2027-11-19); data/courses/sessions.json is the home for course dates. Row was \"RCS England Basic Surgical Skills (BSS) Course (Hull, 19 Nov 2027)\" (Hull, 2027-11-19)."
+ },
+ {
+  "id": "advanced-trauma-life-support-atls-edinburgh-nov-2027-2027-11-24",
+  "remove": true,
+  "duplicateOfSession": "atls-edinburgh-2027-11-24-rcsed",
+  "note": "dedupe-2026-12: same course date as course session atls-edinburgh-2027-11-24-rcsed (atls, Edinburgh, 2027-11-24); data/courses/sessions.json is the home for course dates. Row was \"Advanced Trauma Life Support (ATLS) (Edinburgh, Nov 2027)\" (Edinburgh, 2027-11-24)."
+ },
+ {
+  "id": "rcs-england-atls-provider-carlisle-2027-11-24",
+  "remove": true,
+  "duplicateOfSession": "atls-full-carlisle-2027-11-24-regional",
+  "note": "dedupe-2026-12: same course date as course session atls-full-carlisle-2027-11-24-regional (atls, Carlisle, 2027-11-24); data/courses/sessions.json is the home for course dates. Row was \"RCS England Advanced Trauma Life Support (ATLS) Provider Course (Carlisle, 24 Nov 2027)\" (Carlisle, 2027-11-24)."
+ },
+ {
+  "id": "rcs-england-surgical-skills-for-students-and-health-professionals-ss-2027-11-24",
+  "remove": true,
+  "duplicateOfSession": "rcseng-ssshp-full-liverpool-2027-11-24-regional",
+  "note": "dedupe-2026-12: same course date as course session rcseng-ssshp-full-liverpool-2027-11-24-regional (rcseng-ssshp, Liverpool, 2027-11-24); data/courses/sessions.json is the home for course dates. Row was \"RCS England Surgical Skills for Students and Health Professionals (SSSHP) Course (Liverpool, 24 Nov 2027)\" (Liverpool, 2027-11-24)."
+ },
+ {
+  "id": "rcs-england-advanced-trauma-life-support-atls-provider-course-rother-2027-11-25",
+  "remove": true,
+  "duplicateOfSession": "atls-full-rotherham-2027-11-25-regional",
+  "note": "dedupe-2026-12: same course date as course session atls-full-rotherham-2027-11-25-regional (atls, Rotherham, 2027-11-25); data/courses/sessions.json is the home for course dates. Row was \"RCS England Advanced Trauma Life Support (ATLS) Provider Course (Rotherham, 25 Nov 2027)\" (Rotherham, 2027-11-25)."
+ },
+ {
+  "id": "auc-kindertraumatologie-modul-munchen-26-nov-2027-2027-11-26",
+  "remove": true,
+  "duplicateOfSession": "auc-paediatric-trauma-f-muenchen-2027-11-26",
+  "note": "dedupe-2026-12: same course date as course session auc-paediatric-trauma-f-muenchen-2027-11-26 (auc-paediatric-trauma / modul-f, München, 2027-11-26); data/courses/sessions.json is the home for course dates. Row was \"AUC Kindertraumatologie Modul (München, 26 Nov 2027)\" (Munich, 2027-11-26)."
+ },
+ {
+  "id": "rcs-england-advanced-trauma-life-support-atls-provider-course-manche-2027-11-27",
+  "remove": true,
+  "duplicateOfSession": "atls-full-manchester-2027-11-27-regional",
+  "note": "dedupe-2026-12: same course date as course session atls-full-manchester-2027-11-27-regional (atls, Manchester, 2027-11-27); data/courses/sessions.json is the home for course dates. Row was \"RCS England Advanced Trauma Life Support (ATLS) Provider Course (Manchester, 27 Nov 2027)\" (Manchester, 2027-11-27)."
+ },
+ {
+  "id": "auc-kindertraumatologie-modul-munchen-28-nov-2027-2027-11-28",
+  "remove": true,
+  "duplicateOfSession": "auc-paediatric-trauma-f-muenchen-2027-11-28",
+  "note": "dedupe-2026-12: same course date as course session auc-paediatric-trauma-f-muenchen-2027-11-28 (auc-paediatric-trauma / modul-f, München, 2027-11-28); data/courses/sessions.json is the home for course dates. Row was \"AUC Kindertraumatologie Modul (München, 28 Nov 2027)\" (Munich, 2027-11-28)."
+ },
+ {
+  "id": "basic-surgical-skills-edinburgh-dec-2027-2027-12-01",
+  "remove": true,
+  "duplicateOfSession": "bss-edinburgh-2027-12-01-rcsed",
+  "note": "dedupe-2026-12: same course date as course session bss-edinburgh-2027-12-01-rcsed (bss, Edinburgh, 2027-12-01); data/courses/sessions.json is the home for course dates. Row was \"Basic Surgical Skills (Edinburgh, Dec 2027)\" (Edinburgh, 2027-12-01)."
+ },
+ {
+  "id": "rcs-england-advanced-trauma-life-support-atls-provider-course-manche-2027-12-18",
+  "remove": true,
+  "duplicateOfSession": "atls-full-manchester-2027-12-18-regional",
+  "note": "dedupe-2026-12: same course date as course session atls-full-manchester-2027-12-18-regional (atls, Manchester, 2027-12-18); data/courses/sessions.json is the home for course dates. Row was \"RCS England Advanced Trauma Life Support (ATLS) Provider Course (Manchester, 18 Dec 2027)\" (Manchester, 2027-12-18)."
+ },
+ {
+  "id": "rcs-england-atls-provider-carlisle-2028-04-26",
+  "remove": true,
+  "duplicateOfSession": "atls-full-carlisle-2028-04-26-regional",
+  "note": "dedupe-2026-12: same course date as course session atls-full-carlisle-2028-04-26-regional (atls, Carlisle, 2028-04-26); data/courses/sessions.json is the home for course dates. Row was \"RCS England Advanced Trauma Life Support (ATLS) Provider Course (Carlisle, 26 Apr 2028)\" (Carlisle, 2028-04-26)."
+ },
+ {
+  "id": "rcs-england-atls-provider-carlisle-2028-11-22",
+  "remove": true,
+  "duplicateOfSession": "atls-full-carlisle-2028-11-22-regional",
+  "note": "dedupe-2026-12: same course date as course session atls-full-carlisle-2028-11-22-regional (atls, Carlisle, 2028-11-22); data/courses/sessions.json is the home for course dates. Row was \"RCS England Advanced Trauma Life Support (ATLS) Provider Course (Carlisle, 22 Nov 2028)\" (Carlisle, 2028-11-22)."
+ },
+ {
+  "id": "rcs-england-atls-provider-carlisle-2029-04-25",
+  "remove": true,
+  "duplicateOfSession": "atls-full-carlisle-2029-04-25-regional",
+  "note": "dedupe-2026-12: same course date as course session atls-full-carlisle-2029-04-25-regional (atls, Carlisle, 2029-04-25); data/courses/sessions.json is the home for course dates. Row was \"RCS England Advanced Trauma Life Support (ATLS) Provider Course (Carlisle, 25 Apr 2029)\" (Carlisle, 2029-04-25)."
+ },
+ {
+  "id": "rcs-england-atls-provider-carlisle-2029-11-28",
+  "remove": true,
+  "duplicateOfSession": "atls-full-carlisle-2029-11-28-regional",
+  "note": "dedupe-2026-12: same course date as course session atls-full-carlisle-2029-11-28-regional (atls, Carlisle, 2029-11-28); data/courses/sessions.json is the home for course dates. Row was \"RCS England Advanced Trauma Life Support (ATLS) Provider Course (Carlisle, 28 Nov 2029)\" (Carlisle, 2029-11-28)."
+ }
+]

@@ -29,6 +29,19 @@ function robotsAllows(rules, pathAndQuery) {
   return !best || best.allow;
 }
 
+/* courses wave 15: decode the body by its declared charset (HTTP header, else <meta charset>), so Shift-JIS / EUC-JP /
+   windows-1252 pages (JATEC) keep their text; UTF-8 and responses without arrayBuffer() (test doubles) are read as before */
+async function bodyText(r) {
+  if (typeof r.arrayBuffer !== 'function') return r.text();
+  const buf = Buffer.from(await r.arrayBuffer());
+  const ct = (r.headers && r.headers.get && r.headers.get('content-type')) || '';
+  let cs = (ct.match(/charset=["']?([\w-]+)/i) || [])[1];
+  if (!cs) cs = (buf.subarray(0, 4096).toString('latin1').match(/<meta[^>]+charset=["']?([\w-]+)/i) || [])[1];
+  cs = String(cs || 'utf-8').toLowerCase();
+  if (/^(x-)?(sjis|shift[_-]?jis|ms_kanji|windows-31j|cp932)$/.test(cs)) cs = 'shift_jis';
+  try { return new TextDecoder(cs).decode(buf); } catch { return new TextDecoder('utf-8').decode(buf); }
+}
+
 /* ua / robotNames: tools/verify-dates.js uses its own generic name; the defaults are the course refresh's */
 function makeClient({ gapMs = 3000, retries = 2, timeoutMs = 30000, log = () => {}, fetchImpl = globalThis.fetch, ua = UA, robotNames = ROBOT_NAMES } = {}) {
   const last = new Map(), robots = new Map();
@@ -57,7 +70,7 @@ function makeClient({ gapMs = 3000, retries = 2, timeoutMs = 30000, log = () => 
     let lastErr;
     for (let i = 0; i <= retries; i++) {
       try {
-        const r = await raw(url), body = await r.text();
+        const r = await raw(url), body = await bodyText(r);
         if (r.headers.get('cf-mitigated') || (r.status >= 400 && /<title>\s*Just a moment|challenge-platform|captcha/i.test(body.slice(0, 5000))))
           throw new BlockedError(`bot challenge (HTTP ${r.status}) at ${url}`, 'challenge');
         if (r.status === 401 || r.status === 403) throw new BlockedError(`HTTP ${r.status} at ${url}`, 'forbidden');

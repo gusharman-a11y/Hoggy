@@ -19,7 +19,8 @@ test('series key: editions of the same meeting match across years (real names fr
   /* pairs already in the data set as separate rows */
   const groups = new Map(); for (const c of CONFS) { const k = seriesKey(c); (groups.get(k) || groups.set(k, []).get(k)).push(c); }
   assert.equal(groups.get(seriesKey(byId('bts-winter-meeting-2026'))).length >= 3, true, 'BTS Winter Meeting 2026/2027/2028 form one series');
-  assert.ok(groups.size < CONFS.length * 0.8, 'many rows share a series');
+  /* dedupe-2026-12 took out 274 repeated course-date rows (they shared series keys): 0.785 -> 0.805 of rows are series heads */
+  assert.ok(groups.size < CONFS.length * 0.85, 'many rows share a series');
 });
 
 test('series key: different meetings stay apart', () => {

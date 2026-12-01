@@ -15,7 +15,9 @@
      South Dakota Department of Health trauma education page (2027 ATLS courses).
      Hospital Authority Hong Kong A&E Training Centre AHA course page (ACLS, ACLS renewal, PALS).
      University of Toledo life support training course listing (ACLS, PALS).
-     Society for Acute Medicine FAMUS course listing and its course pages. */
+     Society for Acute Medicine FAMUS course listing and its course pages.
+     Added in courses wave 15: the AUC - Akademie der Unfallchirurgie course overview (ATLS provider courses in Germany and Austria).
+     Added in courses wave 16: ATLS Sverige course pages (atls.se/kurs/...). */
 const fs = require('node:fs'), path = require('node:path');
 const MON = { jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6, jul: 7, aug: 8, sep: 9, oct: 10, nov: 11, dec: 12 };
 const iso = (y, m, d) => `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
@@ -145,12 +147,57 @@ module.exports = ({ lines, has, html, warn }) => {
           quote: `2027 ATLS Courses | ${L[i]} | Providers: $875.00`, sourceKind: 'South Dakota Department of Health trauma education page (2027 ATLS courses)' });
       }
     }
+    /* courses wave 15: AUC - Akademie der Unfallchirurgie (ATLS Germany / Austria) course overview, "Providerkurs ATLS®" blocks:
+       title | subtitle | places | "09. - 10.01.2027" | city | fee; venue from the "Ort:" lines that follow */
+    const AUC = 'https://kurse.auc-online.de/terminuebersicht.html';
+    if (has(AUC)) {
+      const L = lines(AUC);
+      for (let i = 0; i < L.length; i++) {
+        const dm = L[i].match(/^(\d\d)\. - (\d\d)\.(\d\d)\.(20\d\d)$/); if (!dm) continue;
+        let j = i - 1; const placesLine = /frei|Platz|Plätze|ausgebucht|Warteliste/i.test(L[j]) ? L[j--] : null;
+        if (!/^Providerkurs ATLS® - Advanced Trauma Life Support$/.test(L[j - 1])) continue;
+        const city = L[i + 1], price = (L[i + 2] || '').match(/^([\d.]+),- EUR$/);
+        const start = iso(dm[4], dm[3], dm[1]), end = iso(dm[4], dm[3], dm[2]);
+        const k = L.indexOf('Ort:', i), stop = L.indexOf('Weitere Informationen', i);
+        let venue = null;
+        if (k > 0 && (stop < 0 || k < stop)) { const V = []; for (let q = k + 1; q < k + 6 && !/:$/.test(L[q]) && !/^(Deutschland|Österreich|Weitere Informationen)$/.test(L[q]); q++) V.push(L[q].replace(/,\s*$/, '')); venue = V.join(', ') || null; }
+        const cc = /Salzburg|Wien|Graz|Innsbruck|Linz|Klagenfurt/.test(city) ? 'AT' : 'DE';
+        atlsUsed.push(cc);
+        sess({ id: slug('atls-acs', cc, city, start, 'auc'), courseId: 'atls-acs', provider: 'AUC - Akademie der Unfallchirurgie (ATLS Germany)', city, region: cc, country: cc,
+          venue, ...(venue ? {} : { venueNote: 'the overview names the city, not the venue' }), start, end,
+          priceFrom: price ? +price[1].replace(/\./g, '') : null, currency: 'EUR', priceNote: price ? `course fee on the overview: ${L[i + 2]} (VAT-free)` : undefined,
+          seatsStatus: placesLine && /frei/.test(placesLine) ? 'open' : placesLine && /ausgebucht/i.test(placesLine) ? 'full' : null, ...(placesLine ? { availabilityText: placesLine } : {}),
+          src: AUC, quote: `${L[j - 1]} | ${L[j]} | ${L[i]} | ${city}`, sourceKind: 'AUC course overview (Terminübersicht: course, places, dates, city, fee, venue)' });
+      }
+    }
+    /* courses wave 16: ATLS Sweden (atls.se), one shop page per provider course (Grundkurs): "Plats: <site>", "Datum: 21-23 april 2027 (v.16)",
+       fee, places left. Pages sold as "lokala platser" (places kept for the local region's staff) are not read; refresher and instructor courses neither. */
+    const SE = ['stockholm-ks-huddinge-21-23-april-2027', 'karlstad-7-9-april-2027', 'lund-17-19-maj-2027', 'lund-19-21-maj-2027', 'uppsala-24-26-maj-2027', 'uppsala-26-28-maj-2027',
+      'umea-12-14-april-2027', 'gavle-5-7-april-2027', 'kristianstad-20-22-april-2027', 'goteborg-10-12-maj-2027', 'goteborg-12-14-maj-2027'].map(x => `https://atls.se/kurs/${x}/`);
+    const SV = { januari: 1, februari: 2, mars: 3, april: 4, maj: 5, juni: 6, juli: 7, augusti: 8, september: 9, oktober: 10, november: 11, december: 12 };
+    const ent = t => t.replace(/&auml;/g, 'ä').replace(/&ouml;/g, 'ö').replace(/&aring;/g, 'å').replace(/&Auml;/g, 'Ä').replace(/&Ouml;/g, 'Ö').replace(/&Aring;/g, 'Å');
+    for (const u of SE) {
+      if (!has(u)) continue;
+      const L = lines(u), pl = L.find(x => /^Plats: /.test(x)), dl = L.find(x => /^Datum: /.test(x)), fee = L.find(x => /^[\d ]+ kr exkl\. moms$/.test(x)), left = L.find(x => /^\d+ platser kvar$/.test(x));
+      const dm = dl && dl.match(/^Datum: (\d{1,2})-(\d{1,2}) ([a-zé]+) (20\d\d)/);
+      if (!pl || !dm || !SV[dm[3]]) { warn('atls.se: not read ' + u); continue; }
+      const site = ent(pl.slice(7)), start = iso(dm[4], SV[dm[3]], dm[1]), end = iso(dm[4], SV[dm[3]], dm[2]);
+      const city = /^Stockholm/.test(site) ? 'Stockholm' : site === 'Kristiansstad' ? 'Kristianstad' : site === 'Göteborg' ? 'Gothenburg' : site;
+      atlsUsed.push('SE');
+      sess({ id: slug('atls-acs', 'se', city, start, site.replace(/^Stockholm ?/, '')), courseId: 'atls-acs', provider: 'ATLS Sverige', city, region: 'SE', country: 'SE',
+        venue: null, venueNote: `the page names the course site, not the venue: "${site}"`, ...(site === 'Kristiansstad' ? { cityNote: 'the page spells the site "Kristiansstad"' } : {}), start, end,
+        priceFrom: fee ? +fee.replace(/\D/g, '') : null, currency: 'SEK', priceNote: fee ? `course fee on the page: ${fee}` : undefined,
+        seatsStatus: left ? 'open' : null, ...(left ? { availabilityText: left } : {}), languages: ['Swedish'],
+        src: u, quote: `${pl} | ${dl}`, sourceKind: 'ATLS Sverige course page (Grundkurs: site, dates, fee, places left)' });
+    }
     if (atlsUsed.length) course({ id: 'atls-acs', name: 'Advanced Trauma Life Support (ATLS), American College of Surgeons programme (outside the UK)', certifyingBody: 'American College of Surgeons Committee on Trauma',
       providers: [{ name: 'RCSI (ATLS Ireland)', url: 'https://www.rcsi.com/online/find-a-course/cpd/a/d/advanced-trauma-life-support-provider-04-dublin', verified: true },
-        { name: 'South Dakota Department of Health (SD Trauma Education)', url: SDU, verified: true }],
+        { name: 'South Dakota Department of Health (SD Trauma Education)', url: SDU, verified: true },
+        ...(atlsUsed.some(c => c === 'DE' || c === 'AT') ? [{ name: 'AUC - Akademie der Unfallchirurgie (ATLS Germany)', url: 'https://kurse.auc-online.de/', calendar: AUC, verified: true }] : []),
+        ...(atlsUsed.includes('SE') ? [{ name: 'ATLS Sverige', url: 'https://atls.se/', calendar: 'https://atls.se/grundkurser/', verified: true }] : [])],
       countries: [...new Set(atlsUsed)].sort(), typicalLength: '2 days',
       formatEvidence: { sourceUrl: 'https://www.rcsi.com/online/find-a-course/cpd/a/d/advanced-trauma-life-support-provider-04-dublin', quote: 'You will receive the ATLS Provider course manual and access to the ATLS learning platform where 13 one-hour modules must be completed prior to being allowed attend the two-day face-to-face course.' },
-      relatedCourses: ['atls', 'emst'], notes: 'The ACS ATLS provider course as run by national chapters and course sites outside the UK (UK courses are under "atls", run by RCS England / RCSEd). RCSI says applicants must practise in Ireland and be registered with the Medical Council of Ireland.' });
+      relatedCourses: ['atls', 'emst'], notes: 'The ACS ATLS provider course as run by national chapters and course sites outside the UK (UK courses are under "atls", run by RCS England / RCSEd). RCSI says applicants must practise in Ireland and be registered with the Medical Council of Ireland. AUC (ATLS Germany) describes its provider course as "Schockraummanagement für Ärzte aller Fachrichtungen" (for doctors of all specialties).' });
   }
 
   /* ================= Hospital Authority Hong Kong, A&E Training Centre (AHA courses) ================= */
