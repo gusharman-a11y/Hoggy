@@ -1202,5 +1202,61 @@
    "listing": "course"
   },
   "note": "global-18 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "wadden-workshop-gastrointestinal-tumours-6e-editie-2027-2027-03-21",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-18 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "wadden-workshop-head-and-neck-tumours-2e-editie-2027-2027-05-23",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-18 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "wadden-workshop-gynaecological-tumours-6e-editie-2027-2027-05-30",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-18 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "wadden-workshop-hepato-pancreato-biliary-tumours-3e-editie-2027-2027-11-14",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-18 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "wadden-workshop-breast-cancer-7e-editie-2027-2027-04-04",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-18 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "wadden-workshop-melanoma-6e-editie-2028-2028-03-05",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-18 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "wadden-workshop-renal-cell-carcinoma-5e-editie-2027-2027-09-26",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-18 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "wadden-workshop-palliative-care-4e-editie-2027-2027-03-14",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-18 2026-12-01: one dated run of a course (no course session in data/courses)"
  }
 ]
