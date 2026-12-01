@@ -54,6 +54,8 @@ async function run(browser, B, vp, tag) {
   await p.fill('#au1', 'Dr Sam Snap'); await p.fill('#au2', `sam.${tag}.${Date.now()}@example.com`); await p.fill('#au3', PW); await p.click('#asub'); await p.waitForSelector('#af', { state: 'detached' }); await p.waitForSelector('.getstarted'); /* sign-up lands on Home's Get started */
   await go('#/discover'); await p.fill('#q', CONF.name); await p.click(`.card[data-id="${CONF.id}"]`); await p.click(`.sheet [data-act="plan"][data-id="${CONF.id}"]`);
   await p.waitForSelector('#overlay', { state: 'hidden' }).catch(() => { }); await go('#/trips');
+  /* slice 2: the checklist sits on the trip page, under Plan & costs */
+  await p.click('a.ticket-link'); await p.click('nav.subnav a:text("Plan & costs")');
   const list = p.locator('[data-testid="checklist"]'); await list.waitFor();
   const tripId = await list.getAttribute('data-trip');
   assert.deepEqual(await list.locator('li').evaluateAll(ls => ls.map(l => `${l.dataset.key}:${l.dataset.status}`)), ['registration:missing', 'flights:missing', 'accommodation:missing']);

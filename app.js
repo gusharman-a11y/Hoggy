@@ -243,7 +243,7 @@ const TAB_OF = { courses: 'discover', receipts: 'wallet', claims: 'wallet', cpd:
 const reviewHash = () => { const m = location.hash.match(/^#\/review\/([a-z0-9-]{1,80})$/); return m ? m[1] : null; };
 /* #/courses/<courseId>?state=NSW&month=2027-03 */
 const hashParts = () => { const [path, qs] = location.hash.replace(/^#\/?/, '').split('?'); return { parts: path.split('/'), q: new URLSearchParams(qs || '') }; };
-const knownRoute = () => { const { parts } = hashParts(), r = parts[0] || 'home'; return Object.prototype.hasOwnProperty.call(ROUTES, r) && (parts.length === 1 || (r === 'courses' && parts.length === 2 && /^[a-z0-9-]{1,40}$/.test(parts[1]))); };
+const knownRoute = () => { const { parts } = hashParts(), r = parts[0] || 'home'; return Object.prototype.hasOwnProperty.call(ROUTES, r) && (parts.length === 1 || (r === 'courses' && parts.length === 2 && /^[a-z0-9-]{1,40}$/.test(parts[1])) || (r === 'trips' && /^[A-Za-z0-9_-]{1,40}$/.test(parts[1] || '') && (parts.length === 2 || (parts.length === 3 && parts[2] === 'plan')))); };
 const route = () => { if (reviewHash()) return 'discover'; return knownRoute() ? hashParts().parts[0] || 'home' : 'home'; };
 /* share links (#/review/<seriesKey>) open the review form straight away, after sign-in if needed */
 function openReviewLink() { const k = reviewHash(); if (!k || !NET.booted) return; if (!startReview(k)) history.replaceState(null, '', '#/discover'); }
@@ -334,7 +334,8 @@ function loadExp() {
   return EXP.loading;
 }
 /* matches for one conference and window, remembered (ranking every conference reuses them) */
-const expFor = (c, n) => { if (!EXP.list || !HX || !c) return []; const k = c.id + '|' + n; let v = EXP.cache.get(k); if (!v) { v = HX.experiencesFor(c, { extraDays: n, experiences: EXP.list }); EXP.cache.set(k, v); } return v; };
+/* what is on around a conference: n days either side, or `before` and `after` the trip's own window */
+const expFor = (c, n, after = n) => { if (!EXP.list || !HX || !c) return []; const k = c.id + '|' + n + '|' + after; let v = EXP.cache.get(k); if (!v) { v = HX.experiencesFor(c, { before: n, after, experiences: EXP.list }); EXP.cache.set(k, v); } return v; };
 const tripSuggest = q => HT && EXP.list ? HT.suggestTrips({ from: today(), limit: 0, ...q }, { conferences: upcoming(), experiences: EXP.list, X: HX, cache: expFor }) : [];
 const catIcon = cat => (HT && HT.CATS[cat] || [0, 'flag'])[1];
 const sd = s => `${fmtD(s, { weekday: 'short' })} ${fmtD(s, { day: 'numeric', month: 'short' })}`;
@@ -356,16 +357,18 @@ const destTags = c => (c.tags || []).filter(t => TAG_LABEL[t]).map(t => `<span c
 const schedLine = (c, full) => c.schedule ? `<p class="sched">${icon('clock')}<span><b>${esc(c.schedule.pattern)}</b>${full ? `<span class="note">“${esc(c.schedule.quote)}” · ${srcLink(c.schedule.sourceUrl)}</span>` : ''}</span></p>` : '';
 const tripLine = m => typeof m === 'string' ? `<p class="card-trip">${icon('snow', 'ico xs')}<span>${esc(m)}</span></p>` : m && m.length ? `<p class="card-trip">${icon(catIcon(m[0].category), 'ico xs')}<span>${esc(HT.headline(m))}${m.length > 1 ? ` <i>+${m.length - 1}</i>` : ''}</span></p>` : '';
 /* the "Make a trip of it" block on a conference (detail sheet, session sheet) */
-const TUI = { id: '', days: 2, all: false };
+const TUI = { id: '', days: 2, all: false, pick: false, before: 2, after: 2 };
 function tripSection(c) {
   if (!HT || !c) return '';
-  if (TUI.id !== c.id) Object.assign(TUI, { id: c.id, days: 2, all: false });
+  if (TUI.id !== c.id) { const tr = S.trips.find(t => t.confId === c.id), tp = tr && tr.plan && HT.normPlan(tr.plan), own = tp && (tp.before !== tp.after || tp.before > 3); Object.assign(TUI, { id: c.id, days: 2, all: false, pick: !!own, before: own ? tp.before : 2, after: own ? tp.after : 2 }); }
   const n = TUI.days, sched = c.kind === 'course' ? schedLine(c, true) : '';
   const head = `<section class="mtrip" id="mtrip" data-id="${esc(c.id)}" aria-labelledby="mtripH"><div class="mt-head"><h3 id="mtripH">Make a trip of it</h3></div>${sched}`;
   if (!EXP.list) { loadExp().then(() => { const s = $('#mtrip'); if (s && s.dataset.id === c.id) s.outerHTML = tripSection(c); }); return head + '<p class="note mt-wait" aria-busy="true">Loading…</p></section>'; }
-  const list = expFor(c, n), win = HT.span(c, { before: n, after: n }), trip = S.trips.find(t => t.confId === c.id), pinned = new Set(((trip && trip.plan && trip.plan.pins) || []).map(p => p.id));
-  const chips = `<div class="chips mt-chips" role="group" aria-label="Extra days">${[0, 1, 2, 3].map(d => `<button type="button" class="chip" aria-pressed="${d === n}" data-act="tripdays" data-id="${esc(c.id)}" data-v="${d}">${d ? '+' + plural(d, 'day') : 'Conference only'}</button>`).join('')}</div>
-    <p class="mt-win">${n ? `${esc(sd(win.from))} – ${esc(sd(win.to))}` : `${esc(sd(c.start))}${c.end !== c.start ? ' – ' + esc(sd(c.end)) : ''}`}</p>`;
+  const wb = TUI.pick ? TUI.before : n, wa = TUI.pick ? TUI.after : n;
+  const list = expFor(c, wb, wa), win = HT.span(c, { before: wb, after: wa }), trip = S.trips.find(t => t.confId === c.id), pinned = new Set(((trip && trip.plan && trip.plan.pins) || []).map(p => p.id));
+  const chips = `<div class="chips mt-chips" role="group" aria-label="Extra days">${[0, 1, 2, 3].map(d => `<button type="button" class="chip" aria-pressed="${!TUI.pick && d === n}" data-act="tripdays" data-id="${esc(c.id)}" data-v="${d}">${d ? '+' + plural(d, 'day') : 'Conference only'}</button>`).join('')}<button type="button" class="chip" aria-pressed="${TUI.pick}" data-act="tripdays" data-id="${esc(c.id)}" data-v="pick">Pick dates</button></div>
+    ${TUI.pick ? dateRange('mt', c, win, `data-sheet="${esc(c.id)}"`) : ''}
+    <p class="mt-win">${wb || wa ? `${esc(sd(win.from))} – ${esc(sd(win.to))}` : `${esc(sd(c.start))}${c.end !== c.start ? ' – ' + esc(sd(c.end)) : ''}`}</p>`;
   const shown = TUI.all ? list : list.slice(0, 4);
   const items = shown.map(e => { const m = e.match, on = pinned.has(e.id);
     return `<li class="xp"><span class="xp-ic" aria-hidden="true">${icon(catIcon(e.category))}</span><div class="xp-b"><p class="xp-when"><span>${esc(expWhen(e))}</span><span class="xp-fit ${m.during ? 'on' : ''}">${esc(fitText(m))}</span></p>
@@ -406,22 +409,53 @@ function costItems(t) {
   return { from: 'bookings', items: (t.bookings || []).map(b => ({ id: b.id, label: b.vendor || b.type, category: HT.BOOKING_CAT[b.type] || 'Other', amount: +b.amount || 0, date: '' })) };
 }
 const DAY_KIND = { work: 'Work', personal: 'Personal', travel: 'Travel' };
+/* ---------- trip length (Angus, slice 2): quick chips, exact dates, or the dates of the flights ---------- */
+const TPICK = new Set(); /* trips showing the date boxes this session */
+/* arrive and leave boxes: native date inputs, from 30 days before the conference to 30 days after */
+const dateRange = (pre, c, win, attrs) => `<div class="two tdates" role="group" aria-label="Trip dates">
+  <div class="field"><label for="${pre}-a">Arrive</label><input id="${pre}-a" type="date" data-tdate="arrive" ${attrs} value="${esc(win.from)}" min="${esc(HT.addDays(c.start, -HT.MAX_EXTRA))}" max="${esc(c.start)}"><p class="field-hint bad" id="${pre}-a-e" hidden></p></div>
+  <div class="field"><label for="${pre}-l">Leave</label><input id="${pre}-l" type="date" data-tdate="leave" ${attrs} value="${esc(win.to)}" min="${esc(c.end || c.start)}" max="${esc(HT.addDays(c.end || c.start, HT.MAX_EXTRA))}"><p class="field-hint bad" id="${pre}-l-e" hidden></p></div></div>`;
+function tripDates(t, c, p) {
+  const sym = p.before === p.after && p.before <= 3 ? p.before : -1, pick = TPICK.has(t.id) || sym < 0, win = HT.span(c, p);
+  const flights = tripItems(t).some(i => i.kind === 'flight' && i.status !== 'cancelled');
+  return `<div class="chips mt-chips" role="group" aria-label="Trip length">${[0, 1, 2, 3].map(d => `<button type="button" class="chip" aria-pressed="${!pick && sym === d}" data-act="tdays" data-id="${esc(t.id)}" data-v="${d}">${d ? '+' + plural(d, 'day') : 'Conference only'}</button>`).join('')}<button type="button" class="chip" aria-pressed="${pick}" data-act="tpick" data-id="${esc(t.id)}">Pick dates</button></div>
+    ${pick ? dateRange('tp-' + t.id, c, win, `data-trip="${esc(t.id)}"`) : ''}
+    ${flights ? `<p><button type="button" class="btn sm" data-act="tmatch" data-id="${esc(t.id)}">${icon('plane')} Match my flights</button></p>` : ''}`;
+}
+/* a new window for the trip: travel days and pinned items outside it move inside, never lost */
+function setWindow(t, before, after) {
+  const c = ofTrip(t), p = HT.normPlan(t.plan); p.before = before; p.after = after;
+  const sp = HT.span(c, p); p.travel = p.travel.filter(x => x >= sp.from && x <= sp.to); p.pins.forEach(x => { if (x.day < sp.from) x.day = sp.from; if (x.day > sp.to) x.day = sp.to; });
+  t.plan = p; OPEN_PLAN.set(t.id, true); save(); render();
+}
+/* the date boxes: a valid pair sets the window at once; otherwise the message sits under the box */
+document.addEventListener('change', e => {
+  const el = e.target; if (!el.matches || !el.matches('[data-tdate]') || !HT) return;
+  const box = el.closest('.tdates'), a = box.querySelector('[data-tdate=arrive]'), l = box.querySelector('[data-tdate=leave]');
+  const tid = el.dataset.trip, cid = el.dataset.sheet, t = tid && S.trips.find(x => x.id === tid), c = t ? ofTrip(t) : byId(cid); if (!c) return;
+  const r = HT.planFromDates(c, a.value, l.value);
+  box.querySelectorAll('.field-hint.bad').forEach(x => { x.hidden = true; x.textContent = ''; });
+  if (r.error) { const m = document.getElementById((r.field === 'arrive' ? a : l).id + '-e'); m.textContent = r.error; m.hidden = false; return; }
+  if (t) return setWindow(t, r.before, r.after);
+  TUI.pick = true; TUI.before = r.before; TUI.after = r.after;
+  const tr = S.trips.find(x => x.confId === c.id); if (tr) { const p = HT.normPlan(tr.plan); p.before = r.before; p.after = r.after; tr.plan = p; save(); }
+  rerenderTrip(c);
+});
 /* the trip builder on a ticket: days before and after, the day plan with pinned experiences, ideas, and the costs split */
 function tripPlan(t) {
   const c = ofTrip(t); if (!HT || !c) return '';
   const p = HT.normPlan(t.plan), ds = HT.days(c, p), n = HT.counts(ds), any = p.before || p.after || p.pins.length, st = OPEN_PLAN.get(t.id), open = st == null ? !!any : st;
-  const step = (k, lbl) => `<div class="stepper" role="group" aria-label="${lbl}"><span class="st-l">${lbl}</span><button type="button" class="icon-btn" data-act="tplan" data-id="${esc(t.id)}" data-v="${k}:-1" aria-label="One fewer day ${lbl.toLowerCase().replace('days ', '')}" ${p[k] ? '' : 'disabled'}>−</button><b class="st-n" aria-live="polite">${p[k]}</b><button type="button" class="icon-btn" data-act="tplan" data-id="${esc(t.id)}" data-v="${k}:1" aria-label="One more day ${lbl.toLowerCase().replace('days ', '')}" ${p[k] >= HT.MAX_EXTRA ? 'disabled' : ''}>+</button></div>`;
   const dayRow = d => `<li class="day k-${d.kind}"><div class="day-d"><b>${esc(fmtD(d.date, { weekday: 'short' }))}</b><span>${esc(fmtD(d.date, { day: 'numeric', month: 'short' }))}</span></div>
     <div class="day-b"><p class="day-k"><span class="dk dk-${d.kind}">${DAY_KIND[d.kind]}</span>${d.confDay ? `<span>Conference day ${d.confDay}${c.schedule ? ' · ' + esc(c.schedule.pattern) : ''}</span>` : `<button type="button" class="linkbtn" data-act="ttravel" data-id="${esc(t.id)}" data-v="${esc(d.date)}" aria-pressed="${d.kind === 'travel'}">Travel day</button>`}</p>
     ${d.pins.map(x => `<div class="pin">${icon(catIcon(x.category))}<div class="pin-b"><b>${esc(x.title)}</b><span>${esc(x.when || '')}${d.kind === 'work' ? ' · ' + (c.schedule ? 'free time' : 'evening') : ''}</span></div><div class="pin-acts"><a class="btn sm ghost" target="_blank" rel="noopener noreferrer" href="${esc(safeUrl(x.url))}">Website ${icon('ext')}</a><label class="sr-only" for="mv-${esc(t.id)}-${esc(x.id)}">Move ${esc(x.title)} to another day</label><select id="mv-${esc(t.id)}-${esc(x.id)}" class="pin-mv" data-pinmove="${esc(t.id)}" data-v="${esc(x.id)}">${ds.map(o => `<option value="${o.date}" ${o.date === x.day ? 'selected' : ''}>${esc(fmtD(o.date, { weekday: 'short', day: 'numeric', month: 'short' }))}</option>`).join('')}</select></div><button type="button" class="icon-btn" data-act="unpin" data-id="${esc(t.id)}" data-v="${esc(x.id)}" aria-label="Remove ${esc(x.title)}">${icon('x')}</button></div>`).join('')}</div></li>`;
-  /* ideas: what is on in the current window (or up to 3 days out when nothing is added yet) that is not pinned */
-  const pins = new Set(p.pins.map(x => x.id)), ideas = EXP.list ? expFor(c, Math.max(p.before, p.after, any ? 0 : 3)).filter(e => !pins.has(e.id)).slice(0, 3) : [];
+  /* ideas: what is on in the trip's own window (the dates chosen above) that is not pinned */
+  const pins = new Set(p.pins.map(x => x.id)), ideas = EXP.list ? expFor(c, p.before, p.after).filter(e => !pins.has(e.id)).slice(0, 3) : [];
   if (!EXP.list) loadExp().then(ok => { if (ok && route() === 'trips') bgRender(); });
   const idea = e => `<li class="idea">${icon(catIcon(e.category))}<div><b>${esc(e.title)}</b><span>${esc(expWhen(e))} · ${esc(fitText(e.match))}</span></div><button type="button" class="btn sm ghost" data-act="pinexp" data-id="${esc(c.id)}" data-v="${esc(e.id)}" data-trip="1">${icon('plus')} Add</button></li>`;
   const sum = `${plural(ds.length, 'day')}: ${n.work} work${n.personal ? ', ' + n.personal + ' personal' : ''}${n.travel ? ', ' + n.travel + ' travel' : ''}`;
   return `<details class="tplan" data-trip="${esc(t.id)}" ${open ? 'open' : ''}><summary><span class="tp-t">Make a trip of it</span><span class="tp-s">${esc(sum)}</span></summary>
-    <div class="steppers">${step('before', 'Days before')}${step('after', 'Days after')}</div>
-    <ol class="days">${ds.map(dayRow).join('')}</ol>
+    ${tripDates(t, c, p)}
+    <ol class="days">${HT.foldDays(ds).map(d => d.run ? `<li class="day-run"><details><summary><b>${plural(d.days.length, 'personal day')}</b><span>${esc(fmtD(d.from, { day: 'numeric', month: 'short' }))} – ${esc(fmtD(d.to, { day: 'numeric', month: 'short' }))}</span></summary><ol class="days">${d.days.map(dayRow).join('')}</ol></details></li>` : dayRow(d)).join('')}</ol>
     ${ideas.length ? `<div class="ideas"><h3>Around ${esc(c.city)}</h3><ul>${ideas.map(idea).join('')}</ul><button type="button" class="linkbtn" data-act="open" data-id="${esc(c.id)}">See all</button></div>` : ''}
     ${costPanel(t)}</details>`;
 }
@@ -470,6 +504,394 @@ function tripShelf(spec, interest) {
 }
 function fillTripShelf() { const h = $('#tripShelf'); if (!h) return; const spec = h.dataset.spec || ''; const html = tripShelf(spec, 'food'); if (html) { h.outerHTML = html; if (MOTION) MOTION.scan($('#main')); } }
 
+/* ---------- itinerary: the trip page (docs/pm/itinerary-spec.md S1, S2, S4; slice 2) ----------
+   Items live on the server (/api/itinerary) for a signed-in doctor, with a saved copy on this device for a bad connection;
+   signed out, typed items are kept on this device only and move to the account at the next sign-in. lib/itinerary.js
+   orders, zones and connects them; the airport and place tables load only when a trip page opens. Every item field is
+   escaped on render. */
+const HI = window.HoggyItinerary || null;
+const IT = { items: null, at: 0, loading: false, error: false, stale: false, data: null, dataP: null };
+const IT_SAVED = 'hoggy.itin.saved.v1', IT_LOCAL = 'hoggy.itin.local.v1';
+const itRead = k => { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } };
+const itWrite = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } };
+const localItems = () => itRead(IT_LOCAL) || [];
+/* the airport and place tables (about 50 KB gzipped), once */
+function itData() {
+  if (IT.data) return Promise.resolve(IT.data);
+  if (!IT.dataP) IT.dataP = Promise.all(['data/airports.json', 'data/place-tz.json'].map(u => fetch(u).then(r => { if (!r.ok) throw new Error(u); return r.json(); })))
+    .then(([airports, places]) => { HI.useData({ airports, places }); return (IT.data = true); }).catch(() => { IT.dataP = null; return false; });
+  return IT.dataP;
+}
+/* every item the doctor has (one call; a trip has at most 200), or the saved copy when the server cannot be reached */
+async function itLoad(force) {
+  if (!NET.user) { IT.items = localItems(); IT.error = false; IT.stale = false; return; }
+  if (IT.loading || (!force && IT.items && Date.now() - IT.at < 30e3)) return;
+  IT.loading = true;
+  const r = await api('/api/itinerary');
+  IT.loading = false;
+  if (!r.error && Array.isArray(r.items)) { IT.items = r.items; IT.at = Date.now(); IT.error = false; IT.stale = false; itWrite(IT_SAVED, { uid: NET.user.id, items: r.items, at: IT.at }); return; }
+  const saved = itRead(IT_SAVED);
+  IT.at = Date.now(); /* try again in 30 s, or on "Try again" */
+  if (saved && saved.uid === NET.user.id) { IT.items = saved.items; IT.stale = true; IT.error = false; } else { IT.error = true; }
+}
+/* typed items made while signed out go to the account once the doctor signs in */
+async function itUpload() {
+  const loc = localItems(); if (!NET.user || !loc.length) return;
+  const left = [];
+  for (const it of loc) { const { id, local, version, review, reasons, status, startUtc, endUtc, dedupeKey, created, updated, ...body } = it; const r = await api('/api/itinerary/items', { method: 'POST', body }); if (r.error) left.push(it); }
+  itWrite(IT_LOCAL, left); if (loc.length > left.length) { IT.at = 0; toast(plural(loc.length - left.length, 'booking') + ' saved to your account'); }
+}
+const tripItems = t => (IT.items || []).filter(i => i.tripId === t.id);
+const toCheck = t => tripItems(t).filter(i => i.review && i.status !== 'cancelled').length;
+/* the conference as stored, for timeline(): its own row, with a venue the doctor typed on this trip */
+const confOfTrip = t => { const c = ofTrip(t); if (!c) return null; const v = t.venue || {}; return { ...c, venue: c.venue || v.name || '', venueAddr: v.addr || '' }; };
+const tripZone = t => { const c = confOfTrip(t); const z = c && HI && HI.zoneOf({ city: c.city, country: c.countryCode || c.country, lat: c.lat, lng: c.lng }); return z ? z.tz : null; };
+
+/* ---------- times and labels ---------- */
+const MINUS = '−';
+const dayHead = d => new Date(d + 'T00:00:00Z').toLocaleDateString('en-AU', { timeZone: 'UTC', weekday: 'short', day: 'numeric', month: 'short' }).replace(',', '');
+const ampm = hm => { const [h, m] = hm.split(':').map(Number); return `${h % 12 || 12}:${String(m).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`; };
+/* "7:05 am AEDT": the place's own time and zone, never the phone's; "7:05 am local time" when the zone is unknown */
+function clock(local, utc, tz) {
+  if (!local || local.length < 16) return '';
+  const zone = tz && HI ? HI.zoneLabel(tz, utc != null ? utc : Date.parse(local.slice(0, 10) + 'T12:00:00Z')) : 'local time';
+  return `${ampm(local.slice(11, 16))} ${zone}`;
+}
+/* "3:55 pm −1 GMT−10": the day mark sits straight after the time (review r3 note) */
+const clockHtml = (local, utc, tz, plus) => { const c = clock(local, utc, tz), k = c.indexOf(' ', c.indexOf(' ') + 1); return k < 0 ? esc(c) + plusDays(plus) : esc(c.slice(0, k)) + plusDays(plus) + ' ' + esc(c.slice(k + 1)); };
+const plusDays = n => n ? `<sup class="it-plus" aria-label="${n > 0 ? 'plus' : 'minus'} ${Math.abs(n)} ${Math.abs(n) === 1 ? 'day' : 'days'}">${n > 0 ? '+' : MINUS}${Math.abs(n)}</sup>` : '';
+const flightLabel = f => { const m = String(f || '').match(/^([A-Z0-9]{2})(\d+[A-Z]?)$/); return m ? m[1] + ' ' + m[2] : String(f || ''); };
+const airportCity = code => { const a = HI && HI.airport(code); return a ? a.city.replace(/\s*\(.*\)$/, '') : ''; };
+const placeLabel = p => !p ? '' : p.code ? `${airportCity(p.code) ? airportCity(p.code) + ' ' : ''}${p.code}` : p.name || p.addr || '';
+const KIND_LABEL = { flight: 'Flight', stay: 'Stay', event: 'Conference or event', car: 'Hire car', rail: 'Train', bus: 'Bus', ferry: 'Ferry', transfer: 'Transfer', other: 'Other' };
+/* what an item is called in one line: "QF 504", "Avis", "Hotel name" */
+const itemName = i => i.kind === 'flight' ? flightLabel((i.details || {}).flight) || i.title || 'Flight' : i.kind === 'stay' ? (i.to || {}).name || i.title || 'Stay' : i.title || i.provider || KIND_LABEL[i.kind];
+/* "QF 504 · Thu 4 Mar · 7:05 am AEDT": the next leg, for the ticket and Home. Nothing before any item exists. */
+function nextUp(t) {
+  const now = Date.now(), list = tripItems(t).filter(i => i.status !== 'cancelled' && i.startLocal);
+  const timed = list.filter(i => i.startUtc != null && i.startUtc > now).sort((a, b) => a.startUtc - b.startUtc)[0];
+  const dated = list.filter(i => i.startLocal.length === 10 && i.startLocal >= today()).sort((a, b) => a.startLocal.localeCompare(b.startLocal))[0];
+  const pick = timed && (!dated || timed.startLocal.slice(0, 10) <= dated.startLocal) ? timed : dated;
+  if (!pick) return '';
+  return [itemName(pick), dayHead(pick.startLocal.slice(0, 10)), pick.startLocal.length > 10 ? clock(pick.startLocal, pick.startUtc, pick.startTz) : pick.kind === 'stay' ? 'Check in' : ''].filter(Boolean).join(' · ');
+}
+
+/* ---------- directions (spec 5.5): Apple first on iOS and macOS, Google elsewhere, both always offered ---------- */
+const APPLE_FIRST = /iP(hone|ad|od)|Macintosh/.test(navigator.userAgent || '');
+function mapLinks(from, to, mode, label) {
+  const d = HI && HI.directions(from, to, mode); if (!d) return '';
+  const a = `<a class="btn sm" target="_blank" rel="noopener noreferrer" href="${esc(d.apple)}" data-maps="apple">Apple Maps ${icon('ext')}</a>`, g = `<a class="btn sm" target="_blank" rel="noopener noreferrer" href="${esc(d.google)}" data-maps="google">Google Maps ${icon('ext')}</a>`;
+  return `<div class="it-maps" role="group" aria-label="${esc(label || 'Directions')}">${APPLE_FIRST ? a + g : g + a}</div>`;
+}
+
+/* ---------- the page ---------- */
+function tripPage(id, seg) {
+  const t = S.trips.find(x => x.id === id), c = t && ofTrip(t);
+  if (!t || !c) return `<div class="empty"><h1>Trip not found</h1><p style="margin-top:16px"><a class="btn primary" href="#/trips">Trips</a></p></div>`;
+  const head = `<p class="it-back"><a href="#/trips">${icon('back')}<span>Trips</span></a></p>
+    <header class="it-head"><div class="it-plate">${plate(c, 'tall')}</div><div><h1>${esc(c.name)}</h1><p class="card-when">${esc(range(c))}</p><p class="card-where">${esc(c.city)}, ${esc(c.country)}</p></div></header>
+    <nav class="seg subnav it-seg" aria-label="Trip"><a href="#/trips/${esc(t.id)}" ${seg === 'plan' ? '' : 'aria-current="page"'}>Itinerary</a><a href="#/trips/${esc(t.id)}/plan" ${seg === 'plan' ? 'aria-current="page"' : ''}>Plan &amp; costs</a></nav>`;
+  return head + (seg === 'plan' ? `<h2 class="sr-only">Plan &amp; costs</h2><article class="panel ticket it-plan">${planCosts(t, c)}</article>` : itinerary(t, c));
+}
+function itinerary(t, c) {
+  const off = NET.offline || IT.stale, items = tripItems(t), dis = off ? ' disabled' : '';
+  const acts = `<div class="row it-acts"><button class="btn primary" data-act="it-add" data-id="${esc(t.id)}"${dis}>${icon('plus')} Add booking</button></div>`;
+  if (!IT.items && IT.error) return `<div class="empty"><h2>Can’t load this trip</h2><p style="margin-top:16px"><button class="btn primary" data-act="it-retry">Try again</button></p></div>`;
+  if (IT.dataFailed && !IT.data) return `<div class="empty"><h2>Can\u2019t load this trip</h2><p style="margin-top:16px"><button class="btn primary" data-act="it-retry">Try again</button></p></div>`;
+  if (!IT.items || !IT.data) return `<p class="note" role="status">Loading</p>`;
+  const n = items.filter(i => i.review && i.status !== 'cancelled').length;
+  const days = HI.timeline(items, { conf: confOfTrip(t), plan: t.plan || {}, legs: t.legs || {} });
+  const addr = fwdAddr();
+  const empty = items.length ? '' : `<div class="it-empty"><p><b>No bookings yet</b></p><p><button class="btn primary" data-act="it-add" data-id="${esc(t.id)}"${dis}>Add booking</button></p>${addr && t.tag ? `<div class="copybox"><span style="flex:1">${esc(addr.replace('@', '+' + t.tag + '@'))}</span><button class="icon-btn" data-act="copy" data-v="${esc(addr.replace('@', '+' + t.tag + '@'))}" aria-label="Copy address">${icon('copy')}</button></div>` : ''}</div>`;
+  return (off ? `<div class="net-banner it-off" role="status"><span>Offline · saved copy</span></div>` : '') +
+    (items.length ? acts : '') + (n ? `<button class="it-banner" data-act="it-review" data-id="${esc(t.id)}">${icon('check')}<span>${n} to check</span></button>` : '') + empty +
+    `<ol class="it-tl" aria-label="Itinerary">${days.map(d => `<li class="it-day${d.personal ? ' personal' : ''}" data-date="${esc(d.date)}"><h2 class="it-dh">${esc(dayHead(d.date))}${d.conf ? `<span class="tag">Day ${d.conf.n} of ${d.conf.of}</span>` : ''}${d.personal ? '<span class="tag">Personal</span>' : ''}</h2>
+      <ul class="it-rows">${d.rows.map(r => rowHtml(r, t, off)).join('')}</ul></li>`).join('')}</ol>`;
+}
+/* one row of the timeline (S2 table) */
+function rowHtml(r, t, off) {
+  if (r.type === 'zone') return `<li class="it-zone" data-role="zone">${icon('clock')}<span>${esc(r.text)}</span></li>`;
+  if (r.type === 'connector') {
+    const mode = r.mode && r.mode !== 'dismissed' ? MODE_LABEL[r.mode] || r.mode : '';
+    const end = (p, l) => p && p.code ? `${airportCity(p.code) || p.code} Airport` : l || placeLabel(p); /* "Brisbane Airport → Hotel name" */
+    return `<li class="it-conn" data-role="connector" data-key="${esc(r.key)}"><div class="it-cl"><span>${esc(end(r.from, r.fromLabel))} → ${esc(end(r.to, r.toLabel))}</span>
+      <button class="chip sm" data-act="it-mode" data-id="${esc(t.id)}" data-key="${esc(r.key)}"${off ? ' disabled' : ''}>${mode ? esc(mode) : 'Set transport'}</button></div>${mapLinks(r.from, r.to, r.mode, 'Directions from ' + (r.fromLabel || '') + ' to ' + (r.toLabel || ''))}</li>`;
+  }
+  const i = r.item, d = i.details || {}, cls = ['it-row', 'k-' + i.kind, i.review && i.status !== 'cancelled' ? 'check' : '', i.status === 'cancelled' ? 'cancelled' : '', r.role === 'staying' ? 'thin' : ''].filter(Boolean).join(' ');
+  const flag = i.status === 'cancelled' ? '<span class="it-flag x">Cancelled</span>' : i.review ? '<span class="it-flag">Check</span>' : '';
+  const meta = a => a.filter(Boolean).map(esc).join(' · ');
+  const open = (inner) => i.conference ? `<div class="it-main">${inner}</div>` : `<button class="it-main" data-act="it-open" data-id="${esc(i.id)}" data-trip="${esc(t.id)}">${inner}</button>`;
+  let l1 = '', l2 = '', l3 = '', side = '';
+  if (r.role === 'leg' && i.kind !== 'transfer' && i.kind !== 'other') {
+    const end = i.endLocal && i.endLocal.length > 10 ? `<span class="it-to">${clockHtml(i.endLocal, i.endUtc, i.endTz, r.plus)} ${esc(placeLabel(i.to))}</span>` : `<span class="it-to">${esc(placeLabel(i.to))}</span>`;
+    l1 = `<span class="it-from">${esc(clock(i.startLocal, i.startUtc, i.startTz))} ${esc(placeLabel(i.from))}</span><span aria-hidden="true">→</span><span class="sr-only">to</span>${end}`;
+    const dur = i.startUtc != null && i.endUtc != null ? HI.duration((i.endUtc - i.startUtc) / 6e4) : '';
+    l2 = meta([i.kind === 'flight' ? [i.provider, flightLabel(d.flight)].filter(Boolean).join(' ') : [i.provider, d.service].filter(Boolean).join(' '), dur]);
+    l3 = meta([i.providerRef && 'Ref ' + i.providerRef, d.seat && 'Seat ' + d.seat, d.car && 'Car ' + d.car, d.terminal_from && (/^T?\d/.test(d.terminal_from) ? (/^T/.test(d.terminal_from) ? d.terminal_from : 'T' + d.terminal_from) : d.terminal_from)]);
+  } else if (r.role === 'checkin') {
+    l1 = `<span>${r.time ? esc(clock(r.date + 'T' + r.time, r.utc, r.tz)) + ' · ' : ''}Check in · ${esc(itemName(i))}</span>`;
+    l2 = esc((i.to || {}).addr || ''); l3 = meta([r.nights ? plural(r.nights, 'night') : '', i.providerRef && 'Ref ' + i.providerRef]);
+    side = !off && HI.placeQuery(i.to) ? `<button class="btn sm" data-act="it-dir" data-id="${esc(i.id)}" data-trip="${esc(t.id)}">${icon('pin')} Directions</button>` : '';
+  } else if (r.role === 'staying') {
+    l1 = `<span>Staying · ${esc(itemName(i))}</span>`;
+  } else if (r.role === 'checkout') {
+    l1 = `<span>${r.time ? esc(clock(r.date + 'T' + r.time, r.utc, r.tz)) + ' · ' : ''}Check out · ${esc(itemName(i))}</span>`;
+  } else if (r.role === 'confday') {
+    const venue = d.venue || (i.to || {}).name || '';
+    l1 = `<span>${esc(i.title)}</span>`;
+    l2 = venue ? esc([venue, d.venue_addr].filter(Boolean).join(', ')) : i.conference ? `<button class="linkbtn" data-act="it-venue" data-id="${esc(t.id)}"${off ? ' disabled' : ''}>Add venue</button>` : '';
+    l3 = r.confDay && (i.conference || d.conf_id === t.confId || r.confDay.of > 1) ? `Day ${r.confDay.n} of ${r.confDay.of}` : ''; /* never "Day 1 of 1" for a typed one-day event */
+    const vp = { name: venue, addr: d.venue_addr || '' };
+    side = venue && !off ? `<button class="btn sm" data-act="it-dir" data-id="${esc(i.id)}" data-trip="${esc(t.id)}">${icon('pin')} Directions</button>` : ''; void vp;
+  } else if (r.role === 'pickup' || r.role === 'return') {
+    const p = r.role === 'pickup' ? i.from : i.to;
+    l1 = `<span>${esc(clock((r.role === 'pickup' ? i.startLocal : i.endLocal) || '', r.role === 'pickup' ? i.startUtc : i.endUtc, r.tz))} · ${r.role === 'pickup' ? 'Pick up' : 'Return'} · ${esc(i.provider || 'Hire car')}</span>`;
+    l2 = esc([d.desk, placeLabel(p), p && p.code ? '' : (p || {}).addr].filter(Boolean).filter((x, k, a) => a.indexOf(x) === k).join(', '));
+    l3 = meta([i.providerRef && 'Ref ' + i.providerRef]);
+    side = !off && HI.placeQuery(p) ? `<button class="btn sm" data-act="it-dir" data-id="${esc(i.id)}" data-trip="${esc(t.id)}" data-end="${r.role}">${icon('pin')} Directions</button>` : '';
+  } else {
+    l1 = `<span>${r.time ? esc(clock(i.startLocal, i.startUtc, i.startTz)) + ' · ' : ''}${esc(i.title || KIND_LABEL[i.kind])}</span>`;
+    l2 = esc(placeLabel(i.from) || placeLabel(i.to)); l3 = meta([i.providerRef && 'Ref ' + i.providerRef]);
+  }
+  return `<li class="${cls}" data-role="${esc(r.role)}" data-id="${esc(i.id)}">${open(`<span class="it-l1">${l1}</span>${l2 ? `<span class="it-l2">${l2}</span>` : ''}${l3 ? `<span class="it-l3">${l3}</span>` : ''}`)}${flag}${side ? `<div class="it-side">${side}</div>` : ''}</li>`;
+}
+const MODE_LABEL = { flight: 'Flight', train: 'Train', car: 'Hire car', taxi: 'Taxi or rideshare', transfer: 'Transfer', bus: 'Bus', ferry: 'Ferry', drive: 'Drive', walk: 'Walk' };
+
+/* ---------- S4: one booking, read and edit ---------- */
+const findItem = id => (IT.items || []).find(i => i.id === id) || null;
+function srcLabel(i, k) { const s = (i.fieldsSrc || {})[k]; return !s || s.how === 'user' ? 'You' : s.how === 'claude' ? 'Read by Claude' : s.how === 'ics' ? 'Calendar file' : 'Email'; }
+function itemSheet(id, tripId) {
+  const i = findItem(id), t = S.trips.find(x => x.id === tripId); if (!i || !t) return;
+  const d = i.details || {}, off = NET.offline || IT.stale, dis = off ? ' disabled' : '';
+  const row = (k, v) => v ? `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>` : '';
+  const when = (l, u, z) => !l ? '' : l.length === 10 ? fmtD(l, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }) : `${dayHead(l.slice(0, 10))} · ${clock(l, u, z)}`;
+  const fields = {
+    flight: [['Flight', flightLabel(d.flight)], ['Airline', i.provider], ['From', placeLabel(i.from)], ['Departs', when(i.startLocal, i.startUtc, i.startTz)], ['To', placeLabel(i.to)], ['Arrives', when(i.endLocal, i.endUtc, i.endTz)], ['Seat', d.seat], ['Terminal', d.terminal_from]],
+    stay: [['Property', (i.to || {}).name], ['Address', (i.to || {}).addr], ['Check in', when(i.startLocal)], ['Check out', when(i.endLocal)], ['Nights', HI.nights(i) ? String(HI.nights(i)) : ''], ['Check-in time', d.checkin_time], ['Check-out time', d.checkout_time]],
+    event: [['Name', i.title], ['Venue', d.venue], ['Venue address', d.venue_addr], ['Starts', when(i.startLocal)], ['Ends', when(i.endLocal)]],
+    car: [['Company', i.provider], ['Pick up', placeLabel(i.from)], ['Pick-up time', when(i.startLocal, i.startUtc, i.startTz)], ['Return', placeLabel(i.to)], ['Return time', when(i.endLocal, i.endUtc, i.endTz)], ['Desk', d.desk]],
+  }[i.kind] || [['Name', i.title], ['Operator', i.provider], ['From', placeLabel(i.from)], ['Departs', when(i.startLocal, i.startUtc, i.startTz)], ['To', placeLabel(i.to)], ['Arrives', when(i.endLocal, i.endUtc, i.endTz)], ['Seat', d.seat], ['Note', d.note]];
+  const hist = (i.history || []).map(h => Object.entries(h.changed || {}).map(([k, [a, b]]) => `<li>Changed ${esc(fmtD(new Date(h.at).toISOString().slice(0, 10), { day: 'numeric', month: 'short' }))}: ${esc(String(a))} → ${esc(String(b))}</li>`).join('')).join('');
+  const others = S.trips.filter(x => x.id !== t.id && ofTrip(x));
+  openOverlay(`<div class="sheet it-sheet" role="dialog" aria-modal="true" aria-label="${esc(itemName(i))}"><div class="it-sh">
+    <div class="row it-sh-top"><h2>${esc(itemName(i))}</h2><button type="button" class="icon-btn" data-act="close" aria-label="Close">${icon('x')}</button></div>
+    ${i.review ? `<p class="it-flag-line"><span class="it-flag">Check</span>${(i.reasons || []).map(esc).join(' · ')}</p>` : ''}${i.status === 'cancelled' ? '<p class="it-flag-line"><span class="it-flag x">Cancelled</span></p>' : ''}
+    <dl class="ledger it-dl">${fields.map(([k, v]) => row(k, v)).join('')}${row('Ref', i.providerRef)}<div><dt>Source</dt><dd>${esc(srcLabel(i, 'startLocal'))}</dd></div></dl>
+    ${hist ? `<h3 class="sub-h">History</h3><ul class="it-hist">${hist}</ul>` : ''}
+    <div class="row it-sh-acts">${i.review ? `<button class="btn primary" data-act="it-ok" data-id="${esc(i.id)}" data-trip="${esc(t.id)}"${dis}>Looks right</button>` : ''}<button class="btn${i.review ? '' : ' primary'}" data-act="it-edit" data-id="${esc(i.id)}" data-trip="${esc(t.id)}"${dis}>Edit</button>${i.kind !== 'flight' && (HI.placeQuery(i.to) || HI.placeQuery(i.from)) ? `<button class="btn" data-act="it-dir" data-id="${esc(i.id)}" data-trip="${esc(t.id)}">${icon('pin')} Directions</button>` : ''}</div>
+    ${!i.local ? `<div class="field it-move"><label for="itMove">Move to another trip</label><div class="row"><select id="itMove"${dis}><option value="">Choose a trip</option>${others.map(x => `<option value="${esc(x.id)}">${esc(ofTrip(x).name)}</option>`).join('')}<option value="-">No trip</option></select><button class="btn sm" data-act="it-move" data-id="${esc(i.id)}" data-trip="${esc(t.id)}"${dis}>Move</button></div></div>
+    <label class="it-hide"><input type="checkbox" data-act="it-hide" data-id="${esc(i.id)}" data-trip="${esc(t.id)}" ${i.hideShared ? 'checked' : ''}${dis}> Hide from shared link</label>` : ''}
+    <p><button class="btn danger" data-act="it-rm" data-id="${esc(i.id)}" data-trip="${esc(t.id)}"${dis}>Remove</button></p></div></div>`);
+}
+/* Directions sheet (flow 6): to the stay, the venue or the hire car desk, from each place Hoggy knows, or from here */
+function dirSheet(id, tripId, end) {
+  const t = S.trips.find(x => x.id === tripId); if (!t) return;
+  const items = tripItems(t), i = findItem(id) || (id && id.startsWith('conf:') ? null : null), conf = confOfTrip(t);
+  let to = null, name = '';
+  if (i && i.kind === 'stay') { to = { ...i.to, name: (i.to || {}).name || i.title }; name = to.name; }
+  else if (i && i.kind === 'event') { const d = i.details || {}; to = { name: d.venue || (i.to || {}).name, addr: d.venue_addr || (i.to || {}).addr }; name = to.name || to.addr; }
+  else if (i && i.kind === 'car') { to = end === 'return' ? i.to : i.from; name = placeLabel(to); }
+  else if (i) { to = HI.placeQuery(i.to) ? i.to : i.from; name = placeLabel(to); }
+  else if (conf && (conf.venue || conf.venueAddr)) { to = { name: conf.venue, addr: conf.venueAddr }; name = conf.venue || conf.venueAddr; }
+  if (!to || !HI.placeQuery(to)) return;
+  const froms = [];
+  const arr = items.filter(x => x.kind === 'flight' && x.status !== 'cancelled' && x.to && x.to.code && (!i || !i.startLocal || x.endLocal && x.endLocal.slice(0, 10) <= (i.startLocal || '').slice(0, 10))).sort((a, b) => String(b.endLocal).localeCompare(String(a.endLocal)))[0];
+  if (arr && arr.to.code !== (to.code || '')) froms.push([`From ${airportCity(arr.to.code) || arr.to.code} Airport`, arr.to]);
+  if (conf && (conf.venue || conf.venueAddr) && !(i && i.kind === 'event')) froms.push(['From the venue', { name: conf.venue, addr: conf.venueAddr }]);
+  const stay = items.find(x => x.kind === 'stay' && x.status !== 'cancelled' && x.id !== (i && i.id));
+  if (stay && (!i || i.kind !== 'stay')) froms.push([`From ${(stay.to || {}).name || stay.title}`, { ...stay.to, name: (stay.to || {}).name || stay.title }]);
+  froms.push(['From here', null]);
+  openOverlay(`<div class="sheet center it-dirs" role="dialog" aria-modal="true" aria-label="Directions to ${esc(name)}"><div>
+    <div class="row" style="justify-content:space-between;margin-bottom:8px"><h2>Directions</h2><button type="button" class="icon-btn" data-act="close" aria-label="Close">${icon('x')}</button></div>
+    <p class="note" style="margin:0 0 12px">To ${esc(name)}</p>
+    <ul class="it-dlist">${froms.map(([label, from]) => { const l = mapLinks(from, to, null, label); return l ? `<li><span>${esc(label)}</span>${l}</li>` : ''; }).join('')}</ul></div></div>`, true);
+}
+
+/* the zone a timed field will get, as the form fills: { tz, label } or null */
+const zoneHint = (p, cc) => { if (!HI || !p) return null; const z = HI.zoneOf({ ...p, country: p.code ? undefined : cc || undefined }); return z ? z.tz : null; };
+const PICK_ZONES = ['Australia/Sydney', 'Australia/Melbourne', 'Australia/Brisbane', 'Australia/Adelaide', 'Australia/Darwin', 'Australia/Perth', 'Australia/Hobart', 'Pacific/Auckland', 'Asia/Singapore', 'Europe/London', 'America/Los_Angeles'];
+const zoneName = tz => tz.split('/').pop().replace(/_/g, ' ');
+/* the kinds a doctor types, in the order they are picked */
+const ADD_KINDS = ['flight', 'stay', 'car', 'event', 'rail', 'bus', 'ferry', 'transfer', 'other'];
+function kindPicker(tripId) {
+  openOverlay(`<div class="sheet center" role="dialog" aria-modal="true" aria-label="Add booking"><div>
+    <div class="row" style="justify-content:space-between;margin-bottom:14px"><h2>Add booking</h2><button type="button" class="icon-btn" data-act="close" aria-label="Close">${icon('x')}</button></div>
+    <div class="it-kinds">${ADD_KINDS.map(k => `<button class="btn" data-act="it-kind" data-k="${k}" data-trip="${esc(tripId)}">${esc(KIND_LABEL[k])}</button>`).join('')}</div></div></div>`, true);
+}
+/* S4 edit view: one form per kind. Times are local date and time plus the place; the zone is worked out from the airport,
+   station or address and shown next to the time. Places without an airport code carry a country (the conference's by
+   default), and when no zone can be worked out the doctor picks one there and then (review r1b, 3.1 and 3.2). */
+function editSheet(tripId, kind, item) {
+  const t = S.trips.find(x => x.id === tripId), c = t && ofTrip(t); if (!t) return;
+  const i = item || { kind, from: {}, to: {}, details: {} }, d = i.details || {}, k = i.kind;
+  const cc = (i.to || {}).country || (i.from || {}).country || (c && c.countryCode) || '';
+  const inp = (id, label, v, type = 'text', extra = '') => field(id, label, `<input id="${id}" name="${id}" type="${type}" value="${esc(v || '')}" aria-describedby="${id}-e" ${extra}><p class="field-hint bad" id="${id}-e" hidden></p>`);
+  /* the zone picker: the short list, then "Not listed"; an edit opens with the zone stored on the item (review r3 fixes 3, 4) */
+  const picker = (zid, stored) => `<div class="it-pick" id="${zid}-p" hidden><label for="${zid}-s">Pick a time zone</label><select id="${zid}-s" data-stored="${esc(stored || '')}" aria-describedby="f_form-e"><option value="">Pick a time zone</option></select></div>`;
+  const timed = (id, label, v, zid) => `<div class="field"><label for="${id}">${label}</label><div class="it-time"><input id="${id}" name="${id}" type="datetime-local" value="${esc(v || '')}" aria-describedby="${id}-e ${zid}"><span class="it-z" id="${zid}" aria-live="polite"></span></div>${picker(zid, item && (zid === 'z_end' ? i.endTz : i.startTz))}<p class="field-hint bad" id="${id}-e" hidden></p></div>`;
+  const dated = (id, label, v) => inp(id, label, v, 'date');
+  const ccSel = `<div class="field"><label for="f_cc">Country</label><select id="f_cc" name="f_cc">${[[c && c.countryCode, c && c.country], ['AU', 'Australia'], ['NZ', 'New Zealand'], ['GB', 'United Kingdom'], ['US', 'United States'], ['SG', 'Singapore'], ['', 'Other']].filter((x, n, a) => x[0] !== undefined && a.findIndex(y => y[0] === x[0]) === n && (x[0] || n === a.length - 1)).map(([v, l]) => `<option value="${esc(v || '')}" ${v === cc ? 'selected' : ''}>${esc(l || v)}</option>`).join('')}</select></div>`;
+  const ap = 'autocomplete="off" list="itAir" maxlength="40"';
+  const forms = {
+    flight: `<div class="two">${inp('f_flight', 'Flight number', d.flight, 'text', 'maxlength="8" placeholder="QF 504" autocapitalize="characters"')}${inp('f_provider', 'Airline', i.provider, 'text', 'maxlength="60"')}</div>
+      <div class="two">${inp('f_from', 'From', (i.from || {}).code, 'text', ap + ' placeholder="SYD or Sydney"')}${inp('f_to', 'To', (i.to || {}).code, 'text', ap + ' placeholder="BNE or Brisbane"')}</div>
+      ${timed('f_start', 'Departs', i.startLocal, 'z_start')}${timed('f_end', 'Arrives', i.endLocal, 'z_end')}
+      <div class="two">${inp('f_ref', 'Booking ref', i.providerRef, 'text', 'maxlength="20" autocapitalize="characters"')}${inp('f_seat', 'Seat', d.seat, 'text', 'maxlength="6"')}</div>`,
+    stay: `${inp('f_name', 'Property', (i.to || {}).name || i.title, 'text', 'maxlength="120"')}${inp('f_addr', 'Address', (i.to || {}).addr, 'text', 'maxlength="200"')}${ccSel}
+      <div class="it-zline"><span class="it-z" id="z_stay" aria-live="polite"></span></div>${picker('z_stay', item && i.startTz)}
+      <div class="two">${dated('f_sd', 'Check in', i.startLocal)}${dated('f_ed', 'Check out', i.endLocal)}</div>
+      <div class="two">${inp('f_ci', 'Check-in time', d.checkin_time, 'time')}${inp('f_co', 'Check-out time', d.checkout_time, 'time')}</div>${inp('f_ref', 'Booking ref', i.providerRef, 'text', 'maxlength="20"')}`,
+    event: `${inp('f_title', 'Name', i.title, 'text', 'maxlength="120"')}<div class="two">${inp('f_venue', 'Venue', d.venue, 'text', 'maxlength="120"')}${inp('f_vaddr', 'Venue address', d.venue_addr, 'text', 'maxlength="120"')}</div>${ccSel}
+      <div class="two">${dated('f_sd', 'Starts', i.startLocal)}${dated('f_ed', 'Ends', i.endLocal)}</div>${inp('f_ref', 'Registration ref', d.reg_ref, 'text', 'maxlength="20"')}`,
+    car: `${inp('f_provider', 'Company', i.provider, 'text', 'maxlength="60"')}${ccSel}
+      <div class="two">${inp('f_from', 'Pick up (airport code or place)', placeIn(i.from), 'text', ap)}${inp('f_to', 'Return (airport code or place)', placeIn(i.to), 'text', ap)}</div>
+      ${timed('f_start', 'Pick-up time', i.startLocal, 'z_start')}${timed('f_end', 'Return time', i.endLocal, 'z_end')}${inp('f_ref', 'Booking ref', i.providerRef, 'text', 'maxlength="20"')}`,
+    rail: '', bus: '', ferry: '',
+    transfer: `${inp('f_title', 'What', i.title, 'text', 'maxlength="120"')}${inp('f_from', 'Place', placeIn(i.from), 'text', 'maxlength="120"')}${ccSel}${timed('f_start', 'Time', i.startLocal, 'z_start')}${inp('f_note', 'Note', d.note, 'text', 'maxlength="200"')}`
+  };
+  forms.other = forms.transfer;
+  forms.rail = forms.bus = forms.ferry = `${inp('f_provider', 'Operator', i.provider, 'text', 'maxlength="60"')}${ccSel}<div class="two">${inp('f_from', 'From', placeIn(i.from), 'text', 'maxlength="120"')}${inp('f_to', 'To', placeIn(i.to), 'text', 'maxlength="120"')}</div>
+      ${timed('f_start', 'Departs', i.startLocal, 'z_start')}${timed('f_end', 'Arrives', i.endLocal, 'z_end')}<div class="two">${inp('f_ref', 'Booking ref', i.providerRef, 'text', 'maxlength="20"')}${inp('f_seat', 'Seat', d.seat, 'text', 'maxlength="10"')}</div>`;
+  openOverlay(`<div class="sheet it-sheet" role="dialog" aria-modal="true" aria-label="${item ? 'Edit' : 'Add'} ${esc(KIND_LABEL[k].toLowerCase())}"><form id="itf" class="it-sh" novalidate data-kind="${k}" data-trip="${esc(tripId)}" data-id="${esc(item ? item.id : '')}">
+    <div class="row it-sh-top"><h2>${item ? 'Edit' : 'Add'} ${esc(KIND_LABEL[k].toLowerCase())}</h2><button type="button" class="icon-btn" data-act="close" aria-label="Close">${icon('x')}</button></div>
+    ${forms[k]}<datalist id="itAir"></datalist><p class="field-hint bad" id="f_form-e" role="alert" hidden></p>
+    <div class="row it-sh-acts"><button class="btn primary" type="submit">Save</button><button class="btn" type="button" data-act="close">Cancel</button></div></form></div>`);
+  const f = $('#itf'); f.addEventListener('input', () => itForm(f, false)); f.addEventListener('change', () => itForm(f, false)); f.addEventListener('submit', e => { e.preventDefault(); itSave(f); });
+  itForm(f, false);
+}
+const placeIn = p => !p ? '' : p.code || [p.name, p.addr].filter(Boolean).join(', ');
+/* a place typed in one box: an airport code it knows, else a name ("Brisbane Central", "Avis, 1 Ann St, Brisbane") */
+function placeFrom(v, cc) {
+  const s = String(v || '').trim(); if (!s) return {};
+  if (/^[A-Za-z]{3}$/.test(s) && HI.airport(s)) return { code: s.toUpperCase() };
+  const [name, ...rest] = s.split(','); return { name: name.trim(), ...(rest.length ? { addr: rest.join(',').trim() } : {}), ...(cc ? { country: cc } : {}) };
+}
+/* the form -> an item for lib/itinerary.js and the API */
+function itInput(f) {
+  const v = id => (f.querySelector('#' + id) || {}).value || '', k = f.dataset.kind, cc = v('f_cc');
+  const pick = id => { const z = v(id + '-s'); return z && z !== 'none' ? z : undefined; }; /* "Not listed": saved with no zone */
+  if (k === 'flight') return { kind: k, provider: v('f_provider'), providerRef: v('f_ref'), details: { flight: v('f_flight'), seat: v('f_seat') }, from: { code: v('f_from').trim() }, to: { code: v('f_to').trim() }, startLocal: v('f_start'), endLocal: v('f_end'), startTz: pick('z_start'), endTz: pick('z_end') };
+  if (k === 'stay') { const to = { name: v('f_name'), addr: v('f_addr'), country: cc || undefined }; return { kind: k, title: v('f_name'), to, providerRef: v('f_ref'), startLocal: v('f_sd'), endLocal: v('f_ed'), details: { checkin_time: v('f_ci'), checkout_time: v('f_co') }, startTz: pick('z_stay'), endTz: pick('z_stay') }; }
+  if (k === 'event') return { kind: k, title: v('f_title'), to: { name: v('f_venue'), addr: v('f_vaddr'), country: cc || undefined }, startLocal: v('f_sd'), endLocal: v('f_ed'), details: { venue: v('f_venue'), venue_addr: v('f_vaddr'), reg_ref: v('f_ref') } };
+  if (k === 'car') return { kind: k, provider: v('f_provider'), providerRef: v('f_ref'), from: placeFrom(v('f_from'), cc), to: placeFrom(v('f_to'), cc), startLocal: v('f_start'), endLocal: v('f_end'), startTz: pick('z_start'), endTz: pick('z_end') };
+  if (k === 'transfer' || k === 'other') return { kind: k, title: v('f_title'), from: placeFrom(v('f_from'), cc), startLocal: v('f_start'), details: { note: v('f_note') }, startTz: pick('z_start') };
+  return { kind: k, provider: v('f_provider'), providerRef: v('f_ref'), from: placeFrom(v('f_from'), cc), to: placeFrom(v('f_to'), cc), startLocal: v('f_start'), endLocal: v('f_end'), details: { seat: v('f_seat') }, startTz: pick('z_start'), endTz: pick('z_end') };
+}
+/* the form's field ids for each item field, for messages under the right box */
+const FIELD_OF = { kind: 'f_form', title: { stay: 'f_name', default: 'f_title' }, flight: 'f_flight', from: 'f_from', to: 'f_to', startLocal: { stay: 'f_sd', event: 'f_sd', default: 'f_start' }, endLocal: { stay: 'f_ed', event: 'f_ed', default: 'f_end' }, critical: 'f_form' };
+const fieldOf = (key, k) => { const x = FIELD_OF[key]; return !x ? 'f_form' : typeof x === 'string' ? x : x[k] || x.default; };
+/* live: zones beside the times, the zone picker when none can be worked out, and the messages under each field.
+   On submit (final) a message blocks the save until it is fixed. true when the form can be saved. */
+function itForm(f, final) {
+  const k = f.dataset.kind, t = S.trips.find(x => x.id === f.dataset.trip), input = itInput(f), tz0 = t ? tripZone(t) : null;
+  const v = HI.validate(input, { now: Date.now(), typed: true });
+  f.querySelectorAll('.field-hint.bad').forEach(p => { p.hidden = true; p.textContent = ''; });
+  f.querySelectorAll('[aria-invalid]').forEach(x => x.removeAttribute('aria-invalid'));
+  /* a message under its box; the box is marked invalid and points at it (aria-describedby is set in the markup) */
+  const say = (key, msg) => { const id = fieldOf(key, k), p = f.querySelector('#' + id + '-e') || $('#f_form-e'); if (p && !p.textContent) { p.textContent = msg; p.hidden = false; const el = f.querySelector('#' + id); if (el) el.setAttribute('aria-invalid', 'true'); } };
+  /* zones: shown beside the time; a picker the moment a place is filled and no zone comes of it */
+  let needPick = false;
+  const zone = (zid, p, local, utcKey) => {
+    const out = f.querySelector('#' + zid), box = f.querySelector('#' + zid + '-p'), sel = f.querySelector('#' + zid + '-s'); if (!out) return;
+    const placed = p && (p.code || p.name || p.addr), derived = placed ? zoneHint(p, input.to && input.to.country) : null, chosen = sel && sel.value;
+    const tz = derived || chosen || null;
+    out.textContent = tz && local ? HI.zoneLabel(tz, v.item && v.item[utcKey] != null ? v.item[utcKey] : Date.parse((local.slice(0, 10) || today()) + 'T12:00:00Z')) : derived ? zoneName(derived) : '';
+    const ask = !derived && (placed || (k === 'transfer' || k === 'other')) && !(p && p.code && !HI.airport(p.code));
+    if (box) {
+      box.hidden = !ask;
+      if (ask && sel.options.length <= 1) {
+        const stored = sel.dataset.stored, list = [tz0, stored, ...PICK_ZONES].filter((z, n, a) => z && a.indexOf(z) === n);
+        sel.insertAdjacentHTML('beforeend', list.map(z => `<option value="${esc(z)}">${esc(zoneName(z))}</option>`).join('') + '<option value="none">Not listed</option>');
+        if (stored && !sel.value) sel.value = stored;
+      }
+      if (ask && !sel.value) { needPick = zid; if (final) sel.setAttribute('aria-invalid', 'true'); }
+    }
+  };
+  if (k === 'stay') zone('z_stay', input.to, input.startLocal, 'startUtc');
+  else if (k !== 'event') { zone('z_start', input.from, input.startLocal, 'startUtc'); zone('z_end', input.to, input.endLocal, 'endUtc'); }
+  for (const [key, msg] of Object.entries(v.errors)) say(key, msg);
+  /* a flight's From and To: a code Hoggy knows, else a choice from the list (review r3 fix 5) */
+  let airportBad = null;
+  if (k === 'flight') for (const id of ['f_from', 'f_to']) {
+    const raw = f.querySelector('#' + id).value.trim(); if (!raw || (/^[A-Za-z]{3}$/.test(raw) && HI.airport(raw))) continue;
+    const key = id === 'f_from' ? 'from' : 'to', msg = /^[A-Za-z]{3}$/.test(raw) || !HI.searchAirports(raw).length ? HI.MSG.unknownAirport : 'Choose an airport from the list';
+    say(key, msg); if (msg !== HI.MSG.unknownAirport || !/^[A-Za-z]{3}$/.test(raw)) airportBad = airportBad || id;
+  }
+  for (const [key, msg] of Object.entries(v.problems)) if (key !== 'critical' && msg !== HI.MSG.noZone) say(key, msg);
+  if (!final) return !Object.keys(v.errors).length;
+  if (airportBad) { f.querySelector('#' + airportBad).focus(); return false; }
+  if (needPick) { const s = f.querySelector('#' + needPick + '-s'); s.focus(); say('form', 'Pick a time zone'); s.setAttribute('aria-invalid', 'true'); return false; }
+  if (Object.keys(v.errors).length) { const first = f.querySelector('#' + fieldOf(Object.keys(v.errors)[0], k)); if (first) first.focus(); return false; }
+  return true;
+}
+async function itSave(f) {
+  if (!itForm(f, true)) return;
+  const t = S.trips.find(x => x.id === f.dataset.trip), id = f.dataset.id, input = { ...itInput(f), tripId: t.id }, btn = f.querySelector('[type=submit]');
+  btn.disabled = true;
+  try {
+    if (!NET.user) { /* signed out: kept on this device */
+      const v = HI.validate(input, { now: Date.now(), typed: true }); const loc = localItems().filter(x => x.id !== id);
+      loc.push({ ...v.item, id: id || 'L' + uid() + uid(), tripId: t.id, local: true, status: 'active', review: v.review ? 1 : 0, reasons: v.review ? ['Check details'] : [], fieldsSrc: {}, version: 1, details: v.item.details });
+      itWrite(IT_LOCAL, loc); IT.items = loc; closeOverlay(); toast('Added · ' + itemName(v.item)); render(); return;
+    }
+    const cur = id && findItem(id);
+    const r = id ? await api('/api/itinerary/items/' + id, { method: 'PATCH', body: { version: cur.version, set: input } }) : await api('/api/itinerary/items', { method: 'POST', body: input });
+    if (r.status === 409 && r.item) { IT.items = IT.items.map(x => x.id === r.item.id ? r.item : x); toast('Changed on another device. Check it and save again'); closeOverlay(); render(); return; }
+    if (r.error) { const p = $('#f_form-e'); if (r.fields) for (const [key, msg] of Object.entries(r.fields)) { const e = f.querySelector('#' + fieldOf(key, f.dataset.kind) + '-e'); if (e) { e.textContent = msg; e.hidden = false; } } else if (p) { p.textContent = r.error === 'offline' ? 'Offline' : r.error; p.hidden = false; } return; }
+    IT.items = (IT.items || []).filter(x => x.id !== r.item.id).concat(r.item); IT.at = Date.now(); itWrite(IT_SAVED, { uid: NET.user.id, items: IT.items, at: IT.at });
+    closeOverlay(); toast((id ? 'Saved · ' : 'Added · ') + itemName(r.item)); render();
+  } finally { btn.disabled = false; }
+}
+/* the airport list under a code box, from the table already loaded */
+document.addEventListener('input', e => {
+  const el = e.target; if (!el.matches || !el.matches('#itf input[list=itAir]') || !HI) return;
+  const q = el.value.trim().toLowerCase(), dl = $('#itAir'); if (!dl || q.length < 2) return;
+  dl.innerHTML = HI.searchAirports(q, 8).map(a => `<option value="${esc(a.iata)}">${esc(a.city)} · ${esc(a.name)}</option>`).join('');
+});
+/* the actions on the page and its sheets */
+async function itAct(a, el) {
+  const id = el.dataset.id, tid = el.dataset.trip;
+  const patch = async (iid, body) => { const cur = findItem(iid); const r = await api('/api/itinerary/items/' + iid, { method: 'PATCH', body: { version: cur.version, ...body } }); if (r.item) { IT.items = IT.items.map(x => x.id === iid ? r.item : x); itWrite(IT_SAVED, { uid: NET.user.id, items: IT.items, at: Date.now() }); } else toast(r.error === 'offline' ? 'Offline' : r.status === 409 ? 'Changed on another device' : r.error || 'Not saved'); return r; };
+  if (a === 'it-retry') { IT.error = false; IT.dataFailed = false; render(); await Promise.all([itLoad(true), itData()]); render(); return true; }
+  if (a === 'it-add') { await itData(); kindPicker(id); return true; }
+  if (a === 'it-kind') { await itData(); editSheet(tid, el.dataset.k, null); return true; }
+  if (a === 'it-open') { itemSheet(id, tid); return true; }
+  if (a === 'it-review') { const t = S.trips.find(x => x.id === id), first = t && tripItems(t).find(i => i.review && i.status !== 'cancelled'); if (first) itemSheet(first.id, id); return true; }
+  if (a === 'it-edit') { const i = findItem(id); if (i) { await itData(); editSheet(tid, i.kind, i); } return true; }
+  if (a === 'it-dir') { dirSheet(id, tid, el.dataset.end); return true; }
+  if (a === 'it-ok') { if (findItem(id).local) { const loc = localItems().map(x => x.id === id ? { ...x, review: 0, reasons: [] } : x); itWrite(IT_LOCAL, loc); IT.items = loc; } else await patch(id, { confirm: true }); closeOverlay(); render(); return true; }
+  if (a === 'it-hide') { const r = await patch(id, { hideShared: el.checked }); if (!r.item) el.checked = !el.checked; return true; }
+  if (a === 'it-move') { const v = $('#itMove').value; if (!v) return true; const r = await patch(id, { tripId: v === '-' ? null : v }); if (r.item) { closeOverlay(); toast(v === '-' ? 'Moved out of this trip' : 'Moved'); render(); } return true; }
+  if (a === 'it-rm') {
+    if (!confirm('Remove this booking?')) return true;
+    if (findItem(id).local) { const loc = localItems().filter(x => x.id !== id); itWrite(IT_LOCAL, loc); IT.items = loc; }
+    else { const r = await api('/api/itinerary/items/' + id, { method: 'DELETE' }); if (r.error && r.status !== 404) { toast(r.error === 'offline' ? 'Offline' : 'Not removed'); return true; } IT.items = IT.items.filter(x => x.id !== id); itWrite(IT_SAVED, { uid: NET.user.id, items: IT.items, at: Date.now() }); }
+    closeOverlay(); toast('Removed'); render(); return true;
+  }
+  if (a === 'it-mode') {
+    const t = S.trips.find(x => x.id === id), key = el.dataset.key, cur = ((t && t.legs) || {})[key] || '';
+    simpleDialog('Set transport', field('itm', 'How you get there', `<select id="itm" name="mode"><option value="">Not set</option>${Object.entries(MODE_LABEL).filter(([m]) => m !== 'flight').map(([m, l]) => `<option value="${m}" ${m === cur ? 'selected' : ''}>${esc(l)}</option>`).join('')}<option value="dismissed">Hide this</option></select>`), fd => {
+      t.legs = { ...(t.legs || {}) }; const m = String(fd.get('mode') || ''); if (m) t.legs[key] = m; else delete t.legs[key]; save(); closeOverlay(); render(); });
+    return true;
+  }
+  if (a === 'it-venue') {
+    const t = S.trips.find(x => x.id === id), v = (t && t.venue) || {};
+    simpleDialog('Add venue', `${field('itv1', 'Venue', `<input id="itv1" name="name" type="text" maxlength="120" value="${esc(v.name || '')}" required>`)}${field('itv2', 'Address', `<input id="itv2" name="addr" type="text" maxlength="200" value="${esc(v.addr || '')}">`)}`, fd => {
+      const name = String(fd.get('name') || '').trim().slice(0, 120), addr = String(fd.get('addr') || '').trim().slice(0, 200); if (!name) return;
+      t.venue = { name, addr }; save(); closeOverlay(); render(); });
+    return true;
+  }
+  return false;
+}
+
+/* the trip page's Plan & costs segment: what the Trips list used to show under each ticket, moved, not redesigned */
+function planCosts(t, c) {
+  const sp = tripSpan(t), L = links(sp.from !== c.start || sp.to !== c.end ? { ...c, start: sp.from, end: sp.to } : c, t.from || undefined);
+  return `${tripHospBox(t)}
+          ${NET.online && c.kind !== 'course' && c.end < today() && !reviewedYear(skey(c), +c.start.slice(0, 4)) ? `<div class="rv-prompt"><span><b>Leave a review</b></span><button class="btn sm primary" data-act="review" data-id="${esc(c.id)}" data-year="${esc(c.start.slice(0, 4))}">Review ${esc(c.start.slice(0, 4))}</button></div>` : ''}
+          <div class="row travel"><label class="from-field">Flying from <input type="text" data-from="${esc(t.id)}" value="${esc(t.from || S.profile.homeAirport || S.profile.city || '')}" maxlength="40" placeholder="City or airport" aria-label="Flying from (city or airport code) for ${esc(c.name)}"></label><a class="btn sm" target="_blank" rel="noopener noreferrer" data-flights="${esc(t.id)}" href="${esc(L.flights)}">${icon('plane')} Search flights ${icon('ext')}</a><a class="btn sm" target="_blank" rel="noopener noreferrer" href="${esc(L.hotels)}">${icon('bed')} Search hotels ${icon('ext')}</a><button class="btn sm ghost" data-act="addbook" data-id="${esc(t.id)}">${icon('plus')} Log booking</button>${snapBtn(t.id)}<button class="btn sm ghost" data-act="addreceipt" data-id="${esc(t.id)}">${icon('receipt')} Add receipt</button></div>
+          ${(t.bookings || []).length ? `<div class="list" style="margin-top:12px">${t.bookings.map(b => `<div class="li"><div class="grow"><div class="t">${esc(b.type)} · ${esc(b.vendor)}</div><div class="s">Ref ${esc(b.ref || '—')} · ${esc(b.date ? fmtD(b.date) : '')}</div></div><div class="amt">${money(b.amount)}</div><button class="icon-btn" data-act="rmbook" data-id="${esc(t.id)}" data-b="${esc(b.id)}" aria-label="Remove booking">${icon('x')}</button></div>`).join('')}</div>` : ''}${t.status === 'planned' || t.plan ? tripPlan(t) : ''}${checklistHtml(t)}`;
+}
 /* ---------- views ---------- */
 const upcoming = () => CONFS.filter(c => new Date(c.end + 'T23:59:59') >= new Date()).sort((a, b) => a.start.localeCompare(b.start));
 const matchScore = c => (c.specialty === S.profile.specialty ? 50 : 0) + (c.country === S.profile.country ? 25 : 0) + (c.region === 'Asia-Pacific' ? 5 : 0) + c.cpdHours;
@@ -490,9 +912,10 @@ const VIEWS = {
     const tripsH = spec => EXP.list ? tripShelf(spec, 'food') : `<div id="tripShelf" data-spec="${esc(spec)}"></div>`;
     /* ----- signed in, or already using it: the dashboard ----- */
     const nc = next ? ofTrip(next) : null, days = nc ? HC.daysBetween(today(), nc.start) : 0, left = Math.max(0, p.cpdTarget - tot);
-    const nextBox = nc ? `<a class="dash-next" href="#/trips"><div class="dash-plate">${plate(nc, 'tall')}</div><div class="dash-next-b"><span class="lbl">Next trip</span>
+    const nu = next && HI ? nextUp(next) : '';
+    const nextBox = nc ? `<a class="dash-next" href="#/trips/${esc(next.id)}"><div class="dash-plate">${plate(nc, 'tall')}</div><div class="dash-next-b"><span class="lbl">Next trip</span>
         ${days > 0 ? `<b class="fig">${count(days)}<small>${days === 1 ? 'day' : 'days'} to go</small></b>` : `<b class="fig"><small>${nc.end >= today() ? 'On now' : 'Finished ' + esc(whenText(nc.end))}</small></b>`}
-        <span class="dash-name">${esc(nc.name)}</span><span class="dash-s">${esc(nc.city)} · ${esc(range(nc))}</span>
+        <span class="dash-name">${esc(nc.name)}</span><span class="dash-s">${esc(nc.city)} · ${esc(range(nc))}</span>${nu ? `<span class="dash-s next-up"><b>Next up</b> ${esc(nu)}</span>` : ''}
         <span class="dash-s">${plural((next.bookings || []).length, 'booking')} logged · ${plural(S.receipts.filter(r => r.tripId === next.id).length, 'receipt')}</span></div></a>`
       : `<a class="dash-next none" href="#/discover"><div class="dash-next-b"><span class="lbl">Next trip</span><b class="fig"><small>None planned</small></b><span class="btn sm primary">Find one</span></div></a>`;
     const spec = p.specialty && CONFS.some(c => c.specialty === p.specialty) ? upcoming().filter(c => c.specialty === p.specialty).sort((a, b) => (b.country === p.country) - (a.country === p.country) || (dateEv(a) === 'estimated') - (dateEv(b) === 'estimated') || a.start.localeCompare(b.start)).slice(0, 10) : [];
@@ -573,18 +996,17 @@ const VIEWS = {
     <p class="note">Saved on this device. Syncs when you sign in.</p>`;
   },
   trips() {
+    const hp = hashParts().parts; if (hp[1]) return tripPage(hp[1], hp[2]);
     const ts = S.trips.slice().sort((a, b) => ofTrip(a).start.localeCompare(ofTrip(b).start));
     return `<div class="page-head"><div><h1>Trips</h1></div><a class="btn primary" href="#/discover">${icon('plus')} Add conference</a></div>` +
-      (ts.length ? ts.map(t => { const c = ofTrip(t), sp = tripSpan(t), L = links(sp.from !== c.start || sp.to !== c.end ? { ...c, start: sp.from, end: sp.to } : c, t.from || undefined), spent = S.receipts.filter(r => r.tripId === t.id).reduce((a, r) => a + homeAmt(r), 0), booked = (t.bookings || []).reduce((a, b) => a + Number(b.amount || 0), 0);
+      (ts.length ? ts.map(t => { const c = ofTrip(t), spent = S.receipts.filter(r => r.tripId === t.id).reduce((a, r) => a + homeAmt(r), 0), booked = (t.bookings || []).reduce((a, b) => a + Number(b.amount || 0), 0);
         const d = HC.daysBetween(today(), c.start), when = t.status === 'attended' ? '' : d > 0 ? `in ${plural(d, 'day')}` : c.end >= today() ? 'on now' : '';
-        return `<article class="panel ticket"><div class="ticket-top"><div class="ticket-plate">${plate(c, 'tall')}</div><div class="ticket-main"><p class="card-when">${esc(range(c))}${when ? ' · ' + when : ''}</p><h2>${esc(c.name)}</h2><p class="card-where">${esc(c.city)}, ${esc(c.country)}</p>
-          <div class="card-meta"><span class="pill ${t.status === 'attended' ? 'g' : 'w'}">${t.status === 'attended' ? 'Attended' : 'Planned'}</span><span class="tag">${esc(cpdLabel(c))}</span></div>
+        const nu = HI ? nextUp(t) : '', rc = toCheck(t);
+        return `<article class="panel ticket" data-trip="${esc(t.id)}"><div class="ticket-top"><div class="ticket-plate">${plate(c, 'tall')}</div><div class="ticket-main"><p class="card-when">${esc(range(c))}${when ? ' · ' + when : ''}</p><h2><a class="ticket-link" href="#/trips/${esc(t.id)}">${esc(c.name)}</a></h2><p class="card-where">${esc(c.city)}, ${esc(c.country)}</p>
+          <div class="card-meta"><span class="pill ${t.status === 'attended' ? 'g' : 'w'}">${t.status === 'attended' ? 'Attended' : 'Planned'}</span><span class="tag">${esc(cpdLabel(c))}</span>${rc ? `<span class="pill w it-badge">${rc} to check</span>` : ''}</div>
+          ${nu ? `<p class="next-up"><span class="lbl">Next up</span> ${esc(nu)}</p>` : ''}
           <dl class="ledger"><div><dt>Booked</dt><dd>${money(booked)}</dd></div><div><dt>Receipts</dt><dd>${money(spent)}</dd></div></dl>
-          <div class="row ticket-acts"><button class="btn sm" data-act="open" data-id="${esc(c.id)}">Details</button>${t.status === 'planned' ? `<button class="btn sm primary" data-act="attend" data-id="${esc(t.id)}">Mark attended</button>` : ''}<button class="btn sm danger" data-act="rmtrip" data-id="${esc(t.id)}">Remove</button></div></div></div>
-          ${tripHospBox(t)}
-          ${NET.online && c.kind !== 'course' && c.end < today() && !reviewedYear(skey(c), +c.start.slice(0, 4)) ? `<div class="rv-prompt"><span><b>Leave a review</b></span><button class="btn sm primary" data-act="review" data-id="${esc(c.id)}" data-year="${esc(c.start.slice(0, 4))}">Review ${esc(c.start.slice(0, 4))}</button></div>` : ''}
-          <div class="row travel"><label class="from-field">Flying from <input type="text" data-from="${esc(t.id)}" value="${esc(t.from || S.profile.homeAirport || S.profile.city || '')}" maxlength="40" placeholder="City or airport" aria-label="Flying from (city or airport code) for ${esc(c.name)}"></label><a class="btn sm" target="_blank" rel="noopener noreferrer" data-flights="${esc(t.id)}" href="${esc(L.flights)}">${icon('plane')} Search flights ${icon('ext')}</a><a class="btn sm" target="_blank" rel="noopener noreferrer" href="${esc(L.hotels)}">${icon('bed')} Search hotels ${icon('ext')}</a><button class="btn sm ghost" data-act="addbook" data-id="${esc(t.id)}">${icon('plus')} Log booking</button>${snapBtn(t.id)}<button class="btn sm ghost" data-act="addreceipt" data-id="${esc(t.id)}">${icon('receipt')} Add receipt</button></div>
-          ${(t.bookings || []).length ? `<div class="list" style="margin-top:12px">${t.bookings.map(b => `<div class="li"><div class="grow"><div class="t">${esc(b.type)} · ${esc(b.vendor)}</div><div class="s">Ref ${esc(b.ref || '—')} · ${esc(b.date ? fmtD(b.date) : '')}</div></div><div class="amt">${money(b.amount)}</div><button class="icon-btn" data-act="rmbook" data-id="${esc(t.id)}" data-b="${esc(b.id)}" aria-label="Remove booking">${icon('x')}</button></div>`).join('')}</div>` : ''}${t.status === 'planned' || t.plan ? tripPlan(t) : ''}${checklistHtml(t)}</article>`; }).join('')
+          <div class="row ticket-acts"><button class="btn sm" data-act="open" data-id="${esc(c.id)}">Details</button>${t.status === 'planned' ? `<button class="btn sm primary" data-act="attend" data-id="${esc(t.id)}">Mark attended</button>` : ''}<button class="btn sm danger" data-act="rmtrip" data-id="${esc(t.id)}">Remove</button></div></div></div></article>`; }).join('')
         : `<div class="empty"><h2>No trips yet</h2><p style="margin-top:16px"><a class="btn primary" href="#/discover">Find conferences</a></p></div>`) +
       `<p class="note">You book with Google Flights and Booking.com.</p>`;
   },
@@ -1021,7 +1443,16 @@ function results() {
   $('#results').innerHTML = cm.map(c => courseCard(c)).join('') + L.slice(0, UI.limit).map(cardOf).join('') + (L.length > UI.limit ? `<div class="more-row"><button class="btn" data-act="more">Show ${L.length - UI.limit} more</button></div>` : '') || (cm.length ? '' : `<div class="empty wide"><h2>No conferences match</h2><p style="margin-top:16px"><button class="btn primary" data-act="clearfilters">Clear filters</button></p></div>`);
 }
 const AFTER = {
-  home() { if ($('#tripShelf')) loadExp().then(ok => { if (ok && route() === 'home') fillTripShelf(); }); },
+  /* Trips and the trip page: the itinerary (and, on a trip page, the airport tables) load after the first paint */
+  trips() {
+    if (!HI || IT.loading || IT.dataLoading) return;
+    const onPage = !!hashParts().parts[1], need = onPage && !IT.data && !IT.dataFailed, stale = (!IT.items && !IT.error) || (NET.user && !IT.error && Date.now() - IT.at > 30e3); /* after an error only "Try again" fetches */
+    if (!need && !stale) return;
+    if (need) IT.dataLoading = true;
+    /* one round, then one re-render: never a loop, even when the server or the tables cannot be reached */
+    Promise.all([stale ? itLoad() : null, need ? itData().then(ok => { IT.dataLoading = false; if (!ok) IT.dataFailed = true; }) : null]).then(() => { if (route() === 'trips') bgRender(); });
+  },
+  home() { if (HI && S.trips.length && (!IT.items || (NET.user && Date.now() - IT.at > 30e3)) && !IT.loading && !IT.error) itLoad().then(() => { if (route() === 'home' && IT.items) bgRender(); }); if ($('#tripShelf')) loadExp().then(ok => { if (ok && route() === 'home') fillTripShelf(); }); },
   courses() {
     const hp = hashParts().parts; if (hp[1]) needSessions([hp[1]]);
     if (!$('#sessList')) { /* the list page */
@@ -1737,7 +2168,8 @@ async function boot0() {
   const me = await api('/api/me');
   if (me.error) { NET.online = false; if (me.status >= 500) noteTrouble(true); renderAcct(); syncFiles(); bgRender(); return; }
   NET.online = true; NET.user = me.user; NET.mail = me.mail || { live: false }; noteTrouble(false); await Promise.all([loadRatings(), loadTop('')]);
-  if (NET.user) { await pullState(); await pullInbox(); await loadMine(); await loadHosp(); }
+  if (NET.user) { await pullState(); await pullInbox(); await loadMine(); await loadHosp(); await itUpload(); }
+  IT.items = null; IT.at = 0;
   if (ensureTags()) save();
   if (!NET.timer) NET.timer = setInterval(() => { if (NET.user) { pullInbox(); refreshHosp(); } }, 60000);
   syncFiles();
@@ -1786,7 +2218,7 @@ function authDialog(title, then, opts = {}) {
         return say(r.error);
       }
       if (reg) keepProf();
-      NET.user = r.user; if (!S.profile.name && r.user.name) S.profile.name = r.user.name; closeOverlay(true); toast(reg ? 'Account created' : 'Signed in'); await pullState(); await pullInbox(); await loadMine(); await loadHosp(); syncFiles();
+      NET.user = r.user; IT.items = null; IT.at = 0; itUpload().then(() => itLoad(true)).then(() => bgRender()); if (!S.profile.name && r.user.name) S.profile.name = r.user.name; closeOverlay(true); toast(reg ? 'Account created' : 'Signed in'); await pullState(); await pullInbox(); await loadMine(); await loadHosp(); syncFiles();
       if (reg) { /* after pullState, which may have reset this device for the new account */
         Object.assign(S.profile, { name: prof.name.trim().slice(0, 80) || S.profile.name, specialty: prof.specialty, country: prof.country, region: prof.region }); S.onboard = { at: Date.now() }; save();
         if (!then) { if (route() !== 'home') location.hash = '#/home'; }
@@ -1933,6 +2365,7 @@ document.addEventListener('click', async e => {
   if (a === 'open' && el.matches('a') && (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button > 0)) return; /* new tab: the page link */
   if (a === 'open' && el.matches('a')) e.preventDefault();
   if (a === 'skip') { e.preventDefault(); $('#main').focus(); return; }
+  if (a.startsWith('it-') && await itAct(a, el)) return;
   if (a === 'register') return authDialog('', null, { mode: 'register' });
   if (a === 'retry') { noteTrouble(false); toast('Trying again…'); closeOverlay(); NET.online = false; await boot(); if (NET.trouble) toast('Still can\u2019t connect'); return; }
   if (a === 'report') return reportDialog(el.dataset.kind, id);
@@ -1978,14 +2411,25 @@ document.addEventListener('click', async e => {
   if (a === 'rmcert') { const c = S.certs.find(x => x.id === id); if (c && confirm(`Delete your ${c.short || ''} certificate?`)) { if (c.fileKey) delFile(c.fileKey); S.certs = S.certs.filter(x => x.id !== id); save(); render(); toast('Certificate deleted'); } return; }
   if (a === 'ics') { const c = byId(id); if (c) download(c.id + '.ics', ics(c), 'text/calendar'); return; }
   if (a === 'signin') return authDialog();
-  if (a === 'signout') { await pushState(); await api('/api/logout', { method: 'POST' }); NET.user = null; NET.rev = 0; resetHosp(); if (confirm('Signed out. Remove your data from this device too?\n\nOK: remove (shared computers). Your account copy stays.\nCancel: keep it.')) { await DB.wipe(); FILES.clear(); UNSAVED.clear(); const th = S.profile.theme; S = defaults(); if (th) S.profile.theme = th; try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { } setOwner(''); } toast('Signed out'); render(); return; }
+  if (a === 'signout') { await pushState(); await api('/api/logout', { method: 'POST' }); NET.user = null; IT.items = null; IT.at = 0; try { localStorage.removeItem(IT_SAVED); } catch (e) { } NET.rev = 0; resetHosp(); if (confirm('Signed out. Remove your data from this device too?\n\nOK: remove (shared computers). Your account copy stays.\nCancel: keep it.')) { await DB.wipe(); FILES.clear(); UNSAVED.clear(); const th = S.profile.theme; S = defaults(); if (th) S.profile.theme = th; try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { } setOwner(''); } toast('Signed out'); render(); return; }
   if (a === 'checkinbox') return pullInbox(true);
   if (a === 'delaccount') { if (confirm('Delete your account, synced data and reviews? This device keeps its copy until erased.')) { const pw = prompt('Password'); if (!pw) return; const r = await api('/api/account', { method: 'DELETE', body: { password: pw } }); if (r.error) return toast(r.error === 'offline' ? 'Can\u2019t connect. Try again shortly.' : r.error); NET.user = null; resetHosp(); toast('Account deleted'); render(); } return; }
   if (a === 'tripdays' || a === 'tripall' || (a === 'pinexp' && !el.dataset.trip)) {
     const c = byId(id); if (!c || !HT) return;
     if (a === 'pinexp') { pinExp(c, el.dataset.v); if (c.kind === 'course') sessionSheet(c.sessionId, c); else detail(c.id, false); }
-    else { if (a === 'tripdays') TUI.days = +el.dataset.v; else TUI.all = !TUI.all; rerenderTrip(c); }
+    else { if (a === 'tripdays') { if (el.dataset.v === 'pick') TUI.pick = true; else { TUI.pick = false; TUI.days = +el.dataset.v; } } else TUI.all = !TUI.all; rerenderTrip(c); }
     const back = document.querySelector(`#mtrip [data-act="${a}"]${a === 'tripall' ? '' : `[data-v="${CSS.escape(el.dataset.v)}"]`}`); if (back) back.focus({ preventScroll: true });
+    return;
+  }
+  if (a === 'tdays' || a === 'tpick' || a === 'tmatch') {
+    const t = S.trips.find(x => x.id === id), c = t && ofTrip(t); if (!c || !HT) return;
+    if (a === 'tdays') { TPICK.delete(t.id); return setWindow(t, +el.dataset.v, +el.dataset.v); }
+    if (a === 'tpick') { TPICK.add(t.id); OPEN_PLAN.set(t.id, true); render(); const f = document.getElementById('tp-' + t.id + '-a'); if (f) f.focus(); return; }
+    /* Match my flights: shown first, applied only on "Set dates" */
+    if (!IT.items) await itLoad();
+    const m = HT.matchFlights(c, tripItems(t)); if (!m) return toast('No flights in this trip');
+    if (m.error) return toast(m.error);
+    simpleDialog('Match my flights', `<p>Arrive ${esc(dayHead(m.arrive))} · leave ${esc(dayHead(m.leave))}</p><p class="note">${plural(m.before, 'day')} before, ${plural(m.after, 'day')} after the conference.</p>`, () => { closeOverlay(); TPICK.add(t.id); setWindow(t, m.before, m.after); toast('Trip dates set'); }, 'Set dates');
     return;
   }
   if (a === 'pinexp' || a === 'tplan' || a === 'ttravel' || a === 'unpin') {
@@ -2002,7 +2446,23 @@ document.addEventListener('click', async e => {
   if (a === 'open') { if (e.target.closest('[data-act=save]')) return; return detail(id); }
   if (a === 'save') { e.stopPropagation(); const i = S.saved.indexOf(id); i < 0 ? S.saved.push(id) : S.saved.splice(i, 1); save(); toast(i < 0 ? 'Saved' : 'Removed from saved'); renderNav(); if (!$('#overlay').hidden) detail(id); else { if (route() === 'discover') results(); else render(); } return; }
   if (a === 'plan') { if (!S.trips.some(t => t.confId === id)) { const t = { id: uid(), confId: id, status: 'planned', bookings: [] }; S.trips.push(t); OPEN_PLAN.set(t.id, true); if (!S.saved.includes(id)) S.saved.push(id); save(); } closeOverlay(); toast('Trip planned'); location.hash = '#/trips'; render(); return; }
-  if (a === 'rmtrip') { if (confirm('Remove this trip? Receipts stay, unlinked.')) { S.trips = S.trips.filter(t => t.id !== id); S.receipts.forEach(r => { if (r.tripId === id) r.tripId = ''; }); save(); render(); } return; }
+  if (a === 'rmtrip') {
+    /* the trip's bookings go with it, after a confirm that names them; receipts stay (review r3 decision 7) */
+    const t0 = S.trips.find(x => x.id === id); if (!t0) return;
+    if (HI && !IT.items) await itLoad();
+    const its = HI ? tripItems(t0) : [], n = its.length;
+    if (!confirm(n ? `Remove this trip and its ${plural(n, 'booking')}? Receipts stay, unlinked.` : 'Remove this trip? Receipts stay, unlinked.')) return;
+    if (n) {
+      const loc = localItems(), mine = its.filter(x => !x.local);
+      if (loc.some(x => x.tripId === id)) itWrite(IT_LOCAL, loc.filter(x => x.tripId !== id));
+      if (mine.length && !NET.user) return toast('Sign in to remove its bookings');
+      const left = [];
+      for (const x of mine) { const r = await api('/api/itinerary/items/' + x.id, { method: 'DELETE' }); if (r.error && r.status !== 404) left.push(x); }
+      if (left.length) { IT.items = (IT.items || []).filter(x => x.tripId !== id || left.includes(x)); render(); return toast(left[0] && 'Can\u2019t connect. Trip kept; try again'); }
+      IT.items = (IT.items || []).filter(x => x.tripId !== id); if (NET.user) itWrite(IT_SAVED, { uid: NET.user.id, items: IT.items, at: Date.now() });
+    }
+    S.trips = S.trips.filter(t => t.id !== id); S.receipts.forEach(r => { if (r.tripId === id) r.tripId = ''; }); save(); if (hashParts().parts[1] === id) location.hash = '#/trips'; render(); return;
+  }
   if (a === 'attend') { const t = S.trips.find(x => x.id === id), c = ofTrip(t); simpleDialog('Mark attended', `${field('h', 'CPD hours earned', `<input id="h" type="number" name="hours" min="0" step="0.5" value="${c.cpdVerified && c.cpdHours ? esc(c.cpdHours) : ''}" placeholder="From your certificate" autofocus>`)}${themeBoxes()}`, f => { t.status = 'attended'; S.cpd.push({ id: uid(), title: c.name, date: c.end, hours: Math.max(0, +f.get('hours') || 0), source: 'conference', tripId: t.id, themes: themeKeys(f) }); save(); closeOverlay(); toast('CPD hours logged'); render(); if (c.kind === 'course' && COURSES.cat && !S.certs.some(x => x.courseId === c.courseId && x.completed === c.end)) certDialog({ prefill: { courseId: c.courseId, completed: c.end <= today() ? c.end : '' } }); }, 'Log hours'); return; }
   if (a === 'addbook') { simpleDialog('Log a booking', `<div class="two">${field('b1', 'Type', '<select id="b1" name="type"><option>Flight</option><option>Hotel</option><option>Registration</option><option>Transport</option></select>')}${field('b2', 'Provider', '<input id="b2" type="text" name="vendor" required maxlength="60">')}</div><div class="two">${field('b3', 'Confirmation ref', '<input id="b3" type="text" name="ref" maxlength="30">')}${field('b4', 'Cost', '<input id="b4" type="number" step="0.01" min="0" name="amount" required>')}</div>`, f => { const t = S.trips.find(x => x.id === id); t.bookings.push({ id: uid(), type: f.get('type'), vendor: String(f.get('vendor')).slice(0, 60), ref: String(f.get('ref')).slice(0, 30), amount: +f.get('amount') || 0, date: today() }); save(); closeOverlay(); render(); }); return; }
   if (a === 'rmbook') { const t = S.trips.find(x => x.id === id); t.bookings = t.bookings.filter(b => b.id !== el.dataset.b); save(); render(); return; }

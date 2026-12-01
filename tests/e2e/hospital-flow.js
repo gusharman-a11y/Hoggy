@@ -41,6 +41,8 @@ async function run(browser, B, vp, tag) {
     assert.ok(w[0] <= w[1], `${tag} ${where}: horizontal scroll ${w[0]} > ${w[1]} (${w[2].join(', ')})`);
   };
   const go = async (p, hash) => { await p.evaluate(h => { location.hash = h; }, hash); await p.waitForTimeout(250); };
+  /* slice 2: a trip's approval box sits on the trip page, under Plan & costs */
+  const planOf = async p => { await go(p, '#/trips'); await p.click('a.ticket-link >> nth=0'); await p.click('nav.subnav a:text("Plan & costs")'); };
   const openHospPage = async (p, k, label) => { /* phones: from Settings, Your hospital; desktop: the sidebar */
     if (phone) { await go(p, '#/settings'); await p.click(`#hosp a[href="#/${k}"]`); }
     else { await p.click(`#nav a[href="#/${k}"]`); }
@@ -69,7 +71,7 @@ async function run(browser, B, vp, tag) {
 
   /* 3. the doctor plans a conference trip and asks for approval */
   await go(doc.p, '#/discover'); await doc.p.fill('#q', CONF.name); await doc.p.click(`.card[data-id="${CONF.id}"]`);
-  await doc.p.click(`.sheet [data-act="plan"][data-id="${CONF.id}"]`); await doc.p.waitForSelector('[data-testid="trip-approval"]');
+  await doc.p.click(`.sheet [data-act="plan"][data-id="${CONF.id}"]`); await doc.p.waitForSelector('#overlay', { state: 'hidden' }).catch(() => { }); await planOf(doc.p); await doc.p.waitForSelector('[data-testid="trip-approval"]');
   await doc.p.click('[data-act="reqapproval"]'); await doc.p.fill('#ap-registration', '1200'); await doc.p.fill('#ap-flights', '650'); await doc.p.fill('#ap-accommodation', '900');
   await doc.p.fill('#ap-note', 'Presenting a poster'); await doc.p.click('#sf button[type=submit]');
   await doc.p.waitForSelector('[data-testid="trip-approval"] .pill.w:text("Awaiting approval")'); await noScroll(doc.p, 'trips');
@@ -84,7 +86,7 @@ async function run(browser, B, vp, tag) {
   await card.locator('[data-act="apdecide"][data-v="approve"]').click(); await mgr.p.waitForSelector('.empty h2:text("Nothing waiting")');
 
   /* 5. the doctor sees the approval, adds a receipt, builds the claim pack and marks it submitted */
-  await doc.p.reload(); await go(doc.p, '#/trips'); await doc.p.waitForSelector('[data-testid="trip-approval"] .pill.g:text("Approved")');
+  await doc.p.reload(); await planOf(doc.p); await doc.p.waitForSelector('[data-testid="trip-approval"] .pill.g:text("Approved")');
   await doc.p.waitForSelector(`[data-testid="budget-${YEAR}"] dd[data-k="committed"]:text("$2,750.00")`);
   await doc.p.click('[data-act="addreceipt"][data-id]');
   await doc.p.setInputFiles('#rfile', { name: 'registration.pdf', mimeType: 'application/pdf', buffer: PDF });

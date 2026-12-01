@@ -49,7 +49,7 @@ test('day plan: conference days are work, added days personal unless marked trav
   assert.deepEqual(ds.map(d => d.kind), ['travel', 'work', 'work', 'work', 'personal', 'personal']);
   assert.deepEqual(ds.map(d => d.confDay), [0, 1, 2, 3, 0, 0]);
   assert.equal(T.hasPersonal(C, {}), false);
-  assert.deepEqual(T.normPlan({ before: 99, after: -2, fares: 'nonsense' }), { before: 7, after: 0, travel: [], pins: [], fares: 'auto' });
+  assert.deepEqual(T.normPlan({ before: 99, after: -2, fares: 'nonsense' }), { before: 30, after: 0, travel: [], pins: [], fares: 'auto' }); /* 30 since slice 2 (was 7) */
 });
 test('fares: majority of days counts them as work, otherwise apportioned; the user can override', () => {
   assert.equal(T.fareRule(C, { after: 2 }).mode, 'work');
