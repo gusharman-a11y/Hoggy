@@ -1162,6 +1162,97 @@
   "note": "global-18 2026-12-01: one dated run of a course (no course session in data/courses)"
  },
  {
+  "id": "lak-brandenburg-allgemeinmedizin-weiterbildungstage-modul-i-potsdam-1-2027-02-19",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-18 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "lak-brandenburg-allgemeinmedizin-weiterbildungstage-modul-ii-potsdam-2027-05-21",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-18 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "lak-brandenburg-allgemeinmedizin-weiterbildungstage-modul-iii-potsdam-2027-11-04",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-18 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "lak-brandenburg-feststellung-des-irreversiblen-hirnfunktionsausfalls-2027-01-25",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-18 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "lak-brandenburg-fit-fur-den-nachtdienst-ii-potsdam-30-jan-2027-2027-01-30",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-18 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "lak-brandenburg-leitender-notarzt-refresherkurs-potsdam-19-feb-2027-2027-02-19",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-18 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "lak-brandenburg-leitender-notarzt-refresherkurs-potsdam-1-oct-2027-2027-10-01",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-18 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "lak-brandenburg-strahlenschutz-aktualisierungskurs-fur-arzte-und-mtr-2027-04-16",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-18 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "lak-brandenburg-suchtmedizinische-grundversorgung-modul-i-iii-grundla-2027-09-03",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-18 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "lak-brandenburg-suchtmedizinische-grundversorgung-modul-iv-illegale-s-2027-10-29",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-18 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "lak-brandenburg-suchtmedizinische-grundversorgung-modul-v-vi-motivati-2027-12-03",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-18 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "lak-brandenburg-telenotarzt-telenotarztin-bak-curriculum-potsdam-28-a-2027-04-28",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-18 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "lak-brandenburg-transfusionsverantwortlicher-transfusionsbeauftragter-2027-03-19",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-18 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
   "id": "mg-form-evaluer-l-autonomie-de-mes-patients-ages-a-domicile-paris-3-d-2026-12-03",
   "set": {
    "listing": "course"
