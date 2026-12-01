@@ -3692,6 +3692,84 @@
    "relatedCourses": [],
    "notes": "A one-day hands-on course in invasive emergency techniques at a simulation training centre in Würzburg; the course page lists doctors first in its target group (Zielgruppe). Taught in German.",
    "lastVerified": "2026-12-01"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "floerke-critical-care-ultrasound",
+   "name": "Critical care ultrasound course (FoCUS, MOPOCUS; WINFOCUS-recognised), Flörke Med",
+   "providers": [
+    {
+     "name": "Flörke Med",
+     "url": "https://www.floerke-med.de/kursangebot/",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "DE"
+   ],
+   "typicalLength": "3 days",
+   "formatEvidence": {
+    "sourceUrl": "https://www.floerke-med.de/kursangebot/",
+    "quote": "Mit unseren Fortbildungskursen möchten wir Ärzt:innen aus der Intensiv-, Akut- und Notfallmedizin eine hochwertige, praxisorientierte Weiterbildung bieten, die sich direkt in den Klinikalltag integrieren lässt. Unser Anspruch ist es, Wissen nicht nur zu vermitteln, sondern erlebbar zu machen – durch Kleingruppentraining, persönliche Betreuung, moderne Lehrmethoden und einen klaren Bezug zur täglichen Praxis.",
+    "lastVerified": "2026-12-01"
+   },
+   "relatedCourses": [],
+   "notes": "Hands-on point-of-care ultrasound course for doctors in acute, intensive and emergency medicine (the organiser's page names them as its audience), run in Bielefeld, Hannover, Traunstein and Nürnberg. The page says the courses are recognised by WINFOCUS and by the DGAI. Taught in German.",
+   "lastVerified": "2026-12-01"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "floerke-emergency-ultrasound",
+   "name": "Emergency ultrasound course (Notfallsonographie; WINFOCUS-recognised), Flörke Med",
+   "providers": [
+    {
+     "name": "Flörke Med",
+     "url": "https://www.floerke-med.de/kursangebot/",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "DE"
+   ],
+   "typicalLength": "2 days",
+   "formatEvidence": {
+    "sourceUrl": "https://www.floerke-med.de/kursangebot/",
+    "quote": "Mit unseren Fortbildungskursen möchten wir Ärzt:innen aus der Intensiv-, Akut- und Notfallmedizin eine hochwertige, praxisorientierte Weiterbildung bieten, die sich direkt in den Klinikalltag integrieren lässt. Unser Anspruch ist es, Wissen nicht nur zu vermitteln, sondern erlebbar zu machen – durch Kleingruppentraining, persönliche Betreuung, moderne Lehrmethoden und einen klaren Bezug zur täglichen Praxis.",
+    "lastVerified": "2026-12-01"
+   },
+   "relatedCourses": [],
+   "notes": "Hands-on point-of-care ultrasound course for doctors in acute, intensive and emergency medicine (the organiser's page names them as its audience), run in Bielefeld, Hannover, Traunstein and Nürnberg. The page says the courses are recognised by WINFOCUS and by the DGAI. Taught in German.",
+   "lastVerified": "2026-12-01"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "ortenau-nasim25",
+   "name": "NASim25 emergency physician simulation course (Rescue Lab), Ortenau Klinikum Offenburg",
+   "providers": [
+    {
+     "name": "Ortenau Klinikum, Offenburg",
+     "url": "https://notfall.ortenau-klinikum.de/department-notfallmedizin/rescue-lab-nasim25/",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "DE"
+   ],
+   "typicalLength": "3 days",
+   "formatEvidence": {
+    "sourceUrl": "https://notfall.ortenau-klinikum.de/department-notfallmedizin/rescue-lab-nasim25/",
+    "quote": "Unser Kurs richtet sich an &Auml;rztinnen und &Auml;rzte auf dem Weg zur Zusatzbezeichnung Notfallmedizin. In realit&auml;tsnahen Szenarien werden typische und herausfordernde Notarzteins&auml;tze trainiert – mit Schauspielpatienten und Mimen, Angeh&ouml;rigen, weiteren Blaulicht-Einheiten sowie realistischer Leitstellen- und Klinikkommunikation.",
+    "lastVerified": "2026-12-01"
+   },
+   "relatedCourses": [],
+   "notes": "A three-day simulation course for doctors working towards the German additional qualification in emergency medicine (Zusatzbezeichnung Notfallmedizin): realistic emergency-physician call-outs with actors and emergency services. Taught in German.",
+   "lastVerified": "2026-12-01"
   }
  ]
 }

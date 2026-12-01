@@ -18,7 +18,10 @@
      American Burn Association ABLS course list (www.ameriburn.org/events?category=abls, all pages): Advanced Burn Life Support
        Live (one-day instructor-led) courses, title with city and the date line.
      ReAlive training centre, Würzburg (re-alive.de/kurse/erweiterte-notfallversorgung/invasive-notfalltechniken-kurs): the invasive
-       emergency techniques day, its dates, places and fee (found through the DIVI Akademie calendar; its AHA runs are in courses14). */
+       emergency techniques day, its dates, places and fee (found through the DIVI Akademie calendar; its AHA runs are in courses14).
+     Flörke Med, Bad Salzuflen (www.floerke-med.de/kursangebot/): WINFOCUS-recognised critical care ultrasound and emergency
+       ultrasound courses, table of title, dates and city.
+     Ortenau Klinikum, Offenburg (notfall.ortenau-klinikum.de/.../rescue-lab-nasim25/): NASim25 emergency physician simulation course. */
 const fs = require('node:fs'), path = require('node:path');
 const iso = (y, m, d) => `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
 const slug = (...p) => p.filter(Boolean).join('-').toLowerCase().replace(/ß/g, 'ss').replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 90).replace(/-+$/, '');
@@ -300,6 +303,48 @@ module.exports = ({ has, html, lines, warn }) => {
       if (used(id)) course({ id, name: 'Invasive emergency techniques (one-day course), ReAlive Würzburg', providers: [{ name: 'ReAlive training centre, Würzburg', url: u, verified: true }],
         countries: ['DE'], typicalLength: '1 day', formatEvidence: { sourceUrl: u, quote: aud }, relatedCourses: [],
         notes: 'A one-day hands-on course in invasive emergency techniques at a simulation training centre in Würzburg; the course page lists doctors first in its target group (Zielgruppe). Taught in German.' });
+    }
+  }
+
+  /* ================= Flörke Med: critical care and emergency ultrasound courses ================= */
+  {
+    const u = 'https://www.floerke-med.de/kursangebot/';
+    const T = { 'Critical Care Ultrasound Kurs': ['floerke-critical-care-ultrasound', 'Critical care ultrasound course (FoCUS, MOPOCUS; WINFOCUS-recognised), Flörke Med', '3 days'],
+      'Notfallsonographie Kurs': ['floerke-emergency-ultrasound', 'Emergency ultrasound course (Notfallsonographie; WINFOCUS-recognised), Flörke Med', '2 days'] };
+    if (need(u)) {
+      const L = lines(u), aud = L.find(x => /^Mit unseren Fortbildungskursen möchten wir Ärzt:innen/.test(x)), rec = L.find(x => /^Alle Kurse sind von WINFOCUS/.test(x));
+      for (let i = 0; i < L.length; i++) {
+        const t = T[L[i]]; if (!t) continue;
+        const m = (L[i + 1] || '').match(/^(\d\d)\.(\d\d)\. – (\d\d)\.(\d\d)\. ?(20\d\d)(.*)$/), city = L[i + 2], st = L[i + 3];
+        if (!m || !/^(Bielefeld|Hannover|Traunstein|Nürnberg)$/.test(city)) { warn('floerke: row not read ' + L.slice(i, i + 4).join(' / ')); continue; }
+        const start = iso(m[5], +m[2], +m[1]), end = iso(m[5], +m[4], +m[3]);
+        sess({ id: slug(t[0], city, start), courseId: t[0], provider: 'Flörke Med (Bad Salzuflen)', city, region: 'DE', country: 'DE', start, end, languages: ['German'],
+          seatsStatus: /Warteliste/.test(st) ? 'waitlist' : /Zur Buchung/.test(st) ? 'open' : null, ...(m[6].trim() ? { sessionNote: 'Course days as the page states them: ' + m[6].trim() } : {}),
+          ...(t[0] === 'floerke-critical-care-ultrasound' ? { priceFrom: 1200, currency: 'EUR', priceNote: '1.200 € pro Person (für alle drei Tage)' } : {}),
+          src: u, quote: [L[i], L[i + 1], city, ...(t[0] === 'floerke-critical-care-ultrasound' ? ['1.200 € pro Person (für alle drei Tage)'] : [])].join(' | '), sourceKind: 'organiser\'s course table (title, dates, city, booking status)' });
+      }
+      for (const [, [id, name, len]] of Object.entries(T)) if (used(id)) course({ id, name, providers: [{ name: 'Flörke Med', url: u, verified: true }], countries: ['DE'], typicalLength: len,
+        formatEvidence: { sourceUrl: u, quote: aud }, relatedCourses: [],
+        notes: 'Hands-on point-of-care ultrasound course for doctors in acute, intensive and emergency medicine (the organiser\'s page names them as its audience), run in Bielefeld, Hannover, Traunstein and Nürnberg. The page says the courses are recognised by WINFOCUS and by the DGAI. Taught in German.' });
+    }
+  }
+
+  /* ================= Ortenau Klinikum: Rescue Lab NASim25 (emergency physician simulation course) ================= */
+  {
+    const u = 'https://notfall.ortenau-klinikum.de/department-notfallmedizin/rescue-lab-nasim25/', id = 'ortenau-nasim25';
+    const MO = { januar: 1, februar: 2, 'märz': 3, april: 4, mai: 5, juni: 6, juli: 7, august: 8, september: 9, oktober: 10, november: 11, dezember: 12 };
+    if (need(u)) {
+      const L = lines(u), aud = L.find(x => /^Unser Kurs richtet sich an/.test(x));
+      for (const x of L) {
+        const m = x.match(/^(\d\d)\.–(\d\d)\. ([A-Za-zä]+) (20\d\d) &middot; Offenburg &middot; ([\d.]+) &euro; &middot; (.+)$/); if (!m) continue;
+        const mo = MO[m[3].toLowerCase()]; if (!mo) continue;
+        sess({ id: slug(id, m[4], mo, m[1]), courseId: id, provider: 'Ortenau Klinikum, Department of Emergency Medicine (Rescue Lab)', city: 'Offenburg', region: 'Baden-Württemberg', country: 'DE',
+          start: iso(m[4], mo, m[1]), end: iso(m[4], mo, m[2]), languages: ['German'], priceFrom: +m[5].replace('.', ''), currency: 'EUR', seatsStatus: /geöffnet|ge&ouml;ffnet/.test(m[6]) ? 'open' : null,
+          src: u, quote: x, sourceKind: 'organiser\'s course page (dates, place, fee, registration status)' });
+      }
+      if (used(id)) course({ id, name: 'NASim25 emergency physician simulation course (Rescue Lab), Ortenau Klinikum Offenburg', providers: [{ name: 'Ortenau Klinikum, Offenburg', url: u, verified: true }],
+        countries: ['DE'], typicalLength: '3 days', formatEvidence: aud ? { sourceUrl: u, quote: aud } : undefined, relatedCourses: [],
+        notes: 'A three-day simulation course for doctors working towards the German additional qualification in emergency medicine (Zusatzbezeichnung Notfallmedizin): realistic emergency-physician call-outs with actors and emergency services. Taught in German.' });
     }
   }
 
