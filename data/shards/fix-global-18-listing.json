@@ -336,21 +336,7 @@
   "note": "global-18 2026-12-01: one dated run of a course (no course session in data/courses)"
  },
  {
-  "id": "dgav-aktuelle-leberchirurgie-26-opw-081-bonn-nov-2026-2026-11-30",
-  "set": {
-   "listing": "course"
-  },
-  "note": "global-18 2026-12-01: one dated run of a course (no course session in data/courses)"
- },
- {
   "id": "dgav-bariatrische-revisionschirurgie-26-opw-082-cologne-dec-2026-2026-12-10",
-  "set": {
-   "listing": "course"
-  },
-  "note": "global-18 2026-12-01: one dated run of a course (no course session in data/courses)"
- },
- {
-  "id": "dgav-chirurgische-endoskopie-fur-einsteiger-26-opw-090-erfurt-dec-202-2026-12-10",
   "set": {
    "listing": "course"
   },
@@ -771,13 +757,6 @@
  },
  {
   "id": "fomf-urologie-update-refresher-zurich-10-jun-2027-2027-06-10",
-  "set": {
-   "listing": "course"
-  },
-  "note": "global-18 2026-12-01: one dated run of a course (no course session in data/courses)"
- },
- {
-  "id": "ae-masterkurs-die-komplexe-hufte-von-gelenkerhalt-zu-gelenkersatz-gre-2027-06-18",
   "set": {
    "listing": "course"
   },
