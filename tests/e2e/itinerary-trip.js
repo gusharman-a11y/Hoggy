@@ -178,7 +178,7 @@ async function run(browser, B, vp, scheme, tag) {
   /* slice 3: S3 (Add booking). An uploaded wallet pass files itself */
   await p.click('[data-act="it-add"] >> nth=0'); await p.waitForSelector('.it-add');
   assert.deepEqual(await p.locator('.it-door h3').allTextContents(), ['Email import: coming soon', 'Upload a file', 'Paste text', 'Type it in']);
-  await noScroll('add sheet'); await axe('add sheet (S3)'); await shot('r5-add-sheet');
+  await noScroll('add sheet'); await axe('add sheet (S3)'); await shot('r6-add-sheet');
   await p.setInputFiles('#itUp', path.join(ROOT, 'tests/fixtures/itinerary/structured/boarding-pass.pkpass'));
   await p.waitForSelector('.it-add', { state: 'detached' }); await p.waitForSelector('.toast:text("Added · QF 527")');
   const qf527 = (await api('GET', '/api/itinerary?trip=' + tripId)).items.find(i => (i.details || {}).flight === 'QF527');
@@ -191,7 +191,9 @@ async function run(browser, B, vp, scheme, tag) {
   const cards = p.locator('.it-review .it-card');
   assert.equal(await cards.count(), 2);
   assert.match(await cards.nth(0).textContent(), /QF 520/); assert.match(await cards.nth(0).textContent(), /Check details/); assert.match(await cards.nth(0).textContent(), /Ref\s*L2MQ9X/); assert.match(await cards.nth(0).textContent(), /Pasted text/);
-  await noScroll('needs review'); await axe('needs review (S5)'); await shot('r5-needs-review');
+  /* review r5 fix 9: every card says why it waits */
+  for (let k = 0; k < 2; k++) assert.ok((await cards.nth(k).locator('.it-why').allTextContents()).includes('Read from the text, not from booking data: check each detail'), 'card ' + k + ' has its why line');
+  await noScroll('needs review'); await axe('needs review (S5)'); await shot('r6-needs-review');
   /* "Not mine" removes one (and keeps the other's file); "Looks right" files the other */
   const c520 = await cards.nth(0).getAttribute('data-id'), c535 = await cards.nth(1).getAttribute('data-id');
   await p.click(`.it-card[data-id="${c520}"] [data-act="it-rv-no"]`); await p.waitForSelector(`.it-card[data-id="${c520}"]`, { state: 'detached' });
@@ -199,6 +201,28 @@ async function run(browser, B, vp, scheme, tag) {
   const after = (await api('GET', '/api/itinerary?trip=' + tripId)).items;
   assert.ok(!after.some(i => i.id === c520)); assert.equal(after.find(i => i.id === c535).review, 0);
   await p.click('.it-review [data-act=close]');
+  /* review r5 fix 3 and 9: hidden markup that disagrees with the email waits, and says why on S5 and the detail sheet */
+  await p.click('[data-act="it-add"] >> nth=0'); await p.waitForSelector('.it-add');
+  await p.setInputFiles('#itUp', path.join(ROOT, 'tests/fixtures/itinerary-r5/hostile/markup-contradicts-text.eml'));
+  await p.waitForSelector('.it-review .it-card');
+  assert.ok((await p.locator('.it-review .it-card .it-why').allTextContents()).includes('The email’s hidden booking data doesn’t match its text'));
+  await shot('r6-markup-waits');
+  const qf9 = (await api('GET', '/api/itinerary?trip=' + tripId)).items.find(i => (i.details || {}).flight === 'QF9');
+  await p.click('.it-review [data-act=close]');
+  await p.click(`.it-row[data-id="${qf9.id}"] .it-main >> nth=0`); await p.waitForSelector('.it-sheet .it-why');
+  assert.ok((await p.locator('.it-sheet .it-why').allTextContents()).includes('The email’s hidden booking data doesn’t match its text'), 'the detail sheet too');
+  await p.click('.it-sheet [data-act=close] >> nth=0');
+  await api('DELETE', '/api/itinerary/items/' + qf9.id); await p.reload(); /* the app reloads the list it holds */
+  /* review r5 fixes 6 and 7: a patient letter creates nothing and is not kept; no "Keep file" */
+  const nSrc = (await api('GET', '/api/itinerary')).sources.length;
+  await go('#/trips/' + tripId); await p.waitForSelector('.it-tl');
+  await p.click('[data-act="it-add"] >> nth=0'); await p.waitForSelector('.it-add');
+  await p.setInputFiles('#itUp', path.join(ROOT, 'tests/fixtures/itinerary-r5/negatives/patient-admission-letter.eml'));
+  await p.waitForSelector('#itMsg p:text("No booking found")');
+  assert.deepEqual(await p.locator('#itMsg button').allTextContents(), ['Type it in'], 'only Type it in: nothing to keep');
+  await shot('r6-no-booking');
+  assert.equal((await api('GET', '/api/itinerary')).sources.length, nSrc, 'no source row and no original');
+  await p.click('.it-add [data-act=close] >> nth=0');
 
   /* review r1b 3.1: on a UK trip, "Station Hotel, Perth" is not Perth, Australia */
   await go('#/trips/' + ukId); await p.waitForSelector('.it-empty');
