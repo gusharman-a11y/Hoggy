@@ -1,0 +1,45 @@
+MIME-Version: 1.0
+Date: Sun, 10 Jan 2027 09:00:00 +1000
+From: Rural Doctors Example <events@rdx.example>
+To: Sam Example <sam.example.md@gmail.com>
+Subject: Registration confirmed: Rural Medicine Update 2027
+Content-Type: multipart/mixed; boundary="000000000000a1d0c6e83f02"
+
+--000000000000a1d0c6e83f02
+Content-Type: multipart/alternative; boundary="0000000000003416a75f4cea"
+
+--0000000000003416a75f4cea
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+Thank you for registering for Rural Medicine Update 2027, 17-19 August 2027=
+, Cairns.
+Registration number: 48213
+This is a synthetic test fixture. Names, references and addresses are made =
+up.
+
+--0000000000003416a75f4cea
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html><html><head><meta charset=3D"utf-8"></head><body style=3D"fo=
+nt-family:Arial,sans-serif"><p>Thank you for registering for Rural Medicine=
+ Update 2027, 17-19 August 2027, Cairns.</p><p style=3D"color:#777">This is=
+ a synthetic test fixture. Names, references and addresses are made up.</p>=
+</body></html>
+
+--0000000000003416a75f4cea--
+
+--000000000000a1d0c6e83f02
+Content-Type: text/calendar; name="event.ics"
+Content-Disposition: attachment; filename="event.ics"
+Content-Transfer-Encoding: base64
+
+QkVHSU46VkNBTEVOREFSDQpWRVJTSU9OOjIuMA0KUFJPRElEOi0vL0V4YW1wbGUvL1N5bnRoZXRp
+Yy8vRU4NCkJFR0lOOlZFVkVOVA0KVUlEOnJlZy00ODIxM0BleGFtcGxlDQpEVFNUQU1QOjIwMjcw
+MTEwVDAwMDAwMFoNCkRUU1RBUlQ7VkFMVUU9REFURToyMDI3MDgxNw0KRFRFTkQ7VkFMVUU9REFU
+RToyMDI3MDgyMA0KU1VNTUFSWTpSdXJhbCBNZWRpY2luZSBVcGRhdGUgMjAyNw0KTE9DQVRJT046
+Q2Fpcm5zIENvbnZlbnRpb24gQ2VudHJlLCAxIFdoYXJmIFN0LCBDYWlybnMgUUxEIDQ4NzANCkRF
+U0NSSVBUSU9OOlJlZ2lzdHJhdGlvbiBudW1iZXI6IDQ4MjEzDQpFTkQ6VkVWRU5UDQpFTkQ6VkNB
+TEVOREFSDQo=
+--000000000000a1d0c6e83f02--

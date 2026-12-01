@@ -1,0 +1,58 @@
+MIME-Version: 1.0
+Date: Fri, 12 Feb 2027 08:14:22 +1100
+Message-ID: <fwd27@mail.gmail.com>
+From: Sam Example <sam.example.md@gmail.com>
+To: dr-0123456789abcdef0123@receipts.example.test
+Subject: FW: Your booking at Sydney Harbour Marriott Hotel at Circular Quay is confirmed
+Content-Type: multipart/alternative; boundary="0000000000004e732ced3463"
+
+--0000000000004e732ced3463
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+
+
+________________________________
+From: Marriott Bonvoy <reservations@marriott.example>
+Sent: Monday, 8 February 2027 10:15 AM
+To: Sam Example <sam.example.md@gmail.com>
+Subject: Your booking at Sydney Harbour Marriott Hotel at Circular Quay is =
+confirmed
+
+Marriott Bonvoy reservation confirmation
+
+Your booking at Sydney Harbour Marriott Hotel at Circular Quay is confirmed=
+.
+
+Property: Sydney Harbour Marriott Hotel at Circular Quay
+Address: 30 Pitt St, Sydney NSW 2000, Australia
+Confirmation number: 81234567
+Check-in: Thursday 04 March 2027 (from 15:00)
+Check-out: Sunday 07 March 2027 (until 11:00)
+Guest: Sam Example
+1 room, 2 adults
+
+This is a synthetic test fixture. Names, references and addresses are made =
+up.
+
+
+--0000000000004e732ced3463
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div><br></div><hr style=3D"display:inline-block;width:98%"><div id=3D"divR=
+plyFwdMsg"><b>From:</b> Marriott Bonvoy &lt;reservations@marriott.example><=
+br><b>Sent:</b> Monday, 8 February 2027 10:15 AM<br><b>To:</b> Sam Example<=
+br><b>Subject:</b> Your booking at Sydney Harbour Marriott Hotel at Circula=
+r Quay is confirmed</div><div><h1>Your booking at Sydney Harbour Marriott H=
+otel at Circular Quay is confirmed</h1><table cellpadding=3D"6" style=3D"bo=
+rder-collapse:collapse"><tr><td>Property</td><td>Sydney Harbour Marriott Ho=
+tel at Circular Quay</td></tr><tr><td>Address</td><td>30 Pitt St, Sydney NS=
+W 2000, Australia</td></tr><tr><td>Confirmation number</td><td>81234567</td=
+></tr><tr><td>Check-in</td><td>Thursday 04 March 2027 (from 15:00)</td></tr=
+><tr><td>Check-out</td><td>Sunday 07 March 2027 (until 11:00)</td></tr><tr>=
+<td>Guest</td><td>Sam Example</td></tr></table><p style=3D"color:#777">This=
+ is a synthetic test fixture. Names, references and addresses are made up.<=
+/p></div>
+
+--0000000000004e732ced3463--

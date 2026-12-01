@@ -1,0 +1,41 @@
+MIME-Version: 1.0
+Date: Tue, 9 Feb 2027 12:00:00 +1100
+Message-ID: <b6ee5d7e6957c9467e2b148e7ba8a9e3@mail.example>
+From: Avis <reservations@avis.example>
+To: Sam Example <sam.example.md@gmail.com>
+Subject: Your Avis reservation AV12345678
+Content-Type: multipart/alternative; boundary="0000000000001c383cd30b7c"
+
+--0000000000001c383cd30b7c
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+Avis reservation AV12345678
+Pick-up: Brisbane Airport, Tuesday 16 February 2027 08:15
+Return: Brisbane Airport, Friday 19 February 2027 16:00
+Toyota Corolla or similar
+
+This is a synthetic test fixture. Names, references and addresses are made =
+up.
+
+
+--0000000000001c383cd30b7c
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html><html><head><meta charset=3D"utf-8"><script type=3D"applicat=
+ion/ld+json">{"@context":"http://schema.org","@type":"RentalCarReservation"=
+,"reservationNumber":"AV12345678","pickupTime":"2027-02-16T08:15:00+10:00",=
+"dropoffTime":"2027-02-19T16:00:00+10:00","pickupLocation":{"@type":"Place"=
+,"name":"Brisbane Airport","iataCode":"BNE"},"dropoffLocation":{"@type":"Pl=
+ace","name":"Brisbane Airport","iataCode":"BNE"},"reservationFor":{"@type":=
+"Car","name":"Toyota Corolla or similar","rentalCompany":{"@type":"Organiza=
+tion","name":"Avis"}}}</script></head><body style=3D"font-family:Arial,sans=
+-serif"><h1>Avis reservation AV12345678</h1><table cellpadding=3D"6" style=
+=3D"border-collapse:collapse"><tr><td>Pick-up</td><td>Brisbane Airport, Tue=
+sday 16 February 2027 08:15</td></tr><tr><td>Return</td><td>Brisbane Airpor=
+t, Friday 19 February 2027 16:00</td></tr></table><p style=3D"color:#777">T=
+his is a synthetic test fixture. Names, references and addresses are made u=
+p.</p></body></html>
+
+--0000000000001c383cd30b7c--

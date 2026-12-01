@@ -1,0 +1,20 @@
+{
+  "provenance": "synthetic",
+  "door": "forward",
+  "wrapper": "attachment",
+  "type": "booking",
+  "items": [
+    {
+      "kind": "flight",
+      "critical": {
+        "flight": "VA1302",
+        "from": "CBR",
+        "to": "MEL",
+        "start": "2027-03-21T07:40",
+        "end": "2027-03-21T08:55",
+        "ref": "VQ8RTD"
+      }
+    }
+  ],
+  "note": "Forwarded as an attachment: the original keeps its FlightReservation markup."
+}

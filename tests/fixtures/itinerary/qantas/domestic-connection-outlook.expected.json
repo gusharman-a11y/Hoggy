@@ -1,0 +1,42 @@
+{
+  "provenance": "synthetic",
+  "door": "forward",
+  "wrapper": "outlook",
+  "type": "booking",
+  "items": [
+    {
+      "kind": "flight",
+      "critical": {
+        "flight": "QF2172",
+        "from": "ADL",
+        "to": "MEL",
+        "start": "2027-02-14T06:10",
+        "end": "2027-02-14T08:15",
+        "ref": "R4MPLT"
+      }
+    },
+    {
+      "kind": "flight",
+      "critical": {
+        "flight": "QF611",
+        "from": "MEL",
+        "to": "BNE",
+        "start": "2027-02-14T09:30",
+        "end": "2027-02-14T10:55",
+        "ref": "R4MPLT"
+      }
+    },
+    {
+      "kind": "flight",
+      "critical": {
+        "flight": "QF678",
+        "from": "BNE",
+        "to": "ADL",
+        "start": "2027-02-18T15:20",
+        "end": "2027-02-18T17:50",
+        "ref": "R4MPLT"
+      }
+    }
+  ],
+  "note": "Adelaide to Brisbane via Melbourne, and home: three legs. Outlook inline forward."
+}

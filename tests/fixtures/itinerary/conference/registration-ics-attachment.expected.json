@@ -1,0 +1,17 @@
+{
+  "provenance": "synthetic",
+  "door": "upload",
+  "wrapper": "raw",
+  "type": "booking",
+  "items": [
+    {
+      "kind": "event",
+      "critical": {
+        "name": "Rural Medicine Update 2027",
+        "start": "2027-08-17",
+        "end": "2027-08-19"
+      }
+    }
+  ],
+  "note": "A conference registration with a calendar file attached (end date exclusive in the file)."
+}

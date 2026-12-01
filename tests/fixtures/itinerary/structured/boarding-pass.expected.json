@@ -1,0 +1,20 @@
+{
+  "provenance": "synthetic",
+  "door": "upload",
+  "wrapper": null,
+  "type": "booking",
+  "items": [
+    {
+      "kind": "flight",
+      "critical": {
+        "flight": "QF527",
+        "from": "BNE",
+        "to": "SYD",
+        "start": "2027-02-19T17:00",
+        "end": "2027-02-19T19:35",
+        "ref": "Q7XK2M"
+      }
+    }
+  ],
+  "note": "An Apple Wallet boarding pass with semantic tags (unsigned: signatures are checked from L5)."
+}

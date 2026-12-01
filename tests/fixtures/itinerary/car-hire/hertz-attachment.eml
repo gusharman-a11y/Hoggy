@@ -1,0 +1,67 @@
+MIME-Version: 1.0
+Date: Fri, 12 Feb 2027 08:14:22 +1100
+Message-ID: <fwd39@mail.gmail.com>
+From: Sam Example <sam.example.md@gmail.com>
+To: dr-0123456789abcdef0123@receipts.example.test
+Subject: Fwd: Hertz reservation K7731904523
+Content-Type: multipart/mixed; boundary="000000000000a5771bce93e2"
+
+--000000000000a5771bce93e2
+Content-Type: multipart/alternative; boundary="00000000000019ca14e7ea63"
+
+--00000000000019ca14e7ea63
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+See attached.
+
+
+--00000000000019ca14e7ea63
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div>See attached.</div>
+
+--00000000000019ca14e7ea63--
+
+--000000000000a5771bce93e2
+Content-Type: message/rfc822; name="booking.eml"
+Content-Disposition: attachment; filename="booking.eml"
+
+MIME-Version: 1.0
+Date: Tue, 9 Feb 2027 12:00:00 +1100
+Message-ID: <7104aa540d1dbdc182c97cbb73bc70c8@mail.example>
+From: Hertz <reservations@hertz.example>
+To: Sam Example <sam.example.md@gmail.com>
+Subject: Hertz reservation K7731904523
+Content-Type: multipart/alternative; boundary="000000000000a5bfc9e07964"
+
+--000000000000a5bfc9e07964
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+Hertz reservation K7731904523
+
+This is a synthetic test fixture. Names, references and addresses are made =
+up.
+
+
+--000000000000a5bfc9e07964
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html><html><head><meta charset=3D"utf-8"><script type=3D"applicat=
+ion/ld+json">{"@context":"http://schema.org","@type":"RentalCarReservation"=
+,"reservationNumber":"K7731904523","pickupTime":"2027-03-09T15:10:00+13:00"=
+,"dropoffTime":"2027-03-13T12:00:00+13:00","pickupLocation":{"@type":"Place=
+","name":"Auckland Airport","iataCode":"AKL"},"dropoffLocation":{"@type":"P=
+lace","name":"Auckland Airport","iataCode":"AKL"},"reservationFor":{"@type"=
+:"Car","name":"Toyota RAV4","rentalCompany":{"@type":"Organization","name":=
+"Hertz"}}}</script></head><body style=3D"font-family:Arial,sans-serif"><h1>=
+Hertz reservation K7731904523</h1><p style=3D"color:#777">This is a synthet=
+ic test fixture. Names, references and addresses are made up.</p></body></h=
+tml>
+
+--000000000000a5bfc9e07964--
+
+--000000000000a5771bce93e2--

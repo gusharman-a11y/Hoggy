@@ -1,0 +1,83 @@
+MIME-Version: 1.0
+Date: Fri, 12 Feb 2027 08:14:22 +1100
+Message-ID: <fwd34@mail.gmail.com>
+From: Sam Example <sam.example.md@gmail.com>
+To: dr-0123456789abcdef0123@receipts.example.test
+Subject: Fwd: Your booking at Crowne Plaza Adelaide is confirmed
+Content-Type: multipart/mixed; boundary="000000000000182be0c5cdcd"
+
+--000000000000182be0c5cdcd
+Content-Type: multipart/alternative; boundary="000000000000c16a5320fa47"
+
+--000000000000c16a5320fa47
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+See attached.
+
+
+--000000000000c16a5320fa47
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div>See attached.</div>
+
+--000000000000c16a5320fa47--
+
+--000000000000182be0c5cdcd
+Content-Type: message/rfc822; name="booking.eml"
+Content-Disposition: attachment; filename="booking.eml"
+
+MIME-Version: 1.0
+Date: Mon, 8 Feb 2027 10:15:00 +1100
+Message-ID: <ce07fe0437faf967296395b3d2d86e0a@mail.example>
+From: Expedia <travel@expedia.example>
+To: Sam Example <sam.example.md@gmail.com>
+Subject: Your booking at Crowne Plaza Adelaide is confirmed
+Content-Type: multipart/alternative; boundary="0000000000006364d3f0f495"
+
+--0000000000006364d3f0f495
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+Expedia reservation confirmation
+
+Your booking at Crowne Plaza Adelaide is confirmed.
+
+Property: Crowne Plaza Adelaide
+Address: 16 Hindmarsh Sq, Adelaide SA 5000, Australia
+Confirmation number: 72846019345
+Check-in: Monday 10 May 2027 (from 15:00)
+Check-out: Friday 14 May 2027 (until 11:00)
+Guest: Sam Example
+1 room, 2 adults
+
+This is a synthetic test fixture. Names, references and addresses are made =
+up.
+
+
+--0000000000006364d3f0f495
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html><html><head><meta charset=3D"utf-8"><script type=3D"applicat=
+ion/ld+json">{"@context":"http://schema.org","@type":"LodgingReservation","=
+reservationNumber":"72846019345","underName":{"@type":"Person","name":"Sam =
+Example"},"checkinTime":"2027-05-10T15:00:00","checkoutTime":"2027-05-14T11=
+:00:00","reservationFor":{"@type":"LodgingBusiness","name":"Crowne Plaza Ad=
+elaide","address":{"@type":"PostalAddress","streetAddress":"16 Hindmarsh Sq=
+","addressLocality":"Adelaide","addressRegion":"SA","postalCode":"5000","ad=
+dressCountry":"Australia"}}}</script></head><body style=3D"font-family:Aria=
+l,sans-serif"><h1>Your booking at Crowne Plaza Adelaide is confirmed</h1><t=
+able cellpadding=3D"6" style=3D"border-collapse:collapse"><tr><td>Property<=
+/td><td>Crowne Plaza Adelaide</td></tr><tr><td>Address</td><td>16 Hindmarsh=
+ Sq, Adelaide SA 5000, Australia</td></tr><tr><td>Confirmation number</td><=
+td>72846019345</td></tr><tr><td>Check-in</td><td>Monday 10 May 2027 (from 1=
+5:00)</td></tr><tr><td>Check-out</td><td>Friday 14 May 2027 (until 11:00)</=
+td></tr><tr><td>Guest</td><td>Sam Example</td></tr></table><p style=3D"colo=
+r:#777">This is a synthetic test fixture. Names, references and addresses a=
+re made up.</p></body></html>
+
+--0000000000006364d3f0f495--
+
+--000000000000182be0c5cdcd--

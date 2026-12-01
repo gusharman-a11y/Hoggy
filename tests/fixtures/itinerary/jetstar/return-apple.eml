@@ -1,0 +1,65 @@
+MIME-Version: 1.0
+Date: Fri, 12 Feb 2027 08:14:22 +1100
+Message-ID: <fwd22@mail.gmail.com>
+From: Sam Example <sam.example.md@gmail.com>
+To: dr-0123456789abcdef0123@receipts.example.test
+Subject: Fwd: Your Jetstar booking confirmation JQ5TRK
+Content-Type: multipart/alternative; boundary="0000000000003c59dc048e88"
+
+--0000000000003c59dc048e88
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+
+
+Begin forwarded message:
+
+From: Jetstar <noreply@jetstar.example>
+Subject: Your Jetstar booking confirmation JQ5TRK
+Date: 11 February 2027 at 9:02:00 pm AEDT
+To: Sam Example <sam.example.md@gmail.com>
+
+Jetstar booking confirmation
+
+Booking reference: JQ5TRK
+
+Passenger: MR SAM EXAMPLE
+
+Flight 1
+JQ501  Thursday 11 March 2027
+Depart  Melbourne (MEL) 06:05
+Arrive  Gold Coast (OOL) 07:55
+Economy  Seat 10C
+
+Flight 2
+JQ512  Sunday 14 March 2027
+Depart  Gold Coast (OOL) 19:40
+Arrive  Melbourne (MEL) 23:10
+Economy  Seat 17C
+
+All times are local.
+
+This is a synthetic test fixture. Names, references and addresses are made =
+up.
+
+
+--0000000000003c59dc048e88
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div><br><blockquote type=3D"cite"><div>Begin forwarded message:</div><br><=
+div><b>From: </b>Jetstar &lt;noreply@jetstar.example><br><b>Subject: </b>Yo=
+ur Jetstar booking confirmation JQ5TRK<br><b>Date: </b>11 February 2027 at =
+9:02:00 pm AEDT<br><b>To: </b>Sam Example</div><br><h1>Booking reference: J=
+Q5TRK</h1><p>Passenger: MR SAM EXAMPLE</p><table cellpadding=3D"6" style=3D=
+"border-collapse:collapse"><tr><td><b>Flight 1</b></td><td></td></tr><tr><t=
+d>JQ501</td><td>Thursday 11 March 2027</td></tr><tr><td>Depart</td><td>Melb=
+ourne (MEL) 06:05</td></tr><tr><td>Arrive</td><td>Gold Coast (OOL) 07:55</t=
+d></tr></table><table cellpadding=3D"6" style=3D"border-collapse:collapse">=
+<tr><td><b>Flight 2</b></td><td></td></tr><tr><td>JQ512</td><td>Sunday 14 M=
+arch 2027</td></tr><tr><td>Depart</td><td>Gold Coast (OOL) 19:40</td></tr><=
+tr><td>Arrive</td><td>Melbourne (MEL) 23:10</td></tr></table><p>All times a=
+re local.</p><p style=3D"color:#777">This is a synthetic test fixture. Name=
+s, references and addresses are made up.</p></blockquote></div>
+
+--0000000000003c59dc048e88--

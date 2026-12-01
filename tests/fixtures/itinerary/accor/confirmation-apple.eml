@@ -1,0 +1,56 @@
+MIME-Version: 1.0
+Date: Fri, 12 Feb 2027 08:14:22 +1100
+Message-ID: <fwd30@mail.gmail.com>
+From: Sam Example <sam.example.md@gmail.com>
+To: dr-0123456789abcdef0123@receipts.example.test
+Subject: Fwd: Your booking at Novotel Melbourne on Collins is confirmed
+Content-Type: multipart/alternative; boundary="0000000000006ea9ab1baa0e"
+
+--0000000000006ea9ab1baa0e
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+
+
+Begin forwarded message:
+
+From: ALL Accor <confirmation@accor.example>
+Subject: Your booking at Novotel Melbourne on Collins is confirmed
+Date: 8 February 2027 at 10:15:00 am AEDT
+To: Sam Example <sam.example.md@gmail.com>
+
+ALL Accor reservation confirmation
+
+Your booking at Novotel Melbourne on Collins is confirmed.
+
+Property: Novotel Melbourne on Collins
+Address: 270 Collins St, Melbourne VIC 3000, Australia
+Confirmation number: AC2847561
+Check-in: Sunday 14 February 2027 (from 15:00)
+Check-out: Wednesday 17 February 2027 (until 11:00)
+Guest: Sam Example
+1 room, 2 adults
+
+This is a synthetic test fixture. Names, references and addresses are made =
+up.
+
+
+--0000000000006ea9ab1baa0e
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div><br><blockquote type=3D"cite"><div>Begin forwarded message:</div><br><=
+div><b>From: </b>ALL Accor &lt;confirmation@accor.example><br><b>Subject: <=
+/b>Your booking at Novotel Melbourne on Collins is confirmed<br><b>Date: </=
+b>8 February 2027 at 10:15:00 am AEDT<br><b>To: </b>Sam Example</div><br><h=
+1>Your booking at Novotel Melbourne on Collins is confirmed</h1><table cell=
+padding=3D"6" style=3D"border-collapse:collapse"><tr><td>Property</td><td>N=
+ovotel Melbourne on Collins</td></tr><tr><td>Address</td><td>270 Collins St=
+, Melbourne VIC 3000, Australia</td></tr><tr><td>Confirmation number</td><t=
+d>AC2847561</td></tr><tr><td>Check-in</td><td>Sunday 14 February 2027 (from=
+ 15:00)</td></tr><tr><td>Check-out</td><td>Wednesday 17 February 2027 (unti=
+l 11:00)</td></tr><tr><td>Guest</td><td>Sam Example</td></tr></table><p sty=
+le=3D"color:#777">This is a synthetic test fixture. Names, references and a=
+ddresses are made up.</p></blockquote></div>
+
+--0000000000006ea9ab1baa0e--

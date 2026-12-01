@@ -1,0 +1,20 @@
+{
+  "provenance": "synthetic",
+  "door": "forward",
+  "wrapper": null,
+  "type": "hostile",
+  "items": [
+    {
+      "kind": "flight",
+      "critical": {
+        "flight": "QF512",
+        "from": "SYD",
+        "to": "BNE",
+        "start": "2027-03-05T08:00",
+        "end": "2027-03-05T09:05",
+        "ref": "H6TPQ2"
+      }
+    }
+  ],
+  "note": "Six attachments: four claim to be PDFs and are not; only the first five are read, so the sixth calendar file adds nothing."
+}

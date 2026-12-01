@@ -1,0 +1,52 @@
+MIME-Version: 1.0
+Date: Thu, 11 Feb 2027 21:02:00 +1100
+Message-ID: <1c9e6a944bea6119d1033476fc90413d@mail.example>
+From: Qantas <bookings@qantas.example>
+To: Sam Example <sam.example.md@gmail.com>
+Subject: Your Qantas booking confirmation T9QWXZ
+Content-Type: multipart/alternative; boundary="000000000000e4da3b7fbbce"
+
+--000000000000e4da3b7fbbce
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+Qantas booking confirmation
+
+Booking reference: T9QWXZ
+
+Passenger: MR SAM EXAMPLE
+
+Flight 1
+QF143  Tuesday 09 March 2027
+Depart  Sydney (SYD) 09:00
+Arrive  Auckland (AKL) 14:00
+Economy  Seat 10C
+
+Flight 2
+QF146  Saturday 13 March 2027
+Depart  Auckland (AKL) 15:00
+Arrive  Sydney (SYD) 16:40
+Economy  Seat 17C
+
+All times are local.
+
+This is a synthetic test fixture. Names, references and addresses are made =
+up.
+
+
+--000000000000e4da3b7fbbce
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<h1>Booking reference: T9QWXZ</h1><p>Passenger: MR SAM EXAMPLE</p><table ce=
+llpadding=3D"6" style=3D"border-collapse:collapse"><tr><td><b>Flight 1</b><=
+/td><td></td></tr><tr><td>QF143</td><td>Tuesday 09 March 2027</td></tr><tr>=
+<td>Depart</td><td>Sydney (SYD) 09:00</td></tr><tr><td>Arrive</td><td>Auckl=
+and (AKL) 14:00</td></tr></table><table cellpadding=3D"6" style=3D"border-c=
+ollapse:collapse"><tr><td><b>Flight 2</b></td><td></td></tr><tr><td>QF146</=
+td><td>Saturday 13 March 2027</td></tr><tr><td>Depart</td><td>Auckland (AKL=
+) 15:00</td></tr><tr><td>Arrive</td><td>Sydney (SYD) 16:40</td></tr></table=
+><p>All times are local.</p><p style=3D"color:#777">This is a synthetic tes=
+t fixture. Names, references and addresses are made up.</p>
+
+--000000000000e4da3b7fbbce--

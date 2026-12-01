@@ -1,0 +1,67 @@
+MIME-Version: 1.0
+Date: Thu, 11 Feb 2027 21:02:00 +1100
+Message-ID: <1d98ccf27aa30e5797d97c3c205338c0@mail.example>
+From: Virgin Australia <noreply@virginaustralia.example>
+To: Sam Example <sam.example.md@gmail.com>
+Subject: Your Virgin Australia booking confirmation VK3LMN
+Content-Type: multipart/alternative; boundary="000000000000c20ad4d76fe9"
+
+--000000000000c20ad4d76fe9
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+Virgin Australia booking confirmation
+
+Booking reference: VK3LMN
+
+Passenger: MR SAM EXAMPLE
+
+Flight 1
+VA921  Tuesday 16 February 2027
+Depart  Melbourne (MEL) 06:00
+Arrive  Brisbane (BNE) 07:25
+Economy  Seat 10C
+
+Flight 2
+VA934  Friday 19 February 2027
+Depart  Brisbane (BNE) 18:30
+Arrive  Melbourne (MEL) 21:15
+Economy  Seat 17C
+
+All times are local.
+
+This is a synthetic test fixture. Names, references and addresses are made =
+up.
+
+
+--000000000000c20ad4d76fe9
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html><html><head><meta charset=3D"utf-8"><script type=3D"applicat=
+ion/ld+json">[{"@context":"http://schema.org","@type":"FlightReservation","=
+reservationNumber":"VK3LMN","underName":{"@type":"Person","name":"Sam Examp=
+le"},"reservationFor":{"@type":"Flight","flightNumber":"921","airline":{"@t=
+ype":"Airline","name":"Virgin Australia","iataCode":"VA"},"departureAirport=
+":{"@type":"Airport","iataCode":"MEL"},"arrivalAirport":{"@type":"Airport",=
+"iataCode":"BNE"},"departureTime":"2027-02-16T06:00:00+11:00","arrivalTime"=
+:"2027-02-16T07:25:00+10:00"}},{"@context":"http://schema.org","@type":"Fli=
+ghtReservation","reservationNumber":"VK3LMN","underName":{"@type":"Person",=
+"name":"Sam Example"},"reservationFor":{"@type":"Flight","flightNumber":"93=
+4","airline":{"@type":"Airline","name":"Virgin Australia","iataCode":"VA"},=
+"departureAirport":{"@type":"Airport","iataCode":"BNE"},"arrivalAirport":{"=
+@type":"Airport","iataCode":"MEL"},"departureTime":"2027-02-19T18:30:00+10:=
+00","arrivalTime":"2027-02-19T21:15:00+11:00"}}]</script></head><body style=
+=3D"font-family:Arial,sans-serif"><h1>Booking reference: VK3LMN</h1><p>Pass=
+enger: MR SAM EXAMPLE</p><table cellpadding=3D"6" style=3D"border-collapse:=
+collapse"><tr><td><b>Flight 1</b></td><td></td></tr><tr><td>VA921</td><td>T=
+uesday 16 February 2027</td></tr><tr><td>Depart</td><td>Melbourne (MEL) 06:=
+00</td></tr><tr><td>Arrive</td><td>Brisbane (BNE) 07:25</td></tr></table><t=
+able cellpadding=3D"6" style=3D"border-collapse:collapse"><tr><td><b>Flight=
+ 2</b></td><td></td></tr><tr><td>VA934</td><td>Friday 19 February 2027</td>=
+</tr><tr><td>Depart</td><td>Brisbane (BNE) 18:30</td></tr><tr><td>Arrive</t=
+d><td>Melbourne (MEL) 21:15</td></tr></table><p>All times are local.</p><p =
+style=3D"color:#777">This is a synthetic test fixture. Names, references an=
+d addresses are made up.</p></body></html>
+
+--000000000000c20ad4d76fe9--

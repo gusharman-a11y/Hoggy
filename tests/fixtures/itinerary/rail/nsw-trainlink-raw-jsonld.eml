@@ -1,0 +1,35 @@
+MIME-Version: 1.0
+Date: Wed, 10 Feb 2027 09:00:00 +1100
+Message-ID: <d07852b7121259fd840fb04d3afdffe6@mail.example>
+From: NSW TrainLink <bookings@nswtrainlink.example>
+To: Sam Example <sam.example.md@gmail.com>
+Subject: NSW TrainLink booking NTL4827731
+Content-Type: multipart/alternative; boundary="000000000000d645920e395f"
+
+--000000000000d645920e395f
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+Booking NTL4827731
+Sydney Central 07:12 to Canberra 11:23, Monday 15 March 2027
+
+This is a synthetic test fixture. Names, references and addresses are made =
+up.
+
+
+--000000000000d645920e395f
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html><html><head><meta charset=3D"utf-8"><script type=3D"applicat=
+ion/ld+json">{"@context":"http://schema.org","@type":"TrainReservation","re=
+servationNumber":"NTL4827731","reservationFor":{"@type":"TrainTrip","trainN=
+umber":"ST24","provider":{"@type":"Organization","name":"NSW TrainLink"},"d=
+epartureStation":{"@type":"TrainStation","name":"Sydney Central"},"arrivalS=
+tation":{"@type":"TrainStation","name":"Canberra"},"departureTime":"2027-03=
+-15T07:12:00+11:00","arrivalTime":"2027-03-15T11:23:00+11:00"}}</script></h=
+ead><body style=3D"font-family:Arial,sans-serif"><h1>Booking NTL4827731</h1=
+><p style=3D"color:#777">This is a synthetic test fixture. Names, reference=
+s and addresses are made up.</p></body></html>
+
+--000000000000d645920e395f--

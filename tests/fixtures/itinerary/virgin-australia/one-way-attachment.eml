@@ -1,0 +1,83 @@
+MIME-Version: 1.0
+Date: Fri, 12 Feb 2027 08:14:22 +1100
+Message-ID: <fwd11@mail.gmail.com>
+From: Sam Example <sam.example.md@gmail.com>
+To: dr-0123456789abcdef0123@receipts.example.test
+Subject: Fwd: Your Virgin Australia booking confirmation VQ8RTD
+Content-Type: multipart/mixed; boundary="000000000000d3d9446802a4"
+
+--000000000000d3d9446802a4
+Content-Type: multipart/alternative; boundary="000000000000c9f0f895fb98"
+
+--000000000000c9f0f895fb98
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+See attached.
+
+
+--000000000000c9f0f895fb98
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div>See attached.</div>
+
+--000000000000c9f0f895fb98--
+
+--000000000000d3d9446802a4
+Content-Type: message/rfc822; name="booking.eml"
+Content-Disposition: attachment; filename="booking.eml"
+
+MIME-Version: 1.0
+Date: Thu, 11 Feb 2027 21:02:00 +1100
+Message-ID: <b053ce9ff61ca145c56bd1f91ac7931f@mail.example>
+From: Virgin Australia <noreply@virginaustralia.example>
+To: Sam Example <sam.example.md@gmail.com>
+Subject: Your Virgin Australia booking confirmation VQ8RTD
+Content-Type: multipart/alternative; boundary="00000000000045c48cce2e2d"
+
+--00000000000045c48cce2e2d
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+Virgin Australia booking confirmation
+
+Booking reference: VQ8RTD
+
+Passenger: MR SAM EXAMPLE
+
+Flight 1
+VA1302  Sunday 21 March 2027
+Depart  Canberra (CBR) 07:40
+Arrive  Melbourne (MEL) 08:55
+Economy  Seat 10C
+
+All times are local.
+
+This is a synthetic test fixture. Names, references and addresses are made =
+up.
+
+
+--00000000000045c48cce2e2d
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html><html><head><meta charset=3D"utf-8"><script type=3D"applicat=
+ion/ld+json">[{"@context":"http://schema.org","@type":"FlightReservation","=
+reservationNumber":"VQ8RTD","underName":{"@type":"Person","name":"Sam Examp=
+le"},"reservationFor":{"@type":"Flight","flightNumber":"1302","airline":{"@=
+type":"Airline","name":"Virgin Australia","iataCode":"VA"},"departureAirpor=
+t":{"@type":"Airport","iataCode":"CBR"},"arrivalAirport":{"@type":"Airport"=
+,"iataCode":"MEL"},"departureTime":"2027-03-21T07:40:00+11:00","arrivalTime=
+":"2027-03-21T08:55:00+11:00"}}]</script></head><body style=3D"font-family:=
+Arial,sans-serif"><h1>Booking reference: VQ8RTD</h1><p>Passenger: MR SAM EX=
+AMPLE</p><table cellpadding=3D"6" style=3D"border-collapse:collapse"><tr><t=
+d><b>Flight 1</b></td><td></td></tr><tr><td>VA1302</td><td>Sunday 21 March =
+2027</td></tr><tr><td>Depart</td><td>Canberra (CBR) 07:40</td></tr><tr><td>=
+Arrive</td><td>Melbourne (MEL) 08:55</td></tr></table><p>All times are loca=
+l.</p><p style=3D"color:#777">This is a synthetic test fixture. Names, refe=
+rences and addresses are made up.</p></body></html>
+
+--00000000000045c48cce2e2d--
+
+--000000000000d3d9446802a4--
