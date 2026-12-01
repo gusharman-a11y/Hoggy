@@ -1,0 +1,48 @@
+MIME-Version: 1.0
+Date: Fri, 12 Feb 2027 08:14:22 +1100
+From: Sam Example <sam.example.md@gmail.com>
+To: dr-0123456789abcdef0123@receipts.example.test
+Subject: Fwd: Expedia travel confirmation - Brisbane - (Itinerary # 72918834561)
+Content-Type: multipart/alternative; boundary="b0undary_PM_001"
+
+--b0undary_PM_001
+Content-Type: text/plain; charset="UTF-8"
+
+---------- Forwarded message ---------
+From: Expedia.example <travel@expedia.example>
+Date: Mon, 8 Feb 2027 at 10:11
+Subject: Expedia travel confirmation - Brisbane - (Itinerary # 72918834561)
+To: <sam.example.md@gmail.com>
+
+Itinerary number: 72918834561
+
+Flight
+Qantas confirmation code: P9WX4C
+QF 504  Thu 4 Mar 2027  Sydney (SYD) 07:05 - Brisbane (BNE) 08:35
+
+Hotel: The Calile Hotel
+48 James St, Fortitude Valley QLD 4006, Australia
+Check-in: Thu 4 Mar 2027
+Check-out: Sun 7 Mar 2027
+
+--b0undary_PM_001
+Content-Type: text/html; charset="UTF-8"
+
+<html><body><div>---------- Forwarded message ---------<br>
+From: Expedia.example &lt;travel@expedia.example><br>
+Date: Mon, 8 Feb 2027 at 10:11<br>
+Subject: Expedia travel confirmation - Brisbane - (Itinerary # 72918834561)<br>
+To: &lt;sam.example.md@gmail.com><br>
+<br>
+Itinerary number: 72918834561<br>
+<br>
+Flight<br>
+Qantas confirmation code: P9WX4C<br>
+QF 504  Thu 4 Mar 2027  Sydney (SYD) 07:05 - Brisbane (BNE) 08:35<br>
+<br>
+Hotel: The Calile Hotel<br>
+48 James St, Fortitude Valley QLD 4006, Australia<br>
+Check-in: Thu 4 Mar 2027<br>
+Check-out: Sun 7 Mar 2027<br>
+</div></body></html>
+--b0undary_PM_001--

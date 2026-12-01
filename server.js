@@ -360,7 +360,7 @@ async function tripOf(uid, tripId) {
   if (!conf && t.event && t.event.start) conf = { id: t.confId, name: t.event.name, start: t.event.start, end: t.event.end || t.event.start, city: t.event.city, country: t.event.country, countryCode: t.event.countryCode };
   return { id: t.id, plan: t.plan || {}, tag: t.tag || null, conf: conf && { id: conf.id, name: conf.name, start: conf.start, end: conf.end, city: conf.city, country: conf.country, countryCode: conf.countryCode } };
 }
-const ITIN = makeItineraryApi({ db, now: () => now(), rid: n => rid(n), readJson: (r, l) => readJson(r, l), json: (r, c, o) => json(r, c, o), err: (r, c, msg) => err(r, c, msg), limited: (k, n, w) => limited(k, n, w), tripOf, pdfText });
+const ITIN = makeItineraryApi({ db, now: () => now(), rid: n => rid(n), readJson: (r, l) => readJson(r, l), json: (r, c, o) => json(r, c, o), err: (r, c, msg) => err(r, c, msg), limited: (k, n, w) => limited(k, n, w), tripOf });
 /* housekeeping: every 10 minutes per process, and on the first request after that on a serverless instance */
 let lastHk = 0;
 async function housekeep() {

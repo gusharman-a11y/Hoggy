@@ -1,0 +1,31 @@
+{
+ "provenance": "synthetic",
+ "door": "upload",
+ "wrapper": "outlook",
+ "type": "booking",
+ "items": [
+  {
+   "kind": "flight",
+   "critical": {
+    "flight": "VA925",
+    "from": "SYD",
+    "to": "MEL",
+    "start": "2027-03-04T06:30",
+    "end": "2027-03-04T08:05",
+    "ref": "MHX42Q"
+   }
+  },
+  {
+   "kind": "flight",
+   "critical": {
+    "flight": "VA882",
+    "from": "MEL",
+    "to": "SYD",
+    "start": "2027-03-07T19:15",
+    "end": "2027-03-07T20:40",
+    "ref": "MHX42Q"
+   }
+  }
+ ],
+ "note": ""
+}

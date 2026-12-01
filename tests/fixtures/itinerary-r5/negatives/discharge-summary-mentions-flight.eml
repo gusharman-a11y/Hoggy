@@ -1,0 +1,17 @@
+MIME-Version: 1.0
+Date: Fri, 12 Feb 2027 08:14:22 +1100
+From: Sam Example <sam.example.md@gmail.com>
+To: dr-0123456789abcdef0123@receipts.example.test
+Subject: Fwd: Discharge summary
+Content-Type: text/plain; charset=utf-8
+
+---------- Forwarded message ---------
+From: Ward 4B <ward4b@hospital.example>
+Date: Mon, 1 Mar 2027 at 09:12
+Subject: Discharge summary
+To: <sam.example.md@gmail.com>
+
+Patient: Mr John Citizen  MRN: 20441887  DOB 03/09/1962
+Admitted 26/02/2027 22:40 via ED, discharged 01/03/2027 10:15.
+HPI: chest pain onset during flight QF 12 Los Angeles (LAX) to Sydney (SYD), landed 26/02/2027 07:30. Troponin negative x2.
+Follow-up booking reference: CARD88 (cardiology clinic, 12/03/2027 14:30).

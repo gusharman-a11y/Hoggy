@@ -1,0 +1,8 @@
+MIME-Version: 1.0
+Date: Tue, 2 Mar 2027 10:00:00 +1030
+From: Hilton <reservations@hilton.example>
+To: sam.example.md@gmail.com
+Subject: Your reservation confirmation 3318827744
+Content-Type: text/html; charset=windows-1252
+
+<html><head><script type="application/ld+json">{"@context":"http://schema.org","@type":"LodgingReservation","reservationNumber":"3318827744","reservationStatus":"http://schema.org/ReservationConfirmed","underName":{"@type":"Person","name":"Sam Example"},"reservationFor":{"@type":"Hotel","name":"Hilton Adelaide","address":{"@type":"PostalAddress","streetAddress":"233 Victoria Square","addressLocality":"Adelaide","addressRegion":"SA","postalCode":"5000","addressCountry":"AU"},"telephone":"+61 8 5550 0100"},"checkinTime":"2027-05-12T15:00:00+09:30","checkoutTime":"2027-05-15T11:00:00+09:30"}</script></head><body><p>We’re looking forward to your stay, Sam. “Hilton Adelaide” Confirmation 3318827744. Arrive 12 May 2027, depart 15 May 2027.</p></body></html>

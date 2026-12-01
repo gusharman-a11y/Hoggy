@@ -1,0 +1,31 @@
+{
+ "provenance": "synthetic",
+ "door": "paste",
+ "wrapper": null,
+ "type": "booking",
+ "items": [
+  {
+   "kind": "flight",
+   "critical": {
+    "flight": "QF504",
+    "from": "SYD",
+    "to": "BNE",
+    "start": "2027-03-04T07:05",
+    "end": "2027-03-04T08:35",
+    "ref": "K4TR9P"
+   }
+  },
+  {
+   "kind": "flight",
+   "critical": {
+    "flight": "QF527",
+    "from": "BNE",
+    "to": "SYD",
+    "start": "2027-03-07T17:00",
+    "end": "2027-03-07T19:35",
+    "ref": "K4TR9P"
+   }
+  }
+ ],
+ "note": "GDS shorthand; a miss is acceptable, a wrong reading is not."
+}

@@ -629,16 +629,19 @@ test('import API: upload and paste, files itself or waits filled in, duplicates,
   /* an email with markup, uploaded as .eml */
   const [, j4] = await imp(a, file('booking-com/confirmation-raw-jsonld.eml'));
   assert.deepEqual([j4.items[0].kind, j4.items[0].review, j4.items[0].startTz, j4.source.parser], ['stay', 0, 'Australia/Brisbane', 'jsonld']);
-  /* nothing in it: kept, said plainly */
-  const [, j5] = await imp(a, file('negatives/frequent-flyer-statement.eml')); assert.deepEqual([j5.items, j5.message, j5.source.status], [[], 'No booking found', 'no_items']);
-  /* a photo: kept unread */
+  /* nothing in it: said plainly, and nothing kept (review r5, fix 7) */
+  const nSources = async () => (await a.call('/api/itinerary'))[1].sources.length, before = await nSources();
+  const [, j5] = await imp(a, file('negatives/frequent-flyer-statement.eml')); assert.deepEqual([j5.items, j5.message, j5.source], [[], 'No booking found', null]);
+  /* a photo: not read, not kept (until slice 8) */
   const png = Buffer.concat([Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]), Buffer.alloc(200)]);
-  const [, j6] = await imp(a, { name: 'shot.png', type: 'image/png', data: png.toString('base64'), tripId: 'trip-b' }); assert.deepEqual([j6.message, j6.source.status], ['Photos aren’t read here', 'unread']);
+  const [, j6] = await imp(a, { name: 'shot.png', type: 'image/png', data: png.toString('base64'), tripId: 'trip-b' }); assert.deepEqual([j6.message, j6.source], ['Photos aren’t read here', null]);
+  assert.equal(await nSources(), before, 'no source row and no original for either');
   /* limits and refusals */
   assert.deepEqual((await imp(a, { name: 'x.heic', type: 'image/heic', data: Buffer.concat([Buffer.from([0, 0, 0, 24]), Buffer.from('ftypheic'), Buffer.alloc(64)]).toString('base64') }))[1].error, 'Can’t read this file type');
   assert.equal((await imp(a, { name: 'x.docx', data: MIME.zip({ '[Content_Types].xml': '<x/>' }).toString('base64') }))[0], 415, 'a zip that is not a pass');
   assert.equal((await imp(a, { name: 'x.pdf', type: 'application/pdf', data: Buffer.from('MZ not a pdf').toString('base64') }))[0], 415, 'wrong magic bytes');
-  const [s7, j7] = await imp(a, { name: 'big.pdf', data: Buffer.concat([Buffer.from('%PDF-1.4\n'), Buffer.alloc(4.1 * 1024 * 1024)]).toString('base64') }); assert.deepEqual([s7, j7.error], [413, 'File too large (4 MB max)']);
+  const [s7, j7] = await imp(a, { name: 'big.pdf', data: Buffer.concat([Buffer.from('%PDF-1.4\n'), Buffer.alloc(3 * 1024 * 1024)]).toString('base64') }); assert.deepEqual([s7, j7.error], [413, 'File too large (3 MB max)'], '3 MB and a byte (review r5, fix 10)');
+  const [s7b, j7b] = await imp(a, { name: 'big.pdf', data: Buffer.alloc(3.6 * 1024 * 1024).toString('base64') }); assert.deepEqual([s7b, j7b.error], [413, 'File too large (3 MB max)'], 'a body over the JSON cap says the same');
   const [s8, j8] = await imp(a, { text: 'x'.repeat(50001) }); assert.deepEqual([s8, j8.error], [413, 'Pasted text is over 50,000 characters']);
   /* the stored original: owner only, a download that is never rendered */
   const [, , fr] = await a.call(`/api/itinerary/sources/${pk.firstSourceId}/file`);
@@ -651,7 +654,7 @@ test('import API: upload and paste, files itself or waits filled in, duplicates,
   assert.equal((await a.call(`/api/itinerary/sources/${pk.firstSourceId}/file`))[0], 404, 'the original went with it');
   /* 30 imports an hour (the earlier calls count) */
   let last = 0; for (let k = 0; k < 30; k++) { last = (await imp(a, { text: 'nothing here ' + k }))[0]; if (last === 429) break; }
-  assert.equal(last, 429); assert.equal((await imp(a, { text: 'one more' }))[1].error, 'Too many at once. Try in a minute');
+  assert.equal(last, 429); assert.equal((await imp(a, { text: 'one more' }))[1].error, 'Too many imports. Try again in an hour');
 });
 
 test('import API: 50 bookings without a trip, then refused; 200 a trip', async (t) => {
@@ -664,4 +667,138 @@ test('import API: 50 bookings without a trip, then refused; 200 a trip', async (
   assert.deepEqual((await a.call('/api/itinerary/import', { method: 'POST', body: body(null) }))[1].error, 'Too many bookings without a trip. File or remove some first');
   assert.deepEqual((await a.call('/api/itinerary/import', { method: 'POST', body: body('full') }))[1].error, '200 bookings per trip at most');
   assert.equal((await a.call('/api/itinerary/import', { method: 'POST', body: body('another') }))[0], 200);
+});
+
+/* ---------- review r5: fixes 1 to 10 ---------- */
+const R5 = f => fs.readFileSync(path.join(__dirname, 'fixtures', 'itinerary-r5', f));
+const ms = fn => { const t0 = process.hrtime.bigint(); fn(); return Number(process.hrtime.bigint() - t0) / 1e6; };
+
+test('r5 fix 1: the PM\'s slow inputs read in well under a second each, in the functions and through read()', async () => {
+  const cases = [
+    ['refIn: "booking" + 49,000 spaces + "!"', () => RD.refIn('booking' + ' '.repeat(49000) + '!')],
+    ['refIn: 190 labels each followed by 240 spaces', () => RD.refIn(('booking reference ' + ' '.repeat(240) + '!\n').repeat(190))],
+    ['genericStay: "booking number" + 49,000 spaces', () => RD.genericStay('hotel booking number' + ' '.repeat(49000) + '!', '', NOW, 'AU')],
+    ['genericFlights: "Passenger" + 49,000 spaces', () => RD.genericFlights('Booking reference: K4TR9P\nPassenger' + ' '.repeat(49000) + '!', NOW)],
+    ['htmlToText: 200,000 "<"', () => MIME.htmlToText('<'.repeat(200000))],
+    ['htmlToText: 25,000 unclosed <script>', () => MIME.htmlToText('<script>'.repeat(25000))],
+    ['htmlToText: 49,000 spaces then a tab', () => MIME.htmlToText('a' + ' '.repeat(49000) + '\t')],
+    ['jsonld: 5,500 unclosed ld+json blocks', () => MIME.jsonld('<script type="application/ld+json">{'.repeat(5500))],
+    ['microdata: 66,000 "<a "', () => MIME.microdata('<a '.repeat(66000))],
+    ['microdata: 40,000 "<a " then ">"', () => MIME.microdata('<a '.repeat(40000) + '>')],
+    ['unwrapForward: 49,000 dashes', () => MIME.unwrapForward('-'.repeat(49000) + 'x')],
+    ['clinical: "patient" + 49,000 spaces', () => require('../lib/clinical.js').clinical('patient' + ' '.repeat(49000) + '!')]
+  ];
+  for (const [name, fn] of cases) { const t = ms(fn); assert.ok(t < 1000, `${name}: ${t.toFixed(0)} ms`); }
+  for (const input of [{ text: 'booking' + ' '.repeat(49000) + '!' }, { name: 'a.eml', data: Buffer.from('From: a@b.example\r\nSubject: x\r\nContent-Type: text/html\r\n\r\n' + '<'.repeat(200000)) },
+    { name: 'a.eml', data: Buffer.from('From: a@b.example\r\nSubject: x\r\nContent-Type: text/html\r\n\r\n' + '<a '.repeat(66000)) }]) {
+    const t0 = Date.now(), r = await RD.read(input, { now: NOW, country: 'AU' }); assert.ok(Date.now() - t0 < 1000, 'read() ' + (Date.now() - t0) + ' ms'); assert.equal(r.items.length, 0);
+  }
+});
+
+test('r5 fix 1: a reading has a 5 s ceiling, and the server answers others meanwhile', async (t) => {
+  const S = await startServer(t, { HOGGY_TEST_READ_HOLD: '8000' }), a = client(S.B), b = client(S.B);
+  await a.register(`hold${Date.now()}@example.com`, 'Sam Example'); await b.register(`hold2${Date.now()}@example.com`, 'Other Person');
+  const t0 = Date.now(), slow = a.call('/api/itinerary/import', { method: 'POST', body: JSON.stringify({ text: FX('other-doors/pasted-itinerary.txt').toString() }) });
+  await new Promise(r => setTimeout(r, 400));
+  const t1 = Date.now(), [sm] = await b.call('/api/me'); const quick = Date.now() - t1;
+  assert.equal(sm, 200); assert.ok(quick < 500, `another doctor waited ${quick} ms during a slow import`);
+  const [s, j] = await slow, took = Date.now() - t0;
+  assert.deepEqual([s, j.message, j.items], [200, 'No booking found', []]);
+  assert.ok(took >= 4900 && took < 7500, `stopped at the ceiling: ${took} ms`);
+  assert.equal((await a.call('/api/itinerary'))[1].sources.length, 0, 'nothing kept');
+});
+
+test('r5 fix 2: no error 500 from any import; deep JSON is skipped, not followed', async (t) => {
+  assert.equal(MIME.jsonDepth('['.repeat(20000) + ']'.repeat(20000)) > 32, true);
+  assert.deepEqual(MIME.jsonld('<script type="application/ld+json">' + '['.repeat(20000) + ']'.repeat(20000) + '</script>'), []);
+  assert.deepEqual(MIME.jsonld('<script type="application/ld+json">{"a":"[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[","@type":"X"}</script>'), [{ a: '[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[', '@type': 'X' }], 'brackets inside strings do not count');
+  const S = await startServer(t), a = client(S.B); await a.register(`deep${Date.now()}@example.com`, 'Sam Example');
+  const eml = body => Buffer.from('From: a@b.example\r\nDate: Mon, 1 Feb 2027 09:00:00 +1100\r\nSubject: x\r\nContent-Type: text/html\r\n\r\n' + body).toString('base64');
+  for (const body of ['<script type="application/ld+json">' + '['.repeat(20000) + ']'.repeat(20000) + '</script>', '<script type="application/ld+json">' + '{"@graph":'.repeat(8000) + '{"@type":"FlightReservation"}' + '}'.repeat(8000) + '</script>',
+    '<script type="application/ld+json">{"@type":["FlightReservation",7,null],"reservationFor":[[["x"]]],"underName":[7,null,{"name":{"name":"x"}}]}</script>']) {
+    const [s, j] = await a.call('/api/itinerary/import', { method: 'POST', body: JSON.stringify({ name: 'a.eml', data: eml(body) }) });
+    assert.deepEqual([s, j.message], [200, 'No booking found']);
+  }
+  const pass = MIME.zip({ 'pass.json': '['.repeat(100000) + ']'.repeat(100000) });
+  const [s2, j2] = await a.call('/api/itinerary/import', { method: 'POST', body: JSON.stringify({ name: 'a.pkpass', data: pass.toString('base64') }) });
+  assert.deepEqual([s2, j2.message], [200, 'No booking found']);
+  assert.doesNotMatch(S.log(), /RangeError|Maximum call stack/);
+});
+
+test('r5 fixes 3 to 5: markup that disagrees with the text waits; invites create nothing; one-off entries and markup in names never file', async () => {
+  const one = async f => (await ING.ingestFixture(R5(f), { name: path.basename(f) })).items;
+  const [a] = await one('hostile/markup-contradicts-text.eml');
+  assert.deepEqual([a.details.flight, a.review, a.reasons], ['QF9', 1, ['Check details']], 'fix 3: fixture a waits');
+  assert.ok(I.whyLines({ ...a, fieldsSrc: {} }).length >= 0);
+  const r = await RD.read({ name: 'a.eml', data: R5('hostile/markup-contradicts-text.eml') }, { now: NOW, country: 'AU' });
+  assert.deepEqual(r.items[0]._why, [RD.MARKUP_DISAGREES]);
+  for (const f of ['booking-com/confirmation-raw-jsonld.eml', 'virgin-australia/return-raw-jsonld.eml', 'car-hire/avis-confirmation-raw-jsonld.eml', 'rail/nsw-trainlink-raw-jsonld.eml', 'hilton/confirmation-microdata.eml'])
+    for (const it of (await ING.ingestFixture(FX(f), { name: path.basename(f) })).items) assert.equal(it.review, 0, f + ' still files itself: its text agrees');
+  assert.deepEqual(await one('negatives/meeting-invite.eml'), [], 'fix 4: a METHOD:REQUEST invite creates nothing');
+  const ics = d => Buffer.from(`BEGIN:VCALENDAR\r\nBEGIN:VEVENT\r\nDTSTART;TZID=Australia/Brisbane:${d}\r\nSUMMARY:Faculty dinner\r\nLOCATION:Riverbar, Brisbane\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n`);
+  const [o] = (await ING.ingestFixture(ics('20270305T190000'), { name: 'dinner.ics' })).items;
+  assert.deepEqual([o.kind, o.review], ['other', 1], 'fix 4: a one-off calendar entry waits');
+  const [o2] = (await ING.ingestFixture(Buffer.from('BEGIN:VCALENDAR\r\nBEGIN:VEVENT\r\nDTSTART;VALUE=DATE:20270305\r\nDTEND;VALUE=DATE:20270306\r\nSUMMARY:Grand rounds\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n'), { name: 'a.ics' })).items;
+  assert.deepEqual([o2.kind, o2.review], ['event', 1], 'a one-day event waits too');
+  const [c] = await one('hostile/script-in-every-field.eml');
+  assert.equal(c.review, 1, 'fix 5: fixture c waits'); assert.doesNotMatch(c.providerRef, /[<>]/); assert.match(c.providerRef, /^[A-Z0-9-]*$/);
+  const v = I.validate({ kind: 'flight', details: { flight: 'QF1' }, from: { code: 'SYD' }, to: { code: 'MEL' }, providerRef: 'AB1<script>', startLocal: '2027-03-03T09:00', endLocal: '2027-03-03T10:30' }, { now: NOW });
+  assert.deepEqual([v.item.providerRef, v.problems.ref], ['AB1', I.MSG.oddRef]);
+  assert.equal(I.validate({ kind: 'stay', title: 'Hotel <b>x</b>', to: { name: 'Hotel <b>x</b>', city: 'Sydney', country: 'AU' }, startLocal: '2027-03-03', endLocal: '2027-03-05', providerRef: 'H12345' }, { now: NOW }).problems.markup, I.MSG.markup);
+  assert.equal(I.validate({ kind: 'flight', details: { flight: 'QF1' }, from: { code: 'SYD' }, to: { code: 'MEL' }, providerRef: 'AC-284 7561', startLocal: '2027-03-03T09:00', endLocal: '2027-03-03T10:30' }, { now: NOW }).item.providerRef, 'AC-2847561', 'letters, digits and hyphens kept');
+});
+
+test('r5 fix 6: patient mail creates nothing and is not kept; the detector errs towards dropping', async (t) => {
+  const { clinical } = require('../lib/clinical.js');
+  for (const s of ['Patient: Jane Citizen', 'DOB 01/02/1960', 'Date of birth: 1 Feb 1960', 'UR number 123456', 'MRN 00123', 'Discharge summary', 'Admission confirmed at St Elsewhere', 'NHI: ABC1234', 'Medicare number 2123',
+    'Allergies: penicillin', 'Referral letter for Mr X', 'admitted under Dr Y', 'Nil by mouth from midnight', 'The patient was seen in clinic; procedure and diagnosis discussed with the surgeon'])
+    assert.equal(clinical(s), true, s);
+  for (const f of ['qantas/return-gmail.eml', 'conference/registration-ics-attachment.eml', 'marriott/confirmation-outlook.eml', 'other-doors/pasted-itinerary.txt', 'booking-com/confirmation-gmail.eml'])
+    assert.equal(clinical(FX(f).toString('latin1')), false, f + ' is not patient mail');
+  assert.equal(clinical('Dietary requirements / allergies: none. Procedural skills workshop, Royal Hospital campus.'), false, 'a conference form is not patient mail');
+  for (const f of ['negatives/patient-admission-letter.eml', 'negatives/discharge-summary-mentions-flight.eml']) {
+    const r = await RD.read({ name: 'a.eml', data: R5(f) }, { now: NOW, country: 'AU' }); assert.deepEqual([r.items, r.clinical], [[], true], f);
+  }
+  const S = await startServer(t), a = client(S.B); await a.register(`pt${Date.now()}@example.com`, 'Sam Example');
+  for (const f of ['negatives/patient-admission-letter.eml', 'negatives/discharge-summary-mentions-flight.eml']) {
+    const [s, j] = await a.call('/api/itinerary/import', { method: 'POST', body: JSON.stringify({ name: path.basename(f), data: R5(f).toString('base64') }) });
+    assert.deepEqual([s, j.items, j.source, j.message], [200, [], null, 'No booking found']);
+  }
+  const [, j3] = await a.call('/api/itinerary/import', { method: 'POST', body: JSON.stringify({ text: 'Patient: Jane Citizen\nBooking reference: K4TR9P\nQF504 Sydney (SYD) 07:05 to Brisbane (BNE) 08:35 4 March 2027' }) });
+  assert.deepEqual(j3.items, [], 'a pasted letter too');
+  assert.deepEqual((await a.call('/api/itinerary'))[1].sources, [], 'no source row, no stored original');
+  assert.doesNotMatch(S.log(), /Elsewhere|Citizen|UR number/i, 'nothing of the letter in the log');
+});
+
+test('r5 fix 8: the generic rules refuse hospitals, sales and cancellations, and read legs from one block or not at all', async () => {
+  const one = async f => (await ING.ingestFixture(R5(f), { name: path.basename(f) })).items;
+  assert.deepEqual(await one('negatives/hotel-offer.eml'), [], 'fixture f');
+  assert.deepEqual(await one('negatives/cancellation-notice.eml'), [], 'fixture g');
+  assert.deepEqual(RD.genericStay('Admission confirmed at St Elsewhere Private Hospital\nCheck-in: 4 March 2027\nCheck-out: 6 March 2027\nBooking number: 88345217\nRoom 4', '', NOW, 'AU'), [], 'fixture d, even without the patient check');
+  const h = (await one('qantas/reordered-12h-gmail.eml')).map(i => [i.details.flight, i.from.code, i.to.code, i.startLocal, i.endLocal]);
+  assert.deepEqual(h, [['QF504', 'SYD', 'BNE', '2027-03-04T07:05', '2027-03-04T08:35'], ['QF527', 'BNE', 'SYD', '2027-03-07T17:00', '2027-03-07T19:35']], 'fixture h: both legs right');
+  const mixed = 'Booking reference: K4TR9P\n\nFlight QF 504 4 March 2027\nDeparting 7:05 am Sydney (SYD)\nFlight QF 527 7 March 2027\nArriving 8:35 am Brisbane (BNE)\nDeparting 5:00 pm Brisbane (BNE) Arriving 7:35 pm Sydney (SYD)';
+  for (const x of RD.genericFlights(mixed, NOW)) assert.notDeepEqual([x.details.flight, x.from.code, x.to.code], ['QF504', 'BNE', 'SYD'], 'never one leg\'s number with the other\'s route');
+  assert.deepEqual(RD.genericFlights('Booking reference: K4TR9P\nYour flight QF504 Sydney (SYD) to Brisbane (BNE) 4 March 2027 07:05 has been cancelled.', NOW), []);
+  assert.equal(RD.genericFlights('Booking reference: K4TR9P\nQF504 Sydney (SYD) 07:05 to Brisbane (BNE) 08:35 4 March 2027\n\n' + 'Thank you for flying with us. '.repeat(8) + '\nFare rules: changes and cancellations may attract a fee.', NOW).length, 1, 'fine print far from the flight is not a cancellation');
+});
+
+test('r5 fix 9: every reason has a why line, on the S5 card and the detail sheet', () => {
+  const base = { kind: 'flight', details: { flight: 'QF1', passengers: ['Pat Other'] }, from: { code: 'SYD' }, to: { code: 'MEL' }, startLocal: '2027-03-03T09:00', endLocal: '2027-03-03T10:30', startUtc: 1, endUtc: 2, tripId: 't' };
+  const why = reasons => I.whyLines({ ...base, review: 1, reasons });
+  assert.deepEqual(why(['Check details']), ['Read from an import: check each detail']);
+  assert.deepEqual(why(['Outside trip dates']), ['Starts Wed 3 Mar 2027, outside this trip’s dates']);
+  assert.deepEqual(why(['Different name']), ['Booked for Pat Other']);
+  assert.deepEqual(why(['Clashes']), ['Overlaps another booking on this trip']);
+  assert.deepEqual(why(['New sender']), ['First booking from this sender']);
+  assert.deepEqual(I.whyLines({ ...base, tripId: null, reasons: ['Which trip?'] }), ['Not on a trip yet: choose one']);
+  for (const r of I.REASONS) assert.ok(why([r]).length, r + ' has a why line');
+  /* a problem found at import is stored with the start field and shown */
+  const it = { ...base, reasons: ['Check details'], fieldsSrc: { startLocal: { label: 'Email', why: ['The stated time zone does not match the airport'] } } };
+  assert.deepEqual(I.whyLines(it), ['The stated time zone does not match the airport']);
+  const ok = ING.assess({ items: [{ kind: 'flight', details: { flight: 'QF504' }, from: { code: 'SYD' }, to: { code: 'BNE' }, startLocal: '2027-03-04T07:05', endLocal: '2027-03-04T08:35', providerRef: 'K4TR9P', _how: 'jsonld' }],
+    offsets: [{ code: 'SYD', x: { local: '2027-03-04T07:05', offset: 480 } }] }, { now: NOW, trip: { id: 't' }, tripId: 't', senderOk: true });
+  assert.deepEqual([ok[0].reasons, ok[0].why], [['Check details'], ['The stated time zone does not match the airport']]);
+  assert.match(read('itin-doors.js'), /A\.whyLines\(i\)/); assert.match(read('app.js'), /HI\.whyLines\(i\)/);
+  assert.doesNotMatch(read('itin-doors.js'), /Keep file/, 'fix 7: Keep file is gone until slice 8');
 });

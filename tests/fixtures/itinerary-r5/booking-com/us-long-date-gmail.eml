@@ -1,0 +1,48 @@
+MIME-Version: 1.0
+Date: Fri, 12 Feb 2027 08:14:22 +1100
+From: Sam Example <sam.example.md@gmail.com>
+To: dr-0123456789abcdef0123@receipts.example.test
+Subject: Fwd: Your booking is confirmed at Emporium Hotel South Bank
+Content-Type: multipart/alternative; boundary="b0undary_PM_001"
+
+--b0undary_PM_001
+Content-Type: text/plain; charset="UTF-8"
+
+---------- Forwarded message ---------
+From: Booking.example <customer.service@booking.example>
+Date: Mon, Feb 8, 2027 at 11:20 AM
+Subject: Your booking is confirmed at Emporium Hotel South Bank
+To: <sam.example.md@gmail.com>
+
+Thanks, Sam! Your booking is confirmed at Emporium Hotel South Bank
+
+Confirmation number: 4471882905
+PIN code: 2291
+
+Check-in    Thursday, March 4, 2027 (from 2:00 PM)
+Check-out   Sunday, March 7, 2027 (until 11:00 AM)
+
+Emporium Hotel South Bank
+267 Grey St, South Brisbane QLD 4101, Australia
+
+--b0undary_PM_001
+Content-Type: text/html; charset="UTF-8"
+
+<html><body><div>---------- Forwarded message ---------<br>
+From: Booking.example &lt;customer.service@booking.example><br>
+Date: Mon, Feb 8, 2027 at 11:20 AM<br>
+Subject: Your booking is confirmed at Emporium Hotel South Bank<br>
+To: &lt;sam.example.md@gmail.com><br>
+<br>
+Thanks, Sam! Your booking is confirmed at Emporium Hotel South Bank<br>
+<br>
+Confirmation number: 4471882905<br>
+PIN code: 2291<br>
+<br>
+Check-in    Thursday, March 4, 2027 (from 2:00 PM)<br>
+Check-out   Sunday, March 7, 2027 (until 11:00 AM)<br>
+<br>
+Emporium Hotel South Bank<br>
+267 Grey St, South Brisbane QLD 4101, Australia<br>
+</div></body></html>
+--b0undary_PM_001--

@@ -1,0 +1,29 @@
+{
+ "provenance": "synthetic",
+ "door": "upload",
+ "wrapper": "gmail",
+ "type": "booking",
+ "items": [
+  {
+   "kind": "flight",
+   "critical": {
+    "flight": "QF504",
+    "from": "SYD",
+    "to": "BNE",
+    "start": "2027-03-04T07:05",
+    "end": "2027-03-04T08:35",
+    "ref": "P9WX4C"
+   }
+  },
+  {
+   "kind": "stay",
+   "critical": {
+    "property": "The Calile Hotel",
+    "checkin": "2027-03-04",
+    "checkout": "2027-03-07",
+    "ref": "72918834561"
+   }
+  }
+ ],
+ "note": ""
+}

@@ -1,0 +1,11 @@
+MIME-Version: 1.0
+Date: Mon, 1 Mar 2027 09:00:00 +1100
+From: Qantas <bookings@qantas.example>
+To: sam.example.md@gmail.com
+Subject: Your booking K4TR9P has been cancelled
+Content-Type: text/plain; charset=utf-8
+
+Cancellation confirmed.
+Booking reference: K4TR9P
+The following flight has been cancelled and refunded:
+QF 504 Thursday 4 March 2027 Sydney (SYD) 07:05 to Brisbane (BNE) 08:35

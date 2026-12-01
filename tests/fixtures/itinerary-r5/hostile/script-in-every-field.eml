@@ -1,0 +1,8 @@
+MIME-Version: 1.0
+Date: Wed, 10 Feb 2027 09:00:00 +1100
+From: "<img src=x onerror="window.__xss=1"><script>window.__xss=2</script>" <x@evil.example>
+To: sam.example.md@gmail.com
+Subject: Booking <img src=x onerror="window.__xss=1"><script>window.__xss=2</script>
+Content-Type: text/html; charset=utf-8
+
+<html><body><script type="application/ld+json">{"@context":"https://schema.org","@type":"LodgingReservation","reservationNumber":"HX1<script>window.__xss=3<\/script>","underName":{"@type":"Person","name":"<img src=x onerror=\"window.__xss=1\"><script>window.__xss=2<\/script>"},"reservationFor":{"@type":"Hotel","name":"Hotel <img src=x onerror=\"window.__xss=1\"><script>window.__xss=2<\/script>","address":{"streetAddress":"<img src=x onerror=\"window.__xss=1\"><script>window.__xss=2<\/script>","addressLocality":"Brisbane","addressRegion":"QLD","postalCode":"4000","addressCountry":"AU"},"telephone":"<img src=x onerror=\"window.__xss=1\"><script>window.__xss=2<\/script>"},"checkinDate":"2027-03-04","checkoutDate":"2027-03-07"}</script></body></html>

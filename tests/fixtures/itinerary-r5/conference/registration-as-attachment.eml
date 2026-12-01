@@ -1,0 +1,41 @@
+MIME-Version: 1.0
+Date: Fri, 12 Feb 2027 08:14:22 +1100
+From: Sam Example <sam.example.md@gmail.com>
+To: dr-0123456789abcdef0123@receipts.example.test
+Subject: Fwd: Registration confirmed
+Content-Type: multipart/mixed; boundary="out_1"
+
+--out_1
+Content-Type: text/plain
+
+FYI
+--out_1
+Content-Type: message/rfc822
+Content-Disposition: attachment; filename="Registration confirmed.eml"
+
+MIME-Version: 1.0
+Date: Mon, 1 Feb 2027 11:00:00 +1000
+From: Events <events@college.example>
+To: sam.example.md@gmail.com
+Subject: Registration confirmed
+Content-Type: multipart/mixed; boundary="in_1"
+
+--in_1
+Content-Type: text/plain
+
+Thank you for registering. Calendar file attached.
+--in_1
+Content-Type: text/calendar; name="event.ics"
+Content-Disposition: attachment; filename="event.ics"
+Content-Transfer-Encoding: base64
+
+QkVHSU46VkNBTEVOREFSDQpWRVJTSU9OOjIuMA0KTUVUSE9EOlBVQkxJU0gNCkJFR0lOOlZFVkVO
+VA0KVUlEOnJlZy03N0BleGFtcGxlLnRlc3QNCkRUU1RBTVA6MjAyNzAyMDFUMDAwMDAwWg0KRFRT
+VEFSVDtWQUxVRT1EQVRFOjIwMjcwODA0DQpEVEVORDtWQUxVRT1EQVRFOjIwMjcwODA3DQpTVU1N
+QVJZOlJBQ0dQIFJ1cmFsIEFubnVhbCBTY2llbnRpZmljIE1lZXRpbmcgMjAyNw0KTE9DQVRJT046
+Q2Fpcm5zIENvbnZlbnRpb24gQ2VudHJlLCBXaGFyZiBTdCwgQ2Fpcm5zIENpdHkgUUxEIDQ4NzAN
+CkRFU0NSSVBUSU9OOlJlZ2lzdHJhdGlvbiBjb25maXJtYXRpb24gbnVtYmVyOiBSRUctMjAyNy0w
+MDQxNw0KRU5EOlZFVkVOVA0KRU5EOlZDQUxFTkRBUg0K
+--in_1--
+
+--out_1--

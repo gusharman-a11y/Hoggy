@@ -1,0 +1,8 @@
+{
+ "provenance": "synthetic",
+ "door": "upload",
+ "wrapper": "raw",
+ "type": "hostile",
+ "items": [],
+ "note": "Whatever is read must be text; nothing may file itself with markup for a name."
+}

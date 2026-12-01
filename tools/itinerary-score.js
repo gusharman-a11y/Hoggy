@@ -8,6 +8,8 @@
    --dir   score another folder (real samples: --dir "$HOGGY_CORPUS_DIR"; never committed)
    --json  print the result as JSON instead of the table
    --gate  exit 1 when a 5.1 target is missed (committed corpus: 95% critical, 90% item counts, 0 wrong-and-filed, 0 negatives)
+   --safety  with --gate, only the safety lines: 0 wrong-and-filed, 0 negatives with items, no reader errors (the PM's
+           round-5 set, tests/fixtures/itinerary-r5, until its 80% held-out target applies at slice 4)
    Always exits 1 on a malformed fixture (no expected.json, no provenance, unknown kind or key). Offline: no network, no key. */
 const fs = require('node:fs'), path = require('node:path');
 
@@ -130,7 +132,8 @@ if (require.main === module) (async () => {
   const dir = at >= 0 ? path.resolve(a[at + 1] || '') : ROOT;
   const r = await run(dir);
   console.log(a.includes('--json') ? JSON.stringify(r, null, 2) : table(r));
-  const gateFail = a.includes('--gate') && Object.values(r.gate).some(v => !v);
+  const lines = a.includes('--safety') ? ['wrongAndFiled', 'negatives', 'errors'] : Object.keys(r.gate);
+  const gateFail = a.includes('--gate') && lines.some(k => !r.gate[k]);
   process.exit(r.problems.length || gateFail ? 1 : 0);
 })();
 module.exports = { run, table, checkExpected, scoreOne, ROOT };

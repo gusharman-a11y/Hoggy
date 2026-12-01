@@ -1,0 +1,28 @@
+{
+ "provenance": "synthetic",
+ "door": "upload",
+ "wrapper": null,
+ "type": "booking",
+ "items": [
+  {
+   "kind": "flight",
+   "critical": {
+    "flight": "QF504",
+    "from": "SYD",
+    "to": "BNE",
+    "start": "2027-03-04T07:05",
+    "end": "2027-03-04T08:35",
+    "ref": "R8MN2K"
+   }
+  },
+  {
+   "kind": "event",
+   "critical": {
+    "name": "Queensland Rural Medicine Update 2027",
+    "start": "2027-03-05",
+    "end": "2027-03-07"
+   }
+  }
+ ],
+ "note": "TZID is Perth; the wall times must be converted to Sydney and Brisbane time."
+}

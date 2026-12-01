@@ -5,7 +5,7 @@
   'use strict';
   const A = window.HoggyApp; if (!A) return;
   const { esc, icon, $ } = A;
-  const MAX = 4 * 1024 * 1024, PASTE_MAX = 50000;
+  const MAX = 3 * 1024 * 1024, PASTE_MAX = 50000; /* 3 MB: base64 in JSON stays under Vercel's body limit (review r5, decision 5) */
   const ACCEPT = '.pdf,.jpg,.jpeg,.png,.webp,.ics,.pkpass,.eml,application/pdf,image/jpeg,image/png,image/webp,text/calendar,message/rfc822,application/vnd.apple.pkpass';
 
   /* ---------- S3: Add booking ---------- */
@@ -36,7 +36,7 @@
   async function upload(tripId, file) {
     if (!navigator.onLine) return say('Offline');
     if (/\.(heic|heif|docx?|xlsx?|pages|numbers|zip)$/i.test(file.name) || /hei[cf]|msword|officedocument/i.test(file.type)) return say('Can’t read this file type', typeBtn(tripId));
-    if (file.size > MAX) return say('File too large (4 MB max)');
+    if (file.size > MAX) return say('File too large (3 MB max)');
     say('Reading…');
     const data = await new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result).split(',')[1] || ''); r.onerror = rej; r.readAsDataURL(file); }).catch(() => null);
     if (data == null) return say('Can’t read this file type', typeBtn(tripId));
@@ -54,7 +54,7 @@
     const items = r.items || [];
     if (items.length) A.mergeItems(items);
     if (r.message === 'Already added') { A.closeOverlay(); A.toast('Already added'); return A.render(); }
-    if (!items.length) return say(r.message || 'No booking found', r.message === 'Photos aren’t read here' ? typeBtn(tripId) : `${typeBtn(tripId)}<button class="btn sm ghost" data-act="close">Keep file</button>`);
+    if (!items.length) return say(r.message || 'No booking found', typeBtn(tripId)); /* nothing is kept when nothing is found (review r5, fix 7); keeping a file waits for slice 8 */
     const waiting = items.filter(i => i.review);
     A.closeOverlay(); A.render();
     if (!waiting.length) return A.toast(items.length === 1 ? 'Added · ' + A.itemName(items[0]) : `${items.length} bookings added`);

@@ -1,0 +1,20 @@
+{
+ "provenance": "synthetic",
+ "door": "upload",
+ "wrapper": "outlook",
+ "type": "booking",
+ "items": [
+  {
+   "kind": "car",
+   "critical": {
+    "company": "Budget",
+    "pickup": "BNE",
+    "pickupTime": "2027-03-04T09:00",
+    "return": "BNE",
+    "returnTime": "2027-03-07T15:30",
+    "ref": "20441887AU3"
+   }
+  }
+ ],
+ "note": ""
+}
