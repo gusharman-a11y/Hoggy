@@ -364,6 +364,13 @@
   "note": "global-18 2026-12-01: one dated run of a course (no course session in data/courses)"
  },
  {
+  "id": "fmc-action-de-la-dermatoscopie-aux-biopsies-et-a-la-cryotherapie-au-c-2027-01-16",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-18 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
   "id": "fmc-action-analogues-glp-1-et-amaigrissement-tours-12-dec-2026-2026-12-12",
   "set": {
    "listing": "course"
@@ -372,6 +379,48 @@
  },
  {
   "id": "fmc-action-prediabete-et-syndrome-metabolique-en-medecine-generale-to-2026-12-12",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-18 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "fmc-action-echographie-abdominale-saint-etienne-2-apr-2027-2027-04-02",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-18 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "fmc-action-echographie-musculosquelettique-membre-superieur-saint-eti-2027-09-16",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-18 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "fmc-action-echographie-musculosquelettique-membre-inferieur-saint-eti-2027-09-17",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-18 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "fmc-action-thyroide-peau-et-tissus-mous-saint-etienne-1-apr-2027-2027-04-01",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-18 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "fmc-action-echographie-pelvienne-saint-etienne-3-apr-2027-2027-04-03",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-18 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "fmc-action-les-nouveaux-traitements-de-l-obesite-sete-5-feb-2027-2027-02-05",
   "set": {
    "listing": "course"
   },
@@ -407,6 +456,13 @@
  },
  {
   "id": "fmc-action-dermatoscopie-niveau-2-strasbourg-17-dec-2026-2026-12-17",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-18 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "fmc-action-echographie-cardiaque-ciblee-en-medecine-generale-saint-et-2027-03-13",
   "set": {
    "listing": "course"
   },
@@ -868,6 +924,216 @@
   "note": "global-18 2026-12-01: one dated run of a course (no course session in data/courses)"
  },
  {
+  "id": "mg-form-evaluer-l-autonomie-de-mes-patients-ages-a-domicile-paris-3-d-2026-12-03",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-18 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "mg-form-echographie-de-la-vessie-et-de-la-prostate-albi-3-dec-2026-2026-12-03",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-18 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "mg-form-echographie-du-pelvis-feminin-les-bases-albi-3-dec-2026-2026-12-03",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-18 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "mg-form-premiers-pas-en-echographie-toulouse-5-dec-2026-2026-12-05",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-18 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "mg-form-gestes-d-urgence-niveau-1-montpellier-10-dec-2026-2026-12-10",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-18 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "mg-form-l-endometriose-mieux-la-depister-et-accompagner-les-patientes-2026-12-11",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-18 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "mg-form-medecins-revisons-nos-gestes-d-urgence-niveau-2-montpellier-1-2026-12-11",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-18 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "mg-form-perfectionnement-en-dermatoscopie-pour-le-medecin-generaliste-2026-12-15",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-18 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "mg-form-cycle-sommeil-partie-1-lyon-20-jan-2027-2027-01-20",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-18 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "mg-form-cycle-sommeil-partie-2-lyon-21-jan-2027-2027-01-21",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-18 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "mg-form-echographie-musculo-squelettique-en-medecine-generale-saint-g-2027-01-21",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-18 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "mg-form-cycle-sommeil-partie-3-lyon-22-jan-2027-2027-01-22",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-18 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "mg-form-initiation-a-la-dermatoscopie-en-medecine-generale-clisson-5-2027-02-05",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-18 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "mg-form-biopsie-cryotherapie-et-thermocoagulation-clisson-6-feb-2027-2027-02-06",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-18 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "mg-form-usage-de-la-spirometrie-dans-la-prise-en-charge-de-la-broncho-2027-02-11",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-18 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "mg-form-cycle-sommeil-ppc-partie-7-session-de-rappel-a-1-an-paris-2-m-2027-03-02",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-18 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "mg-form-cycle-sommeil-partie-6-session-de-rappel-a-1-an-paris-2-mar-2-2027-03-02",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-18 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "mg-form-pratiquer-l-interruption-volontaire-de-grossesse-medicamenteu-2027-03-05",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-18 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "mg-form-perfectionnement-en-dermatoscopie-pour-le-medecin-generaliste-2027-03-12",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-18 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "mg-form-cycle-sommeil-partie-4-lyon-17-mar-2027-2027-03-17",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-18 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "mg-form-la-demarche-palliative-et-l-accompagnement-du-patient-en-fin-2027-03-19",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-18 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "mg-form-premiers-pas-en-echographie-nantes-19-mar-2027-2027-03-19",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-18 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "mg-form-cycle-sommeil-partie-5-lyon-19-mar-2027-2027-03-19",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-18 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "mg-form-initiation-a-l-echographie-abdominale-haute-le-foie-et-la-rat-2027-03-20",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-18 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "mg-form-parcours-otologie-medicale-pour-les-medecins-generalistes-pre-2027-03-25",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-18 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "mg-form-polygraphie-respiratoire-nocturne-et-syndrome-d-apnees-hypopn-2027-04-23",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-18 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "mg-form-usage-de-la-spirometrie-dans-la-prise-en-charge-de-la-broncho-2027-04-30",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-18 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "mg-form-suivi-de-la-femme-en-peri-menopause-villefontaine-20-may-2027-2027-05-20",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-18 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "mg-form-l-endometriose-mieux-la-depister-et-accompagner-les-patientes-2027-05-28",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-18 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "mg-form-pratiquer-l-interruption-volontaire-de-grossesse-medicamenteu-2027-06-04",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-18 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
   "id": "34-intensivkurs-innere-medizin-munich-feb-2027-2027-02-15",
   "set": {
    "listing": "course"
@@ -876,6 +1142,13 @@
  },
  {
   "id": "22-allgemeinmedizin-kompakt-mainz-mar-2027-2027-03-04",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-18 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "rcophth-minimally-invasive-glaucoma-surgery-migs-course-london-29-jan-2027-01-29",
   "set": {
    "listing": "course"
   },
