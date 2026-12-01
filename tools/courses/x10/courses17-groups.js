@@ -21,7 +21,10 @@
        emergency techniques day, its dates, places and fee (found through the DIVI Akademie calendar; its AHA runs are in courses14).
      Flörke Med, Bad Salzuflen (www.floerke-med.de/kursangebot/): WINFOCUS-recognised critical care ultrasound and emergency
        ultrasound courses, table of title, dates and city.
-     Ortenau Klinikum, Offenburg (notfall.ortenau-klinikum.de/.../rescue-lab-nasim25/): NASim25 emergency physician simulation course. */
+     Ortenau Klinikum, Offenburg (notfall.ortenau-klinikum.de/.../rescue-lab-nasim25/): NASim25 emergency physician simulation course.
+     FranziskusSIM, St. Franziskus-Hospital Münster: introductory intensive care course (in-person version) and the paediatric
+       anaesthesia compact seminar (e-learning, then a practice day); its AHA courses are in courses14.
+     ISUOG approved courses (www.isuog.org/event/...): in-person approved courses whose page names the city. */
 const fs = require('node:fs'), path = require('node:path');
 const iso = (y, m, d) => `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
 const slug = (...p) => p.filter(Boolean).join('-').toLowerCase().replace(/ß/g, 'ss').replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 90).replace(/-+$/, '');
@@ -345,6 +348,60 @@ module.exports = ({ has, html, lines, warn }) => {
       if (used(id)) course({ id, name: 'NASim25 emergency physician simulation course (Rescue Lab), Ortenau Klinikum Offenburg', providers: [{ name: 'Ortenau Klinikum, Offenburg', url: u, verified: true }],
         countries: ['DE'], typicalLength: '3 days', formatEvidence: aud ? { sourceUrl: u, quote: aud } : undefined, relatedCourses: [],
         notes: 'A three-day simulation course for doctors working towards the German additional qualification in emergency medicine (Zusatzbezeichnung Notfallmedizin): realistic emergency-physician call-outs with actors and emergency services. Taught in German.' });
+    }
+  }
+
+  /* ================= FranziskusSIM Münster ================= */
+  {
+    const B = 'https://www.sfh-muenster.de/fachbereiche-kompetenzen/fachuebergreifende-kompetenzen/simulationszentrum-franziskussim/unsere-angebote/fortbildungsangebote/';
+    /* introductory intensive care course: in-person week plus integrated practice day (the live-webinar version is left out) */
+    { const u = B + 'einfuehrungskurs-intensivmedizin', id = 'muenster-intro-intensive-care';
+      if (need(u)) {
+        const L = lines(u), aud = L.find(x => /^Zielgruppe Der Kurs richtet sich an Ärztinnen und Ärzte/.test(x));
+        for (let i = 0; i < L.length; i++) {
+          if (!/^Kurs \d\/20\d\d$/.test(L[i]) || L[i + 2] !== 'Präsenzkurs') continue;
+          const a = L[i + 1].match(/^(\d\d)\.(\d\d)\. - (\d\d)\.(\d\d)\.(20\d\d)$/), b = (L[i + 4] || '').match(/^(\d\d)\.(\d\d)\.(20\d\d)$/);
+          if (!a || !b || L[i + 5] !== 'Integrierter Praxistag') continue;
+          const start = iso(a[5], +a[2], +a[1]), end = iso(b[3], +b[2], +b[1]);
+          sess({ id: slug(id, start), courseId: id, provider: 'FranziskusSIM simulation centre, St. Franziskus-Hospital Münster', city: 'Münster', region: 'North Rhine-Westphalia', country: 'DE',
+            venue: 'St. Franziskus-Hospital Münster (Marienhaus and Simulationszentrum FranziskusSIM)', start, end, languages: ['German'], priceFrom: 990, currency: 'EUR', priceNote: 'external participants, in-person course with practice day',
+            src: u, quote: [L[i], L[i + 1], 'Präsenzkurs', L[i + 4], 'Integrierter Praxistag', '990,00 € für externe Teilnehmende'].join(' | '), sourceKind: 'hospital simulation centre\'s course page' });
+        }
+        if (used(id)) course({ id, name: 'Münster introductory course in intensive care medicine (Münsteraner Einführungskurs Intensivmedizin)', providers: [{ name: 'St. Franziskus-Hospital Münster, FranziskusSIM', url: u, verified: true }],
+          countries: ['DE'], typicalLength: '5 days plus a practice day', formatEvidence: aud ? { sourceUrl: u, quote: aud } : undefined, relatedCourses: [],
+          notes: 'Five-day introduction to intensive care medicine for doctors starting in intensive and emergency medicine, with an integrated simulation practice day. A live-webinar version also runs; only the in-person version is listed. Taught in German.' });
+      } }
+    /* paediatric anaesthesia compact seminar: e-learning, then a practice day in the simulation centre */
+    { const u = B + 'kinderanaesthesie-kompaktseminar', id = 'muenster-paediatric-anaesthesia-compact';
+      if (need(u)) {
+        const L = lines(u), aud = L.find(x => /^Zielgruppe Der Kurs richtet sich an angehende sowie erfahrene Fachärzt:innen der Anästhesie/.test(x));
+        for (let i = 0; i < L.length; i++) {
+          if (!/^Kurs \d\/20\d\d$/.test(L[i])) continue;
+          const j = L.slice(i + 1, i + 6).findIndex(x => /^\d\d\.\d\d\.20\d\d$/.test(x)); if (j < 0) continue;
+          const dl = L[i + 1 + j]; if (L[i + 2 + j] !== 'Praxistag') continue;
+          const m = dl.match(/^(\d\d)\.(\d\d)\.(20\d\d)$/), start = iso(m[3], +m[2], +m[1]);
+          sess({ id: slug(id, start), courseId: id, provider: 'FranziskusSIM simulation centre, St. Franziskus-Hospital Münster', city: 'Münster', region: 'North Rhine-Westphalia', country: 'DE',
+            venue: 'Simulationszentrum FranziskusSIM, St. Franziskus-Hospital Münster', start, end: start, languages: ['German'],
+            sessionNote: 'E-learning phase first, then the practice day in the simulation centre', src: u, quote: [L[i], dl, 'Praxistag'].join(' | '), sourceKind: 'hospital simulation centre\'s course page' });
+        }
+        if (used(id)) course({ id, name: 'Paediatric anaesthesia compact seminar (e-learning and simulation practice day), FranziskusSIM Münster', providers: [{ name: 'St. Franziskus-Hospital Münster, FranziskusSIM', url: u, verified: true }],
+          countries: ['DE'], typicalLength: 'e-learning plus 1 practice day', formatEvidence: aud ? { sourceUrl: u, quote: aud } : undefined, relatedCourses: [],
+          notes: 'Blended course on anaesthesia for children for trainee and specialist anaesthetists (and anaesthesia nurses): preparatory e-learning, then a hands-on simulation day in Münster. Taught in German.' });
+      } }
+  }
+
+  /* ================= ISUOG approved courses (in person, city on the page) ================= */
+  {
+    const u = 'https://www.isuog.org/event/advanced-course-on-gynecological-ultrasound.html', id = 'isuog-approved-advanced-gynaecological-ultrasound-malmo';
+    if (need(u)) {
+      const L = lines(u), d = L.find(x => x === 'Date: 25th-29th January 2027'), v = L.find(x => /^Venue: Malm(?:ö|&ouml;), SWEDEN, Skane University Hospital/.test(x)), aud = L.find(x => /^The course is suitable for: Specialists in obstetrics and gynecology/.test(x));
+      if (d && v) {
+        sess({ id: slug(id, '2027-01-25'), courseId: id, provider: 'Skåne University Hospital (ISUOG approved course)', city: 'Malmö', region: 'SE', country: 'SE', venue: 'Skåne University Hospital, Medicinskt Konferenscentrum (MKC)',
+          start: '2027-01-25', end: '2027-01-29', src: u, quote: [d, v.match(/^Venue: .*?Skane University Hospital/)[0], 'This is an ISUOG approved course organised by the Skane University Hospital.'].join(' | '), sourceKind: 'ISUOG event page for an approved course (date, venue)' });
+        course({ id, name: 'Advanced course on gynaecological ultrasound (ISUOG approved), Skåne University Hospital, Malmö', certifyingBody: 'International Society of Ultrasound in Obstetrics and Gynecology (ISUOG), approved course',
+          providers: [{ name: 'Skåne University Hospital', url: u, verified: true }], countries: ['SE'], typicalLength: '5 days', formatEvidence: aud ? { sourceUrl: u, quote: aud } : undefined, relatedCourses: [],
+          notes: 'An ISUOG-approved advanced course in gynaecological ultrasound for specialists in obstetrics and gynaecology, held at Skåne University Hospital in Malmö. Dates and venue from ISUOG\'s event page.' });
+      } else warn('isuog malmo: lines not found');
     }
   }
 

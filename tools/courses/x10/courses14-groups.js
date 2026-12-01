@@ -22,7 +22,9 @@
        page per AHA ACLS / PALS provider run (dates, address, places left); found through the DIVI Akademie calendar, read on
        ReAlive's own pages. Rebuilt with --keep-unread so the other centres' rows stand without re-reading their pages.
      Added in courses wave 17: MediCademy, Abensberg (shop.medicademy.org/products/acls-provider-kurs, pals-provider-kurs): AHA
-       ACLS / PALS provider dates with the venue on each date line. */
+       ACLS / PALS provider dates with the venue on each date line.
+     Added in courses wave 17: FranziskusSIM, St. Franziskus-Hospital Münster (sfh-muenster.de/.../fortbildungsangebote/
+       acls-providerkurs-aha, pals-providerkurs-aha): blended AHA courses (AHA e-learning, then two days in person). */
 const fs = require('node:fs'), path = require('node:path');
 const MON = { jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6, jul: 7, aug: 8, sep: 9, oct: 10, nov: 11, dec: 12 };
 const iso = (y, m, d) => `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
@@ -282,14 +284,30 @@ module.exports = ({ lines, has, html, warn }) => {
     }
   }
 
+  /* ================= FranziskusSIM Münster: AHA ACLS / PALS (blended; courses wave 17) ================= */
+  for (const [pth, id] of [['acls-providerkurs-aha', 'aha-acls'], ['pals-providerkurs-aha', 'aha-pals']]) {
+    const u = 'https://www.sfh-muenster.de/fachbereiche-kompetenzen/fachuebergreifende-kompetenzen/simulationszentrum-franziskussim/unsere-angebote/fortbildungsangebote/' + pth;
+    if (!has(u)) continue;
+    const L = lines(u), fee = L.find(x => /^750,00 € für externe Teilnehmende im Jahr 2027$/.test(x));
+    for (let i = 0; i < L.length; i++) {
+      const k = L[i].match(/^Kurs \d\/(20\d\d)$/); if (!k) continue;
+      const dl = L.slice(i + 1, i + 6).find(x => /^\d\d\.\d\d\. ?- ?\d\d[.-]\d\d[.-]20\d\d$/.test(x)); if (!dl) continue;
+      const m = dl.match(/^(\d\d)\.(\d\d)\. ?- ?(\d\d)[.-](\d\d)[.-](20\d\d)$/), start = iso(m[5], +m[2], +m[1]), end = iso(m[5], +m[4], +m[3]);
+      sess({ id: slug(id, 'muenster', start), courseId: id, variant: 'full', provider: 'FranziskusSIM simulation centre, St. Franziskus-Hospital Münster', city: 'Münster', region: 'North Rhine-Westphalia', country: 'DE',
+        venue: 'Simulationszentrum FranziskusSIM, St. Franziskus-Hospital Münster', start, end, languages: ['German'], ...(fee && m[5] === '2027' ? { priceFrom: 750, currency: 'EUR', priceNote: 'external participants, 2027' } : {}),
+        sessionNote: 'Blended: AHA e-learning phase 2-3 weeks before, then the two in-person days', src: u, quote: [L[i], dl, 'Simulationszentrum FranziskusSIM'].join(' | '),
+        sourceKind: 'hospital simulation centre\'s course page (course numbers and in-person dates)' });
+    }
+  }
+
   if (sessions.some(s => s.courseId === 'aha-acls')) course({ id: 'aha-acls', name: 'Advanced Cardiovascular Life Support (ACLS), American Heart Association', certifyingBody: 'American Heart Association',
-    providers: [{ name: 'AHA training centres (Hospital Authority Hong Kong AETC; University of Toledo; ReAlive Würzburg; MediCademy Abensberg)', url: 'https://hkec.ha.org.hk/rtskh/AETC/course/aha', verified: true }],
+    providers: [{ name: 'AHA training centres (Hospital Authority Hong Kong AETC; University of Toledo; ReAlive Würzburg; MediCademy Abensberg; FranziskusSIM Münster)', url: 'https://hkec.ha.org.hk/rtskh/AETC/course/aha', verified: true }],
     countries: [...new Set(sessions.filter(s => s.courseId === 'aha-acls').map(s => s.country))].sort(), typicalLength: '1–2 days (renewal: 1 day or less)',
     variants: { full: 'ACLS Provider', renewal: 'ACLS Renewal (current ACLS card needed)' }, relatedCourses: ['als2', 'rcuk-als', 'erc-als', 'nz-acls'],
     notes: 'AHA instructor-led ACLS classes listed with dates by the training centre. HeartCode skills-check-only slots are not included.' });
 
   if (sessions.some(s => s.courseId === 'aha-pals')) course({ id: 'aha-pals', name: 'Pediatric Advanced Life Support (PALS), American Heart Association (training-centre classes)', certifyingBody: 'American Heart Association',
-    providers: [{ name: 'AHA training centres (Hospital Authority Hong Kong AETC; University of Toledo; ReAlive Würzburg; MediCademy Abensberg)', url: 'https://hkec.ha.org.hk/rtskh/AETC/course/aha', verified: true }],
+    providers: [{ name: 'AHA training centres (Hospital Authority Hong Kong AETC; University of Toledo; ReAlive Würzburg; MediCademy Abensberg; FranziskusSIM Münster)', url: 'https://hkec.ha.org.hk/rtskh/AETC/course/aha', verified: true }],
     countries: [...new Set(sessions.filter(s => s.courseId === 'aha-pals').map(s => s.country))].sort(), typicalLength: '1–2 days (renewal: 1 day or less)',
     variants: { full: 'PALS Provider', renewal: 'PALS Renewal (current PALS card needed)' }, relatedCourses: ['pals', 'apls', 'rcuk-epals', 'erc-epals'],
     notes: 'AHA instructor-led PALS classes listed with dates by the training centre (HK, US, DE). The core "pals" entry (AU/NZ, AHA site blocked) is kept separate and unverified.' });

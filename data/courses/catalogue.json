@@ -7790,7 +7790,7 @@
    "certifyingBody": "American Heart Association",
    "providers": [
     {
-     "name": "AHA training centres (Hospital Authority Hong Kong AETC; University of Toledo; ReAlive Würzburg; MediCademy Abensberg)",
+     "name": "AHA training centres (Hospital Authority Hong Kong AETC; University of Toledo; ReAlive Würzburg; MediCademy Abensberg; FranziskusSIM Münster)",
      "url": "https://hkec.ha.org.hk/rtskh/AETC/course/aha",
      "verified": true
     }
@@ -7824,7 +7824,7 @@
    "certifyingBody": "American Heart Association",
    "providers": [
     {
-     "name": "AHA training centres (Hospital Authority Hong Kong AETC; University of Toledo; ReAlive Würzburg; MediCademy Abensberg)",
+     "name": "AHA training centres (Hospital Authority Hong Kong AETC; University of Toledo; ReAlive Würzburg; MediCademy Abensberg; FranziskusSIM Münster)",
      "url": "https://hkec.ha.org.hk/rtskh/AETC/course/aha",
      "verified": true
     }
@@ -13164,6 +13164,88 @@
    },
    "relatedCourses": [],
    "notes": "A three-day simulation course for doctors working towards the German additional qualification in emergency medicine (Zusatzbezeichnung Notfallmedizin): realistic emergency-physician call-outs with actors and emergency services. Taught in German.",
+   "lastVerified": "2026-12-01",
+   "fromSource": "courses17"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "muenster-intro-intensive-care",
+   "name": "Münster introductory course in intensive care medicine (Münsteraner Einführungskurs Intensivmedizin)",
+   "providers": [
+    {
+     "name": "St. Franziskus-Hospital Münster, FranziskusSIM",
+     "url": "https://www.sfh-muenster.de/fachbereiche-kompetenzen/fachuebergreifende-kompetenzen/simulationszentrum-franziskussim/unsere-angebote/fortbildungsangebote/einfuehrungskurs-intensivmedizin",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "DE"
+   ],
+   "typicalLength": "5 days plus a practice day",
+   "formatEvidence": {
+    "sourceUrl": "https://www.sfh-muenster.de/fachbereiche-kompetenzen/fachuebergreifende-kompetenzen/simulationszentrum-franziskussim/unsere-angebote/fortbildungsangebote/einfuehrungskurs-intensivmedizin",
+    "quote": "Zielgruppe Der Kurs richtet sich an Ärztinnen und Ärzte, die sich auf ihren Einsatz in der Intensiv- und Notfallmedizin vorbereiten oder dabei fachlich unterstützt werden möchten.",
+    "lastVerified": "2026-12-01"
+   },
+   "relatedCourses": [],
+   "notes": "Five-day introduction to intensive care medicine for doctors starting in intensive and emergency medicine, with an integrated simulation practice day. A live-webinar version also runs; only the in-person version is listed. Taught in German.",
+   "lastVerified": "2026-12-01",
+   "fromSource": "courses17"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "muenster-paediatric-anaesthesia-compact",
+   "name": "Paediatric anaesthesia compact seminar (e-learning and simulation practice day), FranziskusSIM Münster",
+   "providers": [
+    {
+     "name": "St. Franziskus-Hospital Münster, FranziskusSIM",
+     "url": "https://www.sfh-muenster.de/fachbereiche-kompetenzen/fachuebergreifende-kompetenzen/simulationszentrum-franziskussim/unsere-angebote/fortbildungsangebote/kinderanaesthesie-kompaktseminar",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "DE"
+   ],
+   "typicalLength": "e-learning plus 1 practice day",
+   "formatEvidence": {
+    "sourceUrl": "https://www.sfh-muenster.de/fachbereiche-kompetenzen/fachuebergreifende-kompetenzen/simulationszentrum-franziskussim/unsere-angebote/fortbildungsangebote/kinderanaesthesie-kompaktseminar",
+    "quote": "Zielgruppe Der Kurs richtet sich an angehende sowie erfahrene Fachärzt:innen der Anästhesie und an Pflegefachpersonen aus dem Bereich Anästhesie.",
+    "lastVerified": "2026-12-01"
+   },
+   "relatedCourses": [],
+   "notes": "Blended course on anaesthesia for children for trainee and specialist anaesthetists (and anaesthesia nurses): preparatory e-learning, then a hands-on simulation day in Münster. Taught in German.",
+   "lastVerified": "2026-12-01",
+   "fromSource": "courses17"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "isuog-approved-advanced-gynaecological-ultrasound-malmo",
+   "name": "Advanced course on gynaecological ultrasound (ISUOG approved), Skåne University Hospital, Malmö",
+   "certifyingBody": "International Society of Ultrasound in Obstetrics and Gynecology (ISUOG), approved course",
+   "providers": [
+    {
+     "name": "Skåne University Hospital",
+     "url": "https://www.isuog.org/event/advanced-course-on-gynecological-ultrasound.html",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "SE"
+   ],
+   "typicalLength": "5 days",
+   "formatEvidence": {
+    "sourceUrl": "https://www.isuog.org/event/advanced-course-on-gynecological-ultrasound.html",
+    "quote": "The course is suitable for: Specialists in obstetrics and gynecology with at least minimum basic knowledge and experience in gynecological ultrasound",
+    "lastVerified": "2026-12-01"
+   },
+   "relatedCourses": [],
+   "notes": "An ISUOG-approved advanced course in gynaecological ultrasound for specialists in obstetrics and gynaecology, held at Skåne University Hospital in Malmö. Dates and venue from ISUOG's event page.",
    "lastVerified": "2026-12-01",
    "fromSource": "courses17"
   },

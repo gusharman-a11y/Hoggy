@@ -11,7 +11,7 @@
    "certifyingBody": "American Heart Association",
    "providers": [
     {
-     "name": "AHA training centres (Hospital Authority Hong Kong AETC; University of Toledo; ReAlive Würzburg; MediCademy Abensberg)",
+     "name": "AHA training centres (Hospital Authority Hong Kong AETC; University of Toledo; ReAlive Würzburg; MediCademy Abensberg; FranziskusSIM Münster)",
      "url": "https://hkec.ha.org.hk/rtskh/AETC/course/aha",
      "verified": true
     }
@@ -44,7 +44,7 @@
    "certifyingBody": "American Heart Association",
    "providers": [
     {
-     "name": "AHA training centres (Hospital Authority Hong Kong AETC; University of Toledo; ReAlive Würzburg; MediCademy Abensberg)",
+     "name": "AHA training centres (Hospital Authority Hong Kong AETC; University of Toledo; ReAlive Würzburg; MediCademy Abensberg; FranziskusSIM Münster)",
      "url": "https://hkec.ha.org.hk/rtskh/AETC/course/aha",
      "verified": true
     }
