@@ -7,13 +7,18 @@
    fixing, including shard rows the merge step will reject, fix or downgrade on its own.
    Rules: required fields, ISO dates, end >= start, https URLs, canonical specialty (tools/specialties.js), real ISO country
    codes with one spelling per country, lat/lng in range, unique ids, no two rows with the same series key (lib/series.js)
-   and start, the evidence rule (tools/evidence.js), the copy lint word list (tools/copy-lint.js), and the optional destination fields (tools/destination-fields.js). */
+   and start, the evidence rule (tools/evidence.js), the copy lint word list (tools/copy-lint.js), and the optional destination fields (tools/destination-fields.js).
+   dedupe-2026-12 (tools/course-dupes.js): listing, when present, is "conference" or "course" (no listing = conference); a
+   conference row never carries kind (app.js reads kind "course" as a course-session event); a served
+   row that matches a course session in data/courses/sessions.json is a warning (that date is counted twice); a row the
+   listing rule calls a course but that has no listing is a warning (tag it, or pin it with set.listing "conference" in a fix shard). */
 const fs = require('node:fs'), path = require('node:path'), vm = require('node:vm');
 const { CANON } = require('./specialties');
 const { lint } = require('./copy-lint');
 const { seriesKey } = require('../lib/series.js');
 const E = require('./evidence');
 const D = require('./destination-fields');
+const CD = require('./course-dupes');
 /* wave 2: known city points (tools/city-coords.json, from Wikipedia/Wikidata) for the map-pin distance check */
 const CITY = (() => { try { return require('./city-coords.json').cities || {}; } catch (e) { return {}; } })();
 const kmBetween = (a, b, c, d) => { const t = x => x * Math.PI / 180, h = Math.sin(t(c - a) / 2) ** 2 + Math.cos(t(a)) * Math.cos(t(c)) * Math.sin(t(d - b) / 2) ** 2; return 2 * 6371 * Math.asin(Math.sqrt(h)); };
@@ -61,6 +66,8 @@ function rowProblems(c, today) {
   if (c.priceFrom > 0 && !c.priceSourceUrl) warn('unsourced figure: priceFrom (hidden in the app)');
   if (c.cpdBody && !c.cpdVerified) warn('unsourced figure: cpdBody without cpdVerified (hidden in the app)');
   if (c.datesConfirmed !== true && c.datesConfirmed !== false) err('datesConfirmed must be true or false');
+  if (c.listing != null && !CD.LISTINGS.has(c.listing)) err('listing must be "conference" or "course"');
+  if (c.kind != null) err('kind is reserved for course-session events in app.js; use listing');
   if (c.dateStatus && c.dateStatus !== (c.datesConfirmed === false ? 'estimated' : 'confirmed')) err('dateStatus disagrees with datesConfirmed');
   /* evidence rule */
   if (c.datesConfirmed === true) {
@@ -86,10 +93,17 @@ function validate({ root = path.join(__dirname, '..'), today = new Date().toISOS
   let rows = [];
   try { rows = loadConferences(mainFile); } catch (e) { E_('data/conferences.js', 'unreadable: ' + e.message); }
   const ids = new Map(), series = new Map(), seriesYear = new Map(), nameOf = new Map(), codeOf = new Map();
+  const courseIndex = CD.buildIndex(CD.loadCourses(root)), kindPinned = new Set();
+  const shardDir0 = path.join(root, 'data', 'shards');
+  for (const f of fs.existsSync(shardDir0) ? fs.readdirSync(shardDir0).filter(x => x.startsWith('fix-') && x.endsWith('.json')) : []) { try { for (const e of JSON.parse(fs.readFileSync(path.join(shardDir0, f), 'utf8'))) if (e && e.set && e.set.listing) kindPinned.add(e.id); } catch (e) { /* reported below */ } }
+  let courseDupes = 0;
   for (const c of rows) {
     const where = 'conferences.js ' + (c.id || c.name || '?');
     for (const p of rowProblems(c, today)) (p.level === 'error' ? E_ : W)(where, p.msg);
     if (ids.has(c.id)) E_(where, 'duplicate id'); ids.set(c.id, c);
+    const cm = CD.sessionMatch(c, courseIndex);
+    if (cm) { courseDupes++; W(where, `same course date as course session ${cm.session.id} (data/courses/sessions.json); remove it with a fix entry (remove + duplicateOfSession)`); }
+    if (c.listing == null && !kindPinned.has(c.id) && !['AU', 'NZ'].includes(c.countryCode) && CD.looksLikeCourse(c)) W(where, 'looks like one dated course run (tools/course-dupes.js rule) but has no listing; tag it listing "course" or pin listing "conference" in a fix shard');
     const sk = seriesKey(c);
     if (series.has(sk + '|' + c.start)) E_(where, `same series and start as ${series.get(sk + '|' + c.start)} (${sk})`); else series.set(sk + '|' + c.start, c.id);
     const sy = sk + '|' + String(c.start).slice(0, 4);
@@ -124,6 +138,10 @@ function validate({ root = path.join(__dirname, '..'), today = new Date().toISOS
         if (!e.remove && !ids.has(e.id)) W(where, 'fix for an id not in conferences.js');
         if (e.set && e.set.specialty && !CANON.has(e.set.specialty)) E_(where, 'set.specialty is not canonical');
         if (e.set && e.set.specialty && ids.has(e.id) && ids.get(e.id).specialty !== e.set.specialty) E_(where, 'specialty fix not applied (run tools/merge-shards.js)');
+        if (e.set && e.set.listing != null && !CD.LISTINGS.has(e.set.listing)) E_(where, 'set.listing must be "conference" or "course"');
+        else if (e.set && e.set.listing != null && ids.has(e.id) && ids.get(e.id).listing !== e.set.listing) E_(where, 'listing fix not applied (run tools/merge-shards.js)');
+        if (e.duplicateOfSession != null && !e.remove) E_(where, 'duplicateOfSession is only for remove entries');
+        if (e.duplicateOfSession != null && !courseIndex.byId.has(e.duplicateOfSession)) W(where, `duplicateOfSession ${e.duplicateOfSession} is not in data/courses/sessions.json`);
         continue;
       }
       if (f.startsWith('provenance-')) {
@@ -164,6 +182,8 @@ function validate({ root = path.join(__dirname, '..'), today = new Date().toISOS
     confirmedSiteRootSource: rows.filter(c => c.datesConfirmed === true && E.isSiteRoot(c.sourceUrl || c.url)).length,
     upcomingConfirmedWithEvidence: count(up, 'evidence'), upcomingLegacy: count(up, 'legacy'), upcomingEstimated: count(up, 'estimated'),
     withTags: rows.filter(c => Array.isArray(c.tags) && c.tags.length).length, withSchedule: rows.filter(c => c.schedule).length,
+    upcomingKindConference: up.filter(c => c.listing !== 'course').length, upcomingKindCourse: up.filter(c => c.listing === 'course').length,
+    upcomingCourseSessions: [...courseIndex.byId.values()].filter(s => s.end >= today).length, courseSessionDupes: courseDupes,
     countries: new Set(rows.map(c => c.countryCode)).size, specialties: new Set(rows.map(c => c.specialty)).size,
     shardFiles: shardStats.files, shardRows: shardStats.rows, shardRowsNotMerged: shardStats.pending, shardEvidenceEntries: shardStats.evidenceEntries,
     errors: errors.length, warnings: warnings.length
@@ -178,6 +198,7 @@ function printSummary(s, out = console.log) {
   out(`  confirmed rows whose source is a site root: ${s.confirmedSiteRootSource}`);
   out(`  upcoming: ${s.upcomingConfirmedWithEvidence} with evidence, ${s.upcomingLegacy} legacy, ${s.upcomingEstimated} estimated`);
   out(`  shards: ${s.shardFiles} files, ${s.shardRows} rows (${s.shardRowsNotMerged} conference rows not in conferences.js), ${s.shardEvidenceEntries} evidence entries`);
+  out(`  upcoming by listing: ${s.upcomingKindConference} conference, ${s.upcomingKindCourse} course rows; ${s.upcomingCourseSessions} course sessions (data/courses); rows matching a course session: ${s.courseSessionDupes}`);
   if (s.withTags || s.withSchedule) out(`  destination fields: ${s.withTags} rows tagged, ${s.withSchedule} with a stated session pattern`);
   out(`  errors: ${s.errors}, warnings: ${s.warnings}`);
 }

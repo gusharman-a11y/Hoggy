@@ -102,10 +102,18 @@ test('List your event: public form, honeypot, rate limit, admin approve needs th
   /* the daily data merge changes data/conferences.js; the server reseeds on the next start. Force that reseed: the row stays. */
   if (!TDB.PG) {
     S1.srv.kill(); await new Promise(r => setTimeout(r, 300));
-    const { DatabaseSync } = require('node:sqlite'), d = new DatabaseSync(path.join(dir, 'hoggy.db')); d.exec("UPDATE meta SET value='changed' WHERE key='conf_seed_hash'; UPDATE conferences SET seedhash='old' WHERE source='curated'"); d.close();
+    const { DatabaseSync } = require('node:sqlite'), d = new DatabaseSync(path.join(dir, 'hoggy.db'));
+    /* a curated row that is no longer in the file (a removed duplicate) and a curated row that was retired but is back in it */
+    const back = d.prepare("SELECT id FROM conferences WHERE source='curated' ORDER BY id LIMIT 1").get().id;
+    d.exec(`UPDATE meta SET value='changed' WHERE key='conf_seed_hash'; UPDATE conferences SET seedhash='old' WHERE source='curated';
+      INSERT INTO conferences(id,json,status,source,updated,checked,seedhash) VALUES('zz-removed-duplicate-2027','{"id":"zz-removed-duplicate-2027","name":"Removed duplicate","start":"2027-05-01","end":"2027-05-01"}','published','curated',1,0,'x');
+      UPDATE conferences SET status='retired' WHERE id='${back}'`); d.close();
     const S2 = await startServer(t, {}, dir);
-    assert.match(S2.log(), /seed: 0 new, [1-9]\d* updated conferences/, 'the merged file was seeded again');
+    assert.match(S2.log(), /seed: 0 new, [1-9]\d* updated conferences, 1 retired/, 'the merged file was seeded again and the removed row retired');
     const [, l2] = await client(S2.B).call('/api/conferences'); assert.ok(l2.conferences.some(c => c.id === id && c.source === 'organiser-submitted'), 'survives the reseed');
+    assert.ok(!l2.conferences.some(c => c.id === 'zz-removed-duplicate-2027'), 'a curated row that left the file is no longer served');
+    assert.ok(l2.conferences.some(c => c.id === back), 'a retired row that is back in the file is served again');
+    const d2 = new DatabaseSync(path.join(dir, 'hoggy.db')); assert.equal(d2.prepare("SELECT status FROM conferences WHERE id='zz-removed-duplicate-2027'").get().status, 'retired', 'retired, not deleted'); d2.close();
   }
 });
 

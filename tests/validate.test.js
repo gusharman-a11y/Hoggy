@@ -171,3 +171,66 @@ test('merge: on event platforms (CloudCME, EthosCE) an event-id query string kee
   assert.ok(!ids.includes('ccme-event-101-again'), 'the same EID (other parameters differ) is still a duplicate');
   assert.ok(ids.includes('other-event-a') && !ids.includes('other-event-b'), 'on other hosts the query string is still ignored');
 });
+
+/* dedupe-2026-12: a course date's home is data/courses/sessions.json; conference rows that repeat one are removed with a fix entry
+   (remove + duplicateOfSession), single course runs without a session are tagged listing "course" (not kind: app.js reads that as a course-session event), and the merge guards new rows */
+const CD = require('../tools/course-dupes');
+const COURSES = {
+  courses: [{ id: 'atls', name: 'Advanced Trauma Life Support (ATLS), UK (RCS England / RCSEd)' }, { id: 'rcpsg-gi-anastomosis', name: 'GI Anastomosis Techniques Course (RCPSG)' }, { id: 'auc-paediatric-trauma', name: 'Paediatric trauma modules with osteosynthesis workshop (AUC / DGU)' }],
+  sessions: [
+    { id: 'atls-full-glasgow-2027-03-02', courseId: 'atls', variant: 'full', courseTitle: 'Advanced Trauma Life Support (ATLS) Provider course 11E', city: 'Glasgow', country: 'GB', start: '2027-03-02', end: '2027-03-03' },
+    { id: 'atls-instructor-london-2027-03-02', courseId: 'atls', variant: 'instructor', courseTitle: 'Advanced Trauma Life Support (ATLS) Instructor course 11E', city: 'London', country: 'GB', start: '2027-03-02', end: '2027-03-03' },
+    { id: 'gi-anastomosis-glasgow-2027-03-04', courseId: 'rcpsg-gi-anastomosis', variant: 'full', city: 'Glasgow', country: 'GB', start: '2027-03-04', end: '2027-03-04' },
+    { id: 'auc-kids-d-muenchen-2027-07-04', courseId: 'auc-paediatric-trauma', variant: 'modul-d', city: 'München', country: 'DE', start: '2027-07-04', end: '2027-07-05' }
+  ]
+};
+const CROW = (id, name, city, start, extra = {}) => ({ ...GOOD, id, name, organiser: 'Royal College of Surgeons of England', city, country: 'United Kingdom', countryCode: 'GB', start, end: start, url: 'https://www.rcseng.ac.uk/courses/' + id, sourceUrl: 'https://www.rcseng.ac.uk/courses/' + id, datesSourceUrl: 'https://www.rcseng.ac.uk/courses/' + id, datesQuote: start, ...extra });
+
+test('course dupes: same course, city and start match a session; another course, variant, city or day does not', () => {
+  const idx = CD.buildIndex(COURSES), m = r => (CD.sessionMatch(r, idx) || {}).session;
+  assert.equal(m(CROW('a', 'RCS England Advanced Trauma Life Support (ATLS) Provider Course (Glasgow, 2 Mar 2027)', 'Glasgow', '2027-03-02')).id, 'atls-full-glasgow-2027-03-02');
+  assert.equal(m(CROW('b', 'RCS England Advanced Trauma Life Support (ATLS) Provider Course (London, 2 Mar 2027)', 'London', '2027-03-02')), undefined, 'provider course vs an instructor session the same day');
+  assert.equal(m(CROW('c', 'RCS England Advanced Trauma Life Support (ATLS) Provider Course (Leeds, 2 Mar 2027)', 'Leeds', '2027-03-02')), undefined, 'other city');
+  assert.equal(m(CROW('d', 'RCS England Advanced Trauma Life Support (ATLS) Provider Course (Glasgow, 3 Mar 2027)', 'Glasgow', '2027-03-03')), undefined, 'other start');
+  assert.equal(m(CROW('e', 'Vascular Anastomosis Techniques Course (Glasgow, Mar 2027)', 'Glasgow', '2027-03-04')), undefined, 'GI and vascular anastomosis are two courses');
+  assert.equal(m(CROW('f', 'Prostate Cancer Training and Update Day (Glasgow, Mar 2027)', 'Glasgow', '2027-03-04')), undefined, 'another course on the same day');
+  assert.equal(m({ ...CROW('g', 'AUC Kindertraumatologie Modul D (München, Jul 2027)', 'Munich', '2027-07-04'), country: 'Germany', countryCode: 'DE' }).id, 'auc-kids-d-muenchen-2027-07-04', 'Munich = München');
+  assert.equal(CD.looksLikeCourse({ name: 'RCS England Basic Surgical Skills (BSS) Course (Leeds, 4 Mar 2027)' }), true);
+  assert.equal(CD.looksLikeCourse({ name: 'CAEP AIME Airway Course (Calgary, Feb 2027)' }), true);
+  for (const n of ['PCDS Annual Conference 2027', 'Cardiology for Primary Care (Maui, Feb 2027)', 'Course Directors Annual Meeting (London, Feb 2027)', 'ATLS Provider Course 2027'])
+    assert.equal(CD.looksLikeCourse({ name: n }), false, n);
+});
+
+function courseRoot(rows, shards = {}) {
+  const dir = tmpRoot(rows, shards); fs.mkdirSync(path.join(dir, 'data', 'courses'));
+  fs.writeFileSync(path.join(dir, 'data', 'courses', 'catalogue.json'), JSON.stringify({ courses: COURSES.courses }));
+  fs.writeFileSync(path.join(dir, 'data', 'courses', 'sessions.json'), JSON.stringify({ sessions: COURSES.sessions }));
+  return dir;
+}
+test('merge guard: a new row that repeats a course session warns, fails with --fail-on-course-dupes; a fix entry removes it for good', () => {
+  const dup = CROW('rcs-atls-glasgow-2027-03-02', 'RCS England Advanced Trauma Life Support (ATLS) Provider Course (Glasgow, 2 Mar 2027)', 'Glasgow', '2027-03-02');
+  const run = CROW('rcs-bss-leeds-2027-03-09', 'RCS England Basic Surgical Skills (BSS) Course (Leeds, 9 Mar 2027)', 'Leeds', '2027-03-09');
+  const dir = courseRoot([JSON.parse(JSON.stringify(GOOD))], { 'global-test.json': [dup, run] }), file = path.join(dir, 'data', 'conferences.js');
+  const before = fs.readFileSync(file, 'utf8');
+  const strict = node('tools/merge-shards.js', '--root', dir, '--today', DAY, '--fail-on-course-dupes');
+  assert.equal(strict.status, 1, strict.stdout); assert.match(strict.stdout, /FAIL: 1 new row\(s\) match a course session[\s\S]*rcs-atls-glasgow-2027-03-02 = course session atls-full-glasgow-2027-03-02/);
+  assert.equal(fs.readFileSync(file, 'utf8'), before, 'nothing written');
+  const warn = node('tools/merge-shards.js', '--root', dir, '--today', DAY); assert.equal(warn.status, 0, warn.stderr); assert.match(warn.stdout, /WARN: 1 new row\(s\) match a course session/);
+  let v = node('tools/validate-data.js', '--root', dir, '--today', DAY, '--json'); assert.equal(v.status, 0, v.stdout);
+  let r = JSON.parse(v.stdout); assert.equal(r.summary.courseSessionDupes, 1); assert.ok(r.warnings.some(w => /rcs-atls-glasgow-2027-03-02: same course date as course session atls-full-glasgow-2027-03-02/.test(w)));
+  assert.ok(r.warnings.some(w => /rcs-bss-leeds-2027-03-09: looks like one dated course run/.test(w)));
+  fs.writeFileSync(path.join(dir, 'data', 'shards', 'fix-dedupe-test.json'), JSON.stringify([
+    { id: dup.id, remove: true, duplicateOfSession: 'atls-full-glasgow-2027-03-02', note: 'same course date as the session' },
+    { id: run.id, set: { listing: 'course' }, note: 'one dated course run' }]));
+  v = node('tools/validate-data.js', '--root', dir, '--today', DAY); assert.equal(v.status, 1); assert.match(v.stdout, /marked remove but is still in conferences\.js[\s\S]*listing fix not applied|listing fix not applied[\s\S]*marked remove/);
+  const m = node('tools/merge-shards.js', '--root', dir, '--today', DAY, '--fail-on-course-dupes'); assert.equal(m.status, 0, m.stdout + m.stderr);
+  const L = load(dir); assert.ok(!L.some(c => c.id === dup.id), 'removed, and a rebuild from the shard does not bring it back');
+  assert.equal(L.find(c => c.id === run.id).listing, 'course'); assert.ok(!L.some(c => 'kind' in c), 'no conference row carries kind');
+  assert.equal(L.find(c => c.id === GOOD.id).listing, undefined, 'no listing means conference; other rows untouched');
+  r = JSON.parse(node('tools/validate-data.js', '--root', dir, '--today', DAY, '--json').stdout);
+  assert.equal(r.errors.length, 0, r.errors.join('\n')); assert.equal(r.summary.courseSessionDupes, 0); assert.equal(r.summary.upcomingKindCourse, 1); assert.equal(r.summary.upcomingCourseSessions, 4);
+  fs.writeFileSync(path.join(dir, 'data', 'shards', 'fix-dedupe-test.json'), JSON.stringify([{ id: run.id, set: { listing: 'workshop' }, note: 'bad listing' }]));
+  assert.equal(node('tools/merge-shards.js', '--root', dir, '--today', DAY).status, 1, 'unknown listing refused');
+  assert.ok(errs({ ...GOOD, listing: 'workshop' }).some(e => /listing must be/.test(e))); assert.deepEqual(errs({ ...GOOD, listing: 'course' }), []);
+  assert.ok(errs({ ...GOOD, kind: 'course' }).some(e => /kind is reserved/.test(e)), 'kind on a conference row is an error');
+});
