@@ -1041,5 +1041,677 @@
    "listing": "course"
   },
   "note": "global-16 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "akn-aktualisierung-der-fachkunde-im-strahlenschutz-hannover-16-jan-20-2027-01-16",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-16 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "akn-aktualisierung-der-fachkunde-im-strahlenschutz-hannover-18-sep-20-2027-09-18",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-16 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "akn-aktualisierung-der-fachkunde-im-strahlenschutz-hannover-27-feb-20-2027-02-27",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-16 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "akn-hautkrebs-screening-hannover-28-aug-2027-2027-08-28",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-16 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "akn-kurs-transplantationsbeauftragte-hannover-12-jan-2027-2027-01-12",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-16 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "akn-kursweiterbildung-suchtmedizinische-grundversorgung-rechtliche-gr-2027-06-18",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-16 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "akn-schwangerschaftsabbruch-und-konfliktberatung-hannover-24-feb-2027-2027-02-24",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-16 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "arztekammer-berlin-arbeitsmedizinischer-weiterbildungskurs-modul-v-ja-2027-01-11",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-16 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "arztekammer-berlin-arbeitsmedizinischer-weiterbildungskurs-modul-vi-j-2027-01-20",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-16 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "dgav-abdominis-release-transversus-1-27-opw-015-berlin-mar-2027-2027-03-15",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-16 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "dgav-abdominis-release-transversus-2-27-opw-060-berlin-oct-2027-2027-10-18",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-16 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "dgav-adipositas-und-metabolische-chirurgie-27-opw-001-gera-jan-2027-2027-01-26",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-16 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "dgav-adipositas-und-metabolische-chirurgie-27-opw-036-hamburg-may-202-2027-05-24",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-16 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "dgav-adipositaschirurgie-dgav-referenzzentrum-27-opw-056-bonn-jun-202-2027-06-03",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-16 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "dgav-adipositaschirurgische-eingriffe-27-opw-018-saarbrucken-mar-2027-2027-03-15",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-16 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "dgav-aufbaukurs-minimal-invasive-chirurgie-27-opw-080-dresden-nov-202-2027-11-25",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-16 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "dgav-bariatrische-revisionschirurgie-27-opw-082-cologne-dec-2027-2027-12-09",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-16 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "dgav-bariatrische-revisionschirurgie-strategien-techniken-und-banded-2027-10-05",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-16 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "dgav-basiskurs-minimal-invasive-chirurgie-27-opw-009-hamburg-mar-2027-2027-03-18",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-16 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "dgav-basiskurs-minimal-invasive-chirurgie-27-opw-025-dresden-apr-2027-2027-04-15",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-16 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "dgav-basiskurs-sonografie-in-der-chirurgie-27-opw-026-hemer-apr-2027-2027-04-16",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-16 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "dgav-basistechniken-allgemein-und-viszeralchirurgie-27-opw-109-schwer-2027-09-06",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-16 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "dgav-beyond-tme-27-opw-111-leipzig-sep-2027-2027-09-30",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-16 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "dgav-ced-chirurgie-27-opw-078-heidelberg-dec-2027-2027-12-06",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-16 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "dgav-ced-fur-chirurg-innen-27-opw-106-berlin-apr-2027-2027-04-29",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-16 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "dgav-chirurgie-des-oberen-gastrointestinaltrakts-27-opw-046-cologne-s-2027-09-02",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-16 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "dgav-chirurgische-endoskopie-basiskurs-27-opw-048-cologne-sep-2027-2027-09-09",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-16 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "dgav-chirurgische-endoskopie-fur-einsteiger-27-opw-090-erfurt-dec-202-2027-12-09",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-16 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "dgav-cholecystektomie-als-beginner-eingriff-27-opw-016-saarbrucken-ma-2027-03-16",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-16 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "dgav-cholezystektomie-und-gallengangsrevision-27-opw-057-hamburg-oct-2027-10-07",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-16 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "dgav-endokrine-chirurgie-basiskurs-27-opw-028-neuss-apr-2027-2027-04-29",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-16 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "dgav-endokrine-chirurgie-masterclass-27-opw-047-neuss-sep-2027-2027-09-09",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-16 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "dgav-endoskopische-leckagetherapie-im-git-27-opw-115-heidelberg-oct-2-2027-10-04",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-16 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "dgav-fit-fur-den-facharztprufung-fff-27-fff-003-cologne-oct-2027-2027-10-15",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-16 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "dgav-funktionsdiagnostik-koloproktologie-27-opw-059-hamburg-oct-2027-2027-10-08",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-16 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "dgav-gap-hernienkurs-individualisierte-hernienchirurgie-27-opw-102-ga-2027-02-25",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-16 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "dgav-grundlagen-der-adipositaschirurgie-27-opw-019-frankfurt-apr-2027-2027-04-23",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-16 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "dgav-grundlagen-der-adipositaschirurgie-27-opw-027-berlin-jun-2027-2027-06-17",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-16 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "dgav-grundlagen-der-hernienchirurgie-27-opw-013-leipzig-mar-2027-2027-03-01",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-16 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "dgav-hernienchirurgie-milos-emilos-etep-und-robotische-etep-27-opw-10-2027-05-25",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-16 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "dgav-hiatushernien-rezidive-27-opw-068-friesoythe-oct-2027-2027-10-05",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-16 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "dgav-intraoperativer-ultraschall-degum-modul-2a-27-opw-103-koblenz-ap-2027-04-10",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-16 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "dgav-kolorektale-chirurgie-27-opw-010-hamburg-mar-2027-2027-03-18",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-16 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "dgav-komplexe-hernien-27-opw-038-wei-enfels-jun-2027-2027-06-24",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-16 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "dgav-komplexe-hernien-27-opw-083-wei-enfels-dec-2027-2027-12-09",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-16 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "dgav-komplexe-pankreaschirurgie-konventionell-und-minimal-invasiv-27-2027-12-02",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-16 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "dgav-komplikationen-in-der-adipositaschirurgie-27-opw-049-dusseldorf-2027-09-27",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-16 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "dgav-laparoskopische-robotische-rektumresektion-mit-tme-27-opw-110-27-2027-09-09",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-16 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "dgav-laparoskopische-und-robotische-adipositas-chirurgie-27-opw-054-2-2027-10-05",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-16 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "dgav-laparoskopische-und-robotische-hemikolektomie-rechts-cme-27-opw-2027-10-07",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-16 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "dgav-masterclass-kolorektale-lebermetastasen-27-opw-104-berlin-apr-20-2027-04-12",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-16 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "dgav-masterclass-mic-kolorektalchirurgie-27-opw-021-bonn-mar-2027-2027-03-04",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-16 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "dgav-masterclass-ogi-27-opw-094-leipzig-nov-2027-2027-11-11",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-16 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "dgav-masterclass-roboterassistierte-leberchirurgie-27-opw-051-munster-2027-09-23",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-16 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "dgav-masterclass-schilddrusenchirurgie-27-opw-050-stuttgart-sep-2027-2027-09-22",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-16 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "dgav-mic-techniken-an-kolon-und-rektum-27-opw-040-hamburg-jun-2027-2027-06-14",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-16 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "dgav-minimal-invasive-hiatuschirurgie-27-opw-093-leipzig-feb-2027-2027-02-18",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-16 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "dgav-moderne-leberchirurgie-27-opw-024-hannover-may-2027-2027-05-20",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-16 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "dgav-moderne-onkologische-chirurgie-des-oberen-gastrointestinaltrakte-2027-05-10",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-16 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "dgav-modulare-magen-und-osophaguschirurgie-27-opw-107-27-opw-117-tubi-2027-05-10",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-16 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "dgav-munchner-nahtkurs-27-opw-062-munich-oct-2027-2027-10-14",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-16 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "dgav-munich-masterclass-leberchirurgie-27-opw-006-munich-feb-2027-2027-02-18",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-16 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "dgav-munich-masterclass-pankreaschirurgie-27-opw-066-munich-oct-2027-2027-10-21",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-16 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "dgav-nebenniere-27-opw-044-essen-jun-2027-2027-06-17",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-16 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "dgav-osophagus-und-magenchirurgie-indikationen-und-operatives-vorgehe-2027-02-22",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-16 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "dgav-pankreaschirurgie-advanced-27-opw-091-lubeck-may-2027-2027-05-24",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-16 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "dgav-pankreaschirurgie-basic-27-opw-092-lubeck-mar-2027-2027-03-22",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-16 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "dgav-pankreaschirurgie-inkl-robotik-27-opw-088-recklinghausen-jan-202-2027-01-21",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-16 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "dgav-pankreaschirurgie-konventionell-mic-robotik-27-opw-017-cologne-m-2027-03-11",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-16 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "dgav-peritonektomie-and-hipec-27-opw-014-regensburg-jun-2027-2027-06-10",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-16 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "dgav-proktologie-modul-ii-27-opw-074-cologne-nov-2027-2027-11-18",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-16 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "dgav-pyloruserhaltende-bypassverfahren-sadi-s-und-sasi-27-opw-012-ber-2027-02-25",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-16 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "dgav-redo-operationen-in-der-bariatrie-27-opw-105-friesoythe-apr-2027-2027-04-27",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-16 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "dgav-redo-und-revisionseingriffe-27-opw-041-frankfurt-jun-2027-2027-06-15",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-16 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "dgav-redo-und-revisionseingriffe-27-opw-114-frankfurt-oct-2027-2027-10-07",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-16 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "dgav-roboterassistierte-adipositas-revisions-ops-27-opw-007-witten-fe-2027-02-04",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-16 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "dgav-roboterassistierte-hiatushernienchirurgie-27-opw-029-recklinghau-2027-04-15",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-16 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "dgav-roboterassistierte-kolorektale-chirurgie-27-opw-089-recklinghaus-2027-09-23",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-16 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "dgav-robotik-fur-alle-basiskurs-27-opw-061-duisburg-oct-2027-2027-10-12",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-16 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "dgav-robotisch-onkologische-chirurgie-leber-und-pankreas-27-opw-039-m-2027-10-11",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-16 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "dgav-robotisch-onkologische-chirurgie-osophagus-und-magen-27-opw-031-2027-05-10",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-16 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "dgav-robotische-adipositaschirurgie-27-opw-077-detmold-nov-2027-2027-11-25",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-16 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "dgav-robotische-leberchirurgie-27-opw-081-bonn-nov-2027-2027-11-29",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-16 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "dgav-robotische-rektumresektion-27-opw-034-leipzig-may-2027-2027-05-21",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-16 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "dgav-schilddrusen-nebenschilddrusenchirurgie-27-opw-076-bonn-nov-2027-2027-11-25",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-16 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "dgav-schilddrusen-und-nebenschilddrusenchirurgie-27-opw-071-hemer-nov-2027-11-11",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-16 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "dgav-sonografisch-gefuhrte-interventionen-degum-modul-1-27-opw-022-ko-2027-04-09",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-16 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "dgav-spezielle-op-verfahren-beim-rektumkarzinom-27-opw-112-27-opw-113-2027-10-04",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-16 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "dgav-standardskills-in-der-pankreaschirurgie-27-opw-072-bochum-nov-20-2027-11-18",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-16 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "dgav-tac-kolon-rektum-kleines-becken-27-tac-003-munich-nov-2027-2027-11-19",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-16 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "dgav-tac-osophagus-und-magen-27-tac-002-munich-nov-2027-2027-11-18",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-16 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "dgav-vom-standard-zu-hochkomplexen-hernien-27-opw-053-neuss-sep-2027-2027-09-27",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-16 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "escmid-course-advanced-course-on-serology-for-laboratory-diagnosis-of-2027-02-28",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-16 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "escmid-course-antimicrobial-stewardship-interventions-in-primary-care-2027-03-22",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-16 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "escmid-course-dynamics-of-disease-transmission-from-genomes-to-infect-2027-03-11",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-16 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "escmid-course-the-structure-and-position-of-ams-and-antimicrobial-ste-2027-03-09",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-16 2026-12-01: one dated run of a course (no course session in data/courses)"
  }
 ]
