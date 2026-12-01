@@ -143,6 +143,11 @@
      "url": "https://www.atls.in/",
      "calendar": "https://www.atls.in/coursecalenders.aspx?type=prov",
      "verified": true
+    },
+    {
+     "name": "Iowa hospital ATLS sites (University of Iowa Health Care CPSS; UnityPoint Health Iowa Methodist)",
+     "url": "https://medicine.uiowa.edu/cpss/content/atls-information-page",
+     "verified": true
     }
    ],
    "countries": [
@@ -153,7 +158,12 @@
     "SE",
     "US"
    ],
-   "typicalLength": "2 days",
+   "typicalLength": "2 days (India: 3 days; hybrid: online modules, then 1.5 days)",
+   "variants": {
+    "full": "ATLS provider course",
+    "hybrid": "Hybrid provider course (online modules, then the in-person part)",
+    "refresher": "Refresher (half day, current ATLS certificate needed)"
+   },
    "formatEvidence": {
     "sourceUrl": "https://www.rcsi.com/online/find-a-course/cpd/a/d/advanced-trauma-life-support-provider-04-dublin",
     "quote": "You will receive the ATLS Provider course manual and access to the ATLS learning platform where 13 one-hour modules must be completed prior to being allowed attend the two-day face-to-face course.",

@@ -60,6 +60,7 @@ module.exports = ({ lines, has, html, warn }) => {
       id, courseId: o.courseId, variant: o.variant || 'full', provider: o.provider, city: o.city, region: o.region, country: o.country,
       venue: o.venue || null, ...(o.venueNote ? { venueNote: o.venueNote } : {}), start: o.start, end: o.end || o.start, endInferred: !!o.endInferred,
       ...(o.endNote ? { endNote: o.endNote } : {}),
+      ...(o.yearInferred ? { yearInferred: true, yearNote: o.yearNote } : {}),
       priceFrom: o.priceFrom || null, currency: o.priceFrom ? o.currency : null, ...(o.priceFrom && o.priceNote ? { priceNote: o.priceNote } : {}),
       seatsStatus: o.seatsStatus || null, ...(o.availabilityText ? { availabilityText: o.availabilityText } : {}),
       bookingUrl: o.bookingUrl || o.src, ...(o.bookingUrlNote ? { bookingUrlNote: o.bookingUrlNote } : {}), sourceUrl: o.src, datesQuote: o.quote, sourceKind: o.sourceKind,
@@ -187,6 +188,42 @@ module.exports = ({ lines, has, html, warn }) => {
           bookingUrlNote: 'ATLS India: registration form and fee go to the course site; contact the site before paying' });
       }
     }
+    /* courses wave 18: two US hospital ATLS pages. University of Iowa Health Care, Center for Procedural Skills & Simulation (Iowa City):
+       "Upcoming Courses: 2026/2027" with day and month only (the year follows from the heading and the order: December 2026, then
+       2027; yearNote says so); hybrid (online then 1.5 days) and refresher (half day) courses with their fees. UnityPoint Health,
+       Iowa Methodist Medical Center (Des Moines): one event page with dates, address and fee. */
+    {
+      const U = 'https://medicine.uiowa.edu/cpss/content/atls-information-page';
+      if (has(U)) {
+        const L = lines(U), h = L.indexOf('Upcoming Courses: 2026/2027'), addr = L.includes('Iowa City, IA 52242');
+        const fee = { Hybrid: L.includes('- Registration Fee: $1000') ? 1000 : null, Refresher: L.includes('- Registration Fee: $600') ? 600 : null };
+        let y = 2026, last = 0;
+        for (let i = h + 1; h > 0 && addr && i < h + 12 && !/^Additional dates/.test(L[i]); i++) {
+          const m = L[i].match(/^([A-Z][a-z]+) (\d{1,2})(?:st|nd|rd|th)(?: & (\d{1,2})(?:st|nd|rd|th))? - (Hybrid|Refresher) Course \((?:1\.5|\.5) Day\)( FULL)?$/); if (!m || !mon(m[1])) continue;
+          const mo = mon(m[1]); if (mo < last) y++; last = mo;
+          const start = iso(y, mo, m[2]), end = iso(y, mo, m[3] || m[2]);
+          atlsUsed.push('US');
+          sess({ id: slug('atls-acs', 'us-ia', 'iowa-city', start, m[4]), courseId: 'atls-acs', variant: m[4] === 'Hybrid' ? 'hybrid' : 'refresher',
+            provider: 'University of Iowa Health Care, Center for Procedural Skills & Simulation (CPSS)', city: 'Iowa City', region: 'IA', country: 'US', venue: 'University of Iowa Health Care, 200 Hawkins Drive, Iowa City',
+            start, end, yearInferred: true, yearNote: 'the page gives day and month under "Upcoming Courses: 2026/2027"; December is 2026, the months after it 2027',
+            ...(fee[m[4]] ? { priceFrom: fee[m[4]], currency: 'USD', priceNote: `${m[4].toLowerCase()} course registration fee` } : {}), seatsStatus: m[5] ? 'full' : null,
+            sessionNote: m[4] === 'Hybrid' ? 'Hybrid: online modules, then 1.5 days in person (for new providers or expired certification)' : 'Refresher: half day, for providers renewing a current ATLS certification',
+            src: U, quote: ['Upcoming Courses: 2026/2027', L[i], 'Iowa City, IA 52242'].join(' | '), sourceKind: 'hospital simulation centre\'s ATLS page (upcoming courses, fees, address)' });
+        }
+      }
+      for (const P of ['https://www.unitypoint.org/patients-and-visitors/classes-and-events/a2jhs000000mczfqay', 'https://www.unitypoint.org/patients-and-visitors/classes-and-events/a2jhs000000mcrbqay']) {
+        if (!has(P)) continue;
+        const L = lines(P), i = L.indexOf('Event Details'), d = L[i + 1], v = L[i + 2], a = L[i + 3], f = L[i + 5], title = L.find(x => /^ATLS (Provider|Refresher) Course /.test(x));
+        const m = (d || '').match(/^(\w{3}) (\d{1,2}), (20\d\d)(?: - (\w{3}) (\d{1,2}), (20\d\d))?$/);
+        if (!m || !title || !/Des Moines, Iowa/.test(a || '')) { warn('unitypoint atls: event lines not read ' + P); continue; }
+        const start = iso(m[3], mon(m[1]), m[2]), end = m[4] ? iso(m[6], mon(m[4]), m[5]) : start, refresher = /^ATLS Refresher/.test(title);
+        atlsUsed.push('US');
+        sess({ id: slug('atls-acs', 'us-ia', 'des-moines', start, refresher ? 'refresher' : ''), courseId: 'atls-acs', variant: refresher ? 'refresher' : 'full',
+          provider: 'UnityPoint Health, Iowa Methodist Medical Center (Trauma Services)', city: 'Des Moines', region: 'IA', country: 'US',
+          venue: `${v}, ${a.replace(/ Des Moines, Iowa \d+$/, '')}`, start, end, ...(/^\$\d+$/.test(f || '') ? { priceFrom: +f.slice(1), currency: 'USD' } : {}),
+          src: P, quote: [title, 'Event Details', d, v, a].join(' | '), sourceKind: 'hospital event page (dates, venue, address, fee)' });
+      }
+    }
     /* courses wave 15: AUC - Akademie der Unfallchirurgie (ATLS Germany / Austria) course overview, "Providerkurs ATLS®" blocks:
        title | subtitle | places | "09. - 10.01.2027" | city | fee; venue from the "Ort:" lines that follow */
     const AUC = 'https://kurse.auc-online.de/terminuebersicht.html';
@@ -235,8 +272,10 @@ module.exports = ({ lines, has, html, warn }) => {
         { name: 'South Dakota Department of Health (SD Trauma Education)', url: SDU, verified: true },
         ...(atlsUsed.some(c => c === 'DE' || c === 'AT') ? [{ name: 'AUC - Akademie der Unfallchirurgie (ATLS Germany)', url: 'https://kurse.auc-online.de/', calendar: AUC, verified: true }] : []),
         ...(atlsUsed.includes('SE') ? [{ name: 'ATLS Sverige', url: 'https://atls.se/', calendar: 'https://atls.se/grundkurser/', verified: true }] : []),
-        ...(atlsUsed.includes('IN') ? [{ name: 'ATLS India (course sites approved by ATLS India)', url: 'https://www.atls.in/', calendar: 'https://www.atls.in/coursecalenders.aspx?type=prov', verified: true }] : [])],
-      countries: [...new Set(atlsUsed)].sort(), typicalLength: '2 days',
+        ...(atlsUsed.includes('IN') ? [{ name: 'ATLS India (course sites approved by ATLS India)', url: 'https://www.atls.in/', calendar: 'https://www.atls.in/coursecalenders.aspx?type=prov', verified: true }] : []),
+        ...(sessions.some(x => x.courseId === 'atls-acs' && x.region === 'IA') ? [{ name: 'Iowa hospital ATLS sites (University of Iowa Health Care CPSS; UnityPoint Health Iowa Methodist)', url: 'https://medicine.uiowa.edu/cpss/content/atls-information-page', verified: true }] : [])],
+      countries: [...new Set(atlsUsed)].sort(), typicalLength: '2 days (India: 3 days; hybrid: online modules, then 1.5 days)',
+      variants: { full: 'ATLS provider course', hybrid: 'Hybrid provider course (online modules, then the in-person part)', refresher: 'Refresher (half day, current ATLS certificate needed)' },
       formatEvidence: { sourceUrl: 'https://www.rcsi.com/online/find-a-course/cpd/a/d/advanced-trauma-life-support-provider-04-dublin', quote: 'You will receive the ATLS Provider course manual and access to the ATLS learning platform where 13 one-hour modules must be completed prior to being allowed attend the two-day face-to-face course.' },
       relatedCourses: ['atls', 'emst'], notes: 'The ACS ATLS provider course as run by national chapters and course sites outside the UK (UK courses are under "atls", run by RCS England / RCSEd). RCSI says applicants must practise in Ireland and be registered with the Medical Council of Ireland. AUC (ATLS Germany) describes its provider course as "Schockraummanagement für Ärzte aller Fachrichtungen" (for doctors of all specialties).' });
   }
