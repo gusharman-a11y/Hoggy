@@ -24,7 +24,10 @@
      Added in courses wave 17: MediCademy, Abensberg (shop.medicademy.org/products/acls-provider-kurs, pals-provider-kurs): AHA
        ACLS / PALS provider dates with the venue on each date line.
      Added in courses wave 17: FranziskusSIM, St. Franziskus-Hospital Münster (sfh-muenster.de/.../fortbildungsangebote/
-       acls-providerkurs-aha, pals-providerkurs-aha): blended AHA courses (AHA e-learning, then two days in person). */
+       acls-providerkurs-aha, pals-providerkurs-aha): blended AHA courses (AHA e-learning, then two days in person).
+     Added in courses wave 18: the KACPR course schedule (Korea; www.kacpr.org/education/application-list.php, one page per day; parser
+       in courses18-kacpr.js): AHA ACLS and PALS provider courses at training sites tagged with a metropolitan city.
+     Added in courses wave 18: ATLS India (www.atls.in/detailscourse.aspx?id=N; ids in courses18-atlsin.txt): ATLS provider runs in India. */
 const fs = require('node:fs'), path = require('node:path');
 const MON = { jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6, jul: 7, aug: 8, sep: 9, oct: 10, nov: 11, dec: 12 };
 const iso = (y, m, d) => `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
@@ -34,7 +37,7 @@ const okDate = d => typeof d === 'string' && /^\d{4}-\d\d-\d\d$/.test(d) && new 
 const title = s => String(s).toLowerCase().replace(/(^|[\s'-])([a-z])/g, (m, a, b) => a + b.toUpperCase());
 
 /* NAEMT country names -> ISO; US state codes stay as region */
-const NAEMT_CC = { USA: 'US', 'UNITED KINGDOM': 'GB', SPAIN: 'ES', MEXICO: 'MX', BELGIUM: 'BE', ARGENTINA: 'AR', 'SAUDI ARABIA': 'SA', BOLIVIA: 'BO', PERU: 'PE', CHILE: 'CL', DENMARK: 'DK', 'UNITED ARAB EMIRATES': 'AE', 'TRINIDAD AND TOBAGO': 'TT', 'TRINIDAD & TOBAGO': 'TT', GREECE: 'GR', PORTUGAL: 'PT', INDIA: 'IN', JAPAN: 'JP', MOLDOVA: 'MD', AUSTRALIA: 'AU', CANADA: 'CA', 'EL SALVADOR': 'SV', POLAND: 'PL', SWITZERLAND: 'CH', KENYA: 'KE', 'KOREA, SOUTH': 'KR', ITALY: 'IT', FRANCE: 'FR', COLOMBIA: 'CO', ECUADOR: 'EC', GERMANY: 'DE', NETHERLANDS: 'NL', IRELAND: 'IE', ISRAEL: 'IL', 'COSTA RICA': 'CR', 'DOMINICAN REPUBLIC': 'DO', GUATEMALA: 'GT', HONDURAS: 'HN', PANAMA: 'PA', PARAGUAY: 'PY', URUGUAY: 'UY', VENEZUELA: 'VE', BRAZIL: 'BR', NORWAY: 'NO', SWEDEN: 'SE', AUSTRIA: 'AT', 'SOUTH AFRICA': 'ZA', SINGAPORE: 'SG', MALAYSIA: 'MY', PHILIPPINES: 'PH', THAILAND: 'TH', TAIWAN: 'TW', 'HONG KONG': 'HK', CHINA: 'CN', QATAR: 'QA', KUWAIT: 'KW', OMAN: 'OM', BAHRAIN: 'BH', JORDAN: 'JO', LEBANON: 'LB', EGYPT: 'EG', TURKEY: 'TR', ROMANIA: 'RO', SERBIA: 'RS', SLOVENIA: 'SI', SLOVAKIA: 'SK', 'CZECH REPUBLIC': 'CZ', LITHUANIA: 'LT', LATVIA: 'LV', ESTONIA: 'EE', CYPRUS: 'CY', MALTA: 'MT', LUXEMBOURG: 'LU', ICELAND: 'IS', FINLAND: 'FI', NIGERIA: 'NG', GHANA: 'GH', INDONESIA: 'ID', MONGOLIA: 'MN', ARMENIA: 'AM', GEORGIA: 'GE', KAZAKHSTAN: 'KZ', UKRAINE: 'UA', 'NEW ZEALAND': 'NZ' };
+const NAEMT_CC = { USA: 'US', 'UNITED KINGDOM': 'GB', SPAIN: 'ES', MEXICO: 'MX', BELGIUM: 'BE', ARGENTINA: 'AR', 'SAUDI ARABIA': 'SA', BOLIVIA: 'BO', PERU: 'PE', CHILE: 'CL', DENMARK: 'DK', 'UNITED ARAB EMIRATES': 'AE', 'TRINIDAD AND TOBAGO': 'TT', 'TRINIDAD & TOBAGO': 'TT', GREECE: 'GR', PORTUGAL: 'PT', INDIA: 'IN', JAPAN: 'JP', MOLDOVA: 'MD', AUSTRALIA: 'AU', CANADA: 'CA', 'EL SALVADOR': 'SV', POLAND: 'PL', SWITZERLAND: 'CH', KENYA: 'KE', 'KOREA, SOUTH': 'KR', ITALY: 'IT', FRANCE: 'FR', COLOMBIA: 'CO', ECUADOR: 'EC', GERMANY: 'DE', NETHERLANDS: 'NL', IRELAND: 'IE', ISRAEL: 'IL', 'COSTA RICA': 'CR', 'DOMINICAN REPUBLIC': 'DO', GUATEMALA: 'GT', HONDURAS: 'HN', PANAMA: 'PA', PARAGUAY: 'PY', URUGUAY: 'UY', VENEZUELA: 'VE', BRAZIL: 'BR', NORWAY: 'NO', SWEDEN: 'SE', AUSTRIA: 'AT', 'SOUTH AFRICA': 'ZA', SINGAPORE: 'SG', MALAYSIA: 'MY', PHILIPPINES: 'PH', THAILAND: 'TH', TAIWAN: 'TW', 'HONG KONG': 'HK', CHINA: 'CN', QATAR: 'QA', KUWAIT: 'KW', OMAN: 'OM', BAHRAIN: 'BH', JORDAN: 'JO', LEBANON: 'LB', EGYPT: 'EG', TURKEY: 'TR', ROMANIA: 'RO', SERBIA: 'RS', SLOVENIA: 'SI', SLOVAKIA: 'SK', 'CZECH REPUBLIC': 'CZ', LITHUANIA: 'LT', LATVIA: 'LV', ESTONIA: 'EE', CYPRUS: 'CY', MALTA: 'MT', LUXEMBOURG: 'LU', ICELAND: 'IS', FINLAND: 'FI', NIGERIA: 'NG', GHANA: 'GH', INDONESIA: 'ID', MONGOLIA: 'MN', ARMENIA: 'AM', GEORGIA: 'GE', KAZAKHSTAN: 'KZ', UKRAINE: 'UA', 'NEW ZEALAND': 'NZ', TUNISIA: 'TN', IRAQ: 'IQ' };
 
 module.exports = ({ lines, has, html, warn }) => {
   const courses = [], sessions = [];
@@ -57,6 +60,7 @@ module.exports = ({ lines, has, html, warn }) => {
       id, courseId: o.courseId, variant: o.variant || 'full', provider: o.provider, city: o.city, region: o.region, country: o.country,
       venue: o.venue || null, ...(o.venueNote ? { venueNote: o.venueNote } : {}), start: o.start, end: o.end || o.start, endInferred: !!o.endInferred,
       ...(o.endNote ? { endNote: o.endNote } : {}),
+      ...(o.yearInferred ? { yearInferred: true, yearNote: o.yearNote } : {}),
       priceFrom: o.priceFrom || null, currency: o.priceFrom ? o.currency : null, ...(o.priceFrom && o.priceNote ? { priceNote: o.priceNote } : {}),
       seatsStatus: o.seatsStatus || null, ...(o.availabilityText ? { availabilityText: o.availabilityText } : {}),
       bookingUrl: o.bookingUrl || o.src, ...(o.bookingUrlNote ? { bookingUrlNote: o.bookingUrlNote } : {}), sourceUrl: o.src, datesQuote: o.quote, sourceKind: o.sourceKind,
@@ -154,6 +158,72 @@ module.exports = ({ lines, has, html, warn }) => {
           quote: `2027 ATLS Courses | ${L[i]} | Providers: $875.00`, sourceKind: 'South Dakota Department of Health trauma education page (2027 ATLS courses)' });
       }
     }
+    /* courses wave 18: ATLS India provider course calendar (www.atls.in). The calendar page is an ASP.NET form (one month per postback);
+       the months December 2026 to December 2027 were read once to list the course ids (scratch script, robots.txt checked: none),
+       and each run is read from its own page, detailscourse.aspx?id=N: dates ("17-19" / "December, 2026"), title ("Provider Course
+       17 Dec 2026"), site and address. The city must be named in the site name or the address block; names, phones and e-mails on
+       the page are not copied. A run whose two date lines disagree is left out. */
+    {
+      const ids = fs.readFileSync(path.join(__dirname, 'courses18-atlsin.txt'), 'utf8').split('\n').map(x => x.trim()).filter(x => /^\d+$/.test(x));
+      const CITIES = ['Pune', 'Secunderabad', 'Hyderabad', 'Panjim', 'Ranipet', 'Kochi', 'Patna', 'Ahmedabad', 'Mumbai', 'Bangalore', 'Bengaluru', 'Kolkata', 'Pondicherry', 'Puducherry', 'Guwahati',
+        'Lucknow', 'Manipal', 'New Delhi', 'Chennai', 'Nagpur', 'Bhopal', 'Jodhpur', 'Rishikesh', 'Bareilly', 'Vellore', 'Mangalore', 'Chandigarh', 'Visakhapatnam', 'Bhubaneswar', 'Jaipur', 'Coimbatore'];
+      const MO = { January: 1, February: 2, March: 3, April: 4, May: 5, June: 6, July: 7, August: 8, September: 9, October: 10, November: 11, December: 12 };
+      const MS = { Jan: 1, Feb: 2, Mar: 3, March: 3, Apr: 4, April: 4, May: 5, June: 6, Jun: 6, July: 7, Jul: 7, Aug: 8, August: 8, Sep: 9, Sept: 9, Oct: 10, Nov: 11, Dec: 12 };
+      for (const id of ids) {
+        const u = `https://www.atls.in/detailscourse.aspx?id=${id}`; if (!has(u)) continue;
+        const L = lines(u), i = L.indexOf('Course Detail'); if (i < 0) continue;
+        const dd = (L[i + 1] || '').match(/^(\d{1,2})-(\d{1,2})$/), my = (L[i + 2] || '').match(/^(\w+), (20\d\d)$/), tt = (L[i + 3] || '').match(/^Provider Course (\d{1,2}) (\w+) (20\d\d)$/), site = L[i + 4];
+        if (!dd || !my || !tt || !MO[my[1]] || !MS[tt[2]]) { warn(`atls india ${id}: date lines not read`); continue; }
+        const m1 = MO[my[1]], y = +my[2], d1 = +dd[1], d2 = +dd[2];
+        if (+tt[1] !== d1 || MS[tt[2]] !== m1 || +tt[3] !== y) { warn(`atls india ${id}: dates disagree (${L[i + 1]} ${L[i + 2]} / ${L[i + 3]}), left out`); continue; }
+        const start = iso(y, m1, d1), end = d2 >= d1 ? iso(y, m1, d2) : iso(m1 === 12 ? y + 1 : y, m1 === 12 ? 1 : m1 + 1, d2);
+        const a = L.indexOf('ADDRESS INFORMATION'), b = L.findIndex((x, j) => j > a && /^(E-?mail|Email|COURSE FEE|Fees|Tel|Mob)/i.test(x));
+        const block = [site].concat(a > 0 ? L.slice(a + 1, b > a ? b : a + 8) : []).join(' | ');
+        const city = CITIES.find(c => new RegExp('\\b' + c + '\\b', 'i').test(block)); if (!city) { warn(`atls india ${id}: no city in the site name or address (${site})`); continue; }
+        const fee = L.find(x => /^(?:COURSE FEE DETAILS:)?Rs\.? ?[\d,]+\/-$/.test(x));
+        atlsUsed.push('IN');
+        sess({ id: slug('atls-acs', 'in', city, start, id), courseId: 'atls-acs', provider: `${site.replace(/\.$/, '')} (ATLS India site)`, city, region: 'IN', country: 'IN', venue: site.replace(/\.$/, ''),
+          start, end, ...(fee ? { priceFrom: +fee.replace(/[^\d]/g, ''), currency: 'INR', priceNote: 'course fee on the ATLS India course page (participants from India and SAARC countries)' } : {}),
+          src: u, quote: [L[i + 1], L[i + 2], L[i + 3], site].join(' | '), sourceKind: 'ATLS India course page (dates, site, address)', sourceRef: 'atls-in:' + id,
+          bookingUrlNote: 'ATLS India: registration form and fee go to the course site; contact the site before paying' });
+      }
+    }
+    /* courses wave 18: two US hospital ATLS pages. University of Iowa Health Care, Center for Procedural Skills & Simulation (Iowa City):
+       "Upcoming Courses: 2026/2027" with day and month only (the year follows from the heading and the order: December 2026, then
+       2027; yearNote says so); hybrid (online then 1.5 days) and refresher (half day) courses with their fees. UnityPoint Health,
+       Iowa Methodist Medical Center (Des Moines): one event page with dates, address and fee. */
+    {
+      const U = 'https://medicine.uiowa.edu/cpss/content/atls-information-page';
+      if (has(U)) {
+        const L = lines(U), h = L.indexOf('Upcoming Courses: 2026/2027'), addr = L.includes('Iowa City, IA 52242');
+        const fee = { Hybrid: L.includes('- Registration Fee: $1000') ? 1000 : null, Refresher: L.includes('- Registration Fee: $600') ? 600 : null };
+        let y = 2026, last = 0;
+        for (let i = h + 1; h > 0 && addr && i < h + 12 && !/^Additional dates/.test(L[i]); i++) {
+          const m = L[i].match(/^([A-Z][a-z]+) (\d{1,2})(?:st|nd|rd|th)(?: & (\d{1,2})(?:st|nd|rd|th))? - (Hybrid|Refresher) Course \((?:1\.5|\.5) Day\)( FULL)?$/); if (!m || !mon(m[1])) continue;
+          const mo = mon(m[1]); if (mo < last) y++; last = mo;
+          const start = iso(y, mo, m[2]), end = iso(y, mo, m[3] || m[2]);
+          atlsUsed.push('US');
+          sess({ id: slug('atls-acs', 'us-ia', 'iowa-city', start, m[4]), courseId: 'atls-acs', variant: m[4] === 'Hybrid' ? 'hybrid' : 'refresher',
+            provider: 'University of Iowa Health Care, Center for Procedural Skills & Simulation (CPSS)', city: 'Iowa City', region: 'IA', country: 'US', venue: 'University of Iowa Health Care, 200 Hawkins Drive, Iowa City',
+            start, end, yearInferred: true, yearNote: 'the page gives day and month under "Upcoming Courses: 2026/2027"; December is 2026, the months after it 2027',
+            ...(fee[m[4]] ? { priceFrom: fee[m[4]], currency: 'USD', priceNote: `${m[4].toLowerCase()} course registration fee` } : {}), seatsStatus: m[5] ? 'full' : null,
+            sessionNote: m[4] === 'Hybrid' ? 'Hybrid: online modules, then 1.5 days in person (for new providers or expired certification)' : 'Refresher: half day, for providers renewing a current ATLS certification',
+            src: U, quote: ['Upcoming Courses: 2026/2027', L[i], 'Iowa City, IA 52242'].join(' | '), sourceKind: 'hospital simulation centre\'s ATLS page (upcoming courses, fees, address)' });
+        }
+      }
+      for (const P of ['https://www.unitypoint.org/patients-and-visitors/classes-and-events/a2jhs000000mczfqay', 'https://www.unitypoint.org/patients-and-visitors/classes-and-events/a2jhs000000mcrbqay']) {
+        if (!has(P)) continue;
+        const L = lines(P), i = L.indexOf('Event Details'), d = L[i + 1], v = L[i + 2], a = L[i + 3], f = L[i + 5], title = L.find(x => /^ATLS (Provider|Refresher) Course /.test(x));
+        const m = (d || '').match(/^(\w{3}) (\d{1,2}), (20\d\d)(?: - (\w{3}) (\d{1,2}), (20\d\d))?$/);
+        if (!m || !title || !/Des Moines, Iowa/.test(a || '')) { warn('unitypoint atls: event lines not read ' + P); continue; }
+        const start = iso(m[3], mon(m[1]), m[2]), end = m[4] ? iso(m[6], mon(m[4]), m[5]) : start, refresher = /^ATLS Refresher/.test(title);
+        atlsUsed.push('US');
+        sess({ id: slug('atls-acs', 'us-ia', 'des-moines', start, refresher ? 'refresher' : ''), courseId: 'atls-acs', variant: refresher ? 'refresher' : 'full',
+          provider: 'UnityPoint Health, Iowa Methodist Medical Center (Trauma Services)', city: 'Des Moines', region: 'IA', country: 'US',
+          venue: `${v}, ${a.replace(/ Des Moines, Iowa \d+$/, '')}`, start, end, ...(/^\$\d+$/.test(f || '') ? { priceFrom: +f.slice(1), currency: 'USD' } : {}),
+          src: P, quote: [title, 'Event Details', d, v, a].join(' | '), sourceKind: 'hospital event page (dates, venue, address, fee)' });
+      }
+    }
     /* courses wave 15: AUC - Akademie der Unfallchirurgie (ATLS Germany / Austria) course overview, "Providerkurs ATLS®" blocks:
        title | subtitle | places | "09. - 10.01.2027" | city | fee; venue from the "Ort:" lines that follow */
     const AUC = 'https://kurse.auc-online.de/terminuebersicht.html';
@@ -201,8 +271,11 @@ module.exports = ({ lines, has, html, warn }) => {
       providers: [{ name: 'RCSI (ATLS Ireland)', url: 'https://www.rcsi.com/online/find-a-course/cpd/a/d/advanced-trauma-life-support-provider-04-dublin', verified: true },
         { name: 'South Dakota Department of Health (SD Trauma Education)', url: SDU, verified: true },
         ...(atlsUsed.some(c => c === 'DE' || c === 'AT') ? [{ name: 'AUC - Akademie der Unfallchirurgie (ATLS Germany)', url: 'https://kurse.auc-online.de/', calendar: AUC, verified: true }] : []),
-        ...(atlsUsed.includes('SE') ? [{ name: 'ATLS Sverige', url: 'https://atls.se/', calendar: 'https://atls.se/grundkurser/', verified: true }] : [])],
-      countries: [...new Set(atlsUsed)].sort(), typicalLength: '2 days',
+        ...(atlsUsed.includes('SE') ? [{ name: 'ATLS Sverige', url: 'https://atls.se/', calendar: 'https://atls.se/grundkurser/', verified: true }] : []),
+        ...(atlsUsed.includes('IN') ? [{ name: 'ATLS India (course sites approved by ATLS India)', url: 'https://www.atls.in/', calendar: 'https://www.atls.in/coursecalenders.aspx?type=prov', verified: true }] : []),
+        ...(sessions.some(x => x.courseId === 'atls-acs' && x.region === 'IA') ? [{ name: 'Iowa hospital ATLS sites (University of Iowa Health Care CPSS; UnityPoint Health Iowa Methodist)', url: 'https://medicine.uiowa.edu/cpss/content/atls-information-page', verified: true }] : [])],
+      countries: [...new Set(atlsUsed)].sort(), typicalLength: '2 days (India: 3 days; hybrid: online modules, then 1.5 days)',
+      variants: { full: 'ATLS provider course', hybrid: 'Hybrid provider course (online modules, then the in-person part)', refresher: 'Refresher (half day, current ATLS certificate needed)' },
       formatEvidence: { sourceUrl: 'https://www.rcsi.com/online/find-a-course/cpd/a/d/advanced-trauma-life-support-provider-04-dublin', quote: 'You will receive the ATLS Provider course manual and access to the ATLS learning platform where 13 one-hour modules must be completed prior to being allowed attend the two-day face-to-face course.' },
       relatedCourses: ['atls', 'emst'], notes: 'The ACS ATLS provider course as run by national chapters and course sites outside the UK (UK courses are under "atls", run by RCS England / RCSEd). RCSI says applicants must practise in Ireland and be registered with the Medical Council of Ireland. AUC (ATLS Germany) describes its provider course as "Schockraummanagement für Ärzte aller Fachrichtungen" (for doctors of all specialties).' });
   }
@@ -300,17 +373,23 @@ module.exports = ({ lines, has, html, warn }) => {
     }
   }
 
-  if (sessions.some(s => s.courseId === 'aha-acls')) course({ id: 'aha-acls', name: 'Advanced Cardiovascular Life Support (ACLS), American Heart Association', certifyingBody: 'American Heart Association',
-    providers: [{ name: 'AHA training centres (Hospital Authority Hong Kong AETC; University of Toledo; ReAlive Würzburg; MediCademy Abensberg; FranziskusSIM Münster)', url: 'https://hkec.ha.org.hk/rtskh/AETC/course/aha', verified: true }],
-    countries: [...new Set(sessions.filter(s => s.courseId === 'aha-acls').map(s => s.country))].sort(), typicalLength: '1–2 days (renewal: 1 day or less)',
-    variants: { full: 'ACLS Provider', renewal: 'ACLS Renewal (current ACLS card needed)' }, relatedCourses: ['als2', 'rcuk-als', 'erc-als', 'nz-acls'],
-    notes: 'AHA instructor-led ACLS classes listed with dates by the training centre. HeartCode skills-check-only slots are not included.' });
-
-  if (sessions.some(s => s.courseId === 'aha-pals')) course({ id: 'aha-pals', name: 'Pediatric Advanced Life Support (PALS), American Heart Association (training-centre classes)', certifyingBody: 'American Heart Association',
-    providers: [{ name: 'AHA training centres (Hospital Authority Hong Kong AETC; University of Toledo; ReAlive Würzburg; MediCademy Abensberg; FranziskusSIM Münster)', url: 'https://hkec.ha.org.hk/rtskh/AETC/course/aha', verified: true }],
-    countries: [...new Set(sessions.filter(s => s.courseId === 'aha-pals').map(s => s.country))].sort(), typicalLength: '1–2 days (renewal: 1 day or less)',
-    variants: { full: 'PALS Provider', renewal: 'PALS Renewal (current PALS card needed)' }, relatedCourses: ['pals', 'apls', 'rcuk-epals', 'erc-epals'],
-    notes: 'AHA instructor-led PALS classes listed with dates by the training centre (HK, US, DE). The core "pals" entry (AU/NZ, AHA site blocked) is kept separate and unverified.' });
+  /* ================= KACPR (Korea): AHA ACLS / PALS provider courses on KACPR's schedule (courses wave 18) ================= */
+  {
+    const kacpr = require('./courses18-kacpr');
+    const T = { AP: 'aha-acls', PP: 'aha-pals' };
+    for (const r of kacpr.rows({ html, lines, has, warn: () => {}, from: '2026-12-01', to: '2027-02-28' })) {
+      const id = T[r.code]; if (!id || !/Provider$/.test(r.name)) continue;
+      const d = r.detail; if (!d || !kacpr.open(d.audience)) continue; /* closed groups (one hospital's staff, one college's students) and runs not naming doctors */
+      const pm0 = d.period.match(/^(\d{4})\.(\d\d)\.(\d\d)(?: ~ (\d{4})\.(\d\d)\.(\d\d))?$/), pm = pm0 && (pm0[4] ? pm0 : [...pm0.slice(0, 4), pm0[1], pm0[2], pm0[3]]); if (!pm) continue;
+      sess({ id: slug(id, 'kr', r.city, pm[1] + '-' + pm[2] + '-' + pm[3], r.ref), courseId: id, variant: 'full', provider: `${r.site} (KACPR training site)`, city: r.city, region: 'KR', country: 'KR', venue: d.venue || r.site,
+        start: `${pm[1]}-${pm[2]}-${pm[3]}`, end: `${pm[4]}-${pm[5]}-${pm[6]}`,
+        ...(d.fee ? { priceFrom: d.fee, currency: 'KRW', priceNote: 'course fee; KACPR associate membership and the AHA e-book are paid on top' } : {}),
+        seatsStatus: r.status === 'open' && r.applied != null && r.applied >= r.places ? 'full' : r.status, ...(r.places != null ? { availabilityText: `${r.applied} applied / ${r.places} places (KACPR schedule)` } : {}),
+        bookingUrlNote: 'KACPR course page (registration needs a KACPR account)',
+        src: d.url, quote: d.quote, sourceKind: 'KACPR (AHA training center) course page: site, dates, audience', sourceRef: 'kacpr:' + r.ref,
+        sessionNote: `Taught in Korean at a KACPR training site; KACPR is an AHA-authorised training center that oversees these training sites. ${kacpr.CITY[r.cityKo] ? `City from the site's tag [${r.cityKo}]` : 'City from the venue address'}` });
+    }
+  }
 
   /* ================= Society for Acute Medicine: FAMUS courses (listing + course pages) ================= */
   {

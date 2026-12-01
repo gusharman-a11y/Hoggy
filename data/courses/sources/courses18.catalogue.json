@@ -1,0 +1,1151 @@
+{
+ "generated": "2026-12-01",
+ "note": "Courses wave 18 (1 Dec 2026): course sessions read from providers' own pages (tools/courses/x10/courses18-build.js).",
+ "courses": [
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "dgk-sportkardiologie-grund-und-aufbaukurs",
+   "name": "Sports cardiology (basic and advanced course) (DGK-Akademie)",
+   "certifyingBody": "Deutsche Gesellschaft für Kardiologie (DGK), DGK-Akademie",
+   "providers": [
+    {
+     "name": "DGK-Akademie (German Cardiac Society)",
+     "url": "https://herzmedizin.de/akademiekurse",
+     "calendar": "https://herzmedizin.de/asset/37304/Kalendarium-2027_v19.pdf",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "DE"
+   ],
+   "typicalLength": "2 days",
+   "formatEvidence": {
+    "sourceUrl": "https://herzmedizin.de/asset/37304/Kalendarium-2027_v19.pdf",
+    "quote": "CME-zertifizierte Akademie-Kurse | Fortbildung für den kardiologischen Nachwuchs",
+    "lastVerified": "2026-12-01"
+   },
+   "relatedCourses": [],
+   "notes": "A CME-certified course of the German Cardiac Society's academy (DGK-Akademie), taught in German, for cardiologists and cardiologists in training; DGK aligns its courses with its additional qualifications (Zusatzqualifikationen). Dates and cities from the DGK-Akademie 2027 programme; online runs and runs taught in blocks are not listed. Original title: Sportkardiologie (Grund- und Aufbaukurs).",
+   "lastVerified": "2026-12-01"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "dgk-einsatz-der-spiroergometrie-im-sport",
+   "name": "Cardiopulmonary exercise testing in sport (DGK-Akademie)",
+   "certifyingBody": "Deutsche Gesellschaft für Kardiologie (DGK), DGK-Akademie",
+   "providers": [
+    {
+     "name": "DGK-Akademie (German Cardiac Society)",
+     "url": "https://herzmedizin.de/akademiekurse",
+     "calendar": "https://herzmedizin.de/asset/37304/Kalendarium-2027_v19.pdf",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "DE"
+   ],
+   "typicalLength": "2 days",
+   "formatEvidence": {
+    "sourceUrl": "https://herzmedizin.de/asset/37304/Kalendarium-2027_v19.pdf",
+    "quote": "CME-zertifizierte Akademie-Kurse | Fortbildung für den kardiologischen Nachwuchs",
+    "lastVerified": "2026-12-01"
+   },
+   "relatedCourses": [],
+   "notes": "A CME-certified course of the German Cardiac Society's academy (DGK-Akademie), taught in German, for cardiologists and cardiologists in training; DGK aligns its courses with its additional qualifications (Zusatzqualifikationen). Dates and cities from the DGK-Akademie 2027 programme; online runs and runs taught in blocks are not listed. Original title: Einsatz der Spiroergometrie im Sport.",
+   "lastVerified": "2026-12-01"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "dgk-arterielle-hypertonie-sachkundekurs",
+   "name": "Arterial hypertension (DGK expertise course) (DGK-Akademie)",
+   "certifyingBody": "Deutsche Gesellschaft für Kardiologie (DGK), DGK-Akademie",
+   "providers": [
+    {
+     "name": "DGK-Akademie (German Cardiac Society)",
+     "url": "https://herzmedizin.de/akademiekurse",
+     "calendar": "https://herzmedizin.de/asset/37304/Kalendarium-2027_v19.pdf",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "DE"
+   ],
+   "typicalLength": "2 days",
+   "formatEvidence": {
+    "sourceUrl": "https://herzmedizin.de/asset/37304/Kalendarium-2027_v19.pdf",
+    "quote": "CME-zertifizierte Akademie-Kurse | Fortbildung für den kardiologischen Nachwuchs",
+    "lastVerified": "2026-12-01"
+   },
+   "relatedCourses": [],
+   "notes": "A CME-certified course of the German Cardiac Society's academy (DGK-Akademie), taught in German, for cardiologists and cardiologists in training; DGK aligns its courses with its additional qualifications (Zusatzqualifikationen). Dates and cities from the DGK-Akademie 2027 programme; online runs and runs taught in blocks are not listed. Original title: Arterielle Hypertonie Sachkundekurs.",
+   "lastVerified": "2026-12-01"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "dgk-agik-interventionelle-echokardiographie-sachkundekurs",
+   "name": "Interventional echocardiography (AGIK expertise course) (DGK-Akademie)",
+   "certifyingBody": "Deutsche Gesellschaft für Kardiologie (DGK), DGK-Akademie",
+   "providers": [
+    {
+     "name": "DGK-Akademie (German Cardiac Society)",
+     "url": "https://herzmedizin.de/akademiekurse",
+     "calendar": "https://herzmedizin.de/asset/37304/Kalendarium-2027_v19.pdf",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "DE"
+   ],
+   "typicalLength": "2 days",
+   "formatEvidence": {
+    "sourceUrl": "https://herzmedizin.de/asset/37304/Kalendarium-2027_v19.pdf",
+    "quote": "CME-zertifizierte Akademie-Kurse | Fortbildung für den kardiologischen Nachwuchs",
+    "lastVerified": "2026-12-01"
+   },
+   "relatedCourses": [],
+   "notes": "A CME-certified course of the German Cardiac Society's academy (DGK-Akademie), taught in German, for cardiologists and cardiologists in training; DGK aligns its courses with its additional qualifications (Zusatzqualifikationen). Dates and cities from the DGK-Akademie 2027 programme; online runs and runs taught in blocks are not listed. Original title: AGIK Interventionelle Echokardiographie Sachkundekurs.",
+   "lastVerified": "2026-12-01"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "dgk-agik-interventions-akademie",
+   "name": "AGIK Interventions-Akademie (parallel PCI courses: ACS and cardiogenic shock, bifurcations, CTO, complex lesions, first PCIs, first steps in the cath lab) (DGK-Akademie)",
+   "certifyingBody": "Deutsche Gesellschaft für Kardiologie (DGK), DGK-Akademie",
+   "providers": [
+    {
+     "name": "DGK-Akademie (German Cardiac Society)",
+     "url": "https://herzmedizin.de/akademiekurse",
+     "calendar": "https://herzmedizin.de/asset/37304/Kalendarium-2027_v19.pdf",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "DE"
+   ],
+   "typicalLength": "2 days",
+   "formatEvidence": {
+    "sourceUrl": "https://herzmedizin.de/asset/37304/Kalendarium-2027_v19.pdf",
+    "quote": "CME-zertifizierte Akademie-Kurse | Fortbildung für den kardiologischen Nachwuchs",
+    "lastVerified": "2026-12-01"
+   },
+   "relatedCourses": [],
+   "notes": "A CME-certified course of the German Cardiac Society's academy (DGK-Akademie), taught in German, for cardiologists and cardiologists in training; DGK aligns its courses with its additional qualifications (Zusatzqualifikationen). Dates and cities from the DGK-Akademie 2027 programme; online runs and runs taught in blocks are not listed. Original title: AGIK Interventions-Akademie.",
+   "lastVerified": "2026-12-01"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "dgk-agik-simulationstraining-basiskurs-koronarangiographie",
+   "name": "Simulation training: basic coronary angiography (AGIK) (DGK-Akademie)",
+   "certifyingBody": "Deutsche Gesellschaft für Kardiologie (DGK), DGK-Akademie",
+   "providers": [
+    {
+     "name": "DGK-Akademie (German Cardiac Society)",
+     "url": "https://herzmedizin.de/akademiekurse",
+     "calendar": "https://herzmedizin.de/asset/37304/Kalendarium-2027_v19.pdf",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "DE"
+   ],
+   "typicalLength": "2 days",
+   "formatEvidence": {
+    "sourceUrl": "https://herzmedizin.de/asset/37304/Kalendarium-2027_v19.pdf",
+    "quote": "CME-zertifizierte Akademie-Kurse | Fortbildung für den kardiologischen Nachwuchs",
+    "lastVerified": "2026-12-01"
+   },
+   "relatedCourses": [],
+   "notes": "A CME-certified course of the German Cardiac Society's academy (DGK-Akademie), taught in German, for cardiologists and cardiologists in training; DGK aligns its courses with its additional qualifications (Zusatzqualifikationen). Dates and cities from the DGK-Akademie 2027 programme; online runs and runs taught in blocks are not listed. Original title: AGIK Simulationstraining Basiskurs Koronarangiographie.",
+   "lastVerified": "2026-12-01"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "dgk-agik-simulationstraining-basiskurs-pci",
+   "name": "Simulation training: basic PCI (AGIK) (DGK-Akademie)",
+   "certifyingBody": "Deutsche Gesellschaft für Kardiologie (DGK), DGK-Akademie",
+   "providers": [
+    {
+     "name": "DGK-Akademie (German Cardiac Society)",
+     "url": "https://herzmedizin.de/akademiekurse",
+     "calendar": "https://herzmedizin.de/asset/37304/Kalendarium-2027_v19.pdf",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "DE"
+   ],
+   "typicalLength": "2 days",
+   "formatEvidence": {
+    "sourceUrl": "https://herzmedizin.de/asset/37304/Kalendarium-2027_v19.pdf",
+    "quote": "CME-zertifizierte Akademie-Kurse | Fortbildung für den kardiologischen Nachwuchs",
+    "lastVerified": "2026-12-01"
+   },
+   "relatedCourses": [],
+   "notes": "A CME-certified course of the German Cardiac Society's academy (DGK-Akademie), taught in German, for cardiologists and cardiologists in training; DGK aligns its courses with its additional qualifications (Zusatzqualifikationen). Dates and cities from the DGK-Akademie 2027 programme; online runs and runs taught in blocks are not listed. Original title: AGIK Simulationstraining – Basiskurs PCI.",
+   "lastVerified": "2026-12-01"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "dgk-agik-summit-koronare-physiologie-und-bildgebung-grundkurs",
+   "name": "Coronary physiology and imaging, basic course (AGIK Summit) (DGK-Akademie)",
+   "certifyingBody": "Deutsche Gesellschaft für Kardiologie (DGK), DGK-Akademie",
+   "providers": [
+    {
+     "name": "DGK-Akademie (German Cardiac Society)",
+     "url": "https://herzmedizin.de/akademiekurse",
+     "calendar": "https://herzmedizin.de/asset/37304/Kalendarium-2027_v19.pdf",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "DE"
+   ],
+   "typicalLength": "1 day",
+   "formatEvidence": {
+    "sourceUrl": "https://herzmedizin.de/asset/37304/Kalendarium-2027_v19.pdf",
+    "quote": "CME-zertifizierte Akademie-Kurse | Fortbildung für den kardiologischen Nachwuchs",
+    "lastVerified": "2026-12-01"
+   },
+   "relatedCourses": [],
+   "notes": "A CME-certified course of the German Cardiac Society's academy (DGK-Akademie), taught in German, for cardiologists and cardiologists in training; DGK aligns its courses with its additional qualifications (Zusatzqualifikationen). Dates and cities from the DGK-Akademie 2027 programme; online runs and runs taught in blocks are not listed. Original title: AGIK Summit: Koronare Physiologie und Bildgebung – Grundkurs.",
+   "lastVerified": "2026-12-01"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "dgk-agik-summit-physiologie-und-bildgebung-aufbaukurs",
+   "name": "Coronary physiology and imaging, advanced course (AGIK Summit) (DGK-Akademie)",
+   "certifyingBody": "Deutsche Gesellschaft für Kardiologie (DGK), DGK-Akademie",
+   "providers": [
+    {
+     "name": "DGK-Akademie (German Cardiac Society)",
+     "url": "https://herzmedizin.de/akademiekurse",
+     "calendar": "https://herzmedizin.de/asset/37304/Kalendarium-2027_v19.pdf",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "DE"
+   ],
+   "typicalLength": "1 day",
+   "formatEvidence": {
+    "sourceUrl": "https://herzmedizin.de/asset/37304/Kalendarium-2027_v19.pdf",
+    "quote": "CME-zertifizierte Akademie-Kurse | Fortbildung für den kardiologischen Nachwuchs",
+    "lastVerified": "2026-12-01"
+   },
+   "relatedCourses": [],
+   "notes": "A CME-certified course of the German Cardiac Society's academy (DGK-Akademie), taught in German, for cardiologists and cardiologists in training; DGK aligns its courses with its additional qualifications (Zusatzqualifikationen). Dates and cities from the DGK-Akademie 2027 programme; online runs and runs taught in blocks are not listed. Original title: AGIK Summit: Physiologie und Bildgebung – Aufbaukurs.",
+   "lastVerified": "2026-12-01"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "dgk-agik-av-klappen-akademie",
+   "name": "AV valve academy (AGIK; mitral and tricuspid interventions) (DGK-Akademie)",
+   "certifyingBody": "Deutsche Gesellschaft für Kardiologie (DGK), DGK-Akademie",
+   "providers": [
+    {
+     "name": "DGK-Akademie (German Cardiac Society)",
+     "url": "https://herzmedizin.de/akademiekurse",
+     "calendar": "https://herzmedizin.de/asset/37304/Kalendarium-2027_v19.pdf",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "DE"
+   ],
+   "typicalLength": "2 days",
+   "formatEvidence": {
+    "sourceUrl": "https://herzmedizin.de/asset/37304/Kalendarium-2027_v19.pdf",
+    "quote": "CME-zertifizierte Akademie-Kurse | Fortbildung für den kardiologischen Nachwuchs",
+    "lastVerified": "2026-12-01"
+   },
+   "relatedCourses": [],
+   "notes": "A CME-certified course of the German Cardiac Society's academy (DGK-Akademie), taught in German, for cardiologists and cardiologists in training; DGK aligns its courses with its additional qualifications (Zusatzqualifikationen). Dates and cities from the DGK-Akademie 2027 programme; online runs and runs taught in blocks are not listed. Original title: AGIK AV-Klappen Akademie.",
+   "lastVerified": "2026-12-01"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "dgk-agik-tavi-akademie",
+   "name": "TAVI academy (AGIK) (DGK-Akademie)",
+   "certifyingBody": "Deutsche Gesellschaft für Kardiologie (DGK), DGK-Akademie",
+   "providers": [
+    {
+     "name": "DGK-Akademie (German Cardiac Society)",
+     "url": "https://herzmedizin.de/akademiekurse",
+     "calendar": "https://herzmedizin.de/asset/37304/Kalendarium-2027_v19.pdf",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "DE"
+   ],
+   "typicalLength": "2 days",
+   "formatEvidence": {
+    "sourceUrl": "https://herzmedizin.de/asset/37304/Kalendarium-2027_v19.pdf",
+    "quote": "CME-zertifizierte Akademie-Kurse | Fortbildung für den kardiologischen Nachwuchs",
+    "lastVerified": "2026-12-01"
+   },
+   "relatedCourses": [],
+   "notes": "A CME-certified course of the German Cardiac Society's academy (DGK-Akademie), taught in German, for cardiologists and cardiologists in training; DGK aligns its courses with its additional qualifications (Zusatzqualifikationen). Dates and cities from the DGK-Akademie 2027 programme; online runs and runs taught in blocks are not listed. Original title: AGIK TAVI Akademie.",
+   "lastVerified": "2026-12-01"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "dgk-echokardiographie-grundkurs-nach-kbv-richtlinie",
+   "name": "Echocardiography basic course (KBV guideline) (DGK-Akademie)",
+   "certifyingBody": "Deutsche Gesellschaft für Kardiologie (DGK), DGK-Akademie",
+   "providers": [
+    {
+     "name": "DGK-Akademie (German Cardiac Society)",
+     "url": "https://herzmedizin.de/akademiekurse",
+     "calendar": "https://herzmedizin.de/asset/37304/Kalendarium-2027_v19.pdf",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "DE"
+   ],
+   "typicalLength": "4 days",
+   "formatEvidence": {
+    "sourceUrl": "https://herzmedizin.de/asset/37304/Kalendarium-2027_v19.pdf",
+    "quote": "CME-zertifizierte Akademie-Kurse | Fortbildung für den kardiologischen Nachwuchs",
+    "lastVerified": "2026-12-01"
+   },
+   "relatedCourses": [],
+   "notes": "A CME-certified course of the German Cardiac Society's academy (DGK-Akademie), taught in German, for cardiologists and cardiologists in training; DGK aligns its courses with its additional qualifications (Zusatzqualifikationen). Dates and cities from the DGK-Akademie 2027 programme; online runs and runs taught in blocks are not listed. Original title: Echokardiographie Grundkurs nach KBV-Richtlinie.",
+   "lastVerified": "2026-12-01"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "dgk-stress-echokardiographiekurs-nach-richtlinien-der-kbv-und-degum",
+   "name": "Stress echocardiography course (KBV and DEGUM guidelines) (DGK-Akademie)",
+   "certifyingBody": "Deutsche Gesellschaft für Kardiologie (DGK), DGK-Akademie",
+   "providers": [
+    {
+     "name": "DGK-Akademie (German Cardiac Society)",
+     "url": "https://herzmedizin.de/akademiekurse",
+     "calendar": "https://herzmedizin.de/asset/37304/Kalendarium-2027_v19.pdf",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "DE"
+   ],
+   "typicalLength": "2 days",
+   "formatEvidence": {
+    "sourceUrl": "https://herzmedizin.de/asset/37304/Kalendarium-2027_v19.pdf",
+    "quote": "CME-zertifizierte Akademie-Kurse | Fortbildung für den kardiologischen Nachwuchs",
+    "lastVerified": "2026-12-01"
+   },
+   "relatedCourses": [],
+   "notes": "A CME-certified course of the German Cardiac Society's academy (DGK-Akademie), taught in German, for cardiologists and cardiologists in training; DGK aligns its courses with its additional qualifications (Zusatzqualifikationen). Dates and cities from the DGK-Akademie 2027 programme; online runs and runs taught in blocks are not listed. Original title: Stress-Echokardiographiekurs nach Richtlinien der KBV und DEGUM **.",
+   "lastVerified": "2026-12-01"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "dgk-transoesophageale-echokardiographie-tee",
+   "name": "Transoesophageal echocardiography (TEE) (DGK-Akademie)",
+   "certifyingBody": "Deutsche Gesellschaft für Kardiologie (DGK), DGK-Akademie",
+   "providers": [
+    {
+     "name": "DGK-Akademie (German Cardiac Society)",
+     "url": "https://herzmedizin.de/akademiekurse",
+     "calendar": "https://herzmedizin.de/asset/37304/Kalendarium-2027_v19.pdf",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "DE"
+   ],
+   "typicalLength": "2 days",
+   "formatEvidence": {
+    "sourceUrl": "https://herzmedizin.de/asset/37304/Kalendarium-2027_v19.pdf",
+    "quote": "CME-zertifizierte Akademie-Kurse | Fortbildung für den kardiologischen Nachwuchs",
+    "lastVerified": "2026-12-01"
+   },
+   "relatedCourses": [],
+   "notes": "A CME-certified course of the German Cardiac Society's academy (DGK-Akademie), taught in German, for cardiologists and cardiologists in training; DGK aligns its courses with its additional qualifications (Zusatzqualifikationen). Dates and cities from the DGK-Akademie 2027 programme; online runs and runs taught in blocks are not listed. Original title: Transösophageale Echokardiographie – TEE.",
+   "lastVerified": "2026-12-01"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "dgk-kardio-ct-grundkurs",
+   "name": "Cardiac CT basic course (DGK-Akademie)",
+   "certifyingBody": "Deutsche Gesellschaft für Kardiologie (DGK), DGK-Akademie",
+   "providers": [
+    {
+     "name": "DGK-Akademie (German Cardiac Society)",
+     "url": "https://herzmedizin.de/akademiekurse",
+     "calendar": "https://herzmedizin.de/asset/37304/Kalendarium-2027_v19.pdf",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "DE"
+   ],
+   "typicalLength": "1 day",
+   "formatEvidence": {
+    "sourceUrl": "https://herzmedizin.de/asset/37304/Kalendarium-2027_v19.pdf",
+    "quote": "CME-zertifizierte Akademie-Kurse | Fortbildung für den kardiologischen Nachwuchs",
+    "lastVerified": "2026-12-01"
+   },
+   "relatedCourses": [],
+   "notes": "A CME-certified course of the German Cardiac Society's academy (DGK-Akademie), taught in German, for cardiologists and cardiologists in training; DGK aligns its courses with its additional qualifications (Zusatzqualifikationen). Dates and cities from the DGK-Akademie 2027 programme; online runs and runs taught in blocks are not listed. Original title: Kardio-CT Grundkurs.",
+   "lastVerified": "2026-12-01"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "dgk-kardio-ct-aufbaukurs",
+   "name": "Cardiac CT advanced course (DGK-Akademie)",
+   "certifyingBody": "Deutsche Gesellschaft für Kardiologie (DGK), DGK-Akademie",
+   "providers": [
+    {
+     "name": "DGK-Akademie (German Cardiac Society)",
+     "url": "https://herzmedizin.de/akademiekurse",
+     "calendar": "https://herzmedizin.de/asset/37304/Kalendarium-2027_v19.pdf",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "DE"
+   ],
+   "typicalLength": "1 day",
+   "formatEvidence": {
+    "sourceUrl": "https://herzmedizin.de/asset/37304/Kalendarium-2027_v19.pdf",
+    "quote": "CME-zertifizierte Akademie-Kurse | Fortbildung für den kardiologischen Nachwuchs",
+    "lastVerified": "2026-12-01"
+   },
+   "relatedCourses": [],
+   "notes": "A CME-certified course of the German Cardiac Society's academy (DGK-Akademie), taught in German, for cardiologists and cardiologists in training; DGK aligns its courses with its additional qualifications (Zusatzqualifikationen). Dates and cities from the DGK-Akademie 2027 programme; online runs and runs taught in blocks are not listed. Original title: Kardio-CT Aufbaukurs.",
+   "lastVerified": "2026-12-01"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "dgk-kardiale-mrt-diagnostik-aufbaukurs",
+   "name": "Cardiac MRI diagnostics advanced course (DGK-Akademie)",
+   "certifyingBody": "Deutsche Gesellschaft für Kardiologie (DGK), DGK-Akademie",
+   "providers": [
+    {
+     "name": "DGK-Akademie (German Cardiac Society)",
+     "url": "https://herzmedizin.de/akademiekurse",
+     "calendar": "https://herzmedizin.de/asset/37304/Kalendarium-2027_v19.pdf",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "DE"
+   ],
+   "typicalLength": "1 day",
+   "formatEvidence": {
+    "sourceUrl": "https://herzmedizin.de/asset/37304/Kalendarium-2027_v19.pdf",
+    "quote": "CME-zertifizierte Akademie-Kurse | Fortbildung für den kardiologischen Nachwuchs",
+    "lastVerified": "2026-12-01"
+   },
+   "relatedCourses": [],
+   "notes": "A CME-certified course of the German Cardiac Society's academy (DGK-Akademie), taught in German, for cardiologists and cardiologists in training; DGK aligns its courses with its additional qualifications (Zusatzqualifikationen). Dates and cities from the DGK-Akademie 2027 programme; online runs and runs taught in blocks are not listed. Original title: Kardiale MRT Diagnostik Aufbaukurs.",
+   "lastVerified": "2026-12-01"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "dgk-spiroergometrie-in-der-kardiologie-grundkurs",
+   "name": "Cardiopulmonary exercise testing in cardiology, basic course (DGK-Akademie)",
+   "certifyingBody": "Deutsche Gesellschaft für Kardiologie (DGK), DGK-Akademie",
+   "providers": [
+    {
+     "name": "DGK-Akademie (German Cardiac Society)",
+     "url": "https://herzmedizin.de/akademiekurse",
+     "calendar": "https://herzmedizin.de/asset/37304/Kalendarium-2027_v19.pdf",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "DE"
+   ],
+   "typicalLength": "2 days",
+   "formatEvidence": {
+    "sourceUrl": "https://herzmedizin.de/asset/37304/Kalendarium-2027_v19.pdf",
+    "quote": "CME-zertifizierte Akademie-Kurse | Fortbildung für den kardiologischen Nachwuchs",
+    "lastVerified": "2026-12-01"
+   },
+   "relatedCourses": [],
+   "notes": "A CME-certified course of the German Cardiac Society's academy (DGK-Akademie), taught in German, for cardiologists and cardiologists in training; DGK aligns its courses with its additional qualifications (Zusatzqualifikationen). Dates and cities from the DGK-Akademie 2027 programme; online runs and runs taught in blocks are not listed. Original title: Spiroergometrie in der Kardiologie Grundkurs.",
+   "lastVerified": "2026-12-01"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "dgk-spiroergometrie-in-der-kardiologie-aufbaukurs",
+   "name": "Cardiopulmonary exercise testing in cardiology, advanced course (DGK-Akademie)",
+   "certifyingBody": "Deutsche Gesellschaft für Kardiologie (DGK), DGK-Akademie",
+   "providers": [
+    {
+     "name": "DGK-Akademie (German Cardiac Society)",
+     "url": "https://herzmedizin.de/akademiekurse",
+     "calendar": "https://herzmedizin.de/asset/37304/Kalendarium-2027_v19.pdf",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "DE"
+   ],
+   "typicalLength": "2 days",
+   "formatEvidence": {
+    "sourceUrl": "https://herzmedizin.de/asset/37304/Kalendarium-2027_v19.pdf",
+    "quote": "CME-zertifizierte Akademie-Kurse | Fortbildung für den kardiologischen Nachwuchs",
+    "lastVerified": "2026-12-01"
+   },
+   "relatedCourses": [],
+   "notes": "A CME-certified course of the German Cardiac Society's academy (DGK-Akademie), taught in German, for cardiologists and cardiologists in training; DGK aligns its courses with its additional qualifications (Zusatzqualifikationen). Dates and cities from the DGK-Akademie 2027 programme; online runs and runs taught in blocks are not listed. Original title: Spiroergometrie in der Kardiologie Aufbaukurs.",
+   "lastVerified": "2026-12-01"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "dgk-advanced-cardiovascular-life-support-acls",
+   "name": "Advanced Cardiovascular Life Support (ACLS), DGK-Akademie (DGK-Akademie)",
+   "certifyingBody": "Deutsche Gesellschaft für Kardiologie (DGK), DGK-Akademie",
+   "providers": [
+    {
+     "name": "DGK-Akademie (German Cardiac Society)",
+     "url": "https://herzmedizin.de/akademiekurse",
+     "calendar": "https://herzmedizin.de/asset/37304/Kalendarium-2027_v19.pdf",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "DE"
+   ],
+   "typicalLength": "2 days",
+   "formatEvidence": {
+    "sourceUrl": "https://herzmedizin.de/asset/37304/Kalendarium-2027_v19.pdf",
+    "quote": "CME-zertifizierte Akademie-Kurse | Fortbildung für den kardiologischen Nachwuchs",
+    "lastVerified": "2026-12-01"
+   },
+   "relatedCourses": [],
+   "notes": "A CME-certified course of the German Cardiac Society's academy (DGK-Akademie), taught in German, for cardiologists and cardiologists in training; DGK aligns its courses with its additional qualifications (Zusatzqualifikationen). Dates and cities from the DGK-Akademie 2027 programme; online runs and runs taught in blocks are not listed. Original title: Advanced Cardiovascular Life Support (ACLS).",
+   "lastVerified": "2026-12-01"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "kals",
+   "name": "Korean Advanced Life Support (KALS) provider course, Korean Association of CPR",
+   "certifyingBody": "Korean Association of Cardiopulmonary Resuscitation (KACPR)",
+   "providers": [
+    {
+     "name": "KACPR-registered training sites (hospitals, universities and training centres in Korea)",
+     "url": "https://www.kacpr.org/page/page.php?category_idx=1&category1_code=1247206237&category2_code=1528172801&page_idx=1109",
+     "calendar": "https://www.kacpr.org/education/application-list.php?gubun=1&s_date=2026-12-01&pgmd=l",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "KR"
+   ],
+   "typicalLength": "1 day (4.5 to 6 hours)",
+   "formatEvidence": {
+    "sourceUrl": "https://www.kacpr.org/page/page.php?category_idx=1&category1_code=1247206237&category2_code=1528172801&page_idx=1109",
+    "quote": "의사, 치과의사, 간호사, 1급 응급구조사, 간호학과/응급구조학과 교수, 의학과(본과 3, 4학년), 간호과(최종학년), 응급구조과(최종학년) 학생",
+    "lastVerified": "2026-12-01"
+   },
+   "relatedCourses": [
+    "aha-acls"
+   ],
+   "notes": "KACPR's own advanced life support course for health professionals, developed, certified and quality-assured by the Korean Association of Cardiopulmonary Resuscitation; KACPR's course page lists doctors first among those who may take it. Taught in Korean at hospitals and training centres. Dates, audience, fee and site from each course's page on KACPR's schedule. Only runs whose audience names doctors and is not a closed group (one hospital's staff, one college's students) are listed, and only where the city is stated (a metropolitan-city tag or the venue address).",
+   "lastVerified": "2026-12-01"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "ntri-procedures-course",
+   "name": "The Procedures Course (resuscitative procedures workshop), National Trauma Research Institute and Monash University",
+   "providers": [
+    {
+     "name": "National Trauma Research Institute (The Alfred, Melbourne) with Monash University",
+     "url": "https://www.alfredhealth.org.au/events/tag/trauma",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "DE",
+    "GB"
+   ],
+   "typicalLength": "2 days",
+   "formatEvidence": {
+    "sourceUrl": "https://www.alfredhealth.org.au/events/tag/trauma",
+    "quote": "Master resuscitative procedures in a hands-on workshop developed by the National Trauma Research Institute, with Monash University.",
+    "lastVerified": "2026-12-01"
+   },
+   "relatedCourses": [],
+   "notes": "A two-day hands-on workshop in resuscitative and life-saving procedures for emergency and trauma doctors, developed by the National Trauma Research Institute at The Alfred with Monash University; these runs are held in Europe. Dates from The Alfred's events listing, which tags them emergency & trauma education.",
+   "lastVerified": "2026-12-01"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "efsumb-integrated-neuromuscular-ultrasound-electrodiagnostic-course",
+   "name": "Integrated Neuromuscular Ultrasound-Electrodiagnostic Course \"A Focus on Focal Mononeuropathies\" (EFSUMB-endorsed course)",
+   "certifyingBody": "European Federation of Societies for Ultrasound in Medicine and Biology (EFSUMB)",
+   "providers": [
+    {
+     "name": "Course organiser (EFSUMB-endorsed)",
+     "url": "https://efsumb.org/endorsed-courses/",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "GR"
+   ],
+   "typicalLength": "1 day",
+   "relatedCourses": [],
+   "notes": "An in-person ultrasound course endorsed by EFSUMB (European Federation of Societies for Ultrasound in Medicine and Biology), for doctors who perform ultrasound in this field. Date and venue from EFSUMB's endorsed-courses list.",
+   "lastVerified": "2026-12-01"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "efsumb-musculoskeletal-ultrasound-in-sports-medicine-and-degenerati",
+   "name": "Musculoskeletal Ultrasound in Sports Medicine and Degenerative Diseases (EFSUMB-endorsed course)",
+   "certifyingBody": "European Federation of Societies for Ultrasound in Medicine and Biology (EFSUMB)",
+   "providers": [
+    {
+     "name": "Course organiser (EFSUMB-endorsed)",
+     "url": "https://efsumb.org/endorsed-courses/",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "GR"
+   ],
+   "typicalLength": "1 day",
+   "relatedCourses": [],
+   "notes": "An in-person ultrasound course endorsed by EFSUMB (European Federation of Societies for Ultrasound in Medicine and Biology), for doctors who perform ultrasound in this field. Date and venue from EFSUMB's endorsed-courses list.",
+   "lastVerified": "2026-12-01"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "efsumb-intensive-breast-ultrasound-course-the-compact-refresher-for",
+   "name": "Intensive Breast Ultrasound Course – The Compact Refresher for Radiologists and Gynecologists (EFSUMB-endorsed course)",
+   "certifyingBody": "European Federation of Societies for Ultrasound in Medicine and Biology (EFSUMB)",
+   "providers": [
+    {
+     "name": "Course organiser (EFSUMB-endorsed)",
+     "url": "https://efsumb.org/endorsed-courses/",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "GR"
+   ],
+   "typicalLength": "1 day",
+   "relatedCourses": [],
+   "notes": "An in-person ultrasound course endorsed by EFSUMB (European Federation of Societies for Ultrasound in Medicine and Biology), for doctors who perform ultrasound in this field (radiologists and gynaecologists). Date and venue from EFSUMB's endorsed-courses list.",
+   "lastVerified": "2026-12-01"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "efsumb-mastering-vascular-ultrasound-ultrasound-in-polymyalgia-rheu",
+   "name": "Mastering Vascular Ultrasound – Ultrasound in Polymyalgia Rheumatica (PMR) and Giant Cell Arteritis (GCA) (EFSUMB-endorsed course)",
+   "certifyingBody": "European Federation of Societies for Ultrasound in Medicine and Biology (EFSUMB)",
+   "providers": [
+    {
+     "name": "Course organiser (EFSUMB-endorsed)",
+     "url": "https://efsumb.org/endorsed-courses/",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "GR"
+   ],
+   "typicalLength": "1 day",
+   "relatedCourses": [],
+   "notes": "An in-person ultrasound course endorsed by EFSUMB (European Federation of Societies for Ultrasound in Medicine and Biology), for doctors who perform ultrasound in this field. Date and venue from EFSUMB's endorsed-courses list.",
+   "lastVerified": "2026-12-01"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "efsumb-modern-urological-ultrasound-and-precision-prostate-imaging",
+   "name": "Modern Urological Ultrasound and Precision Prostate Imaging from Fundamentals to MRI Fusion, Micro-US and Robotic Navigation (EFSUMB-endorsed course)",
+   "certifyingBody": "European Federation of Societies for Ultrasound in Medicine and Biology (EFSUMB)",
+   "providers": [
+    {
+     "name": "Course organiser (EFSUMB-endorsed)",
+     "url": "https://efsumb.org/endorsed-courses/",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "GR"
+   ],
+   "typicalLength": "1 day",
+   "relatedCourses": [],
+   "notes": "An in-person ultrasound course endorsed by EFSUMB (European Federation of Societies for Ultrasound in Medicine and Biology), for doctors who perform ultrasound in this field. Date and venue from EFSUMB's endorsed-courses list.",
+   "lastVerified": "2026-12-01"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "efsumb-chest-ultrasound-transthoracic",
+   "name": "Chest Ultrasound – Transthoracic (EFSUMB-endorsed course)",
+   "certifyingBody": "European Federation of Societies for Ultrasound in Medicine and Biology (EFSUMB)",
+   "providers": [
+    {
+     "name": "Course organiser (EFSUMB-endorsed)",
+     "url": "https://efsumb.org/endorsed-courses/",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "GR"
+   ],
+   "typicalLength": "1 day",
+   "relatedCourses": [],
+   "notes": "An in-person ultrasound course endorsed by EFSUMB (European Federation of Societies for Ultrasound in Medicine and Biology), for doctors who perform ultrasound in this field. Date and venue from EFSUMB's endorsed-courses list.",
+   "lastVerified": "2026-12-01"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "efsumb-musculosketetal-elastography-in-athletic-medicine-from-muscl",
+   "name": "Musculosketetal elastography in athletic medicine: from muscle to tendon injuries (EFSUMB-endorsed course)",
+   "certifyingBody": "European Federation of Societies for Ultrasound in Medicine and Biology (EFSUMB)",
+   "providers": [
+    {
+     "name": "Course organiser (EFSUMB-endorsed)",
+     "url": "https://efsumb.org/endorsed-courses/",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "GR"
+   ],
+   "typicalLength": "1 day",
+   "relatedCourses": [],
+   "notes": "An in-person ultrasound course endorsed by EFSUMB (European Federation of Societies for Ultrasound in Medicine and Biology), for doctors who perform ultrasound in this field. Date and venue from EFSUMB's endorsed-courses list.",
+   "lastVerified": "2026-12-01"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "efsumb-ultrasound-guided-botulinum-toxin-injections-in-spasticity-a",
+   "name": "Ultrasound-Guided Botulinum Toxin Injections in Spasticity and Dystonia (EFSUMB-endorsed course)",
+   "certifyingBody": "European Federation of Societies for Ultrasound in Medicine and Biology (EFSUMB)",
+   "providers": [
+    {
+     "name": "Course organiser (EFSUMB-endorsed)",
+     "url": "https://efsumb.org/endorsed-courses/",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "GR"
+   ],
+   "typicalLength": "1 day",
+   "relatedCourses": [],
+   "notes": "An in-person ultrasound course endorsed by EFSUMB (European Federation of Societies for Ultrasound in Medicine and Biology), for doctors who perform ultrasound in this field. Date and venue from EFSUMB's endorsed-courses list.",
+   "lastVerified": "2026-12-01"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "efsumb-ultrasound-guided-minimally-invasive-surgery-in-entrapment-n",
+   "name": "Ultrasound guided minimally invasive surgery in entrapment neuropathies (EFSUMB-endorsed course)",
+   "certifyingBody": "European Federation of Societies for Ultrasound in Medicine and Biology (EFSUMB)",
+   "providers": [
+    {
+     "name": "Course organiser (EFSUMB-endorsed)",
+     "url": "https://efsumb.org/endorsed-courses/",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "GR"
+   ],
+   "typicalLength": "1 day",
+   "relatedCourses": [],
+   "notes": "An in-person ultrasound course endorsed by EFSUMB (European Federation of Societies for Ultrasound in Medicine and Biology), for doctors who perform ultrasound in this field. Date and venue from EFSUMB's endorsed-courses list.",
+   "lastVerified": "2026-12-01"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "efsumb-liverpool-head-neck-ultrasound-course",
+   "name": "Liverpool Head & Neck Ultrasound Course (EFSUMB-endorsed course)",
+   "certifyingBody": "European Federation of Societies for Ultrasound in Medicine and Biology (EFSUMB)",
+   "providers": [
+    {
+     "name": "Course organiser (EFSUMB-endorsed)",
+     "url": "https://efsumb.org/endorsed-courses/",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "GB"
+   ],
+   "typicalLength": "2 days",
+   "relatedCourses": [],
+   "notes": "An in-person ultrasound course endorsed by EFSUMB (European Federation of Societies for Ultrasound in Medicine and Biology), for doctors who perform ultrasound in this field. Date and venue from EFSUMB's endorsed-courses list.",
+   "lastVerified": "2026-12-01"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "efsumb-denta-x-aarhus-university-hospital-head-neck-ultrasound-cour",
+   "name": "The 9th DENTA X Aarhus University Hospital Head & Neck Ultrasound Course (EFSUMB-endorsed course)",
+   "certifyingBody": "European Federation of Societies for Ultrasound in Medicine and Biology (EFSUMB)",
+   "providers": [
+    {
+     "name": "Course organiser (EFSUMB-endorsed)",
+     "url": "https://efsumb.org/endorsed-courses/",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "DK"
+   ],
+   "typicalLength": "2 days",
+   "relatedCourses": [],
+   "notes": "An in-person ultrasound course endorsed by EFSUMB (European Federation of Societies for Ultrasound in Medicine and Biology), for doctors who perform ultrasound in this field. Date and venue from EFSUMB's endorsed-courses list.",
+   "lastVerified": "2026-12-01"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "efsumb-interventional-ultrasound",
+   "name": "Interventional Ultrasound (Euroson School, EFSUMB)",
+   "certifyingBody": "European Federation of Societies for Ultrasound in Medicine and Biology (EFSUMB)",
+   "providers": [
+    {
+     "name": "EFSUMB",
+     "url": "https://efsumb.org/euroson-schools",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "DE"
+   ],
+   "typicalLength": "3 days",
+   "relatedCourses": [],
+   "notes": "A Euroson School: EFSUMB's own in-person postgraduate ultrasound course for doctors who perform ultrasound. Dates and city from EFSUMB's Euroson Schools list.",
+   "lastVerified": "2026-12-01"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "aafp-also",
+   "name": "Advanced Life Support in Obstetrics (ALSO), American Academy of Family Physicians",
+   "certifyingBody": "American Academy of Family Physicians (AAFP)",
+   "providers": [
+    {
+     "name": "American Academy of Family Physicians (AAFP)",
+     "url": "https://www.aafp.org/cme/programs/also",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "US"
+   ],
+   "typicalLength": "1 day in person (after online modules)",
+   "formatEvidence": {
+    "sourceUrl": "https://www.aafp.org/cme-and-events/topics/maternity-reproductive-womens-health/leawood-also-january-2027",
+    "quote": "The ALSO course is designed for: | Physicians",
+    "lastVerified": "2026-12-01"
+   },
+   "relatedCourses": [],
+   "notes": "AAFP's course in managing obstetric emergencies, for physicians, residents and the pregnancy care team: online modules, then an in-person skills day. Dates, places and fees from AAFP's course pages. Instructor courses are not included.",
+   "lastVerified": "2026-12-01"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "rcpsg-principles-of-casting-for-orthopaedic-trainees",
+   "name": "Principles of Casting for Orthopaedic Trainees, Royal College of Physicians and Surgeons of Glasgow",
+   "providers": [
+    {
+     "name": "Royal College of Physicians and Surgeons of Glasgow",
+     "url": "https://rcpsg.ac.uk/education",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "GB"
+   ],
+   "typicalLength": "1 day",
+   "formatEvidence": {
+    "sourceUrl": "https://rcpsg.ac.uk/education?&sort=earliest&page=3",
+    "quote": "Learn skills in covering upper and lower body casting techniques in our one-day Principles of Casting for Orthopaedic Trainees Course.",
+    "lastVerified": "2026-12-01"
+   },
+   "relatedCourses": [],
+   "notes": "A course run by the Royal College of Physicians and Surgeons of Glasgow for doctors in training; the college's summary: \"Learn skills in covering upper and lower body casting techniques in our one-day Principles of Casting for Orthopaedic Trainees Course.\" Dates and venue from RCPSG's education listing.",
+   "lastVerified": "2026-12-01"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "rcpsg-gi-anastomosis-techniques",
+   "name": "GI Anastomosis Techniques, Royal College of Physicians and Surgeons of Glasgow",
+   "providers": [
+    {
+     "name": "Royal College of Physicians and Surgeons of Glasgow",
+     "url": "https://rcpsg.ac.uk/education",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "GB"
+   ],
+   "typicalLength": "1 day",
+   "formatEvidence": {
+    "sourceUrl": "https://rcpsg.ac.uk/education?&sort=earliest&page=4",
+    "quote": "This one day techniques course introduces participants to the theoretical principles and practical techniques of GI anastomosis.",
+    "lastVerified": "2026-12-01"
+   },
+   "relatedCourses": [],
+   "notes": "A course run by the Royal College of Physicians and Surgeons of Glasgow for doctors in training; the college's summary: \"This one day techniques course introduces participants to the theoretical principles and practical techniques of GI anastomosis.\" Dates and venue from RCPSG's education listing.",
+   "lastVerified": "2026-12-01"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "rcpsg-vascular-anastomosis-techniques",
+   "name": "Vascular Anastomosis Techniques, Royal College of Physicians and Surgeons of Glasgow",
+   "providers": [
+    {
+     "name": "Royal College of Physicians and Surgeons of Glasgow",
+     "url": "https://rcpsg.ac.uk/education",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "GB"
+   ],
+   "typicalLength": "1 day",
+   "formatEvidence": {
+    "sourceUrl": "https://rcpsg.ac.uk/education?&sort=earliest&page=4",
+    "quote": "This one day techniques course introduces participants to the theoretical principles and practical techniques of vascular anastomosis.",
+    "lastVerified": "2026-12-01"
+   },
+   "relatedCourses": [],
+   "notes": "A course run by the Royal College of Physicians and Surgeons of Glasgow for doctors in training; the college's summary: \"This one day techniques course introduces participants to the theoretical principles and practical techniques of vascular anastomosis.\" Dates and venue from RCPSG's education listing.",
+   "lastVerified": "2026-12-01"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "rcpsg-impact",
+   "name": "IMPACT (Ill Medical Patients' Acute Care and Treatment), Royal College of Physicians and Surgeons of Glasgow",
+   "providers": [
+    {
+     "name": "Royal College of Physicians and Surgeons of Glasgow",
+     "url": "https://rcpsg.ac.uk/education",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "GB"
+   ],
+   "typicalLength": "2 days",
+   "formatEvidence": {
+    "sourceUrl": "https://rcpsg.ac.uk/education?&sort=earliest&page=4",
+    "quote": "The IMPACT course is a two-day course introducing the principles and practice of acute medical care and related knowledge, skills, understanding and attitudes.",
+    "lastVerified": "2026-12-01"
+   },
+   "relatedCourses": [],
+   "notes": "A course run by the Royal College of Physicians and Surgeons of Glasgow for doctors in training; the college's summary: \"The IMPACT course is a two-day course introducing the principles and practice of acute medical care and related knowledge, skills, understanding and attitudes.\" Dates and venue from RCPSG's education listing.",
+   "lastVerified": "2026-12-01"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "rcpsg-procedural-skills-for-medical-trainees",
+   "name": "Procedural Skills for Medical Trainees, Royal College of Physicians and Surgeons of Glasgow",
+   "providers": [
+    {
+     "name": "Royal College of Physicians and Surgeons of Glasgow",
+     "url": "https://rcpsg.ac.uk/education",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "GB"
+   ],
+   "typicalLength": "1 day",
+   "formatEvidence": {
+    "sourceUrl": "https://rcpsg.ac.uk/education?&sort=earliest&page=5",
+    "quote": "Develop your practical skills and gain knowledge in common IMT procedures.",
+    "lastVerified": "2026-12-01"
+   },
+   "relatedCourses": [],
+   "notes": "A course run by the Royal College of Physicians and Surgeons of Glasgow for doctors in training; the college's summary: \"Develop your practical skills and gain knowledge in common IMT procedures.\" Dates and venue from RCPSG's education listing.",
+   "lastVerified": "2026-12-01"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "rcpsg-advanced-surgery-cadaver-skills-asics",
+   "name": "Advanced Surgery Cadaver Skills (ASiCS), Royal College of Physicians and Surgeons of Glasgow",
+   "providers": [
+    {
+     "name": "Royal College of Physicians and Surgeons of Glasgow",
+     "url": "https://rcpsg.ac.uk/education",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "GB"
+   ],
+   "typicalLength": "2 days",
+   "formatEvidence": {
+    "sourceUrl": "https://rcpsg.ac.uk/education?&sort=earliest&page=5",
+    "quote": "This 2 day cadaver course provides intense hands-on practical training in upper and lower gastrointestinal surgery for surgical trainees. The course is aimed at ST3-6 level and delegates should have completed a BaSiCS course, or have a letter of support from their programme director that they are at an appropriate state in their training for this course.",
+    "lastVerified": "2026-12-01"
+   },
+   "relatedCourses": [],
+   "notes": "A course run by the Royal College of Physicians and Surgeons of Glasgow for doctors in training; the college's summary: \"This 2 day cadaver course provides intense hands-on practical training in upper and lower gastrointestinal surgery for surgical trainees. The course is aimed at ST3-6 level and delegates should have completed a BaSiCS course, or have a letter of support from their programme director that they are at an appropriate state in their training for this course.\" Dates and venue from RCPSG's education listing.",
+   "lastVerified": "2026-12-01"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "bhb-ultrasound-abdomen-basic",
+   "name": "Abdominal ultrasound basic course (Grundkurs Abdomen), BHB Sonokurse Salzburg",
+   "providers": [
+    {
+     "name": "BHB Sonokurse, Salzburg",
+     "url": "https://www.bhb-sonokurse.at/",
+     "calendar": "https://www.bhb-sonokurse.at/termine.htm",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "AT"
+   ],
+   "typicalLength": "2 days",
+   "formatEvidence": {
+    "sourceUrl": "https://www.bhb-sonokurse.at/kurse.htm",
+    "quote": "20 DFP",
+    "lastVerified": "2026-12-01"
+   },
+   "relatedCourses": [],
+   "notes": "A two-day ultrasound course for doctors in Salzburg, Austria, run by hospital radiologists and listed on the Austrian ultrasound society (ÖGUM) calendar; the abdominal basic course carries 20 DFP points (the Austrian Medical Chamber's CPD for doctors). Dates from the organiser's 2027 course list; taught in German.",
+   "lastVerified": "2026-12-01"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "bhb-ultrasound-gi-tract",
+   "name": "Gastrointestinal tract ultrasound course, BHB Sonokurse Salzburg",
+   "providers": [
+    {
+     "name": "BHB Sonokurse, Salzburg",
+     "url": "https://www.bhb-sonokurse.at/",
+     "calendar": "https://www.bhb-sonokurse.at/termine.htm",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "AT"
+   ],
+   "typicalLength": "2 days",
+   "formatEvidence": {
+    "sourceUrl": "https://www.bhb-sonokurse.at/kurse.htm",
+    "quote": "20 DFP",
+    "lastVerified": "2026-12-01"
+   },
+   "relatedCourses": [],
+   "notes": "A two-day ultrasound course for doctors in Salzburg, Austria, run by hospital radiologists and listed on the Austrian ultrasound society (ÖGUM) calendar; the abdominal basic course carries 20 DFP points (the Austrian Medical Chamber's CPD for doctors). Dates from the organiser's 2027 course list; taught in German.",
+   "lastVerified": "2026-12-01"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "bhb-ultrasound-vascular-small-parts",
+   "name": "Vascular basics and small parts ultrasound course, BHB Sonokurse Salzburg",
+   "providers": [
+    {
+     "name": "BHB Sonokurse, Salzburg",
+     "url": "https://www.bhb-sonokurse.at/",
+     "calendar": "https://www.bhb-sonokurse.at/termine.htm",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "AT"
+   ],
+   "typicalLength": "2 days",
+   "formatEvidence": {
+    "sourceUrl": "https://www.bhb-sonokurse.at/kurse.htm",
+    "quote": "20 DFP",
+    "lastVerified": "2026-12-01"
+   },
+   "relatedCourses": [],
+   "notes": "A two-day ultrasound course for doctors in Salzburg, Austria, run by hospital radiologists and listed on the Austrian ultrasound society (ÖGUM) calendar; the abdominal basic course carries 20 DFP points (the Austrian Medical Chamber's CPD for doctors). Dates from the organiser's 2027 course list; taught in German.",
+   "lastVerified": "2026-12-01"
+  }
+ ]
+}
