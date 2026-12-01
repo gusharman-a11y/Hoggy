@@ -232,7 +232,7 @@ async function init() {
   if (!ON_VERCEL && db.kind === 'sqlite') { await backup(); setInterval(backup, 6 * 3600e3).unref(); } /* /tmp backups on Vercel would vanish with the instance; Supabase backs up Postgres */
 }
 let ready = null;
-const whenReady = () => ready || (ready = init().then(r => { setImmediate(warmList); return r; }).catch(e => { ready = null; throw e; }));
+const whenReady = () => ready || (ready = init().then(r => { setTimeout(warmList, 2000).unref(); return r; }) /* after the first requests, never in their way */.catch(e => { ready = null; throw e; }));
 
 const ingest = makeIngest({ db, now: () => Date.now() });
 let ingesting = false;
