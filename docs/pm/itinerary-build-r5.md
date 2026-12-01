@@ -70,8 +70,8 @@ Critical fields right 100% (target 95) · item count right 100% of fixtures (tar
 - **An uploaded .pkpass files itself.** API test and e2e: QF 527 BNE→SYD gives the toast "Added · QF 527", review 0, confidence high, Source "Wallet pass".
 - **A pasted itinerary lands in review, filled in.** API test and e2e: two cards, QF 520 and QF 535, with from, to, times, zones and ref L2MQ9X. Not mine removes QF 520; Looks right files QF 535.
 - **The 5.9 limits are tested** in `tests/itinerary.test.js`:
-  - a zip bomb, too many zip entries, a sixth attachment, depth 4, and an oversized header;
-  - a 4 MB file and decoded data over 4 MB (413);
+  - a zip bomb, 21 zip entries, a bad archive, nesting that stops at 3 levels, 50 parts, a sixth attachment, and a 120 KB header (hostile fixture);
+  - a 4.1 MB file (413, "File too large (4 MB max)");
   - a 50,001-character paste (413);
   - 31 imports in an hour (429);
   - 51 unfiled bookings (429);
