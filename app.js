@@ -468,7 +468,8 @@ const interestRow = (cur, asLinks) => HT ? [{ key: '', label: 'All' }].concat(HT
 function tripShelf(spec, interest) {
   if (!EXP.list) return '';
   const q = interest ? { interests: [interest] } : {};
-  let r = tripSuggest(spec ? { ...q, specialty: spec } : q); if (r.length < 4 && spec) r = r.concat(tripSuggest(q));
+  let r = tripSuggest(spec ? { ...q, specialty: spec } : q); if (r.length < 4 && spec && !profileKnown()) r = r.concat(tripSuggest(q));
+  { const ids = new Set(inScope(r.map(x => x.conference)).map(c => c.id)), rank = new Map(inScope(r.map(x => x.conference)).map((c, i) => [c.id, i])); r = r.filter(x => ids.has(x.conference.id)).sort((a, b) => rank.get(a.conference.id) - rank.get(b.conference.id)); }
   const seen = new Set(), seenC = new Set(), picks = [];
   r = r.filter(x => x.conference.datesConfirmed !== false); /* only meetings with dates the organiser has published */
   for (const x of r) { const k = x.matches[0] && x.matches[0].id; if (!k || seen.has(k) || seenC.has(x.conference.id)) continue; seen.add(k); seenC.add(x.conference.id); picks.push(x); if (picks.length >= 10) break; }
@@ -483,6 +484,27 @@ function fillTripShelf() { const h = $('#tripShelf'); if (!h) return; const spec
    A copy each time, as before, so callers may sort or filter it. */
 const UPC = { key: '', list: [] };
 const upcoming = () => { const d = today(), k = d + '|' + CONFS.length + '|' + (CONFS[0] && CONFS[0].id); if (UPC.key !== k) { UPC.key = k; UPC.list = CONFS.filter(c => c.end >= d).sort((a, b) => a.start.localeCompare(b.start)); } return UPC.list.slice(); };
+/* ---------- local first (improve item 4) ----------
+   Scope "Australia & NZ" (the default for an AU/NZ doctor, or signed out in an AU/NZ time zone, or when the time zone is
+   unknown) or "Anywhere". One switch on Home and Discover; the choice is remembered on this device. Shelves put the
+   doctor's country first, then the rest of Australia and New Zealand, then everywhere else; a search ignores the scope
+   (it ranks AU/NZ first itself), and so does a place picked in the filters. */
+const isANZ = c => window.HoggyStats.isANZ(c);
+const SCOPE_KEY = 'hoggy.scope';
+const timeZone = () => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) { return ''; } };
+const profileKnown = () => !!(NET.user || S.onboard);
+function scope() {
+  let v = null; try { v = localStorage.getItem(SCOPE_KEY); } catch (e) { }
+  if (v === 'ANZ' || v === 'any') return v === 'ANZ' ? 'ANZ' : '';
+  return window.HoggyStats.defaultScope({ known: profileKnown(), country: S.profile.country, timeZone: timeZone() });
+}
+const setScope = v => { try { localStorage.setItem(SCOPE_KEY, v === 'ANZ' ? 'ANZ' : 'any'); } catch (e) { } };
+/* a date-ordered list, local first (stable), cut to the scope */
+const localFirst = L => window.HoggyStats.localOrder(L, homePlace());
+const inScope = L => localFirst(scope() === 'ANZ' ? L.filter(isANZ) : L);
+const scopeSwitch = () => { const v = scope(); return `<div class="segc scope" role="group" aria-label="Where">${[['ANZ', 'Australia & NZ'], ['', 'Anywhere']].map(([k, l]) => `<button type="button" data-act="scope" data-v="${k}" aria-pressed="${v === k}">${l}</button>`).join('')}</div>`; };
+/* school holidays to show: the doctor's state (or NZ) when known, else every AU and NZ region */
+const holCode = () => { const r = myRegion(), c = homePlace(); return r && HOL.some(h => h.code === r) ? r : c === 'NZ' && HOL.some(h => h.code === 'NZ') ? 'NZ' : c === 'AU' && profileKnown() ? 'AU' : 'ANZ'; };
 const matchScore = c => (c.specialty === S.profile.specialty ? 50 : 0) + (c.country === S.profile.country ? 25 : 0) + (c.region === 'Asia-Pacific' ? 5 : 0) + c.cpdHours;
 const VIEWS = {
   home() {
@@ -492,12 +514,14 @@ const VIEWS = {
     const active = S.trips.length || S.receipts.length || S.cpd.length || S.certs.length || inHosp() || NET.user;
     const fresh = S.onboard && !S.onboard.dismissed;
     const crs = certRows(), nextCert = crs.find(x => x.expires && x.st !== 'expired') || crs[0];
-    const HS = window.HoggyStats, st = HS ? HS.homeStats(CONFS, today()) : null, examples = HS ? HS.exampleConfs(CONFS, today(), 12) : upcoming().slice(0, 12), n = v => Number(v).toLocaleString('en-AU');
+    const HS = window.HoggyStats, st = HS ? HS.homeStats(CONFS, today()) : null, examples = HS ? (scope() === 'ANZ' ? localFirst(HS.exampleConfs(CONFS.filter(isANZ), today(), 12)) : HS.exampleConfs(CONFS, today(), 12)) : inScope(upcoming()).slice(0, 12), n = v => Number(v).toLocaleString('en-AU');
     const ct = COURSES.loaded ? HC.courseTotals(COURSES.summary, COURSES.cat) : null;
     const search = `<form class="hero-search" id="heroSearch" role="search"><label class="search">${icon('search')}<span class="sr-only">Search conferences and courses</span><input id="hq" type="search" name="q" placeholder="Specialty, city or name" autocomplete="off"></label><button class="btn primary" type="submit">Search</button></form>`;
     /* shelves (Spotify): one row each, swipe sideways, nothing at all when a row would be empty */
-    const hols = HOL.length ? upcoming().filter(c => dateEv(c) !== 'estimated' && holHits(c, 'ANZ').length).slice(0, 10) : [];
-    const holShelf = shelf('Near school holidays', hols.map(c => card(c, null, 'tall')).join(''), '<a href="#/discover?hol=ANZ">Show all</a>', 'holH');
+    const active0 = S.trips.length || S.receipts.length || S.cpd.length || S.certs.length || inHosp() || NET.user, hc = holCode();
+    const hols = HOL.length ? inScope(upcoming()).filter(c => dateEv(c) !== 'estimated' && (!active0 || c.specialty === p.specialty) && holHits(c, hc).length).slice(0, 10) : [];
+    const holName = hc === 'ANZ' || hc === 'AU' ? '' : hc === 'NZ' ? 'NZ ' : hc + ' ';
+    const holShelf = shelf(`Near ${holName}school holidays`, hols.map(c => card(c, null, 'tall')).join(''), `<a href="#/discover?hol=${esc(hc)}">Show all</a>`, 'holH');
     const tripsH = spec => EXP.list ? tripShelf(spec, 'food') : `<div id="tripShelf" data-spec="${esc(spec)}"></div>`;
     /* ----- signed in, or already using it: the dashboard ----- */
     const nc = next ? ofTrip(next) : null, days = nc ? HC.daysBetween(today(), nc.start) : 0, left = Math.max(0, p.cpdTarget - tot);
@@ -506,7 +530,9 @@ const VIEWS = {
         <span class="dash-name">${esc(nc.name)}</span><span class="dash-s">${esc(nc.city)} · ${esc(range(nc))}</span>
         <span class="dash-s">${plural((next.bookings || []).length, 'booking')} logged · ${plural(S.receipts.filter(r => r.tripId === next.id).length, 'receipt')}</span></div></a>`
       : `<a class="dash-next none" href="#/discover"><div class="dash-next-b"><span class="lbl">Next trip</span><b class="fig"><small>None planned</small></b><span class="btn sm primary">Find one</span></div></a>`;
-    const spec = p.specialty && CONFS.some(c => c.specialty === p.specialty) ? upcoming().filter(c => c.specialty === p.specialty).sort((a, b) => (b.country === p.country) - (a.country === p.country) || (dateEv(a) === 'estimated') - (dateEv(b) === 'estimated') || a.start.localeCompare(b.start)).slice(0, 10) : [];
+    /* the doctor's specialty, local first (estimates after confirmed dates); outside the scope only when it has fewer than 3 */
+    const specAll = p.specialty ? localFirst(upcoming().filter(c => c.specialty === p.specialty).sort((a, b) => (dateEv(a) === 'estimated') - (dateEv(b) === 'estimated') || a.start.localeCompare(b.start))) : [];
+    const specIn = scope() === 'ANZ' ? specAll.filter(isANZ) : specAll, spec = (specIn.length >= 3 ? specIn : specAll).slice(0, 10);
     const hp = homePlace(), near = COURSES.loaded ? COURSES.cat.courses.filter(c => HC.countFor(COURSES.summary[c.id], hp, 'en').n > 0).sort((a, b) => HC.relevanceOf(b) - HC.relevanceOf(a) || HC.countFor(COURSES.summary[a.id], hp, 'en').next.localeCompare(HC.countFor(COURSES.summary[b.id], hp, 'en').next)).slice(0, 8) : [];
     const due = COURSES.loaded ? crs.filter(x => HC.needsAttention(x.st)).map(x => courseOf(x.courseId)).filter(Boolean) : [];
     const savedL = S.saved.map(byId).filter(Boolean).slice(0, 12);
@@ -516,7 +542,7 @@ const VIEWS = {
       <a class="dash-tile" href="#/certs"><span class="lbl">Certificates</span><b class="fig">${count(crs.length)}</b><span class="dash-s">${nextCert && nextCert.expires ? esc(nextCert.short) + (nextCert.st === 'expired' ? ' expired ' : ' due ') + esc(fmtD(nextCert.expires)) : 'Add certificate'}</span></a>
       <a class="dash-tile" href="#/claims"><span class="lbl">Not yet claimed</span><b class="fig sm">${money(unclaimed)}</b><span class="dash-s">${plural(cap.length, 'receipt')} waiting</span></a>
       <a class="dash-tile" href="#/claims"><span class="lbl">Awaiting reimbursement</span><b class="fig sm">${money(pending)}</b><span class="dash-s">Submitted</span></a></div>
-    ${shelf('Coming up in ' + esc(p.specialty), spec.map(c => card(c, null, 'tall')).join(''), `<a href="#/discover?spec=${esc(encodeURIComponent(p.specialty))}">Show all</a>`, 'forH')}
+    <!--scope-->${shelf('Coming up in ' + esc(p.specialty), spec.map(c => card(c, null, 'tall')).join(''), `<a href="#/discover?spec=${esc(encodeURIComponent(p.specialty))}">Show all</a>`, 'forH')}
     ${tripsH(p.specialty)}${holShelf}
     ${due.length ? shelf('Courses due', due.map(c => courseCard(c, hp, 'en', 'tall')).join(''), '<a href="#/certs">Certificates</a>', 'dueH') : shelf('Courses in ' + esc(HC.placeLabel(hp)), near.map(c => courseCard(c, hp, 'en', 'tall')).join(''), '<a href="#/courses">Show all</a>', 'nearH')}
     ${shelf('Saved', savedL.map(c => card(c, null, 'tall')).join(''), '', 'savedH')}`;
@@ -543,7 +569,8 @@ const VIEWS = {
       <div class="live-dates"><dt>Conference dates</dt><dd class="split-bar" aria-hidden="true"><i class="ok" style="flex:${st.confirmed}"></i><i class="mid" style="flex:${st.unchecked}"></i><i class="est" style="flex:${st.estimated}"></i></dd><dd class="split"><span class="ok"><b>${n(st.confirmed)}</b> confirmed</span><span class="mid"><b>${n(st.unchecked)}</b> re-checking</span><span class="est"><b>${n(st.estimated)}</b> estimates</span></dd></div></dl></section>` : '';
     const ex = !DATA.ready ? skelShelf('Coming up', 'exH') : shelf(examples.every(c => dateEv(c) === 'confirmed') ? 'Coming up, dates confirmed' : 'Coming up', examples.slice(0, 10).map(c => card(c, null, 'tall')).join(''), '<a href="#/discover">Show all</a>', 'exH');
     const top = topSection(); /* nothing at all until a series has 3 reviews */
-    return active ? dash + top + live : hero + ex + tripsH('') + holShelf + top + how + live;
+    const sw = `<div class="scope-row">${scopeSwitch()}</div>`;
+    return active ? dash.replace('<!--scope-->', sw) + top + live : hero + sw + ex + tripsH('') + holShelf + top + how + live;
   },
   discover() {
     { const hq = hashParts().q, d = hq.get('do'), sp = hq.get('spec'), ho = hq.get('hol'); if (d != null) UI.do = HT && HT.INTERESTS.some(i => i.key === d) ? d : ''; if (sp) UI.spec = !DATA.ready || CONFS.some(c => c.specialty === sp) ? sp : 'All'; if (ho) UI.hol = HOL.length ? ho : ''; }
@@ -567,7 +594,7 @@ const VIEWS = {
     <div class="scrim m" data-act="filtersclose"></div>
     <section id="browse" aria-labelledby="brH"><div class="section"><h2 id="brH">Browse by specialty</h2><button type="button" class="linkbtn tile-more" data-act="browseall" aria-expanded="${UI.browseAll}">${UI.browseAll ? 'Show fewer' : 'Show all'}</button></div><div class="tiles">${browseTiles()}</div></section>
     <section id="topList" class="toplist" aria-labelledby="topH" hidden></section>
-    <div class="section"><h2 id="resH">Conferences</h2><span class="count" id="count" role="status"></span></div><p class="note qnote" id="qnote" hidden></p><div class="grid" id="results" aria-labelledby="resH"></div>`;
+    <div class="section"><h2 id="resH">Conferences</h2><span class="count" id="count" role="status"></span></div><div class="scope-row" id="scopeRow">${scopeSwitch()}</div><p class="note qnote" id="qnote" hidden></p><div class="grid" id="results" aria-labelledby="resH"></div>`;
   },
   wallet() {
     const p = S.profile, cap = S.receipts.filter(r => r.status === 'captured'), unclaimed = cap.reduce((a, r) => a + homeAmt(r), 0), pending = S.receipts.filter(r => r.status === 'claimed').reduce((a, r) => a + homeAmt(r), 0);
@@ -629,7 +656,8 @@ const VIEWS = {
   },
   cpd() {
     const p = S.profile, tot = cpdTotal(), pct = Math.min(100, Math.round(tot / (p.cpdTarget || 1) * 100)), es = S.cpd.slice().sort((a, b) => b.date.localeCompare(a.date)), left = Math.max(0, p.cpdTarget - tot);
-    const fut = upcoming().filter(c => c.specialty === p.specialty || true).sort((a, b) => b.cpdHours - a.cpdHours).slice(0, 4);
+    /* the doctor's specialty (any, when it has none coming), in scope, local first, published CPD hours first */
+    const futS = upcoming().filter(c => c.specialty === p.specialty), fut = inScope(futS.length ? futS : upcoming()).map((c, i) => [c, i]).sort((a, b) => ((b[0].cpdVerified && b[0].cpdHours) ? 1 : 0) - ((a[0].cpdVerified && a[0].cpdHours) ? 1 : 0) || a[1] - b[1]).map(x => x[0]).slice(0, 4);
     return `<div class="page-head"><div><h1>CPD</h1></div><div class="row"><button class="btn" data-act="exportcpd">Export log</button><button class="btn primary" data-act="addcpd">${icon('plus')} Add entry</button></div></div>${walletNav('cpd')}
     <div class="cols"><div class="panel"><div class="cpd-top">${dialSvg(pct, 'lg')}<div><b class="fig xl">${count(tot, String(tot))}<small>of ${esc(p.cpdTarget)} hrs</small></b><h2>${esc(p.cpdYear)} target · ${esc(p.cpdBody || 'your college')}</h2><p class="muted">${left ? `${left} hours to go.` : 'Target reached.'}</p><p class="note">Weighting: check your college · <a class="u" href="#/settings">Edit target</a></p></div></div>
       <h2 class="sub-h">Log</h2>${es.length ? `<table class="log"><thead><tr><th>Date</th><th>Activity</th><th>Source</th><th style="text-align:right">Hours</th><th></th></tr></thead><tbody>${es.map(e => `<tr><td>${esc(fmtD(e.date))}</td><td>${esc(e.title)}</td><td><span class="tag">${esc(e.source)}</span></td><td style="text-align:right;font-weight:700">${esc(e.hours)}</td><td><button class="icon-btn" data-act="rmcpd" data-id="${esc(e.id)}" aria-label="Delete entry">${icon('x')}</button></td></tr>`).join('')}</tbody></table>` : '<div class="empty"><h2>No hours logged</h2><p style="margin-top:16px"><button class="btn primary" data-act="addcpd">Add entry</button></p></div>'}</div>
@@ -1010,6 +1038,7 @@ function results() {
   const q = UI.q.trim();
   if (UI.spec !== 'All') L = L.filter(c => c.specialty === UI.spec);
   if (UI.region) L = L.filter(c => inRegion(c, UI.region));
+  else if (!q && !UI.country && !UI.city && scope() === 'ANZ') L = L.filter(isANZ); /* the scope (item 4); a search or a place overrides it */
   if (UI.city) L = L.filter(c => c.city === UI.city);
   if (UI.country) L = L.filter(c => c.country === UI.country);
   if (UI.month !== '') L = L.filter(c => new Date(c.start + 'T00:00:00').getMonth() === +UI.month || new Date(c.end + 'T00:00:00').getMonth() === +UI.month);
@@ -1038,6 +1067,7 @@ function results() {
   } else L.sort(srt[UI.sort]);
   drawTopList();
   if (!$('#results')) return;
+  const sr = $('#scopeRow'); if (sr) sr.hidden = !!(q || UI.region || UI.country || UI.city);
   const qn = $('#qnote'); if (qn) { qn.hidden = !shown; qn.textContent = shown ? `No exact match. Showing: ${shown}` : ''; }
   $('#count').textContent = `${L.length.toLocaleString('en-AU')} result${L.length === 1 ? '' : 's'}${cm.length ? ' · ' + plural(cm.length, 'course') : ''}${TM ? ` · ${HT.interestOf(UI.do).label.toLowerCase()} within 3 days` : ''}`;
   const nf = [UI.region || UI.country || UI.city, UI.month !== '', UI.hol, UI.cpd, UI.confirmed, UI.sort !== 'date', UI.spec !== 'All'].filter(Boolean).length, fn = $('#fN'), show = `Show ${L.length.toLocaleString('en-AU')} result${L.length === 1 ? '' : 's'}`; if (fn) { fn.hidden = !nf; fn.textContent = nf; } for (const b of [$('#fShow'), $('#sShow')]) if (b) b.textContent = show;
@@ -1999,6 +2029,7 @@ document.addEventListener('click', async e => {
   if (a === 'rpback') { if (byId(id)) return detail(id, false); return closeOverlay(); }
   if (a === 'dismissonboard') { S.onboard = { ...(S.onboard || {}), dismissed: true }; save(); render(); toast('Checklist hidden'); return; }
   if (a === 'leagain') { LE.sent = false; render(); const n = $('#le-kind'); if (n) n.focus(); return; }
+  if (a === 'scope') { setScope(el.dataset.v); document.querySelectorAll('[data-act=scope]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === scope()))); if (route() === 'discover' && $('#results')) { UI.limit = 48; results(); } else bgRender(); return; }
   if (a === 'clearfilters') { Object.assign(UI, { q: '', spec: 'All', region: '', country: '', city: '', month: '', cpd: 0, confirmed: '', hol: '', limit: 48, do: '', sort: 'date' }); history.replaceState(null, '', '#/discover'); if (!$('#overlay').hidden || FS.open) { const q = $('#q'); if (q) q.value = ''; syncFilters(); results(); return; } render(); const q = $('#q'); if (q) q.focus(); return; } /* don't put #main in the hash: the router would read it as a route */
   if (a === 'fset') { setFilter(el.dataset.k, el.dataset.v); if (el.classList.contains('tile')) { const h = $('#resH'); if (h) { h.setAttribute('tabindex', '-1'); h.focus(); } } return; }
   if (a === 'searchsheet') return searchSheet();

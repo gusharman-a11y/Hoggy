@@ -70,6 +70,17 @@ function slimConference(c) {
   if (c.attendees > 0 && c.attendeesSourceUrl) { o.attendees = c.attendees; o.attendeesSourceUrl = c.attendeesSourceUrl; }
   return o;
 }
-const api = { slimConference, SLIM_KEEP, dateEvidence, homeStats, discoverSummary, exampleConfs, travelLinks, addDays };
+/* Local first (improve item 4). Scope 'ANZ' (Australia & NZ) or '' (anywhere): a known doctor's country decides; signed
+   out, the time zone does (an unknown one counts as AU). localOrder keeps a list's order but puts the home country
+   first, then Australia and New Zealand, then the rest. */
+const isANZ = c => !!c && (c.countryCode === 'AU' || c.countryCode === 'NZ');
+const ANZ_TZ = /^(Australia\/|Pacific\/(Auckland|Chatham)$|Antarctica\/Macquarie$)/;
+function defaultScope({ known, country, timeZone }) {
+  if (known) return ['Australia', 'New Zealand', 'AU', 'NZ'].includes(country) ? 'ANZ' : '';
+  return !timeZone || ANZ_TZ.test(timeZone) || /^(Etc\/)?UTC$/.test(timeZone) ? 'ANZ' : '';
+}
+const localRank = (c, home) => (c.countryCode === home ? 2 : 0) + (isANZ(c) ? 1 : 0);
+const localOrder = (list, home) => list.map((c, i) => [c, i]).sort((a, b) => localRank(b[0], home) - localRank(a[0], home) || a[1] - b[1]).map(x => x[0]);
+const api = { isANZ, defaultScope, localOrder, slimConference, SLIM_KEEP, dateEvidence, homeStats, discoverSummary, exampleConfs, travelLinks, addDays };
 if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.HoggyStats = api;
 })(typeof window !== 'undefined' ? window : globalThis);

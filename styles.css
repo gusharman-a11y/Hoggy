@@ -141,6 +141,12 @@ a.u:hover,.linkbtn:hover{color:var(--accent)}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .count{color:var(--muted);font:var(--t-meta);font-variant-numeric:tabular-nums}
 .qnote{margin:-4px 0 16px}
+/* the Australia & NZ · Anywhere switch (improve item 4) */
+.scope-row{margin:24px 0 -16px}
+#scopeRow{margin:-4px 0 20px}
+.segc.scope{display:inline-flex;max-width:100%}
+.segc.scope button{flex:none;padding:0 14px;min-height:36px}
+@media (pointer:coarse){.segc.scope button{min-height:44px}}
 /* loading placeholders (improve item 3): the card's own boxes in the secondary fill, no animation */
 .card.skel{cursor:default}
 .card.skel .art{background:var(--card-2);aspect-ratio:4/3;border-radius:16px}
