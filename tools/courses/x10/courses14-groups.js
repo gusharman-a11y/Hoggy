@@ -24,7 +24,9 @@
      Added in courses wave 17: MediCademy, Abensberg (shop.medicademy.org/products/acls-provider-kurs, pals-provider-kurs): AHA
        ACLS / PALS provider dates with the venue on each date line.
      Added in courses wave 17: FranziskusSIM, St. Franziskus-Hospital Münster (sfh-muenster.de/.../fortbildungsangebote/
-       acls-providerkurs-aha, pals-providerkurs-aha): blended AHA courses (AHA e-learning, then two days in person). */
+       acls-providerkurs-aha, pals-providerkurs-aha): blended AHA courses (AHA e-learning, then two days in person).
+     Added in courses wave 18: the KACPR course schedule (Korea; www.kacpr.org/education/application-list.php, one page per day; parser
+       in courses18-kacpr.js): AHA ACLS and PALS provider courses at training sites tagged with a metropolitan city. */
 const fs = require('node:fs'), path = require('node:path');
 const MON = { jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6, jul: 7, aug: 8, sep: 9, oct: 10, nov: 11, dec: 12 };
 const iso = (y, m, d) => `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
@@ -34,7 +36,7 @@ const okDate = d => typeof d === 'string' && /^\d{4}-\d\d-\d\d$/.test(d) && new 
 const title = s => String(s).toLowerCase().replace(/(^|[\s'-])([a-z])/g, (m, a, b) => a + b.toUpperCase());
 
 /* NAEMT country names -> ISO; US state codes stay as region */
-const NAEMT_CC = { USA: 'US', 'UNITED KINGDOM': 'GB', SPAIN: 'ES', MEXICO: 'MX', BELGIUM: 'BE', ARGENTINA: 'AR', 'SAUDI ARABIA': 'SA', BOLIVIA: 'BO', PERU: 'PE', CHILE: 'CL', DENMARK: 'DK', 'UNITED ARAB EMIRATES': 'AE', 'TRINIDAD AND TOBAGO': 'TT', 'TRINIDAD & TOBAGO': 'TT', GREECE: 'GR', PORTUGAL: 'PT', INDIA: 'IN', JAPAN: 'JP', MOLDOVA: 'MD', AUSTRALIA: 'AU', CANADA: 'CA', 'EL SALVADOR': 'SV', POLAND: 'PL', SWITZERLAND: 'CH', KENYA: 'KE', 'KOREA, SOUTH': 'KR', ITALY: 'IT', FRANCE: 'FR', COLOMBIA: 'CO', ECUADOR: 'EC', GERMANY: 'DE', NETHERLANDS: 'NL', IRELAND: 'IE', ISRAEL: 'IL', 'COSTA RICA': 'CR', 'DOMINICAN REPUBLIC': 'DO', GUATEMALA: 'GT', HONDURAS: 'HN', PANAMA: 'PA', PARAGUAY: 'PY', URUGUAY: 'UY', VENEZUELA: 'VE', BRAZIL: 'BR', NORWAY: 'NO', SWEDEN: 'SE', AUSTRIA: 'AT', 'SOUTH AFRICA': 'ZA', SINGAPORE: 'SG', MALAYSIA: 'MY', PHILIPPINES: 'PH', THAILAND: 'TH', TAIWAN: 'TW', 'HONG KONG': 'HK', CHINA: 'CN', QATAR: 'QA', KUWAIT: 'KW', OMAN: 'OM', BAHRAIN: 'BH', JORDAN: 'JO', LEBANON: 'LB', EGYPT: 'EG', TURKEY: 'TR', ROMANIA: 'RO', SERBIA: 'RS', SLOVENIA: 'SI', SLOVAKIA: 'SK', 'CZECH REPUBLIC': 'CZ', LITHUANIA: 'LT', LATVIA: 'LV', ESTONIA: 'EE', CYPRUS: 'CY', MALTA: 'MT', LUXEMBOURG: 'LU', ICELAND: 'IS', FINLAND: 'FI', NIGERIA: 'NG', GHANA: 'GH', INDONESIA: 'ID', MONGOLIA: 'MN', ARMENIA: 'AM', GEORGIA: 'GE', KAZAKHSTAN: 'KZ', UKRAINE: 'UA', 'NEW ZEALAND': 'NZ' };
+const NAEMT_CC = { USA: 'US', 'UNITED KINGDOM': 'GB', SPAIN: 'ES', MEXICO: 'MX', BELGIUM: 'BE', ARGENTINA: 'AR', 'SAUDI ARABIA': 'SA', BOLIVIA: 'BO', PERU: 'PE', CHILE: 'CL', DENMARK: 'DK', 'UNITED ARAB EMIRATES': 'AE', 'TRINIDAD AND TOBAGO': 'TT', 'TRINIDAD & TOBAGO': 'TT', GREECE: 'GR', PORTUGAL: 'PT', INDIA: 'IN', JAPAN: 'JP', MOLDOVA: 'MD', AUSTRALIA: 'AU', CANADA: 'CA', 'EL SALVADOR': 'SV', POLAND: 'PL', SWITZERLAND: 'CH', KENYA: 'KE', 'KOREA, SOUTH': 'KR', ITALY: 'IT', FRANCE: 'FR', COLOMBIA: 'CO', ECUADOR: 'EC', GERMANY: 'DE', NETHERLANDS: 'NL', IRELAND: 'IE', ISRAEL: 'IL', 'COSTA RICA': 'CR', 'DOMINICAN REPUBLIC': 'DO', GUATEMALA: 'GT', HONDURAS: 'HN', PANAMA: 'PA', PARAGUAY: 'PY', URUGUAY: 'UY', VENEZUELA: 'VE', BRAZIL: 'BR', NORWAY: 'NO', SWEDEN: 'SE', AUSTRIA: 'AT', 'SOUTH AFRICA': 'ZA', SINGAPORE: 'SG', MALAYSIA: 'MY', PHILIPPINES: 'PH', THAILAND: 'TH', TAIWAN: 'TW', 'HONG KONG': 'HK', CHINA: 'CN', QATAR: 'QA', KUWAIT: 'KW', OMAN: 'OM', BAHRAIN: 'BH', JORDAN: 'JO', LEBANON: 'LB', EGYPT: 'EG', TURKEY: 'TR', ROMANIA: 'RO', SERBIA: 'RS', SLOVENIA: 'SI', SLOVAKIA: 'SK', 'CZECH REPUBLIC': 'CZ', LITHUANIA: 'LT', LATVIA: 'LV', ESTONIA: 'EE', CYPRUS: 'CY', MALTA: 'MT', LUXEMBOURG: 'LU', ICELAND: 'IS', FINLAND: 'FI', NIGERIA: 'NG', GHANA: 'GH', INDONESIA: 'ID', MONGOLIA: 'MN', ARMENIA: 'AM', GEORGIA: 'GE', KAZAKHSTAN: 'KZ', UKRAINE: 'UA', 'NEW ZEALAND': 'NZ', TUNISIA: 'TN', IRAQ: 'IQ' };
 
 module.exports = ({ lines, has, html, warn }) => {
   const courses = [], sessions = [];
@@ -300,17 +302,23 @@ module.exports = ({ lines, has, html, warn }) => {
     }
   }
 
-  if (sessions.some(s => s.courseId === 'aha-acls')) course({ id: 'aha-acls', name: 'Advanced Cardiovascular Life Support (ACLS), American Heart Association', certifyingBody: 'American Heart Association',
-    providers: [{ name: 'AHA training centres (Hospital Authority Hong Kong AETC; University of Toledo; ReAlive Würzburg; MediCademy Abensberg; FranziskusSIM Münster)', url: 'https://hkec.ha.org.hk/rtskh/AETC/course/aha', verified: true }],
-    countries: [...new Set(sessions.filter(s => s.courseId === 'aha-acls').map(s => s.country))].sort(), typicalLength: '1–2 days (renewal: 1 day or less)',
-    variants: { full: 'ACLS Provider', renewal: 'ACLS Renewal (current ACLS card needed)' }, relatedCourses: ['als2', 'rcuk-als', 'erc-als', 'nz-acls'],
-    notes: 'AHA instructor-led ACLS classes listed with dates by the training centre. HeartCode skills-check-only slots are not included.' });
-
-  if (sessions.some(s => s.courseId === 'aha-pals')) course({ id: 'aha-pals', name: 'Pediatric Advanced Life Support (PALS), American Heart Association (training-centre classes)', certifyingBody: 'American Heart Association',
-    providers: [{ name: 'AHA training centres (Hospital Authority Hong Kong AETC; University of Toledo; ReAlive Würzburg; MediCademy Abensberg; FranziskusSIM Münster)', url: 'https://hkec.ha.org.hk/rtskh/AETC/course/aha', verified: true }],
-    countries: [...new Set(sessions.filter(s => s.courseId === 'aha-pals').map(s => s.country))].sort(), typicalLength: '1–2 days (renewal: 1 day or less)',
-    variants: { full: 'PALS Provider', renewal: 'PALS Renewal (current PALS card needed)' }, relatedCourses: ['pals', 'apls', 'rcuk-epals', 'erc-epals'],
-    notes: 'AHA instructor-led PALS classes listed with dates by the training centre (HK, US, DE). The core "pals" entry (AU/NZ, AHA site blocked) is kept separate and unverified.' });
+  /* ================= KACPR (Korea): AHA ACLS / PALS provider courses on KACPR's schedule (courses wave 18) ================= */
+  {
+    const kacpr = require('./courses18-kacpr');
+    const T = { AP: 'aha-acls', PP: 'aha-pals' };
+    for (const r of kacpr.rows({ html, lines, has, warn: () => {}, from: '2026-12-01', to: '2027-02-28' })) {
+      const id = T[r.code]; if (!id || !/Provider$/.test(r.name)) continue;
+      const d = r.detail; if (!d || !kacpr.open(d.audience)) continue; /* closed groups (one hospital's staff, one college's students) and runs not naming doctors */
+      const pm0 = d.period.match(/^(\d{4})\.(\d\d)\.(\d\d)(?: ~ (\d{4})\.(\d\d)\.(\d\d))?$/), pm = pm0 && (pm0[4] ? pm0 : [...pm0.slice(0, 4), pm0[1], pm0[2], pm0[3]]); if (!pm) continue;
+      sess({ id: slug(id, 'kr', r.city, pm[1] + '-' + pm[2] + '-' + pm[3], r.ref), courseId: id, variant: 'full', provider: `${r.site} (KACPR training site)`, city: r.city, region: 'KR', country: 'KR', venue: d.venue || r.site,
+        start: `${pm[1]}-${pm[2]}-${pm[3]}`, end: `${pm[4]}-${pm[5]}-${pm[6]}`,
+        ...(d.fee ? { priceFrom: d.fee, currency: 'KRW', priceNote: 'course fee; KACPR associate membership and the AHA e-book are paid on top' } : {}),
+        seatsStatus: r.status === 'open' && r.applied != null && r.applied >= r.places ? 'full' : r.status, ...(r.places != null ? { availabilityText: `${r.applied} applied / ${r.places} places (KACPR schedule)` } : {}),
+        bookingUrlNote: 'KACPR course page (registration needs a KACPR account)',
+        src: d.url, quote: d.quote, sourceKind: 'KACPR (AHA training center) course page: site, dates, audience', sourceRef: 'kacpr:' + r.ref,
+        sessionNote: `Taught in Korean at a KACPR training site; KACPR is an AHA-authorised training center that oversees these training sites. ${kacpr.CITY[r.cityKo] ? `City from the site's tag [${r.cityKo}]` : 'City from the venue address'}` });
+    }
+  }
 
   /* ================= Society for Acute Medicine: FAMUS courses (listing + course pages) ================= */
   {
