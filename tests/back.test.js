@@ -10,8 +10,8 @@ test('opening a conference pushes #/conference/<id>; closing goes back; Back clo
   assert.match(app, /history\.pushState\(null, '', h\)/, 'openConf pushes the conference address');
   assert.match(app, /if \(a === 'open'\) \{[^\n]*return openConf\(id\); \}/, 'a card opens through openConf');
   for (const w of ["if (a === 'close') return dismissSheet();", "if (e.target === ov && md === ov) return dismissSheet();", "if (e.key === 'Escape' && !$('#overlay').hidden) dismissSheet();"]) assert.ok(app.includes(w), w);
-  assert.match(app, /function dismissSheet\(\) \{ if \(SHEET\.hash && location\.hash === SHEET\.hash && !\$\('#overlay'\)\.hidden\) history\.back\(\);/);
-  assert.match(app, /if \(SHEET\.hash && location\.hash !== SHEET\.hash && location\.hash === SHEET\.under && !\$\('#overlay'\)\.hidden\) \{ SHEET\.hash = null; closeOverlay\(true\); return; \}/, 'Back to the page underneath: no render, no scroll to top');
+  assert.match(app, /if \(SHEET\.hash && location\.hash === SHEET\.hash && !\$\('#overlay'\)\.hidden\) history\.back\(\); else closeOverlay\(\);/);
+  assert.match(app, /if \(SHEET\.hash && location\.hash !== SHEET\.hash && location\.hash === SHEET\.under && !\$\('#overlay'\)\.hidden\) \{ const back = \{ hash: SHEET\.hash, under: SHEET\.under \}; SHEET\.hash = null; closeOverlay\(true\); SHEET\.back = back; return; \}/, 'Back to the page underneath: no render, no scroll to top');
   assert.match(app, /if \(m\[1\] === 'conference'\) return openConf\(id\);/, 'a loaded #/conference/<id> opens over Discover, with Back to it');
   assert.match(app, /const curHash = \(\) => SHEET\.hash && location\.hash === SHEET\.hash && SHEET\.under \? SHEET\.under : location\.hash;/, 'the page underneath stays the route while the sheet is open');
 });
@@ -29,4 +29,13 @@ test('Discover search and filters round-trip through the address', () => {
   g.readDiscHash(new URLSearchParams('q=ANZCA%20Annual&region=Europe&month=3'));
   assert.deepEqual([UI2.q, UI2.region, UI2.month, UI2.cpd], ['ANZCA Annual', 'Europe', '3', 0]);
   assert.equal(make({ ...UI, q: '', region: '', month: '' }).discHash(), '#/discover', 'defaults: a bare address');
+});
+
+test('F9 and F10: no-hash pages, Forward, odd addresses; Back closes the filter sheet, search sheet and sign-in', () => {
+  assert.match(app, /SHEET\.under = location\.hash; history\.pushState/, 'the bare address is a page too');
+  assert.match(app, /if \(SHEET\.back && location\.hash === SHEET\.back\.hash && \$\('#overlay'\)\.hidden\)/, 'Forward reopens without a new entry');
+  assert.match(app, /\(\[A-Za-z0-9-\]\{1,80\}\)\(\?:\[\?&\]\.\*\)\?\$/, 'capitals and a query string');
+  assert.match(app, /history\.pushState\(\{ hoggySheet: kind \}, '', location\.href\)/);
+  assert.match(app, /if \(on && !FS\.open\) pushModal\('filters'\);/);
+  assert.match(app, /pushModal\('search'\);/); assert.match(app, /if \(fromPage\) pushModal\('signin'\);/);
 });

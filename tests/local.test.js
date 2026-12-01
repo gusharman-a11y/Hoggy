@@ -52,3 +52,17 @@ test('app wiring: one switch, scope in Discover and Home, Upcoming CPD by specia
   assert.match(app, /if \(r\.length < 4 && spec && !profileKnown\(\)\)/);
   assert.match(app, /SCOPE_KEY = 'hoggy\.scope'/);
 });
+
+test('F8: signed out, the time zone sets the country and state; unknown names none', () => {
+  assert.deepEqual(HS.tzHome('Pacific/Auckland'), { country: 'New Zealand', code: 'NZ', state: '' });
+  assert.deepEqual(HS.tzHome('Pacific/Chatham'), { country: 'New Zealand', code: 'NZ', state: '' });
+  assert.equal(HS.tzHome('Australia/Perth').state, 'WA'); assert.equal(HS.tzHome('Australia/Brisbane').state, 'QLD');
+  assert.equal(HS.tzHome('Australia/Hobart').state, 'TAS'); assert.equal(HS.tzHome('Australia/Darwin').state, 'NT');
+  assert.equal(HS.tzHome('Australia/Adelaide').state, 'SA'); assert.equal(HS.tzHome('Australia/Melbourne').state, 'VIC');
+  assert.equal(HS.tzHome('Australia/Sydney').state, 'NSW');
+  assert.equal(HS.tzHome('Europe/London'), null); assert.equal(HS.tzHome(''), null);
+  const nz = HS.localOrder(HS.exampleConfs(ALL.filter(HS.isANZ), DAY, 12), 'NZ'), k = nz.map(c => c.countryCode);
+  assert.ok(k.includes('NZ') && k.lastIndexOf('NZ') < k.indexOf('AU'), 'NZ rows first for a New Zealander: ' + k.join(','));
+  const app = read('app.js');
+  assert.match(app, /const myRegion = \(\) => \{ if \(profileKnown\(\)\) return HC\.regionOf\(S\.profile\); const t = tzHome\(\); return t \? t\.state : ''; \};/);
+});

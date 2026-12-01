@@ -276,13 +276,15 @@ function bgRender() {
   const y = window.scrollY; render(); if (window.scrollY !== y) window.scrollTo(0, y);
 }
 const MOTION = window.HoggyMotion || null;
-function render() { applyTheme(); renderNav(); const r = route(); document.body.dataset.route = r; { const k = hashParts().parts.join('/'); if (FS.route !== k) { FS.open = false; FS.route = k; } } document.body.classList.toggle('filters-open', FS.open); $('#main').innerHTML = netBanner() + (!DATA.ready && S.trips.length && !['settings', 'list-event', 'discover', 'courses'].includes(r) ? `<div class="page-head"><div><h1>${r === 'home' ? 'Welcome back' : esc(ROUTES[r][0])}</h1></div></div><div class="grid" aria-busy="true">${skelCards(4)}</div>` : VIEWS[r]()) + appFooter(); (AFTER[r] || (() => { }))(); document.title = r === 'home' ? 'Hoggy · Medical conferences and courses' : `${r === 'settings' ? 'Settings' : ROUTES[r][0]} · Hoggy`; const h1 = $('#main h1'), st = $('#sideTitle'); if (st) st.textContent = r === 'home' || !h1 ? '' : h1.textContent; onScroll(); if (MOTION) MOTION.scan($('#main')); }
+function render() { applyTheme(); renderNav(); const r = route(); document.body.dataset.route = r; { const k = hashParts().parts.join('/'); if (FS.route !== k) { FS.open = false; FS.route = k; if (MODAL.kind === 'filters') MODAL.kind = null; } } document.body.classList.toggle('filters-open', FS.open); $('#main').innerHTML = netBanner() + (!DATA.ready && S.trips.length && !['settings', 'list-event', 'discover', 'courses'].includes(r) ? `<div class="page-head"><div><h1>${r === 'home' ? 'Welcome back' : esc(ROUTES[r][0])}</h1></div></div><div class="grid" aria-busy="true">${skelCards(4)}</div>` : VIEWS[r]()) + appFooter(); (AFTER[r] || (() => { }))(); document.title = r === 'home' ? 'Hoggy · Medical conferences and courses' : `${r === 'settings' ? 'Settings' : ROUTES[r][0]} · Hoggy`; const h1 = $('#main h1'), st = $('#sideTitle'); if (st) st.textContent = r === 'home' || !h1 ? '' : h1.textContent; onScroll(); if (MOTION) MOTION.scan($('#main')); }
 /* phones: the large title scrolls away and its name settles, small and centred, in the translucent bar (Apple) */
 function onScroll() { const h = $('#main h1'), y = h ? h.getBoundingClientRect().bottom : 0; document.body.classList.toggle('scrolled', window.scrollY > 4 && y < 44); }
 { let raf = 0; window.addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; onScroll(); }); }, { passive: true }); }
 /* the filter sheet (phones): open state survives the re-render a changed filter causes, and resets on a new page */
 const FS = { open: false, route: '' };
 function filterSheet(on, focus) {
+  if (on && !FS.open) pushModal('filters');
+  else if (!on && MODAL.kind === 'filters') { MODAL.kind = null; if (history.state && history.state.hoggySheet === 'filters') history.back(); }
   FS.open = !!on; document.body.classList.toggle('filters-open', FS.open);
   const b = $('[data-act=filters]'); if (b) b.setAttribute('aria-expanded', String(FS.open));
   if (focus) { const t = FS.open ? $('#fsheet select, #fsheet input') : b; if (t) t.focus({ preventScroll: true }); }
@@ -934,7 +936,7 @@ const inScope = L => localFirst(scope() === 'ANZ' ? L.filter(isANZ) : L);
 const scopeSwitch = () => { const v = scope(); return `<div class="segc scope" role="group" aria-label="Where">${[['ANZ', 'Australia & NZ'], ['', 'Anywhere']].map(([k, l]) => `<button type="button" data-act="scope" data-v="${k}" aria-pressed="${v === k}">${l}</button>`).join('')}</div>`; };
 /* school holidays to show: the doctor's state (or NZ) when known, else every AU and NZ region */
 const holCode = () => { const r = myRegion(), c = homePlace(); return r && HOL.some(h => h.code === r) ? r : c === 'NZ' && HOL.some(h => h.code === 'NZ') ? 'NZ' : c === 'AU' && profileKnown() ? 'AU' : 'ANZ'; };
-const matchScore = c => (c.specialty === S.profile.specialty ? 50 : 0) + (c.country === S.profile.country ? 25 : 0) + (c.region === 'Asia-Pacific' ? 5 : 0) + c.cpdHours;
+const matchScore = c => (c.specialty === S.profile.specialty ? 50 : 0) + (c.country === homeCountry() ? 25 : 0) + (c.region === 'Asia-Pacific' ? 5 : 0) + c.cpdHours;
 const VIEWS = {
   home() {
     const p = S.profile, trips = S.trips.filter(t => t.status === 'planned').sort((a, b) => ofTrip(a).start.localeCompare(ofTrip(b).start)), next = trips.find(t => ofTrip(t).end >= today()) || trips[0];
@@ -1140,7 +1142,10 @@ const sessionById = id => COURSES.sessions.find(s => s.id === id) || null;
 const haveSessions = id => COURSES.full || COURSES.have.has(id);
 /* list filters (place: '' all, 'AU', or 'w:Europe'; lang: 'en' English or not stated, 'any', or a language) and the course page filters */
 const CUI = { course: '', state: '', city: '', month: '', country: '', lang: 'en', limit: 25, place: null, listLang: 'en', q: '', lim: 24 };
-const homePlace = () => HC.countryCodeOf(S.profile.country);
+/* signed out, the time zone stands in for the country and state (Auckland: New Zealand; Perth: WA); signed in, the profile */
+const tzHome = () => profileKnown() ? null : window.HoggyStats.tzHome(timeZone());
+const homeCountry = () => { const t = tzHome(); return t ? t.country : S.profile.country; };
+const homePlace = () => { const t = tzHome(); return t ? t.code : HC.countryCodeOf(S.profile.country); };
 const listPlace = () => CUI.place == null ? homePlace() : CUI.place;
 const monthLabel = ym => new Date(ym + '-01T00:00:00').toLocaleDateString('en-AU', { month: 'long', year: 'numeric' });
 const extA = (url, label, cls = 'btn sm') => `<a class="${cls}" data-act="ext" target="_blank" rel="noopener noreferrer" href="${esc(safeUrl(url))}">${label} ${icon('ext')}</a>`;
@@ -1150,7 +1155,7 @@ const certRows = () => (S.certs || []).map(c => ({ ...c, st: HC.certStatus(c.exp
 const STATUS_PILL = { valid: 'g', due6: 'w', due3: 'w', expired: 'b', unknown: '' };
 const statusPill = st => `<span class="pill ${STATUS_PILL[st]}">${esc(HC.STATUS_LABEL[st])}</span>`;
 function whenText(iso) { const d = HC.daysBetween(today(), iso); if (d === 0) return 'today'; const a = Math.abs(d), t = a < 45 ? plural(a, 'day') : plural(Math.round(a / 30.44), 'month'); return d > 0 ? 'in ' + t : t + ' ago'; }
-const myRegion = () => HC.regionOf(S.profile);
+const myRegion = () => { if (profileKnown()) return HC.regionOf(S.profile); const t = tzHome(); return t ? t.state : ''; };
 const findHref = id => '#/courses/' + encodeURIComponent(id) + (myRegion() ? '?state=' + encodeURIComponent(myRegion()) : '');
 const segToggle = cur => `<nav class="seg" aria-label="Show"><a href="#/discover" ${cur === 'discover' ? 'aria-current="page"' : ''}>Conferences</a><a href="#/courses" ${cur === 'courses' ? 'aria-current="page"' : ''}>Courses</a></nav>`;
 const walletNav = cur => `<nav class="seg subnav" aria-label="Wallet">${[['wallet', 'Overview'], ['receipts', 'Receipts'], ['claims', 'Claims'], ['cpd', 'CPD'], ['certs', 'Certificates']].map(([k, l]) => `<a href="#/${k}" ${k === cur ? 'aria-current="page"' : ''}>${l}</a>`).join('')}</nav>`;
@@ -1299,7 +1304,7 @@ function courseListView() {
     ${sel('cPlace', 'Country or region', placeOpts.map(([v, l]) => `<option value="${esc(v)}" ${v === place ? 'selected' : ''}>${esc(l)}</option>`).join(''))}
     ${sel('cListLang', 'Language', `<option value="en" ${lang === 'en' ? 'selected' : ''}>English (or not stated)</option><option value="any" ${lang === 'any' ? 'selected' : ''}>Any language</option>${langs.map(l => `<option value="${esc(l)}" ${l === lang ? 'selected' : ''}>Taught in ${esc(l)}</option>`).join('')}`)}</div>
     <div class="fsheet-foot"><button type="button" class="btn primary" data-act="filtersclose">Show courses</button></div></div></div><div class="scrim" data-act="filtersclose"></div>`;
-  const hits = q ? new Set(HC.searchCourses(COURSES.cat, q, COURSES.summary, { country: S.profile.country }).map(c => c.id)) : null, match = c => !hits || hits.has(c.id);
+  const hits = q ? new Set(HC.searchCourses(COURSES.cat, q, COURSES.summary, { country: homeCountry() }).map(c => c.id)) : null, match = c => !hits || hits.has(c.id);
   const inFam = new Set([].concat(...HC.FAMILIES.map(f => f.members.map(m => m[0]))));
   const here = c => HC.countFor(COURSES.summary[c.id], place, lang).n;
   const fams = HC.FAMILIES.filter(f => f.members.some(([id]) => { const c = courseOf(id); return c && match(c); })).map(f => familyPanel(f, place, lang, '')).join('');
@@ -1458,7 +1463,7 @@ function searchSheet() {
     <details class="sstep"><summary><h3 id="sWhenH">When</h3><span id="sWhenV">${UI.month !== '' ? esc(MONTHS[+UI.month]) : 'Any month'}</span></summary>${monthChips('sWhenH')}${HOL.length ? '<label class="switch"><span>In AU or NZ school holidays</span><input type="checkbox" role="switch" data-fk="hol"></label>' : ''}</details>
     <details class="sstep"><summary><h3 id="sSpecH">Specialty</h3><span id="sSpecV">${UI.spec !== 'All' ? esc(UI.spec) : 'Any specialty'}</span></summary>${specPicker()}</details>
     <div class="sfoot"><button type="button" class="linkbtn" data-act="clearfilters">Clear all</button><button type="button" class="btn dark" data-act="sshow" id="sShow">Show results</button></div></div></div>`, true);
-  syncFilters(); results();
+  pushModal('search'); syncFilters(); results();
 }
 /* Discover's search and filters live in the address (#/discover?q=…&region=…), so Back, reload and a shared link keep
    them (item 5). Only what differs from the defaults is written. */
@@ -1493,7 +1498,7 @@ function results() {
      the weakest word is dropped and the rest shown, unless a course matched every word. */
   let cm = [], shown = '', score = null;
   if (q) {
-    const o = { country: S.profile.country, specialty: S.profile.specialty }, r = HSR.search(L, q, o);
+    const o = { country: homeCountry(), specialty: S.profile.specialty }, r = HSR.search(L, q, o);
     score = new Map(r.rows.map((c, i) => [c, r.scores[i]]));
     cm = COURSES.cat ? HC.searchCourses(COURSES.cat, q, COURSES.summary, o) : [];
     if (r.exact) L = r.rows;
@@ -1794,12 +1799,27 @@ const SHEET = { under: null, hash: null };
 function openConf(id) {
   const h = '#/conference/' + encodeURIComponent(id);
   if (SHEET.hash && location.hash === SHEET.hash) history.replaceState(null, '', h); /* one conference to another: same entry */
-  else if (location.hash !== h) { SHEET.under = location.hash || '#/home'; history.pushState(null, '', h); }
-  SHEET.hash = h; detail(id);
+  else if (location.hash !== h) { SHEET.under = location.hash; history.pushState(null, '', h); } /* '' (no hash) is a page too (F9) */
+  SHEET.hash = h; SHEET.back = null; detail(id);
 }
-function dismissSheet() { if (SHEET.hash && location.hash === SHEET.hash && !$('#overlay').hidden) history.back(); else closeOverlay(); }
+/* the address of the page under the sheet ('' = the bare site address) */
+const underUrl = () => SHEET.under || location.pathname + location.search;
+function dismissSheet() {
+  if (MODAL.kind && history.state && history.state.hoggySheet === MODAL.kind) { MODAL.kind = null; closeOverlay(true); history.back(); return; } /* search sheet, sign-in (F10) */
+  if (SHEET.hash && location.hash === SHEET.hash && !$('#overlay').hidden) history.back(); else closeOverlay();
+}
+/* ---------- Back closes the filter sheet, the search sheet and sign-in too (F10) ----------
+   Opening one adds an entry with the same address (history.state.hoggySheet); Back (popstate) closes it. Closing it with
+   X, Escape or the scrim goes back the same way; code that closes it and moves on swaps the entry instead. */
+const MODAL = { kind: null };
+function pushModal(kind) { if (MODAL.kind) return; MODAL.kind = kind; history.pushState({ hoggySheet: kind }, '', location.href); }
+window.addEventListener('popstate', () => {
+  if (!MODAL.kind || (history.state && history.state.hoggySheet === MODAL.kind)) return;
+  const k = MODAL.kind; MODAL.kind = null; if (k === 'filters') filterSheet(false, true); else closeOverlay(true);
+});
 function closeOverlay(keepHash) {
-  if (SHEET.hash && location.hash === SHEET.hash && SHEET.under) history.replaceState(null, '', SHEET.under);
+  if (MODAL.kind && MODAL.kind !== 'filters') { if (history.state && history.state.hoggySheet === MODAL.kind) history.replaceState(null, '', location.href); MODAL.kind = null; }
+  if (SHEET.hash && location.hash === SHEET.hash && SHEET.under != null) history.replaceState(null, '', underUrl());
   SHEET.hash = null; delete $('#overlay').dataset.conf;
   if (!keepHash && reviewHash()) history.replaceState(null, '', '#/discover'); const o = $('#overlay'); const pv = o._prev && o._prev.isConnected ? o._prev : null; o._prev = null; o.hidden = true; o.className = 'overlay'; o.innerHTML = ''; document.body.style.overflow = ''; $('.app').inert = false; if (pv) pv.focus({ preventScroll: true }); }
 /* the line under "When": what Hoggy read, where, and when (B30) */
@@ -2324,6 +2344,7 @@ const regionField = (country, cur, id) => { const L = country === 'Australia' ? 
 function authDialog(title, then, opts = {}) {
   if (NET.trouble && !NET.online) return openOverlay(`<div class="sheet center" role="dialog" aria-modal="true" aria-labelledby="atH"><div style="padding:22px"><div class="row" style="justify-content:space-between;margin-bottom:12px"><h2 id="atH" style="font-size:22px;margin:0">Sign-in unavailable</h2><button type="button" class="icon-btn" data-act="close" aria-label="Close" autofocus>${icon('x')}</button></div><p style="color:var(--muted)">${TROUBLE}</p><div class="row" style="margin:18px 0 4px;justify-content:flex-end"><button class="btn" data-act="close">Close</button><button class="btn primary" data-act="retry">Try again</button></div></div></div>`, true);
   let mode = opts.mode || 'login', email = '', msg = '', offerSignin = false;
+  const fromPage = $('#overlay').hidden; /* opened over a page (not over a conference): Back closes it (F10) */
   const prof = { name: S.profile.name || '', specialty: S.profile.specialty, country: S.profile.country, region: S.profile.region || '' };
   const specs = window.HoggySpecialties ? HoggySpecialties.DATA.canonical : [...new Set(CONFS.map(c => c.specialty))].sort();
   const draw = () => { const reg = mode === 'register'; openOverlay(`<div class="sheet center" role="dialog" aria-modal="true" aria-labelledby="afH"><form id="af" novalidate style="padding:22px"><div class="row" style="justify-content:space-between;margin-bottom:14px"><h2 id="afH" style="font-size:24px;margin:0">${esc(title || (reg ? 'Create account' : 'Welcome back'))}</h2><button type="button" class="icon-btn" data-act="close" aria-label="Close">${icon('x')}</button></div>
@@ -2362,7 +2383,7 @@ function authDialog(title, then, opts = {}) {
         if (!then) { if (route() !== 'home') location.hash = '#/home'; }
       }
       render(); if (then) then(); }); };
-  draw();
+  draw(); if (fromPage) pushModal('signin');
 }
 function renderAcct() { const a = $('#acct'); if (!a) return; a.innerHTML = !NET.online ? `<span class="acct-note">${NET.trouble ? 'Sign-in unavailable' : 'Saved on this device'}</span>` : NET.user ? `<a class="acct-chip" href="#/settings" title="Signed in as ${esc(NET.user.email || NET.user.name)}"><span class="avatar" aria-hidden="true">${esc((firstName(NET.user.name || NET.user.email || '?') || '?').slice(0, 1).toUpperCase())}</span><span class="acct-name">${esc(firstName(NET.user.name || '') || NET.user.email)}</span></a><button class="btn sm ghost" data-act="signout">Sign out</button>` : '<button class="btn sm" data-act="signin">Sign in</button>'; }
 
@@ -2371,8 +2392,9 @@ function noteTrouble(on) { if (!!NET.trouble === !!on) return; NET.trouble = !!o
 /* links from the server-rendered pages: #/conference/<id>, #/report/conference/<id>, #/report/course/<id> */
 const DEEP = { wait: null };
 function deepLink() {
-  const m = location.hash.match(/^#\/(conference|report\/conference|report\/course)\/([a-z0-9-]{1,80})$/); if (!m) return false;
-  const id = m[2];
+  /* a conference address with capitals or a query string still opens it (F9) */
+  const m = location.hash.match(/^#\/(conference|report\/conference|report\/course)\/([A-Za-z0-9-]{1,80})(?:[?&].*)?$/); if (!m) return false;
+  const id = m[2].toLowerCase();
   if (m[1] === 'report/course') { history.replaceState(null, '', '#/courses/' + id); render(); reportDialog('course', id); return true; }
   history.replaceState(null, '', '#/discover'); render();
   const open = () => { if (!byId(id)) return toast('Listing removed'); if (m[1] === 'conference') return openConf(id); detail(id); if (m[1] === 'report/conference') reportDialog('conference', id); };
@@ -2515,7 +2537,7 @@ document.addEventListener('click', async e => {
   if (a === 'clearfilters') { Object.assign(UI, { q: '', spec: 'All', region: '', country: '', city: '', month: '', cpd: 0, confirmed: '', hol: '', limit: 48, do: '', sort: 'date' }); history.replaceState(null, '', '#/discover'); if (!$('#overlay').hidden || FS.open) { const q = $('#q'); if (q) q.value = ''; syncFilters(); results(); return; } render(); const q = $('#q'); if (q) q.focus(); return; } /* don't put #main in the hash: the router would read it as a route */
   if (a === 'fset') { setFilter(el.dataset.k, el.dataset.v); if (el.classList.contains('tile')) { const h = $('#resH'); if (h) { h.setAttribute('tabindex', '-1'); h.focus(); } } return; }
   if (a === 'searchsheet') return searchSheet();
-  if (a === 'sshow') { closeOverlay(); return results(); }
+  if (a === 'sshow') { dismissSheet(); return results(); }
   if (a === 'browseall') { UI.browseAll = !UI.browseAll; const t = $('#browse .tiles'); if (t) t.innerHTML = browseTiles(); el.textContent = UI.browseAll ? 'Show fewer' : 'Show all'; el.setAttribute('aria-expanded', String(UI.browseAll)); syncFilters(); return; }
   if (a === 'tripwin') { const m = $('#mtrip'); if (m) { m.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); const f = m.querySelector('[aria-pressed=true]') || m.querySelector('button'); if (f) f.focus({ preventScroll: true }); } return; }
   if (a === 'share') { const c = byId(id); if (!c) return; const url = location.origin + '/conferences/' + encodeURIComponent(c.id); try { if (navigator.share) await navigator.share({ title: c.name, url }); else { await navigator.clipboard.writeText(url); toast('Link copied'); } } catch (er) { } return; }
@@ -2641,7 +2663,9 @@ document.addEventListener('keydown', e => {
 });
 window.addEventListener('hashchange', () => {
   /* Back from a conference to the page it was opened from: close the sheet, leave the page as it is (item 5) */
-  if (SHEET.hash && location.hash !== SHEET.hash && location.hash === SHEET.under && !$('#overlay').hidden) { SHEET.hash = null; closeOverlay(true); return; }
+  if (SHEET.hash && location.hash !== SHEET.hash && location.hash === SHEET.under && !$('#overlay').hidden) { const back = { hash: SHEET.hash, under: SHEET.under }; SHEET.hash = null; closeOverlay(true); SHEET.back = back; return; }
+  /* Forward into the conference just closed: open it on its own entry, no new one (F9) */
+  if (SHEET.back && location.hash === SHEET.back.hash && $('#overlay').hidden) { const id = decodeURIComponent(location.hash.slice('#/conference/'.length)); if (byId(id)) { SHEET.under = SHEET.back.under; SHEET.hash = location.hash; SHEET.back = null; detail(id); return; } }
   if (deepLink()) return; if (reviewHash()) { closeOverlay(true); render(); return openReviewLink(); } if (!knownRoute()) return; if (HOSP_ROUTES.some(([k]) => k === route())) { HOSP.pend = HOSP.team = HOSP.finance = null; } closeOverlay(); const go = () => { render(); $('#main').focus({ preventScroll: true }); window.scrollTo(0, 0); }; if (MOTION && FS.route !== hashParts().parts.join('/')) MOTION.swap(go); else go(); });
 S.certs = Array.isArray(S.certs) ? S.certs : []; /* trips and saved ids are checked against the list when it arrives (confsReady) */
 NET.offline = navigator.onLine === false;

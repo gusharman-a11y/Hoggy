@@ -240,6 +240,48 @@ async function search(p, q) { await p.fill('#q', q); await p.waitForTimeout(350)
         await q3.waitForFunction(() => /“.+”/.test(document.querySelector('#overlay').textContent), null, { timeout: 8000 });
         check(6, tag, 'F3: Try again refetches and fills the page', !(await q3.locator('#overlay .row-fail').count()), String(n0));
         await c3.close();
+        /* F8: signed out in Auckland and in Perth */
+        const L6 = (await (await fetch(B + '/api/conferences?view=slim')).json()).conferences, cc6 = new Map(L6.map(c => [c.id, c.countryCode]));
+        const cA = await browser.newContext({ viewport: vp, deviceScaleFactor: 1, timezoneId: 'Pacific/Auckland' }), qa = await cA.newPage(); qa.on('pageerror', e => errors.push(String(e)));
+        await qa.goto(B + '/'); await qa.waitForSelector('#main section[aria-labelledby=exH] .shelf > article.card');
+        const firstA = await qa.evaluate(() => [...document.querySelectorAll('#main section[aria-labelledby=exH] .shelf > article.card')].map(e => e.dataset.id));
+        const codesA = firstA.map(id => cc6.get(id)), nzN = codesA.filter(c => c === 'NZ').length;
+        const textA = await qa.textContent('#main');
+        check(6, tag, 'F8: Auckland, signed out: the first shelf starts with its NZ rows; no "NSW" on the page', nzN > 0 && codesA.slice(0, nzN).every(c => c === 'NZ') && !/\bNSW\b/.test(textA), codesA.join(','));
+        await shot(qa, `${tag}-6-home-auckland`); await cA.close();
+        const cP = await browser.newContext({ viewport: vp, deviceScaleFactor: 1, timezoneId: 'Australia/Perth' }), qp = await cP.newPage();
+        await qp.goto(B + '/'); await qp.waitForSelector('#main .shelf article.card:not(.skel)'); await qp.waitForTimeout(500);
+        const hp = await qp.evaluate(() => [...document.querySelectorAll('#main .shelf-sec h2')].map(h => h.textContent));
+        check(6, tag, 'F8: Perth: "Near WA school holidays", never NSW', hp.includes('Near WA school holidays') && !hp.some(h => /NSW/.test(h)), hp.join(' | '));
+        await cP.close();
+        /* F9 and F10: Back */
+        const cB = await browser.newContext({ viewport: vp, deviceScaleFactor: 1, timezoneId: 'Australia/Sydney' }), qb = await cB.newPage(); qb.on('pageerror', e => errors.push(String(e)));
+        const sb = () => qb.evaluate(() => ({ hash: location.hash, y: Math.round(scrollY), open: !document.querySelector('#overlay').hidden, len: history.length, filters: document.body.classList.contains('filters-open') }));
+        await qb.goto(B + '/'); await qb.waitForSelector('#main .shelf article.card:not(.skel)');
+        await qb.evaluate(() => window.scrollTo(0, 480)); await qb.waitForTimeout(300); const y0 = (await sb()).y;
+        const cardH = await qb.evaluate(() => { const c = [...document.querySelectorAll('#main .shelf > article.card')].find(e => { const r = e.getBoundingClientRect(); return r.top > 60 && r.bottom < innerHeight - 60 && r.left >= 0 && r.right <= innerWidth; }); return c && c.dataset.id; });
+        await qb.click(`#main .shelf > article.card[data-id="${cardH}"] .card-link`); await qb.waitForSelector('#overlay .dt');
+        await qb.goBack(); await qb.waitForTimeout(500); const a1 = await sb();
+        check(6, tag, 'F9a: no hash, Home scrolled, open, Back: scroll held', y0 > 300 && a1.y === y0 && !a1.open && a1.hash === '', `${y0} -> ${a1.y} ${a1.hash}`);
+        await qb.evaluate(() => { location.hash = '#/discover'; }); await qb.waitForSelector('#results > article.card');
+        await qb.click('#results > article.card:not(.course-card) .card-link'); await qb.waitForSelector('#overlay .dt');
+        const l0 = (await sb()).len; await qb.goBack(); await qb.waitForTimeout(400); await qb.goForward(); await qb.waitForSelector('#overlay .dt'); await qb.waitForTimeout(300);
+        const f1 = await sb(); await qb.goBack(); await qb.waitForTimeout(400); const f2 = await sb(); await qb.goBack(); await qb.waitForTimeout(500); const f3 = await sb();
+        check(6, tag, 'F9b: Back, Forward, Back, Back: one Back per screen, Forward adds no entry', f1.open && f1.len === l0 && !f2.open && /^#\/discover/.test(f2.hash) && f3.hash === '', `len ${l0}/${f1.len} ${f2.hash} -> ${f3.hash}`);
+        for (const u of ['#/conference/anzca-asm?x=1', '#/conference/ANZCA-ASM']) {
+          await qb.goto(B + '/' + u); await qb.waitForSelector('#overlay .dt', { timeout: 15000 }).catch(() => { });
+          const t = await qb.evaluate(() => (document.querySelector('#overlay h2') || {}).textContent || '');
+          check(6, tag, `F9d: ${u} opens the conference`, /ANZCA Annual Scientific Meeting/.test(t), t);
+        }
+        if (tag === 'phone') {
+          for (const [what, open] of [['filter sheet', async () => { await qb.click('[data-act="filters"]'); await qb.waitForSelector('body.filters-open'); }], ['search sheet', async () => { await qb.click('[data-act="searchsheet"]'); await qb.waitForSelector('#overlay .ssheet'); }], ['sign-in', async () => { await qb.click('[data-act=signin]:visible >> nth=0'); await qb.waitForSelector('#af'); }]]) {
+            await qb.goto(B + '/#/home'); await qb.waitForSelector('#main h1'); await qb.evaluate(() => { location.hash = '#/discover'; }); await qb.waitForSelector('#results > article.card');
+            await open(); await qb.goBack(); await qb.waitForTimeout(500); const g1 = await sb();
+            await qb.goBack(); await qb.waitForTimeout(500); const g2 = await sb();
+            check(6, tag, `F10: ${what}: Back closes it on Discover, a second Back goes to Home`, /^#\/discover/.test(g1.hash) && !g1.open && !g1.filters && /^#\/home/.test(g2.hash), `${g1.hash} open=${g1.open || g1.filters} then ${g2.hash}`);
+          }
+        }
+        await cB.close();
       }
 
       check(0, tag, 'no sideways scroll', await noSideScroll(p));

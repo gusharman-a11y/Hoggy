@@ -79,8 +79,18 @@ function defaultScope({ known, country, timeZone }) {
   if (known) return ['Australia', 'New Zealand', 'AU', 'NZ'].includes(country) ? 'ANZ' : '';
   return !timeZone || ANZ_TZ.test(timeZone) || /^(Etc\/)?UTC$/.test(timeZone) ? 'ANZ' : '';
 }
+/* signed out, the time zone stands in for the doctor's country and state (F8): null when it says neither */
+const TZ_STATE = { Sydney: 'NSW', NSW: 'NSW', Broken_Hill: 'NSW', Lord_Howe: 'NSW', LHI: 'NSW', Yancowinna: 'NSW', ACT: 'ACT', Canberra: 'ACT', Melbourne: 'VIC', Victoria: 'VIC',
+  Brisbane: 'QLD', Lindeman: 'QLD', Queensland: 'QLD', Adelaide: 'SA', South: 'SA', Perth: 'WA', West: 'WA', Eucla: 'WA', Hobart: 'TAS', Tasmania: 'TAS', Currie: 'TAS', Darwin: 'NT', North: 'NT' };
+function tzHome(timeZone) {
+  const z = String(timeZone || ''), m = z.match(/^Australia\/(\w+)$/);
+  if (m) return TZ_STATE[m[1]] ? { country: 'Australia', code: 'AU', state: TZ_STATE[m[1]] } : { country: 'Australia', code: 'AU', state: '' };
+  if (z === 'Antarctica/Macquarie') return { country: 'Australia', code: 'AU', state: 'TAS' };
+  if (/^(Pacific\/(Auckland|Chatham)|NZ|NZ-CHAT)$/.test(z)) return { country: 'New Zealand', code: 'NZ', state: '' };
+  return null;
+}
 const localRank = (c, home) => (c.countryCode === home ? 2 : 0) + (isANZ(c) ? 1 : 0);
 const localOrder = (list, home) => list.map((c, i) => [c, i]).sort((a, b) => localRank(b[0], home) - localRank(a[0], home) || a[1] - b[1]).map(x => x[0]);
-const api = { isANZ, defaultScope, localOrder, slimConference, SLIM_KEEP, dateEvidence, homeStats, discoverSummary, exampleConfs, travelLinks, addDays };
+const api = { tzHome, isANZ, defaultScope, localOrder, slimConference, SLIM_KEEP, dateEvidence, homeStats, discoverSummary, exampleConfs, travelLinks, addDays };
 if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.HoggyStats = api;
 })(typeof window !== 'undefined' ? window : globalThis);
