@@ -443,11 +443,8 @@ async function api(req, res, url) {
   }
   /* public: airport lookup for the itinerary edit form (spec 4.8): code, city or name; at most 10, codes first */
   if (p === '/api/airports' && m === 'GET') {
-    const q = clean(url.searchParams.get('q'), 40).toLowerCase(), A = require('./data/airports.json');
-    if (q.length < 2) return json(res, 200, { airports: [] }, { 'Cache-Control': 'public, max-age=3600' });
-    const rows = A.rows.map(r => ({ iata: r[0], name: r[1], city: r[2], country: r[3], tz: r[6] })), up = q.toUpperCase();
-    const hit = rows.filter(r => r.iata === up).concat(rows.filter(r => r.iata !== up && (r.city.toLowerCase().startsWith(q) || r.name.toLowerCase().includes(q))));
-    return json(res, 200, { airports: hit.slice(0, 10) }, { 'Cache-Control': 'public, max-age=3600' });
+    const hit = require('./lib/itinerary.js').searchAirports(clean(url.searchParams.get('q'), 40), 10);
+    return json(res, 200, { airports: hit.map(a => ({ iata: a.iata, name: a.name, city: a.city, country: a.country, tz: a.tz })) }, { 'Cache-Control': 'public, max-age=3600' });
   }
   /* public: community scores per conference SERIES (all editions), weighted verified x1, unverified x0.5, hidden under 3 reviews */
   if (p === '/api/ratings' && m === 'GET') return json(res, 200, (await getRatings()).v);

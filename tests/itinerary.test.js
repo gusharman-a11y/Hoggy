@@ -478,3 +478,23 @@ test('trip page wiring: the itinerary library loads, the airport tables do not (
   assert.ok((await (await fetch(S.B + '/api/airports?q=auckland')).json()).airports.some(a => a.iata === 'AKL'));
   assert.deepEqual((await (await fetch(S.B + '/api/airports?q=a')).json()).airports, []);
 });
+
+/* ---------- review r3 fixes (docs/pm/itinerary-review-r3.md) ---------- */
+test('r3 fix 2: the day chip is the trip conference\'s day; a typed one-day event does not take it; the conference row comes first', () => {
+  const conf = { id: 'c4', name: 'Four Day Congress', start: '2027-10-02', end: '2027-10-05', city: 'Sydney', countryCode: 'AU', country: 'Australia' };
+  const dinner = { ...I.validate({ kind: 'event', title: 'Faculty dinner', to: { name: 'Harbour Room', country: 'AU' }, startLocal: '2027-10-04', endLocal: '2027-10-04' }, { now: NOW, typed: true }).item, id: '000dinner', status: 'active' };
+  const days = I.timeline([dinner], { conf }), d3 = days.find(d => d.date === '2027-10-04');
+  assert.deepEqual(d3.conf, { n: 3, of: 4 }, 'Day 3 of 4, not Day 1 of 1');
+  assert.deepEqual(d3.rows.map(r => r.item.conference ? 'conference' : r.item.title), ['conference', 'Faculty dinner'], 'the conference first, whatever the ids');
+  assert.match(read('app.js'), /never "Day 1 of 1" for a typed one-day event/);
+});
+
+test('r3 fix 5: airports by code, town or name, the same in the app and from /api/airports', async (t) => {
+  assert.deepEqual(I.searchAirports('Sydney').map(a => a.iata).slice(0, 1), ['SYD']);
+  assert.deepEqual(I.searchAirports('sunshine').map(a => a.iata), ['MCY']);
+  assert.deepEqual(I.searchAirports('bne').map(a => a.iata)[0], 'BNE');
+  assert.deepEqual(I.searchAirports('s'), [], 'from two characters');
+  assert.deepEqual(I.searchAirports('qqqqzz'), []);
+  const S = await startServer(t);
+  for (const q of ['Sydney', 'sunshine', 'auckland', 'bne']) assert.deepEqual((await (await fetch(S.B + '/api/airports?q=' + q)).json()).airports.map(a => a.iata), I.searchAirports(q).map(a => a.iata), q);
+});
