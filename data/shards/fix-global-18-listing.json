@@ -315,6 +315,27 @@
   "note": "global-18 2026-12-01: one dated run of a course (no course session in data/courses)"
  },
  {
+  "id": "the-rural-interactive-trauma-simulation-course-rits-hinesville-2-dec-2026-12-02",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-18 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "the-rural-interactive-trauma-simulation-course-rits-hinesville-3-dec-2026-12-03",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-18 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "the-rural-interactive-trauma-simulation-course-rits-rome-4-mar-2027-2027-03-04",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-18 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
   "id": "dgav-aktuelle-leberchirurgie-26-opw-081-bonn-nov-2026-2026-11-30",
   "set": {
    "listing": "course"
@@ -344,6 +365,20 @@
  },
  {
   "id": "ae-masterkurs-die-komplexe-hufte-von-gelenkerhalt-zu-gelenkersatz-gre-2027-06-18",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-18 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "34-intensivkurs-innere-medizin-munich-feb-2027-2027-02-15",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-18 2026-12-01: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "22-allgemeinmedizin-kompakt-mainz-mar-2027-2027-03-04",
   "set": {
    "listing": "course"
   },
