@@ -129,7 +129,9 @@
   {"host": "sfar-lecongres.com", "for": ["sfar-congres-2027"], "note": "global-14: SFAR annual congress site (Hopscotch Congrès pour la SFAR), linked from sfar.org (read 30 Nov 2026)"},
   {"host": "congresoaedv.net", "for": ["aedv-congreso-2027"], "note": "global-14: AEDV national congress site, linked from aedv.es (read 30 Nov 2026)"},
   {"host": "fruehjahrstagung.at", "path": "/2027", "for": ["oegho-ahop-fruhjahrstagung-2027-2027-04-01"], "note": "global-14: site of the OeGHO & AHOP spring meeting, linked from oegho.at ('Mehr Infos', read 30 Nov 2026)"},
-  {"host": "psychiatrie.nl", "for": ["nvvp-voorjaarscongres-2027"], "note": "global-14: website of the Nederlandse Vereniging voor Psychiatrie (NVvP); its Voorjaarscongres page gives the 2027 congress (read 30 Nov 2026)"}
+  {"host": "psychiatrie.nl", "for": ["nvvp-voorjaarscongres-2027"], "note": "global-14: website of the Nederlandse Vereniging voor Psychiatrie (NVvP); its Voorjaarscongres page gives the 2027 congress (read 30 Nov 2026)"},
+  {"host": "ranzcr.com", "path": "/event/2027-anzsnr-annual-scientific-meeting", "for": ["anzsnr-asm-2027"], "note": "global-17: RANZCR's own event page for the 2027 ASM of its affiliated Australian and New Zealand Society of Neuroradiology (dates and Pullman East Melbourne); anzsnrasm.com gives the dates only on its home page."},
+  {"host": "ranzcr.com", "path": "/event/2027-ranzcr-nz-asm", "for": ["ranzcr-nz-asm-2027"], "note": "global-17: the college's own event page for its 2027 New Zealand ASM (13-15 August 2027, Auckland); ranzcr2027.co.nz gives the dates only on its home page."}
  ],
  "aggregators": ["santetropicale.com", "10times.com", "allconferencealert.com", "conferenceindex.org", "conferencealerts.co.in", "conferenceseries.com", "docthub.com", "eventbrite.com", "eventbrite.com.au", "eventbrite.co.uk", "facebook.com", "instagram.com", "linkedin.com", "mdlinx.com", "medical.theconferencewebsite.com", "omicsonline.org", "twitter.com", "waset.org", "wikipedia.org", "x.com"]
 }

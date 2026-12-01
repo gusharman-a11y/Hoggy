@@ -1,0 +1,93 @@
+[
+ {
+  "id": "anzscts-asm-2027",
+  "verified": true,
+  "start": "2027-11-03",
+  "end": "2027-11-06",
+  "sourceUrl": "https://anzscts.org/events/anzscts-asm-2027/",
+  "datesSourceUrl": "https://anzscts.org/events/anzscts-asm-2027/",
+  "datesQuote": "Event details When 3–6 Nov 2027 Where QT Queenstown Queenstown, New Zealand",
+  "verifiedOn": "2026-12-01",
+  "note": "global-17 2026-12-01: the society's event page puts the 2027 ASM at QT Queenstown, New Zealand; the row had the right dates but Gold Coast, Australia.",
+  "city": "Queenstown",
+  "country": "New Zealand",
+  "countryCode": "NZ",
+  "lat": -45.0312,
+  "lng": 168.6626
+ },
+ {
+  "id": "ascept-asm-2027",
+  "verified": true,
+  "start": "2027-11-30",
+  "end": "2027-12-03",
+  "sourceUrl": "https://www.ascept.org/future-meetings/",
+  "datesSourceUrl": "https://www.ascept.org/future-meetings/",
+  "datesQuote": "Gold Coast 30 November-3 December, 2027 APSA-ASCEPT Joint Scientific Meeting 2027",
+  "verifiedOn": "2026-12-01",
+  "note": "global-17 2026-12-01: the society's future-meetings page puts the 2027 joint meeting on the Gold Coast; the row had the right dates but Melbourne.",
+  "city": "Gold Coast",
+  "lat": -28.0167,
+  "lng": 153.4
+ },
+ {
+  "id": "skin-cancer-college-conference-2027",
+  "verified": true,
+  "start": "2027-06-25",
+  "end": "2027-06-27",
+  "sourceUrl": "https://www.skincancercollege.org/conference",
+  "datesSourceUrl": "https://www.skincancercollege.org/conference",
+  "datesQuote": "Australasian Skin Cancer Congress 2027 will once again be held at The Star Brisbane from 25 to 27 June 2027",
+  "verifiedOn": "2026-12-01",
+  "note": "global-17 2026-12-01: estimate (20-22 Aug 2027) corrected from the college's congress page."
+ },
+ {
+  "id": "allg-asm-2027",
+  "verified": true,
+  "start": "2027-05-04",
+  "end": "2027-05-07",
+  "sourceUrl": "https://allg.org.au/health-professionals/meetings-events/",
+  "datesSourceUrl": "https://allg.org.au/health-professionals/meetings-events/",
+  "datesQuote": "Sydney, 4 – 7 May 2027",
+  "verifiedOn": "2026-12-01",
+  "note": "global-17 2026-12-01: estimate (3-5 Jun 2027, Melbourne) corrected: ALLG's meetings page lists its next scientific meetings as Sydney, 4-7 May 2027 and Melbourne, 9-12 November 2027.",
+  "city": "Sydney",
+  "lat": -33.8678,
+  "lng": 151.21
+ },
+ {
+  "id": "hgsa-asm",
+  "verified": true,
+  "start": "2027-08-07",
+  "end": "2027-08-10",
+  "sourceUrl": "https://hgsa.org.au/Web/Web/Events/Events_List.aspx",
+  "datesSourceUrl": "https://hgsa.org.au/Web/Web/Events/Events_List.aspx",
+  "datesQuote": "The HGSA ASM 2027 will be held in Adelaide, South Australia, from 7–10 August 2027",
+  "verifiedOn": "2026-12-01",
+  "note": "global-17 2026-12-01: estimate (8-11 Aug 2027, Sydney) corrected from the society's events list.",
+  "city": "Adelaide",
+  "lat": -34.9275,
+  "lng": 138.6
+ },
+ {
+  "id": "anzsnr-asm-2027",
+  "verified": true,
+  "start": "2027-03-18",
+  "end": "2027-03-20",
+  "sourceUrl": "https://www.ranzcr.com/event/2027-anzsnr-annual-scientific-meeting-18-20-march-2027/",
+  "datesSourceUrl": "https://www.ranzcr.com/event/2027-anzsnr-annual-scientific-meeting-18-20-march-2027/",
+  "datesQuote": "Taking place at Pullman East Melbourne from 18–20 March 2027",
+  "verifiedOn": "2026-12-01",
+  "note": "global-17 2026-12-01: legacy row (dates only on anzsnrasm.com's home page) confirmed from RANZCR's event page for the meeting of its affiliated neuroradiology society."
+ },
+ {
+  "id": "ranzcr-nz-asm-2027",
+  "verified": true,
+  "start": "2027-08-13",
+  "end": "2027-08-15",
+  "sourceUrl": "https://www.ranzcr.com/event/2027-ranzcr-nz-asm-13-15-august-2027/",
+  "datesSourceUrl": "https://www.ranzcr.com/event/2027-ranzcr-nz-asm-13-15-august-2027/",
+  "datesQuote": "Event 2027 RANZCR NZ ASM, 13-15 August 2027",
+  "verifiedOn": "2026-12-01",
+  "note": "global-17 2026-12-01: legacy row (dates only on ranzcr2027.co.nz's home page) confirmed from the college's own event page, which names Auckland and The Cordis Hotel."
+ }
+]
