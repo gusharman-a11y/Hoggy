@@ -64,7 +64,7 @@
   /* ---------- S5: Needs review ---------- */
   /* bookings waiting: this trip's, and every one with no trip (so nothing stored is out of sight); or just `only` */
   function reviewSheet(tripId, only) {
-    const all = A.items(), list = all.filter(i => only ? only.includes(i.id) : i.status !== 'cancelled' && (i.review || !i.tripId) && (!tripId || i.tripId === tripId || !i.tripId));
+    const all = A.items(), list = all.filter(i => only ? only.includes(i.id) : i.status !== 'cancelled' && (i.review || !i.tripId) && (!tripId || i.tripId === tripId || !i.tripId)).sort((x, y) => String(x.startLocal).localeCompare(String(y.startLocal))); /* in time order */
     const trips = A.trips();
     const field = (k, v) => v ? `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>` : '';
     const card = i => {

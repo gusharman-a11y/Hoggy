@@ -52,7 +52,7 @@ async function run(browser, B, vp, scheme, tag) {
 
   /* sign up (API), then plan the Brisbane and the Birmingham conferences from Discover */
   await p.goto(B + '/#/home'); await p.waitForSelector('#main h1');
-  assert.ok(!firstLoad.some(u => /airports\.json|place-tz\.json/.test(u)), 'the airport tables are not in the first load');
+  assert.ok(!firstLoad.some(u => /airports\.json|place-tz\.json|itin-doors\.js/.test(u)), 'the airport tables and the import doors are not in the first load');
   await api('POST', '/api/register', { email: `trip.${tag}.${Date.now()}@example.com`, password: PW, name: 'Dr Sam Example' }); /* the name on the wallet pass, so it files itself */
   await p.reload(); await p.waitForSelector('#main h1');
   for (const c of [CONF, UK]) {
@@ -176,7 +176,6 @@ async function run(browser, B, vp, scheme, tag) {
   assert.equal((await api('GET', '/api/itinerary?trip=' + tripId)).items.find(i => i.title === 'Hospital tour').review, 0);
 
   /* slice 3: S3 (Add booking). An uploaded wallet pass files itself */
-  assert.ok(!firstLoad.some(u => /itin-doors\.js/.test(u)), 'the doors are not in the first load');
   await p.click('[data-act="it-add"] >> nth=0'); await p.waitForSelector('.it-add');
   assert.deepEqual(await p.locator('.it-door h3').allTextContents(), ['Email import: coming soon', 'Upload a file', 'Paste text', 'Type it in']);
   await noScroll('add sheet'); await axe('add sheet (S3)'); await shot('r5-add-sheet');
@@ -245,11 +244,11 @@ async function run(browser, B, vp, scheme, tag) {
   assert.equal(await p.textContent(`#tp-${tripId}-l-e`), 'At most 30 days after', 'over 30 days is refused under the box');
   await noScroll('plan, long trip'); await axe('plan & costs'); await shot('r3-plan-long');
   await p.click('[data-act=tmatch]'); await p.waitForSelector('#sf');
-  assert.match(await p.textContent('#sf'), /Arrive Tue 16 Feb · leave Fri 19 Feb/);
+  assert.match(await p.textContent('#sf'), /Arrive Tue 16 Feb · leave Sat 20 Feb/ /* the filed QF535 flies home on the 20th */);
   const before = await p.evaluate(id => JSON.parse(localStorage.getItem('hoggy.v1')).trips.find(t => t.id === id).plan.before, tripId);
   assert.equal(before, 12, 'nothing changes until "Set dates"');
   await p.click('#sf [type=submit]'); await p.waitForTimeout(300);
-  assert.deepEqual(await p.evaluate(id => { const pl = JSON.parse(localStorage.getItem('hoggy.v1')).trips.find(t => t.id === id).plan; return [pl.before, pl.after]; }, tripId), [1, 0]);
+  assert.deepEqual(await p.evaluate(id => { const pl = JSON.parse(localStorage.getItem('hoggy.v1')).trips.find(t => t.id === id).plan; return [pl.before, pl.after]; }, tripId), [1, 1]);
   assert.equal(await p.locator('.day-run').count(), 0);
 
   /* review r3 fix 8: removing the trip removes its bookings, after a confirm that names them */
