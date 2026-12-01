@@ -1,7 +1,73 @@
 {
- "generated": "2026-11-30",
+ "generated": "2026-12-01",
  "note": "Courses wave 14 (30 Nov 2026): course sessions read from providers' own pages (tools/courses/x10/courses14-build.js).",
  "courses": [
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "aha-acls",
+   "name": "Advanced Cardiovascular Life Support (ACLS), American Heart Association",
+   "certifyingBody": "American Heart Association",
+   "providers": [
+    {
+     "name": "AHA training centres (Hospital Authority Hong Kong AETC; University of Toledo; ReAlive Würzburg)",
+     "url": "https://hkec.ha.org.hk/rtskh/AETC/course/aha",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "DE",
+    "HK",
+    "US"
+   ],
+   "typicalLength": "1–2 days (renewal: 1 day or less)",
+   "variants": {
+    "full": "ACLS Provider",
+    "renewal": "ACLS Renewal (current ACLS card needed)"
+   },
+   "relatedCourses": [
+    "als2",
+    "rcuk-als",
+    "erc-als",
+    "nz-acls"
+   ],
+   "notes": "AHA instructor-led ACLS classes listed with dates by the training centre. HeartCode skills-check-only slots are not included.",
+   "lastVerified": "2026-12-01"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "aha-pals",
+   "name": "Pediatric Advanced Life Support (PALS), American Heart Association (training-centre classes)",
+   "certifyingBody": "American Heart Association",
+   "providers": [
+    {
+     "name": "AHA training centres (Hospital Authority Hong Kong AETC; University of Toledo; ReAlive Würzburg)",
+     "url": "https://hkec.ha.org.hk/rtskh/AETC/course/aha",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "DE",
+    "HK",
+    "US"
+   ],
+   "typicalLength": "1–2 days (renewal: 1 day or less)",
+   "variants": {
+    "full": "PALS Provider",
+    "renewal": "PALS Renewal (current PALS card needed)"
+   },
+   "relatedCourses": [
+    "pals",
+    "apls",
+    "rcuk-epals",
+    "erc-epals"
+   ],
+   "notes": "AHA instructor-led PALS classes listed with dates by the training centre (HK, US, DE). The core \"pals\" entry (AU/NZ, AHA site blocked) is kept separate and unverified.",
+   "lastVerified": "2026-12-01"
+  },
   {
    "cpdHours": 0,
    "verified": true,
@@ -153,70 +219,6 @@
     "emst"
    ],
    "notes": "The ACS ATLS provider course as run by national chapters and course sites outside the UK (UK courses are under \"atls\", run by RCS England / RCSEd). RCSI says applicants must practise in Ireland and be registered with the Medical Council of Ireland. AUC (ATLS Germany) describes its provider course as \"Schockraummanagement für Ärzte aller Fachrichtungen\" (for doctors of all specialties).",
-   "lastVerified": "2026-11-30"
-  },
-  {
-   "cpdHours": 0,
-   "verified": true,
-   "cpdNote": "check provider",
-   "id": "aha-acls",
-   "name": "Advanced Cardiovascular Life Support (ACLS), American Heart Association",
-   "certifyingBody": "American Heart Association",
-   "providers": [
-    {
-     "name": "AHA training centres (Hospital Authority Hong Kong AETC; University of Toledo)",
-     "url": "https://hkec.ha.org.hk/rtskh/AETC/course/aha",
-     "verified": true
-    }
-   ],
-   "countries": [
-    "HK",
-    "US"
-   ],
-   "typicalLength": "1–2 days (renewal: 1 day or less)",
-   "variants": {
-    "full": "ACLS Provider",
-    "renewal": "ACLS Renewal (current ACLS card needed)"
-   },
-   "relatedCourses": [
-    "als2",
-    "rcuk-als",
-    "erc-als",
-    "nz-acls"
-   ],
-   "notes": "AHA instructor-led ACLS classes listed with dates by the training centre. HeartCode skills-check-only slots are not included.",
-   "lastVerified": "2026-11-30"
-  },
-  {
-   "cpdHours": 0,
-   "verified": true,
-   "cpdNote": "check provider",
-   "id": "aha-pals",
-   "name": "Pediatric Advanced Life Support (PALS), American Heart Association (training-centre classes)",
-   "certifyingBody": "American Heart Association",
-   "providers": [
-    {
-     "name": "AHA training centres (Hospital Authority Hong Kong AETC; University of Toledo)",
-     "url": "https://hkec.ha.org.hk/rtskh/AETC/course/aha",
-     "verified": true
-    }
-   ],
-   "countries": [
-    "HK",
-    "US"
-   ],
-   "typicalLength": "1–2 days (renewal: 1 day or less)",
-   "variants": {
-    "full": "PALS Provider",
-    "renewal": "PALS Renewal (current PALS card needed)"
-   },
-   "relatedCourses": [
-    "pals",
-    "apls",
-    "rcuk-epals",
-    "erc-epals"
-   ],
-   "notes": "AHA instructor-led PALS classes listed with dates by the training centre (HK, US). The core \"pals\" entry (AU/NZ, AHA site blocked) is kept separate and unverified.",
    "lastVerified": "2026-11-30"
   },
   {

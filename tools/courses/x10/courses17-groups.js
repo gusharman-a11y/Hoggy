@@ -16,7 +16,9 @@
      Ultraschallkurse Wien (www.ultraschallkurse-wien.at/kurse/...): ÖGUM-guideline ultrasound courses in Vienna, one page per
        course with its dates and fees (the ÖGUM calendar lists them; the dates are taken from the organiser's own pages).
      American Burn Association ABLS course list (www.ameriburn.org/events?category=abls, all pages): Advanced Burn Life Support
-       Live (one-day instructor-led) courses, title with city and the date line. */
+       Live (one-day instructor-led) courses, title with city and the date line.
+     ReAlive training centre, Würzburg (re-alive.de/kurse/erweiterte-notfallversorgung/invasive-notfalltechniken-kurs): the invasive
+       emergency techniques day, its dates, places and fee (found through the DIVI Akademie calendar; its AHA runs are in courses14). */
 const fs = require('node:fs'), path = require('node:path');
 const iso = (y, m, d) => `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
 const slug = (...p) => p.filter(Boolean).join('-').toLowerCase().replace(/ß/g, 'ss').replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 90).replace(/-+$/, '');
@@ -277,6 +279,28 @@ module.exports = ({ has, html, lines, warn }) => {
       providers: [{ name: 'ABLS Live course sites (hospitals and burn centres) approved by the American Burn Association', url: PAGE, calendar: LIST(1), verified: true }],
       countries: countries('abls'), typicalLength: '1 day (some sites run it over two days)', formatEvidence: { sourceUrl: PAGE, quote: 'Physicians and nurses may also earn continuing education credit.' }, relatedCourses: [],
       notes: 'The American Burn Association\'s course on emergency burn care in the first 24 hours, taught in person (ABLS Live). ABA\'s page lists emergency physicians among the audience. Dates and places from the ABA course list; registration is through the coordinator named on each course page. Instructor courses are not included.' });
+  }
+
+  /* ================= ReAlive Würzburg: invasive emergency techniques ================= */
+  {
+    const MO = { januar: 1, februar: 2, 'märz': 3, april: 4, mai: 5, juni: 6, juli: 7, august: 8, september: 9, oktober: 10, november: 11, dezember: 12 };
+    const u = 'https://re-alive.de/kurse/erweiterte-notfallversorgung/invasive-notfalltechniken-kurs', id = 're-alive-invasive-emergency-techniques';
+    if (need(u)) {
+      const L = lines(u), aud = L[L.indexOf('Zielgruppe') + 1];
+      for (let i = 0; i < L.length; i++) {
+        if (L[i] !== 'Invasive Notfalltechniken' || !/^[A-ZÄÖÜ][a-zäöü]+ \d{1,2}, 20\d\d$/.test(L[i + 1] || '')) continue;
+        const m = L[i + 1].match(/^(\S+) (\d{1,2}), (20\d\d)$/), start = iso(m[3], MO[m[1].toLowerCase()], m[2]);
+        const blk = L.slice(i + 1, i + 10), pl = blk.find(x => /^Verfügbare Plätze: \d+$/.test(x)), fee = blk.find(x => /^€ [\d.]+,00 pro Person$/.test(x));
+        const left = pl ? +pl.match(/\d+$/)[0] : null;
+        sess({ id: slug(id, start), courseId: id, provider: 'ReAlive training centre, Würzburg', city: 'Würzburg', region: 'Bavaria', country: 'DE', venue: 'infosim base, Landsteinerstraße 4, Würzburg',
+          start, end: start, languages: ['German'], seatsStatus: left == null ? null : left > 0 ? 'open' : 'full', ...(pl ? { availabilityText: pl } : {}),
+          ...(fee ? { priceFrom: +fee.match(/€ ([\d.]+),00/)[1].replace('.', ''), currency: 'EUR' } : {}),
+          src: u, quote: [L[i], L[i + 1], pl, fee].filter(Boolean).join(' | '), sourceKind: 'training centre\'s course page (dates, places, fee)' });
+      }
+      if (used(id)) course({ id, name: 'Invasive emergency techniques (one-day course), ReAlive Würzburg', providers: [{ name: 'ReAlive training centre, Würzburg', url: u, verified: true }],
+        countries: ['DE'], typicalLength: '1 day', formatEvidence: { sourceUrl: u, quote: aud }, relatedCourses: [],
+        notes: 'A one-day hands-on course in invasive emergency techniques at a simulation training centre in Würzburg; the course page lists doctors first in its target group (Zielgruppe). Taught in German.' });
+    }
   }
 
   return { courses, sessions };

@@ -17,7 +17,10 @@
      University of Toledo life support training course listing (ACLS, PALS).
      Society for Acute Medicine FAMUS course listing and its course pages.
      Added in courses wave 15: the AUC - Akademie der Unfallchirurgie course overview (ATLS provider courses in Germany and Austria).
-     Added in courses wave 16: ATLS Sverige course pages (atls.se/kurs/...). */
+     Added in courses wave 16: ATLS Sverige course pages (atls.se/kurs/...).
+     Added in courses wave 17: ReAlive training centre, Würzburg (re-alive.de/veranstaltungen/acls-YYMMDD/ and pals-YYMMDD/): one
+       page per AHA ACLS / PALS provider run (dates, address, places left); found through the DIVI Akademie calendar, read on
+       ReAlive's own pages. Rebuilt with --keep-unread so the other centres' rows stand without re-reading their pages. */
 const fs = require('node:fs'), path = require('node:path');
 const MON = { jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6, jul: 7, aug: 8, sep: 9, oct: 10, nov: 11, dec: 12 };
 const iso = (y, m, d) => `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
@@ -243,17 +246,38 @@ module.exports = ({ lines, has, html, warn }) => {
       }
     }
   }
+  /* ================= ReAlive training centre, Würzburg: AHA ACLS / PALS provider runs (courses wave 17) ================= */
+  {
+    const MO = { januar: 1, februar: 2, 'märz': 3, april: 4, mai: 5, juni: 6, juli: 7, august: 8, september: 9, oktober: 10, november: 11, dezember: 12 };
+    const RUNS = { acls: ['261205', '270123', '270220', '270417', '270508', '270619', '270717', '270918', '271016', '271113', '271211'],
+      pals: ['261205', '270123', '270220', '270320', '270417', '270508', '270619', '270717', '271016', '271113', '271211'] };
+    for (const [k, list] of Object.entries(RUNS)) for (const r of list) {
+      const u = `https://re-alive.de/veranstaltungen/${k}-${r}/`; if (!has(u)) continue;
+      const L = lines(u), id = k === 'acls' ? 'aha-acls' : 'aha-pals';
+      const t = L.find(x => /^(Advanced Cardiovascular|Pediatric Advanced) Life Support – Provider Kurs \((ACLS|PALS)\)$/.test(x));
+      const dl = L.find(x => /^[A-ZÄÖÜ][a-zäöü]+ \d{1,2}, 20\d\d - [A-ZÄÖÜ][a-zäöü]+ \d{1,2}, 20\d\d$/.test(x));
+      const pl = L.find(x => /^Noch verfügbare Plätze: \d+$/.test(x)), addr = L.find(x => /^Landsteinerstr\. 4, Würzburg/.test(x));
+      if (!t || !dl || !addr) { warn('re-alive: page not read ' + u); continue; }
+      const m = dl.match(/^(\S+) (\d{1,2}), (20\d\d) - (\S+) (\d{1,2}), (20\d\d)$/);
+      const start = iso(m[3], MO[m[1].toLowerCase()], m[2]), end = iso(m[6], MO[m[4].toLowerCase()], m[5]);
+      const left = pl ? +pl.match(/\d+$/)[0] : null;
+      sess({ id: slug(id, 'wuerzburg', start), courseId: id, variant: 'full', provider: 'ReAlive training centre (AHA courses), Würzburg', city: 'Würzburg', region: 'Bavaria', country: 'DE',
+        venue: 'infosim base, Landsteinerstraße 4, Würzburg', start, end, seatsStatus: left == null ? null : left > 0 ? 'open' : 'full', ...(pl ? { availabilityText: pl } : {}), languages: ['German'],
+        src: u, quote: [t, dl, addr, pl].filter(Boolean).join(' | '), sourceKind: 'training centre\'s run page (dates, address, places left)', sourceRef: 're-alive:' + k + '-' + r });
+    }
+  }
+
   if (sessions.some(s => s.courseId === 'aha-acls')) course({ id: 'aha-acls', name: 'Advanced Cardiovascular Life Support (ACLS), American Heart Association', certifyingBody: 'American Heart Association',
-    providers: [{ name: 'AHA training centres (Hospital Authority Hong Kong AETC; University of Toledo)', url: 'https://hkec.ha.org.hk/rtskh/AETC/course/aha', verified: true }],
+    providers: [{ name: 'AHA training centres (Hospital Authority Hong Kong AETC; University of Toledo; ReAlive Würzburg)', url: 'https://hkec.ha.org.hk/rtskh/AETC/course/aha', verified: true }],
     countries: [...new Set(sessions.filter(s => s.courseId === 'aha-acls').map(s => s.country))].sort(), typicalLength: '1–2 days (renewal: 1 day or less)',
     variants: { full: 'ACLS Provider', renewal: 'ACLS Renewal (current ACLS card needed)' }, relatedCourses: ['als2', 'rcuk-als', 'erc-als', 'nz-acls'],
     notes: 'AHA instructor-led ACLS classes listed with dates by the training centre. HeartCode skills-check-only slots are not included.' });
 
   if (sessions.some(s => s.courseId === 'aha-pals')) course({ id: 'aha-pals', name: 'Pediatric Advanced Life Support (PALS), American Heart Association (training-centre classes)', certifyingBody: 'American Heart Association',
-    providers: [{ name: 'AHA training centres (Hospital Authority Hong Kong AETC; University of Toledo)', url: 'https://hkec.ha.org.hk/rtskh/AETC/course/aha', verified: true }],
+    providers: [{ name: 'AHA training centres (Hospital Authority Hong Kong AETC; University of Toledo; ReAlive Würzburg)', url: 'https://hkec.ha.org.hk/rtskh/AETC/course/aha', verified: true }],
     countries: [...new Set(sessions.filter(s => s.courseId === 'aha-pals').map(s => s.country))].sort(), typicalLength: '1–2 days (renewal: 1 day or less)',
     variants: { full: 'PALS Provider', renewal: 'PALS Renewal (current PALS card needed)' }, relatedCourses: ['pals', 'apls', 'rcuk-epals', 'erc-epals'],
-    notes: 'AHA instructor-led PALS classes listed with dates by the training centre (HK, US). The core "pals" entry (AU/NZ, AHA site blocked) is kept separate and unverified.' });
+    notes: 'AHA instructor-led PALS classes listed with dates by the training centre (HK, US, DE). The core "pals" entry (AU/NZ, AHA site blocked) is kept separate and unverified.' });
 
   /* ================= Society for Acute Medicine: FAMUS courses (listing + course pages) ================= */
   {
