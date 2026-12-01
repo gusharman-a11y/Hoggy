@@ -21,7 +21,7 @@ test('adapter: placeholders and schema-qualified table names', () => {
   assert.equal(toPg('INSERT INTO meta(key,value) VALUES(?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value', 's1'), 'INSERT INTO s1.meta(key,value) VALUES($1,$2) ON CONFLICT(key) DO UPDATE SET value=excluded.value');
   assert.equal(toPg('UPDATE reviews_v1 SET a=1', 'h'), 'UPDATE h.reviews_v1 SET a=1');
   /* every table the server queries is known to the adapter (an unqualified table would fail in Postgres) */
-  const src = fs.readFileSync(path.join(ROOT, 'server.js'), 'utf8') + fs.readFileSync(path.join(ROOT, 'lib', 'ingest.js'), 'utf8') + fs.readFileSync(path.join(ROOT, 'lib', 'hospital-api.js'), 'utf8') + fs.readFileSync(path.join(ROOT, 'lib', 'itinerary-api.js'), 'utf8');
+  const src = fs.readFileSync(path.join(ROOT, 'server.js'), 'utf8') + fs.readFileSync(path.join(ROOT, 'lib', 'ingest.js'), 'utf8') + fs.readFileSync(path.join(ROOT, 'lib', 'hospital-api.js'), 'utf8') + fs.readFileSync(path.join(ROOT, 'lib', 'itinerary-api.js'), 'utf8') + fs.readFileSync(path.join(ROOT, 'lib', 'itinerary-ingest.js'), 'utf8');
   const used = new Set([...src.matchAll(/\b(?:FROM|JOIN|INTO|UPDATE)\s+([a-z_][a-z0-9_]*)\b(?!\s*\.)/g)].map(m => m[1]));
   const { TABLES } = require('../lib/db.js');
   /* `v` is the seed's batched-update CTE (WITH v(...) AS (VALUES ...)), not a table: it must stay unqualified */

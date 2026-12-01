@@ -166,8 +166,8 @@ put('structured', 'boarding-pass.pkpass', zip({ 'pass.json': JSON.stringify(pass
   booking('upload', null, [{ kind: 'flight', critical: { flight: 'QF527', from: 'BNE', to: 'SYD', start: '2027-02-19T17:00', end: '2027-02-19T19:35', ref: 'Q7XK2M' } }], 'An Apple Wallet boarding pass with semantic tags (unsigned: signatures are checked from L5).'));
 
 /* other doors */
-put('other-doors', 'pasted-itinerary.txt', `Itinerary for SAM EXAMPLE\nBooking reference: L2MQ9X\n\nTue 16 Feb 2027\nQF 520  Sydney (SYD) 06:00 -> Brisbane (BNE) 07:30\n\nFri 19 Feb 2027\nQF 535  Brisbane (BNE) 18:00 -> Sydney (SYD) 20:35\n\n${NOTE}\n`,
-  booking('paste', null, [{ kind: 'flight', critical: { flight: 'QF520', from: 'SYD', to: 'BNE', start: '2027-02-16T06:00', end: '2027-02-16T07:30', ref: 'L2MQ9X' } }, { kind: 'flight', critical: { flight: 'QF535', from: 'BNE', to: 'SYD', start: '2027-02-19T18:00', end: '2027-02-19T20:35', ref: 'L2MQ9X' } }], 'Text pasted from an airline app.'));
+put('other-doors', 'pasted-itinerary.txt', `Itinerary for SAM EXAMPLE\nBooking reference: L2MQ9X\n\nTue 16 Feb 2027\nQF 520  Sydney (SYD) 06:00 -> Brisbane (BNE) 07:30\n\nSat 20 Feb 2027\nQF 535  Brisbane (BNE) 18:00 -> Sydney (SYD) 20:35\n\n${NOTE}\n`,
+  booking('paste', null, [{ kind: 'flight', critical: { flight: 'QF520', from: 'SYD', to: 'BNE', start: '2027-02-16T06:00', end: '2027-02-16T07:30', ref: 'L2MQ9X' } }, { kind: 'flight', critical: { flight: 'QF535', from: 'BNE', to: 'SYD', start: '2027-02-20T18:00', end: '2027-02-20T20:35', ref: 'L2MQ9X' } }], 'Text pasted from an airline app.'));
 put('other-doors', 'eticket.pdf', pdf(['Virgin Australia e-Ticket Itinerary', 'Booking reference: VX7QPL', 'Passenger: MR SAM EXAMPLE', '', 'Flight VA 1515  Monday 22 March 2027', 'Depart Melbourne (MEL) 13:00', 'Arrive Hobart (HBA) 14:15', '', NOTE]),
   booking('upload', null, [{ kind: 'flight', critical: { flight: 'VA1515', from: 'MEL', to: 'HBA', start: '2027-03-22T13:00', end: '2027-03-22T14:15', ref: 'VX7QPL' } }], 'A text-layer PDF e-ticket.'));
 
