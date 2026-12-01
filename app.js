@@ -247,7 +247,9 @@ const ROUTES = { home: ['Home', 'home'], discover: ['Discover', 'search'], trips
 const TAB_OF = { courses: 'discover', receipts: 'wallet', claims: 'wallet', cpd: 'wallet', certs: 'wallet', approvals: 'settings', team: 'settings', finance: 'settings' };
 const reviewHash = () => { const m = location.hash.match(/^#\/review\/([a-z0-9-]{1,80})$/); return m ? m[1] : null; };
 /* #/courses/<courseId>?state=NSW&month=2027-03 */
-const hashParts = () => { const [path, qs] = location.hash.replace(/^#\/?/, '').split('?'); return { parts: path.split('/'), q: new URLSearchParams(qs || '') }; };
+/* while a conference sheet is open (#/conference/<id>, item 5) the page underneath is still the route */
+const curHash = () => SHEET.hash && location.hash === SHEET.hash && SHEET.under ? SHEET.under : location.hash;
+const hashParts = () => { const [path, qs] = curHash().replace(/^#\/?/, '').split('?'); return { parts: path.split('/'), q: new URLSearchParams(qs || '') }; };
 const knownRoute = () => { const { parts } = hashParts(), r = parts[0] || 'home'; return Object.prototype.hasOwnProperty.call(ROUTES, r) && (parts.length === 1 || (r === 'courses' && parts.length === 2 && /^[a-z0-9-]{1,40}$/.test(parts[1]))); };
 const route = () => { if (reviewHash()) return 'discover'; return knownRoute() ? hashParts().parts[0] || 'home' : 'home'; };
 /* share links (#/review/<seriesKey>) open the review form straight away, after sign-in if needed */
@@ -573,7 +575,7 @@ const VIEWS = {
     return active ? dash.replace('<!--scope-->', sw) + top + live : hero + sw + ex + tripsH('') + holShelf + top + how + live;
   },
   discover() {
-    { const hq = hashParts().q, d = hq.get('do'), sp = hq.get('spec'), ho = hq.get('hol'); if (d != null) UI.do = HT && HT.INTERESTS.some(i => i.key === d) ? d : ''; if (sp) UI.spec = !DATA.ready || CONFS.some(c => c.specialty === sp) ? sp : 'All'; if (ho) UI.hol = HOL.length ? ho : ''; }
+    { const hq = hashParts().q, d = hq.get('do'), sp = hq.get('spec'), ho = hq.get('hol'); readDiscHash(hq); if (d != null) UI.do = HT && HT.INTERESTS.some(i => i.key === d) ? d : ''; if (sp) UI.spec = !DATA.ready || CONFS.some(c => c.specialty === sp) ? sp : 'All'; if (ho) UI.hol = HOL.length ? ho : ''; }
     const ctry = [...new Set(CONFS.map(c => c.country))].sort();
     const HS = window.HoggyStats, ds = HS && HS.discoverSummary ? HS.discoverSummary(CONFS, today()) : null, n = v => Number(v).toLocaleString('en-AU');
     const sub = !DATA.ready ? '&nbsp;' : ds && ds.conferences ? `${n(ds.conferences)} conferences · ${n(ds.countries)} countries` : `${n(upcoming().length)} conferences`;
@@ -1031,7 +1033,14 @@ function searchSheet() {
     <div class="sfoot"><button type="button" class="linkbtn" data-act="clearfilters">Clear all</button><button type="button" class="btn dark" data-act="sshow" id="sShow">Show results</button></div></div></div>`, true);
   syncFilters(); results();
 }
+/* Discover's search and filters live in the address (#/discover?q=…&region=…), so Back, reload and a shared link keep
+   them (item 5). Only what differs from the defaults is written. */
+const DISC_KEYS = ['q', 'spec', 'region', 'country', 'city', 'month', 'hol', 'cpd', 'confirmed', 'sort', 'do'];
+const DISC_DEF = { q: '', spec: 'All', region: '', country: '', city: '', month: '', hol: '', cpd: 0, confirmed: '', sort: 'date', do: '' };
+function discHash() { const u = new URLSearchParams(); for (const k of DISC_KEYS) { const v = k === 'q' ? UI.q.trim() : UI[k]; if (String(v) !== String(DISC_DEF[k])) u.set(k, String(v)); } const t = u.toString().replace(/\+/g, '%20'); return '#/discover' + (t ? '?' + t : ''); }
+function readDiscHash(q) { if (![...q.keys()].some(k => DISC_KEYS.includes(k))) return; for (const k of DISC_KEYS) if (k !== 'do' && k !== 'spec' && k !== 'hol') UI[k] = q.has(k) ? (k === 'cpd' ? +q.get(k) || 0 : q.get(k)) : DISC_DEF[k]; }
 function results() {
+  if (route() === 'discover' && /^#\/discover(\?|$)/.test(location.hash) && location.hash !== discHash()) history.replaceState(null, '', discHash());
   if (!DATA.ready) { drawTopList(); const R = $('#results'); if (R) { R.setAttribute('aria-busy', 'true'); R.innerHTML = skelCards(8); $('#count').textContent = 'Loading…'; } return; }
   if ($('#results')) $('#results').removeAttribute('aria-busy');
   let L = upcoming();
@@ -1340,7 +1349,23 @@ function openOverlay(html, center) {
   const ns = o.querySelector('.sheet'); if (ns) ns.scrollTop = top;
   const back = actKey && (o.querySelector(`[data-act="${CSS.escape(actKey)}"]`) || document.getElementById(actKey)); if (back) back.focus({ preventScroll: true });
 }
-function closeOverlay(keepHash) { if (!keepHash && reviewHash()) history.replaceState(null, '', '#/discover'); const o = $('#overlay'); const pv = o._prev && o._prev.isConnected ? o._prev : null; o._prev = null; o.hidden = true; o.className = 'overlay'; o.innerHTML = ''; document.body.style.overflow = ''; $('.app').inert = false; if (pv) pv.focus({ preventScroll: true }); }
+/* ---------- Back goes back (improve item 5) ----------
+   Opening a conference pushes #/conference/<id> on top of the page it was opened from (SHEET.under), so the phone's Back,
+   the edge swipe and the browser button close the sheet and leave that page as it was: same list, search, filters and
+   scroll (nothing re-renders). Closing it with X, Escape, the scrim or a drag goes back the same way. Code that closes the
+   sheet and then goes somewhere else (Plan trip) swaps the entry for the page underneath instead. */
+const SHEET = { under: null, hash: null };
+function openConf(id) {
+  const h = '#/conference/' + encodeURIComponent(id);
+  if (SHEET.hash && location.hash === SHEET.hash) history.replaceState(null, '', h); /* one conference to another: same entry */
+  else if (location.hash !== h) { SHEET.under = location.hash || '#/home'; history.pushState(null, '', h); }
+  SHEET.hash = h; detail(id);
+}
+function dismissSheet() { if (SHEET.hash && location.hash === SHEET.hash && !$('#overlay').hidden) history.back(); else closeOverlay(); }
+function closeOverlay(keepHash) {
+  if (SHEET.hash && location.hash === SHEET.hash && SHEET.under) history.replaceState(null, '', SHEET.under);
+  SHEET.hash = null;
+  if (!keepHash && reviewHash()) history.replaceState(null, '', '#/discover'); const o = $('#overlay'); const pv = o._prev && o._prev.isConnected ? o._prev : null; o._prev = null; o.hidden = true; o.className = 'overlay'; o.innerHTML = ''; document.body.style.overflow = ''; $('.app').inert = false; if (pv) pv.focus({ preventScroll: true }); }
 /* the line under "When": what Hoggy read, where, and when (B30) */
 function dateNote(c) {
   const link = (u, t) => u && safeUrl(u) !== '#' ? ` · <a class="u" target="_blank" rel="noopener noreferrer" href="${esc(safeUrl(u))}">${t}</a>` : '';
@@ -1895,7 +1920,7 @@ function deepLink() {
   const id = m[2];
   if (m[1] === 'report/course') { history.replaceState(null, '', '#/courses/' + id); render(); reportDialog('course', id); return true; }
   history.replaceState(null, '', '#/discover'); render();
-  const open = () => { if (!byId(id)) return toast('Listing removed'); detail(id); if (m[1] === 'report/conference') reportDialog('conference', id); };
+  const open = () => { if (!byId(id)) return toast('Listing removed'); if (m[1] === 'conference') return openConf(id); detail(id); if (m[1] === 'report/conference') reportDialog('conference', id); };
   if (byId(id)) open(); else DEEP.wait = open;
   return true;
 }
@@ -2016,7 +2041,7 @@ document.addEventListener('input', e => {
 document.addEventListener('toggle', e => { const d = e.target; if (d && d.matches && d.matches('details.tplan')) { OPEN_PLAN.set(d.dataset.trip, d.open); } }, true);
 document.addEventListener('click', async e => {
   const el = e.target.closest('[data-act]'); const ov = $('#overlay');
-  if (e.target === ov && md === ov) return closeOverlay();
+  if (e.target === ov && md === ov) return dismissSheet();
   if (!el) return;
   const a = el.dataset.act, id = el.dataset.id;
   if (a !== 'open' || !el.matches('a')) { /* allow links to proceed */ }
@@ -2038,7 +2063,7 @@ document.addEventListener('click', async e => {
   if (a === 'tripwin') { const m = $('#mtrip'); if (m) { m.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); const f = m.querySelector('[aria-pressed=true]') || m.querySelector('button'); if (f) f.focus({ preventScroll: true }); } return; }
   if (a === 'share') { const c = byId(id); if (!c) return; const url = location.origin + '/conferences/' + encodeURIComponent(c.id); try { if (navigator.share) await navigator.share({ title: c.name, url }); else { await navigator.clipboard.writeText(url); toast('Link copied'); } } catch (er) { } return; }
   if (a === 'howto') { const h = $('#how'); if (h) { h.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); h.focus({ preventScroll: true }); } return; }
-  if (a === 'close') return closeOverlay();
+  if (a === 'close') return dismissSheet();
   if (a === 'filters') return filterSheet(!FS.open, true);
   if (a === 'filtersclose') return filterSheet(false, el.matches('button'));
   if (a === 'toreviews') { const h = $('#rvh'); if (h) { h.scrollIntoView({ block: 'start' }); h.focus({ preventScroll: true }); } return; }
@@ -2090,7 +2115,7 @@ document.addEventListener('click', async e => {
     const back = document.querySelector(`[data-act="${a}"][data-id="${CSS.escape(id)}"][data-v="${CSS.escape(el.dataset.v)}"]`) || document.querySelector(`details.tplan[data-trip="${CSS.escape(id)}"] summary`); if (back && !back.disabled) back.focus({ preventScroll: true }); else { const st = document.querySelector(`details.tplan[data-trip="${CSS.escape(id)}"] .stepper button:not([disabled])`); if (st) st.focus({ preventScroll: true }); }
     return;
   }
-  if (a === 'open') { if (e.target.closest('[data-act=save]')) return; return detail(id); }
+  if (a === 'open') { if (e.target.closest('[data-act=save]')) return; return openConf(id); }
   if (a === 'save') { e.stopPropagation(); const i = S.saved.indexOf(id); i < 0 ? S.saved.push(id) : S.saved.splice(i, 1); save(); toast(i < 0 ? 'Saved' : 'Removed from saved'); renderNav(); if (!$('#overlay').hidden) detail(id); else { if (route() === 'discover') results(); else render(); } return; }
   if (a === 'plan') { if (!S.trips.some(t => t.confId === id)) { const t = { id: uid(), confId: id, status: 'planned', bookings: [] }; S.trips.push(t); OPEN_PLAN.set(t.id, true); if (!S.saved.includes(id)) S.saved.push(id); save(); } closeOverlay(); toast('Trip planned'); location.hash = '#/trips'; render(); return; }
   if (a === 'rmtrip') { if (confirm('Remove this trip? Receipts stay, unlinked.')) { S.trips = S.trips.filter(t => t.id !== id); S.receipts.forEach(r => { if (r.tripId === id) r.tripId = ''; }); save(); render(); } return; }
@@ -2127,10 +2152,13 @@ document.addEventListener('click', async e => {
 });
 document.addEventListener('submit', e => { if (e.target && e.target.id === 'heroSearch') { e.preventDefault(); UI.q = String(new FormData(e.target).get('q') || '').trim(); UI.limit = 48; location.hash = '#/discover'; } });
 document.addEventListener('keydown', e => {
-  if (e.key === 'Escape' && !$('#overlay').hidden) closeOverlay(); else if (e.key === 'Escape' && FS.open) filterSheet(false, true);
-  if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('.card, .sess')) { e.preventDefault(); const d = e.target.dataset; if (d.act === 'opencourse') location.hash = '#/courses/' + d.id; else if (d.act === 'session') sessionSheet(d.id); else detail(d.id); }
+  if (e.key === 'Escape' && !$('#overlay').hidden) dismissSheet(); else if (e.key === 'Escape' && FS.open) filterSheet(false, true);
+  if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('.card, .sess')) { e.preventDefault(); const d = e.target.dataset; if (d.act === 'opencourse') location.hash = '#/courses/' + d.id; else if (d.act === 'session') sessionSheet(d.id); else openConf(d.id); }
 });
-window.addEventListener('hashchange', () => { if (deepLink()) return; if (reviewHash()) { closeOverlay(true); render(); return openReviewLink(); } if (!knownRoute()) return; if (HOSP_ROUTES.some(([k]) => k === route())) { HOSP.pend = HOSP.team = HOSP.finance = null; } closeOverlay(); const go = () => { render(); $('#main').focus({ preventScroll: true }); window.scrollTo(0, 0); }; if (MOTION && FS.route !== hashParts().parts.join('/')) MOTION.swap(go); else go(); });
+window.addEventListener('hashchange', () => {
+  /* Back from a conference to the page it was opened from: close the sheet, leave the page as it is (item 5) */
+  if (SHEET.hash && location.hash !== SHEET.hash && location.hash === SHEET.under && !$('#overlay').hidden) { SHEET.hash = null; closeOverlay(true); return; }
+  if (deepLink()) return; if (reviewHash()) { closeOverlay(true); render(); return openReviewLink(); } if (!knownRoute()) return; if (HOSP_ROUTES.some(([k]) => k === route())) { HOSP.pend = HOSP.team = HOSP.finance = null; } closeOverlay(); const go = () => { render(); $('#main').focus({ preventScroll: true }); window.scrollTo(0, 0); }; if (MOTION && FS.route !== hashParts().parts.join('/')) MOTION.swap(go); else go(); });
 S.certs = Array.isArray(S.certs) ? S.certs : []; /* trips and saved ids are checked against the list when it arrives (confsReady) */
 NET.offline = navigator.onLine === false;
 if (!deepLink()) render();

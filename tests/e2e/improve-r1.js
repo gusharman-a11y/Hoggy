@@ -153,6 +153,52 @@ async function search(p, q) { await p.fill('#q', q); await p.waitForTimeout(350)
         await ctxS.close();
       }
 
+      if (want(5)) {
+        const ctx5 = await browser.newContext({ viewport: vp, deviceScaleFactor: 1, timezoneId: 'Australia/Sydney', locale: 'en-AU' }), p5 = await ctx5.newPage();
+        p5.on('console', m => { if (m.type() === 'error') errors.push(m.text()); }); p5.on('pageerror', e => errors.push(String(e)));
+        const st = () => p5.evaluate(() => ({ hash: location.hash, q: (document.querySelector('#q') || {}).value, y: Math.round(window.scrollY), open: !document.querySelector('#overlay').hidden, title: (document.querySelector('#overlay h2') || {}).textContent || '' }));
+        await p5.goto(B + '/#/home'); await p5.waitForSelector('#main .shelf article.card:not(.skel)');
+        await p5.click('#nav a[href="#/discover"]'); await p5.waitForSelector('#results > article.card');
+        await p5.fill('#q', 'ANZCA Annual'); await p5.waitForTimeout(400);
+        const before = await st();
+        check(5, tag, 'the search is in the address', before.hash === '#/discover?q=ANZCA%20Annual', before.hash);
+        await p5.click('#results > article.card[data-id="anzca-asm"] .card-link'); await p5.waitForSelector('#overlay .dt');
+        let s1 = await st();
+        check(5, tag, 'opening a conference changes the address', s1.hash === '#/conference/anzca-asm' && s1.open, s1.hash);
+        await shot(p5, `${tag}-5-conference-open`);
+        await p5.goBack(); await p5.waitForTimeout(500); s1 = await st();
+        check(5, tag, 'Back: Discover, same search, sheet closed', s1.hash === before.hash && s1.q === 'ANZCA Annual' && !s1.open && s1.y === before.y, JSON.stringify(s1));
+        await shot(p5, `${tag}-5-back-to-discover`);
+        /* scroll position: a long list, scrolled, opened, Back */
+        await p5.fill('#q', 'ASM'); await p5.waitForTimeout(400);
+        await p5.evaluate(() => window.scrollTo(0, 2400)); await p5.waitForTimeout(300);
+        const pick = await p5.evaluate(() => { const c = [...document.querySelectorAll('#results > article.card:not(.course-card)')].find(e => { const r = e.getBoundingClientRect(); return r.top > 60 && r.bottom < innerHeight - 60; }); return c && c.dataset.id; });
+        const b2 = await st();
+        await p5.click(`#results > article.card[data-id="${pick}"] .card-link`); await p5.waitForSelector('#overlay .dt');
+        await p5.goBack(); await p5.waitForTimeout(500); const a2 = await st();
+        check(5, tag, 'Back: same scroll offset', b2.y > 1000 && a2.y === b2.y && a2.hash === '#/discover?q=ASM' && !a2.open, `${b2.y} -> ${a2.y} ${a2.hash}`);
+        /* X closes the same way: Back afterwards leaves Discover (no sheet coming back) */
+        await p5.click(`#results > article.card[data-id="${pick}"] .card-link`); await p5.waitForSelector('#overlay .dt');
+        await p5.click('#overlay [data-act=close]'); await p5.waitForTimeout(400); const a3 = await st();
+        check(5, tag, 'X closes and returns to the same address', !a3.open && a3.hash === '#/discover?q=ASM' && a3.y === b2.y, a3.hash + ' ' + a3.y);
+        await p5.goBack(); await p5.waitForTimeout(500); const a4 = await st();
+        check(5, tag, 'then Back goes to the page before Discover, not to the closed sheet', !a4.open && /^#\/home/.test(a4.hash), a4.hash);
+        /* filters in the address too */
+        await p5.goto(B + '/#/discover?q=cardiology&region=Europe'); await p5.waitForSelector('#results > article.card'); await p5.waitForTimeout(300);
+        const f = await p5.evaluate(() => ({ q: document.querySelector('#q').value, sub: document.querySelector('#spillSub').textContent }));
+        check(5, tag, 'a link with q and region restores both', f.q === 'cardiology' && /Europe/.test(f.sub), JSON.stringify(f));
+        /* reload on a conference address opens it; Back then goes to Discover */
+        await p5.goto(B + '/#/conference/anzca-asm'); await p5.waitForSelector('#overlay .dt', { timeout: 20000 }); const r1 = await st();
+        check(5, tag, 'loading #/conference/anzca-asm opens that conference', r1.open && /ANZCA/.test(r1.title) && r1.hash === '#/conference/anzca-asm', r1.title + ' ' + r1.hash);
+        await p5.reload(); await p5.waitForSelector('#overlay .dt', { timeout: 20000 }); const r2 = await st();
+        check(5, tag, 'reload keeps it open', r2.open && /ANZCA/.test(r2.title), r2.title);
+        await shot(p5, `${tag}-5-reload-conference`);
+        await p5.goBack(); await p5.waitForTimeout(500); const r3 = await st();
+        check(5, tag, 'Back from a loaded conference: Discover', !r3.open && /^#\/discover/.test(r3.hash), r3.hash);
+        check(5, tag, 'no sideways scroll', await p5.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1));
+        await ctx5.close();
+      }
+
       check(0, tag, 'no sideways scroll', await noSideScroll(p));
       check(0, tag, '0 console errors', errors.length === 0, errors.slice(0, 3).join(' | '));
       await ctx.close();
