@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-01",
+ "generated": "2026-12-03",
  "note": "Courses wave 15 (30 Nov 2026): course sessions read from providers' own pages (tools/courses/x10/courses15-build.js).",
  "courses": [
   {
@@ -21,41 +21,16 @@
     "DE"
    ],
    "typicalLength": "1–5 days (Grundkurs / Aufbaukurs / Abschlusskurs, modules)",
-   "relatedCourses": [
-    "famus"
-   ],
-   "notes": "Ultrasound courses certified by the German Society for Ultrasound in Medicine (DEGUM) in its multi-level training scheme (basic, advanced and final courses, modules); DEGUM says its certified courses are aimed at doctors of the various specialties. Dates, format, venue and fee from each course's page on the Ultraschall-Akademie course portal; courses held online only are left out, and courses with theory online and practical exercises on site are marked. Taught in German unless the page says otherwise; the organiser is named on the course page.",
-   "lastVerified": "2026-12-01"
-  },
-  {
-   "cpdHours": 0,
-   "verified": true,
-   "cpdNote": "check provider",
-   "id": "degum-prenatal",
-   "name": "DEGUM-certified ultrasound course: prenatal ultrasound (including Doppler)",
-   "certifyingBody": "Deutsche Gesellschaft für Ultraschall in der Medizin (DEGUM)",
-   "providers": [
-    {
-     "name": "Courses certified by DEGUM, listed by the Ultraschall-Akademie der DEGUM GmbH",
-     "url": "https://www.degum.de/fachgebiete/arbeitskreise/echokardiografie/kurscurriculum/zertifizierte-veranstaltungen.html",
-     "calendar": "https://www.ultraschall-akademie.de/kursportal/kursliste",
-     "verified": true
-    }
-   ],
-   "countries": [
-    "DE"
-   ],
-   "typicalLength": "1–5 days (Grundkurs / Aufbaukurs / Abschlusskurs, modules)",
    "formatEvidence": {
     "sourceUrl": "https://www.degum.de/fachgebiete/arbeitskreise/echokardiografie/kurscurriculum/zertifizierte-veranstaltungen.html",
     "quote": "Die Angebote richten sich an Ärztinnen und Ärzte verschiedener Fachrichtungen und umfassen Grund-, Aufbau- und Abschlusskurse sowie weitere Veranstaltungs­formate.",
-    "lastVerified": "2026-11-30"
+    "lastVerified": "2026-12-03"
    },
    "relatedCourses": [
     "famus"
    ],
    "notes": "Ultrasound courses certified by the German Society for Ultrasound in Medicine (DEGUM) in its multi-level training scheme (basic, advanced and final courses, modules); DEGUM says its certified courses are aimed at doctors of the various specialties. Dates, format, venue and fee from each course's page on the Ultraschall-Akademie course portal; courses held online only are left out, and courses with theory online and practical exercises on site are marked. Taught in German unless the page says otherwise; the organiser is named on the course page.",
-   "lastVerified": "2026-11-30"
+   "lastVerified": "2026-12-03"
   },
   {
    "cpdHours": 0,
@@ -80,13 +55,73 @@
    "formatEvidence": {
     "sourceUrl": "https://www.degum.de/fachgebiete/arbeitskreise/echokardiografie/kurscurriculum/zertifizierte-veranstaltungen.html",
     "quote": "Die Angebote richten sich an Ärztinnen und Ärzte verschiedener Fachrichtungen und umfassen Grund-, Aufbau- und Abschlusskurse sowie weitere Veranstaltungs­formate.",
-    "lastVerified": "2026-11-30"
+    "lastVerified": "2026-12-03"
    },
    "relatedCourses": [
     "famus"
    ],
    "notes": "Ultrasound courses certified by the German Society for Ultrasound in Medicine (DEGUM) in its multi-level training scheme (basic, advanced and final courses, modules); DEGUM says its certified courses are aimed at doctors of the various specialties. Dates, format, venue and fee from each course's page on the Ultraschall-Akademie course portal; courses held online only are left out, and courses with theory online and practical exercises on site are marked. Taught in German unless the page says otherwise; the organiser is named on the course page.",
-   "lastVerified": "2026-11-30"
+   "lastVerified": "2026-12-03"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "degum-prenatal",
+   "name": "DEGUM-certified ultrasound course: prenatal ultrasound (including Doppler)",
+   "certifyingBody": "Deutsche Gesellschaft für Ultraschall in der Medizin (DEGUM)",
+   "providers": [
+    {
+     "name": "Courses certified by DEGUM, listed by the Ultraschall-Akademie der DEGUM GmbH",
+     "url": "https://www.degum.de/fachgebiete/arbeitskreise/echokardiografie/kurscurriculum/zertifizierte-veranstaltungen.html",
+     "calendar": "https://www.ultraschall-akademie.de/kursportal/kursliste",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "DE"
+   ],
+   "typicalLength": "1–5 days (Grundkurs / Aufbaukurs / Abschlusskurs, modules)",
+   "formatEvidence": {
+    "sourceUrl": "https://www.degum.de/fachgebiete/arbeitskreise/echokardiografie/kurscurriculum/zertifizierte-veranstaltungen.html",
+    "quote": "Die Angebote richten sich an Ärztinnen und Ärzte verschiedener Fachrichtungen und umfassen Grund-, Aufbau- und Abschlusskurse sowie weitere Veranstaltungs­formate.",
+    "lastVerified": "2026-12-03"
+   },
+   "relatedCourses": [
+    "famus"
+   ],
+   "notes": "Ultrasound courses certified by the German Society for Ultrasound in Medicine (DEGUM) in its multi-level training scheme (basic, advanced and final courses, modules); DEGUM says its certified courses are aimed at doctors of the various specialties. Dates, format, venue and fee from each course's page on the Ultraschall-Akademie course portal; courses held online only are left out, and courses with theory online and practical exercises on site are marked. Taught in German unless the page says otherwise; the organiser is named on the course page.",
+   "lastVerified": "2026-12-03"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "degum-emergency",
+   "name": "DEGUM-certified ultrasound course: emergency ultrasound",
+   "certifyingBody": "Deutsche Gesellschaft für Ultraschall in der Medizin (DEGUM)",
+   "providers": [
+    {
+     "name": "Courses certified by DEGUM, listed by the Ultraschall-Akademie der DEGUM GmbH",
+     "url": "https://www.degum.de/fachgebiete/arbeitskreise/echokardiografie/kurscurriculum/zertifizierte-veranstaltungen.html",
+     "calendar": "https://www.ultraschall-akademie.de/kursportal/kursliste",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "DE"
+   ],
+   "typicalLength": "1–5 days (Grundkurs / Aufbaukurs / Abschlusskurs, modules)",
+   "formatEvidence": {
+    "sourceUrl": "https://www.degum.de/fachgebiete/arbeitskreise/echokardiografie/kurscurriculum/zertifizierte-veranstaltungen.html",
+    "quote": "Die Angebote richten sich an Ärztinnen und Ärzte verschiedener Fachrichtungen und umfassen Grund-, Aufbau- und Abschlusskurse sowie weitere Veranstaltungs­formate.",
+    "lastVerified": "2026-12-03"
+   },
+   "relatedCourses": [
+    "famus"
+   ],
+   "notes": "Ultrasound courses certified by the German Society for Ultrasound in Medicine (DEGUM) in its multi-level training scheme (basic, advanced and final courses, modules); DEGUM says its certified courses are aimed at doctors of the various specialties. Dates, format, venue and fee from each course's page on the Ultraschall-Akademie course portal; courses held online only are left out, and courses with theory online and practical exercises on site are marked. Taught in German unless the page says otherwise; the organiser is named on the course page.",
+   "lastVerified": "2026-12-03"
   },
   {
    "cpdHours": 0,
@@ -249,36 +284,6 @@
    "cpdNote": "check provider",
    "id": "degum-msk",
    "name": "DEGUM-certified ultrasound course: musculoskeletal ultrasound",
-   "certifyingBody": "Deutsche Gesellschaft für Ultraschall in der Medizin (DEGUM)",
-   "providers": [
-    {
-     "name": "Courses certified by DEGUM, listed by the Ultraschall-Akademie der DEGUM GmbH",
-     "url": "https://www.degum.de/fachgebiete/arbeitskreise/echokardiografie/kurscurriculum/zertifizierte-veranstaltungen.html",
-     "calendar": "https://www.ultraschall-akademie.de/kursportal/kursliste",
-     "verified": true
-    }
-   ],
-   "countries": [
-    "DE"
-   ],
-   "typicalLength": "1–5 days (Grundkurs / Aufbaukurs / Abschlusskurs, modules)",
-   "formatEvidence": {
-    "sourceUrl": "https://www.degum.de/fachgebiete/arbeitskreise/echokardiografie/kurscurriculum/zertifizierte-veranstaltungen.html",
-    "quote": "Die Angebote richten sich an Ärztinnen und Ärzte verschiedener Fachrichtungen und umfassen Grund-, Aufbau- und Abschlusskurse sowie weitere Veranstaltungs­formate.",
-    "lastVerified": "2026-11-30"
-   },
-   "relatedCourses": [
-    "famus"
-   ],
-   "notes": "Ultrasound courses certified by the German Society for Ultrasound in Medicine (DEGUM) in its multi-level training scheme (basic, advanced and final courses, modules); DEGUM says its certified courses are aimed at doctors of the various specialties. Dates, format, venue and fee from each course's page on the Ultraschall-Akademie course portal; courses held online only are left out, and courses with theory online and practical exercises on site are marked. Taught in German unless the page says otherwise; the organiser is named on the course page.",
-   "lastVerified": "2026-11-30"
-  },
-  {
-   "cpdHours": 0,
-   "verified": true,
-   "cpdNote": "check provider",
-   "id": "degum-emergency",
-   "name": "DEGUM-certified ultrasound course: emergency ultrasound",
    "certifyingBody": "Deutsche Gesellschaft für Ultraschall in der Medizin (DEGUM)",
    "providers": [
     {
@@ -874,34 +879,6 @@
     "atls-acs"
    ],
    "notes": "Japan's initial trauma care course for doctors (the outline page requires a medical licence and says the course assumes some clinical experience). Since July 2022 day 1 is a web seminar and day 2 an in-person course (JTCR renewal notice, www.jtcr-jatec.org/jatec-renewal_220311.pdf). Dates and venue from the JTCR schedule page; courses whose venue is named only by prefecture and institution are left out. Taught in Japanese.",
-   "lastVerified": "2026-11-30"
-  },
-  {
-   "cpdHours": 0,
-   "verified": true,
-   "cpdNote": "check provider",
-   "id": "divi-bronchoscopy-icu",
-   "name": "Bronchoscopy in intensive care medicine and anaesthesiology (DIVI-certified)",
-   "certifyingBody": "Deutsche Interdisziplinäre Vereinigung für Intensiv- und Notfallmedizin (DIVI)",
-   "providers": [
-    {
-     "name": "Course centres certified by DIVI, listed in the DIVI Akademie calendar",
-     "url": "https://akademie.divi.de/kurse/divi-zertifizierte-kurse/bronchoskopie-auf-intensiv",
-     "calendar": "https://akademie.divi.de/veranstaltungskalender-kongresse-kurse-seminare?filter_from=2026-11-30&filter_category=6",
-     "verified": true
-    }
-   ],
-   "countries": [
-    "DE"
-   ],
-   "typicalLength": "1 day",
-   "formatEvidence": {
-    "sourceUrl": "https://akademie.divi.de/kurse/divi-zertifizierte-kurse/bronchoskopie-auf-intensiv",
-    "quote": "Dieser Kurs richtet sich an in der Intensivmedizin oder in der Anästhesiologie tätige Ärztinnen und Ärzte",
-    "lastVerified": "2026-11-30"
-   },
-   "relatedCourses": [],
-   "notes": "A course format certified by DIVI (German Interdisciplinary Association for Intensive Care and Emergency Medicine); DIVI's course page lists doctors among the target audience (\"Zielgruppe\"). Dates and venue from each run's entry in the DIVI Akademie calendar (category \"Fortbildung nach DIVI\"); run by certified course centres; taught in German.",
    "lastVerified": "2026-11-30"
   },
   {

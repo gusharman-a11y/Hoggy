@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-01",
+ "generated": "2026-12-03",
  "note": "Facts only from provider/course-owner pages read on lastVerified, each with sourceUrl + quote. null = not published or not readable this run. cpdHours 0 = check provider.",
  "courses": [
   {
@@ -1836,7 +1836,7 @@
    "feeRange": null,
    "cpdHours": 0,
    "verified": true,
-   "lastVerified": "2026-12-01",
+   "lastVerified": "2026-12-03",
    "id": "fsep-full-day",
    "name": "FSEP Full Day Program (fetal surveillance / CTG education)",
    "providers": [
@@ -1845,7 +1845,7 @@
      "url": "https://fsep.ranzcog.edu.au/",
      "verified": true,
      "calendar": "https://fsep.ranzcog.edu.au/events-workshops/",
-     "feed": "https://fsep.ranzcog.edu.au/wp-json/tribe/events/v1/events?per_page=50&start_date=2026-12-01&end_date=2028-12-31"
+     "feed": "https://fsep.ranzcog.edu.au/wp-json/tribe/events/v1/events?per_page=50&start_date=2026-12-03&end_date=2028-12-31"
     }
    ],
    "countries": [
@@ -1856,13 +1856,13 @@
    "audienceEvidence": {
     "sourceUrl": "https://fsep.ranzcog.edu.au/what-we-offer/available-programs/full-day-program/",
     "quote": "for all clinicians involved in antenatal and intrapartum care",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-03"
    },
    "format": "One-day (7-hour) face-to-face workshop, usually hosted by a hospital for its maternity staff; registration is through the host hospital educator.",
    "formatEvidence": {
     "sourceUrl": "https://fsep.ranzcog.edu.au/what-we-offer/available-programs/full-day-program/",
     "quote": "The FSEP Full Day program runs for 7 hours total and provides a foundation of uteroplacental function, and the physiology underpinning fetal heart rate control, for all clinicians involved in antenata",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-03"
    },
    "typicalLength": "7 hours (one day)",
    "cpdNote": "check provider (FSEP has CPD pages per program; not read this run)",
@@ -1870,12 +1870,12 @@
     {
      "sourceUrl": "https://fsep.ranzcog.edu.au/about-fsep/target-audience/",
      "quote": "We encourage multidisciplinary participation in all FSEP education sessions to improve the skill level of the professional cohort while simultaneously encouraging staff communication.",
-     "lastVerified": "2026-12-01"
+     "lastVerified": "2026-12-03"
     },
     {
      "sourceUrl": "https://fsep.ranzcog.edu.au/what-we-offer/online-program/",
      "quote": "The 2026 OFSEP is a free online program that offers individual login, with capability to track individual progress, online quizzes and a certificate on completion.",
-     "lastVerified": "2026-12-01"
+     "lastVerified": "2026-12-03"
     }
    ],
    "notes": "Many sessions are closed to outside staff; sessions marked \"internal staff only\" or \"employees only\" on the FSEP page are not listed. The free online OFSEP is self-paced (no sessions).",
@@ -1893,7 +1893,7 @@
    },
    "cpdHours": 0,
    "verified": true,
-   "lastVerified": "2026-12-01",
+   "lastVerified": "2026-12-03",
    "id": "scca-certificate-skin-cancer-medicine",
    "name": "Certificate of Skin Cancer Medicine (SCCA)",
    "providers": [
@@ -1912,13 +1912,13 @@
    "audienceEvidence": {
     "sourceUrl": "https://www.skincancercollege.org/EventDetail?EventKey=CSCM_FEB27",
     "quote": "This course is the recommended starting point for GPs wanting to expand their knowledge and skills in primary care skin cancer medicine.",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-03"
    },
    "format": "About four weeks of online learning, then a one-day face-to-face practical workshop (8.30am-5pm).",
    "formatEvidence": {
     "sourceUrl": "https://www.skincancercollege.org/EventDetail?EventKey=CSCM_FEB27",
     "quote": "Online Learning 19 February - 19 March 2027 Practical Workshop 20 March 2027",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-03"
    },
    "typicalLength": "online learning + 1-day practical workshop",
    "feeSource": "https://www.skincancercollege.org/EventDetail?EventKey=CSCM_FEB27",
@@ -1928,7 +1928,7 @@
     {
      "sourceUrl": "https://www.skincancercollege.org/EventDetail?EventKey=CSCM_FEB27",
      "quote": "Students must be registered medical practitioners. Nurses interested in this course should contact SCCA prior to enrolling.",
-     "lastVerified": "2026-12-01"
+     "lastVerified": "2026-12-03"
     }
    ],
    "fromSource": "womens-gp"
@@ -1945,7 +1945,7 @@
    },
    "cpdHours": 0,
    "verified": true,
-   "lastVerified": "2026-12-01",
+   "lastVerified": "2026-12-03",
    "id": "scca-advanced-skin-surgery-workshop",
    "name": "Advanced Skin Surgery Workshop (SCCA): flaps and grafts",
    "providers": [
@@ -1964,13 +1964,13 @@
    "audienceEvidence": {
     "sourceUrl": "https://www.skincancercollege.org/EventDetail?EventKey=ASSW_APR27",
     "quote": "This course is specifically designed for doctors already undertaking simple skin excisions and routine closures in primary practice.",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-03"
    },
    "format": "Two weeks of online learning, then a 3-day practical workshop (two full days and a half day).",
    "formatEvidence": {
     "sourceUrl": "https://www.skincancercollege.org/EventDetail?EventKey=ASSW_APR27",
     "quote": "Online Learning 2 April - 15 April 2027 Practical Workshop 16 April - 18 April 2027",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-03"
    },
    "typicalLength": "online learning + 2.5-day practical workshop",
    "feeSource": "https://www.skincancercollege.org/EventDetail?EventKey=ASSW_APR27",
@@ -1990,7 +1990,7 @@
    },
    "cpdHours": 0,
    "verified": true,
-   "lastVerified": "2026-12-01",
+   "lastVerified": "2026-12-03",
    "id": "scca-certificate-dermoscopy",
    "name": "Certificate of Dermoscopy (SCCA)",
    "providers": [
@@ -2009,13 +2009,13 @@
    "audienceEvidence": {
     "sourceUrl": "https://www.skincancercollege.org/EventDetail?EventKey=DERM_FEB27",
     "quote": "This course is designed for general practitioners, primary care nurses, and qualified dermal clinicians with minimal experience in dermoscopy.",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-03"
    },
    "format": "online, dated intakes (about six weeks online with one live webinar and an assessment); no face-to-face session",
    "formatEvidence": {
     "sourceUrl": "https://www.skincancercollege.org/EventDetail?EventKey=DERM_FEB27",
     "quote": "Course Start 5 February 2027 Webinar 20 February 2027 Assessment Due Date 19 March 2027",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-03"
    },
    "typicalLength": "about 6 weeks online",
    "feeSource": "https://www.skincancercollege.org/EventDetail?EventKey=DERM_FEB27",
@@ -2072,7 +2072,7 @@
    "feeRange": null,
    "cpdHours": 0,
    "verified": true,
-   "lastVerified": "2026-12-01",
+   "lastVerified": "2026-12-03",
    "id": "healthcert-skin-cancer-medicine-workshop",
    "name": "HealthCert Skin Cancer Medicine Practical Workshop (core / advanced)",
    "providers": [
@@ -2091,7 +2091,7 @@
    "formatEvidence": {
     "sourceUrl": "https://www.healthcert.com/workshops/calendar",
     "quote": "Skin Cancer Medicine Practical Workshop",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-03"
    },
    "typicalLength": "1 day",
    "cpdNote": "check provider",
@@ -2106,7 +2106,7 @@
    "feeRange": null,
    "cpdHours": 0,
    "verified": true,
-   "lastVerified": "2026-12-01",
+   "lastVerified": "2026-12-03",
    "id": "healthcert-skin-cancer-surgery-workshop",
    "name": "HealthCert Skin Cancer Surgery Practical Workshop (core / advanced / complex)",
    "providers": [
@@ -2125,7 +2125,7 @@
    "formatEvidence": {
     "sourceUrl": "https://www.healthcert.com/workshops/calendar",
     "quote": "Complex Skin Cancer Surgery Practical Workshop",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-03"
    },
    "typicalLength": "1 day",
    "cpdNote": "check provider",
@@ -2140,7 +2140,7 @@
    "feeRange": null,
    "cpdHours": 0,
    "verified": true,
-   "lastVerified": "2026-12-01",
+   "lastVerified": "2026-12-03",
    "id": "healthcert-clinical-procedures-workshop",
    "name": "HealthCert Professional Certificate of Clinical Procedures (practical workshop day)",
    "providers": [
@@ -2159,7 +2159,7 @@
    "formatEvidence": {
     "sourceUrl": "https://www.healthcert.com/workshops/calendar",
     "quote": "Professional Certificate of Clinical Procedures",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-03"
    },
    "typicalLength": "1 day",
    "cpdNote": "check provider",
@@ -2174,7 +2174,7 @@
    "feeRange": null,
    "cpdHours": 0,
    "verified": true,
-   "lastVerified": "2026-12-01",
+   "lastVerified": "2026-12-03",
    "id": "healthcert-msk-sports-medicine-workshop",
    "name": "HealthCert Musculoskeletal and Sports Medicine Practical Workshop",
    "providers": [
@@ -2193,7 +2193,7 @@
    "formatEvidence": {
     "sourceUrl": "https://www.healthcert.com/workshops/calendar",
     "quote": "Musculoskeletal and Sports Medicine Practical Workshop",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-03"
    },
    "typicalLength": "1 day",
    "cpdNote": "check provider",
@@ -2213,7 +2213,7 @@
    },
    "cpdHours": 0,
    "verified": true,
-   "lastVerified": "2026-12-01",
+   "lastVerified": "2026-12-03",
    "id": "no-scalpel-vasectomy-workshop",
    "name": "No-scalpel vasectomy workshop",
    "providers": [
@@ -2231,13 +2231,13 @@
    "audienceEvidence": {
     "sourceUrl": "https://www.healthcert.com/courses/certificates/advanced-workshop-non-scalpel-vasectomy",
     "quote": "This practical workshop is ideal for experienced doctors who regularly perform advanced clinical procedures or already provide traditional vasectomies to their patients but would like to learn the non",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-03"
    },
    "format": "One-day practical workshop.",
    "formatEvidence": {
     "sourceUrl": "https://www.healthcert.com/courses/certificates/advanced-workshop-non-scalpel-vasectomy",
     "quote": "One-day",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-03"
    },
    "typicalLength": "1 day",
    "feeSource": "https://www.healthcert.com/courses/certificates/advanced-workshop-non-scalpel-vasectomy",
@@ -2252,7 +2252,7 @@
    "feeRange": null,
    "cpdHours": 0,
    "verified": true,
-   "lastVerified": "2026-12-01",
+   "lastVerified": "2026-12-03",
    "id": "iud-insertion-training",
    "name": "IUD insertion training (copper and hormonal IUDs)",
    "providers": [
@@ -2282,14 +2282,14 @@
    "formatEvidence": {
     "sourceUrl": "https://shq.org.au/course/iud-theory/",
     "quote": "IUD workshops cover current information about copper and hormonal IUD's insertion techniques and how to manage problems. They also include practice insertions (in pelvic models).",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-03"
    },
    "typicalLength": "evening or one-day workshop + supervised clinics",
    "otherEvidence": [
     {
      "sourceUrl": "https://shq.org.au/course/iud-theory/",
      "quote": "After approval for training, those new to IUD insertions book and pay for 3-4 supervised 3.5 hour IUD training clinics ($242 inc GST per session)",
-     "lastVerified": "2026-12-01"
+     "lastVerified": "2026-12-03"
     }
    ],
    "cpdNote": "SHQ: \"RACGP approved CPD activity\" (hours not stated); HealthCert: 9.5 hours (college not named). Check provider.",
@@ -2307,7 +2307,7 @@
    },
    "cpdHours": 0,
    "verified": true,
-   "lastVerified": "2026-12-01",
+   "lastVerified": "2026-12-03",
    "id": "iud-insertion-train-the-trainer",
    "name": "IUD insertion train-the-trainer program",
    "providers": [
@@ -2324,7 +2324,7 @@
    "audienceEvidence": {
     "sourceUrl": "https://shinesa.org.au/activity/iud-train-trainer-program/",
     "quote": "designed for experienced medical practitioners who want to expand their skills in clinical education, supervision and mentoring",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-03"
    },
    "format": "Evening session (2 hours) plus supervised teaching.",
    "typicalLength": "2-hour session",
@@ -2345,7 +2345,7 @@
    },
    "cpdHours": 0,
    "verified": true,
-   "lastVerified": "2026-12-01",
+   "lastVerified": "2026-12-03",
    "id": "contraceptive-implant-training",
    "name": "Contraceptive implant (Implanon NXT) insertion and removal training",
    "providers": [
@@ -2373,13 +2373,13 @@
    "audienceEvidence": {
     "sourceUrl": "https://shinesa.org.au/activity/implanon-nxt-training-doctors/",
     "quote": "This practical training program is designed for doctors, nurse practitioners and endorsed midwives who want to develop or strengthen their skills in contraceptive implant insertion and removal",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-03"
    },
    "format": "Theory (online module or evening workshop) plus hands-on simulation; SHINE SA hybrid sessions are a 1-hour onsite simulation after an online module.",
    "formatEvidence": {
     "sourceUrl": "https://shinesa.org.au/activity/implanon-nxt-training-doctors/",
     "quote": "(Complete online theory module prior to attending a 1-hour morning onsite practical simulation session)",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-03"
    },
    "typicalLength": "1-2.5 hours face-to-face",
    "feeSource": "https://shinesa.org.au/activity/implanon-nxt-training-doctors/",
@@ -2389,7 +2389,7 @@
     {
      "sourceUrl": "https://shq.org.au/course/implant-training/",
      "quote": "Each workshop can last up to 2.5 hours depending on attendance numbers.",
-     "lastVerified": "2026-12-01"
+     "lastVerified": "2026-12-03"
     }
    ],
    "fromSource": "womens-gp"
@@ -2406,7 +2406,7 @@
    },
    "cpdHours": 0,
    "verified": true,
-   "lastVerified": "2026-12-01",
+   "lastVerified": "2026-12-03",
    "id": "sexual-reproductive-health-certificate-nurses",
    "name": "Certificate in sexual and reproductive health for nurses and midwives",
    "providers": [
@@ -2428,13 +2428,13 @@
    "audienceEvidence": {
     "sourceUrl": "https://shinesa.org.au/activity/certificate-in-sexual-health/",
     "quote": "Our interactive 5-day course for registered nurses and midwives supports a comprehensive understanding of sexual and reproductive health.",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-03"
    },
    "format": "Face-to-face theory days plus online modules and a supervised clinical attachment (SHQ: seven modules; SHINE SA: 5-day course).",
    "formatEvidence": {
     "sourceUrl": "https://shq.org.au/course/certificate-nursing/",
     "quote": "Seven theoretical modules ($2042.70 inc. GST)",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-03"
    },
    "typicalLength": "4-5 face-to-face days + online + clinical placement",
    "feeSource": "https://shinesa.org.au/activity/certificate-in-sexual-health/",
@@ -2444,7 +2444,7 @@
     {
      "sourceUrl": "https://shq.org.au/course/certificate-nursing/",
      "quote": "Supervised clinical attachment ($1,320 inc. GST to be paid at the time of booking the clinical attachment)",
-     "lastVerified": "2026-12-01"
+     "lastVerified": "2026-12-03"
     }
    ],
    "fromSource": "womens-gp",
@@ -2457,7 +2457,7 @@
    "feeRange": null,
    "cpdHours": 0,
    "verified": true,
-   "lastVerified": "2026-12-01",
+   "lastVerified": "2026-12-03",
    "id": "cervical-screening-training-nurses",
    "name": "Cervical screening training for nurses and midwives (face-to-face module)",
    "providers": [
@@ -2474,13 +2474,13 @@
    "audienceEvidence": {
     "sourceUrl": "https://shq.org.au/education/courses/",
     "quote": "This module is for nurses and midwives wishing to develop detailed knowledge and specialist clinical skills in performing cervical screening.",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-03"
    },
    "format": "Two face-to-face days at SHQ plus about 14 hours online (Module 2 of the SHQ nursing certificate; can be taken alone).",
    "formatEvidence": {
     "sourceUrl": "https://shq.org.au/course/certificate-nursing/",
     "quote": "Module 2: Cervical Screening (two days face to face workshop at SHQ plus online learning of approximately 14 hours)",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-03"
    },
    "typicalLength": "2 days + ~14 h online",
    "cpdNote": "check provider",
@@ -2499,7 +2499,7 @@
    },
    "cpdHours": 0,
    "verified": true,
-   "lastVerified": "2026-12-01",
+   "lastVerified": "2026-12-03",
    "id": "pregnancy-options-counselling-training",
    "name": "Unintended pregnancy / pregnancy choices counselling training",
    "providers": [
@@ -2521,13 +2521,13 @@
    "audienceEvidence": {
     "sourceUrl": "https://shq.org.au/education/courses/",
     "quote": "This two-day course provides participants with knowledge and skills around non-directive pregnancy counselling.",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-03"
    },
    "format": "SHQ: two days (face-to-face or live online); SHINE SA: one day face-to-face.",
    "formatEvidence": {
     "sourceUrl": "https://shq.org.au/course/unintended-pregnancy-counselling-training/",
     "quote": "Courses are offered face to face at our Roe St centre and online throughout the year.",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-03"
    },
    "typicalLength": "1-2 days",
    "feeSource": "https://shinesa.org.au/activity/pregnancy-choices-training/",
@@ -2537,7 +2537,7 @@
     {
      "sourceUrl": "https://shq.org.au/course/unintended-pregnancy-counselling-training/",
      "quote": "The course is an RACGP CPD approved activity, accredited for 13 Hours.",
-     "lastVerified": "2026-12-01"
+     "lastVerified": "2026-12-03"
     }
    ],
    "fromSource": "womens-gp"
@@ -2554,7 +2554,7 @@
    },
    "cpdHours": 0,
    "verified": true,
-   "lastVerified": "2026-12-01",
+   "lastVerified": "2026-12-03",
    "id": "srha-national-certificate-doctors",
    "name": "Sexual and Reproductive Health Australia (SRHA) National Certificate for Doctors",
    "providers": [
@@ -2582,13 +2582,13 @@
    "audienceEvidence": {
     "sourceUrl": "https://www.shvic.org.au/courses/194-sexual-and-reproductive-health-australia-national-certificate-for-doctors-course-face-to-face/",
     "quote": "This course is open to doctors with a current AHPRA registration.",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-03"
    },
    "format": "Theory (4-5 face-to-face days plus online modules), exam, and 6 half-day clinical placements within 12 months.",
    "formatEvidence": {
     "sourceUrl": "https://www.shvic.org.au/courses/194-sexual-and-reproductive-health-australia-national-certificate-for-doctors-course-face-to-face/",
     "quote": "Clinical placements: Trainees must book a total of 6 half day placements over a maximum of 12 months.",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-03"
    },
    "typicalLength": "4-5 days theory + placements",
    "feeSource": "https://www.shvic.org.au/courses/194-sexual-and-reproductive-health-australia-national-certificate-for-doctors-course-face-to-face/",
@@ -2607,7 +2607,7 @@
     {
      "sourceUrl": "https://shinesa.org.au/activity/srha/",
      "quote": "Sexual and Reproductive Health National Certificate Theoretical Module (5-day Face-to-Face Training): $2,370",
-     "lastVerified": "2026-12-01"
+     "lastVerified": "2026-12-03"
     }
    ],
    "fromSource": "womens-gp"
@@ -2619,7 +2619,7 @@
    "feeRange": null,
    "cpdHours": 0,
    "verified": true,
-   "lastVerified": "2026-12-01",
+   "lastVerified": "2026-12-03",
    "id": "healthed-womens-childrens-health-update",
    "name": "Healthed Women's & Children's Health Update (one-day GP seminar)",
    "providers": [
@@ -2637,13 +2637,13 @@
    "audienceEvidence": {
     "sourceUrl": "https://www.healthed.com.au/seminars/",
     "quote": "Healthed seminars are primarily designed for general practitioners (GPs), however we receive extremely positive feedback from nurses, pharmacists and other health professionals that attend.",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-03"
    },
    "format": "One-day face-to-face seminar (lectures and panels), catered.",
    "formatEvidence": {
     "sourceUrl": "https://www.healthed.com.au/seminars/",
     "quote": "Healthed face-to-face events are one-day seminars designed with the busy healthcare professional in mind.",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-03"
    },
    "typicalLength": "1 day",
    "cpdNote": "Healthed: eight hours CPD in Educational Activities by attending; further RP and MO hours optional (RACGP and ACRRM accredited). Fees vary by registration date: check provider.",
@@ -2651,12 +2651,12 @@
     {
      "sourceUrl": "https://www.healthed.com.au/seminars/",
      "quote": "Healthed seminars offer attendees eight hours of CPD in the Educational Activities (EA) category.",
-     "lastVerified": "2026-12-01"
+     "lastVerified": "2026-12-03"
     },
     {
      "sourceUrl": "https://www.healthed.com.au/events/swch27/",
      "quote": "Please note there will be an additional fee of $150 for delegates. This additional cost covers RACGP CPD hours processing and certification.",
-     "lastVerified": "2026-12-01"
+     "lastVerified": "2026-12-03"
     }
    ],
    "fromSource": "womens-gp",
@@ -2669,7 +2669,7 @@
    "feeRange": null,
    "cpdHours": 0,
    "verified": true,
-   "lastVerified": "2026-12-01",
+   "lastVerified": "2026-12-03",
    "id": "healthed-medical-update",
    "name": "Healthed Medical Update (one-day GP seminar)",
    "providers": [
@@ -2687,13 +2687,13 @@
    "audienceEvidence": {
     "sourceUrl": "https://www.healthed.com.au/seminars/",
     "quote": "Healthed seminars are primarily designed for general practitioners (GPs), however we receive extremely positive feedback from nurses, pharmacists and other health professionals that attend.",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-03"
    },
    "format": "One-day face-to-face seminar (lectures and panels), catered.",
    "formatEvidence": {
     "sourceUrl": "https://www.healthed.com.au/seminars/",
     "quote": "Our one-day seminar offering for GPs and health professionals.",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-03"
    },
    "typicalLength": "1 day",
    "cpdNote": "Healthed: eight hours CPD in Educational Activities by attending; further RP and MO hours optional. Fees vary by registration date: check provider.",
@@ -2701,7 +2701,7 @@
     {
      "sourceUrl": "https://www.healthed.com.au/events/bhmu27/",
      "quote": "Join over 1,200 of your colleagues at the Brisbane Convention & Exhibition Centre. Register today and earn up to 24 hours of CPD!",
-     "lastVerified": "2026-12-01"
+     "lastVerified": "2026-12-03"
     }
    ],
    "fromSource": "womens-gp",
@@ -2714,51 +2714,7 @@
    "feeRange": null,
    "cpdHours": 0,
    "verified": true,
-   "lastVerified": "2026-12-01",
-   "id": "rhw-mental-health-skills-training",
-   "name": "Rural Health West Mental Health Skills Training (MHST) for GPs",
-   "providers": [
-    {
-     "name": "Rural Health West",
-     "url": "https://ruralhealthwest.com.au/events/mental-health-skills-training-mhst-perth/",
-     "verified": true,
-     "calendar": "https://ruralhealthwest.com.au/events/"
-    }
-   ],
-   "countries": [
-    "AU"
-   ],
-   "audience": "GPs (Rural Health West CPD workshop).",
-   "audienceEvidence": {
-    "sourceUrl": "https://ruralhealthwest.com.au/events/mental-health-skills-training-mhst-perth/",
-    "quote": "The RHW MHST is a purpose designed, interactive training workshop for General (GPs) to enhance their skills, knowledge and approach to people presenting with high prevalence mental health and alcohol",
-    "lastVerified": "2026-12-01"
-   },
-   "format": "Face-to-face workshop (Rural Health West CPD program, WA).",
-   "formatEvidence": {
-    "sourceUrl": "https://ruralhealthwest.com.au/events/mental-health-skills-training-mhst-perth/",
-    "quote": "Length: One day – 8.00am-4.00pm.",
-    "lastVerified": "2026-12-01"
-   },
-   "typicalLength": null,
-   "cpdNote": "RACGP 4 EA + 4 RP hours; GPMHSC-accredited Mental Health Skills Training (page).",
-   "otherEvidence": [
-    {
-     "sourceUrl": "https://ruralhealthwest.com.au/events/mental-health-skills-training-mhst-perth/",
-     "quote": "This course is accredited by the General Practice Mental Health Standards Collaboration (GPMHSC)",
-     "lastVerified": "2026-12-01"
-    }
-   ],
-   "fromSource": "womens-gp"
-  },
-  {
-   "certificateValidityYears": null,
-   "validitySource": null,
-   "recertification": null,
-   "feeRange": null,
-   "cpdHours": 0,
-   "verified": true,
-   "lastVerified": "2026-12-01",
+   "lastVerified": "2026-12-03",
    "id": "rhw-peachs",
    "name": "Rural Health West Paediatric Emergencies and Clinical Healthcare Scenarios (PEaCHS)",
    "providers": [
@@ -2785,66 +2741,7 @@
    "feeRange": null,
    "cpdHours": 0,
    "verified": true,
-   "lastVerified": "2026-12-01",
-   "id": "rhw-tide",
-   "name": "Rural Health West Trauma Informed De-Escalation (TIDE)",
-   "providers": [
-    {
-     "name": "Rural Health West",
-     "url": "https://ruralhealthwest.com.au/events/trauma-informed-de-escalation-tide-busselton-2/",
-     "verified": true,
-     "calendar": "https://ruralhealthwest.com.au/events/"
-    }
-   ],
-   "countries": [
-    "AU"
-   ],
-   "audience": null,
-   "format": "Face-to-face workshop (Rural Health West CPD program, WA).",
-   "typicalLength": null,
-   "cpdNote": "check provider",
-   "fromSource": "womens-gp"
-  },
-  {
-   "certificateValidityYears": null,
-   "validitySource": null,
-   "recertification": null,
-   "feeRange": null,
-   "cpdHours": 0,
-   "verified": true,
-   "lastVerified": "2026-12-01",
-   "id": "rhw-neostars",
-   "name": "Rural Health West Neonatal Stabilisation and Transport Readiness (NeoSTARs I)",
-   "providers": [
-    {
-     "name": "Rural Health West",
-     "url": "https://ruralhealthwest.com.au/events/neostars-i-northam-2/",
-     "verified": true,
-     "calendar": "https://ruralhealthwest.com.au/events/"
-    }
-   ],
-   "countries": [
-    "AU"
-   ],
-   "audience": null,
-   "format": "Face-to-face workshop (Rural Health West CPD program, WA).",
-   "formatEvidence": {
-    "sourceUrl": "https://ruralhealthwest.com.au/events/neostars-i-northam-2/",
-    "quote": "Neonatal Stabilisation and Transport Readiness (NeoSTARs) I Northam - Rural Health West Skip to main content About Us Media Centre Board and Management Aboriginal Advisory Committee Work with Us Publi",
-    "lastVerified": "2026-12-01"
-   },
-   "typicalLength": null,
-   "cpdNote": "check provider",
-   "fromSource": "womens-gp"
-  },
-  {
-   "certificateValidityYears": null,
-   "validitySource": null,
-   "recertification": null,
-   "feeRange": null,
-   "cpdHours": 0,
-   "verified": true,
-   "lastVerified": "2026-12-01",
+   "lastVerified": "2026-12-03",
    "id": "rhw-react-plus",
    "name": "Rural Health West Rural Emergency Advanced Clinical Training (REACT+)",
    "providers": [
@@ -2860,11 +2757,6 @@
    ],
    "audience": null,
    "format": "Face-to-face workshop (Rural Health West CPD program, WA).",
-   "formatEvidence": {
-    "sourceUrl": "https://ruralhealthwest.com.au/events/rural-emergency-advanced-clinical-training-react-perth-27/",
-    "quote": "The Rural Health West CPD REACT+ workshop is designed to assist Western Australian Visiting Medical Practitioners to maintain their emergency knowledge and skills, and gain formal assessment towards t",
-    "lastVerified": "2026-12-01"
-   },
    "typicalLength": null,
    "cpdNote": "check provider",
    "fromSource": "womens-gp"
@@ -2876,7 +2768,7 @@
    "feeRange": null,
    "cpdHours": 0,
    "verified": true,
-   "lastVerified": "2026-12-01",
+   "lastVerified": "2026-12-03",
    "id": "rhw-eam",
    "name": "Rural Health West Emergency Airway Skills Management (EAM)",
    "providers": [
@@ -2895,7 +2787,7 @@
    "formatEvidence": {
     "sourceUrl": "https://ruralhealthwest.com.au/events/emergency-airway-skills-management-eam-busselton/",
     "quote": "This Rural Health West CPD workshop is designed to assist health professionals to develop and practise skills essential in unexpected crises, particularly with problem airways",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-03"
    },
    "typicalLength": null,
    "cpdNote": "check provider",
@@ -2913,7 +2805,7 @@
    },
    "cpdHours": 0,
    "verified": true,
-   "lastVerified": "2026-12-01",
+   "lastVerified": "2026-12-03",
    "id": "aiu-ultrasound-in-vascular-access",
    "name": "AIU Ultrasound in Vascular Access Course",
    "providers": [
@@ -2933,7 +2825,7 @@
    "formatEvidence": {
     "sourceUrl": "https://www.aiu.edu.au/ultrasound-courses/vascular/vascular-access/",
     "quote": "1 day Ultrasound in Vascular Access Course",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-03"
    },
    "typicalLength": "1 day",
    "feeSource": "https://www.aiu.edu.au/ultrasound-courses/vascular/vascular-access/",
@@ -2955,7 +2847,7 @@
    },
    "cpdHours": 0,
    "verified": true,
-   "lastVerified": "2026-12-01",
+   "lastVerified": "2026-12-03",
    "id": "aiu-intermediate-echo",
    "name": "AIU Intermediate Echo Course",
    "providers": [
@@ -2975,7 +2867,7 @@
    "formatEvidence": {
     "sourceUrl": "https://www.aiu.edu.au/ultrasound-courses/cardiac/intermediate-echo-course/",
     "quote": "5 days Intermediate Echo Course",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-03"
    },
    "typicalLength": "5 days",
    "feeSource": "https://www.aiu.edu.au/ultrasound-courses/cardiac/intermediate-echo-course/",
@@ -2997,7 +2889,7 @@
    },
    "cpdHours": 0,
    "verified": true,
-   "lastVerified": "2026-12-01",
+   "lastVerified": "2026-12-03",
    "id": "aiu-fels-and-lung-ultrasound-emergency",
    "name": "AIU FELS & Lung Ultrasound Course (Emergency)",
    "providers": [
@@ -3017,7 +2909,7 @@
    "formatEvidence": {
     "sourceUrl": "https://www.aiu.edu.au/ultrasound-courses/emergency/fels-ultrasound/",
     "quote": "2 days FELS & Lung Ultrasound Course (Emergency)",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-03"
    },
    "typicalLength": "2 days",
    "feeSource": "https://www.aiu.edu.au/ultrasound-courses/emergency/fels-ultrasound/",
@@ -3039,7 +2931,7 @@
    },
    "cpdHours": 0,
    "verified": true,
-   "lastVerified": "2026-12-01",
+   "lastVerified": "2026-12-03",
    "id": "aiu-critical-care-echocardiography",
    "name": "AIU Critical Care Echocardiography Course",
    "providers": [
@@ -3059,7 +2951,7 @@
    "formatEvidence": {
     "sourceUrl": "https://www.aiu.edu.au/ultrasound-courses/critical-care/critical-care-echocardiography/",
     "quote": "3 days Critical Care Echocardiography Course",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-03"
    },
    "typicalLength": "3 days",
    "feeSource": "https://www.aiu.edu.au/ultrasound-courses/critical-care/critical-care-echocardiography/",
@@ -3081,7 +2973,7 @@
    },
    "cpdHours": 0,
    "verified": true,
-   "lastVerified": "2026-12-01",
+   "lastVerified": "2026-12-03",
    "id": "aiu-diagnostic-critical-care-ultrasound",
    "name": "AIU Diagnostic Critical Care Ultrasound Course",
    "providers": [
@@ -3101,7 +2993,7 @@
    "formatEvidence": {
     "sourceUrl": "https://www.aiu.edu.au/ultrasound-courses/critical-care/diagnostic-critical-care-extended/",
     "quote": "4 days Diagnostic Critical Care Ultrasound Course",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-03"
    },
    "typicalLength": "4 days",
    "feeSource": "https://www.aiu.edu.au/ultrasound-courses/critical-care/diagnostic-critical-care-extended/",
@@ -3123,7 +3015,7 @@
    },
    "cpdHours": 0,
    "verified": true,
-   "lastVerified": "2026-12-01",
+   "lastVerified": "2026-12-03",
    "id": "aiu-shoulder-ultrasound",
    "name": "AIU Shoulder Ultrasound Course",
    "providers": [
@@ -3143,7 +3035,7 @@
    "formatEvidence": {
     "sourceUrl": "https://www.aiu.edu.au/ultrasound-courses/msk/shoulder-1day/",
     "quote": "1 day Shoulder Ultrasound Course",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-03"
    },
    "typicalLength": "1 day",
    "feeSource": "https://www.aiu.edu.au/ultrasound-courses/msk/shoulder-1day/",
@@ -3165,7 +3057,7 @@
    },
    "cpdHours": 0,
    "verified": true,
-   "lastVerified": "2026-12-01",
+   "lastVerified": "2026-12-03",
    "id": "aiu-msk-ultrasound-lower-limb",
    "name": "AIU MSK Ultrasound Course (Lower Limb)",
    "providers": [
@@ -3185,7 +3077,7 @@
    "formatEvidence": {
     "sourceUrl": "https://www.aiu.edu.au/ultrasound-courses/msk/lower-limb-2day/",
     "quote": "2 days MSK Ultrasound Course (Lower Limb)",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-03"
    },
    "typicalLength": "2 days",
    "feeSource": "https://www.aiu.edu.au/ultrasound-courses/msk/lower-limb-2day/",
@@ -3207,7 +3099,7 @@
    },
    "cpdHours": 0,
    "verified": true,
-   "lastVerified": "2026-12-01",
+   "lastVerified": "2026-12-03",
    "id": "aiu-msk-ultrasound-upper-limb",
    "name": "AIU MSK Ultrasound Course (Upper Limb)",
    "providers": [
@@ -3227,7 +3119,7 @@
    "formatEvidence": {
     "sourceUrl": "https://www.aiu.edu.au/ultrasound-courses/msk/upper-limb-3day/",
     "quote": "3 days MSK Ultrasound Course (Upper Limb)",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-03"
    },
    "typicalLength": "3 days",
    "feeSource": "https://www.aiu.edu.au/ultrasound-courses/msk/upper-limb-3day/",
@@ -3249,7 +3141,7 @@
    },
    "cpdHours": 0,
    "verified": true,
-   "lastVerified": "2026-12-01",
+   "lastVerified": "2026-12-03",
    "id": "aiu-advanced-emergency-medicine-ultrasound-pocus",
    "name": "AIU Advanced Emergency Medicine Ultrasound Course (PoCUS)",
    "providers": [
@@ -3269,7 +3161,7 @@
    "formatEvidence": {
     "sourceUrl": "https://www.aiu.edu.au/ultrasound-courses/emergency-medicine/advanced-3b/",
     "quote": "3 days Advanced Emergency Medicine Ultrasound Course (PoCUS)",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-03"
    },
    "typicalLength": "3 days / 4 days / 5 days / 6 days",
    "feeSource": "https://www.aiu.edu.au/ultrasound-courses/emergency-medicine/advanced-3b/",
@@ -3279,27 +3171,27 @@
     {
      "sourceUrl": "https://www.aiu.edu.au/ultrasound-courses/emergency-medicine/advanced-4b/",
      "quote": "Advanced Emergency Medicine Ultrasound Course (PoCUS)",
-     "lastVerified": "2026-12-01"
+     "lastVerified": "2026-12-03"
     },
     {
      "sourceUrl": "https://www.aiu.edu.au/ultrasound-courses/emergency-medicine/advanced-5b/",
      "quote": "Advanced Emergency Medicine Ultrasound Course (PoCUS)",
-     "lastVerified": "2026-12-01"
+     "lastVerified": "2026-12-03"
     },
     {
      "sourceUrl": "https://www.aiu.edu.au/ultrasound-courses/emergency-medicine/aem-3day/",
      "quote": "Advanced Emergency Medicine Ultrasound Course (PoCUS)",
-     "lastVerified": "2026-12-01"
+     "lastVerified": "2026-12-03"
     },
     {
      "sourceUrl": "https://www.aiu.edu.au/ultrasound-courses/emergency-medicine/aem-4day/",
      "quote": "Advanced Emergency Medicine Ultrasound Course (PoCUS)",
-     "lastVerified": "2026-12-01"
+     "lastVerified": "2026-12-03"
     },
     {
      "sourceUrl": "https://www.aiu.edu.au/ultrasound-courses/emergency-medicine/aem-5day/",
      "quote": "Advanced Emergency Medicine Ultrasound Course (PoCUS)",
-     "lastVerified": "2026-12-01"
+     "lastVerified": "2026-12-03"
     }
    ],
    "fromSource": "womens-gp",
@@ -3317,7 +3209,7 @@
    },
    "cpdHours": 0,
    "verified": true,
-   "lastVerified": "2026-12-01",
+   "lastVerified": "2026-12-03",
    "id": "aiu-msk-ultrasound-guided-injection",
    "name": "AIU MSK Ultrasound Guided Injection Course",
    "providers": [
@@ -3337,7 +3229,7 @@
    "formatEvidence": {
     "sourceUrl": "https://www.aiu.edu.au/ultrasound-courses/msk/guided-injections-3day/",
     "quote": "3 days MSK Ultrasound Guided Injection Course",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-03"
    },
    "typicalLength": "3 days / 3.5 days",
    "feeSource": "https://www.aiu.edu.au/ultrasound-courses/msk/guided-injections-3day/",
@@ -3347,7 +3239,7 @@
     {
      "sourceUrl": "https://www.aiu.edu.au/ultrasound-courses/msk/guided-injections-4day/",
      "quote": "MSK Ultrasound Guided Injection Course",
-     "lastVerified": "2026-12-01"
+     "lastVerified": "2026-12-03"
     }
    ],
    "fromSource": "womens-gp",
@@ -3365,7 +3257,7 @@
    },
    "cpdHours": 0,
    "verified": true,
-   "lastVerified": "2026-12-01",
+   "lastVerified": "2026-12-03",
    "id": "aiu-peripheral-nerve-block-ultrasound",
    "name": "AIU Peripheral Nerve Block Ultrasound Course",
    "providers": [
@@ -3385,7 +3277,7 @@
    "formatEvidence": {
     "sourceUrl": "https://www.aiu.edu.au/ultrasound-courses/emergency-medicine/peripheral-nerve-block-1day/",
     "quote": "1 day Peripheral Nerve Block Ultrasound Course",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-03"
    },
    "typicalLength": "1 day",
    "feeSource": "https://www.aiu.edu.au/ultrasound-courses/emergency-medicine/peripheral-nerve-block-1day/",
@@ -3407,7 +3299,7 @@
    },
    "cpdHours": 0,
    "verified": true,
-   "lastVerified": "2026-12-01",
+   "lastVerified": "2026-12-03",
    "id": "aiu-nerve-block-ultrasound-emergency",
    "name": "AIU Nerve Block Ultrasound Course (Emergency)",
    "providers": [
@@ -3427,7 +3319,7 @@
    "formatEvidence": {
     "sourceUrl": "https://www.aiu.edu.au/ultrasound-courses/emergency-medicine/nerve-block-2day/",
     "quote": "2 days Nerve Block Ultrasound Course (Emergency)",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-03"
    },
    "typicalLength": "2 days",
    "feeSource": "https://www.aiu.edu.au/ultrasound-courses/emergency-medicine/nerve-block-2day/",
@@ -3449,7 +3341,7 @@
    },
    "cpdHours": 0,
    "verified": true,
-   "lastVerified": "2026-12-01",
+   "lastVerified": "2026-12-03",
    "id": "aiu-aaa-and-dvt-ultrasound",
    "name": "AIU AAA & DVT Ultrasound Course",
    "providers": [
@@ -3469,7 +3361,7 @@
    "formatEvidence": {
     "sourceUrl": "https://www.aiu.edu.au/ultrasound-courses/emergency/aaa-dvt-ultrasound/",
     "quote": "1 day AAA & DVT Ultrasound Course",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-03"
    },
    "typicalLength": "1 day",
    "feeSource": "https://www.aiu.edu.au/ultrasound-courses/emergency/aaa-dvt-ultrasound/",
@@ -3491,7 +3383,7 @@
    },
    "cpdHours": 0,
    "verified": true,
-   "lastVerified": "2026-12-01",
+   "lastVerified": "2026-12-03",
    "id": "aiu-return-to-clinical-practice",
    "name": "AIU Return to Clinical Practice Course",
    "providers": [
@@ -3511,7 +3403,7 @@
    "formatEvidence": {
     "sourceUrl": "https://www.aiu.edu.au/ultrasound-courses/sonography/sonographer-training-3day/",
     "quote": "3 days Return to Clinical Practice Course",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-03"
    },
    "typicalLength": "3 days",
    "feeSource": "https://www.aiu.edu.au/ultrasound-courses/sonography/sonographer-training-3day/",
@@ -3534,7 +3426,7 @@
    },
    "cpdHours": 0,
    "verified": true,
-   "lastVerified": "2026-12-01",
+   "lastVerified": "2026-12-03",
    "id": "aiu-introduction-to-obstetric-ultrasound",
    "name": "AIU Introduction to Obstetric Ultrasound Course",
    "providers": [
@@ -3554,7 +3446,7 @@
    "formatEvidence": {
     "sourceUrl": "https://www.aiu.edu.au/ultrasound-courses/obstetric/ob-basic-3day/",
     "quote": "3 days Introduction to Obstetric Ultrasound Course",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-03"
    },
    "typicalLength": "3 days / 2 days",
    "feeSource": "https://www.aiu.edu.au/ultrasound-courses/obstetric/ob-basic-3day/",
@@ -3564,7 +3456,7 @@
     {
      "sourceUrl": "https://www.aiu.edu.au/ultrasound-courses/obstetric/ob-basic-2day/",
      "quote": "Introduction to Obstetric Ultrasound Course",
-     "lastVerified": "2026-12-01"
+     "lastVerified": "2026-12-03"
     }
    ],
    "fromSource": "womens-gp",
@@ -3582,7 +3474,7 @@
    },
    "cpdHours": 0,
    "verified": true,
-   "lastVerified": "2026-12-01",
+   "lastVerified": "2026-12-03",
    "id": "aiu-basic-emergency-medicine-ultrasound-pocus",
    "name": "AIU Basic Emergency Medicine Ultrasound Course (PoCUS)",
    "providers": [
@@ -3602,7 +3494,7 @@
    "formatEvidence": {
     "sourceUrl": "https://www.aiu.edu.au/ultrasound-courses/emergency/pocus-4day/",
     "quote": "4 days Basic Emergency Medicine Ultrasound Course (PoCUS)",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-03"
    },
    "typicalLength": "4 days / 3 days / 5 days / 5.5 days",
    "feeSource": "https://www.aiu.edu.au/ultrasound-courses/emergency/pocus-4day/",
@@ -3612,17 +3504,17 @@
     {
      "sourceUrl": "https://www.aiu.edu.au/ultrasound-courses/emergency/pocus-3b/",
      "quote": "Basic Emergency Medicine Ultrasound Course (PoCUS)",
-     "lastVerified": "2026-12-01"
+     "lastVerified": "2026-12-03"
     },
     {
      "sourceUrl": "https://www.aiu.edu.au/ultrasound-courses/emergency/pocus-5day/",
      "quote": "Basic Emergency Medicine Ultrasound Course (PoCUS)",
-     "lastVerified": "2026-12-01"
+     "lastVerified": "2026-12-03"
     },
     {
      "sourceUrl": "https://www.aiu.edu.au/ultrasound-courses/emergency/pocus-6day/",
      "quote": "Basic Emergency Medicine Ultrasound Course (PoCUS)",
-     "lastVerified": "2026-12-01"
+     "lastVerified": "2026-12-03"
     }
    ],
    "fromSource": "womens-gp",
@@ -3640,7 +3532,7 @@
    },
    "cpdHours": 0,
    "verified": true,
-   "lastVerified": "2026-12-01",
+   "lastVerified": "2026-12-03",
    "id": "aiu-lung-ultrasound",
    "name": "AIU Lung Ultrasound Course",
    "providers": [
@@ -3660,7 +3552,7 @@
    "formatEvidence": {
     "sourceUrl": "https://www.aiu.edu.au/ultrasound-courses/emergency/lung-ultrasound/",
     "quote": "0.5 day Lung Ultrasound Course",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-03"
    },
    "typicalLength": "0.5 day",
    "feeSource": "https://www.aiu.edu.au/ultrasound-courses/emergency/lung-ultrasound/",
@@ -3682,7 +3574,7 @@
    },
    "cpdHours": 0,
    "verified": true,
-   "lastVerified": "2026-12-01",
+   "lastVerified": "2026-12-03",
    "id": "aiu-ultrasound-in-rural-medicine",
    "name": "AIU Ultrasound in Rural Medicine Course",
    "providers": [
@@ -3702,22 +3594,22 @@
    "formatEvidence": {
     "sourceUrl": "https://www.aiu.edu.au/ultrasound-courses/doctors/rural-pocus-2day/",
     "quote": "2 days Ultrasound in Rural Medicine Course",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-03"
    },
    "typicalLength": "2 days / 5 days / 3 days",
    "feeSource": "https://www.aiu.edu.au/ultrasound-courses/doctors/rural-pocus-2day/",
-   "feeQuote": "03 Dec 2026 $ 2,450.00 Closed",
+   "feeQuote": "04 Feb 2027 $ 2,450.00 Book Now",
    "cpdNote": "page: \"ACEM Approved for Educational Activities 15.5 hours.\" (other colleges/points listed on the page): check provider",
    "otherEvidence": [
     {
      "sourceUrl": "https://www.aiu.edu.au/ultrasound-courses/doctors/rural-pocus-5day/",
      "quote": "Ultrasound in Rural Medicine Course",
-     "lastVerified": "2026-12-01"
+     "lastVerified": "2026-12-03"
     },
     {
      "sourceUrl": "https://www.aiu.edu.au/ultrasound-courses/doctors/rural-pocus-3day/",
      "quote": "Ultrasound in Rural Medicine Course",
-     "lastVerified": "2026-12-01"
+     "lastVerified": "2026-12-03"
     }
    ],
    "fromSource": "womens-gp",
@@ -3735,7 +3627,7 @@
    },
    "cpdHours": 0,
    "verified": true,
-   "lastVerified": "2026-12-01",
+   "lastVerified": "2026-12-03",
    "id": "aiu-rush-protocol",
    "name": "AIU RUSH Protocol Course",
    "providers": [
@@ -3755,7 +3647,7 @@
    "formatEvidence": {
     "sourceUrl": "https://www.aiu.edu.au/ultrasound-courses/emergency-medicine/rush-protocol-2day/",
     "quote": "2 days RUSH Protocol Course",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-03"
    },
    "typicalLength": "2 days",
    "feeSource": "https://www.aiu.edu.au/ultrasound-courses/emergency-medicine/rush-protocol-2day/",
@@ -3777,7 +3669,7 @@
    },
    "cpdHours": 0,
    "verified": true,
-   "lastVerified": "2026-12-01",
+   "lastVerified": "2026-12-03",
    "id": "aiu-third-trimester-ultrasound-for-midwives",
    "name": "AIU Third Trimester Ultrasound Course for Midwives",
    "providers": [
@@ -3797,7 +3689,7 @@
    "formatEvidence": {
     "sourceUrl": "https://www.aiu.edu.au/ultrasound-courses/midwives/third-trimester-ultrasound/",
     "quote": "1 day Third Trimester Ultrasound Course for Midwives",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-03"
    },
    "typicalLength": "1 day",
    "feeSource": "https://www.aiu.edu.au/ultrasound-courses/midwives/third-trimester-ultrasound/",
@@ -3820,7 +3712,7 @@
    },
    "cpdHours": 0,
    "verified": true,
-   "lastVerified": "2026-12-01",
+   "lastVerified": "2026-12-03",
    "id": "aiu-obstetric-ultrasound",
    "name": "AIU Obstetric Ultrasound Course",
    "providers": [
@@ -3840,7 +3732,7 @@
    "formatEvidence": {
     "sourceUrl": "https://www.aiu.edu.au/ultrasound-courses/obstetric/ob-gyn-5day/",
     "quote": "5 days Obstetric Ultrasound Course",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-03"
    },
    "typicalLength": "5 days / 4 days",
    "feeSource": "https://www.aiu.edu.au/ultrasound-courses/obstetric/ob-gyn-5day/",
@@ -3850,7 +3742,7 @@
     {
      "sourceUrl": "https://www.aiu.edu.au/ultrasound-courses/obstetric/ob-gyn-4day/",
      "quote": "Obstetric Ultrasound Course",
-     "lastVerified": "2026-12-01"
+     "lastVerified": "2026-12-03"
     }
    ],
    "fromSource": "womens-gp",
@@ -3868,7 +3760,7 @@
    },
    "cpdHours": 0,
    "verified": true,
-   "lastVerified": "2026-12-01",
+   "lastVerified": "2026-12-03",
    "id": "aiu-msk-ultrasound-upper-and-lower-limb",
    "name": "AIU MSK Ultrasound Course (Upper & Lower Limb)",
    "providers": [
@@ -3888,7 +3780,7 @@
    "formatEvidence": {
     "sourceUrl": "https://www.aiu.edu.au/ultrasound-courses/msk/upper-lower-limb-5day/",
     "quote": "5 days MSK Ultrasound Course (Upper & Lower Limb)",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-03"
    },
    "typicalLength": "5 days",
    "feeSource": "https://www.aiu.edu.au/ultrasound-courses/msk/upper-lower-limb-5day/",
@@ -3910,7 +3802,7 @@
    },
    "cpdHours": 0,
    "verified": true,
-   "lastVerified": "2026-12-01",
+   "lastVerified": "2026-12-03",
    "id": "aiu-paediatric-ultrasound",
    "name": "AIU Paediatric Ultrasound Course",
    "providers": [
@@ -3930,7 +3822,7 @@
    "formatEvidence": {
     "sourceUrl": "https://www.aiu.edu.au/ultrasound-courses/paediatric/paediatrician-5day/",
     "quote": "5 days Paediatric Ultrasound Course",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-03"
    },
    "typicalLength": "5 days",
    "feeSource": "https://www.aiu.edu.au/ultrasound-courses/paediatric/paediatrician-5day/",
@@ -3952,7 +3844,7 @@
    },
    "cpdHours": 0,
    "verified": true,
-   "lastVerified": "2026-12-01",
+   "lastVerified": "2026-12-03",
    "id": "aiu-point-of-care-ultrasound-pocus-refresher",
    "name": "AIU Point of Care Ultrasound (PoCUS) Refresher Course",
    "providers": [
@@ -3972,7 +3864,7 @@
    "formatEvidence": {
     "sourceUrl": "https://www.aiu.edu.au/ultrasound-courses/emergency/point-of-care-ref-3day/",
     "quote": "3 days Point of Care Ultrasound (PoCUS) Refresher Course",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-03"
    },
    "typicalLength": "3 days",
    "feeSource": "https://www.aiu.edu.au/ultrasound-courses/emergency/point-of-care-ref-3day/",
@@ -3994,7 +3886,7 @@
    },
    "cpdHours": 0,
    "verified": true,
-   "lastVerified": "2026-12-01",
+   "lastVerified": "2026-12-03",
    "id": "aiu-early-pregnancy-ultrasound",
    "name": "AIU Early Pregnancy Ultrasound Course",
    "providers": [
@@ -4014,7 +3906,7 @@
    "formatEvidence": {
     "sourceUrl": "https://www.aiu.edu.au/ultrasound-courses/emergency/basic-early-pregnancy-1day/",
     "quote": "0.5 day Early Pregnancy Ultrasound Course",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-03"
    },
    "typicalLength": "0.5 day",
    "feeSource": "https://www.aiu.edu.au/ultrasound-courses/emergency/basic-early-pregnancy-1day/",
@@ -4036,7 +3928,7 @@
    },
    "cpdHours": 0,
    "verified": true,
-   "lastVerified": "2026-12-01",
+   "lastVerified": "2026-12-03",
    "id": "aiu-ultrasound-in-soft-tissue",
    "name": "AIU Ultrasound in Soft Tissue Course",
    "providers": [
@@ -4056,7 +3948,7 @@
    "formatEvidence": {
     "sourceUrl": "https://www.aiu.edu.au/ultrasound-courses/emergency-medicine/soft-tissue-1day/",
     "quote": "1 day Ultrasound in Soft Tissue Course",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-03"
    },
    "typicalLength": "1 day",
    "feeSource": "https://www.aiu.edu.au/ultrasound-courses/emergency-medicine/soft-tissue-1day/",
@@ -4078,7 +3970,7 @@
    },
    "cpdHours": 0,
    "verified": true,
-   "lastVerified": "2026-12-01",
+   "lastVerified": "2026-12-03",
    "id": "aiu-ultrasound-in-trauma-efast",
    "name": "AIU Ultrasound in Trauma (eFAST) Course",
    "providers": [
@@ -4098,7 +3990,7 @@
    "formatEvidence": {
     "sourceUrl": "https://www.aiu.edu.au/ultrasound-courses/emergency/efast-1day/",
     "quote": "1 day Ultrasound in Trauma (eFAST) Course",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-03"
    },
    "typicalLength": "1 day",
    "feeSource": "https://www.aiu.edu.au/ultrasound-courses/emergency/efast-1day/",
@@ -4120,7 +4012,7 @@
    },
    "cpdHours": 0,
    "verified": true,
-   "lastVerified": "2026-12-01",
+   "lastVerified": "2026-12-03",
    "id": "aiu-emergency-nurse-practitioner-ultrasound",
    "name": "AIU Emergency Nurse Practitioner Ultrasound Course",
    "providers": [
@@ -4140,7 +4032,7 @@
    "formatEvidence": {
     "sourceUrl": "https://www.aiu.edu.au/ultrasound-courses/nurses/nurse-practitioner-3day/",
     "quote": "3 days Emergency Nurse Practitioner Ultrasound Course",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-03"
    },
    "typicalLength": "3 days",
    "feeSource": "https://www.aiu.edu.au/ultrasound-courses/nurses/nurse-practitioner-3day/",
@@ -4163,7 +4055,7 @@
    },
    "cpdHours": 0,
    "verified": true,
-   "lastVerified": "2026-12-01",
+   "lastVerified": "2026-12-03",
    "id": "aiu-right-upper-quadrant-ultrasound-ruq",
    "name": "AIU Right Upper Quadrant Ultrasound Course (RUQ)",
    "providers": [
@@ -4183,7 +4075,7 @@
    "formatEvidence": {
     "sourceUrl": "https://www.aiu.edu.au/ultrasound-courses/emergency-medicine/right-upper-quadrant-ruq-ultrasound-1day/",
     "quote": "1 day Right Upper Quadrant Ultrasound Course (RUQ)",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-03"
    },
    "typicalLength": "1 day",
    "feeSource": "https://www.aiu.edu.au/ultrasound-courses/emergency-medicine/right-upper-quadrant-ruq-ultrasound-1day/",
@@ -4205,7 +4097,7 @@
    },
    "cpdHours": 0,
    "verified": true,
-   "lastVerified": "2026-12-01",
+   "lastVerified": "2026-12-03",
    "id": "aiu-point-of-care-lung-ultrasound-gold-coast",
    "name": "AIU Point of Care Lung Ultrasound Course (Gold Coast)",
    "providers": [
@@ -4225,7 +4117,7 @@
    "formatEvidence": {
     "sourceUrl": "https://www.aiu.edu.au/ultrasound-courses/lung/pocus-lung-gc/",
     "quote": "2 days Point of Care Lung Ultrasound Course (Gold Coast)",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-03"
    },
    "typicalLength": "2 days",
    "feeSource": "https://www.aiu.edu.au/ultrasound-courses/lung/pocus-lung-gc/",
@@ -4247,7 +4139,7 @@
    },
    "cpdHours": 0,
    "verified": true,
-   "lastVerified": "2026-12-01",
+   "lastVerified": "2026-12-03",
    "id": "aiu-advanced-vascular-ultrasound",
    "name": "AIU Advanced Vascular Ultrasound Course",
    "providers": [
@@ -4267,7 +4159,7 @@
    "formatEvidence": {
     "sourceUrl": "https://www.aiu.edu.au/ultrasound-courses/vascular/av-4day/",
     "quote": "4 days Advanced Vascular Ultrasound Course",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-03"
    },
    "typicalLength": "4 days",
    "feeSource": "https://www.aiu.edu.au/ultrasound-courses/vascular/av-4day/",
@@ -4289,7 +4181,7 @@
    },
    "cpdHours": 0,
    "verified": true,
-   "lastVerified": "2026-12-01",
+   "lastVerified": "2026-12-03",
    "id": "aiu-fels-and-lung-ultrasound-anaesthetics",
    "name": "AIU FELS & Lung Ultrasound Course (Anaesthetics)",
    "providers": [
@@ -4309,7 +4201,7 @@
    "formatEvidence": {
     "sourceUrl": "https://www.aiu.edu.au/ultrasound-courses/anaesthetics/fels-2day/",
     "quote": "2 days FELS & Lung Ultrasound Course (Anaesthetics)",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-03"
    },
    "typicalLength": "2 days",
    "feeSource": "https://www.aiu.edu.au/ultrasound-courses/anaesthetics/fels-2day/",
@@ -4331,7 +4223,7 @@
    },
    "cpdHours": 0,
    "verified": true,
-   "lastVerified": "2026-12-01",
+   "lastVerified": "2026-12-03",
    "id": "aiu-ultrasound-in-anaesthetics",
    "name": "AIU Ultrasound in Anaesthetics Course",
    "providers": [
@@ -4351,7 +4243,7 @@
    "formatEvidence": {
     "sourceUrl": "https://www.aiu.edu.au/ultrasound-courses/anaesthetics/anaesthesia-4day/",
     "quote": "4 days Ultrasound in Anaesthetics Course",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-03"
    },
    "typicalLength": "4 days",
    "feeSource": "https://www.aiu.edu.au/ultrasound-courses/anaesthetics/anaesthesia-4day/",
@@ -4373,7 +4265,7 @@
    },
    "cpdHours": 0,
    "verified": true,
-   "lastVerified": "2026-12-01",
+   "lastVerified": "2026-12-03",
    "id": "aiu-nerve-block-ultrasound-anaesthetics",
    "name": "AIU Nerve Block Ultrasound Course (Anaesthetics)",
    "providers": [
@@ -4393,7 +4285,7 @@
    "formatEvidence": {
     "sourceUrl": "https://www.aiu.edu.au/ultrasound-courses/anaesthetics/guided-nerve-blocks-2day/",
     "quote": "2 days Nerve Block Ultrasound Course (Anaesthetics)",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-03"
    },
    "typicalLength": "2 days",
    "feeSource": "https://www.aiu.edu.au/ultrasound-courses/anaesthetics/guided-nerve-blocks-2day/",
@@ -4415,7 +4307,7 @@
    },
    "cpdHours": 0,
    "verified": true,
-   "lastVerified": "2026-12-01",
+   "lastVerified": "2026-12-03",
    "id": "aiu-basic-echo",
    "name": "AIU Basic Echo Course",
    "providers": [
@@ -4435,7 +4327,7 @@
    "formatEvidence": {
     "sourceUrl": "https://www.aiu.edu.au/ultrasound-courses/cardiac/basic-echo-5day/",
     "quote": "5 days Basic Echo Course",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-03"
    },
    "typicalLength": "5 days",
    "feeSource": "https://www.aiu.edu.au/ultrasound-courses/cardiac/basic-echo-5day/",
@@ -4457,7 +4349,7 @@
    },
    "cpdHours": 0,
    "verified": true,
-   "lastVerified": "2026-12-01",
+   "lastVerified": "2026-12-03",
    "id": "aiu-procedural-guidance-ultrasound",
    "name": "AIU Procedural Guidance Ultrasound Course",
    "providers": [
@@ -4477,7 +4369,7 @@
    "formatEvidence": {
     "sourceUrl": "https://www.aiu.edu.au/ultrasound-courses/emergency/guided-procedures-1day/",
     "quote": "1 day Procedural Guidance Ultrasound Course",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-03"
    },
    "typicalLength": "1 day",
    "feeSource": "https://www.aiu.edu.au/ultrasound-courses/emergency/guided-procedures-1day/",
@@ -7818,6 +7710,7 @@
     "MD",
     "MX",
     "MY",
+    "NO",
     "PE",
     "PL",
     "PT",
@@ -7840,7 +7733,7 @@
     "erc-etc"
    ],
    "notes": "NAEMT's prehospital trauma course for EMS practitioners, nurses, physician assistants and physicians. Dates, city and training center from each course's NAEMT directory page; only courses marked \"Open to the public: Yes\" are listed. First-responder and instructor courses are not included.",
-   "lastVerified": "2026-12-01",
+   "lastVerified": "2026-12-03",
    "fromSource": "courses14"
   },
   {
@@ -7861,15 +7754,18 @@
    "countries": [
     "AR",
     "BE",
+    "BO",
     "BR",
     "CH",
     "DK",
+    "EC",
     "FR",
     "HN",
     "IT",
     "JP",
     "KR",
     "MX",
+    "NO",
     "PL",
     "SE",
     "US"
@@ -7881,7 +7777,7 @@
     "refresher": "Refresher"
    },
    "notes": "NAEMT's assessment-based course on medical emergencies (EMS practitioners, nurses, physician assistants, physicians). Dates, city and training center from each course's NAEMT directory page; only courses open to the public are listed; instructor courses are not included.",
-   "lastVerified": "2026-12-01",
+   "lastVerified": "2026-12-03",
    "fromSource": "courses14"
   },
   {
@@ -7903,6 +7799,12 @@
      "verified": true
     },
     {
+     "name": "ATLS India (course sites approved by ATLS India)",
+     "url": "https://www.atls.in/",
+     "calendar": "https://www.atls.in/coursecalenders.aspx?type=prov",
+     "verified": true
+    },
+    {
      "name": "AUC - Akademie der Unfallchirurgie (ATLS Germany)",
      "url": "https://kurse.auc-online.de/",
      "calendar": "https://kurse.auc-online.de/terminuebersicht.html",
@@ -7912,12 +7814,6 @@
      "name": "ATLS Sverige",
      "url": "https://atls.se/",
      "calendar": "https://atls.se/grundkurser/",
-     "verified": true
-    },
-    {
-     "name": "ATLS India (course sites approved by ATLS India)",
-     "url": "https://www.atls.in/",
-     "calendar": "https://www.atls.in/coursecalenders.aspx?type=prov",
      "verified": true
     },
     {
@@ -7950,7 +7846,7 @@
     "emst"
    ],
    "notes": "The ACS ATLS provider course as run by national chapters and course sites outside the UK (UK courses are under \"atls\", run by RCS England / RCSEd). RCSI says applicants must practise in Ireland and be registered with the Medical Council of Ireland. AUC (ATLS Germany) describes its provider course as \"Schockraummanagement für Ärzte aller Fachrichtungen\" (for doctors of all specialties).",
-   "lastVerified": "2026-12-01",
+   "lastVerified": "2026-12-03",
    "fromSource": "courses14"
   },
   {
@@ -8065,42 +7961,16 @@
     "DE"
    ],
    "typicalLength": "1–5 days (Grundkurs / Aufbaukurs / Abschlusskurs, modules)",
-   "relatedCourses": [
-    "famus"
-   ],
-   "notes": "Ultrasound courses certified by the German Society for Ultrasound in Medicine (DEGUM) in its multi-level training scheme (basic, advanced and final courses, modules); DEGUM says its certified courses are aimed at doctors of the various specialties. Dates, format, venue and fee from each course's page on the Ultraschall-Akademie course portal; courses held online only are left out, and courses with theory online and practical exercises on site are marked. Taught in German unless the page says otherwise; the organiser is named on the course page.",
-   "lastVerified": "2026-12-01",
-   "fromSource": "courses15"
-  },
-  {
-   "cpdHours": 0,
-   "verified": true,
-   "cpdNote": "check provider",
-   "id": "degum-prenatal",
-   "name": "DEGUM-certified ultrasound course: prenatal ultrasound (including Doppler)",
-   "certifyingBody": "Deutsche Gesellschaft für Ultraschall in der Medizin (DEGUM)",
-   "providers": [
-    {
-     "name": "Courses certified by DEGUM, listed by the Ultraschall-Akademie der DEGUM GmbH",
-     "url": "https://www.degum.de/fachgebiete/arbeitskreise/echokardiografie/kurscurriculum/zertifizierte-veranstaltungen.html",
-     "calendar": "https://www.ultraschall-akademie.de/kursportal/kursliste",
-     "verified": true
-    }
-   ],
-   "countries": [
-    "DE"
-   ],
-   "typicalLength": "1–5 days (Grundkurs / Aufbaukurs / Abschlusskurs, modules)",
    "formatEvidence": {
     "sourceUrl": "https://www.degum.de/fachgebiete/arbeitskreise/echokardiografie/kurscurriculum/zertifizierte-veranstaltungen.html",
     "quote": "Die Angebote richten sich an Ärztinnen und Ärzte verschiedener Fachrichtungen und umfassen Grund-, Aufbau- und Abschlusskurse sowie weitere Veranstaltungs­formate.",
-    "lastVerified": "2026-11-30"
+    "lastVerified": "2026-12-03"
    },
    "relatedCourses": [
     "famus"
    ],
    "notes": "Ultrasound courses certified by the German Society for Ultrasound in Medicine (DEGUM) in its multi-level training scheme (basic, advanced and final courses, modules); DEGUM says its certified courses are aimed at doctors of the various specialties. Dates, format, venue and fee from each course's page on the Ultraschall-Akademie course portal; courses held online only are left out, and courses with theory online and practical exercises on site are marked. Taught in German unless the page says otherwise; the organiser is named on the course page.",
-   "lastVerified": "2026-11-30",
+   "lastVerified": "2026-12-03",
    "fromSource": "courses15"
   },
   {
@@ -8126,13 +7996,75 @@
    "formatEvidence": {
     "sourceUrl": "https://www.degum.de/fachgebiete/arbeitskreise/echokardiografie/kurscurriculum/zertifizierte-veranstaltungen.html",
     "quote": "Die Angebote richten sich an Ärztinnen und Ärzte verschiedener Fachrichtungen und umfassen Grund-, Aufbau- und Abschlusskurse sowie weitere Veranstaltungs­formate.",
-    "lastVerified": "2026-11-30"
+    "lastVerified": "2026-12-03"
    },
    "relatedCourses": [
     "famus"
    ],
    "notes": "Ultrasound courses certified by the German Society for Ultrasound in Medicine (DEGUM) in its multi-level training scheme (basic, advanced and final courses, modules); DEGUM says its certified courses are aimed at doctors of the various specialties. Dates, format, venue and fee from each course's page on the Ultraschall-Akademie course portal; courses held online only are left out, and courses with theory online and practical exercises on site are marked. Taught in German unless the page says otherwise; the organiser is named on the course page.",
-   "lastVerified": "2026-11-30",
+   "lastVerified": "2026-12-03",
+   "fromSource": "courses15"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "degum-prenatal",
+   "name": "DEGUM-certified ultrasound course: prenatal ultrasound (including Doppler)",
+   "certifyingBody": "Deutsche Gesellschaft für Ultraschall in der Medizin (DEGUM)",
+   "providers": [
+    {
+     "name": "Courses certified by DEGUM, listed by the Ultraschall-Akademie der DEGUM GmbH",
+     "url": "https://www.degum.de/fachgebiete/arbeitskreise/echokardiografie/kurscurriculum/zertifizierte-veranstaltungen.html",
+     "calendar": "https://www.ultraschall-akademie.de/kursportal/kursliste",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "DE"
+   ],
+   "typicalLength": "1–5 days (Grundkurs / Aufbaukurs / Abschlusskurs, modules)",
+   "formatEvidence": {
+    "sourceUrl": "https://www.degum.de/fachgebiete/arbeitskreise/echokardiografie/kurscurriculum/zertifizierte-veranstaltungen.html",
+    "quote": "Die Angebote richten sich an Ärztinnen und Ärzte verschiedener Fachrichtungen und umfassen Grund-, Aufbau- und Abschlusskurse sowie weitere Veranstaltungs­formate.",
+    "lastVerified": "2026-12-03"
+   },
+   "relatedCourses": [
+    "famus"
+   ],
+   "notes": "Ultrasound courses certified by the German Society for Ultrasound in Medicine (DEGUM) in its multi-level training scheme (basic, advanced and final courses, modules); DEGUM says its certified courses are aimed at doctors of the various specialties. Dates, format, venue and fee from each course's page on the Ultraschall-Akademie course portal; courses held online only are left out, and courses with theory online and practical exercises on site are marked. Taught in German unless the page says otherwise; the organiser is named on the course page.",
+   "lastVerified": "2026-12-03",
+   "fromSource": "courses15"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "degum-emergency",
+   "name": "DEGUM-certified ultrasound course: emergency ultrasound",
+   "certifyingBody": "Deutsche Gesellschaft für Ultraschall in der Medizin (DEGUM)",
+   "providers": [
+    {
+     "name": "Courses certified by DEGUM, listed by the Ultraschall-Akademie der DEGUM GmbH",
+     "url": "https://www.degum.de/fachgebiete/arbeitskreise/echokardiografie/kurscurriculum/zertifizierte-veranstaltungen.html",
+     "calendar": "https://www.ultraschall-akademie.de/kursportal/kursliste",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "DE"
+   ],
+   "typicalLength": "1–5 days (Grundkurs / Aufbaukurs / Abschlusskurs, modules)",
+   "formatEvidence": {
+    "sourceUrl": "https://www.degum.de/fachgebiete/arbeitskreise/echokardiografie/kurscurriculum/zertifizierte-veranstaltungen.html",
+    "quote": "Die Angebote richten sich an Ärztinnen und Ärzte verschiedener Fachrichtungen und umfassen Grund-, Aufbau- und Abschlusskurse sowie weitere Veranstaltungs­formate.",
+    "lastVerified": "2026-12-03"
+   },
+   "relatedCourses": [
+    "famus"
+   ],
+   "notes": "Ultrasound courses certified by the German Society for Ultrasound in Medicine (DEGUM) in its multi-level training scheme (basic, advanced and final courses, modules); DEGUM says its certified courses are aimed at doctors of the various specialties. Dates, format, venue and fee from each course's page on the Ultraschall-Akademie course portal; courses held online only are left out, and courses with theory online and practical exercises on site are marked. Taught in German unless the page says otherwise; the organiser is named on the course page.",
+   "lastVerified": "2026-12-03",
    "fromSource": "courses15"
   },
   {
@@ -8301,37 +8233,6 @@
    "cpdNote": "check provider",
    "id": "degum-msk",
    "name": "DEGUM-certified ultrasound course: musculoskeletal ultrasound",
-   "certifyingBody": "Deutsche Gesellschaft für Ultraschall in der Medizin (DEGUM)",
-   "providers": [
-    {
-     "name": "Courses certified by DEGUM, listed by the Ultraschall-Akademie der DEGUM GmbH",
-     "url": "https://www.degum.de/fachgebiete/arbeitskreise/echokardiografie/kurscurriculum/zertifizierte-veranstaltungen.html",
-     "calendar": "https://www.ultraschall-akademie.de/kursportal/kursliste",
-     "verified": true
-    }
-   ],
-   "countries": [
-    "DE"
-   ],
-   "typicalLength": "1–5 days (Grundkurs / Aufbaukurs / Abschlusskurs, modules)",
-   "formatEvidence": {
-    "sourceUrl": "https://www.degum.de/fachgebiete/arbeitskreise/echokardiografie/kurscurriculum/zertifizierte-veranstaltungen.html",
-    "quote": "Die Angebote richten sich an Ärztinnen und Ärzte verschiedener Fachrichtungen und umfassen Grund-, Aufbau- und Abschlusskurse sowie weitere Veranstaltungs­formate.",
-    "lastVerified": "2026-11-30"
-   },
-   "relatedCourses": [
-    "famus"
-   ],
-   "notes": "Ultrasound courses certified by the German Society for Ultrasound in Medicine (DEGUM) in its multi-level training scheme (basic, advanced and final courses, modules); DEGUM says its certified courses are aimed at doctors of the various specialties. Dates, format, venue and fee from each course's page on the Ultraschall-Akademie course portal; courses held online only are left out, and courses with theory online and practical exercises on site are marked. Taught in German unless the page says otherwise; the organiser is named on the course page.",
-   "lastVerified": "2026-11-30",
-   "fromSource": "courses15"
-  },
-  {
-   "cpdHours": 0,
-   "verified": true,
-   "cpdNote": "check provider",
-   "id": "degum-emergency",
-   "name": "DEGUM-certified ultrasound course: emergency ultrasound",
    "certifyingBody": "Deutsche Gesellschaft für Ultraschall in der Medizin (DEGUM)",
    "providers": [
     {
@@ -8947,35 +8848,6 @@
     "atls-acs"
    ],
    "notes": "Japan's initial trauma care course for doctors (the outline page requires a medical licence and says the course assumes some clinical experience). Since July 2022 day 1 is a web seminar and day 2 an in-person course (JTCR renewal notice, www.jtcr-jatec.org/jatec-renewal_220311.pdf). Dates and venue from the JTCR schedule page; courses whose venue is named only by prefecture and institution are left out. Taught in Japanese.",
-   "lastVerified": "2026-11-30",
-   "fromSource": "courses15"
-  },
-  {
-   "cpdHours": 0,
-   "verified": true,
-   "cpdNote": "check provider",
-   "id": "divi-bronchoscopy-icu",
-   "name": "Bronchoscopy in intensive care medicine and anaesthesiology (DIVI-certified)",
-   "certifyingBody": "Deutsche Interdisziplinäre Vereinigung für Intensiv- und Notfallmedizin (DIVI)",
-   "providers": [
-    {
-     "name": "Course centres certified by DIVI, listed in the DIVI Akademie calendar",
-     "url": "https://akademie.divi.de/kurse/divi-zertifizierte-kurse/bronchoskopie-auf-intensiv",
-     "calendar": "https://akademie.divi.de/veranstaltungskalender-kongresse-kurse-seminare?filter_from=2026-11-30&filter_category=6",
-     "verified": true
-    }
-   ],
-   "countries": [
-    "DE"
-   ],
-   "typicalLength": "1 day",
-   "formatEvidence": {
-    "sourceUrl": "https://akademie.divi.de/kurse/divi-zertifizierte-kurse/bronchoskopie-auf-intensiv",
-    "quote": "Dieser Kurs richtet sich an in der Intensivmedizin oder in der Anästhesiologie tätige Ärztinnen und Ärzte",
-    "lastVerified": "2026-11-30"
-   },
-   "relatedCourses": [],
-   "notes": "A course format certified by DIVI (German Interdisciplinary Association for Intensive Care and Emergency Medicine); DIVI's course page lists doctors among the target audience (\"Zielgruppe\"). Dates and venue from each run's entry in the DIVI Akademie calendar (category \"Fortbildung nach DIVI\"); run by certified course centres; taught in German.",
    "lastVerified": "2026-11-30",
    "fromSource": "courses15"
   },
@@ -14449,6 +14321,579 @@
    "notes": "A two-day ultrasound course for doctors in Salzburg, Austria, run by hospital radiologists and listed on the Austrian ultrasound society (ÖGUM) calendar; the abdominal basic course carries 20 DFP points (the Austrian Medical Chamber's CPD for doctors). Dates from the organiser's 2027 course list; taught in German.",
    "lastVerified": "2026-12-01",
    "fromSource": "courses18"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "sims-emergency-airway-management",
+   "name": "Emergency Airway Management Course (EAMC), SingHealth SIMS",
+   "providers": [
+    {
+     "name": "SingHealth Duke-NUS Institute for Medical Simulation (SIMS), SingHealth Academy",
+     "url": "https://www.singhealthacademy.edu.sg/sims/events-programmes/academia.html",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "SG"
+   ],
+   "typicalLength": "2 days",
+   "formatEvidence": {
+    "sourceUrl": "https://www.singhealthacademy.edu.sg/sims/events-programmes/academia/emergency-airway-management-course.html",
+    "quote": "Target Audience | Medical Doctors",
+    "lastVerified": "2026-12-03"
+   },
+   "relatedCourses": [],
+   "notes": "A two-day course in emergency airway management (lectures, skills stations and scenarios: assessment, difficult airway, videolaryngoscopy, surgical airway, ventilation) at SingHealth's simulation institute; the page lists medical doctors first, then nurses and respiratory therapists. Dates, fee and venue from the course's SIMS page.",
+   "lastVerified": "2026-12-03",
+   "fromSource": "courses19"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "sims-fccs",
+   "name": "Fundamental Critical Care Support (FCCS), SingHealth SIMS with the Society of Critical Care Medicine",
+   "providers": [
+    {
+     "name": "SingHealth Duke-NUS Institute for Medical Simulation (SIMS), SingHealth Academy",
+     "url": "https://www.singhealthacademy.edu.sg/sims/events-programmes/academia.html",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "SG"
+   ],
+   "typicalLength": "1 day (after e-learning)",
+   "formatEvidence": {
+    "sourceUrl": "https://www.singhealthacademy.edu.sg/sims/events-programmes/academia/fccs.html",
+    "quote": "To better prepare the non-intensivist for the first 24 hours of management of the critically ill patient until transfer or appropriate critical care consultation can be arranged.",
+    "lastVerified": "2026-12-03"
+   },
+   "relatedCourses": [],
+   "notes": "The Society of Critical Care Medicine's FCCS provider course (e-learning, then a one-day skills station day) for non-intensivist doctors and other staff who manage critically ill patients, run with the Singapore Society of Intensive Care Medicine at SingHealth's simulation institute. Dates, fee and venue from the course's SIMS page.",
+   "lastVerified": "2026-12-03",
+   "fromSource": "courses19"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "sims-snrc-full-provider",
+   "name": "Singapore Neonatal Resuscitation Course (SNRC), full provider, SingHealth SIMS",
+   "providers": [
+    {
+     "name": "SingHealth Duke-NUS Institute for Medical Simulation (SIMS), SingHealth Academy",
+     "url": "https://www.singhealthacademy.edu.sg/sims/events-programmes/academia.html",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "SG"
+   ],
+   "typicalLength": "1 day",
+   "formatEvidence": {
+    "sourceUrl": "https://www.singhealthacademy.edu.sg/sims/events-programmes/academia/snrc.html",
+    "quote": "Medical, Nursing and Allied Health staff who attend births and are responsible for resuscitation of newborns (E.g. doctors",
+    "lastVerified": "2026-12-03"
+   },
+   "relatedCourses": [],
+   "notes": "Singapore's neonatal resuscitation course, full provider level (initial steps, ventilation, compressions, intubation, medications, preterm resuscitation; high-fidelity scenarios), for doctors, nurses and others who attend births. The page offers each run on either of two days (\"6 or 7 January 2027\"); both days are listed. The basic level (for nursing staff) is not listed. Dates, fee and venue from the course's SIMS page.",
+   "lastVerified": "2026-12-03",
+   "fromSource": "courses19"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "sims-basic-pocus-workshop",
+   "name": "Basic Point-of-Care Ultrasound (POCUS) Workshop, SingHealth SIMS",
+   "providers": [
+    {
+     "name": "SingHealth Duke-NUS Institute for Medical Simulation (SIMS), SingHealth Academy",
+     "url": "https://www.singhealthacademy.edu.sg/sims/events-programmes/academia.html",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "SG"
+   ],
+   "typicalLength": "half day",
+   "formatEvidence": {
+    "sourceUrl": "https://www.singhealthacademy.edu.sg/sims/events-programmes/academia/point-of-care-ultrasound.html",
+    "quote": "Recommended for House Officers, Medical Officers",
+    "lastVerified": "2026-12-03"
+   },
+   "relatedCourses": [],
+   "notes": "A half-day point-of-care ultrasound workshop (physics, knobology, basic and advanced techniques) taught by emergency physicians and other clinicians, for house officers, medical officers, residents and general practitioners. Dates, fee and venue from the course's SIMS page.",
+   "lastVerified": "2026-12-03",
+   "fromSource": "courses19"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "sims-fact-airway-central-line",
+   "name": "FACT Workshop (Fundamentals of Airway and Central Line Insertion Techniques), SGH Anaesthesiology at SingHealth SIMS",
+   "providers": [
+    {
+     "name": "SingHealth Duke-NUS Institute for Medical Simulation (SIMS), SingHealth Academy",
+     "url": "https://www.singhealthacademy.edu.sg/sims/events-programmes/academia.html",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "SG"
+   ],
+   "typicalLength": "1 day",
+   "formatEvidence": {
+    "sourceUrl": "https://www.singhealthacademy.edu.sg/sims/events-programmes/academia/fact.html",
+    "quote": "Doctors in all fields including Energency Medicine, General Surgery, ENT, Intensive Care as well as Internal medicine.",
+    "lastVerified": "2026-12-03"
+   },
+   "relatedCourses": [],
+   "notes": "A one-day hands-on workshop run by Singapore General Hospital's Department of Anaesthesiology: core and advanced airway skills in the morning, haemodynamic monitoring and central, arterial line and chest tube insertion in the afternoon; for anaesthesia residents and doctors in emergency medicine, surgery, ENT, intensive care and internal medicine. Dates, fee and venue from the course's SIMS page.",
+   "lastVerified": "2026-12-03",
+   "fromSource": "courses19"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "sims-basic-laparoscopy-workshop",
+   "name": "Basic Laparoscopy Workshop, SingHealth SIMS",
+   "providers": [
+    {
+     "name": "SingHealth Duke-NUS Institute for Medical Simulation (SIMS), SingHealth Academy",
+     "url": "https://www.singhealthacademy.edu.sg/sims/events-programmes/academia.html",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "SG"
+   ],
+   "typicalLength": "half day",
+   "formatEvidence": {
+    "sourceUrl": "https://www.singhealthacademy.edu.sg/sims/events-programmes/academia/basic-laparoscopy.html",
+    "quote": "House Officers, Medical Officers",
+    "lastVerified": "2026-12-03"
+   },
+   "relatedCourses": [],
+   "notes": "A half-day workshop in basic laparoscopic technique (camera and instrument handling, suturing and knot-tying, electrosurgery, safe access) for surgical residents, house officers, medical officers and clinicians; SingHealth residents have priority. Dates, fee and venue from the course's SIMS page.",
+   "lastVerified": "2026-12-03",
+   "fromSource": "courses19"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "sims-obstet",
+   "name": "OBSTET (Obstetric Skills Training for Emergency Teams) Course, SingHealth SIMS",
+   "providers": [
+    {
+     "name": "SingHealth Duke-NUS Institute for Medical Simulation (SIMS), SingHealth Academy",
+     "url": "https://www.singhealthacademy.edu.sg/sims/events-programmes/academia.html",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "SG"
+   ],
+   "typicalLength": "1 day",
+   "formatEvidence": {
+    "sourceUrl": "https://www.singhealthacademy.edu.sg/sims/events-programmes/academia/obstet.html",
+    "quote": "Target Audience | Emergency Room Doctors & Nurses",
+    "lastVerified": "2026-12-03"
+   },
+   "relatedCourses": [],
+   "notes": "A one-day multi-professional course in obstetric emergencies for emergency teams (drills, lectures and simulated scenarios), designed by obstetricians; for emergency doctors and nurses, emergency and family medicine trainees and GPs. Dates, fee and venue from the course's SIMS page.",
+   "lastVerified": "2026-12-03",
+   "fromSource": "courses19"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "ahls-provider",
+   "name": "Advanced Hazmat Life Support (AHLS) Provider course",
+   "certifyingBody": "University of Arizona (Arizona Emergency Medicine Research Center) with the American Academy of Clinical Toxicology",
+   "providers": [
+    {
+     "name": "AHLS (University of Arizona) and licensed course hosts",
+     "url": "https://www.ahls.org/ahls-courses/course-types/ahls-provider",
+     "calendar": "https://www.ahls.org/calendar",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "AR",
+    "IT",
+    "NL",
+    "US"
+   ],
+   "typicalLength": "2 days (16 hours)",
+   "formatEvidence": {
+    "sourceUrl": "https://www.ahls.org/ahls-courses/course-types/ahls-provider",
+    "quote": "AMA PRA Category 1 Credit™ – CME – 16.25 credit hours per completed course",
+    "lastVerified": "2026-12-03"
+   },
+   "relatedCourses": [],
+   "notes": "A 16-hour, two-day course in the medical management of patients exposed to hazardous materials (chemical, biological, radiological), co-presented by the American Academy of Clinical Toxicology; it carries AMA PRA Category 1 credit for physicians and verifies healthcare professionals as AHLS providers. Dates and cities from the AHLS calendar; virtual runs and instructor courses are not listed.",
+   "lastVerified": "2026-12-03",
+   "fromSource": "courses19"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "esra-ra-cadaver-workshop-innsbruck",
+   "name": "ESRA Regional Anaesthesia Cadaver Workshop, Innsbruck",
+   "certifyingBody": "European Society of Regional Anaesthesia & Pain Therapy (ESRA)",
+   "providers": [
+    {
+     "name": "ESRA and workshop organisers",
+     "url": "https://esraeurope.org/meeting/40th-esra-ra-cadaver-workshop/",
+     "calendar": "https://esraeurope.org/meetings/",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "AT"
+   ],
+   "typicalLength": "2 days",
+   "formatEvidence": {
+    "sourceUrl": "https://esraeurope.org/meeting/40th-esra-ra-cadaver-workshop/",
+    "quote": "This is a two-days intensive hands-on cadaver workshop offered to physicians to improve their skills in regional anaesthesia.",
+    "lastVerified": "2026-12-03"
+   },
+   "relatedCourses": [],
+   "notes": "An ESRA hands-on workshop for physicians (anaesthesiologists and pain physicians) with expert lectures and practice on ultrasound and fresh frozen specimens. For anaesthesiologists and pain physicians. Dates and venue from ESRA's pages; congresses, symposia, online events and instructor courses on the same calendar are not listed.",
+   "lastVerified": "2026-12-03",
+   "fromSource": "courses19"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "esra-pain-cadaver-workshop-innsbruck",
+   "name": "ESRA Pain Cadaver Workshop (interventional pain procedures), Innsbruck",
+   "certifyingBody": "European Society of Regional Anaesthesia & Pain Therapy (ESRA)",
+   "providers": [
+    {
+     "name": "ESRA and workshop organisers",
+     "url": "https://esraeurope.org/meeting/16th-esra-pain-cadaver-workshop/",
+     "calendar": "https://esraeurope.org/meetings/",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "AT"
+   ],
+   "typicalLength": "2 days",
+   "formatEvidence": {
+    "sourceUrl": "https://esraeurope.org/meeting/40th-esra-ra-cadaver-workshop/",
+    "quote": "This is a two-days intensive hands-on cadaver workshop offered to physicians to improve their skills in regional anaesthesia.",
+    "lastVerified": "2026-12-03"
+   },
+   "relatedCourses": [],
+   "notes": "An ESRA hands-on workshop for physicians (anaesthesiologists and pain physicians) with expert lectures and practice on ultrasound and fresh frozen specimens. For anaesthesiologists and pain physicians. Dates and venue from ESRA's pages; congresses, symposia, online events and instructor courses on the same calendar are not listed.",
+   "lastVerified": "2026-12-03",
+   "fromSource": "courses19"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "esra-eastern-european-cadaver-workshop",
+   "name": "ESRA Eastern European Cadaver Workshop (regional anaesthesia), Prague",
+   "certifyingBody": "European Society of Regional Anaesthesia & Pain Therapy (ESRA)",
+   "providers": [
+    {
+     "name": "ESRA and workshop organisers",
+     "url": "https://esraeurope.org/meetings/",
+     "calendar": "https://esraeurope.org/meetings/",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "CZ"
+   ],
+   "typicalLength": "3 days",
+   "formatEvidence": {
+    "sourceUrl": "https://esraeurope.org/meeting/40th-esra-ra-cadaver-workshop/",
+    "quote": "This is a two-days intensive hands-on cadaver workshop offered to physicians to improve their skills in regional anaesthesia.",
+    "lastVerified": "2026-12-03"
+   },
+   "relatedCourses": [],
+   "notes": "An ESRA hands-on workshop for physicians (anaesthesiologists and pain physicians) with expert lectures and practice on ultrasound and fresh frozen specimens. For anaesthesiologists and pain physicians. Dates and venue from ESRA's pages; congresses, symposia, online events and instructor courses on the same calendar are not listed.",
+   "lastVerified": "2026-12-03",
+   "fromSource": "courses19"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "esra-residents-trainees-workshop",
+   "name": "ESRA Residents & Trainees Workshop (regional anaesthesia)",
+   "certifyingBody": "European Society of Regional Anaesthesia & Pain Therapy (ESRA)",
+   "providers": [
+    {
+     "name": "ESRA and workshop organisers",
+     "url": "https://esraeurope.org/meetings/",
+     "calendar": "https://esraeurope.org/meetings/",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "PT"
+   ],
+   "typicalLength": "2 days",
+   "formatEvidence": {
+    "sourceUrl": "https://esraeurope.org/meeting/40th-esra-ra-cadaver-workshop/",
+    "quote": "This is a two-days intensive hands-on cadaver workshop offered to physicians to improve their skills in regional anaesthesia.",
+    "lastVerified": "2026-12-03"
+   },
+   "relatedCourses": [],
+   "notes": "An ESRA hands-on workshop for physicians (anaesthesiologists and pain physicians) with expert lectures and practice on ultrasound and fresh frozen specimens. For anaesthesiologists and pain physicians. Dates and venue from ESRA's pages; congresses, symposia, online events and instructor courses on the same calendar are not listed.",
+   "lastVerified": "2026-12-03",
+   "fromSource": "courses19"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "esra-listed-regenerative-medicine-usg-cadaver-course",
+   "name": "Regenerative Medicine Ultrasound-Guided Cadaver Course, Bangalore (listed by ESRA)",
+   "certifyingBody": "European Society of Regional Anaesthesia & Pain Therapy (ESRA)",
+   "providers": [
+    {
+     "name": "ESRA and workshop organisers",
+     "url": "https://esraeurope.org/meetings/",
+     "calendar": "https://esraeurope.org/meetings/",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "IN"
+   ],
+   "typicalLength": "4 days",
+   "formatEvidence": {
+    "sourceUrl": "https://esraeurope.org/meeting/40th-esra-ra-cadaver-workshop/",
+    "quote": "This is a two-days intensive hands-on cadaver workshop offered to physicians to improve their skills in regional anaesthesia.",
+    "lastVerified": "2026-12-03"
+   },
+   "relatedCourses": [],
+   "notes": "A hands-on regional anaesthesia or pain course listed on ESRA's events calendar among affiliated and other meetings. For anaesthesiologists and pain physicians. Dates and venue from ESRA's pages; congresses, symposia, online events and instructor courses on the same calendar are not listed.",
+   "lastVerified": "2026-12-03",
+   "fromSource": "courses19"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "esra-listed-east-surrey-regional-anaesthesia-course",
+   "name": "East Surrey Regional Anaesthesia Course (listed by ESRA)",
+   "certifyingBody": "European Society of Regional Anaesthesia & Pain Therapy (ESRA)",
+   "providers": [
+    {
+     "name": "ESRA and workshop organisers",
+     "url": "https://esraeurope.org/meetings/",
+     "calendar": "https://esraeurope.org/meetings/",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "GB"
+   ],
+   "typicalLength": "3 days",
+   "formatEvidence": {
+    "sourceUrl": "https://esraeurope.org/meeting/40th-esra-ra-cadaver-workshop/",
+    "quote": "This is a two-days intensive hands-on cadaver workshop offered to physicians to improve their skills in regional anaesthesia.",
+    "lastVerified": "2026-12-03"
+   },
+   "relatedCourses": [],
+   "notes": "A hands-on regional anaesthesia or pain course listed on ESRA's events calendar among affiliated and other meetings. For anaesthesiologists and pain physicians. Dates and venue from ESRA's pages; congresses, symposia, online events and instructor courses on the same calendar are not listed.",
+   "lastVerified": "2026-12-03",
+   "fromSource": "courses19"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "esra-listed-aberdeen-interventional-pain-workshop",
+   "name": "Aberdeen Interventional Pain Management Workshop (listed by ESRA)",
+   "certifyingBody": "European Society of Regional Anaesthesia & Pain Therapy (ESRA)",
+   "providers": [
+    {
+     "name": "ESRA and workshop organisers",
+     "url": "https://esraeurope.org/meetings/",
+     "calendar": "https://esraeurope.org/meetings/",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "GB"
+   ],
+   "typicalLength": "2 days",
+   "formatEvidence": {
+    "sourceUrl": "https://esraeurope.org/meeting/40th-esra-ra-cadaver-workshop/",
+    "quote": "This is a two-days intensive hands-on cadaver workshop offered to physicians to improve their skills in regional anaesthesia.",
+    "lastVerified": "2026-12-03"
+   },
+   "relatedCourses": [],
+   "notes": "A hands-on regional anaesthesia or pain course listed on ESRA's events calendar among affiliated and other meetings. For anaesthesiologists and pain physicians. Dates and venue from ESRA's pages; congresses, symposia, online events and instructor courses on the same calendar are not listed.",
+   "lastVerified": "2026-12-03",
+   "fromSource": "courses19"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "esra-accredited-kocaeli-cadaveric-regional-anaesthesia",
+   "name": "Hands-on Cadaveric and Clinical Regional Anaesthesia Course, Kocaeli University (ESRA-accredited)",
+   "certifyingBody": "European Society of Regional Anaesthesia & Pain Therapy (ESRA)",
+   "providers": [
+    {
+     "name": "ESRA and workshop organisers",
+     "url": "https://esraeurope.org/workshops/",
+     "calendar": "https://esraeurope.org/meetings/",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "TR"
+   ],
+   "typicalLength": "1 day",
+   "formatEvidence": {
+    "sourceUrl": "https://esraeurope.org/meeting/40th-esra-ra-cadaver-workshop/",
+    "quote": "This is a two-days intensive hands-on cadaver workshop offered to physicians to improve their skills in regional anaesthesia.",
+    "lastVerified": "2026-12-03"
+   },
+   "relatedCourses": [],
+   "notes": "A hands-on regional anaesthesia workshop accredited by ESRA (it counts towards the hands-on workshops required for the ESRA Diploma exam). For anaesthesiologists and pain physicians. Dates and venue from ESRA's pages; congresses, symposia, online events and instructor courses on the same calendar are not listed.",
+   "lastVerified": "2026-12-03",
+   "fromSource": "courses19"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "esra-accredited-rafa-watford",
+   "name": "Regional Anaesthesia For All (RAFA), Watford (ESRA-accredited workshop)",
+   "certifyingBody": "European Society of Regional Anaesthesia & Pain Therapy (ESRA)",
+   "providers": [
+    {
+     "name": "ESRA and workshop organisers",
+     "url": "https://esraeurope.org/workshops/",
+     "calendar": "https://esraeurope.org/meetings/",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "GB"
+   ],
+   "typicalLength": "2 days",
+   "formatEvidence": {
+    "sourceUrl": "https://esraeurope.org/meeting/40th-esra-ra-cadaver-workshop/",
+    "quote": "This is a two-days intensive hands-on cadaver workshop offered to physicians to improve their skills in regional anaesthesia.",
+    "lastVerified": "2026-12-03"
+   },
+   "relatedCourses": [],
+   "notes": "A hands-on regional anaesthesia workshop accredited by ESRA (it counts towards the hands-on workshops required for the ESRA Diploma exam). For anaesthesiologists and pain physicians. Dates and venue from ESRA's pages; congresses, symposia, online events and instructor courses on the same calendar are not listed.",
+   "lastVerified": "2026-12-03",
+   "fromSource": "courses19"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "esra-accredited-basic-peripheral-nerve-blocks-ubbergen",
+   "name": "Basic peripheral nerve blocks, Sint Maartenskliniek (ESRA-accredited workshop)",
+   "certifyingBody": "European Society of Regional Anaesthesia & Pain Therapy (ESRA)",
+   "providers": [
+    {
+     "name": "ESRA and workshop organisers",
+     "url": "https://esraeurope.org/workshops/",
+     "calendar": "https://esraeurope.org/meetings/",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "NL"
+   ],
+   "typicalLength": "1 day",
+   "formatEvidence": {
+    "sourceUrl": "https://esraeurope.org/meeting/40th-esra-ra-cadaver-workshop/",
+    "quote": "This is a two-days intensive hands-on cadaver workshop offered to physicians to improve their skills in regional anaesthesia.",
+    "lastVerified": "2026-12-03"
+   },
+   "relatedCourses": [],
+   "notes": "A hands-on regional anaesthesia workshop accredited by ESRA (it counts towards the hands-on workshops required for the ESRA Diploma exam). For anaesthesiologists and pain physicians. Dates and venue from ESRA's pages; congresses, symposia, online events and instructor courses on the same calendar are not listed.",
+   "lastVerified": "2026-12-03",
+   "fromSource": "courses19"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "esra-accredited-abdominal-chest-wall-blocks-nieuwegein",
+   "name": "Abdominal and chest wall blocks, Nieuwegein (ESRA-accredited workshop)",
+   "certifyingBody": "European Society of Regional Anaesthesia & Pain Therapy (ESRA)",
+   "providers": [
+    {
+     "name": "ESRA and workshop organisers",
+     "url": "https://esraeurope.org/workshops/",
+     "calendar": "https://esraeurope.org/meetings/",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "NL"
+   ],
+   "typicalLength": "1 day",
+   "formatEvidence": {
+    "sourceUrl": "https://esraeurope.org/meeting/40th-esra-ra-cadaver-workshop/",
+    "quote": "This is a two-days intensive hands-on cadaver workshop offered to physicians to improve their skills in regional anaesthesia.",
+    "lastVerified": "2026-12-03"
+   },
+   "relatedCourses": [],
+   "notes": "A hands-on regional anaesthesia workshop accredited by ESRA (it counts towards the hands-on workshops required for the ESRA Diploma exam). For anaesthesiologists and pain physicians. Dates and venue from ESRA's pages; congresses, symposia, online events and instructor courses on the same calendar are not listed.",
+   "lastVerified": "2026-12-03",
+   "fromSource": "courses19"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "iatsic-dstc",
+   "name": "Definitive Surgical Trauma Care (DSTC) course, IATSIC",
+   "certifyingBody": "International Association for Trauma Surgery and Intensive Care (IATSIC)",
+   "providers": [
+    {
+     "name": "National DSTC course organisers recognised by IATSIC",
+     "url": "https://www.iatsic.org/DSTC/",
+     "calendar": "https://www.iatsic.org/DSTC-Courses/",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "CA",
+    "EE",
+    "ES",
+    "FI",
+    "JP",
+    "LT",
+    "NO",
+    "ZA"
+   ],
+   "typicalLength": "2.5–3 days",
+   "relatedCourses": [
+    "dstc-datc"
+   ],
+   "notes": "IATSIC's Definitive Surgical Trauma Care course: decision-making and operative techniques for severe trauma, for surgeons (and, where the run includes DATC, a parallel Definitive Anaesthetic Trauma Care course for anaesthetists). Dates and cities from IATSIC's list of planned courses; the Sydney (Liverpool) run is listed under dstc-datc.",
+   "lastVerified": "2026-12-03",
+   "fromSource": "courses19"
   },
   {
    "id": "emugs-pocus-fundamentals-egls",
