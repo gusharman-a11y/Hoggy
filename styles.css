@@ -140,6 +140,21 @@ a.u:hover,.linkbtn:hover{color:var(--accent)}
 .back:hover{color:var(--text)}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .count{color:var(--muted);font:var(--t-meta);font-variant-numeric:tabular-nums}
+.qnote{margin:-4px 0 16px}
+/* the Australia & NZ · Anywhere switch (improve item 4) */
+.scope-row{margin:24px 0 -16px}
+#scopeRow{margin:-4px 0 20px}
+.segc.scope{display:inline-flex;max-width:100%}
+.segc.scope button{flex:none;padding:0 14px;min-height:36px}
+@media (pointer:coarse){.segc.scope button{min-height:44px}}
+/* loading placeholders (improve item 3): the card's own boxes in the secondary fill, no animation */
+.card.skel{cursor:default}
+.row-wait{color:var(--muted)}
+.row-fail .linkbtn{font:inherit;text-decoration:underline;min-height:44px}
+.card.skel .art{background:var(--card-2);aspect-ratio:4/3;border-radius:16px}
+.shelf>.card.skel .art{aspect-ratio:4/5;border-radius:12px}
+.card.skel i{display:block;height:13px;margin:4px 0;border-radius:6px;background:var(--card-2)}
+.card.skel i+i{width:60%}
 
 /* ---------- buttons ---------- */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px;border:0;border-radius:12px;background:var(--card-2);color:var(--text);font:var(--t-body-b);white-space:nowrap;transition:transform .14s var(--ease),background .15s,box-shadow .15s,translate .25s var(--ease)}

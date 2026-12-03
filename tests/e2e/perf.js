@@ -1,0 +1,71 @@
+'use strict';
+/* First-load measurement (improve backlog item 3). Not part of npm test.
+     node tests/e2e/perf.js <base url> [--gzip] [--fast] [--runs N]
+   Cold visit at 390x844 on Lighthouse's "slow 4G" (562.5 ms request latency, 1.47 Mbps down, 0.6 Mbps up) and a 4x CPU
+   slowdown, then a second visit in the same browser profile (HTTP cache kept). Reports: h1 visible, first conference card
+   on Home, bytes on the wire, requests for the conference list, and the same for the second visit.
+   --gzip puts a compressing proxy in front of the URL (what Vercel's edge does for the live site), so a local server that
+   does not compress can be compared fairly. --fast: no throttling. Through an HTTPS proxy (HTTPS_PROXY) for live URLs. */
+const { chromium } = require('playwright');
+const http = require('node:http'), zlib = require('node:zlib');
+const args = process.argv.slice(2), BASE0 = args.find(a => /^https?:/.test(a)), GZ = args.includes('--gzip'), FAST = args.includes('--fast');
+const RUNS = +(args[args.indexOf('--runs') + 1] || 3) || 3;
+
+function gzipProxy(target) {
+  return new Promise(res => {
+    const srv = http.createServer((req, rsp) => {
+      const u = new URL(req.url, target);
+      const up = http.request(u, { method: req.method, headers: { ...req.headers, host: u.host, 'accept-encoding': 'identity' } }, r => {
+        const h = { ...r.headers }, text = /text|json|javascript|xml|svg/.test(h['content-type'] || '') && !h['content-encoding'] && r.statusCode === 200;
+        const ae = String(req.headers['accept-encoding'] || '');
+        if (!text || !/gzip|br/.test(ae)) { rsp.writeHead(r.statusCode, h); return r.pipe(rsp); }
+        const chunks = []; r.on('data', d => chunks.push(d)); r.on('end', () => {
+          const b = Buffer.concat(chunks), br = /\bbr\b/.test(ae), z = br ? zlib.brotliCompressSync(b, { params: { [zlib.constants.BROTLI_PARAM_QUALITY]: 5 } }) : zlib.gzipSync(b);
+          delete h['content-length']; h['content-encoding'] = br ? 'br' : 'gzip'; h['content-length'] = z.length; rsp.writeHead(r.statusCode, h); rsp.end(z);
+        });
+      });
+      req.pipe(up);
+    }).listen(0, '127.0.0.1', () => res({ url: `http://127.0.0.1:${srv.address().port}`, srv }));
+  });
+}
+
+async function visit(page, cdp, url) {
+  const bytes = new Map(), reqs = [];
+  const open = new Set(), onReq = e => { reqs.push(e.request.url); open.add(e.requestId); }, onFin = e => { bytes.set(e.requestId, e.encodedDataLength); open.delete(e.requestId); }, onFail = e => open.delete(e.requestId);
+  cdp.on('Network.requestWillBeSent', onReq); cdp.on('Network.loadingFinished', onFin); cdp.on('Network.loadingFailed', onFail);
+  const t0 = Date.now();
+  await page.goto(url, { waitUntil: 'commit' });
+  const h1 = await page.waitForFunction(() => { const h = document.querySelector('#main h1'); return h && h.offsetHeight > 0 && h.textContent.trim() ? performance.now() : 0; }, null, { timeout: 60000, polling: 50 }).then(h => h.jsonValue());
+  const card = await page.waitForFunction(() => { const c = document.querySelector('#main .shelf article.card, #main #results article.card'); return c && c.offsetHeight > 0 ? performance.now() : 0; }, null, { timeout: 90000, polling: 50 }).then(h => h.jsonValue());
+  /* then until the network is quiet for 2 s (Home's idle fetches included) */
+  let last = reqs.length, quiet = 0; while (quiet < 2000 && Date.now() - t0 < 120000) { await page.waitForTimeout(250); if (reqs.length !== last || open.size) { last = reqs.length; quiet = 0; } else quiet += 250; }
+  cdp.off('Network.requestWillBeSent', onReq); cdp.off('Network.loadingFinished', onFin); cdp.off('Network.loadingFailed', onFail);
+  const total = [...bytes.values()].reduce((a, b) => a + b, 0);
+  return { h1: Math.round(h1), card: Math.round(card), kb: Math.round(total / 1024), requests: reqs.length, listRequests: reqs.filter(u => /\/api\/conferences\?view=slim(&part=anz)?$|data\/conferences\.js/.test(u)).length, listParts: reqs.filter(u => /\/api\/conferences\?view=slim/.test(u)).length };
+  /* listRequests: how many times the list was fetched (its two parts, AU/NZ and the rest, count once together) */
+}
+
+(async () => {
+  let base = BASE0, px = null;
+  if (GZ) { px = await gzipProxy(BASE0); base = px.url; }
+  const proxy = /^https:/.test(base) && process.env.HTTPS_PROXY ? { server: process.env.HTTPS_PROXY } : undefined;
+  const browser = await chromium.launch({ proxy });
+  const out = [];
+  for (let i = 0; i < RUNS; i++) {
+    const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, ignoreHTTPSErrors: !!proxy, timezoneId: 'Australia/Sydney', locale: 'en-AU' });
+    const page = await ctx.newPage(), cdp = await ctx.newCDPSession(page);
+    await cdp.send('Network.enable');
+    if (!FAST) {
+      await cdp.send('Network.emulateNetworkConditions', { offline: false, latency: 562.5, downloadThroughput: 1474.56 * 1024 / 8, uploadThroughput: 607.5 * 1024 / 8 });
+      await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
+    }
+    const cold = await visit(page, cdp, base + '/#/home');
+    await page.goto('about:blank');
+    const warm = await visit(page, cdp, base + '/#/home');
+    out.push({ cold, warm }); console.log(`run ${i + 1}: cold ${JSON.stringify(cold)} | second ${JSON.stringify(warm)}`);
+    await ctx.close();
+  }
+  const med = (f) => { const v = out.map(f).sort((a, b) => a - b); return v[Math.floor(v.length / 2)]; };
+  console.log(`median of ${RUNS} (${FAST ? 'no throttling' : 'slow 4G + 4x CPU'}${GZ ? ', gzip proxy' : ''}): h1 ${med(r => r.cold.h1)} ms · first card ${med(r => r.cold.card)} ms · ${med(r => r.cold.kb)} KB · ${med(r => r.cold.requests)} requests · conference list requested ${med(r => r.cold.listRequests)}x · second visit ${med(r => r.warm.kb)} KB, h1 ${med(r => r.warm.h1)} ms, first card ${med(r => r.warm.card)} ms`);
+  await browser.close(); if (px) px.srv.close();
+})().catch(e => { console.error(e); process.exit(1); });

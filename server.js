@@ -232,7 +232,7 @@ async function init() {
   if (!ON_VERCEL && db.kind === 'sqlite') { await backup(); setInterval(backup, 6 * 3600e3).unref(); } /* /tmp backups on Vercel would vanish with the instance; Supabase backs up Postgres */
 }
 let ready = null;
-const whenReady = () => ready || (ready = init().catch(e => { ready = null; throw e; }));
+const whenReady = () => ready || (ready = init().then(r => { setTimeout(warmList, 2000).unref(); return r; }) /* after the first requests, never in their way */.catch(e => { ready = null; throw e; }));
 
 const ingest = makeIngest({ db, now: () => Date.now() });
 let ingesting = false;
@@ -261,7 +261,8 @@ let courseCache = null;
 function getCourses() {
   const day = new Date().toISOString().slice(0, 10);
   if (courseCache && courseCache.day === day) return courseCache;
-  const raw = courseCache ? courseCache.raw : (() => { const r = f => JSON.parse(fs.readFileSync(path.join(COURSE_DIR, f), 'utf8')); return { cat: r('catalogue.json'), ses: r('sessions.json') }; })();
+  /* curator notes are taken out here, once: nothing below (API, static files, pages) ever sees them */
+  const raw = courseCache ? courseCache.raw : (() => { const r = f => JSON.parse(fs.readFileSync(path.join(COURSE_DIR, f), 'utf8')); const ses = r('sessions.json'); return { cat: HC.publicCatalogue(r('catalogue.json')), ses: { ...ses, sessions: (ses.sessions || []).map(HC.publicSession) } }; })();
   const sessions = (raw.ses.sessions || []).filter(s => s.end >= day).sort((a, b) => a.start < b.start ? -1 : a.start > b.start ? 1 : 0);
   const byCourse = new Map(); for (const s of sessions) (byCourse.get(s.courseId) || byCourse.set(s.courseId, []).get(s.courseId)).push(s);
   const pack = obj => { const body = JSON.stringify(obj); return { body, gz: zlib.gzipSync(body), etag: '"' + sha(body).slice(0, 20) + '"' }; };
@@ -274,9 +275,37 @@ function courseBody(cc, id, all) {
   if (!cc.packed.has(id)) { if (cc.packed.size > 400) cc.packed.clear(); cc.packed.set(id, cc.pack({ course: id, sessions: cc.byCourse.get(id) || [] })); }
   return cc.packed.get(id);
 }
+/* improve item 3: ?view=slim is the list the app loads first (stats.js slimConference: what cards, filters and search
+   read), packed and compressed once per list version, ETag + no-cache so a change is seen at once and an unchanged list
+   costs a 304. ?ids=a,b,c gives the full rows for one conference page or a doctor's trips (at most 60). */
+const HSTATS = require('./stats.js');
+const PART = new Set(['anz', 'rest']);
+function slimPack(cc, part) {
+  const key = 'slim:' + part;
+  if (!cc[key]) { const L = part === 'all' ? cc.list : cc.list.filter(c => HSTATS.isANZ(c) === (part === 'anz')); cc[key] = packBody(JSON.stringify({ updated: cc.updated, part, ...(cc.fallback ? { fallback: 'bundled' } : {}), conferences: L.map(HSTATS.slimConference) }), 'application/json; charset=utf-8'); }
+  return cc[key];
+}
+/* after start-up: build the two list parts and compress them at the top brotli level off the main thread, so the first
+   visitor already gets the small copy (quality 11 takes seconds on the 1.7 MB part; a request never waits for it) */
+function warmList() { getConfs().then(cc => { for (const p of ['anz', 'rest']) { const pk = slimPack(cc, p); if (!pk.br11) { pk.br11 = true; zlib.brotliCompress(pk.body, { params: { [zlib.constants.BROTLI_PARAM_QUALITY]: 11, [zlib.constants.BROTLI_PARAM_SIZE_HINT]: pk.body.length } }, (e, z) => { if (!e && (!pk.br || z.length < pk.br.length)) pk.br = z; }); } } }).catch(() => { }); }
+function confView(req, res, cc, view, ids) {
+  const fb = cc.fallback ? { 'X-Hoggy-Fallback': 'bundled' } : {};
+  if (ids != null) {
+    const want = new Set(String(ids).split(',').map(x => x.trim()).filter(x => /^[a-z0-9-]{1,80}$/.test(x)).slice(0, 60));
+    const by = cc.byId || (cc.byId = new Map(cc.list.map(c => [c.id, c])));
+    return json(res, 200, { conferences: [...want].map(id => by.get(id)).filter(Boolean) }, fb);
+  }
+  /* part=anz: the Australian and NZ rows (about 15 KB, so Home's first shelf draws early); part=rest: every other row.
+     The two parts are the list split, never a row twice; no part: the whole list */
+  return sendPacked(req, res, slimPack(cc, PART.has(req.part) ? req.part : 'all'), 'no-cache', fb);
+}
 /* The conference list bundled with the deploy (data/conferences.js): served when the database cannot answer, so the app's
    public pages keep working. Organiser listings approved at the admin desk live only in the database and are missing then. */
-function bundledConfs(res) { return json(res, 200, { updated: 0, fallback: 'bundled', conferences: PAGES.bundledConfs() }, { 'X-Hoggy-Fallback': 'bundled' }); }
+let BUNDLED_CC = null;
+function bundledConfs(res, req, url) {
+  const v = url && url.searchParams.get('view'), ids = url && url.searchParams.get('ids'); if (req && url) req.part = url.searchParams.get('part');
+  if (req && (v === 'slim' || ids != null)) return confView(req, res, BUNDLED_CC || (BUNDLED_CC = { list: PAGES.bundledConfs(), updated: 0, fallback: true }), v, ids);
+  return json(res, 200, { updated: 0, fallback: 'bundled', conferences: PAGES.bundledConfs() }, { 'X-Hoggy-Fallback': 'bundled' }); }
 /* country code -> { name, region }, from the bundled list (one spelling per country) */
 let COUNTRIES = null;
 const countries = () => COUNTRIES || (COUNTRIES = LST.countryMap(PAGES.bundledConfs()));
@@ -428,7 +457,9 @@ async function api(req, res, url) {
   if (p === '/api/logout' && m === 'POST') { const sid = cookies(req).hoggy_sid; if (sid) await db.run('DELETE FROM sessions WHERE sid=?', sha(sid)); res.setHeader('Set-Cookie', 'hoggy_sid=; HttpOnly; SameSite=Lax; Path=/; Max-Age=0'); return json(res, 200, { ok: true }); }
 
   if (p === '/api/conferences' && m === 'GET') {
-    let cc; try { cc = await getConfs(); } catch (e) { console.error('conference list from the database failed, serving the bundled list:', e.message); return bundledConfs(res); }
+    const view = url.searchParams.get('view'), ids = url.searchParams.get('ids'); req.part = url.searchParams.get('part');
+    let cc; try { cc = await getConfs(); } catch (e) { console.error('conference list from the database failed, serving the bundled list:', e.message); return bundledConfs(res, req, url); }
+    if (ids != null || view === 'slim') return confView(req, res, cc, view, ids);
     if (req.headers['if-none-match'] === cc.etag) { res.writeHead(304, { ETag: cc.etag }); return res.end(); }
     return json(res, 200, { updated: cc.updated, conferences: cc.list }, { ETag: cc.etag });
   }
@@ -866,8 +897,83 @@ async function backup() {
 /* ---------- static ---------- */
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.ico': 'image/x-icon', '.woff2': 'font/woff2' };
 const ICONS = new Set(['icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png', 'icons/og.png']);
-const PUBLIC = new Set(['index.html', 'app.js', 'parse.js', 'pack.js', 'stats.js', 'courses.js', 'data/courses/catalogue.json', 'data/courses/sessions.json', 'styles.css', 'lib/series.js', 'lib/coverage.js', 'lib/specialties.js', 'lib/listings.js', 'lib/art.js', 'lib/experiences.js', 'lib/trip.js', 'lib/itinerary.js', 'data/experiences/experiences.json', 'motion.js', 'fonts/plex-sans-condensed-700.woff2', 'data/conferences.js', 'data/holidays.js', 'data/cpd-nz.js', 'admin.html', 'admin.js']);
+const PUBLIC = new Set(['index.html', 'app.js', 'parse.js', 'pack.js', 'stats.js', 'courses.js', 'data/courses/catalogue.json', 'data/courses/sessions.json', 'styles.css', 'lib/series.js', 'lib/coverage.js', 'lib/specialties.js', 'lib/listings.js', 'lib/search.js', 'lib/art.js', 'lib/experiences.js', 'lib/trip.js', 'lib/itinerary.js', 'data/experiences/experiences.json', 'motion.js', 'fonts/plex-sans-condensed-700.woff2', 'data/conferences.js', 'data/holidays.js', 'data/cpd-nz.js', 'admin.html', 'admin.js']);
 const DEMO_BODY = '<body data-demo="1">'; /* the app shows the "Preview" line under You, not over the page */
+/* ---------- first load (improve item 3): content hashes, ETags, compression ----------
+   Every public file gets a content hash. index.html is rewritten to ask for /app.js?v=<hash> and so on; a request whose
+   v= matches the file's hash is cached for a year (immutable), because a new deploy changes the hash and so the URL.
+   Anything else (index.html itself, an old or missing v=) is no-cache with an ETag: the browser asks again and gets a
+   304 when nothing changed, so a deploy is never hidden behind a stale copy. Text is sent brotli or gzip, compressed
+   once per process. */
+const ENC_TEXT = /^(text\/|application\/(json|javascript|manifest|xml))|svg/;
+function packBody(body, type) {
+  const buf = Buffer.isBuffer(body) ? body : Buffer.from(body), hash = sha(buf).slice(0, 16);
+  return { body: buf, hash, etag: '"' + hash + '"', type, text: ENC_TEXT.test(type), br: null, gz: null };
+}
+const pickEnc = req => { const ae = String(req.headers['accept-encoding'] || ''); return /\bbr\b/.test(ae) ? 'br' : /\bgzip\b/.test(ae) ? 'gzip' : ''; };
+function encoded(pk, enc) {
+  if (!pk.text || !enc || pk.body.length < 1024) return null;
+  /* a large body (the conference list): quality 6 at once, quality 11 worked out off the main thread and used once ready */
+  const q = n => ({ params: { [zlib.constants.BROTLI_PARAM_QUALITY]: n, [zlib.constants.BROTLI_PARAM_SIZE_HINT]: pk.body.length } });
+  if (enc === 'br' && !pk.br && pk.body.length > 256e3) { pk.br = zlib.brotliCompressSync(pk.body, q(6)); if (!pk.br11) { pk.br11 = true; zlib.brotliCompress(pk.body, q(11), (e, z) => { if (!e && z.length < pk.br.length) pk.br = z; }); } }
+  if (enc === 'br') return pk.br || (pk.br = zlib.brotliCompressSync(pk.body, q(11)));
+  return pk.gz || (pk.gz = zlib.gzipSync(pk.body, { level: 9 }));
+}
+/* send a packed body: 304 when the ETag matches, else the body in the smallest encoding the client takes */
+function sendPacked(req, res, pk, cache, extra = {}) {
+  const h = { 'Cache-Control': cache, ETag: pk.etag, Vary: 'Accept-Encoding', ...extra };
+  if (String(req.headers['if-none-match'] || '').split(/\s*,\s*/).includes(pk.etag)) { res.writeHead(304, h); return res.end(); }
+  const enc = pickEnc(req), z = encoded(pk, enc), out = z || pk.body;
+  res.writeHead(200, { ...h, 'Content-Type': pk.type, 'Content-Length': out.length, ...(z ? { 'Content-Encoding': enc } : {}) });
+  res.end(req.method === 'HEAD' ? undefined : out);
+}
+const ASSETS = new Map();
+function asset(rel) {
+  if (!ASSETS.has(rel)) { const f = path.join(__dirname, rel); ASSETS.set(rel, fs.existsSync(f) ? packBody(rel === 'data/courses/catalogue.json' || rel === 'data/courses/sessions.json' ? publicCourseFile(rel) : fs.readFileSync(f), MIME[path.extname(f)] || 'application/octet-stream') : null); }
+  return ASSETS.get(rel);
+}
+/* index.html as served (once per process): its scripts joined, in order, into one /bundle.js?v=<hash> (one request
+   instead of 17: on HTTP/1.1 the browser fetched them one after another), the stylesheet at its hashed URL. The files
+   themselves stay as they are; each still works on its own (tests, server pages, admin). */
+/* Comments that stand on their own lines come out of the bundle (about 19 KB of 135 KB brotli, 0.1 s on slow 4G before
+   the first screen). Only a comment that starts a line, ends its own line, and follows a line that ends code (; { } , ( )
+   or another such comment) is taken: so nothing inside a multi-line string or HTML template is touched. Comments after
+   code on the same line stay. The source files are unchanged. */
+function stripLineComments(src) {
+  const L = src.split('\n'), out = []; let prevEndsCode = true;
+  for (let i = 0; i < L.length; i++) {
+    const t = L[i].trim();
+    if (prevEndsCode && t.startsWith('//')) continue;
+    if (prevEndsCode && t.startsWith('/*')) {
+      let j = i, end = L[i].indexOf('*/', L[i].indexOf('/*') + 2);
+      while (end < 0 && j + 1 < L.length) { j++; end = L[j].indexOf('*/'); }
+      if (end >= 0 && !L[j].slice(end + 2).trim()) { i = j; continue; }
+    }
+    out.push(L[i]);
+    if (t) prevEndsCode = /[;{}(),]$/.test(t) || /^'use strict';?$/.test(t);
+  }
+  return out.join('\n');
+}
+let INDEX_SRC = null;
+function indexSource() {
+  if (INDEX_SRC) return INDEX_SRC;
+  let t = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');
+  const tags = [...t.matchAll(/<script src="\/?([a-z0-9/._-]+\.js)"><\/script>\n?/g)].filter(m => PUBLIC.has(m[1]) && fs.existsSync(path.join(__dirname, m[1])));
+  if (tags.length) {
+    const b = packBody(stripLineComments(tags.map(m => fs.readFileSync(path.join(__dirname, m[1]), 'utf8')).join('\n;\n')), MIME['.js']); ASSETS.set('bundle.js', b);
+    tags.forEach(m => { t = t.replace(m[0], ''); });
+    t = t.replace('</head>', `<script src="/bundle.js?v=${b.hash}" defer></script>\n</head>`);
+  }
+  return (INDEX_SRC = t.replace(/(href)="\/?([a-z0-9/._-]+\.css)"/g, (m, attr, rel) => { const a = PUBLIC.has(rel) && asset(rel); return a ? `${attr}="/${rel}?v=${a.hash}"` : m; }));
+}
+const assetCache = (rel, v, a) => v && v === a.hash ? 'public, max-age=31536000, immutable' : rel.startsWith('fonts/') ? 'public, max-age=31536000, immutable' : ICONS.has(rel) ? 'public, max-age=86400' : 'no-cache';
+
+/* the bundled course files (the app's fallback on a static host): served without the curator notes, built once */
+const COURSE_FILES = new Map();
+function publicCourseFile(rel) {
+  if (!COURSE_FILES.has(rel)) { const j = JSON.parse(fs.readFileSync(path.join(__dirname, rel), 'utf8')); COURSE_FILES.set(rel, Buffer.from(JSON.stringify(rel.endsWith('catalogue.json') ? HC.publicCatalogue(j) : { generated: j.generated, sessions: (j.sessions || []).map(HC.publicSession) }))); }
+  return COURSE_FILES.get(rel);
+}
 /* the itinerary's airport and place tables: fetched by the app only when a trip page opens (never in the first load),
    gzipped once per process, cached for a day */
 const ITIN_DATA = new Map();
@@ -884,9 +990,14 @@ function serveStatic(req, res, url) {
   if (rel === 'favicon.ico') rel = 'icons/icon-192.png';
   if (rel === 'data/airports.json' || rel === 'data/place-tz.json') return itinData(req, res, rel);
   /* anything else is the friendly 404 page (the API answers JSON 404s itself) */
-  if (!PUBLIC.has(rel) && !ICONS.has(rel)) return html(req, res, 404, PAGES.notFound(req));
-  const f = path.join(__dirname, rel);
-  fs.readFile(f, (e, d) => { if (e) return html(req, res, 404, PAGES.notFound(req)); if (rel === 'index.html') { let t = String(d).replace(/%ORIGIN%/g, PAGES.originOf(req)); if (DEMO) t = t.replace('<body>', DEMO_BODY); d = Buffer.from(t); } res.writeHead(200, { 'Content-Type': MIME[path.extname(f)] || 'application/octet-stream', 'Cache-Control': rel.startsWith('fonts/') ? 'public, max-age=31536000, immutable' : ICONS.has(rel) ? 'public, max-age=86400' : 'no-cache' }); res.end(req.method === 'HEAD' ? undefined : d); });
+  if (rel === 'bundle.js') indexSource(); /* built with index.html */
+  if (!PUBLIC.has(rel) && !ICONS.has(rel) && !(rel === 'bundle.js' && ASSETS.get(rel))) return html(req, res, 404, PAGES.notFound(req));
+  if (rel === 'index.html') {
+    let t = indexSource().replace(/%ORIGIN%/g, PAGES.originOf(req)); if (DEMO) t = t.replace('<body>', DEMO_BODY);
+    return sendPacked(req, res, packBody(t, MIME['.html']), 'no-cache');
+  }
+  const a = asset(rel); if (!a) return html(req, res, 404, PAGES.notFound(req));
+  return sendPacked(req, res, a, assetCache(rel, url.searchParams.get('v'), a));
 }
 
 function html(req, res, code, body, extra = {}) { res.writeHead(code, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-cache', ...extra }); res.end(req.method === 'HEAD' ? undefined : body); }
@@ -928,7 +1039,7 @@ async function handler(req, res) {
     if (dynamic && p !== '/api/courses') {
       try { await whenReady(); } catch (e) {
         console.error('startup failed', e.message);
-        if (p === '/api/conferences' && req.method === 'GET') return bundledConfs(res); /* the public list still works */
+        if (p === '/api/conferences' && req.method === 'GET') return bundledConfs(res, req, url); /* the public list still works */
         return err(res, 503, 'database unavailable, try again shortly');
       }
       if (now() - lastHk > 600e3) housekeep();
@@ -956,4 +1067,4 @@ if (require.main === module) server.listen(PORT, HOST, () => {
   console.log(`Hoggy running at http://${HOST}:${PORT} (${PG ? `postgres, schema ${db.schema}` : 'sqlite ' + path.join(DATA, 'hoggy.db')})`);
   console.log(`Inbound email webhook: POST /api/inbound/email with header X-Hoggy-Secret (${process.env.HOGGY_INBOUND_SECRET ? 'HOGGY_INBOUND_SECRET' : PG ? 'meta.inbound_secret in the database' : 'see ' + secretFile}); mail domain ${MAIL_DOMAIN}${MAIL_LIVE ? '' : ' (address hidden in the app: HOGGY_MAIL_LIVE is not 1)'}`);
 });
-module.exports = { handler, server, ready: whenReady, db };
+module.exports = { stripLineComments, handler, server, ready: whenReady, db };

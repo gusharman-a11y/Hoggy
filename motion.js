@@ -27,10 +27,19 @@
     root.querySelectorAll(RISE).forEach((el, i) => { if (el.classList.contains('rv') || el.closest('.overlay, .shelf')) return; const r = el.getBoundingClientRect(); if (r.top > h * .92 && r.width) { el.classList.add('rv'); el.style.setProperty('--d', (i % 4) * 50 + 'ms'); io.observe(el); } });
   }
 
-  /* route changes: a short cross-fade where the browser supports view transitions */
+  /* route changes: a short cross-fade where the browser supports view transitions.
+     One at a time: starting a second while the first runs makes the browser skip the first, and its promises reject
+     ("Transition was skipped. New ViewTransition started"), an uncaught page error. Two route changes close together
+     (a deep link, then the page it lands on; Back twice) did that. Now the second change is drawn at once, inside the
+     running cross-fade, and the first one's update (render() reads the address when it runs) draws the same page. A
+     transition the browser skips for another reason (the tab hidden) is expected; anything else still surfaces. */
+  let running = null;
   function swap(fn) {
-    if (still() || !document.startViewTransition) return fn();
-    try { document.startViewTransition(fn); } catch (e) { fn(); }
+    if (still() || !document.startViewTransition || running) return fn();
+    let t; try { t = document.startViewTransition(fn); } catch (e) { return fn(); }
+    running = t;
+    t.finished.then(() => { }, () => { }).then(() => { if (running === t) running = null; });
+    t.ready.catch(e => { if (!(e && e.name === 'InvalidStateError' && document.hidden)) throw e; });
   }
 
   /* hero plates lean a few degrees towards the pointer; the primary button drifts towards it */

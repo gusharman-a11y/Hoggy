@@ -9,6 +9,7 @@
    'estimated'  not confirmed. */
 function dateEvidence(c) {
   if (!c || c.datesConfirmed === false) return 'estimated';
+  if (c.ev && !c.datesQuote) return c.ev; /* a slim list row carries the server's answer (slimConference) */
   if (c.datesSourceUrl && c.datesQuote && c.verifiedOn && !c.legacyConfirmed && !c.estimateReason) return 'confirmed';
   return 'unchecked';
 }
@@ -39,7 +40,7 @@ function discoverSummary(list, todayIso) {
    then (only to fill the row) confirmed rows whose source has not been re-checked. The caller labels the section from the result. */
 function exampleConfs(list, todayIso, n) {
   const seen = new Set(), out = [], k = n || 4;
-  const L = (Array.isArray(list) ? list : []).filter(c => c && c.end >= todayIso && c.sourceUrl).sort((a, b) => a.start.localeCompare(b.start));
+  const L = (Array.isArray(list) ? list : []).filter(c => c && c.end >= todayIso && (c.sourceUrl || c.ev)).sort((a, b) => a.start.localeCompare(b.start));
   for (const want of ['confirmed', 'unchecked']) for (const c of L) {
     if (out.length >= k) break;
     if (dateEvidence(c) !== want || seen.has(c.specialty)) continue; seen.add(c.specialty); out.push(c);
@@ -56,6 +57,40 @@ function travelLinks(c, from) {
     stays: `https://www.google.com/travel/hotels/${q(c.city)}?q=${q('hotels in ' + where)}&dates=${out},${back}`
   };
 }
-const api = { dateEvidence, homeStats, discoverSummary, exampleConfs, travelLinks, addDays };
+/* The list the app downloads first (improve item 3): what cards, shelves, filters, search and sorting read, nothing else.
+   The page of one conference fetches the full row (GET /api/conferences?ids=). Long text (blurb, quotes), URLs and
+   evidence fields stay on the server; `ev` is dateEvidence() worked out there. Zero and empty values are left out. */
+const SLIM_KEEP = ['id', 'name', 'organiser', 'specialty', 'city', 'country', 'countryCode', 'region', 'lat', 'lng', 'start', 'end', 'format', 'tags', 'schedule', 'organiserType', 'kind', 'listing', 'listingType', 'flagged'];
+function slimConference(c) {
+  const o = { ev: dateEvidence(c) };
+  for (const k of SLIM_KEEP) if (c[k] != null && c[k] !== '' && !(Array.isArray(c[k]) && !c[k].length)) o[k] = c[k];
+  if (c.datesConfirmed === false) o.datesConfirmed = false;
+  if (c.cpdVerified) { o.cpdVerified = true; o.cpdHours = c.cpdHours || 0; if (c.cpdBody) o.cpdBody = c.cpdBody; }
+  if (c.priceFrom > 0 && c.priceSourceUrl) { o.priceFrom = c.priceFrom; o.priceSourceUrl = c.priceSourceUrl; }
+  if (c.attendees > 0 && c.attendeesSourceUrl) { o.attendees = c.attendees; o.attendeesSourceUrl = c.attendeesSourceUrl; }
+  return o;
+}
+/* Local first (improve item 4). Scope 'ANZ' (Australia & NZ) or '' (anywhere): a known doctor's country decides; signed
+   out, the time zone does (an unknown one counts as AU). localOrder keeps a list's order but puts the home country
+   first, then Australia and New Zealand, then the rest. */
+const isANZ = c => !!c && (c.countryCode === 'AU' || c.countryCode === 'NZ');
+const ANZ_TZ = /^(Australia\/|Pacific\/(Auckland|Chatham)$|Antarctica\/Macquarie$)/;
+function defaultScope({ known, country, timeZone }) {
+  if (known) return ['Australia', 'New Zealand', 'AU', 'NZ'].includes(country) ? 'ANZ' : '';
+  return !timeZone || ANZ_TZ.test(timeZone) || /^(Etc\/)?UTC$/.test(timeZone) ? 'ANZ' : '';
+}
+/* signed out, the time zone stands in for the doctor's country and state (F8): null when it says neither */
+const TZ_STATE = { Sydney: 'NSW', NSW: 'NSW', Broken_Hill: 'NSW', Lord_Howe: 'NSW', LHI: 'NSW', Yancowinna: 'NSW', ACT: 'ACT', Canberra: 'ACT', Melbourne: 'VIC', Victoria: 'VIC',
+  Brisbane: 'QLD', Lindeman: 'QLD', Queensland: 'QLD', Adelaide: 'SA', South: 'SA', Perth: 'WA', West: 'WA', Eucla: 'WA', Hobart: 'TAS', Tasmania: 'TAS', Currie: 'TAS', Darwin: 'NT', North: 'NT' };
+function tzHome(timeZone) {
+  const z = String(timeZone || ''), m = z.match(/^Australia\/(\w+)$/);
+  if (m) return TZ_STATE[m[1]] ? { country: 'Australia', code: 'AU', state: TZ_STATE[m[1]] } : { country: 'Australia', code: 'AU', state: '' };
+  if (z === 'Antarctica/Macquarie') return { country: 'Australia', code: 'AU', state: 'TAS' };
+  if (/^(Pacific\/(Auckland|Chatham)|NZ|NZ-CHAT)$/.test(z)) return { country: 'New Zealand', code: 'NZ', state: '' };
+  return null;
+}
+const localRank = (c, home) => (c.countryCode === home ? 2 : 0) + (isANZ(c) ? 1 : 0);
+const localOrder = (list, home) => list.map((c, i) => [c, i]).sort((a, b) => localRank(b[0], home) - localRank(a[0], home) || a[1] - b[1]).map(x => x[0]);
+const api = { tzHome, isANZ, defaultScope, localOrder, slimConference, SLIM_KEEP, dateEvidence, homeStats, discoverSummary, exampleConfs, travelLinks, addDays };
 if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.HoggyStats = api;
 })(typeof window !== 'undefined' ? window : globalThis);
