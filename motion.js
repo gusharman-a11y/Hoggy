@@ -30,7 +30,7 @@
   /* route changes: a short cross-fade where the browser supports view transitions */
   function swap(fn) {
     if (still() || !document.startViewTransition) return fn();
-    try { document.startViewTransition(fn); } catch (e) { fn(); }
+    try { const vt = document.startViewTransition(fn); if (vt && vt.ready) vt.ready.catch(e => { if (!e || e.name !== 'AbortError') setTimeout(() => { throw e; }); }); /* a transition skipped by the next one (AbortError) is not an error; anything else still surfaces */ } catch (e) { fn(); }
   }
 
   /* hero plates lean a few degrees towards the pointer; the primary button drifts towards it */
