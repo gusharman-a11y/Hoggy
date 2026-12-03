@@ -1,0 +1,20 @@
+{
+ "provenance": "synthetic",
+ "door": "upload",
+ "wrapper": "gmail",
+ "type": "booking",
+ "items": [
+  {
+   "kind": "flight",
+   "critical": {
+    "flight": "QF520",
+    "from": "SYD",
+    "to": "BNE",
+    "start": "2027-03-14T09:05",
+    "end": "2027-03-14T09:35",
+    "ref": "T8WQ4N"
+   }
+  }
+ ],
+ "note": "No year: it comes from the forwarded date, 10 Feb 2027."
+}

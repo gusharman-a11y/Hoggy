@@ -1,0 +1,8 @@
+MIME-Version: 1.0
+Date: Fri, 12 Feb 2027 08:14:22 +1100
+From: Avis <res@avis.example>
+To: dr-0123456789abcdef0123@receipts.example.test
+Subject: Avis reservation AV77120934
+Content-Type: text/html; charset=utf-8
+
+<html><body><script type="application/ld+json">{"@context":"https://schema.org","@type":"RentalCarReservation","reservationNumber":"AV77120934","underName":{"name":"Sam Example"},"provider":{"name":"Avis"},"reservationFor":{"@type":"RentalCar","name":"Toyota Corolla or similar","rentalCompany":{"name":"Avis"}},"pickupLocation":{"@type":"Place","name":"Cairns Airport","iataCode":"CNS"},"pickupTime":"2027-08-03T15:00:00+10:00","dropoffLocation":{"@type":"Place","name":"Cairns Airport","iataCode":"CNS"},"dropoffTime":"2027-08-07T09:00:00+10:00"}</script><p>Reservation AV77120934</p><p>Pick up Cairns Airport, 3 August 2027 15:00</p><p>Return 7 August 2027 09:00</p><div>Plan: Fully Flexible</div><div>Procedure: show your licence at the desk</div></body></html>

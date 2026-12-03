@@ -1,0 +1,18 @@
+{
+ "provenance": "synthetic",
+ "door": "upload",
+ "wrapper": "gmail",
+ "type": "booking",
+ "items": [
+  {
+   "kind": "stay",
+   "critical": {
+    "property": "Quest Chermside",
+    "checkin": "2027-03-04",
+    "checkout": "2027-03-07",
+    "ref": "5512093341"
+   }
+  }
+ ],
+ "note": ""
+}

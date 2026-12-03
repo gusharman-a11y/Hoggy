@@ -218,7 +218,7 @@ async function run(browser, B, vp, scheme, tag) {
   await go('#/trips/' + tripId); await p.waitForSelector('.it-tl');
   await p.click('[data-act="it-add"] >> nth=0'); await p.waitForSelector('.it-add');
   await p.setInputFiles('#itUp', path.join(ROOT, 'tests/fixtures/itinerary-r5/negatives/patient-admission-letter.eml'));
-  await p.waitForSelector('#itMsg p:text("No booking found")');
+  await p.waitForSelector('#itMsg p:text("Looks like patient mail. Nothing was kept")');
   assert.deepEqual(await p.locator('#itMsg button').allTextContents(), ['Type it in'], 'only Type it in: nothing to keep');
   await shot('r6-no-booking');
   assert.equal((await api('GET', '/api/itinerary')).sources.length, nSrc, 'no source row and no original');

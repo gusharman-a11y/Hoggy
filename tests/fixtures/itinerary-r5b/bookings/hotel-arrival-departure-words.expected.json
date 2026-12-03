@@ -1,0 +1,18 @@
+{
+ "provenance": "synthetic",
+ "door": "upload",
+ "wrapper": "gmail",
+ "type": "booking",
+ "items": [
+  {
+   "kind": "stay",
+   "critical": {
+    "property": "Brisbane Marriott Hotel",
+    "checkin": "2027-03-04",
+    "checkout": "2027-03-07",
+    "ref": "90117733"
+   }
+  }
+ ],
+ "note": "\"Arrival\" and \"Departure\", not check-in and check-out. A miss is fine; a wrong reading is not."
+}

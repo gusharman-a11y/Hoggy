@@ -942,7 +942,7 @@ async function handler(req, res) {
       }
       if (now() - lastHk > 600e3) housekeep();
     }
-    if (p === '/healthz') { const n = (await db.get("SELECT COUNT(*) n FROM conferences WHERE status='published'")).n; return json(res, 200, { ok: true, db: db.kind, conferences: n }); }
+    if (p === '/healthz') { const n = (await db.get("SELECT COUNT(*) n FROM conferences WHERE status='published'")).n; return json(res, 200, { ok: true, db: db.kind, conferences: n, reader: await ITIN_READER.selfTest() }); }
     if (p.startsWith('/api/')) return await api(req, res, url);
     if (req.method !== 'GET' && req.method !== 'HEAD') { res.writeHead(405); return res.end(); }
     if (await pages(req, res, url)) return;
@@ -960,6 +960,8 @@ async function handler(req, res) {
 /* Startup begins at module load, i.e. once per process or serverless cold start.
    `node server.js` listens; require('./server.js') only exports the handler (api/index.js uses it on Vercel). */
 whenReady().catch(e => console.error('startup failed (will retry on the next request):', e.message));
+/* the itinerary reader's mode ("worker" or "inline"), found once at start-up and shown in /healthz (review r5b, fix 1) */
+const ITIN_READER = require('./lib/itinerary-worker.js'); ITIN_READER.selfTest();
 const server = http.createServer(handler);
 if (require.main === module) server.listen(PORT, HOST, () => {
   console.log(`Hoggy running at http://${HOST}:${PORT} (${PG ? `postgres, schema ${db.schema}` : 'sqlite ' + path.join(DATA, 'hoggy.db')})`);

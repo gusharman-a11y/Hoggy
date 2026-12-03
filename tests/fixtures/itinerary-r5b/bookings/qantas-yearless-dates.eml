@@ -1,0 +1,19 @@
+MIME-Version: 1.0
+Date: Fri, 12 Feb 2027 08:14:22 +1100
+From: Sam Example <sam.example.md@gmail.com>
+To: dr-0123456789abcdef0123@receipts.example.test
+Subject: Fwd: Your flight details
+Content-Type: text/plain; charset=utf-8
+
+---------- Forwarded message ---------
+From: Qantas <bookings@qantas.example>
+Date: Wed, 10 Feb 2027 at 18:41
+Subject: Your flight details
+To: <sam.example.md@gmail.com>
+
+Booking reference: T8WQ4N
+Passenger: DR SAM EXAMPLE
+
+QF 520 Sun 14 Mar
+Depart Sydney (SYD) 09:05
+Arrive Brisbane (BNE) 09:35

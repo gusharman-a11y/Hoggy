@@ -1,0 +1,17 @@
+{
+ "provenance": "synthetic",
+ "door": "upload",
+ "wrapper": "raw",
+ "type": "booking",
+ "items": [
+  {
+   "kind": "event",
+   "critical": {
+    "name": "Rural Medicine Australia 2027",
+    "start": "2027-08-04",
+    "end": "2027-08-06"
+   }
+  }
+ ],
+ "note": "A doctors' conference: the email is full of clinical words by nature."
+}
