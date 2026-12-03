@@ -53,8 +53,13 @@ const draftIds = new Set((drafts.courses || []).map(c => c.id));
 const courses = (drafts.courses || []).concat(prevCat ? prevCat.filter(c => !draftIds.has(c.id)) : []).filter(c => used.has(c.id)).map(c => {
   if (prevCat && !draftIds.has(c.id)) return c; /* kept as it was: not re-read this run */
   const o = { cpdHours: 0, verified: true, cpdNote: 'check provider', ...c, lastVerified: today };
-  if (o.formatEvidence && !onPage(o.formatEvidence.sourceUrl, o.formatEvidence.quote, c.id + ' formatEvidence')) delete o.formatEvidence;
+  const prev = prevCat && prevCat.find(p => p.id === c.id);
+  if (o.formatEvidence && !idx.has(o.formatEvidence.sourceUrl) && prev && prev.formatEvidence && prev.formatEvidence.sourceUrl === o.formatEvidence.sourceUrl) o.formatEvidence = prev.formatEvidence; /* courses wave 19: page not re-read, keep its checked quote */
+  else if (o.formatEvidence && !onPage(o.formatEvidence.sourceUrl, o.formatEvidence.quote, c.id + ' formatEvidence')) delete o.formatEvidence;
   else if (o.formatEvidence) o.formatEvidence.lastVerified = today;
+  if (!o.formatEvidence && prev && prev.formatEvidence && !idx.has(prev.formatEvidence.sourceUrl)) o.formatEvidence = prev.formatEvidence;
+  /* courses wave 19: providers whose pages were not re-read stay listed while their kept rows remain */
+  if (prev && Array.isArray(prev.providers) && Array.isArray(o.providers)) for (const pv of prev.providers) if (!o.providers.some(x => x.name === pv.name)) o.providers.push(pv);
   if (prevCat) o.countries = [...new Set(sessions.filter(s => s.courseId === c.id).map(s => s.country))].sort();
   return o;
 });

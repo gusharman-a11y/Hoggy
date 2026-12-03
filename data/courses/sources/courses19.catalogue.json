@@ -1,0 +1,559 @@
+{
+ "generated": "2026-12-03",
+ "note": "Courses wave 19 (3 Dec 2026): course sessions read from providers' own pages (tools/courses/x10/courses19-build.js).",
+ "courses": [
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "sims-emergency-airway-management",
+   "name": "Emergency Airway Management Course (EAMC), SingHealth SIMS",
+   "providers": [
+    {
+     "name": "SingHealth Duke-NUS Institute for Medical Simulation (SIMS), SingHealth Academy",
+     "url": "https://www.singhealthacademy.edu.sg/sims/events-programmes/academia.html",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "SG"
+   ],
+   "typicalLength": "2 days",
+   "formatEvidence": {
+    "sourceUrl": "https://www.singhealthacademy.edu.sg/sims/events-programmes/academia/emergency-airway-management-course.html",
+    "quote": "Target Audience | Medical Doctors",
+    "lastVerified": "2026-12-03"
+   },
+   "relatedCourses": [],
+   "notes": "A two-day course in emergency airway management (lectures, skills stations and scenarios: assessment, difficult airway, videolaryngoscopy, surgical airway, ventilation) at SingHealth's simulation institute; the page lists medical doctors first, then nurses and respiratory therapists. Dates, fee and venue from the course's SIMS page.",
+   "lastVerified": "2026-12-03"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "sims-fccs",
+   "name": "Fundamental Critical Care Support (FCCS), SingHealth SIMS with the Society of Critical Care Medicine",
+   "providers": [
+    {
+     "name": "SingHealth Duke-NUS Institute for Medical Simulation (SIMS), SingHealth Academy",
+     "url": "https://www.singhealthacademy.edu.sg/sims/events-programmes/academia.html",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "SG"
+   ],
+   "typicalLength": "1 day (after e-learning)",
+   "formatEvidence": {
+    "sourceUrl": "https://www.singhealthacademy.edu.sg/sims/events-programmes/academia/fccs.html",
+    "quote": "To better prepare the non-intensivist for the first 24 hours of management of the critically ill patient until transfer or appropriate critical care consultation can be arranged.",
+    "lastVerified": "2026-12-03"
+   },
+   "relatedCourses": [],
+   "notes": "The Society of Critical Care Medicine's FCCS provider course (e-learning, then a one-day skills station day) for non-intensivist doctors and other staff who manage critically ill patients, run with the Singapore Society of Intensive Care Medicine at SingHealth's simulation institute. Dates, fee and venue from the course's SIMS page.",
+   "lastVerified": "2026-12-03"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "sims-snrc-full-provider",
+   "name": "Singapore Neonatal Resuscitation Course (SNRC), full provider, SingHealth SIMS",
+   "providers": [
+    {
+     "name": "SingHealth Duke-NUS Institute for Medical Simulation (SIMS), SingHealth Academy",
+     "url": "https://www.singhealthacademy.edu.sg/sims/events-programmes/academia.html",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "SG"
+   ],
+   "typicalLength": "1 day",
+   "formatEvidence": {
+    "sourceUrl": "https://www.singhealthacademy.edu.sg/sims/events-programmes/academia/snrc.html",
+    "quote": "Medical, Nursing and Allied Health staff who attend births and are responsible for resuscitation of newborns (E.g. doctors",
+    "lastVerified": "2026-12-03"
+   },
+   "relatedCourses": [],
+   "notes": "Singapore's neonatal resuscitation course, full provider level (initial steps, ventilation, compressions, intubation, medications, preterm resuscitation; high-fidelity scenarios), for doctors, nurses and others who attend births. The page offers each run on either of two days (\"6 or 7 January 2027\"); both days are listed. The basic level (for nursing staff) is not listed. Dates, fee and venue from the course's SIMS page.",
+   "lastVerified": "2026-12-03"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "sims-basic-pocus-workshop",
+   "name": "Basic Point-of-Care Ultrasound (POCUS) Workshop, SingHealth SIMS",
+   "providers": [
+    {
+     "name": "SingHealth Duke-NUS Institute for Medical Simulation (SIMS), SingHealth Academy",
+     "url": "https://www.singhealthacademy.edu.sg/sims/events-programmes/academia.html",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "SG"
+   ],
+   "typicalLength": "half day",
+   "formatEvidence": {
+    "sourceUrl": "https://www.singhealthacademy.edu.sg/sims/events-programmes/academia/point-of-care-ultrasound.html",
+    "quote": "Recommended for House Officers, Medical Officers",
+    "lastVerified": "2026-12-03"
+   },
+   "relatedCourses": [],
+   "notes": "A half-day point-of-care ultrasound workshop (physics, knobology, basic and advanced techniques) taught by emergency physicians and other clinicians, for house officers, medical officers, residents and general practitioners. Dates, fee and venue from the course's SIMS page.",
+   "lastVerified": "2026-12-03"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "sims-fact-airway-central-line",
+   "name": "FACT Workshop (Fundamentals of Airway and Central Line Insertion Techniques), SGH Anaesthesiology at SingHealth SIMS",
+   "providers": [
+    {
+     "name": "SingHealth Duke-NUS Institute for Medical Simulation (SIMS), SingHealth Academy",
+     "url": "https://www.singhealthacademy.edu.sg/sims/events-programmes/academia.html",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "SG"
+   ],
+   "typicalLength": "1 day",
+   "formatEvidence": {
+    "sourceUrl": "https://www.singhealthacademy.edu.sg/sims/events-programmes/academia/fact.html",
+    "quote": "Doctors in all fields including Energency Medicine, General Surgery, ENT, Intensive Care as well as Internal medicine.",
+    "lastVerified": "2026-12-03"
+   },
+   "relatedCourses": [],
+   "notes": "A one-day hands-on workshop run by Singapore General Hospital's Department of Anaesthesiology: core and advanced airway skills in the morning, haemodynamic monitoring and central, arterial line and chest tube insertion in the afternoon; for anaesthesia residents and doctors in emergency medicine, surgery, ENT, intensive care and internal medicine. Dates, fee and venue from the course's SIMS page.",
+   "lastVerified": "2026-12-03"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "sims-basic-laparoscopy-workshop",
+   "name": "Basic Laparoscopy Workshop, SingHealth SIMS",
+   "providers": [
+    {
+     "name": "SingHealth Duke-NUS Institute for Medical Simulation (SIMS), SingHealth Academy",
+     "url": "https://www.singhealthacademy.edu.sg/sims/events-programmes/academia.html",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "SG"
+   ],
+   "typicalLength": "half day",
+   "formatEvidence": {
+    "sourceUrl": "https://www.singhealthacademy.edu.sg/sims/events-programmes/academia/basic-laparoscopy.html",
+    "quote": "House Officers, Medical Officers",
+    "lastVerified": "2026-12-03"
+   },
+   "relatedCourses": [],
+   "notes": "A half-day workshop in basic laparoscopic technique (camera and instrument handling, suturing and knot-tying, electrosurgery, safe access) for surgical residents, house officers, medical officers and clinicians; SingHealth residents have priority. Dates, fee and venue from the course's SIMS page.",
+   "lastVerified": "2026-12-03"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "sims-obstet",
+   "name": "OBSTET (Obstetric Skills Training for Emergency Teams) Course, SingHealth SIMS",
+   "providers": [
+    {
+     "name": "SingHealth Duke-NUS Institute for Medical Simulation (SIMS), SingHealth Academy",
+     "url": "https://www.singhealthacademy.edu.sg/sims/events-programmes/academia.html",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "SG"
+   ],
+   "typicalLength": "1 day",
+   "formatEvidence": {
+    "sourceUrl": "https://www.singhealthacademy.edu.sg/sims/events-programmes/academia/obstet.html",
+    "quote": "Target Audience | Emergency Room Doctors & Nurses",
+    "lastVerified": "2026-12-03"
+   },
+   "relatedCourses": [],
+   "notes": "A one-day multi-professional course in obstetric emergencies for emergency teams (drills, lectures and simulated scenarios), designed by obstetricians; for emergency doctors and nurses, emergency and family medicine trainees and GPs. Dates, fee and venue from the course's SIMS page.",
+   "lastVerified": "2026-12-03"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "ahls-provider",
+   "name": "Advanced Hazmat Life Support (AHLS) Provider course",
+   "certifyingBody": "University of Arizona (Arizona Emergency Medicine Research Center) with the American Academy of Clinical Toxicology",
+   "providers": [
+    {
+     "name": "AHLS (University of Arizona) and licensed course hosts",
+     "url": "https://www.ahls.org/ahls-courses/course-types/ahls-provider",
+     "calendar": "https://www.ahls.org/calendar",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "AR",
+    "IT",
+    "NL",
+    "US"
+   ],
+   "typicalLength": "2 days (16 hours)",
+   "formatEvidence": {
+    "sourceUrl": "https://www.ahls.org/ahls-courses/course-types/ahls-provider",
+    "quote": "AMA PRA Category 1 Credit™ – CME – 16.25 credit hours per completed course",
+    "lastVerified": "2026-12-03"
+   },
+   "relatedCourses": [],
+   "notes": "A 16-hour, two-day course in the medical management of patients exposed to hazardous materials (chemical, biological, radiological), co-presented by the American Academy of Clinical Toxicology; it carries AMA PRA Category 1 credit for physicians and verifies healthcare professionals as AHLS providers. Dates and cities from the AHLS calendar; virtual runs and instructor courses are not listed.",
+   "lastVerified": "2026-12-03"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "esra-ra-cadaver-workshop-innsbruck",
+   "name": "ESRA Regional Anaesthesia Cadaver Workshop, Innsbruck",
+   "certifyingBody": "European Society of Regional Anaesthesia & Pain Therapy (ESRA)",
+   "providers": [
+    {
+     "name": "ESRA and workshop organisers",
+     "url": "https://esraeurope.org/meeting/40th-esra-ra-cadaver-workshop/",
+     "calendar": "https://esraeurope.org/meetings/",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "AT"
+   ],
+   "typicalLength": "2 days",
+   "formatEvidence": {
+    "sourceUrl": "https://esraeurope.org/meeting/40th-esra-ra-cadaver-workshop/",
+    "quote": "This is a two-days intensive hands-on cadaver workshop offered to physicians to improve their skills in regional anaesthesia.",
+    "lastVerified": "2026-12-03"
+   },
+   "relatedCourses": [],
+   "notes": "An ESRA hands-on workshop for physicians (anaesthesiologists and pain physicians) with expert lectures and practice on ultrasound and fresh frozen specimens. For anaesthesiologists and pain physicians. Dates and venue from ESRA's pages; congresses, symposia, online events and instructor courses on the same calendar are not listed.",
+   "lastVerified": "2026-12-03"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "esra-pain-cadaver-workshop-innsbruck",
+   "name": "ESRA Pain Cadaver Workshop (interventional pain procedures), Innsbruck",
+   "certifyingBody": "European Society of Regional Anaesthesia & Pain Therapy (ESRA)",
+   "providers": [
+    {
+     "name": "ESRA and workshop organisers",
+     "url": "https://esraeurope.org/meeting/16th-esra-pain-cadaver-workshop/",
+     "calendar": "https://esraeurope.org/meetings/",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "AT"
+   ],
+   "typicalLength": "2 days",
+   "formatEvidence": {
+    "sourceUrl": "https://esraeurope.org/meeting/40th-esra-ra-cadaver-workshop/",
+    "quote": "This is a two-days intensive hands-on cadaver workshop offered to physicians to improve their skills in regional anaesthesia.",
+    "lastVerified": "2026-12-03"
+   },
+   "relatedCourses": [],
+   "notes": "An ESRA hands-on workshop for physicians (anaesthesiologists and pain physicians) with expert lectures and practice on ultrasound and fresh frozen specimens. For anaesthesiologists and pain physicians. Dates and venue from ESRA's pages; congresses, symposia, online events and instructor courses on the same calendar are not listed.",
+   "lastVerified": "2026-12-03"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "esra-eastern-european-cadaver-workshop",
+   "name": "ESRA Eastern European Cadaver Workshop (regional anaesthesia), Prague",
+   "certifyingBody": "European Society of Regional Anaesthesia & Pain Therapy (ESRA)",
+   "providers": [
+    {
+     "name": "ESRA and workshop organisers",
+     "url": "https://esraeurope.org/meetings/",
+     "calendar": "https://esraeurope.org/meetings/",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "CZ"
+   ],
+   "typicalLength": "3 days",
+   "formatEvidence": {
+    "sourceUrl": "https://esraeurope.org/meeting/40th-esra-ra-cadaver-workshop/",
+    "quote": "This is a two-days intensive hands-on cadaver workshop offered to physicians to improve their skills in regional anaesthesia.",
+    "lastVerified": "2026-12-03"
+   },
+   "relatedCourses": [],
+   "notes": "An ESRA hands-on workshop for physicians (anaesthesiologists and pain physicians) with expert lectures and practice on ultrasound and fresh frozen specimens. For anaesthesiologists and pain physicians. Dates and venue from ESRA's pages; congresses, symposia, online events and instructor courses on the same calendar are not listed.",
+   "lastVerified": "2026-12-03"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "esra-residents-trainees-workshop",
+   "name": "ESRA Residents & Trainees Workshop (regional anaesthesia)",
+   "certifyingBody": "European Society of Regional Anaesthesia & Pain Therapy (ESRA)",
+   "providers": [
+    {
+     "name": "ESRA and workshop organisers",
+     "url": "https://esraeurope.org/meetings/",
+     "calendar": "https://esraeurope.org/meetings/",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "PT"
+   ],
+   "typicalLength": "2 days",
+   "formatEvidence": {
+    "sourceUrl": "https://esraeurope.org/meeting/40th-esra-ra-cadaver-workshop/",
+    "quote": "This is a two-days intensive hands-on cadaver workshop offered to physicians to improve their skills in regional anaesthesia.",
+    "lastVerified": "2026-12-03"
+   },
+   "relatedCourses": [],
+   "notes": "An ESRA hands-on workshop for physicians (anaesthesiologists and pain physicians) with expert lectures and practice on ultrasound and fresh frozen specimens. For anaesthesiologists and pain physicians. Dates and venue from ESRA's pages; congresses, symposia, online events and instructor courses on the same calendar are not listed.",
+   "lastVerified": "2026-12-03"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "esra-listed-regenerative-medicine-usg-cadaver-course",
+   "name": "Regenerative Medicine Ultrasound-Guided Cadaver Course, Bangalore (listed by ESRA)",
+   "certifyingBody": "European Society of Regional Anaesthesia & Pain Therapy (ESRA)",
+   "providers": [
+    {
+     "name": "ESRA and workshop organisers",
+     "url": "https://esraeurope.org/meetings/",
+     "calendar": "https://esraeurope.org/meetings/",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "IN"
+   ],
+   "typicalLength": "4 days",
+   "formatEvidence": {
+    "sourceUrl": "https://esraeurope.org/meeting/40th-esra-ra-cadaver-workshop/",
+    "quote": "This is a two-days intensive hands-on cadaver workshop offered to physicians to improve their skills in regional anaesthesia.",
+    "lastVerified": "2026-12-03"
+   },
+   "relatedCourses": [],
+   "notes": "A hands-on regional anaesthesia or pain course listed on ESRA's events calendar among affiliated and other meetings. For anaesthesiologists and pain physicians. Dates and venue from ESRA's pages; congresses, symposia, online events and instructor courses on the same calendar are not listed.",
+   "lastVerified": "2026-12-03"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "esra-listed-east-surrey-regional-anaesthesia-course",
+   "name": "East Surrey Regional Anaesthesia Course (listed by ESRA)",
+   "certifyingBody": "European Society of Regional Anaesthesia & Pain Therapy (ESRA)",
+   "providers": [
+    {
+     "name": "ESRA and workshop organisers",
+     "url": "https://esraeurope.org/meetings/",
+     "calendar": "https://esraeurope.org/meetings/",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "GB"
+   ],
+   "typicalLength": "3 days",
+   "formatEvidence": {
+    "sourceUrl": "https://esraeurope.org/meeting/40th-esra-ra-cadaver-workshop/",
+    "quote": "This is a two-days intensive hands-on cadaver workshop offered to physicians to improve their skills in regional anaesthesia.",
+    "lastVerified": "2026-12-03"
+   },
+   "relatedCourses": [],
+   "notes": "A hands-on regional anaesthesia or pain course listed on ESRA's events calendar among affiliated and other meetings. For anaesthesiologists and pain physicians. Dates and venue from ESRA's pages; congresses, symposia, online events and instructor courses on the same calendar are not listed.",
+   "lastVerified": "2026-12-03"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "esra-listed-aberdeen-interventional-pain-workshop",
+   "name": "Aberdeen Interventional Pain Management Workshop (listed by ESRA)",
+   "certifyingBody": "European Society of Regional Anaesthesia & Pain Therapy (ESRA)",
+   "providers": [
+    {
+     "name": "ESRA and workshop organisers",
+     "url": "https://esraeurope.org/meetings/",
+     "calendar": "https://esraeurope.org/meetings/",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "GB"
+   ],
+   "typicalLength": "2 days",
+   "formatEvidence": {
+    "sourceUrl": "https://esraeurope.org/meeting/40th-esra-ra-cadaver-workshop/",
+    "quote": "This is a two-days intensive hands-on cadaver workshop offered to physicians to improve their skills in regional anaesthesia.",
+    "lastVerified": "2026-12-03"
+   },
+   "relatedCourses": [],
+   "notes": "A hands-on regional anaesthesia or pain course listed on ESRA's events calendar among affiliated and other meetings. For anaesthesiologists and pain physicians. Dates and venue from ESRA's pages; congresses, symposia, online events and instructor courses on the same calendar are not listed.",
+   "lastVerified": "2026-12-03"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "esra-accredited-kocaeli-cadaveric-regional-anaesthesia",
+   "name": "Hands-on Cadaveric and Clinical Regional Anaesthesia Course, Kocaeli University (ESRA-accredited)",
+   "certifyingBody": "European Society of Regional Anaesthesia & Pain Therapy (ESRA)",
+   "providers": [
+    {
+     "name": "ESRA and workshop organisers",
+     "url": "https://esraeurope.org/workshops/",
+     "calendar": "https://esraeurope.org/meetings/",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "TR"
+   ],
+   "typicalLength": "1 day",
+   "formatEvidence": {
+    "sourceUrl": "https://esraeurope.org/meeting/40th-esra-ra-cadaver-workshop/",
+    "quote": "This is a two-days intensive hands-on cadaver workshop offered to physicians to improve their skills in regional anaesthesia.",
+    "lastVerified": "2026-12-03"
+   },
+   "relatedCourses": [],
+   "notes": "A hands-on regional anaesthesia workshop accredited by ESRA (it counts towards the hands-on workshops required for the ESRA Diploma exam). For anaesthesiologists and pain physicians. Dates and venue from ESRA's pages; congresses, symposia, online events and instructor courses on the same calendar are not listed.",
+   "lastVerified": "2026-12-03"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "esra-accredited-rafa-watford",
+   "name": "Regional Anaesthesia For All (RAFA), Watford (ESRA-accredited workshop)",
+   "certifyingBody": "European Society of Regional Anaesthesia & Pain Therapy (ESRA)",
+   "providers": [
+    {
+     "name": "ESRA and workshop organisers",
+     "url": "https://esraeurope.org/workshops/",
+     "calendar": "https://esraeurope.org/meetings/",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "GB"
+   ],
+   "typicalLength": "2 days",
+   "formatEvidence": {
+    "sourceUrl": "https://esraeurope.org/meeting/40th-esra-ra-cadaver-workshop/",
+    "quote": "This is a two-days intensive hands-on cadaver workshop offered to physicians to improve their skills in regional anaesthesia.",
+    "lastVerified": "2026-12-03"
+   },
+   "relatedCourses": [],
+   "notes": "A hands-on regional anaesthesia workshop accredited by ESRA (it counts towards the hands-on workshops required for the ESRA Diploma exam). For anaesthesiologists and pain physicians. Dates and venue from ESRA's pages; congresses, symposia, online events and instructor courses on the same calendar are not listed.",
+   "lastVerified": "2026-12-03"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "esra-accredited-basic-peripheral-nerve-blocks-ubbergen",
+   "name": "Basic peripheral nerve blocks, Sint Maartenskliniek (ESRA-accredited workshop)",
+   "certifyingBody": "European Society of Regional Anaesthesia & Pain Therapy (ESRA)",
+   "providers": [
+    {
+     "name": "ESRA and workshop organisers",
+     "url": "https://esraeurope.org/workshops/",
+     "calendar": "https://esraeurope.org/meetings/",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "NL"
+   ],
+   "typicalLength": "1 day",
+   "formatEvidence": {
+    "sourceUrl": "https://esraeurope.org/meeting/40th-esra-ra-cadaver-workshop/",
+    "quote": "This is a two-days intensive hands-on cadaver workshop offered to physicians to improve their skills in regional anaesthesia.",
+    "lastVerified": "2026-12-03"
+   },
+   "relatedCourses": [],
+   "notes": "A hands-on regional anaesthesia workshop accredited by ESRA (it counts towards the hands-on workshops required for the ESRA Diploma exam). For anaesthesiologists and pain physicians. Dates and venue from ESRA's pages; congresses, symposia, online events and instructor courses on the same calendar are not listed.",
+   "lastVerified": "2026-12-03"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "esra-accredited-abdominal-chest-wall-blocks-nieuwegein",
+   "name": "Abdominal and chest wall blocks, Nieuwegein (ESRA-accredited workshop)",
+   "certifyingBody": "European Society of Regional Anaesthesia & Pain Therapy (ESRA)",
+   "providers": [
+    {
+     "name": "ESRA and workshop organisers",
+     "url": "https://esraeurope.org/workshops/",
+     "calendar": "https://esraeurope.org/meetings/",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "NL"
+   ],
+   "typicalLength": "1 day",
+   "formatEvidence": {
+    "sourceUrl": "https://esraeurope.org/meeting/40th-esra-ra-cadaver-workshop/",
+    "quote": "This is a two-days intensive hands-on cadaver workshop offered to physicians to improve their skills in regional anaesthesia.",
+    "lastVerified": "2026-12-03"
+   },
+   "relatedCourses": [],
+   "notes": "A hands-on regional anaesthesia workshop accredited by ESRA (it counts towards the hands-on workshops required for the ESRA Diploma exam). For anaesthesiologists and pain physicians. Dates and venue from ESRA's pages; congresses, symposia, online events and instructor courses on the same calendar are not listed.",
+   "lastVerified": "2026-12-03"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "iatsic-dstc",
+   "name": "Definitive Surgical Trauma Care (DSTC) course, IATSIC",
+   "certifyingBody": "International Association for Trauma Surgery and Intensive Care (IATSIC)",
+   "providers": [
+    {
+     "name": "National DSTC course organisers recognised by IATSIC",
+     "url": "https://www.iatsic.org/DSTC/",
+     "calendar": "https://www.iatsic.org/DSTC-Courses/",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "CA",
+    "EE",
+    "ES",
+    "FI",
+    "JP",
+    "LT",
+    "NO",
+    "ZA"
+   ],
+   "typicalLength": "2.5–3 days",
+   "relatedCourses": [
+    "dstc-datc"
+   ],
+   "notes": "IATSIC's Definitive Surgical Trauma Care course: decision-making and operative techniques for severe trauma, for surgeons (and, where the run includes DATC, a parallel Definitive Anaesthetic Trauma Care course for anaesthetists). Dates and cities from IATSIC's list of planned courses; the Sydney (Liverpool) run is listed under dstc-datc.",
+   "lastVerified": "2026-12-03"
+  }
+ ]
+}
