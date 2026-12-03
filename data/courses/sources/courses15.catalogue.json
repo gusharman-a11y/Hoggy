@@ -127,6 +127,67 @@
    "cpdHours": 0,
    "verified": true,
    "cpdNote": "check provider",
+   "id": "divi-traumamanagement",
+   "name": "TraumaManagement® (DIVI-certified): Schockraum (in-hospital) and Premium (prehospital) formats",
+   "certifyingBody": "Deutsche Interdisziplinäre Vereinigung für Intensiv- und Notfallmedizin (DIVI)",
+   "providers": [
+    {
+     "name": "Course centres certified by DIVI, listed in the DIVI Akademie calendar",
+     "url": "https://akademie.divi.de/kurse/divi-zertifizierte-kurse/traumamanagement-teilnehmer",
+     "calendar": "https://akademie.divi.de/veranstaltungskalender-kongresse-kurse-seminare?filter_from=2026-11-30&filter_category=6",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "DE"
+   ],
+   "typicalLength": "2–3 days",
+   "variants": {
+    "schockraum": "TraumaManagement® Schockraum (in-hospital trauma room)",
+    "premium": "TraumaManagement® Premium (prehospital)"
+   },
+   "formatEvidence": {
+    "sourceUrl": "https://akademie.divi.de/kurse/divi-zertifizierte-kurse/traumamanagement-teilnehmer",
+    "quote": "alle in der Schockraumversorgung eingebundenen ärztlichen und pflegerischen Mitarbeitende",
+    "lastVerified": "2026-11-30"
+   },
+   "relatedCourses": [],
+   "notes": "A course format certified by DIVI (German Interdisciplinary Association for Intensive Care and Emergency Medicine); DIVI's course page lists doctors among the target audience (\"Zielgruppe\"). Dates and venue from each run's entry in the DIVI Akademie calendar (category \"Fortbildung nach DIVI\"); run by certified course centres; taught in German.",
+   "lastVerified": "2026-12-03"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "divi-anna",
+   "name": "ANNA: airway management and anaesthesia in emergency and acute medicine (DIVI-certified)",
+   "certifyingBody": "Deutsche Interdisziplinäre Vereinigung für Intensiv- und Notfallmedizin (DIVI)",
+   "providers": [
+    {
+     "name": "Course centres certified by DIVI, listed in the DIVI Akademie calendar",
+     "url": "https://akademie.divi.de/kurse/divi-zertifizierte-kurse/anna-kurs-teilnehmer",
+     "calendar": "https://akademie.divi.de/veranstaltungskalender-kongresse-kurse-seminare?filter_from=2026-11-30&filter_category=6",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "CH",
+    "DE"
+   ],
+   "typicalLength": "2 days",
+   "formatEvidence": {
+    "sourceUrl": "https://akademie.divi.de/kurse/divi-zertifizierte-kurse/anna-kurs-teilnehmer",
+    "quote": "Nicht-/ Ärztliche Mitarbeitende aus den innerklinischen Notfall- und Akutbereichen",
+    "lastVerified": "2026-11-30"
+   },
+   "relatedCourses": [],
+   "notes": "A course format certified by DIVI (German Interdisciplinary Association for Intensive Care and Emergency Medicine); DIVI's course page lists doctors among the target audience (\"Zielgruppe\"). Dates and venue from each run's entry in the DIVI Akademie calendar (category \"Fortbildung nach DIVI\"); run by certified course centres; taught in German.",
+   "lastVerified": "2026-12-03"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
    "id": "degum-internal-medicine",
    "name": "DEGUM-certified ultrasound course: internal medicine (abdominal, thyroid, thoracic; interdisciplinary courses)",
    "certifyingBody": "Deutsche Gesellschaft für Ultraschall in der Medizin (DEGUM)",
@@ -885,38 +946,6 @@
    "cpdHours": 0,
    "verified": true,
    "cpdNote": "check provider",
-   "id": "divi-traumamanagement",
-   "name": "TraumaManagement® (DIVI-certified): Schockraum (in-hospital) and Premium (prehospital) formats",
-   "certifyingBody": "Deutsche Interdisziplinäre Vereinigung für Intensiv- und Notfallmedizin (DIVI)",
-   "providers": [
-    {
-     "name": "Course centres certified by DIVI, listed in the DIVI Akademie calendar",
-     "url": "https://akademie.divi.de/kurse/divi-zertifizierte-kurse/traumamanagement-teilnehmer",
-     "calendar": "https://akademie.divi.de/veranstaltungskalender-kongresse-kurse-seminare?filter_from=2026-11-30&filter_category=6",
-     "verified": true
-    }
-   ],
-   "countries": [
-    "DE"
-   ],
-   "typicalLength": "2–3 days",
-   "variants": {
-    "schockraum": "TraumaManagement® Schockraum (in-hospital trauma room)",
-    "premium": "TraumaManagement® Premium (prehospital)"
-   },
-   "formatEvidence": {
-    "sourceUrl": "https://akademie.divi.de/kurse/divi-zertifizierte-kurse/traumamanagement-teilnehmer",
-    "quote": "alle in der Schockraumversorgung eingebundenen ärztlichen und pflegerischen Mitarbeitende",
-    "lastVerified": "2026-11-30"
-   },
-   "relatedCourses": [],
-   "notes": "A course format certified by DIVI (German Interdisciplinary Association for Intensive Care and Emergency Medicine); DIVI's course page lists doctors among the target audience (\"Zielgruppe\"). Dates and venue from each run's entry in the DIVI Akademie calendar (category \"Fortbildung nach DIVI\"); run by certified course centres; taught in German.",
-   "lastVerified": "2026-11-30"
-  },
-  {
-   "cpdHours": 0,
-   "verified": true,
-   "cpdNote": "check provider",
    "id": "divi-intensive-transport",
    "name": "Intensive care transport course (Intensivtransportkurs nach DIVI)",
    "certifyingBody": "Deutsche Interdisziplinäre Vereinigung für Intensiv- und Notfallmedizin (DIVI)",
@@ -940,35 +969,6 @@
    "formatEvidence": {
     "sourceUrl": "https://akademie.divi.de/kurse/divi-zertifizierte-kurse/intensivtransportkurs-teilnehmer",
     "quote": "Der Kurs richtet sich an Ärztinnen und Ärzte sowie medizinisches Fachpersonal, welches im Intensivtransport tätig ist",
-    "lastVerified": "2026-11-30"
-   },
-   "relatedCourses": [],
-   "notes": "A course format certified by DIVI (German Interdisciplinary Association for Intensive Care and Emergency Medicine); DIVI's course page lists doctors among the target audience (\"Zielgruppe\"). Dates and venue from each run's entry in the DIVI Akademie calendar (category \"Fortbildung nach DIVI\"); run by certified course centres; taught in German.",
-   "lastVerified": "2026-11-30"
-  },
-  {
-   "cpdHours": 0,
-   "verified": true,
-   "cpdNote": "check provider",
-   "id": "divi-anna",
-   "name": "ANNA: airway management and anaesthesia in emergency and acute medicine (DIVI-certified)",
-   "certifyingBody": "Deutsche Interdisziplinäre Vereinigung für Intensiv- und Notfallmedizin (DIVI)",
-   "providers": [
-    {
-     "name": "Course centres certified by DIVI, listed in the DIVI Akademie calendar",
-     "url": "https://akademie.divi.de/kurse/divi-zertifizierte-kurse/anna-kurs-teilnehmer",
-     "calendar": "https://akademie.divi.de/veranstaltungskalender-kongresse-kurse-seminare?filter_from=2026-11-30&filter_category=6",
-     "verified": true
-    }
-   ],
-   "countries": [
-    "CH",
-    "DE"
-   ],
-   "typicalLength": "2 days",
-   "formatEvidence": {
-    "sourceUrl": "https://akademie.divi.de/kurse/divi-zertifizierte-kurse/anna-kurs-teilnehmer",
-    "quote": "Nicht-/ Ärztliche Mitarbeitende aus den innerklinischen Notfall- und Akutbereichen",
     "lastVerified": "2026-11-30"
    },
    "relatedCourses": [],

@@ -8071,6 +8071,69 @@
    "cpdHours": 0,
    "verified": true,
    "cpdNote": "check provider",
+   "id": "divi-traumamanagement",
+   "name": "TraumaManagement® (DIVI-certified): Schockraum (in-hospital) and Premium (prehospital) formats",
+   "certifyingBody": "Deutsche Interdisziplinäre Vereinigung für Intensiv- und Notfallmedizin (DIVI)",
+   "providers": [
+    {
+     "name": "Course centres certified by DIVI, listed in the DIVI Akademie calendar",
+     "url": "https://akademie.divi.de/kurse/divi-zertifizierte-kurse/traumamanagement-teilnehmer",
+     "calendar": "https://akademie.divi.de/veranstaltungskalender-kongresse-kurse-seminare?filter_from=2026-11-30&filter_category=6",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "DE"
+   ],
+   "typicalLength": "2–3 days",
+   "variants": {
+    "schockraum": "TraumaManagement® Schockraum (in-hospital trauma room)",
+    "premium": "TraumaManagement® Premium (prehospital)"
+   },
+   "formatEvidence": {
+    "sourceUrl": "https://akademie.divi.de/kurse/divi-zertifizierte-kurse/traumamanagement-teilnehmer",
+    "quote": "alle in der Schockraumversorgung eingebundenen ärztlichen und pflegerischen Mitarbeitende",
+    "lastVerified": "2026-11-30"
+   },
+   "relatedCourses": [],
+   "notes": "A course format certified by DIVI (German Interdisciplinary Association for Intensive Care and Emergency Medicine); DIVI's course page lists doctors among the target audience (\"Zielgruppe\"). Dates and venue from each run's entry in the DIVI Akademie calendar (category \"Fortbildung nach DIVI\"); run by certified course centres; taught in German.",
+   "lastVerified": "2026-12-03",
+   "fromSource": "courses15"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "divi-anna",
+   "name": "ANNA: airway management and anaesthesia in emergency and acute medicine (DIVI-certified)",
+   "certifyingBody": "Deutsche Interdisziplinäre Vereinigung für Intensiv- und Notfallmedizin (DIVI)",
+   "providers": [
+    {
+     "name": "Course centres certified by DIVI, listed in the DIVI Akademie calendar",
+     "url": "https://akademie.divi.de/kurse/divi-zertifizierte-kurse/anna-kurs-teilnehmer",
+     "calendar": "https://akademie.divi.de/veranstaltungskalender-kongresse-kurse-seminare?filter_from=2026-11-30&filter_category=6",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "CH",
+    "DE"
+   ],
+   "typicalLength": "2 days",
+   "formatEvidence": {
+    "sourceUrl": "https://akademie.divi.de/kurse/divi-zertifizierte-kurse/anna-kurs-teilnehmer",
+    "quote": "Nicht-/ Ärztliche Mitarbeitende aus den innerklinischen Notfall- und Akutbereichen",
+    "lastVerified": "2026-11-30"
+   },
+   "relatedCourses": [],
+   "notes": "A course format certified by DIVI (German Interdisciplinary Association for Intensive Care and Emergency Medicine); DIVI's course page lists doctors among the target audience (\"Zielgruppe\"). Dates and venue from each run's entry in the DIVI Akademie calendar (category \"Fortbildung nach DIVI\"); run by certified course centres; taught in German.",
+   "lastVerified": "2026-12-03",
+   "fromSource": "courses15"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
    "id": "degum-internal-medicine",
    "name": "DEGUM-certified ultrasound course: internal medicine (abdominal, thyroid, thoracic; interdisciplinary courses)",
    "certifyingBody": "Deutsche Gesellschaft für Ultraschall in der Medizin (DEGUM)",
@@ -8855,39 +8918,6 @@
    "cpdHours": 0,
    "verified": true,
    "cpdNote": "check provider",
-   "id": "divi-traumamanagement",
-   "name": "TraumaManagement® (DIVI-certified): Schockraum (in-hospital) and Premium (prehospital) formats",
-   "certifyingBody": "Deutsche Interdisziplinäre Vereinigung für Intensiv- und Notfallmedizin (DIVI)",
-   "providers": [
-    {
-     "name": "Course centres certified by DIVI, listed in the DIVI Akademie calendar",
-     "url": "https://akademie.divi.de/kurse/divi-zertifizierte-kurse/traumamanagement-teilnehmer",
-     "calendar": "https://akademie.divi.de/veranstaltungskalender-kongresse-kurse-seminare?filter_from=2026-11-30&filter_category=6",
-     "verified": true
-    }
-   ],
-   "countries": [
-    "DE"
-   ],
-   "typicalLength": "2–3 days",
-   "variants": {
-    "schockraum": "TraumaManagement® Schockraum (in-hospital trauma room)",
-    "premium": "TraumaManagement® Premium (prehospital)"
-   },
-   "formatEvidence": {
-    "sourceUrl": "https://akademie.divi.de/kurse/divi-zertifizierte-kurse/traumamanagement-teilnehmer",
-    "quote": "alle in der Schockraumversorgung eingebundenen ärztlichen und pflegerischen Mitarbeitende",
-    "lastVerified": "2026-11-30"
-   },
-   "relatedCourses": [],
-   "notes": "A course format certified by DIVI (German Interdisciplinary Association for Intensive Care and Emergency Medicine); DIVI's course page lists doctors among the target audience (\"Zielgruppe\"). Dates and venue from each run's entry in the DIVI Akademie calendar (category \"Fortbildung nach DIVI\"); run by certified course centres; taught in German.",
-   "lastVerified": "2026-11-30",
-   "fromSource": "courses15"
-  },
-  {
-   "cpdHours": 0,
-   "verified": true,
-   "cpdNote": "check provider",
    "id": "divi-intensive-transport",
    "name": "Intensive care transport course (Intensivtransportkurs nach DIVI)",
    "certifyingBody": "Deutsche Interdisziplinäre Vereinigung für Intensiv- und Notfallmedizin (DIVI)",
@@ -8911,36 +8941,6 @@
    "formatEvidence": {
     "sourceUrl": "https://akademie.divi.de/kurse/divi-zertifizierte-kurse/intensivtransportkurs-teilnehmer",
     "quote": "Der Kurs richtet sich an Ärztinnen und Ärzte sowie medizinisches Fachpersonal, welches im Intensivtransport tätig ist",
-    "lastVerified": "2026-11-30"
-   },
-   "relatedCourses": [],
-   "notes": "A course format certified by DIVI (German Interdisciplinary Association for Intensive Care and Emergency Medicine); DIVI's course page lists doctors among the target audience (\"Zielgruppe\"). Dates and venue from each run's entry in the DIVI Akademie calendar (category \"Fortbildung nach DIVI\"); run by certified course centres; taught in German.",
-   "lastVerified": "2026-11-30",
-   "fromSource": "courses15"
-  },
-  {
-   "cpdHours": 0,
-   "verified": true,
-   "cpdNote": "check provider",
-   "id": "divi-anna",
-   "name": "ANNA: airway management and anaesthesia in emergency and acute medicine (DIVI-certified)",
-   "certifyingBody": "Deutsche Interdisziplinäre Vereinigung für Intensiv- und Notfallmedizin (DIVI)",
-   "providers": [
-    {
-     "name": "Course centres certified by DIVI, listed in the DIVI Akademie calendar",
-     "url": "https://akademie.divi.de/kurse/divi-zertifizierte-kurse/anna-kurs-teilnehmer",
-     "calendar": "https://akademie.divi.de/veranstaltungskalender-kongresse-kurse-seminare?filter_from=2026-11-30&filter_category=6",
-     "verified": true
-    }
-   ],
-   "countries": [
-    "CH",
-    "DE"
-   ],
-   "typicalLength": "2 days",
-   "formatEvidence": {
-    "sourceUrl": "https://akademie.divi.de/kurse/divi-zertifizierte-kurse/anna-kurs-teilnehmer",
-    "quote": "Nicht-/ Ärztliche Mitarbeitende aus den innerklinischen Notfall- und Akutbereichen",
     "lastVerified": "2026-11-30"
    },
    "relatedCourses": [],
@@ -9150,6 +9150,36 @@
    "notes": "A course format certified by DIVI (German Interdisciplinary Association for Intensive Care and Emergency Medicine); DIVI's course page lists doctors among the target audience (\"Zielgruppe\"). Dates and venue from each run's entry in the DIVI Akademie calendar (category \"Fortbildung nach DIVI\"); run by certified course centres; taught in German.",
    "lastVerified": "2026-11-30",
    "fromSource": "courses15"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "abls",
+   "name": "Advanced Burn Life Support (ABLS) Live, American Burn Association",
+   "certifyingBody": "American Burn Association",
+   "providers": [
+    {
+     "name": "ABLS Live course sites (hospitals and burn centres) approved by the American Burn Association",
+     "url": "https://www.ameriburn.org/burn-care-team/education/advance-career/abls",
+     "calendar": "https://www.ameriburn.org/events?category=abls",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "CA",
+    "US"
+   ],
+   "typicalLength": "1 day (some sites run it over two days)",
+   "formatEvidence": {
+    "sourceUrl": "https://www.ameriburn.org/burn-care-team/education/advance-career/abls",
+    "quote": "Physicians and nurses may also earn continuing education credit.",
+    "lastVerified": "2026-12-03"
+   },
+   "relatedCourses": [],
+   "notes": "The American Burn Association's course on emergency burn care in the first 24 hours, taught in person (ABLS Live). ABA's page lists emergency physicians among the audience. Dates and places from the ABA course list; registration is through the coordinator named on each course page. Instructor courses are not included.",
+   "lastVerified": "2026-12-03",
+   "fromSource": "courses17"
   },
   {
    "cpdHours": 0,
@@ -10797,93 +10827,6 @@
    },
    "relatedCourses": [],
    "notes": "An AO Foundation (AO Trauma) course for orthopaedic trauma surgeons; AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Trauma's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
-   "lastVerified": "2026-12-01",
-   "fromSource": "courses17"
-  },
-  {
-   "cpdHours": 0,
-   "verified": true,
-   "cpdNote": "check provider",
-   "id": "ao-spine-fundamental-techniques-in-spine-surgery",
-   "name": "AO Spine course: Fundamental Techniques in Spine Surgery",
-   "certifyingBody": "AO Foundation",
-   "providers": [
-    {
-     "name": "AO Spine (AO Foundation) and its regional and national chapters",
-     "url": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
-     "calendar": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
-     "verified": true
-    }
-   ],
-   "countries": [
-    "CH"
-   ],
-   "typicalLength": "1–5 days (see each session)",
-   "formatEvidence": {
-    "sourceUrl": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
-    "quote": "AO Spine provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
-    "lastVerified": "2026-12-01"
-   },
-   "relatedCourses": [],
-   "notes": "An AO Foundation (AO Spine) course for spine surgeons (orthopaedic and neurosurgical); AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Spine's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
-   "lastVerified": "2026-12-01",
-   "fromSource": "courses17"
-  },
-  {
-   "cpdHours": 0,
-   "verified": true,
-   "cpdNote": "check provider",
-   "id": "ao-spine-degenerative-lumbar-spine-from-mis-fusion-to-complex-deformit",
-   "name": "AO Spine course: Degenerative Lumbar Spine: From MIS Fusion to Complex Deformity and Revision (with anatomical specimens)",
-   "certifyingBody": "AO Foundation",
-   "providers": [
-    {
-     "name": "AO Spine (AO Foundation) and its regional and national chapters",
-     "url": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
-     "calendar": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
-     "verified": true
-    }
-   ],
-   "countries": [
-    "CH"
-   ],
-   "typicalLength": "1–5 days (see each session)",
-   "formatEvidence": {
-    "sourceUrl": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
-    "quote": "AO Spine provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
-    "lastVerified": "2026-12-01"
-   },
-   "relatedCourses": [],
-   "notes": "An AO Foundation (AO Spine) course for spine surgeons (orthopaedic and neurosurgical); AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Spine's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
-   "lastVerified": "2026-12-01",
-   "fromSource": "courses17"
-  },
-  {
-   "cpdHours": 0,
-   "verified": true,
-   "cpdNote": "check provider",
-   "id": "ao-spine-cervical-spine-dealing-with-complex-revision-and-deformity-pr",
-   "name": "AO Spine course: Cervical Spine: Dealing with Complex, Revision and Deformity Problems (with anatomical specimens)",
-   "certifyingBody": "AO Foundation",
-   "providers": [
-    {
-     "name": "AO Spine (AO Foundation) and its regional and national chapters",
-     "url": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
-     "calendar": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
-     "verified": true
-    }
-   ],
-   "countries": [
-    "CH"
-   ],
-   "typicalLength": "1–5 days (see each session)",
-   "formatEvidence": {
-    "sourceUrl": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
-    "quote": "AO Spine provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
-    "lastVerified": "2026-12-01"
-   },
-   "relatedCourses": [],
-   "notes": "An AO Foundation (AO Spine) course for spine surgeons (orthopaedic and neurosurgical); AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Spine's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
    "lastVerified": "2026-12-01",
    "fromSource": "courses17"
   },
@@ -12772,35 +12715,6 @@
    "cpdHours": 0,
    "verified": true,
    "cpdNote": "check provider",
-   "id": "ao-sports-knee-injuries-and-deformities",
-   "name": "AO Sports course: Knee—Injuries and Deformities",
-   "certifyingBody": "AO Foundation",
-   "providers": [
-    {
-     "name": "AO Sports (AO Foundation) and its regional and national chapters",
-     "url": "https://www.aofoundation.org/sports/education",
-     "calendar": "https://www.aofoundation.org/sports/education",
-     "verified": true
-    }
-   ],
-   "countries": [
-    "CH"
-   ],
-   "typicalLength": "1–5 days (see each session)",
-   "formatEvidence": {
-    "sourceUrl": "https://www.aofoundation.org/sports/education",
-    "quote": "AO Sports provides various training opportunities for orthopedic surgeons to extend knowledge and develop competencies in the surgical treatment of sports injuries",
-    "lastVerified": "2026-12-01"
-   },
-   "relatedCourses": [],
-   "notes": "An AO Foundation (AO Sports) course for orthopaedic surgeons (sports injuries); AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Sports's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
-   "lastVerified": "2026-12-01",
-   "fromSource": "courses17"
-  },
-  {
-   "cpdHours": 0,
-   "verified": true,
-   "cpdNote": "check provider",
    "id": "oegum-vienna-abdominal-basic",
    "name": "Abdominal ultrasound basic course (ÖGUM guideline), Vienna",
    "certifyingBody": "Österreichische Gesellschaft für Ultraschall in der Medizin (ÖGUM) guideline",
@@ -12910,36 +12824,6 @@
    },
    "relatedCourses": [],
    "notes": "Hands-on ultrasound course in Vienna run to ÖGUM guidelines, listed in the ÖGUM course calendar. The organiser's page gives a reduced fee for doctors in training (Ärzt:innen in Ausbildung) and says the course can be submitted for ÖGUM and Austrian Medical Chamber (ÖÄK) certification. Taught in German.",
-   "lastVerified": "2026-12-01",
-   "fromSource": "courses17"
-  },
-  {
-   "cpdHours": 0,
-   "verified": true,
-   "cpdNote": "check provider",
-   "id": "abls",
-   "name": "Advanced Burn Life Support (ABLS) Live, American Burn Association",
-   "certifyingBody": "American Burn Association",
-   "providers": [
-    {
-     "name": "ABLS Live course sites (hospitals and burn centres) approved by the American Burn Association",
-     "url": "https://www.ameriburn.org/burn-care-team/education/advance-career/abls",
-     "calendar": "https://www.ameriburn.org/events?category=abls",
-     "verified": true
-    }
-   ],
-   "countries": [
-    "CA",
-    "US"
-   ],
-   "typicalLength": "1 day (some sites run it over two days)",
-   "formatEvidence": {
-    "sourceUrl": "https://www.ameriburn.org/burn-care-team/education/advance-career/abls",
-    "quote": "Physicians and nurses may also earn continuing education credit.",
-    "lastVerified": "2026-12-01"
-   },
-   "relatedCourses": [],
-   "notes": "The American Burn Association's course on emergency burn care in the first 24 hours, taught in person (ABLS Live). ABA's page lists emergency physicians among the audience. Dates and places from the ABA course list; registration is through the coordinator named on each course page. Instructor courses are not included.",
    "lastVerified": "2026-12-01",
    "fromSource": "courses17"
   },
@@ -13132,6 +13016,37 @@
    "notes": "An ISUOG-approved advanced course in gynaecological ultrasound for specialists in obstetrics and gynaecology, held at Skåne University Hospital in Malmö. Dates and venue from ISUOG's event page.",
    "lastVerified": "2026-12-01",
    "fromSource": "courses17"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "kals",
+   "name": "Korean Advanced Life Support (KALS) provider course, Korean Association of CPR",
+   "certifyingBody": "Korean Association of Cardiopulmonary Resuscitation (KACPR)",
+   "providers": [
+    {
+     "name": "KACPR-registered training sites (hospitals, universities and training centres in Korea)",
+     "url": "https://www.kacpr.org/page/page.php?category_idx=1&category1_code=1247206237&category2_code=1528172801&page_idx=1109",
+     "calendar": "https://www.kacpr.org/education/application-list.php?gubun=1&s_date=2026-12-01&pgmd=l",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "KR"
+   ],
+   "typicalLength": "1 day (4.5 to 6 hours)",
+   "relatedCourses": [
+    "aha-acls"
+   ],
+   "notes": "KACPR's own advanced life support course for health professionals, developed, certified and quality-assured by the Korean Association of Cardiopulmonary Resuscitation; KACPR's course page lists doctors first among those who may take it. Taught in Korean at hospitals and training centres. Dates, audience, fee and site from each course's page on KACPR's schedule. Only runs whose audience names doctors and is not a closed group (one hospital's staff, one college's students) are listed, and only where the city is stated (a metropolitan-city tag or the venue address).",
+   "lastVerified": "2026-12-03",
+   "formatEvidence": {
+    "sourceUrl": "https://www.kacpr.org/page/page.php?category_idx=1&category1_code=1247206237&category2_code=1528172801&page_idx=1109",
+    "quote": "의사, 치과의사, 간호사, 1급 응급구조사, 간호학과/응급구조학과 교수, 의학과(본과 3, 4학년), 간호과(최종학년), 응급구조과(최종학년) 학생",
+    "lastVerified": "2026-12-01"
+   },
+   "fromSource": "courses18"
   },
   {
    "cpdHours": 0,
@@ -13710,37 +13625,6 @@
    },
    "relatedCourses": [],
    "notes": "A CME-certified course of the German Cardiac Society's academy (DGK-Akademie), taught in German, for cardiologists and cardiologists in training; DGK aligns its courses with its additional qualifications (Zusatzqualifikationen). Dates and cities from the DGK-Akademie 2027 programme; online runs and runs taught in blocks are not listed. Original title: Advanced Cardiovascular Life Support (ACLS).",
-   "lastVerified": "2026-12-01",
-   "fromSource": "courses18"
-  },
-  {
-   "cpdHours": 0,
-   "verified": true,
-   "cpdNote": "check provider",
-   "id": "kals",
-   "name": "Korean Advanced Life Support (KALS) provider course, Korean Association of CPR",
-   "certifyingBody": "Korean Association of Cardiopulmonary Resuscitation (KACPR)",
-   "providers": [
-    {
-     "name": "KACPR-registered training sites (hospitals, universities and training centres in Korea)",
-     "url": "https://www.kacpr.org/page/page.php?category_idx=1&category1_code=1247206237&category2_code=1528172801&page_idx=1109",
-     "calendar": "https://www.kacpr.org/education/application-list.php?gubun=1&s_date=2026-12-01&pgmd=l",
-     "verified": true
-    }
-   ],
-   "countries": [
-    "KR"
-   ],
-   "typicalLength": "1 day (4.5 to 6 hours)",
-   "formatEvidence": {
-    "sourceUrl": "https://www.kacpr.org/page/page.php?category_idx=1&category1_code=1247206237&category2_code=1528172801&page_idx=1109",
-    "quote": "의사, 치과의사, 간호사, 1급 응급구조사, 간호학과/응급구조학과 교수, 의학과(본과 3, 4학년), 간호과(최종학년), 응급구조과(최종학년) 학생",
-    "lastVerified": "2026-12-01"
-   },
-   "relatedCourses": [
-    "aha-acls"
-   ],
-   "notes": "KACPR's own advanced life support course for health professionals, developed, certified and quality-assured by the Korean Association of Cardiopulmonary Resuscitation; KACPR's course page lists doctors first among those who may take it. Taught in Korean at hospitals and training centres. Dates, audience, fee and site from each course's page on KACPR's schedule. Only runs whose audience names doctors and is not a closed group (one hospital's staff, one college's students) are listed, and only where the city is stated (a metropolitan-city tag or the venue address).",
    "lastVerified": "2026-12-01",
    "fromSource": "courses18"
   },

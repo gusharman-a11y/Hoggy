@@ -1,7 +1,37 @@
 {
- "generated": "2026-12-01",
+ "generated": "2026-12-03",
  "note": "Courses wave 18 (1 Dec 2026): course sessions read from providers' own pages (tools/courses/x10/courses18-build.js).",
  "courses": [
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "kals",
+   "name": "Korean Advanced Life Support (KALS) provider course, Korean Association of CPR",
+   "certifyingBody": "Korean Association of Cardiopulmonary Resuscitation (KACPR)",
+   "providers": [
+    {
+     "name": "KACPR-registered training sites (hospitals, universities and training centres in Korea)",
+     "url": "https://www.kacpr.org/page/page.php?category_idx=1&category1_code=1247206237&category2_code=1528172801&page_idx=1109",
+     "calendar": "https://www.kacpr.org/education/application-list.php?gubun=1&s_date=2026-12-01&pgmd=l",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "KR"
+   ],
+   "typicalLength": "1 day (4.5 to 6 hours)",
+   "relatedCourses": [
+    "aha-acls"
+   ],
+   "notes": "KACPR's own advanced life support course for health professionals, developed, certified and quality-assured by the Korean Association of Cardiopulmonary Resuscitation; KACPR's course page lists doctors first among those who may take it. Taught in Korean at hospitals and training centres. Dates, audience, fee and site from each course's page on KACPR's schedule. Only runs whose audience names doctors and is not a closed group (one hospital's staff, one college's students) are listed, and only where the city is stated (a metropolitan-city tag or the venue address).",
+   "lastVerified": "2026-12-03",
+   "formatEvidence": {
+    "sourceUrl": "https://www.kacpr.org/page/page.php?category_idx=1&category1_code=1247206237&category2_code=1528172801&page_idx=1109",
+    "quote": "의사, 치과의사, 간호사, 1급 응급구조사, 간호학과/응급구조학과 교수, 의학과(본과 3, 4학년), 간호과(최종학년), 응급구조과(최종학년) 학생",
+    "lastVerified": "2026-12-01"
+   }
+  },
   {
    "cpdHours": 0,
    "verified": true,
@@ -560,36 +590,6 @@
    },
    "relatedCourses": [],
    "notes": "A CME-certified course of the German Cardiac Society's academy (DGK-Akademie), taught in German, for cardiologists and cardiologists in training; DGK aligns its courses with its additional qualifications (Zusatzqualifikationen). Dates and cities from the DGK-Akademie 2027 programme; online runs and runs taught in blocks are not listed. Original title: Advanced Cardiovascular Life Support (ACLS).",
-   "lastVerified": "2026-12-01"
-  },
-  {
-   "cpdHours": 0,
-   "verified": true,
-   "cpdNote": "check provider",
-   "id": "kals",
-   "name": "Korean Advanced Life Support (KALS) provider course, Korean Association of CPR",
-   "certifyingBody": "Korean Association of Cardiopulmonary Resuscitation (KACPR)",
-   "providers": [
-    {
-     "name": "KACPR-registered training sites (hospitals, universities and training centres in Korea)",
-     "url": "https://www.kacpr.org/page/page.php?category_idx=1&category1_code=1247206237&category2_code=1528172801&page_idx=1109",
-     "calendar": "https://www.kacpr.org/education/application-list.php?gubun=1&s_date=2026-12-01&pgmd=l",
-     "verified": true
-    }
-   ],
-   "countries": [
-    "KR"
-   ],
-   "typicalLength": "1 day (4.5 to 6 hours)",
-   "formatEvidence": {
-    "sourceUrl": "https://www.kacpr.org/page/page.php?category_idx=1&category1_code=1247206237&category2_code=1528172801&page_idx=1109",
-    "quote": "의사, 치과의사, 간호사, 1급 응급구조사, 간호학과/응급구조학과 교수, 의학과(본과 3, 4학년), 간호과(최종학년), 응급구조과(최종학년) 학생",
-    "lastVerified": "2026-12-01"
-   },
-   "relatedCourses": [
-    "aha-acls"
-   ],
-   "notes": "KACPR's own advanced life support course for health professionals, developed, certified and quality-assured by the Korean Association of Cardiopulmonary Resuscitation; KACPR's course page lists doctors first among those who may take it. Taught in Korean at hospitals and training centres. Dates, audience, fee and site from each course's page on KACPR's schedule. Only runs whose audience names doctors and is not a closed group (one hospital's staff, one college's students) are listed, and only where the city is stated (a metropolitan-city tag or the venue address).",
    "lastVerified": "2026-12-01"
   },
   {

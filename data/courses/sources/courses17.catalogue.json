@@ -1,7 +1,36 @@
 {
- "generated": "2026-12-01",
+ "generated": "2026-12-03",
  "note": "Courses wave 17 (1 Dec 2026): course sessions read from providers' own pages (tools/courses/x10/courses17-build.js).",
  "courses": [
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "abls",
+   "name": "Advanced Burn Life Support (ABLS) Live, American Burn Association",
+   "certifyingBody": "American Burn Association",
+   "providers": [
+    {
+     "name": "ABLS Live course sites (hospitals and burn centres) approved by the American Burn Association",
+     "url": "https://www.ameriburn.org/burn-care-team/education/advance-career/abls",
+     "calendar": "https://www.ameriburn.org/events?category=abls",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "CA",
+    "US"
+   ],
+   "typicalLength": "1 day (some sites run it over two days)",
+   "formatEvidence": {
+    "sourceUrl": "https://www.ameriburn.org/burn-care-team/education/advance-career/abls",
+    "quote": "Physicians and nurses may also earn continuing education credit.",
+    "lastVerified": "2026-12-03"
+   },
+   "relatedCourses": [],
+   "notes": "The American Burn Association's course on emergency burn care in the first 24 hours, taught in person (ABLS Live). ABA's page lists emergency physicians among the audience. Dates and places from the ABA course list; registration is through the coordinator named on each course page. Instructor courses are not included.",
+   "lastVerified": "2026-12-03"
+  },
   {
    "cpdHours": 0,
    "verified": true,
@@ -1594,90 +1623,6 @@
    },
    "relatedCourses": [],
    "notes": "An AO Foundation (AO Trauma) course for orthopaedic trauma surgeons; AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Trauma's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
-   "lastVerified": "2026-12-01"
-  },
-  {
-   "cpdHours": 0,
-   "verified": true,
-   "cpdNote": "check provider",
-   "id": "ao-spine-fundamental-techniques-in-spine-surgery",
-   "name": "AO Spine course: Fundamental Techniques in Spine Surgery",
-   "certifyingBody": "AO Foundation",
-   "providers": [
-    {
-     "name": "AO Spine (AO Foundation) and its regional and national chapters",
-     "url": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
-     "calendar": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
-     "verified": true
-    }
-   ],
-   "countries": [
-    "CH"
-   ],
-   "typicalLength": "1–5 days (see each session)",
-   "formatEvidence": {
-    "sourceUrl": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
-    "quote": "AO Spine provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
-    "lastVerified": "2026-12-01"
-   },
-   "relatedCourses": [],
-   "notes": "An AO Foundation (AO Spine) course for spine surgeons (orthopaedic and neurosurgical); AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Spine's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
-   "lastVerified": "2026-12-01"
-  },
-  {
-   "cpdHours": 0,
-   "verified": true,
-   "cpdNote": "check provider",
-   "id": "ao-spine-degenerative-lumbar-spine-from-mis-fusion-to-complex-deformit",
-   "name": "AO Spine course: Degenerative Lumbar Spine: From MIS Fusion to Complex Deformity and Revision (with anatomical specimens)",
-   "certifyingBody": "AO Foundation",
-   "providers": [
-    {
-     "name": "AO Spine (AO Foundation) and its regional and national chapters",
-     "url": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
-     "calendar": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
-     "verified": true
-    }
-   ],
-   "countries": [
-    "CH"
-   ],
-   "typicalLength": "1–5 days (see each session)",
-   "formatEvidence": {
-    "sourceUrl": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
-    "quote": "AO Spine provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
-    "lastVerified": "2026-12-01"
-   },
-   "relatedCourses": [],
-   "notes": "An AO Foundation (AO Spine) course for spine surgeons (orthopaedic and neurosurgical); AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Spine's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
-   "lastVerified": "2026-12-01"
-  },
-  {
-   "cpdHours": 0,
-   "verified": true,
-   "cpdNote": "check provider",
-   "id": "ao-spine-cervical-spine-dealing-with-complex-revision-and-deformity-pr",
-   "name": "AO Spine course: Cervical Spine: Dealing with Complex, Revision and Deformity Problems (with anatomical specimens)",
-   "certifyingBody": "AO Foundation",
-   "providers": [
-    {
-     "name": "AO Spine (AO Foundation) and its regional and national chapters",
-     "url": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
-     "calendar": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
-     "verified": true
-    }
-   ],
-   "countries": [
-    "CH"
-   ],
-   "typicalLength": "1–5 days (see each session)",
-   "formatEvidence": {
-    "sourceUrl": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
-    "quote": "AO Spine provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
-    "lastVerified": "2026-12-01"
-   },
-   "relatedCourses": [],
-   "notes": "An AO Foundation (AO Spine) course for spine surgeons (orthopaedic and neurosurgical); AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Spine's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
    "lastVerified": "2026-12-01"
   },
   {
@@ -3502,34 +3447,6 @@
    "cpdHours": 0,
    "verified": true,
    "cpdNote": "check provider",
-   "id": "ao-sports-knee-injuries-and-deformities",
-   "name": "AO Sports course: Knee—Injuries and Deformities",
-   "certifyingBody": "AO Foundation",
-   "providers": [
-    {
-     "name": "AO Sports (AO Foundation) and its regional and national chapters",
-     "url": "https://www.aofoundation.org/sports/education",
-     "calendar": "https://www.aofoundation.org/sports/education",
-     "verified": true
-    }
-   ],
-   "countries": [
-    "CH"
-   ],
-   "typicalLength": "1–5 days (see each session)",
-   "formatEvidence": {
-    "sourceUrl": "https://www.aofoundation.org/sports/education",
-    "quote": "AO Sports provides various training opportunities for orthopedic surgeons to extend knowledge and develop competencies in the surgical treatment of sports injuries",
-    "lastVerified": "2026-12-01"
-   },
-   "relatedCourses": [],
-   "notes": "An AO Foundation (AO Sports) course for orthopaedic surgeons (sports injuries); AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Sports's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
-   "lastVerified": "2026-12-01"
-  },
-  {
-   "cpdHours": 0,
-   "verified": true,
-   "cpdNote": "check provider",
    "id": "oegum-vienna-abdominal-basic",
    "name": "Abdominal ultrasound basic course (ÖGUM guideline), Vienna",
    "certifyingBody": "Österreichische Gesellschaft für Ultraschall in der Medizin (ÖGUM) guideline",
@@ -3636,35 +3553,6 @@
    },
    "relatedCourses": [],
    "notes": "Hands-on ultrasound course in Vienna run to ÖGUM guidelines, listed in the ÖGUM course calendar. The organiser's page gives a reduced fee for doctors in training (Ärzt:innen in Ausbildung) and says the course can be submitted for ÖGUM and Austrian Medical Chamber (ÖÄK) certification. Taught in German.",
-   "lastVerified": "2026-12-01"
-  },
-  {
-   "cpdHours": 0,
-   "verified": true,
-   "cpdNote": "check provider",
-   "id": "abls",
-   "name": "Advanced Burn Life Support (ABLS) Live, American Burn Association",
-   "certifyingBody": "American Burn Association",
-   "providers": [
-    {
-     "name": "ABLS Live course sites (hospitals and burn centres) approved by the American Burn Association",
-     "url": "https://www.ameriburn.org/burn-care-team/education/advance-career/abls",
-     "calendar": "https://www.ameriburn.org/events?category=abls",
-     "verified": true
-    }
-   ],
-   "countries": [
-    "CA",
-    "US"
-   ],
-   "typicalLength": "1 day (some sites run it over two days)",
-   "formatEvidence": {
-    "sourceUrl": "https://www.ameriburn.org/burn-care-team/education/advance-career/abls",
-    "quote": "Physicians and nurses may also earn continuing education credit.",
-    "lastVerified": "2026-12-01"
-   },
-   "relatedCourses": [],
-   "notes": "The American Burn Association's course on emergency burn care in the first 24 hours, taught in person (ABLS Live). ABA's page lists emergency physicians among the audience. Dates and places from the ABA course list; registration is through the coordinator named on each course page. Instructor courses are not included.",
    "lastVerified": "2026-12-01"
   },
   {
