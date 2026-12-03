@@ -1,0 +1,8 @@
+MIME-Version: 1.0
+Date: Fri, 12 Feb 2027 08:14:22 +1100
+From: Qantas <bookings@qantas.example>
+To: dr-0123456789abcdef0123@receipts.example.test
+Subject: Your Qantas booking confirmation Q7XK2M
+Content-Type: text/html; charset=utf-8
+
+<html><body><script type="application/ld+json">[{"@context":"https://schema.org","@type":"FlightReservation","reservationNumber":"Q7XK2M","reservationFor":{"@type":"Flight","flightNumber":"504","airline":{"iataCode":"QF","name":"Qantas"},"departureAirport":{"iataCode":"SYD"},"departureTime":"2027-03-04T17:00:00+11:00","arrivalAirport":{"iataCode":"BNE"},"arrivalTime":"2027-03-04T17:30:00+10:00"}},{"@context":"https://schema.org","@type":"FlightReservation","reservationNumber":"Q7XK2M","reservationFor":{"@type":"Flight","flightNumber":"527","airline":{"iataCode":"QF","name":"Qantas"},"departureAirport":{"iataCode":"BNE"},"departureTime":"2027-03-07T17:00:00+10:00","arrivalAirport":{"iataCode":"SYD"},"arrivalTime":"2027-03-07T19:35:00+11:00"}}]</script><h1>Booking reference: Q7XK2M</h1><p>QF504 Thursday 04 March 2027<br>Depart Sydney (SYD) 07:05<br>Arrive Brisbane (BNE) 07:35</p><p>QF527 Sunday 07 March 2027<br>Depart Brisbane (BNE) 17:00<br>Arrive Sydney (SYD) 19:35</p></body></html>

@@ -1,0 +1,17 @@
+{
+ "provenance": "synthetic",
+ "door": "upload",
+ "wrapper": "raw",
+ "type": "booking",
+ "items": [
+  {
+   "kind": "event",
+   "critical": {
+    "name": "Pathology Update 2027",
+    "start": "2027-03-05",
+    "end": "2027-03-07"
+   }
+  }
+ ],
+ "note": "A doctors' conference whose session titles are the markers themselves."
+}

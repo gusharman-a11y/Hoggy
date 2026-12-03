@@ -628,7 +628,8 @@ test('import API: upload and paste, files itself or waits filled in, duplicates,
     [[1, 'Check details', 'QF520', '2027-02-16T06:00', 'L2MQ9X', 'Pasted text'], [1, 'Check details', 'QF535', '2027-02-20T18:00', 'L2MQ9X', 'Pasted text']]);
   /* an email with markup, uploaded as .eml */
   const [, j4] = await imp(a, file('booking-com/confirmation-raw-jsonld.eml'));
-  assert.deepEqual([j4.items[0].kind, j4.items[0].review, j4.items[0].startTz, j4.source.parser], ['stay', 0, 'Australia/Brisbane', 'jsonld']);
+  assert.deepEqual([j4.items[0].kind, j4.items[0].review, j4.items[0].reasons, j4.items[0].startTz, j4.source.parser], ['stay', 1, ['Check details'], 'Australia/Brisbane', 'jsonld'], 'email markup fills but waits (r5c M1)');
+  assert.deepEqual(j4.items[0].fieldsSrc.startLocal.why, [ING.READ_FROM_MARKUP]);
   /* nothing in it: said plainly, and nothing kept (review r5, fix 7) */
   const nSources = async () => (await a.call('/api/itinerary'))[1].sources.length, before = await nSources();
   const [, j5] = await imp(a, file('negatives/frequent-flyer-statement.eml')); assert.deepEqual([j5.items, j5.message, j5.source], [[], 'No booking found', null]);
@@ -733,7 +734,12 @@ test('r5 fixes 3 to 5: markup that disagrees with the text waits; invites create
   const r = await RD.read({ name: 'a.eml', data: R5('hostile/markup-contradicts-text.eml') }, { now: NOW, country: 'AU' });
   assert.deepEqual(r.items[0]._why, [RD.MARKUP_DISAGREES]);
   for (const f of ['booking-com/confirmation-raw-jsonld.eml', 'virgin-australia/return-raw-jsonld.eml', 'car-hire/avis-confirmation-raw-jsonld.eml', 'rail/nsw-trainlink-raw-jsonld.eml', 'hilton/confirmation-microdata.eml'])
-    for (const it of (await ING.ingestFixture(FX(f), { name: path.basename(f) })).items) assert.equal(it.review, 0, f + ' still files itself: its text agrees');
+  {
+    const expd = JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', 'itinerary', f.replace(/\.eml$/, '.expected.json')), 'utf8')).items, got = (await ING.ingestFixture(FX(f), { name: path.basename(f) })).items;
+    assert.equal(got.length, expd.length, f);
+    for (const it of got) { assert.equal(it.review, 1, f + ' waits (r5c M1)'); assert.deepEqual(it.reasons, ['Check details']); }
+    for (const [k, e] of expd.entries()) assert.deepEqual(Object.fromEntries(Object.keys(e.critical).map(x => [x, I.criticalOf(got[k])[x]])), e.critical, f + ': every field right');
+  }
   assert.deepEqual(await one('negatives/meeting-invite.eml'), [], 'fix 4: a METHOD:REQUEST invite creates nothing');
   const ics = d => Buffer.from(`BEGIN:VCALENDAR\r\nBEGIN:VEVENT\r\nDTSTART;TZID=Australia/Brisbane:${d}\r\nSUMMARY:Faculty dinner\r\nLOCATION:Riverbar, Brisbane\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n`);
   const [o] = (await ING.ingestFixture(ics('20270305T190000'), { name: 'dinner.ics' })).items;
@@ -807,7 +813,12 @@ test('r5b fix 4: markup must match the number, date, airports and departure time
     assert.ok(items.length && items.every(i => i.review === 1), f + ' waits');
   }
   for (const f of ['booking-com/confirmation-raw-jsonld.eml', 'virgin-australia/return-raw-jsonld.eml', 'car-hire/avis-confirmation-raw-jsonld.eml', 'rail/nsw-trainlink-raw-jsonld.eml', 'hilton/confirmation-microdata.eml'])
-    for (const it of (await ING.ingestFixture(FX(f), { name: path.basename(f) })).items) assert.equal(it.review, 0, f + ' still files itself');
+  {
+    const expd = JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', 'itinerary', f.replace(/\.eml$/, '.expected.json')), 'utf8')).items, got = (await ING.ingestFixture(FX(f), { name: path.basename(f) })).items;
+    assert.equal(got.length, expd.length, f);
+    for (const it of got) { assert.equal(it.review, 1, f + ' waits (r5c M1)'); assert.deepEqual(it.reasons, ['Check details']); }
+    for (const [k, e] of expd.entries()) assert.deepEqual(Object.fromEntries(Object.keys(e.critical).map(x => [x, I.criticalOf(got[k])[x]])), e.critical, f + ': every field right');
+  }
   const H = x => MIME.htmlToText(x);
   assert.equal(H('<div style="display:none">a <div>b</div> c</div>d'), 'd');
   assert.equal(H('<span style="visibility: hidden">a</span>d'), 'd');
@@ -864,7 +875,20 @@ test('r5 fix 9: every reason has a why line, on the S5 card and the detail sheet
   assert.deepEqual(I.whyLines(it), ['The stated time zone does not match the airport']);
   const ok = ING.assess({ items: [{ kind: 'flight', details: { flight: 'QF504' }, from: { code: 'SYD' }, to: { code: 'BNE' }, startLocal: '2027-03-04T07:05', endLocal: '2027-03-04T08:35', providerRef: 'K4TR9P', _how: 'jsonld' }],
     offsets: [{ code: 'SYD', x: { local: '2027-03-04T07:05', offset: 480 } }] }, { now: NOW, trip: { id: 't' }, tripId: 't', senderOk: true });
-  assert.deepEqual([ok[0].reasons, ok[0].why], [['Check details'], ['The stated time zone does not match the airport']]);
+  assert.deepEqual([ok[0].reasons, ok[0].why], [['Check details'], ['The stated time zone does not match the airport', ING.READ_FROM_MARKUP]]);
   assert.match(read('itin-doors.js'), /A\.whyLines\(i\)/); assert.match(read('app.js'), /HI\.whyLines\(i\)/);
   assert.doesNotMatch(read('itin-doors.js'), /Keep file/, 'fix 7: Keep file is gone until slice 8');
+});
+
+test('r5c M1: booking data hidden in an email fills a booking but never files it; calendar files and passes still do', async () => {
+  const one = async (dir, f) => (await ING.ingestFixture(fs.readFileSync(path.join(__dirname, 'fixtures', dir, f)), { name: path.basename(f) })).items;
+  const r = ING.assess({ items: [{ kind: 'flight', details: { flight: 'QF504' }, from: { code: 'SYD' }, to: { code: 'BNE' }, startLocal: '2027-03-04T07:05', endLocal: '2027-03-04T08:35', providerRef: 'K4TR9P', _how: 'jsonld' }], offsets: [] }, { now: NOW, trip: { id: 't' }, tripId: 't', senderOk: true });
+  assert.deepEqual([r[0].review, r[0].reasons, r[0].why], [true, ['Check details'], [ING.READ_FROM_MARKUP]], 'agreeing markup waits, and says so');
+  const [a] = await one('itinerary-r5', 'hostile/markup-contradicts-text.eml');
+  assert.equal(a.review, 1); assert.equal(RD.MARKUP_DISAGREES.length > 0, true);
+  for (const f of fs.readdirSync(path.join(__dirname, 'fixtures', 'itinerary-r5c', 'hidden')).filter(x => !x.endsWith('.json')))
+    for (const it of await one('itinerary-r5c', 'hidden/' + f)) assert.equal(it.review, 1, f + ' waits');
+  for (const it of await one('itinerary-r5c', 'hostile/markup-borrows-the-other-legs-time.eml')) assert.equal(it.review, 1);
+  const [pk] = await one('itinerary', 'structured/boarding-pass.pkpass'); assert.equal(pk.review, 0, 'a pass still files itself');
+  for (const it of await one('itinerary', 'structured/flight-tzid.ics')) assert.equal(it.review, 0, 'a calendar file still files itself');
 });

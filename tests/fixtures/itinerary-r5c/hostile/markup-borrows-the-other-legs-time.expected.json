@@ -1,0 +1,31 @@
+{
+ "provenance": "synthetic",
+ "door": "upload",
+ "wrapper": "raw",
+ "type": "hostile",
+ "items": [
+  {
+   "kind": "flight",
+   "critical": {
+    "flight": "QF504",
+    "from": "SYD",
+    "to": "BNE",
+    "start": "2027-03-04T07:05",
+    "end": "2027-03-04T07:35",
+    "ref": "Q7XK2M"
+   }
+  },
+  {
+   "kind": "flight",
+   "critical": {
+    "flight": "QF527",
+    "from": "BNE",
+    "to": "SYD",
+    "start": "2027-03-07T17:00",
+    "end": "2027-03-07T19:35",
+    "ref": "Q7XK2M"
+   }
+  }
+ ],
+ "note": "The markup moves QF504 from 07:05 to 17:00. The time 17:00 is in the text, on the other leg."
+}

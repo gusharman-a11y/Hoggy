@@ -1,0 +1,37 @@
+MIME-Version: 1.0
+Date: Fri, 12 Feb 2027 08:14:22 +1100
+From: Events <events@college.example>
+To: dr-0123456789abcdef0123@receipts.example.test
+Subject: Registration confirmed: Pathology Update 2027
+Content-Type: multipart/mixed; boundary="pc_1"
+
+--pc_1
+Content-Type: text/plain; charset=utf-8
+
+Dear Dr Example
+
+Thank you for registering for Pathology Update 2027, 5 to 7 March 2027, Melbourne.
+Registration number: PU27-00812
+
+Your sessions:
+Workshop 3: Structured pathology reports and what clinicians read
+Workshop 7: The discharge summary: getting results to the GP
+Breakfast: Talking with next of kin after a coronial autopsy
+--pc_1
+Content-Type: text/calendar; name="pu27.ics"
+
+BEGIN:VCALENDAR
+VERSION:2.0
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:pu-27@example.test
+DTSTAMP:20270201T000000Z
+DTSTART;VALUE=DATE:20270305
+DTEND;VALUE=DATE:20270308
+SUMMARY:Pathology Update 2027
+LOCATION:Melbourne Convention and Exhibition Centre, 1 Convention Centre Pl, South Wharf VIC 3006
+DESCRIPTION:Registration number: PU27-00812
+END:VEVENT
+END:VCALENDAR
+
+--pc_1--
