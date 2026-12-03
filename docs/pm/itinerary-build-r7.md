@@ -147,3 +147,18 @@ Screenshots: `docs/pm/shots/r7/` (the same journey as r6). The patient letter no
    - Because of that, white text on a dark banner set by a parent is treated as hidden. That makes a booking wait; it never makes one file.
    - Hiding by a stylesheet class is not detected (R13).
 4. **Guest names.** A stay with no `Guest:` line has no name to compare, so a patient's booking without one waits only as a text reading (`Check details`). It never files itself.
+
+## Results on the Vercel preview (run by the lead, 3 Dec 2026)
+
+Preview deployment `dpl_F4HoeBAvXYXU6k8jq8x9VGjS6Zgt` (hoggy-ipb1rzqy8-gusharman-a11ys-projects.vercel.app), commit a282096.
+Command: `NODE_USE_ENV_PROXY=1 node tools/itinerary-preview-check.js https://hoggy-ipb1rzqy8-gusharman-a11ys-projects.vercel.app`
+
+| Check | Time | Result |
+|---|---|---|
+| `GET /healthz` | 511 ms | `reader: worker`, ok, db sqlite (previews have no DATABASE_URL, so production data was never touched) |
+| `qantas/return-gmail.eml` | 778 ms | 200, QF504 and QF527, as expected |
+| `structured/boarding-pass.pkpass` | 437 ms | 200, QF527, as expected |
+| Paste `booking` + 49,000 spaces + `!` | 923 ms | 200, "No booking found", as expected |
+| Throwaway account | | deleted |
+
+Worker threads start on Vercel (Node 22 serverless), so the 5 s ceiling applies in production. Times include cold start and the US-to-sandbox network.
