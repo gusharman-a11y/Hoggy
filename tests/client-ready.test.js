@@ -20,7 +20,7 @@ const LISTING = { kind: 'conference', name: 'Queensland Rural Medicine Update ' 
   contactEmail: 'events@rdsq.example.org', authorised: true };
 
 async function startServer(t, extra = {}, dir) {
-  dir = dir || fs.mkdtempSync(path.join(os.tmpdir(), 'hoggy-cr-')); const port = 20000 + Math.floor(Math.random() * 30000);
+  dir = dir || fs.mkdtempSync(path.join(os.tmpdir(), 'hoggy-cr-')); const port = require('./_port.js').freePort();
   const env = { ...process.env, PORT: String(port), HOGGY_DATA: dir, HOST: '127.0.0.1', HOGGY_ADMIN_KEY: 'test-admin-key', HOGGY_ADMINS: 'admin@example.com', ...(extra.DATABASE_URL ? {} : TDB.isolate(t, extra.schema)), ...extra };
   delete env.schema;
   const srv = spawn(process.execPath, [path.join(ROOT, 'server.js')], { env, stdio: ['ignore', 'pipe', 'pipe'] });

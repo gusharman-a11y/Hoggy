@@ -1,0 +1,40 @@
+MIME-Version: 1.0
+Date: Wed, 10 Feb 2027 18:41:00 +1100
+Message-ID: <d8ef497f9f10c4924853bb7ffc2b1bd2@mail.example>
+From: IHG Hotels & Resorts <reservations@ihg.example>
+To: Sam Example <sam.example.md@gmail.com>
+Subject: Reservation confirmation 61552908
+Content-Type: multipart/alternative; boundary="0000000000006974ce5ac660"
+
+--0000000000006974ce5ac660
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+Dear Dr Example,
+
+Thank you for choosing Holiday Inn Express Melbourne Southbank.
+
+Confirmation number: 61552908
+Arrival date: 05/05/2027
+Departure date: 07/05/2027
+Room type: 1 King Bed
+Hotel address: 26 Southgate Ave, Southbank VIC 3006, Australia
+
+This is a synthetic test fixture. Names, references and addresses are made =
+up.
+
+
+--0000000000006974ce5ac660
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html><html><head><meta charset=3D"utf-8"></head><body style=3D"fo=
+nt-family:Arial,sans-serif"><div>Dear Dr Example,</div><br><div>Thank you f=
+or choosing Holiday Inn Express Melbourne Southbank.</div><br><div>Confirma=
+tion number: 61552908</div><div>Arrival date: 05/05/2027</div><div>Departur=
+e date: 07/05/2027</div><div>Room type: 1 King Bed</div><div>Hotel address:=
+ 26 Southgate Ave, Southbank VIC 3006, Australia</div><p style=3D"color:#77=
+7">This is a synthetic test fixture. Names, references and addresses are ma=
+de up.</p></body></html>
+
+--0000000000006974ce5ac660--

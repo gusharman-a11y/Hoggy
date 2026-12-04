@@ -1,0 +1,46 @@
+MIME-Version: 1.0
+Date: Fri, 12 Feb 2027 08:14:22 +1100
+Message-ID: <fwd117@mail.gmail.com>
+From: Sam Example <sam.example.md@gmail.com>
+To: dr-0123456789abcdef0123@receipts.example.test
+Subject: Fwd: See you soon
+Content-Type: multipart/alternative; boundary="000000000000c45147dee729"
+
+--000000000000c45147dee729
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+---------- Forwarded message ---------
+From: Ovolo Hotels <stay@ovolohotels.example>
+Date: Wed, 10 Feb 2027 at 18:41
+Subject: See you soon
+To: <sam.example.md@gmail.com>
+
+
+Welcome to Ovolo Laneways.
+
+Reservation number: OVL-8812
+Arrival: Wednesday 19 May 2027
+Departure: Friday 21 May 2027
+19 Little Bourke St, Melbourne VIC 3000, Australia
+
+This is a synthetic test fixture. Names, references and addresses are made =
+up.
+
+
+--000000000000c45147dee729
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"ltr"><br><div class=3D"gmail_quote"><div dir=3D"ltr" class=3D"g=
+mail_attr">---------- Forwarded message ---------<br>From: <strong class=3D=
+"gmail_sendername">Ovolo Hotels</strong> &lt;stay@ovolohotels.example&gt;<b=
+r>Date: Wed, 10 Feb 2027 at 18:41<br>Subject: See you soon<br>To: &lt;sam.e=
+xample.md@gmail.com&gt;<br></div><br><br><div>Welcome to Ovolo Laneways.</d=
+iv><br><div>Reservation number: OVL-8812</div><div>Arrival: Wednesday 19 Ma=
+y 2027</div><div>Departure: Friday 21 May 2027</div><div>19 Little Bourke S=
+t, Melbourne VIC 3000, Australia</div><p style=3D"color:#777">This is a syn=
+thetic test fixture. Names, references and addresses are made up.</p></div>=
+</div>
+
+--000000000000c45147dee729--

@@ -160,7 +160,7 @@ test('every published course file ships and the copy stays honest', () => {
 
 /* ---------- server: /api/courses and certificates in synced state ---------- */
 test('server: /api/courses and certificates persist through state sync', async (t) => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'hoggy-c-')), port = 20000 + Math.floor(Math.random() * 20000);
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'hoggy-c-')), port = require('./_port.js').freePort();
   const srv = spawn(process.execPath, [path.join(ROOT, 'server.js')], { env: { ...process.env, PORT: String(port), HOGGY_DATA: dir, HOST: '127.0.0.1', ...TDB.isolate(t) }, stdio: 'ignore' });
   t.after(() => srv.kill());
   const B = `http://127.0.0.1:${port}`, H = { 'X-Requested-With': 'hoggy', 'Content-Type': 'application/json' };

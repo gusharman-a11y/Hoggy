@@ -8,7 +8,7 @@ const { spawn } = require('node:child_process'), path = require('node:path'), fs
 const ROOT = path.join(__dirname, '..', '..');
 
 async function startServer(live) {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'hoggy-e2e-')), port = 21000 + Math.floor(Math.random() * 20000);
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'hoggy-e2e-')), port = require('../_port.js').freePort();
   const env = { ...process.env, PORT: String(port), HOST: '127.0.0.1', HOGGY_DATA: dir, DATABASE_URL: '', HOGGY_ADMIN_KEY: '', HOGGY_ADMINS: '', ANTHROPIC_API_KEY: '' };
   delete env.HOGGY_MAIL_LIVE; if (live) env.HOGGY_MAIL_LIVE = '1';
   const srv = spawn(process.execPath, [path.join(ROOT, 'server.js')], { env, stdio: ['ignore', 'pipe', 'pipe'] });

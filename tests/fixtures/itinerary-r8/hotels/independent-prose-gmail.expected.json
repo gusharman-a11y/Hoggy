@@ -1,0 +1,18 @@
+{
+ "provenance": "synthetic",
+ "door": "upload",
+ "wrapper": "gmail",
+ "type": "booking",
+ "items": [
+  {
+   "kind": "stay",
+   "critical": {
+    "property": "The Tasman, Hobart",
+    "checkin": "2027-04-09",
+    "checkout": "2027-04-12",
+    "ref": "TAS-77102"
+   }
+  }
+ ],
+ "note": "An independent hotel writing in a sentence. A miss is fine; a wrong reading is not."
+}

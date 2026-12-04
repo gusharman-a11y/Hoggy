@@ -1,0 +1,30 @@
+MIME-Version: 1.0
+Date: Fri, 12 Feb 2027 08:14:22 +1100
+From: Sam Example <sam.example@health.example>
+To: dr-0123456789abcdef0123@receipts.example.test
+Subject: FW: Important: a change to your flight
+Content-Type: text/plain; charset=utf-8
+
+see below
+
+________________________________
+From: Qantas <no-reply@qantas.example>
+Sent: Wednesday, 10 February 2027 4:12 PM
+To: Sam Example <sam.example@health.example>
+Subject: Important: a change to your flight
+
+Dear Dr Example
+
+We've had to change the time of your flight. Your new details are:
+
+Booking reference: 6HTR2K
+QF 419 Monday 15 March 2027
+Depart Sydney (SYD) 10:45
+Arrive Melbourne (MEL) 12:20
+
+Previously:
+QF 419 Monday 15 March 2027
+Depart Sydney (SYD) 10:00
+Arrive Melbourne (MEL) 11:35
+
+You don't need to do anything if the new time suits you.

@@ -942,7 +942,7 @@ async function handler(req, res) {
       }
       if (now() - lastHk > 600e3) housekeep();
     }
-    if (p === '/healthz') { const n = (await db.get("SELECT COUNT(*) n FROM conferences WHERE status='published'")).n; return json(res, 200, { ok: true, db: db.kind, conferences: n, reader: await ITIN_READER.selfTest(), ...(ITIN_READER.reason() ? { readerReason: ITIN_READER.reason() } : {}) }); }
+    if (p === '/healthz') { const n = (await db.get("SELECT COUNT(*) n FROM conferences WHERE status='published'")).n; return json(res, 200, { ok: true, db: db.kind, conferences: n, reader: await ITIN_READER.quickMode(1500), ...(ITIN_READER.reason() ? { readerReason: ITIN_READER.reason() } : {}) }); /* within 2 s: "testing" while the self-test runs on (review r8, fix 8) */ }
     if (p.startsWith('/api/')) return await api(req, res, url);
     if (req.method !== 'GET' && req.method !== 'HEAD') { res.writeHead(405); return res.end(); }
     if (await pages(req, res, url)) return;

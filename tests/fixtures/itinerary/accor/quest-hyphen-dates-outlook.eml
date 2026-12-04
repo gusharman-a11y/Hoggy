@@ -1,0 +1,47 @@
+MIME-Version: 1.0
+Date: Fri, 12 Feb 2027 08:14:22 +1100
+Message-ID: <fwd105@mail.gmail.com>
+From: Sam Example <sam.example.md@gmail.com>
+To: dr-0123456789abcdef0123@receipts.example.test
+Subject: FW: Your Quest Mascot booking confirmation
+Content-Type: multipart/alternative; boundary="000000000000c9e1074f5b3f"
+
+--000000000000c9e1074f5b3f
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+
+
+________________________________
+From: Quest Apartment Hotels <stay@questapartments.example>
+Sent: Wednesday, 10 February 2027 6:41 PM
+To: Sam Example <sam.example.md@gmail.com>
+Subject: Your Quest Mascot booking confirmation
+
+Quest Mascot
+108 Bourke Rd, Mascot NSW 2020, Australia
+
+Booking ID: QM-220871
+Check In: Fri 07-May-2027
+Check Out: Mon 10-May-2027
+Guest Name: Sam Example
+
+This is a synthetic test fixture. Names, references and addresses are made =
+up.
+
+
+--000000000000c9e1074f5b3f
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div><br></div><hr style=3D"display:inline-block;width:98%"><div id=3D"divR=
+plyFwdMsg"><b>From:</b> Quest Apartment Hotels &lt;stay@questapartments.exa=
+mple><br><b>Sent:</b> Wednesday, 10 February 2027 6:41 PM<br><b>To:</b> Sam=
+ Example<br><b>Subject:</b> Your Quest Mascot booking confirmation</div><di=
+v><div>Quest Mascot</div><div>108 Bourke Rd, Mascot NSW 2020, Australia</di=
+v><br><div>Booking ID: QM-220871</div><div>Check In: Fri 07-May-2027</div><=
+div>Check Out: Mon 10-May-2027</div><div>Guest Name: Sam Example</div><p st=
+yle=3D"color:#777">This is a synthetic test fixture. Names, references and =
+addresses are made up.</p></div>
+
+--000000000000c9e1074f5b3f--

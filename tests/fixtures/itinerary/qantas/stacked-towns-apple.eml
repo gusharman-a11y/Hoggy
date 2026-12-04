@@ -1,0 +1,53 @@
+MIME-Version: 1.0
+Date: Fri, 12 Feb 2027 08:14:22 +1100
+Message-ID: <fwd107@mail.gmail.com>
+From: Sam Example <sam.example.md@gmail.com>
+To: dr-0123456789abcdef0123@receipts.example.test
+Subject: Fwd: Your Qantas itinerary - booking reference B3VWQ8
+Content-Type: multipart/alternative; boundary="000000000000f0935e4cd592"
+
+--000000000000f0935e4cd592
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+
+
+Begin forwarded message:
+
+From: Qantas <bookings@qantas.example>
+Subject: Your Qantas itinerary - booking reference B3VWQ8
+Date: 10 February 2027 at 6:41:00 pm AEDT
+To: Sam Example <sam.example.md@gmail.com>
+
+Hi Sam,
+
+Booking reference: B3VWQ8
+
+QF 401
+Depart Sydney 6:00am Tue 4 May
+Arrive Melbourne 7:35am Tue 4 May
+
+QF 456
+Depart Melbourne 5:30pm Fri 7 May
+Arrive Sydney 6:55pm Fri 7 May
+
+This is a synthetic test fixture. Names, references and addresses are made =
+up.
+
+
+--000000000000f0935e4cd592
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div><br><blockquote type=3D"cite"><div>Begin forwarded message:</div><br><=
+div><b>From: </b>Qantas &lt;bookings@qantas.example><br><b>Subject: </b>You=
+r Qantas itinerary - booking reference B3VWQ8<br><b>Date: </b>10 February 2=
+027 at 6:41:00 pm AEDT<br><b>To: </b>Sam Example</div><br><div>Hi Sam,</div=
+><br><div>Booking reference: B3VWQ8</div><br><div>QF 401</div><div>Depart S=
+ydney 6:00am Tue 4 May</div><div>Arrive Melbourne 7:35am Tue 4 May</div><br=
+><div>QF 456</div><div>Depart Melbourne 5:30pm Fri 7 May</div><div>Arrive S=
+ydney 6:55pm Fri 7 May</div><p style=3D"color:#777">This is a synthetic tes=
+t fixture. Names, references and addresses are made up.</p></blockquote></d=
+iv>
+
+--000000000000f0935e4cd592--

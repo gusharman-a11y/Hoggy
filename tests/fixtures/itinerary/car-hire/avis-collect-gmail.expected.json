@@ -1,0 +1,20 @@
+{
+  "provenance": "synthetic",
+  "door": "forward",
+  "wrapper": "gmail",
+  "type": "booking",
+  "items": [
+    {
+      "kind": "car",
+      "critical": {
+        "company": "Avis",
+        "pickup": "HBA",
+        "pickupTime": "2027-05-20T10:15",
+        "return": "HBA",
+        "returnTime": "2027-05-23T16:00",
+        "ref": "55319027AU"
+      }
+    }
+  ],
+  "note": "\"Collect:\" for pick-up, day-first dates."
+}

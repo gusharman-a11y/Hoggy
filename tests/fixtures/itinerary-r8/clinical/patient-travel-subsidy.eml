@@ -1,0 +1,22 @@
+MIME-Version: 1.0
+Date: Fri, 12 Feb 2027 08:14:22 +1100
+From: Sam Example <sam.example.md@gmail.com>
+To: dr-0123456789abcdef0123@receipts.example.test
+Subject: Fwd: Travel booked
+Content-Type: text/plain; charset=utf-8
+
+---------- Forwarded message ---------
+From: Patient Travel Office <travel@health.example>
+Date: Wed, 10 Feb 2027 at 18:41
+Subject: Travel booked
+To: <sam.example.md@gmail.com>
+
+Hi Sam, travel is booked for your clinic on the 16th.
+
+Booking reference: PT88K2
+Traveller: MR JOHN CITIZEN
+QF 2301 Tuesday 16 March 2027
+Depart Mount Isa (ISA) 06:10
+Arrive Brisbane (BNE) 08:30
+
+He has been told to bring his tablets and his referral.

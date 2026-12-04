@@ -1,0 +1,30 @@
+MIME-Version: 1.0
+Date: Fri, 12 Feb 2027 08:14:22 +1100
+From: Sam Example <sam.example.md@gmail.com>
+To: dr-0123456789abcdef0123@receipts.example.test
+Subject: Fwd: Jetstar Flight Itinerary for booking W4LLT9
+Content-Type: multipart/mixed; boundary="j_out"
+
+--j_out
+Content-Type: text/plain
+
+fyi
+--j_out
+Content-Type: message/rfc822
+Content-Disposition: attachment; filename="Jetstar itinerary.eml"
+
+MIME-Version: 1.0
+Date: Mon, 8 Feb 2027 10:02:11 +1100
+From: Jetstar <itineraries@jetstar.example>
+To: sam.example.md@gmail.com
+Subject: Jetstar Flight Itinerary for booking W4LLT9
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: base64
+
+PGh0bWw+PGJvZHk+PHA+VGhhbmtzIGZvciBib29raW5nIHdpdGggSmV0c3Rhci48L3A+PHA+Qm9v
+a2luZyByZWZlcmVuY2UgPHN0cm9uZz5XNExMVDk8L3N0cm9uZz48L3A+CjxkaXY+PGI+V2VkIDI0
+IE1hciAyMDI3PC9iPjwvZGl2PjxkaXY+SlEgNTAxIFN0YXJ0ZXI8L2Rpdj48ZGl2PlN5ZG5leSAo
+VDIpIHRvIE1lbGJvdXJuZSBUdWxsYW1hcmluZSAoVDQpPC9kaXY+PGRpdj5EZXBhcnRzIDA2OjAw
+PC9kaXY+PGRpdj5BcnJpdmVzIDA3OjM1PC9kaXY+CjxwPlBhc3NlbmdlciAxOiBEUiBTQU0gRVhB
+TVBMRTwvcD48L2JvZHk+PC9odG1sPg==
+--j_out--

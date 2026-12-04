@@ -57,7 +57,7 @@ test('coverage: validation and link attributes', () => {
 
 /* ---------- server ---------- */
 async function startServer(t, extra = {}) {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'hoggy-top-')), port = 20000 + Math.floor(Math.random() * 30000);
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'hoggy-top-')), port = require('./_port.js').freePort();
   let srv; t.after(() => srv.kill());
   const env = { ...process.env, PORT: String(port), HOGGY_DATA: dir, HOST: '127.0.0.1', HOGGY_ADMIN_KEY: 'test-admin-key', HOGGY_ADMINS: 'admin@example.com', HOGGY_REPORT_MIN_AGE_H: '0', ...TDB.isolate(t), ...extra };
   srv = spawn(process.execPath, [path.join(ROOT, 'server.js')], { env, stdio: ['ignore', 'pipe', 'pipe'] });

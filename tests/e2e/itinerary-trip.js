@@ -19,7 +19,7 @@ const GOOGLE = 'https://www.google.com/maps/dir/?api=1&origin=Brisbane%20Interna
 const APPLE = 'https://maps.apple.com/?saddr=Brisbane%20International%20Airport%20(BNE)&daddr=Sofitel%20Brisbane%20Central%2C%20249%20Turbot%20St%2C%20Brisbane%20City%20QLD%204000&dirflg=d';
 
 async function startServer() {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'hoggy-e2e-')), port = 21000 + Math.floor(Math.random() * 20000);
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'hoggy-e2e-')), port = require('../_port.js').freePort();
   const env = { ...process.env, PORT: String(port), HOST: '127.0.0.1', HOGGY_DATA: dir, DATABASE_URL: '', HOGGY_ADMIN_KEY: '', HOGGY_ADMINS: '', ANTHROPIC_API_KEY: '' }; delete env.HOGGY_MAIL_LIVE;
   const srv = spawn(process.execPath, [path.join(ROOT, 'server.js')], { env, stdio: ['ignore', 'pipe', 'pipe'] });
   let log = ''; srv.stdout.on('data', d => log += d); srv.stderr.on('data', d => log += d);

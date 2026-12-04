@@ -9,7 +9,7 @@ const ROOT = path.join(__dirname, '..');
 const read = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
 
 async function startServer(t, extra = {}) {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'hoggy-it-')), port = 20000 + Math.floor(Math.random() * 30000);
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'hoggy-it-')), port = require('./_port.js').freePort();
   const env = { ...process.env, PORT: String(port), HOGGY_DATA: dir, HOST: '127.0.0.1', ...TDB.isolate(t), ...extra };
   for (const k of Object.keys(env)) if (env[k] === undefined) delete env[k];
   const srv = spawn(process.execPath, [path.join(ROOT, 'server.js')], { env, stdio: ['ignore', 'pipe', 'pipe'] });
@@ -974,4 +974,49 @@ test('slice 4: the reader self-test runs inside a request, not at start-up; a wo
   const h2 = await (await fetch(S.B + '/healthz')).json();
   assert.deepEqual([h2.reader, h2.readerReason], ['worker', undefined], 'one worker that answers proves the mode');
   assert.match(S.log(), /^itinerary reader: inline \(no worker running after 300 ms\)$/m); assert.match(S.log(), /^itinerary reader: worker$/m);
+});
+
+/* ---------- review r8: fixes 1 to 6, 8 and 9 ---------- */
+const R8 = f => fs.readFileSync(path.join(__dirname, 'fixtures', 'itinerary-r8', f));
+const crit = async (buf, name) => (await ING.ingestFixture(buf, { name })).items.map(i => I.criticalOf(i));
+test('r8 fixes 1-5: stay dates in more forms, names end before the verb, stacked Air New Zealand legs, Collection, rail from text', async () => {
+  const want = async (dir, f) => { const exp = JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', dir, f.replace(/\.[a-z]+$/, '.expected.json')), 'utf8')).items.map(i => i.critical);
+    const got = await crit(fs.readFileSync(path.join(__dirname, 'fixtures', dir, f)), path.basename(f));
+    assert.equal(got.length, exp.length, f); for (const [k, e] of exp.entries()) for (const key of Object.keys(e)) assert.equal(String(got[k][key]).toUpperCase(), String(e[key]).toUpperCase(), `${f}: ${key}`); };
+  for (const f of ['hotels/novotel-slash-dates-raw.eml', 'hotels/crowne-plaza-hyphen-dates-outlook.eml', 'expedia/wotif-hotel-raw.eml', 'expedia/package-yearless-gmail.eml', 'airbnb/date-range-paste.txt',
+    'hotels/hilton-updated-gmail.eml', 'air-new-zealand/towns-yearless-gmail.eml', 'car-hire/europcar-collection-outlook.eml', 'rail/nsw-trainlink-text-raw.eml']) await want('itinerary-r8', f);
+  /* the same forms in fixtures of our own, written before the readers were checked against them */
+  for (const f of ['hilton/ihg-slash-dates-raw.eml', 'accor/quest-hyphen-dates-outlook.eml', 'airbnb/holiday-rental-paste.txt', 'qantas/stacked-towns-apple.eml', 'virgin-australia/dates-after-times-raw.eml', 'car-hire/avis-collect-gmail.eml',
+    'rail/queensland-rail-overnight-raw.eml', 'marriott/name-before-verb-outlook.eml', 'accor/welcome-to-gmail.eml']) await want('itinerary', f);
+  assert.deepEqual(RD.dateRange('12–15 Apr 2027 · 3 nights', NOW), ['2027-04-12', '2027-04-15']);
+});
+
+test('r8 fix 6: care homes are not stays, and "Resident:" is read as a name', async () => {
+  assert.deepEqual(await crit(R8('clinical/respite-booking.eml'), 'respite-booking.eml'), []);
+  assert.deepEqual(await crit(FX('negatives/aged-care-admission.eml'), 'aged-care-admission.eml'), []);
+  for (const w of ['Respite stay', 'Example Nursing Home', 'Sunset Care Home', 'Example Hospice']) assert.deepEqual(RD.genericStay(`Your booking at ${w} is confirmed.\nBooking number: 55120\nCheck-in: 15 March 2027\nCheck-out: 29 March 2027`, '', NOW, 'AU'), [], w);
+  const [st] = RD.genericStay('Your booking at Quest Chermside is confirmed.\nBooking number: 55120\nCheck-in: 15 March 2027\nCheck-out: 29 March 2027\nResident: Mrs Jane Citizen', '', NOW, 'AU');
+  assert.deepEqual(st._names, ['Jane Citizen']);
+});
+
+test('r8 fix 8: /healthz answers within 2 s while the self-test runs on; a frozen process does not use up the deadline', async (t) => {
+  const S = await startServer(t, { NODE_OPTIONS: `--require ${path.join(__dirname, '_slow-worker.js')}`, HOGGY_TEST_SLOW_WORKERS: '2', HOGGY_TEST_SELFTEST_MS: '2500,2500' });
+  const t0 = Date.now(), h = await (await fetch(S.B + '/healthz')).json(), took = Date.now() - t0;
+  assert.ok(took < 2000, `answered in ${took} ms`); assert.equal(h.reader, 'testing');
+  await new Promise(r => setTimeout(r, 5500));
+  assert.deepEqual(await (await fetch(S.B + '/healthz')).json().then(x => [x.reader, x.readerReason]), ['inline', 'no worker running after 2500 ms']);
+  /* a process frozen for 3 s (here: the event loop held) does not count against a 1.5 s deadline */
+  const r = spawnSync(process.execPath, ['--require', path.join(__dirname, '_slow-worker.js'), '-e', `
+    const W = require(${JSON.stringify(path.join(ROOT, 'lib/itinerary-worker.js'))});
+    const p = W.viaWorker({ text: 'x' }, { now: 0, country: 'AU', ms: 1500 }); const until = Date.now() + 3000; while (Date.now() < until) {}
+    const keep = setInterval(() => {}, 1000), thaw = Date.now(); p.then(x => { process.stdout.write(JSON.stringify({ after: Date.now() - thaw, reason: x.reason })); clearInterval(keep); });`], { env: { ...process.env, HOGGY_TEST_SLOW_WORKERS: '1' }, encoding: 'utf8' });
+  const o = JSON.parse(r.stdout); assert.ok(o.after >= 1000, `the deadline moved on by the frozen time: ${o.after} ms after the thaw`); assert.equal(o.reason, 'no worker running after 1500 ms');
+});
+
+test('r8 fix 9: test servers take a free port from the system', () => {
+  const { freePort } = require('./_port.js'), p = freePort();
+  assert.ok(p > 0 && p < 65536);
+  const r = spawnSync(process.execPath, ['-e', `require('node:net').createServer().listen(${p}, '127.0.0.1', function () { this.close(); process.stdout.write('ok'); })`], { encoding: 'utf8' });
+  assert.equal(r.stdout, 'ok', 'the port can be listened on');
+  for (const f of ['itinerary.test.js', 'reviews.test.js', 'pg.test.js', 'hoggy.test.js', 'e2e/itinerary-trip.js']) assert.doesNotMatch(read('tests/' + f), /Math\.random\(\) \* \d{5}/, f + ' takes a free port');
 });
