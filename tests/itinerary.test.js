@@ -1236,3 +1236,207 @@ test('r10 fixes 6 and 7: a changed card shows its change lines only; a stay read
   assert.deepEqual([st.tripId, st.to.addr, st.startTz], ['trip-a', '249 Turbot St, Brisbane City QLD 4000', 'Australia/Brisbane']);
   assert.ok(!I.whyLines(st).includes('Time zone not known'));
 });
+
+/* ---------- slice 6: share links (S6, S7, Gate 5.4) ---------- */
+async function shareServer(t) {
+  const S = await startServer(t, { HOGGY_MAIL_LIVE: '1' }), a = client(S.B), email = `zy${Date.now()}@example.com`;
+  await a.register(email, 'Dr Sam Zylberstein');
+  await a.call('/api/state', { method: 'PUT', body: JSON.stringify({ state: { trips: [{ id: 'trip-a', confId: 'ages-asm-2027', tag: 'ages27', status: 'planned' }] }, baseRev: 0 }) });
+  const post = body => a.call('/api/itinerary/items', { method: 'POST', body: JSON.stringify({ tripId: 'trip-a', ...body }) });
+  await post({ kind: 'flight', details: { flight: 'QF504', seat: 'SEAT77Q', passengers: ['Sam Zylberstein'], note: 'NOTE-SECRET-1' }, from: { code: 'SYD' }, to: { code: 'BNE' }, startLocal: '2027-03-03T07:05', endLocal: '2027-03-03T08:35', providerRef: 'SECRETREF9' });
+  await post({ kind: 'stay', title: '<script>alert(1)</script> Hotel', to: { name: '<script>alert(1)</script> Hotel', addr: '1 Secret Lane, Brisbane City QLD 4000', country: 'AU' }, startLocal: '2027-03-03', endLocal: '2027-03-06', providerRef: 'STAYREF88' });
+  const [, h] = await post({ kind: 'other', title: 'HIDDEN-ONE dinner', from: { name: 'Riverbar', addr: 'Brisbane', country: 'AU' }, startLocal: '2027-03-04T19:00', hideShared: true });
+  await a.call('/api/itinerary/import', { method: 'POST', body: JSON.stringify({ tripId: 'trip-a', text: 'Booking reference: REVONLY1\nPassenger: DR SAM ZYLBERSTEIN\n\nQF999 Friday 05 March 2027\nDepart Brisbane (BNE) 10:00\nArrive Sydney (SYD) 11:30\n' }) });
+  const me = (await a.call('/api/me'))[1].user;
+  const make = body => a.call('/api/itinerary/shares', { method: 'POST', body: JSON.stringify({ tripId: 'trip-a', ...body }) });
+  const get = async (pathname) => { const r = await fetch(S.B + pathname); return { status: r.status, headers: Object.fromEntries([...r.headers].filter(([k]) => k !== 'date' && k !== 'keep-alive' && k !== 'connection')), body: await r.text() }; };
+  return { S, a, email, me, make, get, hidden: h.item };
+}
+test('Gate 5.4: the token, the page and its calendar file with the defaults, nothing private in either', async (t) => {
+  const { S, a, email, me, make, get } = await shareServer(t);
+  const [s1, j1] = await make({});
+  assert.equal(s1, 201); const token = j1.url.split('/t/')[1];
+  assert.match(token, /^[A-Za-z0-9_-]{24}$/, '144 bits, URL-safe');
+  assert.deepEqual(j1.share.options, { refs: false, address: true, fullName: false }, 'decision 7 defaults');
+  assert.equal(new Date(j1.share.expires).toISOString().slice(0, 10), '2027-03-20', '14 days after the trip\'s last day (6 March)');
+  /* only the hash is stored */
+  if (!TDB.PG) { const { DatabaseSync } = require('node:sqlite'), d = new DatabaseSync(path.join(S.dir, 'hoggy.db')); const row = d.prepare('SELECT * FROM itin_shares').get(); d.close(); assert.ok(!JSON.stringify(row).includes(token)); assert.equal(row.token_hash, require('node:crypto').createHash('sha256').update(token).digest('hex')); }
+  const pg = await get('/t/' + token), ic = await get(`/t/${token}.ics`);
+  assert.equal(pg.status, 200); assert.equal(ic.status, 200);
+  for (const r of [pg, ic]) {
+    assert.equal(r.headers['cache-control'], 'private, no-store'); assert.equal(r.headers['x-robots-tag'], 'noindex, nofollow'); assert.equal(r.headers['referrer-policy'], 'no-referrer'); assert.equal(r.headers['set-cookie'], undefined, 'no cookie');
+    for (const secret of ['SECRETREF9', 'STAYREF88', 'REVONLY1', 'QF999', 'HIDDEN-ONE', 'Zylberstein', 'ZYLBERSTEIN', email, me.inbox.split('@')[0], 'SEAT77Q', 'NOTE-SECRET-1', '$']) assert.ok(!r.body.includes(secret), `${secret} is not shared`);
+  }
+  assert.match(pg.body, /<meta name="robots" content="noindex,nofollow">/); assert.match(pg.body, /Sam’s trip/); assert.match(pg.body, /AGES Annual Scientific Meeting 2027/);
+  assert.match(pg.body, /7:05 am AEDT Sydney SYD <span aria-hidden="true">→<\/span><span class="sr-only">to<\/span> 8:35 am AEST Brisbane BNE/, 'the same times and zones as the app');
+  assert.match(pg.body, /1 Secret Lane, Brisbane City QLD 4000/, 'hotel address on by default');
+  assert.match(pg.body, /&lt;script&gt;alert\(1\)&lt;\/script&gt; Hotel/); assert.doesNotMatch(pg.body, /<script>alert/, 'escaped');
+  assert.doesNotMatch(pg.body, /<script|<img|src="https?:|href="https?:\/\/(?!www\.google\.com\/maps|maps\.apple\.com)/, 'no script and nothing from elsewhere but map links');
+  assert.match(ic.body, /BEGIN:VCALENDAR/); assert.match(ic.body, /DTSTART:20270302T200500Z/, '07:05 AEDT is 20:05 UTC the day before');
+  const robots = await get('/robots.txt'); assert.match(robots.body, /Disallow: \/t\//); assert.doesNotMatch((await get('/sitemap.xml')).body, /\/t\//);
+  assert.doesNotMatch(S.log(), new RegExp(token), 'the token is never logged');
+  /* views counted */
+  assert.equal((await a.call('/api/itinerary/shares'))[1].shares[0].views, 2);
+});
+
+test('Gate 5.4: unknown, revoked and expired links are one identical 404; a miss costs what a hit does; 60 a minute', async (t) => {
+  const { S, a, make, get } = await shareServer(t);
+  const [, j] = await make({}), token = j.url.split('/t/')[1];
+  const unknown = await get('/t/' + 'A'.repeat(24)), malformed = await get('/t/short'), malformedIcs = await get('/t/' + 'B'.repeat(24) + '.ics');
+  const hits = [], misses = [];
+  for (let k = 0; k < 8; k++) { let t0 = Date.now(); await get('/t/' + token); hits.push(Date.now() - t0); t0 = Date.now(); await get('/t/' + 'C'.repeat(23) + k); misses.push(Date.now() - t0); }
+  const avg = x => x.reduce((s, v) => s + v, 0) / x.length;
+  assert.ok(Math.abs(avg(hits) - avg(misses)) < 40, `hit ${avg(hits)} ms, miss ${avg(misses)} ms`);
+  assert.equal((await a.call('/api/itinerary/shares/' + j.share.id, { method: 'DELETE' }))[0], 200);
+  const revoked = await get('/t/' + token);
+  const [, j2] = await make({}), t2 = j2.url.split('/t/')[1];
+  if (TDB.PG) await TDB.pgQuery(`UPDATE ${S.env.HOGGY_PG_SCHEMA}.itin_shares SET expires=1 WHERE id=$1`, [j2.share.id]);
+  else { const { DatabaseSync } = require('node:sqlite'), d = new DatabaseSync(path.join(S.dir, 'hoggy.db')); d.prepare('UPDATE itin_shares SET expires=1 WHERE id=?').run(j2.share.id); d.close(); }
+  const expired = await get('/t/' + t2);
+  for (const r of [malformed, malformedIcs, revoked, expired]) { assert.equal(r.status, 404); assert.equal(r.body, unknown.body, 'identical body'); assert.deepEqual(r.headers, unknown.headers, 'identical headers'); }
+  assert.match(unknown.body, /This link is no longer available/);
+  let last = 0; for (let k = 0; k < 70 && last !== 429; k++) last = (await get('/t/' + 'D'.repeat(24))).status;
+  assert.equal(last, 429, 'rate-limited per network');
+});
+
+test('Gate 5.4: each option changes only its own field; ownership; account deletion kills links', async (t) => {
+  const { S, a, make, get } = await shareServer(t);
+  const [, j] = await make({}), token = j.url.split('/t/')[1], base = (await get('/t/' + token)).body;
+  const show = async o => { await make({ options: o }); return (await get('/t/' + token)).body; };
+  const strip = s => s.replace(/Updated [^·]*·/, '');
+  let b = await show({ refs: true }); assert.match(b, /Ref SECRETREF9/); assert.match(b, /Ref STAYREF88/); assert.doesNotMatch(b, /Zylberstein/); assert.match(b, /1 Secret Lane/);
+  const noRefs = h => strip(h).replace(/<p class="sh-l3">Ref [A-Z0-9-]+<\/p>/g, '').replace(/ · Ref [A-Z0-9-]+/g, '').replace(/Ref [A-Z0-9-]+ · /g, '');
+  assert.equal(noRefs(b), noRefs(base), 'refs change only the references');
+  b = await show({ refs: false, address: false }); assert.doesNotMatch(b, /1 Secret Lane/); assert.doesNotMatch(b, /SECRETREF9/); assert.match(b, /Sam’s trip/);
+  b = await show({ address: true, fullName: true }); assert.match(b, /Sam Zylberstein’s trip/); assert.doesNotMatch(b, /SECRETREF9/); assert.match(b, /1 Secret Lane/);
+  assert.equal((await a.call('/api/itinerary/shares'))[1].shares.length, 1, 'one link per trip: options update the same link');
+  /* another doctor */
+  const b2 = client(S.B); await b2.register(`other${Date.now()}@example.com`, 'Other Person');
+  assert.deepEqual((await b2.call('/api/itinerary/shares'))[1].shares, []);
+  assert.equal((await b2.call('/api/itinerary/shares/' + j.share.id, { method: 'DELETE' }))[0], 404);
+  assert.equal((await b2.call('/api/itinerary/shares', { method: 'POST', body: JSON.stringify({ tripId: 'trip-a' }) }))[0], 404, 'not their trip');
+  assert.equal((await get('/t/' + token)).status, 200, 'still live');
+  /* deleting the account kills its links */
+  assert.equal((await a.call('/api/account', { method: 'DELETE', body: JSON.stringify({ password: 'correct-horse-battery' }) }))[0], 200);
+  assert.equal((await get('/t/' + token)).status, 404);
+});
+
+test('slice 6: the shared calendar file reads back with the same times (UTC instants), stays as all-day ranges, references only when on', () => {
+  const SH = require('../lib/itinerary-share.js');
+  const items = SH.redact([
+    I.validate({ kind: 'flight', details: { flight: 'QF504' }, from: { code: 'SYD' }, to: { code: 'BNE' }, startLocal: '2027-03-03T07:05', endLocal: '2027-03-03T08:35', providerRef: 'SECRETREF9' }, { now: NOW }).item,
+    I.validate({ kind: 'stay', title: 'Sofitel Brisbane Central', to: { name: 'Sofitel Brisbane Central', addr: '249 Turbot St, Brisbane City QLD 4000', country: 'AU' }, startLocal: '2027-03-03', endLocal: '2027-03-06' }, { now: NOW }).item
+  ].map((x, k) => ({ ...x, id: 'i' + k, status: 'active' })), SH.cleanOptions({}));
+  const cal = SH.calendar({ trip: { conf: { name: 'AGES Annual Scientific Meeting 2027', start: '2027-03-04', end: '2027-03-06', city: 'Brisbane' } }, items, opts: SH.cleanOptions({}), ownerName: 'Dr Sam Example' });
+  assert.match(cal, /X-WR-CALNAME:Sam’s trip/); assert.doesNotMatch(cal, /SECRETREF9|Example/);
+  const back = RD.readIcs(cal, { country: 'AU', cancels: [] });
+  const fl = back.find(x => x.kind === 'flight'); assert.deepEqual([fl.details.flight, fl.startLocal, fl.endLocal], ['QF504', '2027-03-03T07:05', '2027-03-03T08:35'], 'times survive the round trip');
+  assert.match(cal, /DTSTART;VALUE=DATE:20270303\r\nDTEND;VALUE=DATE:20270307/, 'a stay is an all-day range, end exclusive');
+  assert.match(SH.calendar({ trip: {}, items: SH.redact(items.map(i => ({ ...i, providerRef: 'SECRETREF9' })), SH.cleanOptions({ refs: true })), opts: SH.cleanOptions({ refs: true }), ownerName: 'Dr Sam Example' }), /DESCRIPTION:Ref SECRETREF9/);
+});
+
+/* ---------- review r12 (slice 6): fixes 1 to 9 ---------- */
+function r12Trip() {
+  const v = (x, id) => ({ ...I.validate(x, { now: NOW }).item, id, status: 'active' });
+  const items = [
+    v({ kind: 'flight', provider: 'Qantas', details: { flight: 'QF504' }, from: { code: 'SYD' }, to: { code: 'BNE' }, startLocal: '2027-03-03T07:05', endLocal: '2027-03-03T08:35' }, 'it-f1'),
+    v({ kind: 'stay', title: 'Sofitel Brisbane Central', to: { name: 'Sofitel Brisbane Central', addr: '249 Turbot St, Brisbane City QLD 4000', country: 'AU', lat: -27.4659, lng: 153.0262 }, startLocal: '2027-03-03', endLocal: '2027-03-06' }, 'it-s1'),
+    v({ kind: 'other', title: 'Dinner with Jo', from: { name: 'Gerard’s Bistro', addr: '14 James St, Fortitude Valley QLD 4006', country: 'AU' }, startLocal: '2027-03-04T19:00' }, 'it-o1'),
+    v({ kind: 'transfer', title: 'Shuttle to the venue', from: { name: 'Hotel lobby', country: 'AU' }, startLocal: '2027-03-05T07:30' }, 'it-t1'),
+    v({ kind: 'event', title: 'Faculty dinner', to: { name: 'Aria', addr: '1 Eagle St, Brisbane City QLD 4000', country: 'AU' }, startLocal: '2027-03-05', endLocal: '2027-03-05', details: { venue: 'Aria', venue_addr: '1 Eagle St, Brisbane City QLD 4000' } }, 'it-e1'),
+    v({ kind: 'flight', provider: 'Air New Zealand', details: { flight: 'NZ946' }, from: { code: 'AKL' }, to: { code: 'RAR' }, startLocal: '2027-03-07T10:00', endLocal: '2027-03-06T15:55' }, 'it-f2'),
+    v({ kind: 'flight', provider: 'Qantas', details: { flight: 'QF1' }, from: { code: 'SYD' }, to: { code: 'LHR' }, startLocal: '2027-03-08T15:55', endLocal: '2027-03-09T05:10' }, 'it-f3')
+  ];
+  const trip = { conf: { id: 'ages-asm-2027', name: 'AGES Annual Scientific Meeting 2027', start: '2027-03-04', end: '2027-03-06', city: 'Brisbane' } };
+  const SH = require('../lib/itinerary-share.js');
+  const page = (o, name) => { const opts = SH.cleanOptions(o || {}); return SH.page({ trip, items: SH.redact(items, opts), opts, ownerName: name == null ? 'Dr Sam Example' : name, token: 'x'.repeat(24) }); };
+  const cal = (o, name) => { const opts = SH.cleanOptions(o || {}); return SH.calendar({ trip, items: SH.redact(items, opts), opts, ownerName: name == null ? 'Dr Sam Example' : name }); };
+  return { SH, items, trip, page, cal };
+}
+const textOf = html => html.replace(/<span class="sr-only">[^<]*<\/span>/g, '').replace(/<[^>]+>/g, '').replace(/&#39;/g, "'").replace(/&amp;/g, '&');
+
+test('r12 fix 1: a typed dinner, transfer or other entry shows as the trip page shows it: time, title, then the place; no arrow without a destination', () => {
+  const { page } = r12Trip(), h = page();
+  const row = id => h.split('<li class="sh-row').find(x => x.includes(id)) || '';
+  const dinner = h.match(/<li class="sh-row k-other">.*?<\/li>/)[0];
+  assert.match(dinner, /<p class="sh-l1">7:00 pm AEST · Dinner with Jo<\/p><p class="sh-l2">Gerard’s Bistro<\/p>/, 'time, title, then the place');
+  assert.doesNotMatch(dinner, /→/, 'no arrow without a destination');
+  const shuttle = h.match(/<li class="sh-row k-transfer">.*?<\/li>/)[0];
+  assert.match(shuttle, /<p class="sh-l1">7:30 am( AEST)? · Shuttle to the venue<\/p><p class="sh-l2">Hotel lobby<\/p>/); assert.doesNotMatch(shuttle, /→/); void row;
+  assert.match(textOf(h), /Dinner with Jo/);
+});
+
+test('r12 fix 2: an arrival the day before shows −1 (U+2212), never +-1; the next day +1', () => {
+  const { page } = r12Trip(), h = page();
+  const rar = h.match(/<li class="sh-row k-flight"><p class="sh-l1">10:00 am NZDT Auckland AKL.*?<\/li>/)[0];
+  assert.match(rar, /3:55 pm GMT−10 <span class="sh-plus" aria-hidden="true">−1<\/span>/, 'AKL 10:00 to RAR 15:55 the day before');
+  assert.doesNotMatch(h, /\+-|\+−/);
+  assert.match(h, /<span class="sh-plus" aria-hidden="true">\+1<\/span><span class="sr-only">arrives the next day<\/span>/, 'SYD to LHR arrives the next day');
+});
+
+test('r12 fix 3: with Full name off the surname never shows (the five names in review 2A, and more)', () => {
+  const { SH, page, cal } = r12Trip();
+  const cases = [['Dr Sam Exampleson', 'Sam'], ['Dr Exampleson', ''], ['Exampleson, Sam', 'Sam'], ['S. Exampleson', ''], ['<img src=x onerror=1> Sam', ''],
+    ['Exampleson', ''], ['S Exampleson', ''], ['Exampleson, S.', ''], ['Prof. Exampleson', ''], ['A/Prof Kiri Te Rangi', 'Kiri'], ['Mary-Jane O’Neil', 'Mary-Jane'], ['Sam3 Exampleson', ''], ['', '']];
+  for (const [name, first] of cases) assert.equal(SH.shownName(name, false), first, JSON.stringify(name));
+  for (const [name, first] of cases) {
+    const h = page({}, name), c = cal({}, name), want = first ? `${first}’s trip` : 'Trip';
+    assert.match(h, new RegExp(`<h1>${want}</h1>`), name); assert.match(c, new RegExp(`X-WR-CALNAME:${want}\\r\\n`), name);
+    assert.doesNotMatch(h + c, /Exampleson|Rangi|O’Neil/, `${name}: no surname on the page or in the calendar`);
+  }
+  assert.equal(SH.shownName('Dr Sam Exampleson', true), 'Sam Exampleson', 'Full name on still shows it');
+});
+
+test('r12 fixes 4 and 5: Hotel address off removes the stay\'s street address and coordinates (map links and calendar); venue addresses stay', () => {
+  const { page, cal } = r12Trip();
+  const on = page({ address: true }), off = page({ address: false }), calOff = cal({ address: false });
+  assert.match(on, /-27\.4659/, 'with the address on, the coordinates are the destination');
+  for (const x of [off, calOff]) { assert.doesNotMatch(x, /-27\.4659|153\.0262/, 'no coordinates'); assert.doesNotMatch(x, /249 Turbot St/, 'no street address'); }
+  assert.match(off, /destination=Sofitel%20Brisbane%20Central"/, 'the map link goes by the hotel\'s name');
+  for (const x of [off, calOff]) assert.match(x, /Aria(, |\\, )1 Eagle St/, 'Aria, 1 Eagle St… stays');
+  assert.match(off, /Gerard’s Bistro/);
+});
+
+test('r12 fix 6: words for a screen reader: "to" for each arrow, map links named for their route, +1 read as words', () => {
+  const { page } = r12Trip(), h = page();
+  const arrows = (h.match(/→/g) || []).length; assert.ok(arrows >= 3);
+  assert.equal((h.match(/<span aria-hidden="true">→<\/span><span class="sr-only">to<\/span>/g) || []).length, arrows, 'every arrow is hidden and read as "to"');
+  assert.match(h, /aria-label="Directions from Brisbane Airport to Sofitel Brisbane Central in Google Maps">Google Maps<\/a>/);
+  assert.match(h, /aria-label="Directions from Brisbane Airport to Sofitel Brisbane Central in Apple Maps">Apple Maps<\/a>/);
+  const links = h.match(/<a [^>]*maps[^>]*>/g) || []; assert.ok(links.length >= 2 && links.every(a => /aria-label="Directions (from .+ )?to .+ in (Google|Apple) Maps"/.test(a)), 'every map link is named');
+  assert.match(h, /<span class="sr-only">arrives the next day<\/span>/); assert.match(h, /<span class="sr-only">arrives the day before<\/span>/);
+  assert.match(fs.readFileSync(path.join(__dirname, '..', 'styles.css'), 'utf8'), /\.sr-only\{position:absolute/, 'the shared page\'s stylesheet has sr-only');
+});
+
+test('r12 fix 7: print: a page may break between rows in a day, never inside a row; Add venue does not print', () => {
+  const css = fs.readFileSync(path.join(__dirname, '..', 'styles.css'), 'utf8');
+  assert.doesNotMatch(css, /\.sh-day\{[^}]*break-inside:avoid/, 'a day may break');
+  assert.doesNotMatch(css, /\.it-day\{[^}]*break-inside:avoid/, 'a trip-page day may break');
+  const print = css.slice(css.lastIndexOf('@media print{')).replace(/\/\*[\s\S]*?\*\//g, '');
+  const rule = print.match(/([^{}]*)\{break-inside:avoid;page-break-inside:avoid\}/), never = rule ? rule[1].split(',').map(x => x.trim()) : [];
+  for (const sel of ['.sh-row', '.sh-conn', '.sh-zone', 'body[data-route="trips"] .it-row', 'body[data-route="trips"] .it-conn', 'body[data-route="trips"] .it-zone']) assert.ok(never.includes(sel), sel + ' never splits');
+  assert.match(print, /\.sh-day h2,body\[data-route="trips"\] \.it-dh\{break-after:avoid/, 'a day heading stays with its first row');
+  assert.match(print, /body\[data-route="trips"\] \[data-act="it-venue"\]\{display:none!important\}/, 'Add venue does not print');
+});
+
+test('r12 fix 8: calendar UIDs are a hash, stable for each booking, never the internal id; the second-device line says the old link stops', () => {
+  const { cal, items } = r12Trip(), a = cal(), b = cal({ refs: true, address: false });
+  const uids = x => (x.match(/UID:[^\r]+/g) || []).map(u => u.slice(4));
+  assert.equal(uids(a).length, items.length + 1, 'one per booking and the conference');
+  for (const u of uids(a)) assert.match(u, /^[0-9a-f]{28}@hoggy$/);
+  for (const i of items) { assert.ok(!a.includes(i.id), 'no internal id'); assert.ok(uids(a).includes(I.uidOf(i.id) + '@hoggy')); }
+  assert.ok(!a.includes('ages-asm-2027'), 'not the conference id either');
+  assert.deepEqual(uids(a), uids(b), 'stable whatever the options');
+  assert.equal(new Set(uids(a)).size, uids(a).length, 'distinct');
+  assert.equal(I.uidOf('it-f1'), I.uidOf('it-f1')); assert.notEqual(I.uidOf('e1'), I.uidOf('f1'));
+  assert.match(fs.readFileSync(path.join(__dirname, '..', 'itin-share.js'), 'utf8'), /This link was made on another device\. Make a new one to copy it here\. The old link will stop working\.<\/p>/);
+});
+
+test('r12 fix 9: the itinerary\'s own first-load cost, built with and without it, is within the 40 KB (gzipped) budget', (t) => {
+  const W = require('../tools/itinerary-weight.js');
+  let r; try { r = W.measure(); } catch (e) { t.skip('needs the git history: ' + e.message); return; }
+  assert.ok(W.firstLoad().js.includes('lib/itinerary.js') && W.firstLoad().js.includes('app.js'));
+  assert.ok(!W.firstLoad().js.some(f => /itin-(doors|share)\.js/.test(f)), 'the import doors and the share sheet load on demand');
+  assert.ok(r.gzip.itinerary > 20 * 1024, `the measure finds the itinerary (${r.gzip.itinerary} bytes)`);
+  assert.ok(r.gzip.itinerary <= r.budget, `itinerary first-load cost ${(r.gzip.itinerary / 1024).toFixed(1)} KB gzipped, budget 40 KB`);
+});

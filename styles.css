@@ -1163,3 +1163,40 @@ div.it-main{cursor:default}
 .it-card h3{font:var(--t-meta-b);color:var(--muted);margin:0}
 .it-card-name{font:var(--t-title);margin:2px 0 6px;overflow-wrap:anywhere}
 .it-chips{display:flex;flex-wrap:wrap;gap:4px 12px;margin:0 0 6px}
+
+/* ---------- shared trip (/t/<token>, spec S7) and print (slice 6) ---------- */
+.share-page{background:var(--bg);color:var(--text)}
+.sh-main{max-width:720px;margin:0 auto;padding:24px 16px 48px}
+.sh-brand{font-weight:700;letter-spacing:.02em;color:var(--muted);margin:0 0 8px}
+.sh-head h1{margin:0 0 6px}
+.sh-conf{color:var(--muted);margin:0 0 12px}
+.sh-acts .btn{min-height:44px}
+.sh-tl{list-style:none;padding:0;margin:16px 0 0}
+.sh-day{margin:0 0 18px}
+.sh-day h2{font:var(--t-body-b);margin:0 0 6px;padding-bottom:4px;border-bottom:1px solid var(--line)}
+.sh-day ul{list-style:none;margin:0;padding:0}
+.sh-row{padding:8px 0;border-bottom:1px solid var(--line)}
+.sh-row p{margin:0}
+.sh-l2,.sh-l3{color:var(--muted);font:var(--t-meta)}
+.sh-zone,.sh-conn{padding:6px 0;color:var(--muted);font:var(--t-meta)}
+.sh-dir{display:block}
+.sh-dir a{display:inline-flex;align-items:center;min-height:44px}
+.sh-plus{font:var(--t-meta);vertical-align:super}
+.sh-foot{margin-top:24px;color:var(--muted);font:var(--t-meta)}
+.sh-gone{padding:48px 16px;text-align:center}
+.sh-opts{border:0;padding:0;margin:12px 0}
+.sh-opts .tick{display:flex;align-items:center;gap:8px;min-height:44px}
+.sh-links{list-style:none;padding:0;margin:0}
+.sh-links li{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px;border-bottom:1px solid var(--line)}
+.sh-more{margin:12px 0}
+@media print{
+  .share-page .sh-acts,.share-page .sh-dir{display:none}
+  .share-page,.share-page .sh-main{background:#fff;color:#000;max-width:none;padding:0}
+  .sh-l2,.sh-l3,.sh-zone,.sh-conn,.sh-conf,.sh-foot{color:#333}
+  body[data-route="trips"] .side,body[data-route="trips"] .nav,body[data-route="trips"] .it-acts,body[data-route="trips"] .it-banner,body[data-route="trips"] .app-foot,body[data-route="trips"] .btn,body[data-route="trips"] .chip,body[data-route="trips"] .net-banner{display:none!important}
+  /* a page may break between rows inside a day, never inside a row; a day's heading stays with its first row (review r12, fix 7) */
+  .sh-row,.sh-conn,.sh-zone,body[data-route="trips"] .it-row,body[data-route="trips"] .it-conn,body[data-route="trips"] .it-zone{break-inside:avoid;page-break-inside:avoid}
+  .sh-day h2,body[data-route="trips"] .it-dh{break-after:avoid;page-break-after:avoid}
+  body[data-route="trips"] [data-act="it-venue"]{display:none!important}
+  @page{size:A4;margin:14mm}
+}
