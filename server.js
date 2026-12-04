@@ -888,6 +888,35 @@ ${pt}`, 'AUD'); parsed = { ...pp, ...Object.fromEntries(Object.entries(parsed).f
   return json(res, 200, { ok: true, id });
 }
 
+/* A shared trip, /t/<token> and /t/<token>.ics (spec S7, Gate 5.4). No session, no cookie. Unknown, revoked, expired and
+   malformed tokens get one identical 404; every answer takes at least SHARE_FLOOR ms, so a miss costs what a hit does.
+   60 a minute per network. The token is hashed at once and never logged. */
+const SHARE_FLOOR = 80;
+async function shareRoute(req, res, p) {
+  const t0 = now(), SH = require('./lib/itinerary-share.js'), wait = () => new Promise(r => setTimeout(r, Math.max(0, SHARE_FLOOR - (now() - t0))));
+  if (await limited('t:' + netOf(clientIp(req)), 60, 60e3)) { await wait(); res.writeHead(429, { ...SH.HEADERS, 'Content-Type': 'text/plain; charset=utf-8', 'Retry-After': '60' }); return res.end('Too many requests'); }
+  const m = p.match(/^\/t\/([A-Za-z0-9_-]{1,64})(\.ics)?$/), tok = m && SH.TOKEN_RE.test(m[1]) ? m[1] : 'x'.repeat(24);
+  const row = await db.get('SELECT id, user_id, trip_id, options, expires, revoked FROM itin_shares WHERE token_hash=?', SH.sha(tok));
+  let out = null;
+  if (m && row && !row.revoked && row.expires > now()) {
+    const trip = await tripOf(row.user_id, row.trip_id), owner = await db.get('SELECT name FROM users WHERE id=?', row.user_id);
+    if (trip && owner) {
+      const opts = SH.cleanOptions((() => { try { return JSON.parse(row.options); } catch (e) { return {}; } })());
+      const rows = await db.all('SELECT id, kind, status, review, hide_shared, title, provider, provider_ref, start_local, end_local, start_tz, end_tz, start_utc, end_utc, from_name, from_code, from_addr, from_lat, from_lng, to_name, to_code, to_addr, to_lat, to_lng, details, updated FROM itin_items WHERE user_id=? AND trip_id=?', row.user_id, row.trip_id);
+      const ING = require('./lib/itinerary-ingest.js'), items = SH.redact(rows.map(r => ({ ...ING.rowToItem({ ...r, reasons: '[]', fields_src: '{}', history: '[]' }), review: r.review, hideShared: !!r.hide_shared, updated: r.updated })), opts);
+      const updated = Math.max(0, ...items.map(i => i.updated || 0)) || null;
+      out = m[2] ? { type: 'text/calendar; charset=utf-8', body: SH.calendar({ trip, items, opts, ownerName: owner.name }), extra: { 'Content-Disposition': 'attachment; filename="trip.ics"' } }
+        : { type: 'text/html; charset=utf-8', body: SH.page({ trip, items, opts, ownerName: owner.name, token: m[1], updated }) };
+      await db.run('UPDATE itin_shares SET views=views+1, last_viewed=? WHERE id=?', now(), row.id); /* counts only: no IP, no user agent */
+    }
+  }
+  await wait();
+  if (!out) { res.writeHead(404, { ...SH.HEADERS, 'Content-Type': 'text/html; charset=utf-8' }); return res.end(req.method === 'HEAD' ? undefined : SH.GONE); }
+  res.writeHead(200, { ...SH.HEADERS, 'Content-Type': out.type, ...(out.extra || {}) }); res.end(req.method === 'HEAD' ? undefined : out.body);
+}
+/* the network an address belongs to, for the /t/ limit: IPv4 /24, IPv6 /48 */
+const netOf = ip => { ip = String(ip || ''); if (ip.includes(':') && !/^::ffff:/i.test(ip)) return ip.split(':').slice(0, 3).join(':'); return ip.replace(/^::ffff:/i, '').split('.').slice(0, 3).join('.'); };
+
 /* A forwarded email -> ingest() (spec 4.8): RawEmail when the provider sends it, else the message rebuilt from the
    parsed fields. Deterministic readers only (never Claude); the reading has its 5 s ceiling, so the webhook answers in
    time. The same limits as an upload: 30 imports an hour, 50 bookings without a trip. Mail from an address not on the
@@ -1073,7 +1102,7 @@ async function handler(req, res) {
   let url = null;
   try {
     url = new URL(req.url, 'http://x');
-    const p = url.pathname, dynamic = p === '/healthz' || p.startsWith('/api/');
+    const p = url.pathname, dynamic = p === '/healthz' || p.startsWith('/api/') || p.startsWith('/t/');
     /* /api/courses serves bundled files only, so it never waits for (or fails on) the database (hotfix 39ee6e2) */
     if (dynamic && p !== '/api/courses') {
       try { await whenReady(); } catch (e) {
@@ -1086,6 +1115,7 @@ async function handler(req, res) {
     if (p === '/healthz') { const n = (await db.get("SELECT COUNT(*) n FROM conferences WHERE status='published'")).n; return json(res, 200, { ok: true, db: db.kind, conferences: n, reader: await ITIN_READER.quickMode(1500), ...(ITIN_READER.reason() ? { readerReason: ITIN_READER.reason() } : {}) }); /* within 2 s: "testing" while the self-test runs on (review r8, fix 8) */ }
     if (p.startsWith('/api/')) return await api(req, res, url);
     if (req.method !== 'GET' && req.method !== 'HEAD') { res.writeHead(405); return res.end(); }
+    if (p.startsWith('/t/')) return await shareRoute(req, res, p); /* a shared trip (slice 6) */
     if (await pages(req, res, url)) return;
     serveStatic(req, res, url);
   } catch (e) {

@@ -1236,3 +1236,87 @@ test('r10 fixes 6 and 7: a changed card shows its change lines only; a stay read
   assert.deepEqual([st.tripId, st.to.addr, st.startTz], ['trip-a', '249 Turbot St, Brisbane City QLD 4000', 'Australia/Brisbane']);
   assert.ok(!I.whyLines(st).includes('Time zone not known'));
 });
+
+/* ---------- slice 6: share links (S6, S7, Gate 5.4) ---------- */
+async function shareServer(t) {
+  const S = await startServer(t, { HOGGY_MAIL_LIVE: '1' }), a = client(S.B), email = `zy${Date.now()}@example.com`;
+  await a.register(email, 'Dr Sam Zylberstein');
+  await a.call('/api/state', { method: 'PUT', body: JSON.stringify({ state: { trips: [{ id: 'trip-a', confId: 'ages-asm-2027', tag: 'ages27', status: 'planned' }] }, baseRev: 0 }) });
+  const post = body => a.call('/api/itinerary/items', { method: 'POST', body: JSON.stringify({ tripId: 'trip-a', ...body }) });
+  await post({ kind: 'flight', details: { flight: 'QF504', seat: 'SEAT77Q', passengers: ['Sam Zylberstein'], note: 'NOTE-SECRET-1' }, from: { code: 'SYD' }, to: { code: 'BNE' }, startLocal: '2027-03-03T07:05', endLocal: '2027-03-03T08:35', providerRef: 'SECRETREF9' });
+  await post({ kind: 'stay', title: '<script>alert(1)</script> Hotel', to: { name: '<script>alert(1)</script> Hotel', addr: '1 Secret Lane, Brisbane City QLD 4000', country: 'AU' }, startLocal: '2027-03-03', endLocal: '2027-03-06', providerRef: 'STAYREF88' });
+  const [, h] = await post({ kind: 'other', title: 'HIDDEN-ONE dinner', from: { name: 'Riverbar', addr: 'Brisbane', country: 'AU' }, startLocal: '2027-03-04T19:00', hideShared: true });
+  await a.call('/api/itinerary/import', { method: 'POST', body: JSON.stringify({ tripId: 'trip-a', text: 'Booking reference: REVONLY1\nPassenger: DR SAM ZYLBERSTEIN\n\nQF999 Friday 05 March 2027\nDepart Brisbane (BNE) 10:00\nArrive Sydney (SYD) 11:30\n' }) });
+  const me = (await a.call('/api/me'))[1].user;
+  const make = body => a.call('/api/itinerary/shares', { method: 'POST', body: JSON.stringify({ tripId: 'trip-a', ...body }) });
+  const get = async (pathname) => { const r = await fetch(S.B + pathname); return { status: r.status, headers: Object.fromEntries([...r.headers].filter(([k]) => k !== 'date' && k !== 'keep-alive' && k !== 'connection')), body: await r.text() }; };
+  return { S, a, email, me, make, get, hidden: h.item };
+}
+test('Gate 5.4: the token, the page and its calendar file with the defaults, nothing private in either', async (t) => {
+  const { S, a, email, me, make, get } = await shareServer(t);
+  const [s1, j1] = await make({});
+  assert.equal(s1, 201); const token = j1.url.split('/t/')[1];
+  assert.match(token, /^[A-Za-z0-9_-]{24}$/, '144 bits, URL-safe');
+  assert.deepEqual(j1.share.options, { refs: false, address: true, fullName: false }, 'decision 7 defaults');
+  assert.equal(new Date(j1.share.expires).toISOString().slice(0, 10), '2027-03-20', '14 days after the trip\'s last day (6 March)');
+  /* only the hash is stored */
+  if (!TDB.PG) { const { DatabaseSync } = require('node:sqlite'), d = new DatabaseSync(path.join(S.dir, 'hoggy.db')); const row = d.prepare('SELECT * FROM itin_shares').get(); d.close(); assert.ok(!JSON.stringify(row).includes(token)); assert.equal(row.token_hash, require('node:crypto').createHash('sha256').update(token).digest('hex')); }
+  const pg = await get('/t/' + token), ic = await get(`/t/${token}.ics`);
+  assert.equal(pg.status, 200); assert.equal(ic.status, 200);
+  for (const r of [pg, ic]) {
+    assert.equal(r.headers['cache-control'], 'private, no-store'); assert.equal(r.headers['x-robots-tag'], 'noindex, nofollow'); assert.equal(r.headers['referrer-policy'], 'no-referrer'); assert.equal(r.headers['set-cookie'], undefined, 'no cookie');
+    for (const secret of ['SECRETREF9', 'STAYREF88', 'REVONLY1', 'QF999', 'HIDDEN-ONE', 'Zylberstein', 'ZYLBERSTEIN', email, me.inbox.split('@')[0], 'SEAT77Q', 'NOTE-SECRET-1', '$']) assert.ok(!r.body.includes(secret), `${secret} is not shared`);
+  }
+  assert.match(pg.body, /<meta name="robots" content="noindex,nofollow">/); assert.match(pg.body, /Sam’s trip/); assert.match(pg.body, /AGES Annual Scientific Meeting 2027/);
+  assert.match(pg.body, /7:05 am AEDT Sydney SYD → 8:35 am AEST Brisbane BNE/, 'the same times and zones as the app');
+  assert.match(pg.body, /1 Secret Lane, Brisbane City QLD 4000/, 'hotel address on by default');
+  assert.match(pg.body, /&lt;script&gt;alert\(1\)&lt;\/script&gt; Hotel/); assert.doesNotMatch(pg.body, /<script>alert/, 'escaped');
+  assert.doesNotMatch(pg.body, /<script|<img|src="https?:|href="https?:\/\/(?!www\.google\.com\/maps|maps\.apple\.com)/, 'no script and nothing from elsewhere but map links');
+  assert.match(ic.body, /BEGIN:VCALENDAR/); assert.match(ic.body, /DTSTART:20270302T200500Z/, '07:05 AEDT is 20:05 UTC the day before');
+  const robots = await get('/robots.txt'); assert.match(robots.body, /Disallow: \/t\//); assert.doesNotMatch((await get('/sitemap.xml')).body, /\/t\//);
+  assert.doesNotMatch(S.log(), new RegExp(token), 'the token is never logged');
+  /* views counted */
+  assert.equal((await a.call('/api/itinerary/shares'))[1].shares[0].views, 2);
+});
+
+test('Gate 5.4: unknown, revoked and expired links are one identical 404; a miss costs what a hit does; 60 a minute', async (t) => {
+  const { S, a, make, get } = await shareServer(t);
+  const [, j] = await make({}), token = j.url.split('/t/')[1];
+  const unknown = await get('/t/' + 'A'.repeat(24)), malformed = await get('/t/short'), malformedIcs = await get('/t/' + 'B'.repeat(24) + '.ics');
+  const hits = [], misses = [];
+  for (let k = 0; k < 8; k++) { let t0 = Date.now(); await get('/t/' + token); hits.push(Date.now() - t0); t0 = Date.now(); await get('/t/' + 'C'.repeat(23) + k); misses.push(Date.now() - t0); }
+  const avg = x => x.reduce((s, v) => s + v, 0) / x.length;
+  assert.ok(Math.abs(avg(hits) - avg(misses)) < 40, `hit ${avg(hits)} ms, miss ${avg(misses)} ms`);
+  assert.equal((await a.call('/api/itinerary/shares/' + j.share.id, { method: 'DELETE' }))[0], 200);
+  const revoked = await get('/t/' + token);
+  const [, j2] = await make({}), t2 = j2.url.split('/t/')[1];
+  if (TDB.PG) await TDB.pgQuery(`UPDATE ${S.env.HOGGY_PG_SCHEMA}.itin_shares SET expires=1 WHERE id=$1`, [j2.share.id]);
+  else { const { DatabaseSync } = require('node:sqlite'), d = new DatabaseSync(path.join(S.dir, 'hoggy.db')); d.prepare('UPDATE itin_shares SET expires=1 WHERE id=?').run(j2.share.id); d.close(); }
+  const expired = await get('/t/' + t2);
+  for (const r of [malformed, malformedIcs, revoked, expired]) { assert.equal(r.status, 404); assert.equal(r.body, unknown.body, 'identical body'); assert.deepEqual(r.headers, unknown.headers, 'identical headers'); }
+  assert.match(unknown.body, /This link is no longer available/);
+  let last = 0; for (let k = 0; k < 70 && last !== 429; k++) last = (await get('/t/' + 'D'.repeat(24))).status;
+  assert.equal(last, 429, 'rate-limited per network');
+});
+
+test('Gate 5.4: each option changes only its own field; ownership; account deletion kills links', async (t) => {
+  const { S, a, make, get } = await shareServer(t);
+  const [, j] = await make({}), token = j.url.split('/t/')[1], base = (await get('/t/' + token)).body;
+  const show = async o => { await make({ options: o }); return (await get('/t/' + token)).body; };
+  const strip = s => s.replace(/Updated [^·]*·/, '');
+  let b = await show({ refs: true }); assert.match(b, /Ref SECRETREF9/); assert.match(b, /Ref STAYREF88/); assert.doesNotMatch(b, /Zylberstein/); assert.match(b, /1 Secret Lane/);
+  const noRefs = h => strip(h).replace(/<p class="sh-l3">Ref [A-Z0-9-]+<\/p>/g, '').replace(/ · Ref [A-Z0-9-]+/g, '').replace(/Ref [A-Z0-9-]+ · /g, '');
+  assert.equal(noRefs(b), noRefs(base), 'refs change only the references');
+  b = await show({ refs: false, address: false }); assert.doesNotMatch(b, /1 Secret Lane/); assert.doesNotMatch(b, /SECRETREF9/); assert.match(b, /Sam’s trip/);
+  b = await show({ address: true, fullName: true }); assert.match(b, /Sam Zylberstein’s trip/); assert.doesNotMatch(b, /SECRETREF9/); assert.match(b, /1 Secret Lane/);
+  assert.equal((await a.call('/api/itinerary/shares'))[1].shares.length, 1, 'one link per trip: options update the same link');
+  /* another doctor */
+  const b2 = client(S.B); await b2.register(`other${Date.now()}@example.com`, 'Other Person');
+  assert.deepEqual((await b2.call('/api/itinerary/shares'))[1].shares, []);
+  assert.equal((await b2.call('/api/itinerary/shares/' + j.share.id, { method: 'DELETE' }))[0], 404);
+  assert.equal((await b2.call('/api/itinerary/shares', { method: 'POST', body: JSON.stringify({ tripId: 'trip-a' }) }))[0], 404, 'not their trip');
+  assert.equal((await get('/t/' + token)).status, 200, 'still live');
+  /* deleting the account kills its links */
+  assert.equal((await a.call('/api/account', { method: 'DELETE', body: JSON.stringify({ password: 'correct-horse-battery' }) }))[0], 200);
+  assert.equal((await get('/t/' + token)).status, 404);
+});
