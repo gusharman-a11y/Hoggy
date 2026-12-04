@@ -9,7 +9,7 @@
   --flare:#FF4D1F;--flare-2:#F03E10;--accent:#B8300A;--accent-ink:#15130F;--accent-soft:rgba(255,77,31,.12);
   --ok:#0E5A4E;--ok-soft:rgba(14,90,78,.1);--warn:#8A4B00;--warn-soft:rgba(138,75,0,.1);--bad:#A81E1E;--bad-soft:rgba(168,30,30,.08);--blue:#2740B8;
   --inv:#15130F;--inv-text:#FBF8F2;--inv-muted:#C9C1B2;
-  --bar-bg:rgba(244,239,230,.8);--tab-bg:rgba(244,239,230,.96);--tab-muted:#5E574C;
+  --bar-bg:rgba(244,239,230,.96);--tab-bg:rgba(244,239,230,.96);--tab-muted:#5E574C;
   --r:16px;--r-sm:12px;--shadow:0 18px 50px rgba(21,19,15,.18);--shadow-pill:0 1px 2px rgba(0,0,0,.06),0 4px 12px rgba(0,0,0,.06);--shadow-card:0 6px 16px rgba(0,0,0,.12);
   --gut:20px;--bar:64px;--tabs:49px;
   --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
@@ -27,7 +27,7 @@
   --line:#2E2B25;--line-2:#7D7566;--tabline:#3A362F;--rule:#2E2B25;
   --flare:#FF5B2E;--flare-2:#FF6E45;--accent:#FF8A66;--accent-ink:#15130F;--accent-soft:rgba(255,91,46,.16);
   --ok:#6FD3B8;--ok-soft:rgba(111,211,184,.12);--warn:#F2B45C;--warn-soft:rgba(242,180,92,.12);--bad:#FF8A80;--bad-soft:rgba(255,138,128,.12);--blue:#9DB0FF;
-  --inv:#F3EEE4;--inv-text:#15130F;--inv-muted:#5A5347;--bar-bg:rgba(18,17,14,.8);--tab-bg:rgba(18,17,14,.96);--tab-muted:#B8B0A2;
+  --inv:#F3EEE4;--inv-text:#15130F;--inv-muted:#5A5347;--bar-bg:rgba(18,17,14,.96);--tab-bg:rgba(18,17,14,.96);--tab-muted:#B8B0A2;
   --shadow:0 18px 50px rgba(0,0,0,.55);--shadow-pill:0 1px 2px rgba(0,0,0,.4),0 4px 12px rgba(0,0,0,.3);--shadow-card:0 6px 16px rgba(0,0,0,.5);color-scheme:dark;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){
@@ -36,7 +36,7 @@
   --line:#2E2B25;--line-2:#7D7566;--tabline:#3A362F;--rule:#2E2B25;
   --flare:#FF5B2E;--flare-2:#FF6E45;--accent:#FF8A66;--accent-ink:#15130F;--accent-soft:rgba(255,91,46,.16);
   --ok:#6FD3B8;--ok-soft:rgba(111,211,184,.12);--warn:#F2B45C;--warn-soft:rgba(242,180,92,.12);--bad:#FF8A80;--bad-soft:rgba(255,138,128,.12);--blue:#9DB0FF;
-  --inv:#F3EEE4;--inv-text:#15130F;--inv-muted:#5A5347;--bar-bg:rgba(18,17,14,.8);--tab-bg:rgba(18,17,14,.96);--tab-muted:#B8B0A2;
+  --inv:#F3EEE4;--inv-text:#15130F;--inv-muted:#5A5347;--bar-bg:rgba(18,17,14,.96);--tab-bg:rgba(18,17,14,.96);--tab-muted:#B8B0A2;
   --shadow:0 18px 50px rgba(0,0,0,.55);--shadow-pill:0 1px 2px rgba(0,0,0,.4),0 4px 12px rgba(0,0,0,.3);--shadow-card:0 6px 16px rgba(0,0,0,.5);color-scheme:dark;}}
 @media (min-width:901px){:root{--gut:40px}}
 @media (min-width:1280px){:root{--gut:80px}}
