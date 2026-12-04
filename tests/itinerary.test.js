@@ -729,10 +729,12 @@ test('r5 fix 2: no error 500 from any import; deep JSON is skipped, not followed
 test('r5 fixes 3 to 5: markup that disagrees with the text waits; invites create nothing; one-off entries and markup in names never file', async () => {
   const one = async f => (await ING.ingestFixture(R5(f), { name: path.basename(f) })).items;
   const [a] = await one('hostile/markup-contradicts-text.eml');
-  assert.deepEqual([a.details.flight, a.review, a.reasons], ['QF9', 1, ['Check details']], 'fix 3: fixture a waits');
+  assert.deepEqual([a.details.flight, a.from.code, a.to.code, a.review, a.reasons], ['QF504', 'SYD', 'BNE', 1, ['Check details']], 'fix 3: fixture a waits, and since slice 4 it reads the flight the doctor can see');
   assert.ok(I.whyLines({ ...a, fieldsSrc: {} }).length >= 0);
   const r = await RD.read({ name: 'a.eml', data: R5('hostile/markup-contradicts-text.eml') }, { now: NOW, country: 'AU' });
-  assert.deepEqual(r.items[0]._why, [RD.MARKUP_DISAGREES]);
+  assert.deepEqual(r.items.map(i => i.details.flight), ['QF504'], 'the markup the text contradicts is dropped');
+  const only = await RD.read({ name: 'a.eml', data: Buffer.from(R5('hostile/markup-contradicts-text.eml').toString('latin1').replace(/<h1>[\s\S]*<\/p>/, '<p>Thanks for booking.</p>'), 'latin1') }, { now: NOW, country: 'AU' });
+  assert.deepEqual([only.items.map(i => i.details.flight), only.items[0]._why], [['QF9'], [RD.MARKUP_DISAGREES]], 'markup with no text reading is kept, and says it does not match');
   for (const f of ['booking-com/confirmation-raw-jsonld.eml', 'virgin-australia/return-raw-jsonld.eml', 'car-hire/avis-confirmation-raw-jsonld.eml', 'rail/nsw-trainlink-raw-jsonld.eml', 'hilton/confirmation-microdata.eml'])
   {
     const expd = JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', 'itinerary', f.replace(/\.eml$/, '.expected.json')), 'utf8')).items, got = (await ING.ingestFixture(FX(f), { name: path.basename(f) })).items;
@@ -757,11 +759,11 @@ test('r5 fixes 3 to 5: markup that disagrees with the text waits; invites create
 test('r5 fix 6 / r5b fix 2: patient mail is dropped only on unmistakable markers, says so, and keeps nothing', async (t) => {
   const { clinical } = require('../lib/clinical.js');
   for (const x of ['Patient: Jane Citizen', 'Patient name: Jane Citizen', 'UR number 123456', 'UR 4471882', 'UR: 4471882', 'MRN 00123', 'URN 88123', 'IHI 8003608166690503', 'NHI ABC1234', 'Medicare number 2123',
-    'Dear patient', 'Diagnosis: angina', 'Discharge summary', 'discharge letter', 'Referral letter', 'Pathology results', 'radiology report', 'Nil by mouth from midnight', 'Next of kin: John'])
+    'Dear patient', 'Diagnosis: angina', 'Discharge summary', 'discharge letter', 'Referral letter', 'Pathology results', 'radiology report', 'Nil by mouth from midnight', 'Patient: Jane Citizen\nBooking reference: X'])
     assert.equal(clinical(x), true, x);
   /* r5b: the markers a doctor's own bookings carry are not patient mail */
   for (const x of ['DOB 01/02/1960', 'Date of birth: on file', 'Admission time: 6:30 pm', 'Admission confirmed', 'admitted to our loyalty club', 'Allergies: none', 'Plan: Unlimited km', 'Procedure: check in online',
-    'medical history', 'referral for', 'fasting from', 'The patient was seen in clinic; procedure and diagnosis discussed with the surgeon', 'Your UR deal', 'our patients and their families', 'Diagnosis and treatment workshop'])
+    'medical history', 'referral for', 'fasting from', 'The patient was seen in clinic; procedure and diagnosis discussed with the surgeon', 'Your UR deal', 'our patients and their families', 'Diagnosis and treatment workshop', 'Emergency contact (next of kin): on file', 'A note for your patient: be at the gate early'])
     assert.equal(clinical(x), false, x);
   for (const f of ['qantas/return-gmail.eml', 'conference/registration-ics-attachment.eml', 'marriott/confirmation-outlook.eml', 'other-doors/pasted-itinerary.txt', 'booking-com/confirmation-gmail.eml'])
     assert.equal(clinical(FX(f).toString('latin1')), false, f + ' is not patient mail');
