@@ -42,5 +42,38 @@
   "datesQuote": "Indian Association of Dermatologists, Venereologists & Leprologists 4th to 7th February, 2027 Venue: Helipad Exhibition Centre (HEC), Secto",
   "verifiedOn": "2026-12-04",
   "note": "global-19 2026-12-04: organiser's page gives 2027-02-04 to 2027-02-07 in Gandhinagar (was confirmed)"
+ },
+ {
+  "id": "esicon-mumbai-2027-expected",
+  "verified": true,
+  "start": "2027-11-25",
+  "end": "2027-11-28",
+  "sourceUrl": "https://www.esicon2027.com/contact",
+  "datesSourceUrl": "https://www.esicon2027.com/contact",
+  "datesQuote": "Conference Venue MAYFAIR Sanctuary, Bhubaneswar, Odisha · 25–28 November 2027",
+  "verifiedOn": "2026-12-04",
+  "note": "global-19 2026-12-04: organiser's page gives 2027-11-25 to 2027-11-28 in Bhubaneswar (was confirmed)"
+ },
+ {
+  "id": "asicon-2027",
+  "verified": true,
+  "start": "2027-12-08",
+  "end": "2027-12-11",
+  "sourceUrl": "https://www.asicon2027.com/registration-guidelines",
+  "datesSourceUrl": "https://www.asicon2027.com/registration-guidelines",
+  "datesQuote": "87 th Annual Conference of the Association of Surgeons of India December 8-11, 2027 Venue: Grand Hyatt Kochi",
+  "verifiedOn": "2026-12-04",
+  "note": "global-19 2026-12-04: organiser's page gives 2027-12-08 to 2027-12-11 in Kochi (was confirmed)"
+ },
+ {
+  "id": "iria-hyderabad-2027-expected",
+  "verified": true,
+  "start": "2027-01-07",
+  "end": "2027-01-10",
+  "sourceUrl": "https://www.iria2027.com/og-committee.php",
+  "datesSourceUrl": "https://www.iria2027.com/og-committee.php",
+  "datesQuote": "79 th Annual Conference of Indian Radiological & Imaging Association 7th - 10th January, 2027 Venue: Bharat Mandapam, Pragati Maidan, New Delhi",
+  "verifiedOn": "2026-12-04",
+  "note": "global-19 2026-12-04: organiser's page gives 2027-01-07 to 2027-01-10 in New Delhi (was confirmed)"
  }
 ]

@@ -1145,6 +1145,27 @@
     "dermacon-2027"
    ],
    "note": "global-19: the IADVL conference website for DERMACON International 2027 (linked from iadvl.org); its pages give 4-7 Feb 2027 at the Helipad Exhibition Centre, Gandhinagar (read 4 Dec 2026)."
+  },
+  {
+   "host": "esicon2027.com",
+   "for": [
+    "esicon-mumbai-2027-expected"
+   ],
+   "note": "global-19: conference website of ESICON 2027, the annual meeting of the Endocrine Society of India (hosted by the Odisha Endocrine Society); its pages give 25-28 Nov 2027, MAYFAIR Sanctuary, Bhubaneswar (read 4 Dec 2026)."
+  },
+  {
+   "host": "asicon2027.com",
+   "for": [
+    "asicon-2027"
+   ],
+   "note": "global-19: conference website of ASICON 2027, the 87th annual conference of the Association of Surgeons of India; its pages give 8-11 Dec 2027, Grand Hyatt Kochi, Bolgatty (read 4 Dec 2026)."
+  },
+  {
+   "host": "iria2027.com",
+   "for": [
+    "iria-hyderabad-2027-expected"
+   ],
+   "note": "global-19: conference website of IRIA 2027, the 79th annual conference of the Indian Radiological & Imaging Association (linked from iria.org.in); its pages give 7-10 Jan 2027 at Bharat Mandapam, New Delhi (read 4 Dec 2026)."
   }
  ],
  "aggregators": [
