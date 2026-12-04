@@ -69,7 +69,7 @@ const icon = (n, c = 'ico') => `<svg class="${c}" viewBox="0 0 24 24" aria-hidde
 /* ---------- storage ---------- */
 const KEY = 'hoggy.v1';
 const defaults = () => ({
-  profile: { name: '', specialty: 'General Practice', country: 'Australia', city: 'Sydney', homeAirport: 'SYD', currency: 'AUD', cpdTarget: 50, cpdBody: 'RACGP', cpdYear: new Date().getFullYear(), inbox: 'dr-' + (crypto.randomUUID ? crypto.randomUUID().replace(/-/g, '').slice(0, 20) : uid() + uid()), theme: 'auto',
+  profile: { name: '', specialty: 'General Practice', country: 'Australia', city: 'Sydney', homeAirport: 'SYD', currency: 'AUD', cpdTarget: 50, cpdBody: '', cpdYear: new Date().getFullYear(), inbox: 'dr-' + (crypto.randomUUID ? crypto.randomUUID().replace(/-/g, '').slice(0, 20) : uid() + uid()), theme: 'auto',
     caps: {}, employer: {} },
   saved: [], trips: [], receipts: [], cpd: [], reviews: [], claims: {}, certs: []
 });
@@ -174,6 +174,23 @@ function migrateSpecialty(p) {
   if (c) p.specialty = c; p.specV = SPEC_V; return true;
 }
 if (migrateSpecialty(S.profile)) { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { } }
+/* item 6: the college and home airport follow the doctor. At sign-up the specialty names the college and the state names the
+   home city and airport (QLD: Brisbane, BNE); a place outside Australia and New Zealand clears Sydney rather than keep it.
+   Saved profiles still carrying the old defaults (RACGP for every specialty) are put right once (profile.colV). */
+function profileFrom(pr) {
+  const SP = window.HoggySpecialties; if (!SP) return {};
+  const hm = SP.homeFor(pr.country, pr.region), out = { cpdBody: SP.collegeFor(pr.specialty, pr.country) };
+  if (hm) Object.assign(out, { city: hm.city, homeAirport: hm.airport });
+  else if (S.profile.city === 'Sydney' && S.profile.homeAirport === 'SYD') Object.assign(out, { city: '', homeAirport: '' });
+  return out;
+}
+function migrateCollege(p) {
+  const SP = window.HoggySpecialties; if (!p || p.colV || !SP) return false;
+  if (p.cpdBody === 'RACGP' && p.specialty !== 'General Practice') p.cpdBody = SP.collegeFor(p.specialty, p.country);
+  else if (p.cpdBody === 'RACGP' && !p.name && p.specialty === 'General Practice' && p.city === 'Sydney' && p.homeAirport === 'SYD') p.cpdBody = ''; /* the old signed-out default */
+  p.colV = 1; return true;
+}
+if (migrateCollege(S.profile)) { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { } }
 const FILES = new Set(); const UNSAVED = new Set(); let FILES_LOADED = false;
 const RH = { 'X-Requested-With': 'hoggy' };
 const fileUrl = (k, name) => '/api/rfile/' + encodeURIComponent(k) + (name ? '?name=' + encodeURIComponent(name) : '');
@@ -998,7 +1015,7 @@ const VIEWS = {
     const savedL = S.saved.map(byId).filter(Boolean).slice(0, 12);
     const dash = `<section class="hero hero-dash"><p class="kicker">${esc(new Date().toLocaleDateString('en-AU', { weekday: 'long', day: 'numeric', month: 'long' }))}</p><h1>${fresh ? 'Welcome' : 'Welcome back'}${p.name ? ', ' + esc(firstName(p.name)) : ''}.</h1>${search}</section>
     ${getStarted()}${remindCard()}${hospHome()}<div class="dash">${nextBox}
-      <a class="dash-tile dash-cpd" href="#/cpd">${dialSvg(pct)}<div><span class="lbl">CPD ${esc(p.cpdYear)}${p.cpdBody ? ' · ' + esc(p.cpdBody) : ''}</span><b class="fig">${count(tot, String(tot))}<small>of ${esc(p.cpdTarget)} h</small></b><span class="dash-s">${left ? esc(left) + ' hours to go' : 'Target reached'}</span></div></a>
+      <a class="dash-tile dash-cpd" href="#/cpd">${dialSvg(pct)}<div><span class="lbl">CPD ${esc(p.cpdYear)} · ${esc(p.cpdBody || 'set your college')}</span><b class="fig">${count(tot, String(tot))}<small>of ${esc(p.cpdTarget)} h</small></b><span class="dash-s">${left ? esc(left) + ' hours to go' : 'Target reached'}</span></div></a>
       <a class="dash-tile" href="#/certs"><span class="lbl">Certificates</span><b class="fig">${count(crs.length)}</b><span class="dash-s">${nextCert && nextCert.expires ? esc(nextCert.short) + (nextCert.st === 'expired' ? ' expired ' : ' due ') + esc(fmtD(nextCert.expires)) : 'Add certificate'}</span></a>
       <a class="dash-tile" href="#/claims"><span class="lbl">Not yet claimed</span><b class="fig sm">${money(unclaimed)}</b><span class="dash-s">${plural(cap.length, 'receipt')} waiting</span></a>
       <a class="dash-tile" href="#/claims"><span class="lbl">Awaiting reimbursement</span><b class="fig sm">${money(pending)}</b><span class="dash-s">Submitted</span></a></div>
@@ -1122,7 +1139,7 @@ const VIEWS = {
     /* the doctor's specialty (any, when it has none coming), in scope, local first, published CPD hours first */
     const futS = upcoming().filter(c => c.specialty === p.specialty), fut = inScope(futS.length ? futS : upcoming()).map((c, i) => [c, i]).sort((a, b) => ((b[0].cpdVerified && b[0].cpdHours) ? 1 : 0) - ((a[0].cpdVerified && a[0].cpdHours) ? 1 : 0) || a[1] - b[1]).map(x => x[0]).slice(0, 4);
     return `<div class="page-head"><div><h1>CPD</h1></div><div class="row"><button class="btn" data-act="exportcpd">Export log</button><button class="btn primary" data-act="addcpd">${icon('plus')} Add entry</button></div></div>${walletNav('cpd')}
-    <div class="cols"><div class="panel"><div class="cpd-top">${dialSvg(pct, 'lg')}<div><b class="fig xl">${count(tot, String(tot))}<small>of ${esc(p.cpdTarget)} hrs</small></b><h2>${esc(p.cpdYear)} target · ${esc(p.cpdBody || 'your college')}</h2><p class="muted">${left ? `${left} hours to go.` : 'Target reached.'}</p><p class="note">Weighting: check your college · <a class="u" href="#/settings">Edit target</a></p></div></div>
+    <div class="cols"><div class="panel"><div class="cpd-top">${dialSvg(pct, 'lg')}<div><b class="fig xl">${count(tot, String(tot))}<small>of ${esc(p.cpdTarget)} hrs</small></b><h2>${esc(p.cpdYear)} target · ${p.cpdBody ? esc(p.cpdBody) : '<a class="u" href="#/settings">set your college</a>'}</h2><p class="muted">${left ? `${left} hours to go.` : 'Target reached.'}</p><p class="note">Weighting: check your college · <a class="u" href="#/settings">Edit target</a></p></div></div>
       <h2 class="sub-h">Log</h2>${es.length ? `<table class="log"><thead><tr><th>Date</th><th>Activity</th><th>Source</th><th style="text-align:right">Hours</th><th></th></tr></thead><tbody>${es.map(e => `<tr><td>${esc(fmtD(e.date))}</td><td>${esc(e.title)}</td><td><span class="tag">${esc(e.source)}</span></td><td style="text-align:right;font-weight:700">${esc(e.hours)}</td><td><button class="icon-btn" data-act="rmcpd" data-id="${esc(e.id)}" aria-label="Delete entry">${icon('x')}</button></td></tr>`).join('')}</tbody></table>` : '<div class="empty"><h2>No hours logged</h2><p style="margin-top:16px"><button class="btn primary" data-act="addcpd">Add entry</button></p></div>'}</div>
     <div><div class="panel"><h2>Upcoming CPD</h2><div class="list">${fut.map(c => `<div class="li" style="cursor:pointer" tabindex="0" role="button" data-act="open" data-id="${esc(c.id)}"><div class="thumb plate-thumb">${plate(c, 'mini')}</div><div class="grow"><div class="t">${esc(c.name)}</div><div class="s">${esc(c.city)} · ${esc(range(c))}</div></div><span class="tag">${c.cpdVerified && c.cpdHours ? esc(c.cpdHours) + 'h' : 'CPD?'}</span></div>`).join('')}</div></div></div></div>${nzPanel()}`;
   },
@@ -1609,7 +1626,7 @@ const AFTER = {
   settings() {
     $('#pf').addEventListener('submit', e => { e.preventDefault(); const f = new FormData(e.target); const p = S.profile;
       ['name', 'specialty', 'country', 'homeAirport', 'currency', 'theme', 'cpdBody', 'region'].forEach(k => p[k] = String(f.get(k) || '').slice(0, 80)); p.cpdTarget = Math.max(1, +f.get('cpdTarget') || 50); p.cpdYear = +f.get('cpdYear') || p.cpdYear;
-      document.querySelectorAll('[data-cap]').forEach(i => p.caps[i.dataset.cap] = Math.max(0, +i.value || 0));
+      document.querySelectorAll('[data-cap]').forEach(i => p.caps[i.dataset.cap] = Math.max(0, +i.value || 0)); if (S.onboard) S.onboard.checked = true;
       p.employer = p.employer || {}; document.querySelectorAll('[data-emp]').forEach(i => { const v = i.type === 'number' ? Math.max(0, +i.value || 0) : String(i.value || '').trim().slice(0, 120); p.employer[i.dataset.emp] = v; }); save(); applyTheme(); toast('Saved'); renderNav(); });
     wireHospSettings();
   }
@@ -2422,7 +2439,7 @@ function authDialog(title, then, opts = {}) {
       if (reg) keepProf();
       NET.user = r.user; IT.items = null; IT.at = 0; itUpload().then(() => itLoad(true)).then(() => bgRender()); if (!S.profile.name && r.user.name) S.profile.name = r.user.name; closeOverlay(true); toast(reg ? 'Account created' : 'Signed in'); await pullState(); await pullInbox(); await loadMine(); await loadHosp(); syncFiles();
       if (reg) { /* after pullState, which may have reset this device for the new account */
-        Object.assign(S.profile, { name: prof.name.trim().slice(0, 80) || S.profile.name, specialty: prof.specialty, country: prof.country, region: prof.region }); S.onboard = { at: Date.now() }; save();
+        Object.assign(S.profile, { name: prof.name.trim().slice(0, 80) || S.profile.name, specialty: prof.specialty, country: prof.country, region: prof.region }, profileFrom(prof)); S.onboard = { at: Date.now() }; save();
         if (!then) { if (route() !== 'home') location.hash = '#/home'; }
       }
       render(); if (then) then(); }); };
@@ -2450,6 +2467,7 @@ function getStarted() {
   const items = [
     [!!S.profile.specialty, 'Pick specialty', S.profile.specialty ? esc(S.profile.specialty) : '', '#/settings'],
     [S.saved.length > 0, 'Save a conference', '', '#/discover'],
+    [!!S.onboard.checked, 'Check college and home airport', esc([S.profile.cpdBody || 'No college', S.profile.homeAirport || S.profile.city || 'No airport'].join(' · ')), '#/settings'],
     [S.trips.length > 0, 'Plan a trip', '', '#/discover'],
     [(S.certs || []).length > 0, 'Add a certificate', '', '#/certs']];
   const done = items.filter(x => x[0]).length;

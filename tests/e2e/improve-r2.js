@@ -113,6 +113,39 @@ const check = (item, tag, name, ok, detail = '') => { results.push({ item, tag, 
         await ctx.close();
       }
 
+      if (want('6')) {
+        /* item 6: signed out, no college is named; sign up EM + QLD: ACEM on Home, flights from BNE; an NZ GP: RNZCGP */
+        const { ctx, p } = await open();
+        await p.goto(B + '/#/cpd'); await p.waitForSelector('.cpd-top h2');
+        const h = await p.textContent('.cpd-top h2'), tx = await p.textContent('.cpd-top');
+        check('6', tag, 'signed out: the CPD page says "set your college" and names no college', /set your college/.test(h) && !/RACGP/.test(tx), h + ' ' + (tx.match(/.{0,60}RACGP.{0,30}/) || [''])[0]);
+        await shot(p, '6-cpd-signed-out');
+        const signup = async (name, spec, country, region) => {
+          await p.evaluate(() => { location.hash = '#/home'; }); await p.waitForSelector('.hero-intro [data-act="register"]'); await p.click('.hero-intro [data-act="register"]'); await p.waitForSelector('#au4');
+          await p.fill('#au1', name); await p.fill('#au2', `r2-${tag}-${spec.length}-${Date.now()}@example.com`); await p.fill('#au3', 'correct-horse-battery-2');
+          await p.selectOption('#au4', spec); await p.selectOption('#au5', country); await p.waitForSelector(`#au6 option:text("${region}")`, { state: 'attached' }); await p.selectOption('#au6', region);
+          await p.click('#asub'); await p.waitForSelector('.getstarted'); await p.waitForTimeout(300);
+        };
+        await signup('Dr Em Q', 'Emergency Medicine', 'Australia', 'QLD');
+        const tile = await p.textContent('.dash-cpd .lbl'), gs = await p.textContent('.getstarted');
+        check('6', tag, 'sign up EM + QLD: Home shows ACEM; Get started has "Check college and home airport"', /ACEM/.test(tile) && /Check college and home airport/.test(gs) && /ACEM · BNE/.test(gs), tile + ' | ' + gs.replace(/\s+/g, ' ').slice(0, 120));
+        await side(p, '6 home'); await p.waitForTimeout(1200); await axe(p, 'home after sign-up'); await shot(p, '6-home-em-qld');
+        await p.evaluate(() => { location.hash = '#/conference/anzca-asm'; }); await p.waitForSelector('#overlay .dt');
+        const fl = await p.evaluate(() => [...document.querySelectorAll('#overlay a[href*="google.com/travel/flights"]')].map(a => decodeURIComponent(a.href)));
+        check('6', tag, 'the flights link searches "from BNE"', fl.length > 0 && fl.every(u => /from BNE/.test(u)), fl[0] || 'no link');
+        await p.keyboard.press('Escape'); await p.waitForTimeout(300);
+        await p.evaluate(() => { location.hash = '#/settings'; }); await p.waitForSelector('#pcb');
+        const st = await p.evaluate(() => ({ body: document.querySelector('#pcb').value, air: document.querySelector('#pci').value, reg: document.querySelector('#prg').value }));
+        check('6', tag, 'Settings: CPD body ACEM, home airport BNE, state QLD', st.body === 'ACEM' && st.air === 'BNE' && st.reg === 'QLD', JSON.stringify(st));
+        await p.click('#pf button[type=submit]'); await p.waitForTimeout(300); await p.evaluate(() => { location.hash = '#/home'; }); await p.waitForSelector('.getstarted');
+        check('6', tag, 'saving Settings ticks "Check college and home airport"', await p.locator('.getstarted li.ok:has-text("Check college and home airport")').count() === 1);
+        await p.evaluate(() => { location.hash = '#/settings'; }); await p.click('.acct-panel [data-act=signout]'); await p.waitForTimeout(800);
+        await signup('Dr Kiwi', 'General Practice', 'New Zealand', 'Canterbury');
+        const tnz = await p.textContent('.dash-cpd .lbl');
+        check('6', tag, 'an NZ GP (Canterbury): RNZCGP, home airport CHC', /RNZCGP/.test(tnz) && /CHC/.test(await p.textContent('.getstarted')), tnz);
+        await ctx.close();
+      }
+
       if (want('n2')) {
         /* N2: Auckland, signed out: the first shelf leads with every NZ row it can have (up to 6), worked out from today's list */
         const { ctx, p } = await open({ timezoneId: 'Pacific/Auckland', locale: 'en-NZ' });

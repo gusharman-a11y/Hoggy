@@ -35,3 +35,34 @@ test('N4: Trips with no list draws "Can\u2019t load trips" and Try again, never 
   assert.match(app, /<h2>Can\\u2019t load trips<\/h2><p style="margin-top:16px"><button class="btn primary" data-act="retry">Try again<\/button>/);
   assert.match(app, /trips = S\.trips\.filter\(t => t\.status === 'planned' && ofTrip\(t\)\)/, 'Home skips a trip it cannot draw');
 });
+
+test('item 6: every one of the 71 specialties has a college entry (AU and NZ); states give the capital and airport', () => {
+  const SP = require('../lib/specialties.js'), canon = SP.DATA.canonical;
+  assert.equal(canon.length, 71);
+  const NONE = new Set(['Allied Health', 'Dentistry', 'Health Informatics', 'Health Services Research', 'Medical Education', 'Medical Ethics', 'Medical Physics', 'Medical Research', 'Nursing', 'Nutrition', 'Optometry', 'Pharmacy', 'Wound Care']);
+  const KNOWN = new Set(['RACP', 'RACS', 'ANZCA', 'ACEM', 'CICM', 'RACGP', 'RNZCGP', 'ACRRM', 'RANZCOG', 'RANZCP', 'RANZCR', 'RCPA', 'RANZCO', 'ACD', 'NZDS', 'RACMA', 'ACSEP']);
+  for (const s of canon) {
+    assert.ok(Object.prototype.hasOwnProperty.call(SP.COLLEGE, s), 'no entry for ' + s);
+    for (const c of ['Australia', 'New Zealand']) {
+      const v = SP.collegeFor(s, c);
+      if (NONE.has(s)) assert.equal(v, '', s); else assert.ok(KNOWN.has(v), `${s} (${c}): ${v}`);
+    }
+  }
+  assert.equal(Object.keys(SP.COLLEGE).length, 71, 'no stray names');
+  assert.deepEqual(['Emergency Medicine', 'Anaesthesia', 'Cardiology', 'Surgery', 'General Practice', 'Obstetrics & Gynaecology', 'Psychiatry', 'Critical Care', 'Pain Medicine'].map(s => SP.collegeFor(s, 'Australia')),
+    ['ACEM', 'ANZCA', 'RACP', 'RACS', 'RACGP', 'RANZCOG', 'RANZCP', 'CICM', 'ANZCA']);
+  assert.equal(SP.collegeFor('General Practice', 'New Zealand'), 'RNZCGP');
+  assert.equal(SP.collegeFor('General Practice', 'NZ'), 'RNZCGP');
+  assert.equal(SP.collegeFor('Emergency Medicine', 'New Zealand'), 'ACEM');
+  assert.equal(SP.collegeFor('Emergency Medicine', 'United Kingdom'), '', 'no AU/NZ college named abroad');
+  assert.equal(SP.collegeFor('Anaesthesiology', 'Australia'), 'ANZCA', 'variant names go through canon()');
+  assert.deepEqual(SP.homeFor('Australia', 'QLD'), { city: 'Brisbane', airport: 'BNE' });
+  assert.deepEqual(['NSW', 'VIC', 'QLD', 'WA', 'SA', 'TAS', 'ACT', 'NT'].map(r => SP.homeFor('Australia', r).airport), ['SYD', 'MEL', 'BNE', 'PER', 'ADL', 'HBA', 'CBR', 'DRW']);
+  assert.deepEqual(SP.homeFor('New Zealand', 'Canterbury'), { city: 'Christchurch', airport: 'CHC' });
+  assert.equal(SP.homeFor('Australia', ''), null); assert.equal(SP.homeFor('United Kingdom', 'QLD'), null);
+  const app = read('app.js');
+  assert.match(app, /cpdTarget: 50, cpdBody: '', cpdYear:/, 'signed out: no college named');
+  assert.match(app, /CPD \$\{esc\(p\.cpdYear\)\} · \$\{esc\(p\.cpdBody \|\| 'set your college'\)\}/);
+  assert.match(app, /'Check college and home airport'/);
+  assert.match(app, /region: prof\.region \}, profileFrom\(prof\)\)/, 'sign-up sets college, city and airport');
+});
