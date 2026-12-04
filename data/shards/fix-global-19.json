@@ -1,0 +1,74 @@
+[
+ {
+  "id": "semes-congreso-2027",
+  "set": {
+   "name": "37º Congreso Nacional de SEMES",
+   "blurb": "National congress of the Spanish emergency medicine society (SEMES), in Alicante."
+  },
+  "note": "global-19 2026-12-04: name and blurb after the dates were confirmed"
+ },
+ {
+  "id": "aeu-congreso-2027",
+  "set": {
+   "name": "90.º Congreso Nacional de Urología (AEU)",
+   "blurb": "National congress of the Spanish Urological Association (AEU), in Santander."
+  },
+  "note": "global-19 2026-12-04: name and blurb after the dates were confirmed"
+ },
+ {
+  "id": "sbmt-medtrop-2027",
+  "set": {
+   "name": "MEDTROP 2027 – 62º Congresso da Sociedade Brasileira de Medicina Tropical",
+   "blurb": "Annual congress of the Brazilian Society of Tropical Medicine, in Natal."
+  },
+  "note": "global-19 2026-12-04: name and blurb after the dates were confirmed"
+ },
+ {
+  "id": "dermacon-2027",
+  "set": {
+   "name": "DERMACON International 2027 (55th National Conference of IADVL)",
+   "blurb": "Annual national dermatology conference of the Indian Association of Dermatologists, Venereologists and Leprologists, at the Helipad Exhibition Centre, Gandhinagar."
+  },
+  "note": "global-19 2026-12-04: name and blurb after the dates were confirmed"
+ },
+ {
+  "id": "esicon-mumbai-2027-expected",
+  "set": {
+   "name": "ESICON 2027 – Annual Meeting of the Endocrine Society of India",
+   "blurb": "Annual national meeting of the Endocrine Society of India, hosted by the Odisha Endocrine Society at MAYFAIR Sanctuary, Bhubaneswar."
+  },
+  "note": "global-19 2026-12-04: name and blurb after the dates were confirmed"
+ },
+ {
+  "id": "asicon-2027",
+  "set": {
+   "name": "ASICON 2027 – 87th Annual Conference of the Association of Surgeons of India",
+   "blurb": "Annual national conference of the Association of Surgeons of India, at the Grand Hyatt Kochi, Bolgatty."
+  },
+  "note": "global-19 2026-12-04: name and blurb after the dates were confirmed"
+ },
+ {
+  "id": "iria-hyderabad-2027-expected",
+  "set": {
+   "name": "IRIA 2027 – 79th Annual Conference of the Indian Radiological & Imaging Association",
+   "blurb": "Annual national conference of the Indian Radiological and Imaging Association, hosted by its Delhi State Chapter at Bharat Mandapam, New Delhi."
+  },
+  "note": "global-19 2026-12-04: name and blurb after the dates were confirmed"
+ },
+ {
+  "id": "national-congress-of-orthopaedics-and-traumatology-totbid-2027",
+  "set": {
+   "name": "36. Ulusal Türk Ortopedi ve Travmatoloji Kongresi (TOTBİD 2027)",
+   "blurb": "National congress of the Turkish Orthopaedics and Traumatology Association (TOTBİD), in Antalya."
+  },
+  "note": "global-19 2026-12-04: name and blurb after the dates were confirmed"
+ },
+ {
+  "id": "anmco-congresso-2027",
+  "set": {
+   "name": "58° Congresso Nazionale ANMCO",
+   "blurb": "National congress of the Italian association of hospital cardiologists (ANMCO), in Rimini."
+  },
+  "note": "global-19 2026-12-04: name and blurb after the dates were confirmed"
+ }
+]
