@@ -150,7 +150,7 @@ test('every published course file ships and the copy stays honest', () => {
   const pub = read('server.js').match(/const PUBLIC = new Set\(\[([^\]]+)\]\)/)[1];
   for (const f of ['courses.js', 'data/courses/catalogue.json', 'data/courses/sessions.json']) assert.ok(pub.includes(`'${f}'`), f + ' is public');
   const inc = JSON.parse(read('vercel.json')).functions['api/index.js'].includeFiles;
-  assert.ok(inc.includes('courses.js') && inc.includes('data/**'));
+  assert.ok((inc.includes('courses.js') || inc.includes('*.js')) && inc.includes('data/**'));
   assert.match(read('index.html'), /<script src="courses.js"><\/script>/);
   const src = read('app.js'), i = src.indexOf('/* ---------- courses: catalogue'), block = src.slice(i, src.indexOf('/* ---------- post-render wiring', i));
   assert.doesNotMatch(block + read('courses.js'), /\b(largest|leading|best|guarantee\w*|world's|number one)\b/i);

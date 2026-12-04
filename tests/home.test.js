@@ -93,7 +93,10 @@ test('home copy: no superlatives or guarantees', () => {
 test('every file the server publishes ships to Vercel', () => {
   const pub = read('server.js').match(/const PUBLIC = new Set\(\[([^\]]+)\]\)/)[1].match(/'([^']+)'/g).map(s => s.slice(1, -1));
   const inc = JSON.parse(read('vercel.json')).functions['api/index.js'].includeFiles;
-  for (const f of pub) { const top = f.split('/')[0]; assert.ok(inc.includes(f) || inc.includes(top + '/**'), f + ' missing from vercel.json includeFiles'); }
+  /* Vercel refuses the whole deploy when includeFiles is over 256 characters (4 Dec 2026: adding itin-share.js did that) */
+  assert.ok(inc.length <= 256, `vercel.json includeFiles is ${inc.length} characters; Vercel allows 256`);
+  const shipped = f => { const top = f.split('/')[0]; return inc.includes(f) || inc.includes(top + '/**') || (!f.includes('/') && inc.includes('*' + path.extname(f))); };
+  for (const f of pub) assert.ok(shipped(f), f + ' missing from vercel.json includeFiles');
   for (const m of read('index.html').match(/<script src="([^"]+)"/g)) { const f = m.slice(13, -1); assert.ok(pub.includes(f), f + ' is not in PUBLIC'); }
 });
 
