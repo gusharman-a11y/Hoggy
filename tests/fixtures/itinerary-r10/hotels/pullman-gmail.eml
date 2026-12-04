@@ -1,0 +1,44 @@
+MIME-Version: 1.0
+Date: Mon, 12 Apr 2027 08:14:22 +1000
+From: Sam Example <sam.example.md@gmail.com>
+To: dr-0123456789abcdef0123@receipts.example.test
+Subject: Fwd: Your booking confirmation - Pullman Melbourne On The Park
+Content-Type: multipart/alternative; boundary="bnd_PM10"
+
+--bnd_PM10
+Content-Type: text/plain; charset="UTF-8"
+
+---------- Forwarded message ---------
+From: ALL - Accor Live Limitless <reservations@accor.example>
+Date: Sat, 10 Apr 2027 at 18:41
+Subject: Your booking confirmation - Pullman Melbourne On The Park
+To: <sam.example.md@gmail.com>
+
+Dear Dr Example
+
+Pullman Melbourne On The Park
+192 Wellington Parade, East Melbourne VIC 3002, Australia
+
+Booking number: PLM9920417
+Arrival: 05 Jul 2027
+Departure: 07 Jul 2027
+Classic King Room, 2 nights
+--bnd_PM10
+Content-Type: text/html; charset="UTF-8"
+
+<html><body><div>---------- Forwarded message ---------</div>
+<div>From: ALL - Accor Live Limitless &lt;reservations@accor.example></div>
+<div>Date: Sat, 10 Apr 2027 at 18:41</div>
+<div>Subject: Your booking confirmation - Pullman Melbourne On The Park</div>
+<div>To: &lt;sam.example.md@gmail.com></div>
+<br>
+<div>Dear Dr Example</div>
+<br>
+<div>Pullman Melbourne On The Park</div>
+<div>192 Wellington Parade, East Melbourne VIC 3002, Australia</div>
+<br>
+<div>Booking number: PLM9920417</div>
+<div>Arrival: 05 Jul 2027</div>
+<div>Departure: 07 Jul 2027</div>
+<div>Classic King Room, 2 nights</div></body></html>
+--bnd_PM10--

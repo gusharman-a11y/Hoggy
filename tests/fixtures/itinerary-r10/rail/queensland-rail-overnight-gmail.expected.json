@@ -1,0 +1,19 @@
+{
+ "provenance": "synthetic",
+ "door": "upload",
+ "wrapper": "gmail",
+ "type": "booking",
+ "items": [
+  {
+   "kind": "rail",
+   "critical": {
+    "operator": "Queensland Rail",
+    "from": "Brisbane Roma Street",
+    "to": "Townsville",
+    "start": "2027-07-05T15:45",
+    "end": "2027-07-06T09:55"
+   }
+  }
+ ],
+ "note": "An overnight train."
+}

@@ -1,0 +1,20 @@
+{
+ "provenance": "synthetic",
+ "door": "upload",
+ "wrapper": "raw",
+ "type": "booking",
+ "items": [
+  {
+   "kind": "flight",
+   "critical": {
+    "flight": "NZ5041",
+    "from": "WLG",
+    "to": "NSN",
+    "start": "2027-05-28T08:10",
+    "end": "2027-05-28T08:50",
+    "ref": "H3LQ9V"
+   }
+  }
+ ],
+ "note": ""
+}

@@ -1,0 +1,40 @@
+MIME-Version: 1.0
+Date: Mon, 12 Apr 2027 08:14:22 +1000
+From: Sam Example <sam.example.md@gmail.com>
+To: dr-0123456789abcdef0123@receipts.example.test
+Subject: Fwd: Queensland Rail Travel: booking confirmed
+Content-Type: multipart/alternative; boundary="bnd_PM10"
+
+--bnd_PM10
+Content-Type: text/plain; charset="UTF-8"
+
+---------- Forwarded message ---------
+From: Queensland Rail Travel <bookings@queenslandrail.example>
+Date: Sat, 10 Apr 2027 at 18:41
+Subject: Queensland Rail Travel: booking confirmed
+To: <sam.example.md@gmail.com>
+
+Booking number: QR-7712045
+
+Spirit of Queensland
+Brisbane Roma Street to Townsville
+Departs Mon 5 Jul 2027 3:45pm
+Arrives Tue 6 Jul 2027 9:55am
+RailBed, car G
+--bnd_PM10
+Content-Type: text/html; charset="UTF-8"
+
+<html><body><div>---------- Forwarded message ---------</div>
+<div>From: Queensland Rail Travel &lt;bookings@queenslandrail.example></div>
+<div>Date: Sat, 10 Apr 2027 at 18:41</div>
+<div>Subject: Queensland Rail Travel: booking confirmed</div>
+<div>To: &lt;sam.example.md@gmail.com></div>
+<br>
+<div>Booking number: QR-7712045</div>
+<br>
+<div>Spirit of Queensland</div>
+<div>Brisbane Roma Street to Townsville</div>
+<div>Departs Mon 5 Jul 2027 3:45pm</div>
+<div>Arrives Tue 6 Jul 2027 9:55am</div>
+<div>RailBed, car G</div></body></html>
+--bnd_PM10--

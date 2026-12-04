@@ -1,0 +1,22 @@
+MIME-Version: 1.0
+Date: Mon, 12 Apr 2027 08:14:22 +1000
+From: Sam Example <sam.example@health.example>
+To: dr-0123456789abcdef0123@receipts.example.test
+Subject: FW: Your booking at The Langham, Melbourne has been changed
+Content-Type: text/plain; charset=utf-8
+
+
+________________________________
+From: Booking.com <customer.service@booking.example>
+Sent: Saturday, 10 April 2027 4:12 PM
+To: Sam Example <sam.example@health.example>
+Subject: Your booking at The Langham, Melbourne has been changed
+
+Your new booking details
+
+The Langham, Melbourne
+Confirmation number: 5519203377
+Check-in: Thursday 10 June 2027
+Check-out: Saturday 12 June 2027
+
+Your previous dates were Wednesday 9 June 2027 to Friday 11 June 2027.

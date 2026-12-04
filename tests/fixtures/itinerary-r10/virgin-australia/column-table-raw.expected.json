@@ -1,0 +1,31 @@
+{
+ "provenance": "synthetic",
+ "door": "upload",
+ "wrapper": "raw",
+ "type": "booking",
+ "items": [
+  {
+   "kind": "flight",
+   "critical": {
+    "flight": "VA809",
+    "from": "MEL",
+    "to": "SYD",
+    "start": "2027-05-24T07:00",
+    "end": "2027-05-24T08:25",
+    "ref": "T7PW4X"
+   }
+  },
+  {
+   "kind": "flight",
+   "critical": {
+    "flight": "VA862",
+    "from": "SYD",
+    "to": "MEL",
+    "start": "2027-05-25T17:00",
+    "end": "2027-05-25T18:35",
+    "ref": "T7PW4X"
+   }
+  }
+ ],
+ "note": ""
+}

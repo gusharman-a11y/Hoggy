@@ -10,6 +10,14 @@ const { spawn } = require('node:child_process'), path = require('node:path'), fs
 const ROOT = path.join(__dirname, '..', '..'), OUT = process.argv[2] || fs.mkdtempSync(path.join(os.tmpdir(), 'hoggy-shots-'));
 fs.mkdirSync(OUT, { recursive: true });
 
+/* this journey never reaches an outside host (course organisers' sites are links only): every request that is not to the
+   local server is stubbed out, and the hosts are listed so a new one is noticed (itinerary slice 5, r9 open point 2) */
+const STUBBED = new Set();
+async function offline(ctxP) {
+  const ctx = await ctxP;
+  await ctx.route(u => !/^(?:https?:\/\/(?:127\.0\.0\.1|localhost)(?::\d+)?\/|data:|blob:|about:)/.test(String(u)), r => { try { STUBBED.add(new URL(r.request().url()).host); } catch (e) { } return r.abort(); });
+  return ctx;
+}
 async function startServer() {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'hoggy-e2e-')), port = require('../_port.js').freePort();
   const srv = spawn(process.execPath, [path.join(ROOT, 'server.js')], { env: { ...process.env, PORT: String(port), HOST: '127.0.0.1', HOGGY_DATA: dir, DATABASE_URL: '', HOGGY_ADMIN_KEY: '', HOGGY_ADMINS: '' }, stdio: ['ignore', 'pipe', 'pipe'] });
@@ -20,7 +28,7 @@ async function startServer() {
 }
 
 async function run(browser, B, vp, tag) {
-  const errors = [], ctx = await browser.newContext({ viewport: vp, deviceScaleFactor: 2 }), p = await ctx.newPage();
+  const errors = [], ctx = await offline(browser.newContext({ viewport: vp, deviceScaleFactor: 2 })), p = await ctx.newPage();
   p.on('console', m => { if (m.type() === 'error') errors.push(m.text()); }); p.on('pageerror', e => errors.push('pageerror ' + e.message));
   const apiHits = []; p.on('request', r => { const u = r.url(); if (u.includes('/api/courses')) apiHits.push(u.slice(u.indexOf('/api/courses'))); });
   const noScroll = async where => {
@@ -103,7 +111,7 @@ async function run(browser, B, vp, tag) {
 
 /* static host: /api/courses fails, the bundled files load whole and the list still works */
 async function staticFallback(browser, B) {
-  const errors = [], ctx = await browser.newContext({ viewport: { width: 390, height: 844 } }), p = await ctx.newPage();
+  const errors = [], ctx = await offline(browser.newContext({ viewport: { width: 390, height: 844 } })), p = await ctx.newPage();
   p.on('pageerror', e => errors.push('pageerror ' + e.message));
   await p.route('**/api/courses**', r => r.fulfill({ status: 503, contentType: 'application/json', body: '{"error":"down"}' }));
   await p.goto(B + '/#/courses'); await p.waitForSelector('#cPlace', { state: 'attached' });
@@ -115,13 +123,13 @@ async function staticFallback(browser, B) {
 
 (async () => {
   const { B, srv } = await startServer();
-  const browser = await chromium.launch();
+  const browser = await chromium.launch({ args: ['--dns-prefetch-disable', '--disable-features=NetworkPrediction'] });
   try {
     const e1 = await run(browser, B, { width: 390, height: 844 }, 'phone');
     const e2 = await run(browser, B, { width: 1280, height: 900 }, 'desktop');
     const e3 = await staticFallback(browser, B);
     const errs = [...e1, ...e2, ...e3].filter(m => !/503|Service Unavailable/.test(m));
     assert.deepEqual(errs, [], 'console errors');
-    console.log('courses-flow ok (phone, desktop, static fallback); screenshots in ' + OUT);
+    console.log('courses-flow ok (phone, desktop, static fallback); screenshots in ' + OUT + (STUBBED.size ? '; outside requests stubbed: ' + [...STUBBED].join(', ') : '; no outside requests'));
   } finally { await browser.close(); srv.kill(); }
 })().catch(e => { console.error(e); process.exit(1); });

@@ -1,0 +1,18 @@
+{
+ "provenance": "synthetic",
+ "door": "upload",
+ "wrapper": "outlook",
+ "type": "booking",
+ "items": [
+  {
+   "kind": "stay",
+   "critical": {
+    "property": "Private room in Fitzroy terrace",
+    "checkin": "2027-06-26",
+    "checkout": "2027-06-28",
+    "ref": "HMP7K2XQ4D"
+   }
+  }
+ ],
+ "note": "Dates joined by an arrow."
+}

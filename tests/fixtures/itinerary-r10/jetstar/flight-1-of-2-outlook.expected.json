@@ -1,0 +1,31 @@
+{
+ "provenance": "synthetic",
+ "door": "upload",
+ "wrapper": "outlook",
+ "type": "booking",
+ "items": [
+  {
+   "kind": "flight",
+   "critical": {
+    "flight": "JQ950",
+    "from": "SYD",
+    "to": "CNS",
+    "start": "2027-06-04T06:20",
+    "end": "2027-06-04T09:25",
+    "ref": "G2HH5W"
+   }
+  },
+  {
+   "kind": "flight",
+   "critical": {
+    "flight": "JQ953",
+    "from": "CNS",
+    "to": "SYD",
+    "start": "2027-06-07T10:15",
+    "end": "2027-06-07T13:20",
+    "ref": "G2HH5W"
+   }
+  }
+ ],
+ "note": ""
+}

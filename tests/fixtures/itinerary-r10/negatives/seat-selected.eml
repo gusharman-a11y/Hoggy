@@ -1,0 +1,30 @@
+MIME-Version: 1.0
+Date: Mon, 12 Apr 2027 08:14:22 +1000
+From: Sam Example <sam.example.md@gmail.com>
+To: dr-0123456789abcdef0123@receipts.example.test
+Subject: Fwd: Your seat selection is confirmed
+Content-Type: multipart/alternative; boundary="bnd_PM10"
+
+--bnd_PM10
+Content-Type: text/plain; charset="UTF-8"
+
+---------- Forwarded message ---------
+From: Qantas <no-reply@qantas.example>
+Date: Sat, 10 Apr 2027 at 18:41
+Subject: Your seat selection is confirmed
+To: <sam.example.md@gmail.com>
+
+Seat 14A is confirmed for QF507 Sydney (SYD) to Melbourne (MEL) on Tuesday 11 May 2027, departing 11:00.
+Booking reference 9XWL3T
+--bnd_PM10
+Content-Type: text/html; charset="UTF-8"
+
+<html><body><div>---------- Forwarded message ---------</div>
+<div>From: Qantas &lt;no-reply@qantas.example></div>
+<div>Date: Sat, 10 Apr 2027 at 18:41</div>
+<div>Subject: Your seat selection is confirmed</div>
+<div>To: &lt;sam.example.md@gmail.com></div>
+<br>
+<div>Seat 14A is confirmed for QF507 Sydney (SYD) to Melbourne (MEL) on Tuesday 11 May 2027, departing 11:00.</div>
+<div>Booking reference 9XWL3T</div></body></html>
+--bnd_PM10--

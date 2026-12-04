@@ -1,0 +1,17 @@
+MIME-Version: 1.0
+Date: Mon, 12 Apr 2027 08:14:22 +1000
+From: Sam Example <sam.example.md@gmail.com>
+To: dr-0123456789abcdef0123@receipts.example.test
+Subject: Fwd: Appointment booking
+Content-Type: text/plain; charset=utf-8
+
+---------- Forwarded message ---------
+From: Outpatient Bookings <opd@health.example>
+Date: Sat, 10 Apr 2027 at 18:41
+Subject: Appointment booking
+To: <sam.example.md@gmail.com>
+
+Appointment booked for Mr John Citizen with Dr Example
+Clinic 4, Level 2, Wednesday 12 May 2027 at 10:40
+Booking number: 77120445
+Arrival: 10:25. Departure: about 11:15.

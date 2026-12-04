@@ -1,0 +1,31 @@
+{
+ "provenance": "synthetic",
+ "door": "upload",
+ "wrapper": "apple",
+ "type": "booking",
+ "items": [
+  {
+   "kind": "flight",
+   "critical": {
+    "flight": "QF1",
+    "from": "SYD",
+    "to": "SIN",
+    "start": "2027-05-17T16:55",
+    "end": "2027-05-17T22:15",
+    "ref": "7KQP2M"
+   }
+  },
+  {
+   "kind": "flight",
+   "critical": {
+    "flight": "QF2",
+    "from": "SIN",
+    "to": "SYD",
+    "start": "2027-05-21T19:30",
+    "end": "2027-05-22T05:10",
+    "ref": "7KQP2M"
+   }
+  }
+ ],
+ "note": "A travel agent's itinerary: the airline's reference is the booking reference."
+}

@@ -1,0 +1,20 @@
+{
+ "provenance": "synthetic",
+ "door": "upload",
+ "wrapper": "gmail",
+ "type": "booking",
+ "items": [
+  {
+   "kind": "car",
+   "critical": {
+    "company": "Budget",
+    "pickup": "WLG",
+    "pickupTime": "2027-06-17T09:00",
+    "return": "AKL",
+    "returnTime": "2027-06-20T17:30",
+    "ref": "99120447NZ2"
+   }
+  }
+ ],
+ "note": ""
+}

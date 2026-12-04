@@ -1,0 +1,9 @@
+MIME-Version: 1.0
+Date: Mon, 12 Apr 2027 08:14:22 +1000
+From: Booking.com <noreply@booking.example>
+To: dr-0123456789abcdef0123@receipts.example.test
+Subject: Your booking at Sudima Christchurch City is confirmed
+Content-Type: text/html; charset=utf-8
+
+<html><body><h1>Sudima Christchurch City</h1><p>47-49 Salisbury Street, Christchurch 8013, New Zealand</p>
+<table><tr><td>Booking number</td><td>4410882913</td></tr><tr><td>Check-in</td><td>Mon 14 Jun 2027</td></tr><tr><td>Check-out</td><td>Wed 16 Jun 2027</td></tr><tr><td>Guests</td><td>1 adult</td></tr></table></body></html>

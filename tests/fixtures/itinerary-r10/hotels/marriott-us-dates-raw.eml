@@ -1,0 +1,15 @@
+MIME-Version: 1.0
+Date: Mon, 12 Apr 2027 08:14:22 +1000
+From: Marriott Bonvoy <reservations@marriott.example>
+To: dr-0123456789abcdef0123@receipts.example.test
+Subject: Reservation Confirmation #71204418 for Brisbane Marriott Hotel
+Content-Type: text/plain; charset=utf-8
+
+Brisbane Marriott Hotel
+515 Queen Street, Brisbane, QLD 4000 Australia
+
+Confirmation Number: 71204418
+Check-In: Thursday, July 1, 2027
+Check-Out: Saturday, July 3, 2027
+Room Type: Deluxe, Guest room, 1 King
+For: Dr Sam Example

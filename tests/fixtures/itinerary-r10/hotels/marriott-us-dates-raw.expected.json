@@ -1,0 +1,18 @@
+{
+ "provenance": "synthetic",
+ "door": "upload",
+ "wrapper": "raw",
+ "type": "booking",
+ "items": [
+  {
+   "kind": "stay",
+   "critical": {
+    "property": "Brisbane Marriott Hotel",
+    "checkin": "2027-07-01",
+    "checkout": "2027-07-03",
+    "ref": "71204418"
+   }
+  }
+ ],
+ "note": ""
+}

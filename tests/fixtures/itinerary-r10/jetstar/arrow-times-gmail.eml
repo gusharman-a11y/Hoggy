@@ -1,0 +1,38 @@
+MIME-Version: 1.0
+Date: Mon, 12 Apr 2027 08:14:22 +1000
+From: Sam Example <sam.example.md@gmail.com>
+To: dr-0123456789abcdef0123@receipts.example.test
+Subject: Fwd: Jetstar itinerary - F6NN2Q
+Content-Type: multipart/alternative; boundary="bnd_PM10"
+
+--bnd_PM10
+Content-Type: text/plain; charset="UTF-8"
+
+---------- Forwarded message ---------
+From: Jetstar <itineraries@jetstar.example>
+Date: Sat, 10 Apr 2027 at 18:41
+Subject: Jetstar itinerary - F6NN2Q
+To: <sam.example.md@gmail.com>
+
+Booking reference: F6NN2Q
+
+JQ 746 Melbourne (MEL) → Launceston (LST)
+Thursday 3 June 2027, 09:50 → 10:55
+
+Passenger: Dr Sam Example  Carry-on 7kg
+--bnd_PM10
+Content-Type: text/html; charset="UTF-8"
+
+<html><body><div>---------- Forwarded message ---------</div>
+<div>From: Jetstar &lt;itineraries@jetstar.example></div>
+<div>Date: Sat, 10 Apr 2027 at 18:41</div>
+<div>Subject: Jetstar itinerary - F6NN2Q</div>
+<div>To: &lt;sam.example.md@gmail.com></div>
+<br>
+<div>Booking reference: F6NN2Q</div>
+<br>
+<div>JQ 746 Melbourne (MEL) → Launceston (LST)</div>
+<div>Thursday 3 June 2027, 09:50 → 10:55</div>
+<br>
+<div>Passenger: Dr Sam Example  Carry-on 7kg</div></body></html>
+--bnd_PM10--

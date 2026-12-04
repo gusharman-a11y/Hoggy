@@ -1,0 +1,56 @@
+MIME-Version: 1.0
+Date: Mon, 12 Apr 2027 08:14:22 +1000
+From: Sam Example <sam.example.md@gmail.com>
+To: dr-0123456789abcdef0123@receipts.example.test
+Subject: Fwd: Reservation confirmed for Queenstown
+Content-Type: multipart/alternative; boundary="bnd_PM10"
+
+--bnd_PM10
+Content-Type: text/plain; charset="UTF-8"
+
+---------- Forwarded message ---------
+From: Airbnb <automated@airbnb.example>
+Date: Sat, 10 Apr 2027 at 18:41
+Subject: Reservation confirmed for Queenstown
+To: <sam.example.md@gmail.com>
+
+You're going to Queenstown!
+Lakefront studio with mountain views
+Entire condo hosted by Tane
+
+Check-in
+Mon, 21 Jun 2027
+2:00 pm
+
+Checkout
+Thu, 24 Jun 2027
+10:00 am
+
+Address
+8 Example Esplanade, Queenstown 9300, New Zealand
+Confirmation code HM4TQ9ZKP2
+--bnd_PM10
+Content-Type: text/html; charset="UTF-8"
+
+<html><body><div>---------- Forwarded message ---------</div>
+<div>From: Airbnb &lt;automated@airbnb.example></div>
+<div>Date: Sat, 10 Apr 2027 at 18:41</div>
+<div>Subject: Reservation confirmed for Queenstown</div>
+<div>To: &lt;sam.example.md@gmail.com></div>
+<br>
+<div>You're going to Queenstown!</div>
+<div>Lakefront studio with mountain views</div>
+<div>Entire condo hosted by Tane</div>
+<br>
+<div>Check-in</div>
+<div>Mon, 21 Jun 2027</div>
+<div>2:00 pm</div>
+<br>
+<div>Checkout</div>
+<div>Thu, 24 Jun 2027</div>
+<div>10:00 am</div>
+<br>
+<div>Address</div>
+<div>8 Example Esplanade, Queenstown 9300, New Zealand</div>
+<div>Confirmation code HM4TQ9ZKP2</div></body></html>
+--bnd_PM10--
