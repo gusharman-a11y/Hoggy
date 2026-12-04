@@ -144,8 +144,13 @@ function ics(c) {
 const NZ = window.HOGGY_CPD_NZ || null;
 /* item 7: the Add entry sheet. Checkbox rows (box left, whole label right, 44 px); New Zealand's themes only for a doctor in New
    Zealand; for Australia a required Type, the Medical Board's three kinds of CPD, totalled under the dial */
-const nzDoc = () => homePlace() === 'NZ', auDoc = () => homePlace() === 'AU';
-const themeBoxes = () => NZ && nzDoc() ? '<fieldset class="checks"><legend>Counts toward</legend>' + NZ.themes.map(([k, l]) => '<label><input type="checkbox" name="theme" value="' + k + '"><span>' + esc(l) + '</span></label>').join('') + '</fieldset>' : '';
+/* the CPD page's country (r2b): the profile's once known; signed out, only an Australian or NZ time zone names one */
+const cpdPlace = () => profileKnown() ? HC.countryCodeOf(S.profile.country) : (tzHome() || { code: '' }).code;
+const nzDoc = () => cpdPlace() === 'NZ', auDoc = () => cpdPlace() === 'AU';
+/* r2b: New Zealand gets all six themes, Australia the four general ones (no Māori-specific rows), elsewhere none */
+const GENERAL_THEMES = ['cultural-safety', 'health-equity', 'professionalism', 'ethics'];
+const themeList = () => !NZ ? [] : nzDoc() ? NZ.themes : auDoc() ? NZ.themes.filter(t => GENERAL_THEMES.includes(t[0])) : [];
+const themeBoxes = () => themeList().length ? '<fieldset class="checks"><legend>Counts toward</legend>' + themeList().map(([k, l]) => '<label><input type="checkbox" name="theme" value="' + k + '"><span>' + esc(l) + '</span></label>').join('') + '</fieldset>' : '';
 const CPD_TYPES = [['edu', 'Educational'], ['review', 'Reviewing performance'], ['outcome', 'Measuring outcomes']];
 const cpdTypeField = () => auDoc() ? field('c4', 'Type', `<select id="c4" name="type" required><option value="">Choose…</option>${CPD_TYPES.map(([k, l]) => `<option value="${k}">${l}</option>`).join('')}</select>`) : '';
 const cpdTypeLabel = k => (CPD_TYPES.find(t => t[0] === k) || [, ''])[1];
@@ -155,7 +160,7 @@ function cpdByType() {
   for (const e of S.cpd) if (String(e.date).startsWith(yr)) (out.find(t => t.k === (CPD_TYPES.some(x => x[0] === e.type) ? e.type : '')) || out[3]).h += Number(e.hours || 0);
   return out.filter(t => t.k || t.h);
 }
-const themeKeys = f => NZ && nzDoc() ? f.getAll('theme').filter(k => NZ.themes.some(t => t[0] === k)) : [];
+const themeKeys = f => f.getAll('theme').filter(k => themeList().some(t => t[0] === k));
 function nzPanel() {
   if (!NZ) return '';
   const p = S.profile, b = NZ.bodies.find(x => x.id === p.nzBody) || NZ.bodies[0], yr = String(p.cpdYear);
@@ -195,6 +200,15 @@ function profileFrom(pr) {
   if (hm) Object.assign(out, { city: hm.city, homeAirport: hm.airport });
   else if (S.profile.city === 'Sydney' && S.profile.homeAirport === 'SYD') Object.assign(out, { city: '', homeAirport: '' });
   return out;
+}
+/* M2 (r2b): Settings changed the specialty or country and the college is still the one Hoggy set (or none): set the new
+   one and return it (may be ''); a college the doctor typed is left alone. null = nothing changed */
+function collegeFollows(was, p) {
+  const SP = window.HoggySpecialties; if (!SP || (was.specialty === p.specialty && was.country === p.country)) return null;
+  const auto = SP.collegeFor(was.specialty, was.country);
+  if (p.cpdBody !== was.cpdBody || (was.cpdBody && was.cpdBody !== auto)) return null; /* typed now, or typed before */
+  const next = SP.collegeFor(p.specialty, p.country); if (next === p.cpdBody) return null;
+  p.cpdBody = next; return next;
 }
 function migrateCollege(p) {
   const SP = window.HoggySpecialties; if (!p || p.colV || !SP) return false;
@@ -1155,7 +1169,7 @@ const VIEWS = {
     /* the doctor's specialty (any, when it has none coming), in scope, local first, published CPD hours first */
     const futS = upcoming().filter(c => c.specialty === p.specialty), fut = inScope(futS.length ? futS : upcoming()).map((c, i) => [c, i]).sort((a, b) => ((b[0].cpdVerified && b[0].cpdHours) ? 1 : 0) - ((a[0].cpdVerified && a[0].cpdHours) ? 1 : 0) || a[1] - b[1]).map(x => x[0]).slice(0, 4);
     return `<div class="page-head"><div><h1>CPD</h1></div><div class="row"><button class="btn" data-act="exportcpd">Export log</button><button class="btn primary" data-act="addcpd">${icon('plus')} Add entry</button></div></div>${walletNav('cpd')}
-    <div class="cols"><div class="panel"><div class="cpd-top">${dialSvg(pct, 'lg')}<div><b class="fig xl">${count(tot, String(tot))}<small>of ${esc(p.cpdTarget)} hrs</small></b><h2>${esc(p.cpdYear)} target · ${p.cpdBody ? esc(p.cpdBody) : '<a class="u" href="#/settings">set your college</a>'}</h2><p class="muted">${left ? `${left} hours to go.` : 'Target reached.'}</p>${auDoc() || cpdByType().some(t => t.k) ? `<dl class="cpd-types">${cpdByType().map(t => `<div><dt>${esc(t.l)}</dt><dd>${esc(t.h)} h</dd></div>`).join('')}</dl>` : ''}<p class="note">Weighting: check your college · <a class="u" href="#/settings">Edit target</a></p></div></div>
+    <div class="cols"><div class="panel"><div class="cpd-top">${dialSvg(pct, 'lg')}<div><b class="fig xl">${count(tot, String(tot))}<small>of ${esc(p.cpdTarget)} hrs</small></b><h2>${esc(p.cpdYear)} target · ${p.cpdBody ? esc(p.cpdBody) : '<a class="u" href="#/settings">set your college</a>'}</h2><p class="muted">${left ? `${left} hours to go.` : 'Target reached.'}</p>${auDoc() ? `<dl class="cpd-types">${cpdByType().map(t => `<div><dt>${esc(t.l)}</dt><dd>${esc(t.h)} h</dd></div>`).join('')}</dl>` : ''}<p class="note">Weighting: check your college · <a class="u" href="#/settings">Edit target</a></p></div></div>
       <h2 class="sub-h">Log</h2>${es.length ? `<table class="log"><thead><tr><th>Date</th><th>Activity</th><th>Source</th><th style="text-align:right">Hours</th><th></th></tr></thead><tbody>${es.map(e => `<tr><td>${esc(fmtD(e.date))}</td><td>${esc(e.title)}</td><td><span class="tag">${esc(e.source)}</span></td><td style="text-align:right;font-weight:700">${esc(e.hours)}</td><td><button class="icon-btn" data-act="rmcpd" data-id="${esc(e.id)}" aria-label="Delete entry">${icon('x')}</button></td></tr>`).join('')}</tbody></table>` : '<div class="empty"><h2>No hours logged</h2><p style="margin-top:16px"><button class="btn primary" data-act="addcpd">Add entry</button></p></div>'}</div>
     <div><div class="panel"><h2>Upcoming CPD</h2><div class="list">${fut.map(c => `<div class="li" style="cursor:pointer" tabindex="0" role="button" data-act="open" data-id="${esc(c.id)}"><div class="thumb plate-thumb">${plate(c, 'mini')}</div><div class="grow"><div class="t">${esc(c.name)}</div><div class="s">${esc(c.city)} · ${esc(range(c))}</div></div><span class="tag">${c.cpdVerified && c.cpdHours ? esc(c.cpdHours) + 'h' : 'CPD?'}</span></div>`).join('')}</div></div></div></div>${nzPanel()}`;
   },
@@ -1485,7 +1499,7 @@ const subLine = () => [whereLabel(), whenLabel(), UI.spec !== 'All' ? UI.spec : 
 const WHEN = [['', 'Any time'], ['n3', 'Next 3 months'], ['n6', 'Next 6 months'], ['ty', 'This year'], ['ny', 'Next year']];
 const ymLabel = ym => { const [y, m] = String(ym).split('-'); return MONTHS[+m - 1] + (+y === new Date().getFullYear() ? '' : ' ' + y); };
 function whenLabel() {
-  if (UI.from || UI.to) { const a = UI.from && ymLabel(UI.from), b = UI.to && ymLabel(UI.to); return a && b ? (a === b ? a : `${a} – ${b}`) : a ? 'From ' + a : 'Until ' + b; }
+  if (UI.from || UI.to) { const [lo, hi] = UI.from && UI.to && UI.to < UI.from ? [UI.to, UI.from] : [UI.from, UI.to], a = lo && ymLabel(lo), b = hi && ymLabel(hi); return a && b ? (a === b ? a : `${a} – ${b}`) : a ? 'From ' + a : 'Until ' + b; }
   return (WHEN.find(w => w[0] === UI.when) || WHEN[0])[1];
 }
 const whenOn = () => !!(UI.when || UI.from || UI.to);
@@ -1547,7 +1561,7 @@ function searchSheet() {
 const DISC_KEYS = ['q', 'spec', 'region', 'country', 'city', 'when', 'from', 'to', 'hol', 'cpd', 'confirmed', 'sort', 'do'];
 const DISC_DEF = { q: '', spec: 'All', region: '', country: '', city: '', when: '', from: '', to: '', hol: '', cpd: 0, confirmed: '', sort: 'date', do: '' };
 function discHash() { const u = new URLSearchParams(); for (const k of DISC_KEYS) { const v = k === 'q' ? UI.q.trim() : UI[k]; if (String(v) !== String(DISC_DEF[k])) u.set(k, String(v)); } const t = u.toString().replace(/\+/g, '%20'); return '#/discover' + (t ? '?' + t : ''); }
-function readDiscHash(q) { if (![...q.keys()].some(k => DISC_KEYS.includes(k) || k === 'month')) return; for (const k of DISC_KEYS) if (k !== 'do' && k !== 'spec' && k !== 'hol') UI[k] = q.has(k) ? (k === 'cpd' ? +q.get(k) || 0 : q.get(k)) : DISC_DEF[k]; const m = q.get('month'); if (m != null && /^([0-9]|1[01])$/.test(m) && !UI.from && !UI.to) { const d = new Date(), y = d.getFullYear() + (+m < d.getMonth() ? 1 : 0); UI.from = UI.to = y + '-' + String(+m + 1).padStart(2, '0'); } } /* ?month=2 (before item 9): the next March */
+function readDiscHash(q) { if (![...q.keys()].some(k => DISC_KEYS.includes(k) || k === 'month')) return; for (const k of DISC_KEYS) if (k !== 'do' && k !== 'spec' && k !== 'hol') UI[k] = q.has(k) ? (k === 'cpd' ? +q.get(k) || 0 : q.get(k)) : DISC_DEF[k]; for (const k of ['from', 'to']) if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(UI[k])) UI[k] = ''; if (!['', 'n3', 'n6', 'ty', 'ny'].includes(UI.when)) UI.when = ''; const m = q.get('month'); if (m != null && /^([0-9]|1[01])$/.test(m) && !UI.from && !UI.to) { const d = new Date(), y = d.getFullYear() + (+m < d.getMonth() ? 1 : 0); UI.from = UI.to = y + '-' + String(+m + 1).padStart(2, '0'); } } /* ?month=2 (before item 9): the next March */
 /* courses obey the place filter too (r2, N1): a course is in a place when it has an upcoming session there (its summary:
    the cities with sessions, and sessions per country) */
 const placeCodes = () => UI.country ? new Set(CONFS.filter(c => c.country === UI.country).map(c => c.countryCode).slice(0, 1)) : UI.region ? new Set(CONFS.filter(c => inRegion(c, UI.region)).map(c => c.countryCode)) : null;
@@ -1692,9 +1706,11 @@ const AFTER = {
   },
   settings() {
     $('#pf').addEventListener('submit', e => { e.preventDefault(); const f = new FormData(e.target); const p = S.profile;
-      ['name', 'specialty', 'country', 'homeAirport', 'currency', 'theme', 'cpdBody', 'region'].forEach(k => p[k] = String(f.get(k) || '').slice(0, 80)); p.cpdTarget = Math.max(1, +f.get('cpdTarget') || 50); p.cpdYear = +f.get('cpdYear') || p.cpdYear;
-      document.querySelectorAll('[data-cap]').forEach(i => p.caps[i.dataset.cap] = Math.max(0, +i.value || 0)); if (S.onboard) S.onboard.checked = true;
-      p.employer = p.employer || {}; document.querySelectorAll('[data-emp]').forEach(i => { const v = i.type === 'number' ? Math.max(0, +i.value || 0) : String(i.value || '').trim().slice(0, 120); p.employer[i.dataset.emp] = v; }); save(); applyTheme(); toast('Saved'); renderNav(); });
+      const was = { specialty: p.specialty, country: p.country, cpdBody: p.cpdBody };
+      ['name', 'specialty', 'country', 'homeAirport', 'currency', 'theme', 'cpdBody', 'region'].forEach(k => p[k] = String(f.get(k) || '').slice(0, 80));
+      const col = collegeFollows(was, p); p.cpdTarget = Math.max(1, +f.get('cpdTarget') || 50); p.cpdYear = +f.get('cpdYear') || p.cpdYear;
+      document.querySelectorAll('[data-cap]').forEach(i => p.caps[i.dataset.cap] = Math.max(0, +i.value || 0)); if (S.onboard) S.onboard.checked = col == null; /* ticked once the college and airport were seen after the last change */
+      p.employer = p.employer || {}; document.querySelectorAll('[data-emp]').forEach(i => { const v = i.type === 'number' ? Math.max(0, +i.value || 0) : String(i.value || '').trim().slice(0, 120); p.employer[i.dataset.emp] = v; }); save(); applyTheme(); toast(col != null ? (col ? 'Saved · College: ' + col : 'Saved · College: none set') : 'Saved'); renderNav(); if (col != null) render(); });
     wireHospSettings();
   }
 };
