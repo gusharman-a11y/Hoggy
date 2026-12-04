@@ -1,0 +1,20 @@
+{
+ "provenance": "synthetic",
+ "door": "upload",
+ "wrapper": null,
+ "type": "booking",
+ "items": [
+  {
+   "kind": "flight",
+   "critical": {
+    "flight": "NZ528",
+    "from": "CHC",
+    "to": "AKL",
+    "start": "2027-05-30T15:25",
+    "end": "2027-05-30T16:50",
+    "ref": "M2XX7C"
+   }
+  }
+ ],
+ "note": ""
+}

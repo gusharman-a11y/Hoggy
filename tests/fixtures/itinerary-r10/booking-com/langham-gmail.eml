@@ -1,0 +1,46 @@
+MIME-Version: 1.0
+Date: Mon, 12 Apr 2027 08:14:22 +1000
+From: Sam Example <sam.example.md@gmail.com>
+To: dr-0123456789abcdef0123@receipts.example.test
+Subject: Fwd: Booking confirmed at The Langham, Melbourne
+Content-Type: multipart/alternative; boundary="bnd_PM10"
+
+--bnd_PM10
+Content-Type: text/plain; charset="UTF-8"
+
+---------- Forwarded message ---------
+From: Booking.com <customer.service@booking.example>
+Date: Sat, 10 Apr 2027 at 18:41
+Subject: Booking confirmed at The Langham, Melbourne
+To: <sam.example.md@gmail.com>
+
+Your booking is confirmed.
+
+The Langham, Melbourne
+1 Southgate Ave, Southbank VIC 3006, Australia
+
+Confirmation number: 5519203377
+PIN code: 4410
+
+Check-in    Wednesday, 9 June 2027 (14:00 - 00:00)
+Check-out   Friday, 11 June 2027 (until 11:00)
+--bnd_PM10
+Content-Type: text/html; charset="UTF-8"
+
+<html><body><div>---------- Forwarded message ---------</div>
+<div>From: Booking.com &lt;customer.service@booking.example></div>
+<div>Date: Sat, 10 Apr 2027 at 18:41</div>
+<div>Subject: Booking confirmed at The Langham, Melbourne</div>
+<div>To: &lt;sam.example.md@gmail.com></div>
+<br>
+<div>Your booking is confirmed.</div>
+<br>
+<div>The Langham, Melbourne</div>
+<div>1 Southgate Ave, Southbank VIC 3006, Australia</div>
+<br>
+<div>Confirmation number: 5519203377</div>
+<div>PIN code: 4410</div>
+<br>
+<div>Check-in    Wednesday, 9 June 2027 (14:00 - 00:00)</div>
+<div>Check-out   Friday, 11 June 2027 (until 11:00)</div></body></html>
+--bnd_PM10--

@@ -381,15 +381,19 @@ function pubReview(r, me) {
 const DIMS = RV.DIMS;
 const HOSP = makeHospitalApi({ db, now: () => now(), clean: (v, n) => clean(v, n), emailOk: e => emailOk(e), limited: (k, n, w) => limited(k, n, w), readJson: (r, l) => readJson(r, l), json: (r, c, o) => json(r, c, o), err: (r, c, msg) => err(r, c, msg), getConfs: () => getConfs(), isUnique: DB.isUnique });
 /* a doctor's trip as the itinerary needs it: id, plan and the conference (a course trip carries its event) */
-async function tripOf(uid, tripId) {
-  const st = await db.get('SELECT json FROM state WHERE user_id=?', uid); if (!st) return null;
-  let trips = []; try { trips = JSON.parse(st.json).trips || []; } catch (e) { return null; }
-  const t = trips.find(x => x && x.id === tripId); if (!t) return null;
-  let conf = null; try { conf = (await getConfs()).list.find(c => c.id === t.confId) || null; } catch (e) { }
-  if (!conf && t.event && t.event.start) conf = { id: t.confId, name: t.event.name, start: t.event.start, end: t.event.end || t.event.start, city: t.event.city, country: t.event.country, countryCode: t.event.countryCode };
-  return { id: t.id, plan: t.plan || {}, tag: t.tag || null, conf: conf && { id: conf.id, name: conf.name, start: conf.start, end: conf.end, city: conf.city, country: conf.country, countryCode: conf.countryCode } };
+/* a user's trips (client state) with their conference: dates, city and coordinates, for filing and trip matching (4.6) */
+async function tripsOf(uid) {
+  const st = await db.get('SELECT json FROM state WHERE user_id=?', uid); if (!st) return [];
+  let trips = []; try { trips = JSON.parse(st.json).trips || []; } catch (e) { return []; }
+  let list = []; try { list = (await getConfs()).list; } catch (e) { }
+  return trips.filter(t => t && t.id && t.status !== 'deleted').slice(0, 200).map(t => {
+    let conf = list.find(c => c.id === t.confId) || null;
+    if (!conf && t.event && t.event.start) conf = { id: t.confId, name: t.event.name, start: t.event.start, end: t.event.end || t.event.start, city: t.event.city, country: t.event.country, countryCode: t.event.countryCode };
+    return { id: t.id, plan: t.plan || {}, tag: t.tag || null, conf: conf && { id: conf.id, name: conf.name, start: conf.start, end: conf.end, city: conf.city, country: conf.country, countryCode: conf.countryCode, lat: conf.lat ?? null, lng: conf.lng ?? null } };
+  });
 }
-const ITIN = makeItineraryApi({ db, now: () => now(), rid: n => rid(n), readJson: (r, l) => readJson(r, l), json: (r, c, o) => json(r, c, o), err: (r, c, msg) => err(r, c, msg), limited: (k, n, w) => limited(k, n, w), tripOf });
+async function tripOf(uid, tripId) { return (await tripsOf(uid)).find(t => t.id === tripId) || null; }
+const ITIN = makeItineraryApi({ db, now: () => now(), rid: n => rid(n), readJson: (r, l) => readJson(r, l), json: (r, c, o) => json(r, c, o), err: (r, c, msg) => err(r, c, msg), limited: (k, n, w) => limited(k, n, w), tripOf, tripsOf, mentions: RV.mentions });
 /* housekeeping: every 10 minutes per process, and on the first request after that on a serverless instance */
 let lastHk = 0;
 async function housekeep() {
@@ -845,10 +849,19 @@ async function inbound(res, b) {
   const to = String(get('OriginalRecipient', 'To', 'to')), subject = clean(get('Subject', 'subject'), 200), sender = clean(get('From', 'from'), 200);
   let text = String(get('TextBody', 'text') || '');
   if (!text && b.HtmlBody) text = String(b.HtmlBody).replace(/<style[\s\S]*?<\/style>|<script[\s\S]*?<\/script>/gi, ' ').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ');
-  const m = to.match(new RegExp('(dr-[a-f0-9]{20})@' + MAIL_DOMAIN.replace(/\./g, '\\.'), 'i'));
+  /* dr-<hex>@ or dr-<hex>+<tag>@ (the trip's tag: spec 4.6 rule 1) */
+  const m = to.match(new RegExp('(dr-[a-f0-9]{20})(?:\\+([a-z0-9][a-z0-9-]{0,39}))?@' + MAIL_DOMAIN.replace(/\./g, '\\.'), 'i'));
   if (!m) return json(res, 202, { ok: false, reason: 'no matching inbox' });
-  const u = await db.get('SELECT id FROM users WHERE inbox=?', m[1].toLowerCase());
+  const u = await db.get('SELECT id, email, name FROM users WHERE inbox=?', m[1].toLowerCase());
   if (!u) return json(res, 202, { ok: false, reason: 'no matching inbox' });
+  /* itinerary (slice 5): the same email goes through ingest() too; the receipt path below is unchanged */
+  let itin = null;
+  try { itin = await itineraryFromMail(u, b, { tag: m[2] || get('MailboxHash') || (String(subject).match(/(?:^|\s)#([a-z][a-z0-9-]{1,39})\b/i) || [])[1] || null, to, subject, sender }); }
+  catch (e) { console.error('itinerary import from mail failed: ' + String((e && (e.code || e.name)) || 'error')); }
+  /* patient mail keeps nothing anywhere, the receipt inbox included (itinerary review r10, fix 4): what the itinerary
+     reader flagged, or, when it did not run, the same check on the subject and body. Receipts are otherwise unchanged */
+  const CL = require('./lib/clinical.js');
+  if ((itin && itin.nothing && itin.nothing.clinical) || (!itin && CL.clinical(`${subject}\n${text}`))) return json(res, 202, { ok: false, reason: 'not kept' });
   if ((await db.get('SELECT COUNT(*) n FROM inbox WHERE user_id=?', u.id)).n >= 50) return json(res, 202, { ok: false, reason: 'inbox full' });
   const forParse = `Subject: ${subject}\n${text.slice(0, 20000)}`;
   let parsed = parseReceipt(forParse.includes('From:') ? forParse : `From: ${sender}\n${forParse}`, 'AUD');
@@ -859,6 +872,7 @@ async function inbound(res, b) {
     if (!ALLOWED_FILES.has(type) || !data.length || data.length > 8e6 || !magicOk(type, data)) continue;
     fileId = rid(16); fileName = clean(a.Name || a.name || 'receipt', 100); fileType = type;
     if (type === 'application/pdf') pdfT = (await pdfText(data)) || '';
+    if (pdfT && !(itin && itin.itemIds && itin.itemIds.length) && require('./lib/clinical.js').clinical(pdfT)) return json(res, 202, { ok: false, reason: 'not kept' }); /* a patient letter as a PDF: nothing stored */
     if (type === 'application/pdf' && (parsed.amount == null || !parsed.date)) { /* fill gaps from the PDF's text layer; the email body wins where it already parsed */
       const pt = pdfT;
       if (pt) { const pp = parseReceipt(`From: ${sender}
@@ -872,6 +886,22 @@ ${pt}`, 'AUD'); parsed = { ...pp, ...Object.fromEntries(Object.entries(parsed).f
   try { await matchAttendance(u.id, id, { ...parsed, subject }, `${subject}\n${text.slice(0, 20000)}\n${pdfT.slice(0, 20000)}`, fileData ? { name: fileName, type: fileType, data: fileData } : null); } catch (e) { console.error('attendance match failed', e.message); }
   await db.run('INSERT INTO inbox(id,user_id,vendor,amount,currency,date,category,subject,sender,file_id,file_name,file_type,created) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)', id, u.id, clean(parsed.vendor || subject, 80), parsed.amount ?? null, clean(parsed.currency || 'AUD', 3), parsed.date || null, parsed.category || 'Other', subject, sender, fileId, fileName, fileType, now());
   return json(res, 200, { ok: true, id });
+}
+
+/* A forwarded email -> ingest() (spec 4.8): RawEmail when the provider sends it, else the message rebuilt from the
+   parsed fields. Deterministic readers only (never Claude); the reading has its 5 s ceiling, so the webhook answers in
+   time. The same limits as an upload: 30 imports an hour, 50 bookings without a trip. Mail from an address not on the
+   doctor's list (the account email or one added) never files itself: "New sender". */
+async function itineraryFromMail(u, b, { tag, to, subject, sender }) {
+  if (await limited('itimp:' + u.id, 30, 3600e3)) return null;
+  if (((await db.get('SELECT COUNT(*) n FROM itin_items WHERE user_id=? AND trip_id IS NULL', u.id)).n || 0) >= 50) return null;
+  const MM = require('./lib/mime.js'), raw = b.RawEmail ? Buffer.from(String(b.RawEmail), 'utf8') : null;
+  const data = raw && MM.looksLikeMessage(raw) ? raw : MM.buildMessage({ from: sender, to, subject, date: b.Date || new Date(now()).toUTCString(), text: b.TextBody || b.text || '', html: b.HtmlBody || '',
+    attachments: (Array.isArray(b.Attachments || b.attachments) ? (b.Attachments || b.attachments) : []).map(a => ({ name: a.Name || a.name, type: a.ContentType || a.type, content: a.Content || a.content })) });
+  const from = MM.emailOf(sender), acct = String(u.email || '').toLowerCase();
+  const senderOk = !!from && (from === acct || !!(await db.get('SELECT 1 FROM itin_senders WHERE user_id=? AND email=?', u.id, from)));
+  return require('./lib/itinerary-ingest.js').ingest({ db, now, user: u, input: { name: 'forwarded.eml', type: 'message/rfc822', data: data.subarray(0, 4 * 1024 * 1024) }, trip: null, trips: await tripsOf(u.id), hint: tag ? String(tag).toLowerCase() : null,
+    channel: 'forward', sender: from || null, senderOk, mentions: RV.mentions });
 }
 
 /* A registration receipt this server received by email at the user's private address, that names the conference and is

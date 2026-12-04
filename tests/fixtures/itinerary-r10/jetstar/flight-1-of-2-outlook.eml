@@ -1,0 +1,23 @@
+MIME-Version: 1.0
+Date: Mon, 12 Apr 2027 08:14:22 +1000
+From: Sam Example <sam.example@health.example>
+To: dr-0123456789abcdef0123@receipts.example.test
+Subject: FW: Your Jetstar Flight Itinerary
+Content-Type: text/plain; charset=utf-8
+
+
+________________________________
+From: Jetstar <itineraries@jetstar.example>
+Sent: Saturday, 10 April 2027 4:12 PM
+To: Sam Example <sam.example@health.example>
+Subject: Your Jetstar Flight Itinerary
+
+Your booking reference is G2HH5W
+
+Flight 1 of 2  JQ 950
+Departing Sydney SYD 6:20am Fri 4 Jun 2027
+Arriving Cairns CNS 9:25am Fri 4 Jun 2027
+
+Flight 2 of 2  JQ 953
+Departing Cairns CNS 10:15am Mon 7 Jun 2027
+Arriving Sydney SYD 1:20pm Mon 7 Jun 2027

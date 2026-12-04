@@ -1,0 +1,12 @@
+MIME-Version: 1.0
+Date: Mon, 12 Apr 2027 08:14:22 +1000
+From: Virgin Australia <eticket@virginaustralia.example>
+To: dr-0123456789abcdef0123@receipts.example.test
+Subject: Virgin Australia e-ticket receipt - T7PW4X
+Content-Type: text/html; charset=utf-8
+
+<html><body><p>Reservation number: T7PW4X</p><table>
+<tr><th>Flight</th><th>From</th><th>To</th><th>Departs</th><th>Arrives</th></tr>
+<tr><td>VA809</td><td>Melbourne (MEL)</td><td>Sydney (SYD)</td><td>24 May 2027 07:00</td><td>24 May 2027 08:25</td></tr>
+<tr><td>VA862</td><td>Sydney (SYD)</td><td>Melbourne (MEL)</td><td>25 May 2027 17:00</td><td>25 May 2027 18:35</td></tr>
+</table><p>Guest name: EXAMPLE/SAM DR</p></body></html>

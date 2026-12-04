@@ -1,0 +1,17 @@
+{
+ "provenance": "synthetic",
+ "door": "upload",
+ "wrapper": "raw",
+ "type": "booking",
+ "items": [
+  {
+   "kind": "event",
+   "critical": {
+    "name": "ANZCA Annual Scientific Meeting 2027",
+    "start": "2027-04-30",
+    "end": "2027-05-04"
+   }
+  }
+ ],
+ "note": "A range across two months."
+}

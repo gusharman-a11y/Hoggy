@@ -1,0 +1,48 @@
+MIME-Version: 1.0
+Date: Mon, 12 Apr 2027 08:14:22 +1000
+From: Sam Example <sam.example.md@gmail.com>
+To: dr-0123456789abcdef0123@receipts.example.test
+Subject: Fwd: Your Air New Zealand eTicket - booking ref M2XX7C
+Content-Type: multipart/alternative; boundary="bnd_PM10"
+
+--bnd_PM10
+Content-Type: text/plain; charset="UTF-8"
+
+---------- Forwarded message ---------
+From: Air New Zealand <noreply@airnz.example>
+Date: Sat, 10 Apr 2027 at 18:41
+Subject: Your Air New Zealand eTicket - booking ref M2XX7C
+To: <sam.example.md@gmail.com>
+
+Booking reference M2XX7C
+
+Christchurch - Auckland
+NZ 528
+Sun 30 May 2027
+3:25pm - 4:50pm
+
+Auckland - Christchurch
+NZ 561
+Wed 2 Jun 2027
+6:00pm - 7:25pm
+--bnd_PM10
+Content-Type: text/html; charset="UTF-8"
+
+<html><body><div>---------- Forwarded message ---------</div>
+<div>From: Air New Zealand &lt;noreply@airnz.example></div>
+<div>Date: Sat, 10 Apr 2027 at 18:41</div>
+<div>Subject: Your Air New Zealand eTicket - booking ref M2XX7C</div>
+<div>To: &lt;sam.example.md@gmail.com></div>
+<br>
+<div>Booking reference M2XX7C</div>
+<br>
+<div>Christchurch - Auckland</div>
+<div>NZ 528</div>
+<div>Sun 30 May 2027</div>
+<div>3:25pm - 4:50pm</div>
+<br>
+<div>Auckland - Christchurch</div>
+<div>NZ 561</div>
+<div>Wed 2 Jun 2027</div>
+<div>6:00pm - 7:25pm</div></body></html>
+--bnd_PM10--

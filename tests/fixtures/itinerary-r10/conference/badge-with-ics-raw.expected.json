@@ -1,0 +1,17 @@
+{
+ "provenance": "synthetic",
+ "door": "upload",
+ "wrapper": "raw",
+ "type": "booking",
+ "items": [
+  {
+   "kind": "event",
+   "critical": {
+    "name": "GPCE Sydney 2027",
+    "start": "2027-05-21",
+    "end": "2027-05-23"
+   }
+  }
+ ],
+ "note": ""
+}

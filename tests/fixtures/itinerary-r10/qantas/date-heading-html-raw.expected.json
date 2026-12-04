@@ -1,0 +1,31 @@
+{
+ "provenance": "synthetic",
+ "door": "upload",
+ "wrapper": "raw",
+ "type": "booking",
+ "items": [
+  {
+   "kind": "flight",
+   "critical": {
+    "flight": "QF507",
+    "from": "SYD",
+    "to": "MEL",
+    "start": "2027-05-11T11:00",
+    "end": "2027-05-11T12:35",
+    "ref": "9XWL3T"
+   }
+  },
+  {
+   "kind": "flight",
+   "critical": {
+    "flight": "QF472",
+    "from": "MEL",
+    "to": "SYD",
+    "start": "2027-05-13T18:30",
+    "end": "2027-05-13T19:55",
+    "ref": "9XWL3T"
+   }
+  }
+ ],
+ "note": ""
+}

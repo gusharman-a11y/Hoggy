@@ -1,0 +1,18 @@
+{
+ "provenance": "synthetic",
+ "door": "upload",
+ "wrapper": "raw",
+ "type": "booking",
+ "items": [
+  {
+   "kind": "stay",
+   "critical": {
+    "property": "Sudima Christchurch City",
+    "checkin": "2027-06-14",
+    "checkout": "2027-06-16",
+    "ref": "4410882913"
+   }
+  }
+ ],
+ "note": ""
+}

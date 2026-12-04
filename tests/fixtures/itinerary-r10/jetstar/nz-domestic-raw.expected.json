@@ -1,0 +1,20 @@
+{
+ "provenance": "synthetic",
+ "door": "upload",
+ "wrapper": "raw",
+ "type": "booking",
+ "items": [
+  {
+   "kind": "flight",
+   "critical": {
+    "flight": "JQ255",
+    "from": "AKL",
+    "to": "CHC",
+    "start": "2027-06-07T13:10",
+    "end": "2027-06-07T14:35",
+    "ref": "Y9KM4B"
+   }
+  }
+ ],
+ "note": ""
+}

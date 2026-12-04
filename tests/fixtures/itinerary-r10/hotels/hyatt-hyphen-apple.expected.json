@@ -1,0 +1,18 @@
+{
+ "provenance": "synthetic",
+ "door": "upload",
+ "wrapper": "apple",
+ "type": "booking",
+ "items": [
+  {
+   "kind": "stay",
+   "critical": {
+    "property": "Hyatt Regency Sydney",
+    "checkin": "2027-07-12",
+    "checkout": "2027-07-14",
+    "ref": "55120988"
+   }
+  }
+ ],
+ "note": ""
+}

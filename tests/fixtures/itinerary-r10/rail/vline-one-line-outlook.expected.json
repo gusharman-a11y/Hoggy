@@ -1,0 +1,19 @@
+{
+ "provenance": "synthetic",
+ "door": "upload",
+ "wrapper": "outlook",
+ "type": "booking",
+ "items": [
+  {
+   "kind": "rail",
+   "critical": {
+    "operator": "V/Line",
+    "from": "Melbourne Southern Cross",
+    "to": "Bendigo",
+    "start": "2027-07-02T08:16",
+    "end": "2027-07-02T10:11"
+   }
+  }
+ ],
+ "note": ""
+}

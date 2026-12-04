@@ -1,0 +1,20 @@
+{
+ "provenance": "synthetic",
+ "door": "upload",
+ "wrapper": "apple",
+ "type": "booking",
+ "items": [
+  {
+   "kind": "car",
+   "critical": {
+    "company": "Avis",
+    "pickup": "HBA",
+    "pickupTime": "2027-07-09T10:30",
+    "return": "HBA",
+    "returnTime": "2027-07-11T16:00",
+    "ref": "20441887AU1"
+   }
+  }
+ ],
+ "note": ""
+}

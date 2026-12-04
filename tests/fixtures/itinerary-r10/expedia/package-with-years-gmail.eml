@@ -1,0 +1,52 @@
+MIME-Version: 1.0
+Date: Mon, 12 Apr 2027 08:14:22 +1000
+From: Sam Example <sam.example.md@gmail.com>
+To: dr-0123456789abcdef0123@receipts.example.test
+Subject: Fwd: Expedia travel confirmation - Sydney - (Itinerary # 72088114409)
+Content-Type: multipart/alternative; boundary="bnd_PM10"
+
+--bnd_PM10
+Content-Type: text/plain; charset="UTF-8"
+
+---------- Forwarded message ---------
+From: Expedia <travel@expedia.example>
+Date: Sat, 10 Apr 2027 at 18:41
+Subject: Expedia travel confirmation - Sydney - (Itinerary # 72088114409)
+To: <sam.example.md@gmail.com>
+
+Itinerary # 72088114409
+
+Flight
+Virgin Australia confirmation: QW3RT7
+Virgin Australia 1385 · Sat, 22 May 2027
+Adelaide (ADL) 6:05am → Sydney (SYD) 8:30am
+
+Hotel
+Vibe Hotel Sydney
+111 Goulburn St, Sydney NSW 2000, Australia
+Check-in Sat, 22 May 2027
+Check-out Mon, 24 May 2027
+Hotel confirmation: 90218834
+--bnd_PM10
+Content-Type: text/html; charset="UTF-8"
+
+<html><body><div>---------- Forwarded message ---------</div>
+<div>From: Expedia &lt;travel@expedia.example></div>
+<div>Date: Sat, 10 Apr 2027 at 18:41</div>
+<div>Subject: Expedia travel confirmation - Sydney - (Itinerary # 72088114409)</div>
+<div>To: &lt;sam.example.md@gmail.com></div>
+<br>
+<div>Itinerary # 72088114409</div>
+<br>
+<div>Flight</div>
+<div>Virgin Australia confirmation: QW3RT7</div>
+<div>Virgin Australia 1385 · Sat, 22 May 2027</div>
+<div>Adelaide (ADL) 6:05am → Sydney (SYD) 8:30am</div>
+<br>
+<div>Hotel</div>
+<div>Vibe Hotel Sydney</div>
+<div>111 Goulburn St, Sydney NSW 2000, Australia</div>
+<div>Check-in Sat, 22 May 2027</div>
+<div>Check-out Mon, 24 May 2027</div>
+<div>Hotel confirmation: 90218834</div></body></html>
+--bnd_PM10--

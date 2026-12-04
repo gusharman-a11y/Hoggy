@@ -1,0 +1,13 @@
+MIME-Version: 1.0
+Date: Mon, 12 Apr 2027 08:14:22 +1000
+From: Cover <policies@insurer.example>
+To: dr-0123456789abcdef0123@receipts.example.test
+Subject: Your travel insurance certificate TI-8812
+Content-Type: text/plain; charset=utf-8
+
+Certificate of insurance
+Policy number: TI-8812
+Insured: Dr Sam Example
+Trip dates: 17 May 2027 to 22 May 2027
+Destination: Singapore
+Departure: 17 May 2027  Return: 22 May 2027

@@ -1,0 +1,18 @@
+{
+ "provenance": "synthetic",
+ "door": "upload",
+ "wrapper": null,
+ "type": "booking",
+ "items": [
+  {
+   "kind": "stay",
+   "critical": {
+    "property": "Ovolo Nishi",
+    "checkin": "2027-07-26",
+    "checkout": "2027-07-28",
+    "ref": "OV88120447"
+   }
+  }
+ ],
+ "note": "A stay as an all-day calendar entry: check-out is the DTEND day."
+}
