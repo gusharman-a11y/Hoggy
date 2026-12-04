@@ -542,7 +542,12 @@ function itData() {
 }
 /* every item the doctor has (one call; a trip has at most 200), or the saved copy when the server cannot be reached */
 async function itLoad(force) {
-  if (!NET.user) { IT.items = localItems(); IT.error = false; IT.stale = false; return; }
+  if (!NET.user) {
+    /* offline before the account could be checked (slice 7): the saved copy, read-only, with anything typed on the device */
+    const saved = (NET.offline || NET.meFailed) && !NET.online && !NET.booted && itRead(IT_SAVED);
+    if (saved && Array.isArray(saved.items)) { IT.items = saved.items.concat(localItems()); IT.error = false; IT.stale = true; return; }
+    IT.items = localItems(); IT.error = false; IT.stale = false; return;
+  }
   if (IT.loading || (!force && IT.items && Date.now() - IT.at < 30e3)) return;
   IT.loading = true;
   const r = await api('/api/itinerary');
@@ -613,7 +618,7 @@ function tripPage(id, seg) {
 }
 function itinerary(t, c) {
   const off = NET.offline || IT.stale, items = tripItems(t), dis = off ? ' disabled' : '';
-  const acts = `<div class="row it-acts"><button class="btn primary" data-act="it-add" data-id="${esc(t.id)}"${dis}>${icon('plus')} Add booking</button>${NET.user ? `<button class="btn" data-act="it-share" data-id="${esc(t.id)}"${dis}>${icon('share')} Share</button>` : ''}</div>`;
+  const acts = `<div class="row it-acts"><button class="btn primary" data-act="it-add" data-id="${esc(t.id)}"${dis}>${icon('plus')} Add booking</button>${NET.user || IT.stale ? `<button class="btn" data-act="it-share" data-id="${esc(t.id)}"${dis}>${icon('share')} Share</button>` : ''}</div>`;
   if (!IT.items && IT.error) return `<div class="empty"><h2>Can’t load this trip</h2><p style="margin-top:16px"><button class="btn primary" data-act="it-retry">Try again</button></p></div>`;
   if (IT.dataFailed && !IT.data) return `<div class="empty"><h2>Can\u2019t load this trip</h2><p style="margin-top:16px"><button class="btn primary" data-act="it-retry">Try again</button></p></div>`;
   if (!IT.items || !IT.data) return `<p class="note" role="status">Loading</p>`;
@@ -2358,7 +2363,7 @@ async function boot0() {
   await loadConferences();
   if (!COURSES.loaded) loadCourses(); /* after the conference list: it would share the line with it */
   const me = await api('/api/me');
-  if (me.error) { NET.online = false; if (me.status >= 500) noteTrouble(true); renderAcct(); syncFiles(); bgRender(); return; }
+  if (me.error) { NET.online = false; NET.meFailed = true; if (me.status >= 500) noteTrouble(true); renderAcct(); syncFiles(); bgRender(); return; }
   NET.online = true; NET.user = me.user; NET.mail = me.mail || { live: false }; noteTrouble(false); await Promise.all([loadRatings(), loadTop('')]);
   if (NET.user) { await pullState(); await pullInbox(); await loadMine(); await loadHosp(); await itUpload(); }
   IT.items = null; IT.at = 0;
@@ -2706,6 +2711,8 @@ NET.offline = navigator.onLine === false;
 if (!deepLink()) render();
 NET.started = true;
 boot();
+/* offline (itinerary slice 7): a service worker keeps the shell so a trip opens in the air; /sw-off turns it off here */
+window.addEventListener('load', () => { let off = false; try { off = !!localStorage.getItem('hoggy.sw.off'); } catch (e) { } if (!off && window.isSecureContext && navigator.serviceWorker) navigator.serviceWorker.register('/sw.js', { updateViaCache: 'none' }).then(r => r.update()).catch(() => { }); /* update(): a deploy is picked up on this load, the new shell serves the next */ });
 /* what's on around each conference: fetched once the list is in and drawn (confsReady), so it never shares the line with
    the list or delays the first cards; Home's shelf and the conference sheet then have it ready */
 function startExp() { (window.requestIdleCallback || (f => setTimeout(f, 1200)))(() => loadExp().then(ok => { if (ok && route() === 'home') fillTripShelf(); }), { timeout: 4000 }); }

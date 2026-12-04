@@ -1440,3 +1440,44 @@ test('r12 fix 9: the itinerary\'s own first-load cost, built with and without it
   assert.ok(r.gzip.itinerary > 20 * 1024, `the measure finds the itinerary (${r.gzip.itinerary} bytes)`);
   assert.ok(r.gzip.itinerary <= r.budget, `itinerary first-load cost ${(r.gzip.itinerary / 1024).toFixed(1)} KB gzipped, budget 40 KB`);
 });
+
+/* ---------- slice 7: offline (service worker, saved copy, kill switch) ---------- */
+/* the worker's source run in a sandbox: which requests it answers, and how */
+function swSandbox(src) {
+  const handlers = {}, sb = { self: { addEventListener: (k, f) => { handlers[k] = f; }, location: { origin: 'https://hoggy.app' }, skipWaiting() { }, clients: { claim() { } } }, URL, Request: function (u) { this.url = u; }, caches: { match: async () => null, open: async () => ({ put: async () => { } }) }, fetch: async () => ({ ok: false, type: 'basic' }), setTimeout, clearTimeout, Promise };
+  vm.runInNewContext(src, sb);
+  const answers = (u, init = {}) => { let hit = false; handlers.fetch({ request: { url: 'https://hoggy.app' + u, method: init.method || 'GET', mode: init.mode || 'cors' }, respondWith() { hit = true; } }); return hit; };
+  return { handlers, answers };
+}
+test('slice 7: /sw.js is built from the shell as served and changes with it; it answers the shell, public lists and tables only, never private /api, /t/ or /sw-off', async (t) => {
+  const SW = require('../lib/sw.js');
+  const html = '<link rel="preload" href="/fonts/plex-sans-condensed-700.woff2" as="font"><link rel="stylesheet" href="/styles.css?v=abc123"><script src="/bundle.js?v=def456" defer></script>';
+  const a = SW.shellOf(html), b = SW.shellOf(html.replace('def456', 'def457'));
+  assert.deepEqual(a.urls.slice(0, 4), ['/', '/bundle.js?v=def456', '/styles.css?v=abc123', '/fonts/plex-sans-condensed-700.woff2']);
+  assert.notEqual(a.version, b.version, 'a new deploy is a new worker');
+  assert.ok(!a.urls.some(u => u.startsWith('/api') || u.startsWith('/t/') || /airports|conferences\.js/.test(u)), 'nothing private or large in the shell');
+  const { handlers, answers } = swSandbox(SW.script(html));
+  assert.deepEqual(Object.keys(handlers).sort(), ['activate', 'fetch', 'install']);
+  for (const u of ['/bundle.js?v=def456', '/styles.css?v=abc123', '/fonts/plex-sans-condensed-700.woff2', '/icons/icon-192.png', '/data/airports.json', '/data/place-tz.json', '/api/conferences?view=slim&part=anz', '/api/conferences?ids=a,b']) assert.ok(answers(u), u + ' is answered');
+  assert.ok(answers('/', { mode: 'navigate' }), 'the app page, network first');
+  for (const u of ['/api/itinerary', '/api/me', '/api/state', '/api/itinerary/shares', '/api/inbox', '/styles.css', '/bundle.js', '/app.js', '/data/conferences.js']) assert.ok(!answers(u), u + ' goes to the network, never cached');
+  for (const u of ['/t/' + 'A'.repeat(24), '/sw-off', '/conferences/x', '/admin.html', '/privacy']) assert.ok(!answers(u, { mode: 'navigate' }), u + ' is not touched');
+  assert.ok(!answers('/api/conferences', { method: 'POST' }), 'only GET');
+  assert.ok(!answers('/sw-off.js'));
+  /* served by the server */
+  const S = await startServer(t), r = await fetch(S.B + '/sw.js'), src = await r.text();
+  assert.equal(r.status, 200); assert.match(r.headers.get('content-type'), /javascript/); assert.equal(r.headers.get('cache-control'), 'no-cache');
+  const home = await (await fetch(S.B + '/')).text(), bundle = home.match(/\/bundle\.js\?v=[A-Za-z0-9_-]+/)[0];
+  assert.ok(src.includes(JSON.stringify(bundle)), 'precaches the bundle the page loads');
+  const off = await fetch(S.B + '/sw-off'), offHtml = await off.text();
+  assert.equal(off.status, 200); assert.match(offHtml, /<script src="\/sw-off\.js" defer><\/script>/); assert.doesNotMatch(offHtml.replace('<script src="/sw-off.js" defer></script>', ''), /<script/, 'no inline script (CSP)');
+  assert.match(off.headers.get('content-security-policy'), /script-src 'self'/);
+  const js = await (await fetch(S.B + '/sw-off.js')).text(); assert.match(js, /getRegistrations\(\)/); assert.match(js, /unregister\(\)/); assert.match(js, /hoggy\.sw\.off/);
+  assert.doesNotMatch(js, /localStorage\.clear|removeItem\("hoggy\.v1"|removeItem\('hoggy\.itin/, 'trips and bookings stay');
+});
+test('slice 7: the app registers the worker unless /sw-off turned it off; offline before the account is checked, the saved copy shows read-only', () => {
+  const app = fs.readFileSync(path.join(__dirname, '..', 'app.js'), 'utf8');
+  assert.match(app, /localStorage\.getItem\('hoggy\.sw\.off'\)[^\n]*navigator\.serviceWorker\.register\('\/sw\.js', \{ updateViaCache: 'none' \}\)\.then\(r => r\.update\(\)\)/);
+  assert.match(app, /const saved = \(NET\.offline \|\| NET\.meFailed\) && !NET\.online && !NET\.booted && itRead\(IT_SAVED\);/);
+  assert.match(app, /IT\.items = saved\.items\.concat\(localItems\(\)\); IT\.error = false; IT\.stale = true;/, 'stale: the banner and disabled controls');
+});

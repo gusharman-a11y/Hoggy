@@ -20,6 +20,9 @@ const READER = require('./lib/receipt-reader.js');
 const zlib = require('node:zlib');
 const HC = require('./courses.js');
 const PAGES = require('./lib/pages.js');
+const SW = require('./lib/sw.js');
+/* /sw.js changes with every deploy (it is built from index.html as served); never cached by the browser */
+const SW_ROUTES = { '/sw.js': (req, res) => send(req, res, 'text/javascript; charset=utf-8', SW.script(indexSource())), '/sw-off': (req, res) => html(req, res, 200, SW.offPage()), '/sw-off.js': (req, res) => send(req, res, 'text/javascript; charset=utf-8', SW.offScript()) };
 const LST = require('./lib/listings.js');
 const { evidenceProblem, isSiteRoot } = require('./tools/evidence.js');
 const { lint } = require('./tools/copy-lint.js');
@@ -1117,6 +1120,7 @@ async function handler(req, res) {
     if (req.method !== 'GET' && req.method !== 'HEAD') { res.writeHead(405); return res.end(); }
     if (p.startsWith('/t/')) return await shareRoute(req, res, p); /* a shared trip (slice 6) */
     if (await pages(req, res, url)) return;
+    if (SW_ROUTES[p]) return SW_ROUTES[p](req, res); /* the service worker and its kill switch (itinerary slice 7) */
     serveStatic(req, res, url);
   } catch (e) {
     if (e && e.code === 413) return err(res, 413, 'payload too large');
