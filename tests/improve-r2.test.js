@@ -135,3 +135,16 @@ test('item 9: When as a date window; Feb 2027 to Apr 2027 returns exactly the ro
   assert.match(app, /const ymLabel = ym => \{ const \[y, m\] = String\(ym\)\.split\('-'\); return MONTHS\[\+m - 1\] \+ \(\+y === new Date\(\)\.getFullYear\(\) \? '' : ' ' \+ y\); \};/, 'months show the year unless it is this one');
   assert.match(app, /const dq = HSR\.dateQuery\(UI\.q, today\(\)\), q = dq\.rest\.trim\(\)/);
 });
+
+test('item 10: conference page: the poster keeps its shape on phones; gaps are one line; one reviews line; no empty "Covered in"', () => {
+  const app = read('app.js'), css = read('styles.css');
+  assert.match(css, /\.dt-hero\{height:auto;min-height:0;max-height:none;aspect-ratio:400\/320\}/, 'the phone poster at the plate\'s own 400:320');
+  assert.match(read('lib/art.js'), /hero: \[400, 320\]/, 'and that is the hero plate\'s shape');
+  const det = app.slice(app.indexOf('function detail(id'), app.indexOf('/* ---------- reviews section'));
+  assert.ok(det.length > 2000);
+  assert.doesNotMatch(det, /Accreditation: check organiser|'Not confirmed'|: 'Check organiser'\}<\/dd>|'<p class="note">Check organiser<\/p>'/, 'no rows that only say "check organiser"');
+  assert.match(app, /gaps\.join\(' and '\)\.replace\(\/\^\.\/, x => x\.toUpperCase\(\)\)\}: <a class="u" target="_blank" rel="noopener noreferrer" href="\$\{esc\(orgUrl\)\}">organiser ↗<\/a>/);
+  assert.match(app, /<p class="note rv-empty">No reviews yet · <button type="button" class="linkbtn" data-act="review"/);
+  assert.match(app, /if \(!items\) return `<section id="covsec" class="cov" data-id="\$\{esc\(c\.id\)\}" hidden><\/section>`;/);
+  assert.match(app, /data-act="covsuggest" data-id="\$\{esc\(id\)\}">Suggest a link<\/button>/, '"Suggest a link" by Report');
+});

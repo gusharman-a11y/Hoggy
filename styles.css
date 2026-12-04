@@ -746,7 +746,9 @@ details.how .note{margin-top:0;max-width:62ch}
 .dt-hero>div{height:100%}
 .dt-hero>div+div{display:none}
 .dt-hero>.grab{top:12px}
-@media (max-width:900px){.sheet.dt{height:100dvh;max-height:100dvh;border-radius:0}}
+@media (max-width:900px){.sheet.dt{height:100dvh;max-height:100dvh;border-radius:0}
+  /* item 10: the poster at its own shape (400:320), so the numeral, coordinates and stamp are never cut off */
+  .dt-hero{height:auto;min-height:0;max-height:none;aspect-ratio:400/320}}
 .dt-body{position:relative;z-index:1;margin-top:-24px;border-radius:24px 24px 0 0;background:var(--bg-2);padding:28px 20px 0}
 .dt-main{min-width:0}
 .dt-main>h2{font:600 26px/30px var(--font);letter-spacing:-.3px;margin:0 0 6px;overflow-wrap:anywhere}

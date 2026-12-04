@@ -250,6 +250,33 @@ const check = (item, tag, name, ok, detail = '') => { results.push({ item, tag, 
         await ctx.close();
       }
 
+      if (want('10')) {
+        /* item 10: the poster fits the phone (numeral, coordinates, stamp inside); no CPD, fee or reviews: "check organiser" at
+           most once, one reviews line with Write review, no empty "Covered in" (Suggest a link by Report) */
+        const day = new Date().toLocaleDateString('en-CA', { timeZone: 'Australia/Sydney' });
+        const bare = LIST.filter(c => c.end >= day && c.countryCode === 'AU' && c.ev === 'confirmed' && !c.cpdVerified && !c.priceFrom && c.listing !== 'course');
+        const est = LIST.find(c => c.end >= day && c.countryCode === 'AU' && c.ev === 'estimated' && !c.cpdVerified && !c.priceFrom);
+        const { ctx, p } = await open();
+        await p.goto(B + '/#/discover'); await p.waitForSelector('#results > article.card');
+        for (const [what, c] of [['confirmed', bare[0]], ['estimate', est]]) {
+          if (!c) { check('10', tag, `a ${what} AU row with no CPD or fee exists`, false); continue; }
+          await p.evaluate(id => { location.hash = '#/conference/' + id; }, c.id); await p.waitForSelector('#overlay .dt h2'); await p.waitForFunction(() => !document.querySelector('#overlay .row-wait'), null, { timeout: 8000 }).catch(() => { }); await p.waitForTimeout(800);
+          const r = await p.evaluate(() => {
+            const hero = document.querySelector('#overlay .dt-hero > div'), hb = hero.getBoundingClientRect();
+            const marks = [...hero.querySelectorAll('svg text')].map(t => { const b = t.getBoundingClientRect(); return { cls: t.getAttribute('class'), t: t.textContent, ok: b.left >= hb.left - 0.5 && b.right <= hb.right + 0.5 && b.top >= hb.top - 0.5 && b.bottom <= hb.bottom + 0.5 }; });
+            const text = document.querySelector('#overlay .dt-main').textContent + ' ' + document.querySelector('#overlay .dt-book').textContent;
+            return { marks, check: (text.match(/check organiser/gi) || []).length, noRev: (text.match(/No reviews yet/g) || []).length, write: !!document.querySelector('#rvsec [data-act=review]'), cov: !!document.querySelector('#covsec:not([hidden])') || /Covered in/.test(text), suggest: !!document.querySelector('.report-line [data-act=covsuggest]'), gap: (document.querySelector('.org-line') || {}).textContent || '', cpdRow: /Not confirmed|Registration \(indicative\)/.test(text) };
+          });
+          const out = r.marks.filter(m => !m.ok);
+          if (vp.width < 900 || what === 'confirmed') check('10', tag, `${what}: the numeral, coordinates and stamp are inside the poster`, r.marks.length >= 3 && !out.length, out.map(m => m.cls + ':' + m.t).join(', ') || r.marks.map(m => m.t).join(' '));
+          check('10', tag, `${what}: "check organiser" at most once; no empty CPD or fee rows; one "CPD and fees: organiser" line`, r.check <= 1 && !r.cpdRow && r.gap === 'CPD and fees: organiser ↗', `${r.check} · ${r.gap}`);
+          check('10', tag, `${what}: one "No reviews yet" with Write review; no empty "Covered in"; Suggest a link by Report`, r.noRev === 1 && r.write && !r.cov && r.suggest, JSON.stringify({ n: r.noRev, w: r.write, cov: r.cov, s: r.suggest }));
+          if (what === 'confirmed') { await side(p, '10 conference'); await axe(p, 'conference page'); await shot(p, '10-conference-top'); await p.evaluate(() => { const m = document.querySelector('#overlay .report-line'); m.scrollIntoView({ block: 'center' }); }); await shot(p, '10-conference-end'); }
+          await p.keyboard.press('Escape'); await p.waitForTimeout(400);
+        }
+        await ctx.close();
+      }
+
       if (want('n2')) {
         /* N2: Auckland, signed out: the first shelf leads with every NZ row it can have (up to 6), worked out from today's list */
         const { ctx, p } = await open({ timezoneId: 'Pacific/Auckland', locale: 'en-NZ' });
