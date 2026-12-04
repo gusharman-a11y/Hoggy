@@ -1129,6 +1129,12 @@ test('slice 5 webhook: +tag, MailboxHash and #tag; RawEmail or the parsed fields
   assert.equal((await hook({ To: `${local}@${domain}` }, 'wrong'))[0], 401);
 });
 
+test('slice 5: a return leg under the same reference is a second leg, not a reschedule of the first', () => {
+  const L = require('../lib/itinerary-lifecycle.js'), held = [{ id: 'x', kind: 'flight', status: 'active', providerRef: 'Q7XK2M', dedupeKey: 'flight|QF504|SYD|2027-02-16', details: { flight: 'QF504' }, from: { code: 'SYD' }, to: { code: 'BNE' } }];
+  assert.equal(L.findMatch({ kind: 'flight', providerRef: 'Q7XK2M', dedupeKey: 'flight|QF527|BNE|2027-02-19', details: { flight: 'QF527' }, from: { code: 'BNE' }, to: { code: 'SYD' } }, held), null);
+  assert.equal(L.findMatch({ kind: 'flight', providerRef: 'Q7XK2M', dedupeKey: 'flight|QF506|SYD|2027-02-17', details: { flight: 'QF506' }, from: { code: 'SYD' }, to: { code: 'BNE' } }, held).how, 'ref');
+});
+
 test('slice 5 trip matching (4.6): a conference registration names its trip; two trips in range decide nothing; an unfiled item is filed once its trip exists', () => {
   const L = require('../lib/itinerary-lifecycle.js'), RVm = require('../lib/reviews.js').mentions;
   const A = { id: 'a', tag: 'ages27', plan: {}, conf: { name: 'AGES Annual Scientific Meeting 2027', start: '2027-03-04', end: '2027-03-06', city: 'Brisbane', lat: -27.47, lng: 153.03 } };

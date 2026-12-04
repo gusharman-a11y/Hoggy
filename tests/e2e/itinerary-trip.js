@@ -18,9 +18,11 @@ const HOTEL = { name: 'Sofitel Brisbane Central', addr: '249 Turbot St, Brisbane
 const GOOGLE = 'https://www.google.com/maps/dir/?api=1&origin=Brisbane%20International%20Airport%20(BNE)&destination=Sofitel%20Brisbane%20Central%2C%20249%20Turbot%20St%2C%20Brisbane%20City%20QLD%204000&travelmode=driving';
 const APPLE = 'https://maps.apple.com/?saddr=Brisbane%20International%20Airport%20(BNE)&daddr=Sofitel%20Brisbane%20Central%2C%20249%20Turbot%20St%2C%20Brisbane%20City%20QLD%204000&dirflg=d';
 
+let DIR = ''; const INBOUND_SECRET = 'e2e-inbound-secret-0123456789abcdef';
 async function startServer() {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'hoggy-e2e-')), port = require('../_port.js').freePort();
-  const env = { ...process.env, PORT: String(port), HOST: '127.0.0.1', HOGGY_DATA: dir, DATABASE_URL: '', HOGGY_ADMIN_KEY: '', HOGGY_ADMINS: '', ANTHROPIC_API_KEY: '' }; delete env.HOGGY_MAIL_LIVE;
+  DIR = dir;
+  const env = { ...process.env, PORT: String(port), HOST: '127.0.0.1', HOGGY_INBOUND_SECRET: INBOUND_SECRET, HOGGY_DATA: dir, DATABASE_URL: '', HOGGY_ADMIN_KEY: '', HOGGY_ADMINS: '', ANTHROPIC_API_KEY: '' }; delete env.HOGGY_MAIL_LIVE;
   const srv = spawn(process.execPath, [path.join(ROOT, 'server.js')], { env, stdio: ['ignore', 'pipe', 'pipe'] });
   let log = ''; srv.stdout.on('data', d => log += d); srv.stderr.on('data', d => log += d);
   const B = `http://127.0.0.1:${port}`;
@@ -53,7 +55,8 @@ async function run(browser, B, vp, scheme, tag) {
   /* sign up (API), then plan the Brisbane and the Birmingham conferences from Discover */
   await p.goto(B + '/#/home'); await p.waitForSelector('#main h1');
   assert.ok(!firstLoad.some(u => /airports\.json|place-tz\.json|itin-doors\.js/.test(u)), 'the airport tables and the import doors are not in the first load');
-  await api('POST', '/api/register', { email: `trip.${tag}.${Date.now()}@example.com`, password: PW, name: 'Dr Sam Example' }); /* the name on the wallet pass, so it files itself */
+  const myEmail = `trip.${tag}.${Date.now()}@example.com`;
+  await api('POST', '/api/register', { email: myEmail, password: PW, name: 'Dr Sam Example' }); /* the name on the wallet pass, so it files itself */
   await p.reload(); await p.waitForSelector('#main h1');
   for (const c of [CONF, UK]) {
     await go('#/discover'); await p.fill('#q', c.name); await p.click(`.card[data-id="${c.id}"]`); await p.click(`.sheet [data-act="plan"][data-id="${c.id}"]`);
@@ -229,6 +232,39 @@ async function run(browser, B, vp, scheme, tag) {
   await shot('r6-no-booking');
   assert.equal((await api('GET', '/api/itinerary')).sources.length, nSrc, 'no source row and no original');
   await p.click('.it-add [data-act=close] >> nth=0');
+
+  /* slice 5: the webhook journey. A forwarded email posted to /api/inbound/email lands in the trip (rule 3: Sydney to
+     Brisbane inside its window) within 60 s; a later schedule change shows before and after, and Undo restores it; a
+     cancellation is struck through and Remove deletes it. Mail is not live here, so the inbox comes from the database. */
+  const { DatabaseSync } = require('node:sqlite'), inboxId = (() => { const d = new DatabaseSync(path.join(DIR, 'hoggy.db')); try { return d.prepare('SELECT inbox FROM users WHERE email=?').get(myEmail).inbox; } finally { d.close(); } })();
+  const fwd = (subject, date, body) => `---------- Forwarded message ---------\nFrom: Qantas <bookings@qantas.example>\nDate: ${date}\nSubject: ${subject}\nTo: <${myEmail}>\n\n${body}`;
+  const leg540 = (dep, arr) => `Booking reference: W3BHK7\nPassenger: DR SAM EXAMPLE\n\nQF540 Tuesday 16 February 2027\nDepart Sydney (SYD) ${dep}\nArrive Brisbane (BNE) ${arr}\n`;
+  const hook = (subject, text) => fetch(B + '/api/inbound/email', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Hoggy-Secret': INBOUND_SECRET }, body: JSON.stringify({ From: `Dr Sam Example <${myEmail}>`, To: `${inboxId}@receipts.hoggy.app`, Subject: 'Fwd: ' + subject, TextBody: text }) }).then(r => r.status);
+  const posted = Date.now();
+  assert.equal(await hook('Your Qantas booking W3BHK7', fwd('Your Qantas booking W3BHK7', 'Wed, 10 Feb 2027 at 18:41', leg540('10:00', '11:30'))), 200);
+  await p.reload(); await go('#/trips/' + tripId); await p.waitForSelector('.it-tl');
+  const qf540 = (await api('GET', '/api/itinerary?trip=' + tripId)).items.find(i => (i.details || {}).flight === 'QF540');
+  assert.ok(qf540 && Date.now() - posted < 60e3, 'the forwarded booking is in the trip within 60 s'); await p.waitForSelector(`.it-row[data-id="${qf540.id}"]`);
+  assert.equal(await hook('Your flight time has changed', fwd('Your flight time has changed', 'Fri, 12 Feb 2027 at 09:00', leg540('11:00', '12:30'))), 200);
+  await p.reload(); await go('#/trips/' + tripId); await p.waitForSelector('.it-banner');
+  await p.click('.it-banner'); await p.waitForSelector(`.it-review .it-card[data-id="${qf540.id}"]`);
+  const chg = p.locator(`.it-card[data-id="${qf540.id}"]`);
+  assert.deepEqual(await chg.locator('.it-sh-acts button').allTextContents(), ['Keep change', 'Undo', 'Edit']);
+  assert.ok((await chg.locator('.it-why').allTextContents()).includes('Was start: Tue 16 Feb 2027 10:00'), 'before and after shown');
+  await noScroll('changed card'); await axe('changed card (S5)'); await shot('r10-changed');
+  await chg.locator('[data-act="it-rv-undo"]').click(); await p.waitForSelector('.toast:text("Change undone")');
+  assert.equal((await api('GET', '/api/itinerary?trip=' + tripId)).items.find(i => i.id === qf540.id).startLocal, '2027-02-16T10:00', 'Undo restores the time');
+  await p.click('.it-review [data-act=close] >> nth=0');
+  assert.equal(await hook('Your Qantas booking W3BHK7 has been cancelled', fwd('Your Qantas booking W3BHK7 has been cancelled', 'Sat, 13 Feb 2027 at 09:00', 'Booking reference: W3BHK7\nYour flight QF540 on Tuesday 16 February 2027 has been cancelled.\n')), 200);
+  await p.reload(); await go('#/trips/' + tripId); await p.waitForSelector('.it-banner');
+  assert.match(await p.textContent(`.it-row[data-id="${qf540.id}"]`), /Cancelled/);
+  await p.click('.it-banner'); await p.waitForSelector(`.it-review .it-card[data-id="${qf540.id}"]`);
+  const cxl = p.locator(`.it-card[data-id="${qf540.id}"]`);
+  assert.deepEqual(await cxl.locator('.it-sh-acts button').allTextContents(), ['Remove', 'Keep']);
+  await shot('r10-cancelled');
+  await cxl.locator('[data-act="it-rv-remove"]').click(); await p.waitForSelector('.toast:text("Removed")');
+  assert.ok(!(await api('GET', '/api/itinerary?trip=' + tripId)).items.some(i => i.id === qf540.id), 'Remove deletes it');
+  await p.click('.it-review [data-act=close] >> nth=0');
 
   /* review r1b 3.1: on a UK trip, "Station Hotel, Perth" is not Perth, Australia */
   await go('#/trips/' + ukId); await p.waitForSelector('.it-empty');

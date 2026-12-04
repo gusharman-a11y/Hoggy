@@ -560,7 +560,7 @@ async function itUpload() {
   itWrite(IT_LOCAL, left); if (loc.length > left.length) { IT.at = 0; toast(plural(loc.length - left.length, 'booking') + ' saved to your account'); }
 }
 const tripItems = t => (IT.items || []).filter(i => i.tripId === t.id);
-const toCheck = t => tripItems(t).filter(i => i.review && i.status !== 'cancelled').length;
+const toCheck = t => tripItems(t).filter(i => i.review).length; /* a cancellation waits in review too (slice 5) */
 /* the conference as stored, for timeline(): its own row, with a venue the doctor typed on this trip */
 const confOfTrip = t => { const c = ofTrip(t); if (!c) return null; const v = t.venue || {}; return { ...c, venue: c.venue || v.name || '', venueAddr: v.addr || '' }; };
 const tripZone = t => { const c = confOfTrip(t); const z = c && HI && HI.zoneOf({ city: c.city, country: c.countryCode || c.country, lat: c.lat, lng: c.lng }); return z ? z.tz : null; };
@@ -617,7 +617,7 @@ function itinerary(t, c) {
   if (!IT.items && IT.error) return `<div class="empty"><h2>Can’t load this trip</h2><p style="margin-top:16px"><button class="btn primary" data-act="it-retry">Try again</button></p></div>`;
   if (IT.dataFailed && !IT.data) return `<div class="empty"><h2>Can\u2019t load this trip</h2><p style="margin-top:16px"><button class="btn primary" data-act="it-retry">Try again</button></p></div>`;
   if (!IT.items || !IT.data) return `<p class="note" role="status">Loading</p>`;
-  const n = items.filter(i => i.review && i.status !== 'cancelled').length;
+  const n = items.filter(i => i.review).length;
   const days = HI.timeline(items, { conf: confOfTrip(t), plan: t.plan || {}, legs: t.legs || {} });
   const addr = fwdAddr();
   const empty = items.length ? '' : `<div class="it-empty"><p><b>No bookings yet</b></p><p><button class="btn primary" data-act="it-add" data-id="${esc(t.id)}"${dis}>Add booking</button></p>${addr && t.tag ? `<div class="copybox"><span style="flex:1">${esc(addr.replace('@', '+' + t.tag + '@'))}</span><button class="icon-btn" data-act="copy" data-v="${esc(addr.replace('@', '+' + t.tag + '@'))}" aria-label="Copy address">${icon('copy')}</button></div>` : ''}</div>`;
