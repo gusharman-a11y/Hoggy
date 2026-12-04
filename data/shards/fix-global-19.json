@@ -1,0 +1,34 @@
+[
+ {
+  "id": "semes-congreso-2027",
+  "set": {
+   "name": "37º Congreso Nacional de SEMES",
+   "blurb": "National congress of the Spanish emergency medicine society (SEMES), in Alicante."
+  },
+  "note": "global-19 2026-12-04: name and blurb after the dates were confirmed"
+ },
+ {
+  "id": "aeu-congreso-2027",
+  "set": {
+   "name": "90.º Congreso Nacional de Urología (AEU)",
+   "blurb": "National congress of the Spanish Urological Association (AEU), in Santander."
+  },
+  "note": "global-19 2026-12-04: name and blurb after the dates were confirmed"
+ },
+ {
+  "id": "sbmt-medtrop-2027",
+  "set": {
+   "name": "MEDTROP 2027 – 62º Congresso da Sociedade Brasileira de Medicina Tropical",
+   "blurb": "Annual congress of the Brazilian Society of Tropical Medicine, in Natal."
+  },
+  "note": "global-19 2026-12-04: name and blurb after the dates were confirmed"
+ },
+ {
+  "id": "dermacon-2027",
+  "set": {
+   "name": "DERMACON International 2027 (55th National Conference of IADVL)",
+   "blurb": "Annual national dermatology conference of the Indian Association of Dermatologists, Venereologists and Leprologists, at the Helipad Exhibition Centre, Gandhinagar."
+  },
+  "note": "global-19 2026-12-04: name and blurb after the dates were confirmed"
+ }
+]
