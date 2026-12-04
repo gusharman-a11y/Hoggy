@@ -21,3 +21,10 @@ test('N1: courses obey Discover\'s place filter', () => {
   assert.match(app, /<h2>None in \$\{esc\(whereLabel\(\)\)\}<\/h2>/);
   assert.match(app, /data-act="anywhere">\$\{esc\(q\.charAt\(0\)\.toUpperCase\(\) \+ q\.slice\(1\)\)\} anywhere<\/button>/);
 });
+
+test('N3: a sheet\'s history entry keeps the page\'s filters, and a stale one is stepped over after a reload', () => {
+  const app = read('app.js');
+  assert.match(app, /history\.replaceState\(history\.state, '', discHash\(\)\)/, 'results() keeps the sheet entry marked');
+  assert.match(app, /if \(history\.state && history\.state\.hoggySheet && history\.length > 1\) \{ MODAL\.stale = location\.href; history\.back\(\); \}/);
+  assert.match(app, /if \(MODAL\.stale\) \{ const h = MODAL\.stale; MODAL\.stale = null; history\.replaceState\(null, '', h\); return; \}/);
+});

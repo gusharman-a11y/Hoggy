@@ -284,7 +284,7 @@ function onScroll() { const h = $('#main h1'), y = h ? h.getBoundingClientRect()
 const FS = { open: false, route: '' };
 function filterSheet(on, focus) {
   if (on && !FS.open) pushModal('filters');
-  else if (!on && MODAL.kind === 'filters') { MODAL.kind = null; if (history.state && history.state.hoggySheet === 'filters') history.back(); }
+  else if (!on && MODAL.kind === 'filters') { MODAL.kind = null; if (history.state && history.state.hoggySheet === 'filters') { MODAL.stale = location.href; history.back(); } }
   FS.open = !!on; document.body.classList.toggle('filters-open', FS.open);
   const b = $('[data-act=filters]'); if (b) b.setAttribute('aria-expanded', String(FS.open));
   if (focus) { const t = FS.open ? $('#fsheet select, #fsheet input') : b; if (t) t.focus({ preventScroll: true }); }
@@ -1511,7 +1511,7 @@ function coursesInPlace(cm) {
   return out;
 }
 function results() {
-  if (route() === 'discover' && /^#\/discover(\?|$)/.test(location.hash) && location.hash !== discHash()) history.replaceState(null, '', discHash());
+  if (route() === 'discover' && /^#\/discover(\?|$)/.test(location.hash) && location.hash !== discHash()) history.replaceState(history.state, '', discHash()); /* keeps a sheet's entry marked (N3) */
   if (!DATA.ready) { drawTopList(); const R = $('#results'); if (R) { R.setAttribute('aria-busy', 'true'); R.innerHTML = skelCards(8); $('#count').textContent = 'Loading…'; } return; }
   if ($('#results')) $('#results').removeAttribute('aria-busy');
   let L = upcoming();
@@ -1844,7 +1844,7 @@ function openConf(id) {
 /* the address of the page under the sheet ('' = the bare site address) */
 const underUrl = () => SHEET.under || location.pathname + location.search;
 function dismissSheet() {
-  if (MODAL.kind && history.state && history.state.hoggySheet === MODAL.kind) { MODAL.kind = null; closeOverlay(true); history.back(); return; } /* search sheet, sign-in (F10) */
+  if (MODAL.kind && history.state && history.state.hoggySheet === MODAL.kind) { MODAL.kind = null; MODAL.stale = location.href; closeOverlay(true); history.back(); return; } /* search sheet, sign-in (F10); the page keeps what was chosen in it (N3) */
   if (SHEET.hash && location.hash === SHEET.hash && !$('#overlay').hidden) history.back(); else closeOverlay();
 }
 /* ---------- Back closes the filter sheet, the search sheet and sign-in too (F10) ----------
@@ -1853,8 +1853,10 @@ function dismissSheet() {
 const MODAL = { kind: null };
 function pushModal(kind) { if (MODAL.kind) return; MODAL.kind = kind; history.pushState({ hoggySheet: kind }, '', location.href); }
 window.addEventListener('popstate', () => {
+  if (MODAL.stale) { const h = MODAL.stale; MODAL.stale = null; history.replaceState(null, '', h); return; } /* N3, below */
   if (!MODAL.kind || (history.state && history.state.hoggySheet === MODAL.kind)) return;
   const k = MODAL.kind; MODAL.kind = null; if (k === 'filters') filterSheet(false, true); else closeOverlay(true);
+  if (route() === 'discover' && /^#\/discover(\?|$)/.test(location.hash)) history.replaceState(null, '', discHash()); /* Back closed it: the filters chosen in it stay (N3) */
 });
 function closeOverlay(keepHash) {
   if (MODAL.kind && MODAL.kind !== 'filters') { if (history.state && history.state.hoggySheet === MODAL.kind) history.replaceState(null, '', location.href); MODAL.kind = null; }
@@ -2709,6 +2711,9 @@ window.addEventListener('hashchange', () => {
   if (deepLink()) return; if (reviewHash()) { closeOverlay(true); render(); return openReviewLink(); } if (!knownRoute()) return; if (HOSP_ROUTES.some(([k]) => k === route())) { HOSP.pend = HOSP.team = HOSP.finance = null; } closeOverlay(); const go = () => { render(); $('#main').focus({ preventScroll: true }); window.scrollTo(0, 0); }; if (MOTION && FS.route !== hashParts().parts.join('/')) MOTION.swap(go); else go(); });
 S.certs = Array.isArray(S.certs) ? S.certs : []; /* trips and saved ids are checked against the list when it arrives (confsReady) */
 NET.offline = navigator.onLine === false;
+/* N3 (r2): a sheet's history entry outlives a reload. Step back onto the page's own entry and give it this address (with
+   the place chosen in the sheet), so one Back leaves the page */
+if (history.state && history.state.hoggySheet && history.length > 1) { MODAL.stale = location.href; history.back(); }
 if (!deepLink()) render();
 NET.started = true;
 boot();

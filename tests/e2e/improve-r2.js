@@ -65,6 +65,38 @@ const check = (item, tag, name, ok, detail = '') => { results.push({ item, tag, 
         await ctx.close();
       }
 
+      if (want('n3')) {
+        /* N3: a place chosen in the search sheet, then a reload: one Back leaves Discover */
+        const { ctx, p } = await open();
+        await p.goto(B + '/#/home'); await p.waitForSelector('#main h1');
+        await p.evaluate(() => { location.hash = '#/discover'; }); await p.waitForSelector('#results > article.card');
+        await p.click('[data-act="searchsheet"]'); await p.waitForSelector('#overlay .ssheet');
+        await p.fill('#sWhere', 'Melbourne'); await p.waitForTimeout(300);
+        await p.click('#sWhereL button[data-v="city:Melbourne"]'); await p.waitForTimeout(300);
+        await p.reload(); await p.waitForSelector('#results > article.card'); await p.waitForTimeout(800);
+        const s0 = await p.evaluate(() => ({ hash: location.hash, sub: document.querySelector('#spillSub').textContent }));
+        await p.goBack(); await p.waitForTimeout(800);
+        const s1 = await p.evaluate(() => location.hash);
+        check('n3', tag, 'place in the search sheet, reload: the place is kept and one Back leaves Discover', /city=Melbourne/.test(s0.hash) && /Melbourne/.test(s0.sub) && /^#\/home/.test(s1), `${s0.hash} -> ${s1}`);
+        /* and without a reload: place, Show results, Back: Home */
+        await p.evaluate(() => { location.hash = '#/discover'; }); await p.waitForSelector('#results > article.card');
+        await p.click('[data-act="searchsheet"]'); await p.waitForSelector('#overlay .ssheet');
+        await p.fill('#sWhere', 'Brisbane'); await p.waitForTimeout(300); await p.click('#sWhereL button[data-v="city:Brisbane"]'); await p.waitForTimeout(300);
+        await p.click('#sShow'); await p.waitForTimeout(600);
+        const s2 = await p.evaluate(() => ({ hash: location.hash, open: !document.querySelector('#overlay').hidden }));
+        await p.goBack(); await p.waitForTimeout(600); const s3 = await p.evaluate(() => location.hash);
+        check('n3', tag, 'place, Show results: the list keeps the place and one Back leaves Discover', /city=Brisbane/.test(s2.hash) && !s2.open && !/^#\/discover/.test(s3), `${s2.hash} -> ${s3}`);
+        /* and closed with Back: the place stays; the next Back leaves Discover */
+        await p.evaluate(() => { location.hash = '#/discover'; }); await p.waitForSelector('#results > article.card');
+        await p.click('[data-act="searchsheet"]'); await p.waitForSelector('#overlay .ssheet');
+        await p.fill('#sWhere', 'Perth'); await p.waitForTimeout(300); await p.click('#sWhereL button[data-v="city:Perth"]'); await p.waitForTimeout(300);
+        await p.goBack(); await p.waitForTimeout(600);
+        const s4 = await p.evaluate(() => ({ hash: location.hash, open: !document.querySelector('#overlay').hidden }));
+        await p.goBack(); await p.waitForTimeout(600); const s5 = await p.evaluate(() => location.hash);
+        check('n3', tag, 'place, then Back closes the sheet with the place kept; the next Back leaves Discover', /city=Perth/.test(s4.hash) && !s4.open && !/^#\/discover/.test(s5), `${s4.hash} -> ${s5}`);
+        await side(p, 'n3'); await ctx.close();
+      }
+
       if (want('n2')) {
         /* N2: Auckland, signed out: the first shelf leads with every NZ row it can have (up to 6), worked out from today's list */
         const { ctx, p } = await open({ timezoneId: 'Pacific/Auckland', locale: 'en-NZ' });
