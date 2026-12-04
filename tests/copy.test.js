@@ -48,7 +48,7 @@ test('copy lint: every conference string field is clean (names, blurbs, notes)',
 
 test('Discover subtitle is computed from the data, not a fixed year or "worldwide"', () => {
   const src = read('app.js'), i = src.indexOf('  discover() {'), body = src.slice(i, src.indexOf('</h1>', i) + 400);
-  assert.match(body, /discoverSummary\(CONFS, today\(\)\)/);
+  assert.match(body, /discoverSummary\(CONFS, HS\.countDay\(\)\)/, "counted on the same day as /about (r2b)");
   assert.doesNotMatch(body, /worldwide|mostly 20\d\d/i);
   const { discoverSummary } = require('../stats.js');
   const ev = { datesConfirmed: true, datesSourceUrl: 'https://y/2028', datesQuote: '1-2 February 2028', verifiedOn: '2026-05-01' };

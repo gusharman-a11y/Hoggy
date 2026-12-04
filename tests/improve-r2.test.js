@@ -69,7 +69,7 @@ test('item 6: every one of the 71 specialties has a college entry (AU and NZ); s
 
 test('item 7: Add CPD entry: checkbox rows, NZ themes only in New Zealand, a required Type for Australia, totals by type', () => {
   const app = read('app.js'), css = read('styles.css');
-  assert.match(app, /const themeBoxes = \(\) => NZ && nzDoc\(\) \? '<fieldset class="checks">/, 'NZ themes only for a doctor in New Zealand, in .checks rows');
+  assert.match(app, /const themeBoxes = \(\) => themeList\(\)\.length \? '<fieldset class="checks">/, 'themes by country (r2b), in .checks rows');
   assert.doesNotMatch(app, /<fieldset class="field"[^>]*><legend[^>]*>Counts toward/, 'not the old inline boxes that ran off the sheet');
   assert.match(app, /const CPD_TYPES = \[\['edu', 'Educational'\], \['review', 'Reviewing performance'\], \['outcome', 'Measuring outcomes'\]\];/);
   assert.match(app, /auDoc\(\) \? field\('c4', 'Type', `<select id="c4" name="type" required>/);
@@ -147,4 +147,64 @@ test('item 10: conference page: the poster keeps its shape on phones; gaps are o
   assert.match(app, /<p class="note rv-empty">No reviews yet · <button type="button" class="linkbtn" data-act="review"/);
   assert.match(app, /if \(!items\) return `<section id="covsec" class="cov" data-id="\$\{esc\(c\.id\)\}" hidden><\/section>`;/);
   assert.match(app, /data-act="covsuggest" data-id="\$\{esc\(id\)\}">Suggest a link<\/button>/, '"Suggest a link" by Report');
+});
+
+/* ---------- round 2b (docs/pm/improve-review-r2.md M1, M2 and the extras) ---------- */
+test('r2b M1: CPD types for Australia only; themes follow the country (NZ six, AU the four general, elsewhere none)', () => {
+  const app = read('app.js');
+  assert.match(app, /\$\{auDoc\(\) \? `<dl class="cpd-types">/, 'no type totals (and no "No type") outside Australia');
+  assert.match(app, /const GENERAL_THEMES = \['cultural-safety', 'health-equity', 'professionalism', 'ethics'\];/);
+  assert.match(app, /const themeList = \(\) => !NZ \? \[\] : nzDoc\(\) \? NZ\.themes : auDoc\(\) \? NZ\.themes\.filter\(t => GENERAL_THEMES\.includes\(t\[0\]\)\) : \[\];/);
+  const ctx = { window: {} }; require('node:vm').runInNewContext(read('data/cpd-nz.js'), ctx);
+  const keys = ctx.window.HOGGY_CPD_NZ.themes.map(t => t[0]);
+  for (const k of ['cultural-safety', 'health-equity', 'professionalism', 'ethics']) assert.ok(keys.includes(k), k);
+});
+
+test('r2b M2: the college follows a specialty or country change unless the doctor typed one', () => {
+  const app = read('app.js'), src = app.slice(app.indexOf('function collegeFollows('), app.indexOf('function migrateCollege('));
+  const window = { HoggySpecialties: require('../lib/specialties.js') }, follow = new Function('window', src + '; return collegeFollows;')(window);
+  const run = (was, now) => { const p = { ...was, ...now }; return [follow(was, p), p.cpdBody]; };
+  assert.deepEqual(run({ specialty: 'Emergency Medicine', country: 'Australia', cpdBody: 'ACEM' }, { specialty: 'Anaesthesia' }), ['ANZCA', 'ANZCA']);
+  assert.deepEqual(run({ specialty: 'General Practice', country: 'Australia', cpdBody: 'ACRRM' }, { specialty: 'Emergency Medicine' }), [null, 'ACRRM'], 'a typed college stays');
+  assert.deepEqual(run({ specialty: 'Emergency Medicine', country: 'Australia', cpdBody: 'ACEM' }, { specialty: 'Anaesthesia', cpdBody: 'RACS' }), [null, 'RACS'], 'typed in the same save');
+  assert.deepEqual(run({ specialty: 'Nursing', country: 'Australia', cpdBody: '' }, { specialty: 'Emergency Medicine' }), ['ACEM', 'ACEM']);
+  assert.deepEqual(run({ specialty: 'General Practice', country: 'Australia', cpdBody: 'RACGP' }, { country: 'New Zealand' }), ['RNZCGP', 'RNZCGP']);
+  assert.deepEqual(run({ specialty: 'Emergency Medicine', country: 'Australia', cpdBody: 'ACEM' }, { country: 'United Kingdom' }), ['', ''], 'no AU college named abroad');
+  assert.deepEqual(run({ specialty: 'Emergency Medicine', country: 'Australia', cpdBody: 'ACEM' }, {}), [null, 'ACEM'], 'nothing changed');
+  /* every specialty pair through the map: a Hoggy-set college always moves to the new one */
+  const SP = window.HoggySpecialties;
+  for (const a of SP.DATA.canonical) { const b = SP.DATA.canonical[(SP.DATA.canonical.indexOf(a) + 7) % 71]; const p = { specialty: b, country: 'Australia', cpdBody: SP.collegeFor(a, 'Australia') }; follow({ specialty: a, country: 'Australia', cpdBody: p.cpdBody }, p); assert.equal(p.cpdBody, SP.collegeFor(b, 'Australia'), a + ' -> ' + b); }
+  assert.match(app, /if \(S\.onboard\) S\.onboard\.checked = col == null;/, 'the checklist ticks only when the college was not just changed');
+});
+
+test('r2b extras: one counting day, "mar 27", bad addresses ignored', () => {
+  const HS = require('../stats.js'), HSR = require('../lib/search.js');
+  assert.match(HS.countDay(), /^\d{4}-\d{2}-\d{2}$/);
+  assert.match(read('lib/pages.js'), /HS\.homeStats\(bundledConfs\(\), HS\.countDay\(\)\)/);
+  assert.match(read('app.js'), /HS\.homeStats\(CONFS, HS\.countDay\(\)\)/); assert.match(read('app.js'), /HS\.discoverSummary\(CONFS, HS\.countDay\(\)\)/);
+  assert.deepEqual(HSR.dateQuery('mar 27', DAY).window, { from: '2027-03', to: '2027-03' });
+  assert.deepEqual(HSR.dateQuery('cardiology march 27', DAY), { rest: 'cardiology', window: { from: '2027-03', to: '2027-03' }, said: 'march 2027' });
+  const app = read('app.js');
+  assert.match(app, /for \(const k of \['from', 'to'\]\) if \(!\/\^\\d\{4\}-\(0\[1-9\]\|1\[0-2\]\)\$\/\.test\(UI\[k\]\)\) UI\[k\] = '';/);
+});
+
+test('item 19 (r2b): a language for rows named in another language; English, unknown and AU/NZ rows carry none', () => {
+  const { guessLang, langOf } = require('../lib/lang.js'), vm = require('node:vm'), ctx = { window: {} };
+  vm.runInNewContext(read('data/conferences.js'), ctx);
+  const up = ctx.window.HOGGY_CONFERENCES.filter(c => c.end >= DAY);
+  const cases = { '第22回日本乳癌学会関東地方会 (Yokohama, Dec 2026)': 'ja', '55. Jahrestagung der Sektion Schilddrüse der DGE 2026': 'de', 'Jornada NefroPrimaria SEMG Galicia': 'es', '8. Ulusal Cerrahi Onkoloji Kongresi': 'tr', '39e Congrès Français de Rhumatologie': 'fr', '69.º Congresso Português de Oftalmologia': 'pt', 'KEPAN 2027 Klinik Nütrisyon Kongresi': 'tr',
+    'ANZCA Annual Scientific Meeting 2027': '', '67th Annual Meeting of the Japan Lung Cancer Society': '', 'ESC Congress 2027': '', 'International Congress São Paulo 2027': '', 'Congress of the European Society of Cardiology': '' };
+  for (const [n, l] of Object.entries(cases)) assert.equal(guessLang({ name: n, countryCode: /[\u4e00-\u9fff]/.test(n) ? 'JP' : '' }), l, n);
+  assert.equal(guessLang({ name: '中华医学会第十五次全国会议', countryCode: 'CN' }), 'zh');
+  assert.equal(langOf({ name: 'Jahrestagung', lang: 'en' }), 'en', 'a row\'s own lang wins');
+  assert.equal(up.filter(c => ['AU', 'NZ'].includes(c.countryCode) && guessLang(c)).map(c => c.name).join(' | '), '', 'no AU/NZ row is marked');
+  const flagged = up.filter(c => guessLang(c)), en = new Set(['US', 'GB', 'IE', 'AU', 'NZ', 'SG', 'IN', 'ZA']);
+  assert.ok(flagged.length > 800, 'German, Turkish, Spanish, Japanese … rows are found: ' + flagged.length);
+  assert.ok(up.filter(c => /[぀-ヿ一-鿿]/.test(c.name)).every(c => ['ja', 'zh'].includes(guessLang(c))), 'every CJK-titled row');
+  assert.equal(flagged.filter(c => en.has(c.countryCode)).map(c => c.name).join(' | '), '', 'none in an English-speaking country');
+  const srv = read('server.js'), app = read('app.js');
+  assert.match(srv, /const slimRow = c => \{ const o = HSTATS\.slimConference\(c\), l = LANG\.langOf\(c\); if \(l && l !== 'en'\) o\.lang = l; if \(typeof o\.lat === 'number'\) o\.lat = r2\(o\.lat\); if \(typeof o\.lng === 'number'\) o\.lng = r2\(o\.lng\); return o; \};/, 'lang only when not English; coordinates to 2 places pay for it');
+  assert.match(srv, /conferences: L\.map\(slimRow\)/);
+  assert.match(app, /const inLang = c => !c\.lang \|\| c\.lang === 'en' \|\| isANZ\(c\);/, 'AU/NZ rows always show');
+  assert.match(app, /const upcoming = \(\) => \{ upcomingAll\(\); return \(langAll\(\) \? UPC\.list : UPC\.en\)\.slice\(\); \};/, 'Home shelves and Discover follow it');
 });

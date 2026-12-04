@@ -116,6 +116,9 @@ function tzHome(timeZone) {
 }
 const localRank = (c, home) => (c.countryCode === home ? 2 : 0) + (isANZ(c) ? 1 : 0);
 const localOrder = (list, home) => list.map((c, i) => [c, i]).sort((a, b) => localRank(b[0], home) - localRank(a[0], home) || a[1] - b[1]).map(x => x[0]);
-const api = { dateWindow, inWindow, addMonthsIso, isCourseDate, tzHome, isANZ, defaultScope, localOrder, slimConference, SLIM_KEEP, dateEvidence, homeStats, discoverSummary, exampleConfs, travelLinks, addDays };
+/* one day for every count (r2b): Australia's eastern date, on the server (/about) and in every browser (Home, Discover),
+   so the numbers agree whatever the time zone of the viewer or the server */
+const countDay = () => { try { return new Date().toLocaleDateString('en-CA', { timeZone: 'Australia/Sydney' }); } catch (e) { return new Date().toISOString().slice(0, 10); } };
+const api = { countDay, dateWindow, inWindow, addMonthsIso, isCourseDate, tzHome, isANZ, defaultScope, localOrder, slimConference, SLIM_KEEP, dateEvidence, homeStats, discoverSummary, exampleConfs, travelLinks, addDays };
 if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.HoggyStats = api;
 })(typeof window !== 'undefined' ? window : globalThis);

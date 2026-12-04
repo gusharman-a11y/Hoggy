@@ -985,10 +985,10 @@ function planCosts(t, c) {
 /* upcoming conferences, soonest first: worked out once per list and day (Home and Discover ask many times per render).
    A copy each time, as before, so callers may sort or filter it. */
 const UPC = { key: '', list: [] };
-const upcomingAll = () => { const d = today(), k = d + '|' + CONFS.length + '|' + (CONFS[0] && CONFS[0].id); if (UPC.key !== k) { UPC.key = k; UPC.all = CONFS.filter(c => c.end >= d).sort((a, b) => a.start.localeCompare(b.start)); UPC.list = UPC.all.filter(c => !isCourseDate(c)); } return UPC.all.slice(); };
+const upcomingAll = () => { const d = today(), k = d + '|' + CONFS.length + '|' + (CONFS[0] && CONFS[0].id); if (UPC.key !== k) { UPC.key = k; UPC.all = CONFS.filter(c => c.end >= d).sort((a, b) => a.start.localeCompare(b.start)); UPC.list = UPC.all.filter(c => !isCourseDate(c)); UPC.en = UPC.list.filter(inLang); } return UPC.all.slice(); };
 /* conferences only: a row tagged listing "course" is one date of a course (item 8). Shelves, counts and Discover's list use
    this; a search finds course dates and shows each course once, with its dates (courseDateCards) */
-const upcoming = () => { upcomingAll(); return UPC.list.slice(); };
+const upcoming = () => { upcomingAll(); return (langAll() ? UPC.list : UPC.en).slice(); };
 const isCourseDate = c => window.HoggyStats.isCourseDate(c);
 /* ---------- local first (improve item 4) ----------
    Scope "Australia & NZ" (the default for an AU/NZ doctor, or signed out in an AU/NZ time zone, or when the time zone is
@@ -1005,6 +1005,12 @@ function scope() {
   return window.HoggyStats.defaultScope({ known: profileKnown(), country: S.profile.country, timeZone: timeZone() });
 }
 const setScope = v => { try { localStorage.setItem(SCOPE_KEY, v === 'ANZ' ? 'ANZ' : 'any'); } catch (e) { } };
+/* item 19 (r2b): English or not stated by default (the server adds `lang` to a row whose name is in another language);
+   one switch shows every language. An Australian or New Zealand row always shows */
+const LANG_KEY = 'hoggy.lang';
+const langAll = () => { try { return localStorage.getItem(LANG_KEY) === 'any'; } catch (e) { return false; } };
+const setLangAll = on => { try { on ? localStorage.setItem(LANG_KEY, 'any') : localStorage.removeItem(LANG_KEY); } catch (e) { } UPC.key = ''; };
+const inLang = c => !c.lang || c.lang === 'en' || isANZ(c);
 /* a date-ordered list, local first (stable), cut to the scope */
 const localFirst = L => window.HoggyStats.localOrder(L, homePlace());
 const inScope = L => localFirst(scope() === 'ANZ' ? L.filter(isANZ) : L);
@@ -1020,7 +1026,7 @@ const VIEWS = {
     const active = S.trips.length || S.receipts.length || S.cpd.length || S.certs.length || inHosp() || NET.user;
     const fresh = S.onboard && !S.onboard.dismissed;
     const crs = certRows(), nextCert = crs.find(x => x.expires && x.st !== 'expired') || crs[0];
-    const HS = window.HoggyStats, st = HS ? HS.homeStats(CONFS, today()) : null, examples = HS ? (scope() === 'ANZ' ? localFirst(HS.exampleConfs(CONFS.filter(isANZ), today(), 12, homePlace())) : HS.exampleConfs(CONFS, today(), 12)) : inScope(upcoming()).slice(0, 12), n = v => Number(v).toLocaleString('en-AU');
+    const HS = window.HoggyStats, st = HS ? HS.homeStats(CONFS, HS.countDay()) : null, examples = HS ? (scope() === 'ANZ' ? localFirst(HS.exampleConfs(CONFS.filter(isANZ), today(), 12, homePlace())) : HS.exampleConfs(langAll() ? CONFS : CONFS.filter(inLang), today(), 12)) : inScope(upcoming()).slice(0, 12), n = v => Number(v).toLocaleString('en-AU');
     const ct = COURSES.loaded ? HC.courseTotals(COURSES.summary, COURSES.cat) : null;
     const search = `<form class="hero-search" id="heroSearch" role="search"><label class="search">${icon('search')}<span class="sr-only">Search conferences and courses</span><input id="hq" type="search" name="q" placeholder="Specialty, city or name" autocomplete="off"></label><button class="btn primary" type="submit">Search</button></form>`;
     /* shelves (Spotify): one row each, swipe sideways, nothing at all when a row would be empty */
@@ -1082,7 +1088,7 @@ const VIEWS = {
   discover() {
     { const hq = hashParts().q, d = hq.get('do'), sp = hq.get('spec'), ho = hq.get('hol'); readDiscHash(hq); if (d != null) UI.do = HT && HT.INTERESTS.some(i => i.key === d) ? d : ''; if (sp) UI.spec = !DATA.ready || CONFS.some(c => c.specialty === sp) ? sp : 'All'; if (ho) UI.hol = HOL.length ? ho : ''; }
     const ctry = [...new Set(CONFS.map(c => c.country))].sort();
-    const HS = window.HoggyStats, ds = HS && HS.discoverSummary ? HS.discoverSummary(CONFS, today()) : null, n = v => Number(v).toLocaleString('en-AU');
+    const HS = window.HoggyStats, ds = HS && HS.discoverSummary ? HS.discoverSummary(CONFS, HS.countDay()) : null, n = v => Number(v).toLocaleString('en-AU');
     const sub = !DATA.ready ? '&nbsp;' : ds && ds.conferences ? `${n(ds.conferences)} conferences${ds.courseDates ? ` · ${n(ds.courseDates)} course dates` : ''} · ${n(ds.countries)} countries` : `${n(upcoming().length)} conferences`;
     return `<div class="page-head"><div><h1>Discover</h1><p class="note">${sub}</p></div><a class="btn sm ghost" href="#/list-event">List your event</a></div>${segToggle('discover')}
     <div class="filters"><div class="spill" role="search">${icon('search')}<div class="spill-t"><label class="search"><span class="sr-only">Search conferences and courses</span><input id="q" type="search" placeholder="Where to?" autocomplete="off"></label><button type="button" class="spill-sub" id="spillSub" data-act="searchsheet" aria-haspopup="dialog">${esc(subLine())}</button></div>
@@ -1091,7 +1097,7 @@ const VIEWS = {
       <div class="fsheet modal" id="fsheet" role="group" aria-label="Filters"><div class="fsheet-head"><span class="grab" aria-hidden="true"></span><h2>Filters</h2><button type="button" class="icon-btn" data-act="filtersclose" aria-label="Close filters">${icon('x')}</button></div>
         <div class="fgroup"><h3 id="fRegionL">Region</h3><div class="segc" id="fRegion" role="group" aria-labelledby="fRegionL">${[['AU', 'AU', 'Australia'], ['NZ', 'NZ', 'New Zealand'], ['Asia', 'Asia', 'Asia'], ['Europe', 'Europe', 'Europe'], ['', 'Anywhere', 'Anywhere']].map(([v, l, t]) => `<button type="button" data-act="fset" data-k="region" data-v="${v}" title="${t}" aria-pressed="false">${l}</button>`).join('')}</div></div>
         <div class="fgroup"><h3 id="fMonthL">When</h3>${whenPicker('fMonthL', 'fW')}</div>
-        <div class="fgroup"><label class="switch"><span>CPD hours published</span><input type="checkbox" role="switch" id="fCpd" data-fk="cpd"></label>${HOL.length ? '<label class="switch"><span>In AU or NZ school holidays</span><input type="checkbox" role="switch" id="fHolT" data-fk="hol"></label>' : ''}</div>
+        <div class="fgroup"><label class="switch"><span>English or not stated</span><input type="checkbox" role="switch" id="fLang" data-lang ${langAll() ? '' : 'checked'}></label><label class="switch"><span>CPD hours published</span><input type="checkbox" role="switch" id="fCpd" data-fk="cpd"></label>${HOL.length ? '<label class="switch"><span>In AU or NZ school holidays</span><input type="checkbox" role="switch" id="fHolT" data-fk="hol"></label>' : ''}</div>
         <div class="fgroup"><h3 id="fSpecL">Specialty</h3>${specPicker()}</div>
         <div class="fgroup"><h3>More</h3><div class="more-sel">${moreSel('fCountry', 'Country', 'country', `<option value="">All countries</option>${ctry.map(r => `<option>${esc(r)}</option>`).join('')}`)}
           ${HOL.length ? moreSel('fHol', 'School holidays', 'hol', `<option value="">Any time of year</option><option value="ANZ">In any AU or NZ school holidays</option><option value="AU">In any Australian school holidays</option>${HOL.map(r => `<option value="${esc(r.code)}">In ${esc(r.name)} school holidays</option>`).join('')}`) : ''}
@@ -1101,7 +1107,7 @@ const VIEWS = {
     <div class="scrim m" data-act="filtersclose"></div>
     <section id="browse" aria-labelledby="brH"><div class="section"><h2 id="brH">Browse by specialty</h2><button type="button" class="linkbtn tile-more" data-act="browseall" aria-expanded="${UI.browseAll}">${UI.browseAll ? 'Show fewer' : 'Show all'}</button></div><div class="tiles">${browseTiles()}</div></section>
     <section id="topList" class="toplist" aria-labelledby="topH" hidden></section>
-    <div class="section"><h2 id="resH">Conferences</h2><span class="count" id="count" role="status"></span></div><div class="scope-row" id="scopeRow">${scopeSwitch()}</div><p class="note qnote" id="qnote" hidden></p><div class="grid" id="results" aria-labelledby="resH"></div>`;
+    <div class="section"><h2 id="resH">Conferences</h2><span class="count" id="count" role="status"></span></div><div class="scope-row" id="scopeRow">${scopeSwitch()}</div><p class="note qnote" id="qnote" hidden></p><p class="note" id="langnote" hidden></p><div class="grid" id="results" aria-labelledby="resH"></div>`;
   },
   wallet() {
     const p = S.profile, cap = S.receipts.filter(r => r.status === 'captured'), unclaimed = cap.reduce((a, r) => a + homeAmt(r), 0), pending = S.receipts.filter(r => r.status === 'claimed').reduce((a, r) => a + homeAmt(r), 0);
@@ -1533,7 +1539,7 @@ function syncFilters() {
   document.querySelectorAll('[data-act=fset]').forEach(b => { const k = b.dataset.k, v = b.dataset.v;
     const on = k === 'spec' ? UI.spec === v : k === 'when' ? !UI.from && !UI.to && UI.when === v : k === 'region' ? (v ? wk === 'region:' + v : !wk) : k === 'where' ? wk === v : false;
     b.setAttribute('aria-pressed', String(on)); });
-  document.querySelectorAll('input[data-fk]').forEach(i => { i.checked = !!UI[i.dataset.fk]; });
+  document.querySelectorAll('input[data-fk]').forEach(i => { i.checked = !!UI[i.dataset.fk]; }); { const lg = $('#fLang'); if (lg) lg.checked = !langAll(); }
   document.querySelectorAll('select[data-fsel]').forEach(s => { s.value = String(UI[s.dataset.fsel]); });
   document.querySelectorAll('[data-do]').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.do === UI.do)));
   const sl = $('#spillSub'); if (sl) sl.textContent = subLine(); const sw = $('#sWhenV'), sp = $('#sSpecV'); if (sw) sw.textContent = whenLabel(); if (sp) sp.textContent = UI.spec !== 'All' ? UI.spec : 'Any specialty';
@@ -1618,6 +1624,7 @@ function results() {
   if (UI.hol) L = L.filter(c => holHits(c, UI.hol).length);
   if (UI.cpd) L = L.filter(c => c.cpdVerified && c.cpdHours >= UI.cpd);
   if (UI.confirmed) L = L.filter(c => UI.confirmed === '2' ? dateEv(c) === 'confirmed' : c.datesConfirmed !== false);
+  const L0 = L.length; if (!langAll()) L = L.filter(inLang); const hidLang = L0 - L.length; /* other languages (item 19) */
   const CD = L.filter(isCourseDate); L = L.filter(c => !isCourseDate(c)); /* course dates: only a search shows them, as courses (item 8) */
   /* "what do you want to do": still a list of conferences, narrowed to those with something on within 3 days */
   let TM = null;
@@ -1648,7 +1655,8 @@ function results() {
   const qn = $('#qnote'); if (qn) { qn.hidden = !shown; qn.textContent = shown ? `No exact match. Showing: ${[shown, dq.said].filter(Boolean).join(' ')}` : ''; }
   const nc = cm.length + cg.cards.length;
   $('#count').textContent = `${L.length.toLocaleString('en-AU')} result${L.length === 1 ? '' : 's'}${nc ? ' · ' + plural(nc, 'course') : ''}${TM ? ` · ${HT.interestOf(UI.do).label.toLowerCase()} within 3 days` : ''}`;
-  const nf = [UI.region || UI.country || UI.city, whenOn(), UI.hol, UI.cpd, UI.confirmed, UI.sort !== 'date', UI.spec !== 'All'].filter(Boolean).length, fn = $('#fN'), show = `Show ${L.length.toLocaleString('en-AU')} result${L.length === 1 ? '' : 's'}`; if (fn) { fn.hidden = !nf; fn.textContent = nf; } for (const b of [$('#fShow'), $('#sShow')]) if (b) b.textContent = show;
+  const ln = $('#langnote'); if (ln) { const n = hidLang && (q || filtersOn()) ? hidLang : 0; ln.hidden = !n; ln.innerHTML = n ? `<button type="button" class="linkbtn" data-act="langall">+${n.toLocaleString('en-AU')} in other languages</button>` : ''; }
+  const nf = [UI.region || UI.country || UI.city, whenOn(), langAll(), UI.hol, UI.cpd, UI.confirmed, UI.sort !== 'date', UI.spec !== 'All'].filter(Boolean).length, fn = $('#fN'), show = `Show ${L.length.toLocaleString('en-AU')} result${L.length === 1 ? '' : 's'}`; if (fn) { fn.hidden = !nf; fn.textContent = nf; } for (const b of [$('#fShow'), $('#sShow')]) if (b) b.textContent = show;
   const br = $('#browse'); if (br) br.hidden = filtersOn() || UI.sort !== 'date';
   if (MOTION) MOTION.scan($('#results'));
   /* a search lists courses among the conferences by how well each matched; a conference that matched better comes first */
@@ -2656,6 +2664,7 @@ document.addEventListener('change', e => {
 /* Discover filters: toggles, selects, and the type-to-narrow lists in the sheets */
 document.addEventListener('change', e => {
   const t = e.target; if (!t || !t.matches) return;
+  if (t.matches('input[data-lang]')) { setLangAll(!t.checked); UI.limit = 48; results(); return; }
   if (t.matches('input[data-fk]')) { const k = t.dataset.fk; UI[k] = k === 'cpd' ? (t.checked ? 1 : 0) : t.checked ? 'ANZ' : ''; UI.limit = 48; syncFilters(); results(); }
   else if (t.matches('select[data-fsel]')) { const k = t.dataset.fsel; UI[k] = t.value; if (k === 'country') Object.assign(UI, { region: '', city: '' }); if (k === 'from' || k === 'to') { UI.when = ''; if (UI.from && UI.to && UI.to < UI.from) UI[k === 'from' ? 'to' : 'from'] = t.value; } UI.limit = 48; syncFilters(); results(); }
 });
@@ -2683,7 +2692,8 @@ document.addEventListener('click', async e => {
   if (a === 'leagain') { LE.sent = false; render(); const n = $('#le-kind'); if (n) n.focus(); return; }
   if (a === 'rowretry') { fillRow(id); detail(id, false); return; }
   if (a === 'scope') { setScope(el.dataset.v); document.querySelectorAll('[data-act=scope]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === scope()))); if (route() === 'discover' && $('#results')) { UI.limit = 48; results(); } else bgRender(); return; }
-  if (a === 'clearfilters') { Object.assign(UI, { q: '', spec: 'All', region: '', country: '', city: '', when: '', from: '', to: '', cpd: 0, confirmed: '', hol: '', limit: 48, do: '', sort: 'date' }); history.replaceState(null, '', '#/discover'); if (!$('#overlay').hidden || FS.open) { const q = $('#q'); if (q) q.value = ''; syncFilters(); results(); return; } render(); const q = $('#q'); if (q) q.focus(); return; } /* don't put #main in the hash: the router would read it as a route */
+  if (a === 'clearfilters') { setLangAll(false); Object.assign(UI, { q: '', spec: 'All', region: '', country: '', city: '', when: '', from: '', to: '', cpd: 0, confirmed: '', hol: '', limit: 48, do: '', sort: 'date' }); history.replaceState(null, '', '#/discover'); if (!$('#overlay').hidden || FS.open) { const q = $('#q'); if (q) q.value = ''; syncFilters(); results(); return; } render(); const q = $('#q'); if (q) q.focus(); return; } /* don't put #main in the hash: the router would read it as a route */
+  if (a === 'langall') { setLangAll(true); const s = $('#fLang'); if (s) s.checked = false; UI.limit = 48; results(); return; }
   if (a === 'anywhere') { Object.assign(UI, { region: '', country: '', city: '', limit: 48 }); syncFilters(); results(); return; }
   if (a === 'fset') { setFilter(el.dataset.k, el.dataset.v); if (el.classList.contains('tile')) { const h = $('#resH'); if (h) { h.setAttribute('tabindex', '-1'); h.focus(); } } return; }
   if (a === 'searchsheet') return searchSheet();

@@ -3,11 +3,11 @@
    each item's done-check, at 390x844 and 1280x900, light and dark. Every run: 0 console errors, no sideways scroll, axe
    serious/critical 0. Screenshots (deviceScaleFactor 1) go to the folder given, else docs/pm/shots/improve-r2/.
    Not part of npm test:  node tests/e2e/improve-r2.js [section names, default all] [screenshot folder]
-   Sections: n1 n2 n3 n4 6 7 8 9 10. Starts its own server on a throwaway SQLite folder. Exits 1 on any failed check. */
+   Sections: n1 n2 n3 n4 6 7 8 9 10; round 2b: m1 m2 x (one count, "mar 27", bad address) 19 (language). Starts its own server on a throwaway SQLite folder. Exits 1 on any failed check. */
 const { chromium } = require('playwright');
 const { spawn } = require('node:child_process'), path = require('node:path'), fs = require('node:fs'), os = require('node:os');
 const ROOT = path.join(__dirname, '..', '..'), AXE = require.resolve('axe-core/axe.min.js', { paths: [ROOT] }), ARGS = process.argv.slice(2);
-const NAMES = ['n1', 'n2', 'n3', 'n4', '6', '7', '8', '9', '10'];
+const NAMES = ['n1', 'n2', 'n3', 'n4', '6', '7', '8', '9', '10', 'm1', 'm2', 'x', '19'];
 const ONLY = ARGS.filter(a => NAMES.includes(a)), want = n => !ONLY.length || ONLY.includes(n);
 const SHOTS = path.resolve(ARGS.find(a => !NAMES.includes(a)) || path.join(ROOT, 'docs/pm/shots/improve-r2'));
 const RUNS0 = [['phone', { width: 390, height: 844 }, 'light'], ['desktop', { width: 1280, height: 900 }, 'light'], ['phone-dark', { width: 390, height: 844 }, 'dark'], ['desktop-dark', { width: 1280, height: 900 }, 'dark']];
@@ -43,7 +43,7 @@ const check = (item, tag, name, ok, detail = '') => { results.push({ item, tag, 
       /* a finding must hold on a second look 1 s later: a page mid cross-fade (a redraw after sign-in) reads as low contrast */
       const axe = async (p, where) => { await p.waitForTimeout(300); await p.addScriptTag({ path: AXE });
         const run = () => p.evaluate(async () => (await window.axe.run(document, { resultTypes: ['violations'] })).violations.filter(v => ['serious', 'critical'].includes(v.impact)).map(v => v.id + ' ' + v.nodes.slice(0, 2).map(n => n.target.join(' ')).join(' | ')));
-        let v = await run(); if (v.length) { await p.waitForTimeout(1000); v = await run(); } for (const x of v) axeHits.push(`${where}: ${x}`); };
+        let v = await run(); if (v.length) { console.log(`axe re-read used: ${tag} · ${where} · ${v[0]}`); await p.waitForTimeout(1000); v = await run(); } /* S5: said when it fires */ for (const x of v) axeHits.push(`${where}: ${x}`); };
       const side = async (p, where) => { if (!(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1))) sideways.push(where); };
 
       if (want('n1')) {
@@ -278,6 +278,104 @@ const check = (item, tag, name, ok, detail = '') => { results.push({ item, tag, 
           await p.keyboard.press('Escape'); await p.waitForTimeout(400);
         }
         await ctx.close();
+      }
+
+      if (want('m1')) {
+        /* M1: CPD types and themes follow the doctor's country. NZ and UK: no type words before or after an entry */
+        const TYPES = /Educational|Reviewing performance|Measuring outcomes|No type/;
+        for (const [who, tz, themes] of [['NZ (Auckland)', 'Pacific/Auckland', 6], ['UK (London)', 'Europe/London', 0], ['AU (Sydney)', 'Australia/Sydney', 4]]) {
+          const { ctx, p } = await open({ timezoneId: tz });
+          await p.goto(B + '/#/cpd'); await p.waitForSelector('.cpd-top');
+          const before = await p.textContent('.cpd-top');
+          await p.click('.page-head [data-act=addcpd]'); await p.waitForSelector('#overlay #c1'); await p.waitForTimeout(500);
+          const rows = await p.locator('#overlay .checks label').count(), typeF = await p.locator('#c4').count(), sheet = await p.textContent('#overlay .sheet');
+          await p.fill('#c1', 'Grand round'); await p.fill('#c3', '2'); if (typeF) await p.selectOption('#c4', 'edu'); await p.click('#sf button[type=submit]'); await p.waitForSelector('#overlay', { state: 'hidden' }); await p.waitForTimeout(400);
+          const after = await p.textContent('.cpd-top');
+          if (themes === 4) check('m1', tag, `${who}: Type and the four general themes (no Māori rows); type totals shown`, typeF === 1 && rows === 4 && !/Māori|Te reo/.test(sheet) && /Educational/.test(after) && !/No type/.test(after), `${rows} rows`);
+          else check('m1', tag, `${who}: no CPD type words before or after an entry; ${themes} theme rows; no Type field`, !TYPES.test(before) && !TYPES.test(after) && typeF === 0 && rows === themes, `${rows} rows · ${(after.match(TYPES) || [''])[0]}`);
+          if (themes === 0) { await side(p, 'm1 uk'); await axe(p, 'CPD UK'); await shot(p, 'm1-cpd-uk'); }
+          if (themes === 6) await shot(p, 'm1-cpd-nz');
+          await ctx.close();
+        }
+      }
+
+      if (want('m2')) {
+        /* M2: Settings: EM -> Anaesthesia moves ACEM to ANZCA and says so; the checklist ticks only after the new college
+           was seen; a typed college survives a specialty change */
+        const { ctx, p } = await open();
+        await p.goto(B + '/#/home'); await p.waitForSelector('.hero-intro [data-act="register"]'); await p.click('.hero-intro [data-act="register"]'); await p.waitForSelector('#au4');
+        await p.fill('#au1', 'Dr Change'); await p.fill('#au2', `m2-${tag}-${Date.now()}@example.com`); await p.fill('#au3', 'correct-horse-battery-2');
+        await p.selectOption('#au4', 'Emergency Medicine'); await p.waitForSelector('#au6 option:text("QLD")', { state: 'attached' }); await p.selectOption('#au6', 'QLD'); await p.click('#asub'); await p.waitForSelector('.getstarted');
+        const tick = () => p.locator('.getstarted li.ok:has-text("Check college and home airport")').count();
+        await p.evaluate(() => { location.hash = '#/settings'; }); await p.waitForSelector('#ps'); await p.selectOption('#ps', 'Anaesthesia'); await p.click('#pf button[type=submit]');
+        const toast = await p.waitForSelector('.toast:has-text("Saved")').then(t => t.textContent()); await p.waitForTimeout(300);
+        const body1 = await p.inputValue('#pcb');
+        await p.evaluate(() => { location.hash = '#/home'; }); await p.waitForSelector('.getstarted'); const t1 = await tick(), dash = await p.textContent('.dash-cpd .lbl');
+        check('m2', tag, 'EM -> Anaesthesia, Save: the college is ANZCA ("College: ANZCA"); the checklist is not ticked yet', body1 === 'ANZCA' && /College: ANZCA/.test(toast) && /ANZCA/.test(dash) && t1 === 0, `${body1} · ${toast} · ticked ${t1}`);
+        await p.evaluate(() => { location.hash = '#/settings'; }); await p.waitForSelector('#pcb'); await p.click('#pf button[type=submit]'); await p.waitForTimeout(400);
+        await p.evaluate(() => { location.hash = '#/home'; }); await p.waitForSelector('.getstarted');
+        check('m2', tag, 'saved again with the new college in view: the checklist ticks', await tick() === 1);
+        await p.evaluate(() => { location.hash = '#/settings'; }); await p.waitForSelector('#pcb'); await p.fill('#pcb', 'ACRRM'); await p.click('#pf button[type=submit]'); await p.waitForTimeout(400);
+        await p.selectOption('#ps', 'General Practice'); await p.click('#pf button[type=submit]'); await p.waitForTimeout(400);
+        check('m2', tag, 'a typed college (ACRRM) survives a specialty change', await p.inputValue('#pcb') === 'ACRRM');
+        await side(p, 'm2'); await ctx.close();
+      }
+
+      if (want('x')) {
+        /* one count everywhere; "mar 27"; a bad address */
+        const { ctx, p } = await open({ timezoneId: 'Pacific/Kiritimati' }); /* a day ahead of Sydney: the counts must still agree */
+        await p.goto(B + '/'); await p.waitForSelector('.live-grid'); await p.waitForTimeout(800);
+        const home = await p.evaluate(() => document.querySelector('.live-grid dd').firstChild.textContent);
+        await p.evaluate(() => { location.hash = '#/discover'; }); await p.waitForSelector('#results > article.card');
+        const disc = (await p.textContent('.page-head .note')).split(' ')[0];
+        const about = ((await (await fetch(B + '/about')).text()).match(/<p>([\d,]+) upcoming conferences/) || [])[1];
+        check('x', tag, 'one count: Home, Discover and /about agree, whatever the time zone', home === disc && disc === about, `${home} / ${disc} / ${about}`);
+        await p.click('[data-act=scope][data-v=""]'); await p.waitForTimeout(300);
+        const ids = () => p.evaluate(() => [...document.querySelectorAll('#results > article.card[data-act=open]')].map(e => e.dataset.id).join());
+        await p.evaluate(() => { location.hash = '#/discover?from=2027-03&to=2027-03'; }); await p.waitForTimeout(500); const f = await ids();
+        await p.evaluate(() => { location.hash = '#/discover?q=mar%2027'; }); await p.waitForTimeout(600); const m = await ids();
+        check('x', tag, '"mar 27" = the Mar 2027 filter', f.length > 0 && f === m);
+        await p.evaluate(() => { location.hash = '#/discover?from=garbage&to=2027-13&when=zz'; }); await p.waitForTimeout(500);
+        const sub = await p.textContent('#spillSub');
+        check('x', tag, 'a bad address: no "undefined", reads "Any time"', !/undefined|garbage/.test(sub) && /Any time/.test(sub), sub);
+        await p.evaluate(() => { location.hash = '#/discover?from=2027-04&to=2027-02'; }); await p.waitForTimeout(400);
+        check('x', tag, 'ends the wrong way round: the label is in order', /Feb 2027 – Apr 2027/.test(await p.textContent('#spillSub')));
+        await ctx.close();
+      }
+
+      if (want('19')) {
+        /* item 19: English or not stated by default (Home and Discover), one switch for all; AU/NZ rows never hidden */
+        const other = new Set(LIST.filter(c => c.lang && c.lang !== 'en').map(c => c.id)), anz = c => c.countryCode === 'AU' || c.countryCode === 'NZ';
+        check('19', tag, 'the list carries a language for rows named in another language, none for AU/NZ', other.size > 800 && !LIST.some(c => c.lang && anz(c)), String(other.size));
+        const { ctx, p } = await open({ timezoneId: 'Europe/London' }); /* Anywhere by default */
+        await p.goto(B + '/'); await p.waitForSelector('#main .shelf article.card:not(.skel)'); await p.waitForTimeout(800);
+        const shelfIds = await p.evaluate(() => [...document.querySelectorAll('#main .shelf article.card[data-act=open]')].map(e => e.dataset.id));
+        check('19', tag, 'Home (London, Anywhere): no card in another language', shelfIds.length >= 10 && !shelfIds.some(id => other.has(id)), String(shelfIds.length));
+        await p.evaluate(() => { location.hash = '#/discover'; }); await p.waitForSelector('#results > article.card');
+        const all = async () => { const ids = []; for (let i = 0; i < 4; i++) { const b = p.locator('#results [data-act=more]'); if (!(await b.count())) break; await b.click(); await p.waitForTimeout(250); } return p.evaluate(() => [...document.querySelectorAll('#results > article.card[data-act=open]')].map(e => e.dataset.id)); };
+        const d0 = await all();
+        check('19', tag, 'Discover default: none of the first 240 cards is in another language', d0.length >= 48 && !d0.some(id => other.has(id)), String(d0.length));
+        await p.fill('#q', 'Kongresi'); await p.waitForTimeout(500);
+        const note = await p.evaluate(() => { const n = document.querySelector('#langnote'); return n && !n.hidden ? n.textContent : ''; });
+        check('19', tag, 'a search that only finds other languages offers "+N in other languages"', /^\+[\d,]+ in other languages$/.test(note), note);
+        await side(p, '19 note'); await axe(p, 'discover, language note'); await shot(p, '19-language-note');
+        await p.click('#langnote [data-act=langall]'); await p.waitForTimeout(500);
+        const c1 = await p.evaluate(() => [...document.querySelectorAll('#results > article.card[data-act=open]')].map(e => e.dataset.id));
+        check('19', tag, 'one tap shows them', c1.some(id => other.has(id)), String(c1.length));
+        await p.fill('#q', ''); await p.waitForTimeout(300);
+        await p.click('[data-act="filters"]'); await p.waitForTimeout(400);
+        const sw = await p.isChecked('#fLang');
+        check('19', tag, 'the filter sheet\'s "English or not stated" switch shows the choice (off) and remembers it', !sw);
+        await p.click('#fsheet label.switch:has(#fLang)'); await p.waitForTimeout(300); await axe(p, 'filter sheet: language'); await shot(p, '19-filter-switch');
+        check('19', tag, 'switched back on: the default again', await p.isChecked('#fLang') && await p.evaluate(() => localStorage.getItem('hoggy.lang') === null));
+        await ctx.close();
+        /* AU/NZ rows never hidden: Sydney, region AU, the same count either way */
+        const s = await open();
+        await s.p.goto(B + '/#/discover?region=AU'); await s.p.waitForSelector('#results > article.card'); await s.p.waitForTimeout(400);
+        const a1 = await s.p.textContent('#count'); await s.p.evaluate(() => localStorage.setItem('hoggy.lang', 'any')); await s.p.reload(); await s.p.waitForSelector('#results > article.card'); await s.p.waitForTimeout(400);
+        const a2 = await s.p.textContent('#count');
+        check('19', tag, 'Australia: the same rows with or without the language filter', a1 === a2, `${a1} / ${a2}`);
+        await s.ctx.close();
       }
 
       if (want('n2')) {
