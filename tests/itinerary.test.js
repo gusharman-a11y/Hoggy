@@ -846,7 +846,9 @@ test('r5b fix 1: where a worker cannot start, imports are read in-process; /heal
   assert.deepEqual([j2.items.length, j2.items[0].details.flight, j2.items[0].confidence, j2.items[0].reasons], [1, 'QF527', 'high', ['Which trip?']], 'read in full; waits only for a trip');
   const [, j3] = await a.call('/api/itinerary/import', { method: 'POST', body: JSON.stringify({ text: 'booking' + ' '.repeat(49000) + '!' }) });
   assert.equal(j3.message, 'No booking found');
-  assert.match(S.log(), /^itinerary reader: inline$/m);
+  assert.match(S.log(), /^itinerary reader: inline \(worker threads unavailable: worker threads are not available here\)$/m, 'the reason, once');
+  assert.equal((S.log().match(/itinerary reader:/g) || []).length, 1);
+  assert.match((await (await fetch(S.B + '/healthz')).json()).readerReason, /worker threads unavailable/);
   const W = await startServer(t);
   assert.equal((await (await fetch(W.B + '/healthz')).json()).reader, 'worker');
   assert.match(W.log(), /^itinerary reader: worker$/m);
@@ -957,4 +959,19 @@ test('slice 4: a code beside its time is an airport; towns count only inside an 
   const one = async t => (await ING.ingestFixture(Buffer.from(t), { name: 'a.txt' })).items.map(i => [i.details.flight, i.from.code, i.to.code, i.startLocal, i.endLocal]);
   assert.deepEqual(await one('Your trip to Perth\nBooking ref: X7RT2K\nFri 9 Apr 2027\nQF 583 · SYD 08:30 → PER 11:25'), [['QF583', 'SYD', 'PER', '2027-04-09T08:30', '2027-04-09T11:25']]);
   assert.deepEqual(await one('Booking reference: K9TT2M\nMrs Citizen flew QF 933 Brisbane to Perth on 4 March 2027, left 09:05, and was seen at 14:30.'), []);
+});
+
+test('slice 4: the reader self-test runs inside a request, not at start-up; a worker that is slow to start once does not leave the instance inline', async (t) => {
+  const S = await startServer(t, { NODE_OPTIONS: `--require ${path.join(__dirname, '_slow-worker.js')}`, HOGGY_TEST_SLOW_WORKERS: '2', HOGGY_TEST_SELFTEST_MS: '300,300' }), a = client(S.B);
+  await a.register(`sw${Date.now()}@example.com`, 'Sam Example');
+  /* nothing is tested at module load: an instance frozen between requests mid-test would time out on thaw */
+  assert.doesNotMatch(read('server.js').replace(/\/\*[\s\S]*?\*\//g, ''), /^const ITIN_READER[^\n]*selfTest\(\)/m);
+  assert.equal(spawnSync(process.execPath, ['-e', "const W = require('./lib/itinerary-worker.js'); setTimeout(() => process.stdout.write(String(W.mode())), 300)"], { cwd: ROOT, encoding: 'utf8' }).stdout, 'null');
+  const h1 = await (await fetch(S.B + '/healthz')).json();
+  assert.deepEqual([h1.reader, h1.readerReason], ['inline', 'no worker running after 300 ms'], 'two slow starts: inline for now, with the reason');
+  const [, j] = await a.call('/api/itinerary/import', { method: 'POST', body: JSON.stringify({ name: 'return-gmail.eml', data: FX('qantas/return-gmail.eml').toString('base64') }) });
+  assert.deepEqual(j.items.map(i => i.details.flight).sort(), ['QF504', 'QF527'], 'the import tried a worker again, and it worked');
+  const h2 = await (await fetch(S.B + '/healthz')).json();
+  assert.deepEqual([h2.reader, h2.readerReason], ['worker', undefined], 'one worker that answers proves the mode');
+  assert.match(S.log(), /^itinerary reader: inline \(no worker running after 300 ms\)$/m); assert.match(S.log(), /^itinerary reader: worker$/m);
 });
