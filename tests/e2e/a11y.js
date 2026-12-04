@@ -9,6 +9,7 @@ const { spawn } = require('node:child_process'), path = require('node:path'), fs
 const ROOT = path.join(__dirname, '..', '..'), AXE = require.resolve('axe-core/axe.min.js', { paths: [ROOT] });
 const OUT = process.argv[2] || '';
 
+const STUBBED = new Set();
 async function startServer(extra = {}) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'hoggy-a11y-')), port = require('../_port.js').freePort();
   const srv = spawn(process.execPath, [path.join(ROOT, 'server.js')], { env: { ...process.env, PORT: String(port), HOST: '127.0.0.1', HOGGY_DATA: dir, DATABASE_URL: '', HOGGY_ADMIN_KEY: 'a11y-admin-key', HOGGY_ADMINS: 'admin@example.com', ...extra }, stdio: ['ignore', 'pipe', 'pipe'] });
@@ -28,11 +29,14 @@ async function axe(p) {
 
 (async () => {
   const { B, srv } = await startServer();
-  const browser = await chromium.launch();
+  const browser = await chromium.launch({ args: ['--dns-prefetch-disable', '--disable-features=NetworkPrediction'] });
   const all = [];
   try {
     for (const [tag, vp, scheme] of [['phone', { width: 390, height: 844 }, 'light'], ['desktop', { width: 1280, height: 900 }, 'light'], ['phone-dark', { width: 390, height: 844 }, 'dark'], ['desktop-dark', { width: 1280, height: 900 }, 'dark']]) {
       const ctx = await browser.newContext({ viewport: vp, bypassCSP: true, colorScheme: scheme }), p = await ctx.newPage();
+      /* the audit never reaches an outside host: every request not to the local server is stubbed out (bypassCSP would
+         otherwise let organisers' images and links through), and the hosts are listed */
+      await ctx.route(u => !/^(?:https?:\/\/(?:127\.0\.0\.1|localhost)(?::\d+)?\/|data:|blob:|about:)/.test(String(u)), r => { try { STUBBED.add(new URL(r.request().url()).host); } catch (e) { } return r.abort(); });
       const check = async (where) => { await p.waitForTimeout(350); for (const v of await axe(p)) all.push({ tag, where, ...v }); };
       await p.goto(B + '/'); await p.waitForSelector('#main h1');
       for (const h of HASH_ROUTES) { await p.evaluate(x => { location.hash = x; }, h); await p.waitForTimeout(400); await check(h); }
@@ -62,6 +66,7 @@ async function axe(p) {
   for (const [k, v] of [...uniq].sort()) console.log(`${k}: ${v.help}\n   on ${[...v.where].slice(0, 8).join(', ')}${v.where.size > 8 ? ' …' : ''}\n   e.g. ${v.nodes.join(' | ')}`);
   if (OUT) fs.writeFileSync(OUT, JSON.stringify(all, null, 1));
   const bad = all.filter(v => v.impact === 'serious' || v.impact === 'critical');
+  if (STUBBED.size) console.log('outside requests stubbed: ' + [...STUBBED].join(', '));
   console.log(bad.length ? `FAIL: ${bad.length} serious/critical` : 'PASS: 0 serious/critical');
   process.exit(bad.length ? 1 : 0);
 })().catch(e => { console.error(e); process.exit(1); });
