@@ -1,0 +1,23 @@
+'use strict';
+/* Improve round 2 (docs/pm/improve-build-r2.md): the r1b follow-ups N1 to N4 and backlog items 6 to 10, over the bundled
+   data where it matters. Browser checks: tests/e2e/improve-r2.js. Run: node --test tests/improve-r2.test.js */
+const test = require('node:test'), assert = require('node:assert/strict');
+const path = require('node:path'), fs = require('node:fs');
+const HC = require('../courses.js');
+const ROOT = path.join(__dirname, '..'), read = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
+const DAY = '2026-12-01';
+const CAT = HC.publicCatalogue(JSON.parse(read('data/courses/catalogue.json'))), SUM = HC.courseSummary(JSON.parse(read('data/courses/sessions.json')).sessions, DAY);
+
+test('N1: courses obey Discover\'s place filter', () => {
+  const card = HC.searchCourses(CAT, 'cardiology', SUM, { country: 'Australia' });
+  assert.ok(card.length > 0, 'cardiology matches some courses anywhere');
+  assert.deepEqual(card.filter(c => HC.courseInPlace(SUM[c.id], { city: 'Melbourne' })).map(c => c.id), [], 'none of them has a Melbourne session');
+  assert.ok(HC.courseInPlace(SUM.apls, { city: 'Brisbane' }) && HC.courseInPlace(SUM.apls, { city: 'brisbane' }));
+  assert.ok(!HC.courseInPlace(SUM.apls, { city: 'Glasgow' }));
+  assert.ok(HC.courseInPlace(SUM.apls, { codes: new Set(['NZ']) }) && !HC.courseInPlace(SUM.apls, { codes: new Set(['DE']) }));
+  assert.ok(HC.courseInPlace(SUM.apls, {}) && HC.courseInPlace(undefined, null), 'no place: everything');
+  const app = read('app.js');
+  assert.match(app, /cm = COURSES\.cat \? coursesInPlace\(HC\.searchCourses\(COURSES\.cat, q, COURSES\.summary, o\)\) : \[\];/);
+  assert.match(app, /<h2>None in \$\{esc\(whereLabel\(\)\)\}<\/h2>/);
+  assert.match(app, /data-act="anywhere">\$\{esc\(q\.charAt\(0\)\.toUpperCase\(\) \+ q\.slice\(1\)\)\} anywhere<\/button>/);
+});

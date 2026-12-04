@@ -1501,6 +1501,15 @@ const DISC_KEYS = ['q', 'spec', 'region', 'country', 'city', 'month', 'hol', 'cp
 const DISC_DEF = { q: '', spec: 'All', region: '', country: '', city: '', month: '', hol: '', cpd: 0, confirmed: '', sort: 'date', do: '' };
 function discHash() { const u = new URLSearchParams(); for (const k of DISC_KEYS) { const v = k === 'q' ? UI.q.trim() : UI[k]; if (String(v) !== String(DISC_DEF[k])) u.set(k, String(v)); } const t = u.toString().replace(/\+/g, '%20'); return '#/discover' + (t ? '?' + t : ''); }
 function readDiscHash(q) { if (![...q.keys()].some(k => DISC_KEYS.includes(k))) return; for (const k of DISC_KEYS) if (k !== 'do' && k !== 'spec' && k !== 'hol') UI[k] = q.has(k) ? (k === 'cpd' ? +q.get(k) || 0 : q.get(k)) : DISC_DEF[k]; }
+/* courses obey the place filter too (r2, N1): a course is in a place when it has an upcoming session there (its summary:
+   the cities with sessions, and sessions per country) */
+const placeCodes = () => UI.country ? new Set(CONFS.filter(c => c.country === UI.country).map(c => c.countryCode).slice(0, 1)) : UI.region ? new Set(CONFS.filter(c => inRegion(c, UI.region)).map(c => c.countryCode)) : null;
+function coursesInPlace(cm) {
+  if (!UI.city && !UI.country && !UI.region) return cm;
+  const where = UI.city ? { city: UI.city } : { codes: placeCodes() }, out = cm.filter(c => HC.courseInPlace(COURSES.summary[c.id], where));
+  if (cm.scores) out.scores = out.map(c => cm.scores[cm.indexOf(c)]);
+  return out;
+}
 function results() {
   if (route() === 'discover' && /^#\/discover(\?|$)/.test(location.hash) && location.hash !== discHash()) history.replaceState(null, '', discHash());
   if (!DATA.ready) { drawTopList(); const R = $('#results'); if (R) { R.setAttribute('aria-busy', 'true'); R.innerHTML = skelCards(8); $('#count').textContent = 'Loading…'; } return; }
@@ -1530,10 +1539,10 @@ function results() {
   if (q) {
     const o = { country: homeCountry(), specialty: S.profile.specialty }, r = HSR.search(L, q, o);
     score = new Map(r.rows.map((c, i) => [c, r.scores[i]]));
-    cm = COURSES.cat ? HC.searchCourses(COURSES.cat, q, COURSES.summary, o) : [];
+    cm = COURSES.cat ? coursesInPlace(HC.searchCourses(COURSES.cat, q, COURSES.summary, o)) : [];
     if (r.exact) L = r.rows;
     else if (cm.length) L = [];
-    else { L = r.rows; shown = r.used.join(' '); if (COURSES.cat) cm = HC.searchCourses(COURSES.cat, shown, COURSES.summary, o); }
+    else { L = r.rows; shown = r.used.join(' '); if (COURSES.cat) cm = coursesInPlace(HC.searchCourses(COURSES.cat, shown, COURSES.summary, o)); }
     if (UI.sort !== 'date') L.sort(srt[UI.sort]);
   } else L.sort(srt[UI.sort]);
   drawTopList();
@@ -1548,7 +1557,7 @@ function results() {
   const page = L.slice(0, UI.limit), mixed = [];
   if (score && UI.sort === 'date') { let j = 0; for (const c of page) { while (j < cm.length && (cm.scores ? cm.scores[j] : 0) > (score.get(c) || 0)) mixed.push(courseCard(cm[j++])); mixed.push(cardOf(c)); } while (j < cm.length) mixed.push(courseCard(cm[j++])); }
   else mixed.push(...cm.map(c => courseCard(c)), ...page.map(cardOf));
-  $('#results').innerHTML = mixed.join('') + (L.length > UI.limit ? `<div class="more-row"><button class="btn" data-act="more">Show ${L.length - UI.limit} more</button></div>` : '') || (cm.length ? '' : `<div class="empty wide"><h2>No conferences match</h2><p style="margin-top:16px"><button class="btn primary" data-act="clearfilters">Clear filters</button></p></div>`);
+  $('#results').innerHTML = mixed.join('') + (L.length > UI.limit ? `<div class="more-row"><button class="btn" data-act="more">Show ${L.length - UI.limit} more</button></div>` : '') || (cm.length ? '' : q && whereKey() ? `<div class="empty wide"><h2>None in ${esc(whereLabel())}</h2><p style="margin-top:16px"><button class="btn primary" data-act="anywhere">${esc(q.charAt(0).toUpperCase() + q.slice(1))} anywhere</button></p></div>` : `<div class="empty wide"><h2>No conferences match</h2><p style="margin-top:16px"><button class="btn primary" data-act="clearfilters">Clear filters</button></p></div>`);
 }
 const AFTER = {
   /* Trips and the trip page: the itinerary (and, on a trip page, the airport tables) load after the first paint */
@@ -2565,6 +2574,7 @@ document.addEventListener('click', async e => {
   if (a === 'rowretry') { fillRow(id); detail(id, false); return; }
   if (a === 'scope') { setScope(el.dataset.v); document.querySelectorAll('[data-act=scope]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === scope()))); if (route() === 'discover' && $('#results')) { UI.limit = 48; results(); } else bgRender(); return; }
   if (a === 'clearfilters') { Object.assign(UI, { q: '', spec: 'All', region: '', country: '', city: '', month: '', cpd: 0, confirmed: '', hol: '', limit: 48, do: '', sort: 'date' }); history.replaceState(null, '', '#/discover'); if (!$('#overlay').hidden || FS.open) { const q = $('#q'); if (q) q.value = ''; syncFilters(); results(); return; } render(); const q = $('#q'); if (q) q.focus(); return; } /* don't put #main in the hash: the router would read it as a route */
+  if (a === 'anywhere') { Object.assign(UI, { region: '', country: '', city: '', limit: 48 }); syncFilters(); results(); return; }
   if (a === 'fset') { setFilter(el.dataset.k, el.dataset.v); if (el.classList.contains('tile')) { const h = $('#resH'); if (h) { h.setAttribute('tabindex', '-1'); h.focus(); } } return; }
   if (a === 'searchsheet') return searchSheet();
   if (a === 'sshow') { dismissSheet(); return results(); }

@@ -42,6 +42,29 @@ const check = (item, tag, name, ok, detail = '') => { results.push({ item, tag, 
       const axe = async (p, where) => { await p.waitForTimeout(300); await p.addScriptTag({ path: AXE }); const v = await p.evaluate(async () => (await window.axe.run(document, { resultTypes: ['violations'] })).violations.filter(v => ['serious', 'critical'].includes(v.impact)).map(v => v.id + ' ' + v.nodes.slice(0, 2).map(n => n.target.join(' ')).join(' | '))); for (const x of v) axeHits.push(`${where}: ${x}`); };
       const side = async (p, where) => { if (!(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1))) sideways.push(where); };
 
+      if (want('n1')) {
+        /* N1: a place filter with no match says so and offers the search anywhere; courses obey the place filter */
+        const { ctx, p } = await open();
+        await p.goto(B + '/#/discover?q=cardiology&city=Melbourne'); await p.waitForSelector('#results .empty, #results > article.card');
+        await p.waitForFunction(() => window.HoggyCourses && document.querySelector('#count') && !/Loading/.test(document.querySelector('#count').textContent));
+        await p.waitForResponse(r => /\/api\/courses(\?|$)/.test(r.url()), { timeout: 3000 }).catch(() => { }); await p.waitForTimeout(400);
+        const st = await p.evaluate(() => ({ text: document.querySelector('#results').textContent, courses: [...document.querySelectorAll('#results .course-card')].map(e => e.dataset.id), btn: (document.querySelector('#results [data-act=anywhere]') || {}).textContent || '' }));
+        check('n1', tag, '#/discover?q=cardiology&city=Melbourne: "None in Melbourne" and "Cardiology anywhere"', /None in Melbourne/.test(st.text) && st.btn === 'Cardiology anywhere', st.text.slice(0, 80));
+        check('n1', tag, 'no course outside Melbourne is listed', st.courses.length === 0, st.courses.join(','));
+        await side(p, 'n1 none'); await axe(p, 'n1 none in Melbourne'); await shot(p, 'n1-none-in-melbourne');
+        await p.click('#results [data-act=anywhere]'); await p.waitForTimeout(400);
+        const after = await p.evaluate(() => ({ hash: location.hash, cards: document.querySelectorAll('#results > article.card').length }));
+        check('n1', tag, '"Cardiology anywhere" drops the place and lists cardiology', !/city=/.test(after.hash) && /q=cardiology/.test(after.hash) && after.cards > 0, after.hash + ' ' + after.cards);
+        /* and a course with sessions in the place still shows: APLS in Brisbane */
+        await p.evaluate(() => { location.hash = '#/discover?q=APLS&city=Brisbane'; }); await p.waitForSelector('#results [data-id="apls"]', { timeout: 10000 }).catch(() => { });
+        const ap = await p.evaluate(() => [...document.querySelectorAll('#results .course-card')].map(e => e.dataset.id));
+        check('n1', tag, 'APLS with Brisbane: the APLS course (it has Brisbane sessions)', ap.includes('apls'), ap.join(','));
+        await p.evaluate(() => { location.hash = '#/discover?q=APLS&city=Glasgow'; }); await p.waitForTimeout(600);
+        const ag = await p.evaluate(() => [...document.querySelectorAll('#results .course-card')].map(e => e.dataset.id));
+        check('n1', tag, 'APLS with Glasgow: no APLS course (no session there)', !ag.includes('apls'), ag.join(','));
+        await ctx.close();
+      }
+
       if (want('n2')) {
         /* N2: Auckland, signed out: the first shelf leads with every NZ row it can have (up to 6), worked out from today's list */
         const { ctx, p } = await open({ timezoneId: 'Pacific/Auckland', locale: 'en-NZ' });
