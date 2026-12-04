@@ -1,0 +1,42 @@
+[
+ {
+  "id": "sec-congreso-2027",
+  "set": {
+   "name": "Congreso SEC 2027 – Congreso de la Salud Cardiovascular",
+   "blurb": "Annual congress of the Spanish Society of Cardiology (SEC), in Valencia."
+  },
+  "note": "global-20 2026-12-04: name/blurb after the dates were confirmed"
+ },
+ {
+  "id": "klimik-infectious-diseases-congress-2027",
+  "set": {
+   "name": "XXVII. Türk Klinik Mikrobiyoloji ve İnfeksiyon Hastalıkları Kongresi (KLİMİK 2027)",
+   "blurb": "National congress of the Turkish Society of Clinical Microbiology and Infectious Diseases (KLİMİK), in Antalya."
+  },
+  "note": "global-20 2026-12-04: name/blurb after the dates were confirmed"
+ },
+ {
+  "id": "jsanes-kobe-2027-expected",
+  "set": {
+   "name": "第74回 日本麻酔科学会 学術集会 (JSA 2027)",
+   "blurb": "74th annual meeting of the Japanese Society of Anesthesiologists, at the Kobe Portopia Hotel and Kobe International Exhibition Hall."
+  },
+  "note": "global-20 2026-12-04: name/blurb after the dates were confirmed"
+ },
+ {
+  "id": "jsanes-kobe-2028-expected",
+  "set": {
+   "name": "第75回 日本麻酔科学会 学術集会 (JSA 2028)",
+   "blurb": "75th annual meeting of the Japanese Society of Anesthesiologists, at the Kobe Portopia Hotel and Kobe International Exhibition Hall."
+  },
+  "note": "global-20 2026-12-04: name/blurb after the dates were confirmed"
+ },
+ {
+  "id": "sid-congresso-2027",
+  "set": {
+   "name": "Panorama Diabete 2027 (SID)",
+   "blurb": "The Italian Diabetes Society's Panorama Diabete meeting, held in Riccione in the years between its national congresses."
+  },
+  "note": "global-20 2026-12-04: name/blurb after the dates were confirmed"
+ }
+]
