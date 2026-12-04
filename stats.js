@@ -37,15 +37,20 @@ function discoverSummary(list, todayIso) {
   return Object.assign(homeStats(all, todayIso), { from: starts[0] || '', to: starts[starts.length - 1] || '' });
 }
 /* A few upcoming conferences with organiser-confirmed dates, soonest first, one per specialty: rows with stored evidence first,
-   then (only to fill the row) confirmed rows whose source has not been re-checked. The caller labels the section from the result. */
-function exampleConfs(list, todayIso, n) {
+   then (only to fill the row) confirmed rows whose source has not been re-checked. The caller labels the section from the result.
+   With a home country code (r2, N2), its rows are picked first, up to half the row, so a New Zealander's shelf opens on New
+   Zealand however many Australian meetings come sooner; then the row fills from the whole list. */
+function exampleConfs(list, todayIso, n, home) {
   const seen = new Set(), out = [], k = n || 4;
   const L = (Array.isArray(list) ? list : []).filter(c => c && c.end >= todayIso && (c.sourceUrl || c.ev)).sort((a, b) => a.start.localeCompare(b.start));
-  for (const want of ['confirmed', 'unchecked']) for (const c of L) {
-    if (out.length >= k) break;
+  const pick = (rows, max) => { for (const want of ['confirmed', 'unchecked']) for (const c of rows) {
+    if (out.length >= max) return;
     if (dateEvidence(c) !== want || seen.has(c.specialty)) continue; seen.add(c.specialty); out.push(c);
-  }
-  return out;
+  } };
+  if (home) pick(L.filter(c => c.countryCode === home), Math.ceil(k / 2));
+  pick(L, k);
+  const rank = c => dateEvidence(c) === 'confirmed' ? 0 : 1;
+  return home ? out.map((c, i) => [c, i]).sort((a, b) => rank(a[0]) - rank(b[0]) || a[0].start.localeCompare(b[0].start) || a[1] - b[1]).map(x => x[0]) : out;
 }
 /* Prefilled search links (Hoggy does not book). Google Flights reads "Flights to X from Y on DATE through DATE". */
 function addDays(iso, n) { const d = new Date(iso + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); }

@@ -973,7 +973,7 @@ const VIEWS = {
     const active = S.trips.length || S.receipts.length || S.cpd.length || S.certs.length || inHosp() || NET.user;
     const fresh = S.onboard && !S.onboard.dismissed;
     const crs = certRows(), nextCert = crs.find(x => x.expires && x.st !== 'expired') || crs[0];
-    const HS = window.HoggyStats, st = HS ? HS.homeStats(CONFS, today()) : null, examples = HS ? (scope() === 'ANZ' ? localFirst(HS.exampleConfs(CONFS.filter(isANZ), today(), 12)) : HS.exampleConfs(CONFS, today(), 12)) : inScope(upcoming()).slice(0, 12), n = v => Number(v).toLocaleString('en-AU');
+    const HS = window.HoggyStats, st = HS ? HS.homeStats(CONFS, today()) : null, examples = HS ? (scope() === 'ANZ' ? localFirst(HS.exampleConfs(CONFS.filter(isANZ), today(), 12, homePlace())) : HS.exampleConfs(CONFS, today(), 12)) : inScope(upcoming()).slice(0, 12), n = v => Number(v).toLocaleString('en-AU');
     const ct = COURSES.loaded ? HC.courseTotals(COURSES.summary, COURSES.cat) : null;
     const search = `<form class="hero-search" id="heroSearch" role="search"><label class="search">${icon('search')}<span class="sr-only">Search conferences and courses</span><input id="hq" type="search" name="q" placeholder="Specialty, city or name" autocomplete="off"></label><button class="btn primary" type="submit">Search</button></form>`;
     /* shelves (Spotify): one row each, swipe sideways, nothing at all when a row would be empty */

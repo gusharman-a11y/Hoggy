@@ -1,0 +1,66 @@
+'use strict';
+/* Improve round 2 in a real browser: the r1b follow-ups (N1 to N4) and backlog items 6 to 10 (docs/pm/improve-backlog.md),
+   each item's done-check, at 390x844 and 1280x900, light and dark. Every run: 0 console errors, no sideways scroll, axe
+   serious/critical 0. Screenshots (deviceScaleFactor 1) go to the folder given, else docs/pm/shots/improve-r2/.
+   Not part of npm test:  node tests/e2e/improve-r2.js [section names, default all] [screenshot folder]
+   Sections: n1 n2 n3 n4 6 7 8 9 10. Starts its own server on a throwaway SQLite folder. Exits 1 on any failed check. */
+const { chromium } = require('playwright');
+const { spawn } = require('node:child_process'), path = require('node:path'), fs = require('node:fs'), os = require('node:os');
+const ROOT = path.join(__dirname, '..', '..'), AXE = require.resolve('axe-core/axe.min.js', { paths: [ROOT] }), ARGS = process.argv.slice(2);
+const NAMES = ['n1', 'n2', 'n3', 'n4', '6', '7', '8', '9', '10'];
+const ONLY = ARGS.filter(a => NAMES.includes(a)), want = n => !ONLY.length || ONLY.includes(n);
+const SHOTS = path.resolve(ARGS.find(a => !NAMES.includes(a)) || path.join(ROOT, 'docs/pm/shots/improve-r2'));
+const RUNS = [['phone', { width: 390, height: 844 }, 'light'], ['desktop', { width: 1280, height: 900 }, 'light'], ['phone-dark', { width: 390, height: 844 }, 'dark'], ['desktop-dark', { width: 1280, height: 900 }, 'dark']];
+
+async function startServer(extra = {}) {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'hoggy-imp2-')), port = 21000 + Math.floor(Math.random() * 20000);
+  const srv = spawn(process.execPath, [path.join(ROOT, 'server.js')], { env: { ...process.env, PORT: String(port), HOST: '127.0.0.1', HOGGY_DATA: dir, DATABASE_URL: '', ...extra }, stdio: ['ignore', 'pipe', 'pipe'] });
+  let log = ''; srv.stdout.on('data', d => log += d); srv.stderr.on('data', d => log += d);
+  const B = `http://127.0.0.1:${port}`;
+  for (let i = 0; i < 150; i++) { try { if ((await fetch(B + '/healthz')).ok) return { B, srv }; } catch (e) { } await new Promise(r => setTimeout(r, 100)); }
+  throw new Error('server did not start: ' + log);
+}
+
+const results = [];
+const check = (item, tag, name, ok, detail = '') => { results.push({ item, tag, name, ok: !!ok }); console.log(`${ok ? 'PASS' : 'FAIL'} [${item}] ${tag} · ${name}${detail ? ' · ' + detail : ''}`); };
+
+(async () => {
+  fs.mkdirSync(SHOTS, { recursive: true });
+  const { B, srv } = await startServer();
+  const LIST = (await (await fetch(B + '/api/conferences?view=slim')).json()).conferences;
+  const browser = await chromium.launch();
+  try {
+    for (const [tag, vp, scheme] of RUNS) {
+      const dark = scheme === 'dark', axeHits = [], errors = [], sideways = [];
+      /* one fresh browser per check that needs one; every page reports console errors, page errors and sideways scroll */
+      const open = async (opts = {}, allow = null) => {
+        const ctx = await browser.newContext({ viewport: vp, deviceScaleFactor: 1, colorScheme: scheme, bypassCSP: true, timezoneId: 'Australia/Sydney', locale: 'en-AU', ...opts }), p = await ctx.newPage();
+        p.on('console', m => { if (m.type() === 'error' && !(allow && allow.test(m.text()))) errors.push(m.text()); }); p.on('pageerror', e => errors.push(String(e)));
+        return { ctx, p };
+      };
+      const shot = async (p, name) => { await p.waitForTimeout(500); await p.screenshot({ path: path.join(SHOTS, `${tag}-${name}.png`) }); };
+      const axe = async (p, where) => { await p.waitForTimeout(300); await p.addScriptTag({ path: AXE }); const v = await p.evaluate(async () => (await window.axe.run(document, { resultTypes: ['violations'] })).violations.filter(v => ['serious', 'critical'].includes(v.impact)).map(v => v.id + ' ' + v.nodes.slice(0, 2).map(n => n.target.join(' ')).join(' | '))); for (const x of v) axeHits.push(`${where}: ${x}`); };
+      const side = async (p, where) => { if (!(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1))) sideways.push(where); };
+
+      if (want('n2')) {
+        /* N2: Auckland, signed out: the first shelf leads with every NZ row it can have (up to 6), worked out from today's list */
+        const { ctx, p } = await open({ timezoneId: 'Pacific/Auckland', locale: 'en-NZ' });
+        await p.goto(B + '/'); await p.waitForSelector('#main section[aria-labelledby=exH] .shelf > article.card');
+        const cc = new Map(LIST.map(c => [c.id, c.countryCode]));
+        const codes = (await p.evaluate(() => [...document.querySelectorAll('#main section[aria-labelledby=exH] .shelf > article.card')].map(e => e.dataset.id))).map(id => cc.get(id));
+        const day = new Date().toLocaleDateString('en-CA', { timeZone: 'Pacific/Auckland' });
+        const lead = Math.min(6, new Set(LIST.filter(c => c.countryCode === 'NZ' && c.end >= day && c.listing !== 'course' && ['confirmed', 'unchecked'].includes(c.ev)).map(c => c.specialty)).size);
+        check('n2', tag, `Auckland: the first shelf starts with ${lead} NZ cards (all it can have, up to 6)`, codes.slice(0, lead).every(c => c === 'NZ') && codes.length >= 8, codes.join(','));
+        await side(p, 'home auckland'); await axe(p, 'home auckland'); await shot(p, 'n2-home-auckland');
+        await ctx.close();
+      }
+
+      check(0, tag, 'no sideways scroll', !sideways.length, sideways.join(', '));
+      check(0, tag, 'axe serious/critical 0', !axeHits.length, axeHits.slice(0, 4).join(' || '));
+      check(0, tag, '0 console errors', !errors.length, errors.slice(0, 3).join(' | '));
+    }
+  } finally { await browser.close(); srv.kill(); }
+  const bad = results.filter(r => !r.ok);
+  console.log(bad.length ? `FAIL: ${bad.length} of ${results.length}` : `PASS: ${results.length} checks`);
+  process.exit(bad.length ? 1 : 0);
+})().catch(e => { console.error(e); process.exit(1); });

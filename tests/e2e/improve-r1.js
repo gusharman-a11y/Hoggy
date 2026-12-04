@@ -246,8 +246,12 @@ async function search(p, q) { await p.fill('#q', q); await p.waitForTimeout(350)
         await qa.goto(B + '/'); await qa.waitForSelector('#main section[aria-labelledby=exH] .shelf > article.card');
         const firstA = await qa.evaluate(() => [...document.querySelectorAll('#main section[aria-labelledby=exH] .shelf > article.card')].map(e => e.dataset.id));
         const codesA = firstA.map(id => cc6.get(id)), nzN = codesA.filter(c => c === 'NZ').length;
+        /* robust to the data moving (r2): how many NZ cards can lead is worked out from today's list, not fixed. One per
+           specialty, dated rows with evidence, conferences only, up to 6 (half the shelf) */
+        const dayNZ = new Date().toLocaleDateString('en-CA', { timeZone: 'Pacific/Auckland' });
+        const leadNZ = Math.min(6, new Set(L6.filter(c => c.countryCode === 'NZ' && c.end >= dayNZ && c.listing !== 'course' && (c.ev === 'confirmed' || c.ev === 'unchecked')).map(c => c.specialty)).size);
         const textA = await qa.textContent('#main');
-        check(6, tag, 'F8: Auckland, signed out: the first shelf starts with its NZ rows; no "NSW" on the page', nzN > 0 && codesA.slice(0, nzN).every(c => c === 'NZ') && !/\bNSW\b/.test(textA), codesA.join(','));
+        check(6, tag, `F8: Auckland, signed out: the first shelf starts with ${leadNZ} NZ rows (all it can have, up to 6); no "NSW" on the page`, codesA.slice(0, leadNZ).every(c => c === 'NZ') && nzN >= leadNZ && codesA.slice(0, nzN).every(c => c === 'NZ') && !/\bNSW\b/.test(textA), codesA.join(','));
         await shot(qa, `${tag}-6-home-auckland`); await cA.close();
         const cP = await browser.newContext({ viewport: vp, deviceScaleFactor: 1, timezoneId: 'Australia/Perth' }), qp = await cP.newPage();
         await qp.goto(B + '/'); await qp.waitForSelector('#main .shelf article.card:not(.skel)'); await qp.waitForTimeout(500);
