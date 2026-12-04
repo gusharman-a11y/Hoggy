@@ -613,7 +613,7 @@ function tripPage(id, seg) {
 }
 function itinerary(t, c) {
   const off = NET.offline || IT.stale, items = tripItems(t), dis = off ? ' disabled' : '';
-  const acts = `<div class="row it-acts"><button class="btn primary" data-act="it-add" data-id="${esc(t.id)}"${dis}>${icon('plus')} Add booking</button></div>`;
+  const acts = `<div class="row it-acts"><button class="btn primary" data-act="it-add" data-id="${esc(t.id)}"${dis}>${icon('plus')} Add booking</button>${NET.user ? `<button class="btn" data-act="it-share" data-id="${esc(t.id)}"${dis}>${icon('share')} Share</button>` : ''}</div>`;
   if (!IT.items && IT.error) return `<div class="empty"><h2>Can’t load this trip</h2><p style="margin-top:16px"><button class="btn primary" data-act="it-retry">Try again</button></p></div>`;
   if (IT.dataFailed && !IT.data) return `<div class="empty"><h2>Can\u2019t load this trip</h2><p style="margin-top:16px"><button class="btn primary" data-act="it-retry">Try again</button></p></div>`;
   if (!IT.items || !IT.data) return `<p class="note" role="status">Loading</p>`;
@@ -884,17 +884,20 @@ async function itRemove(iid) {
 }
 /* The Add sheet (S3) and Needs review (S5) live in itin-doors.js, loaded the first time they open (first-load budget).
    window.HoggyApp is the small bridge it works through. */
-window.HoggyApp = { esc, icon, $, openOverlay, closeOverlay, toast, render: () => render(), api, fwdAddr, itemName, dayHead, clock, flightLabel, placeLabel,
+window.HoggyApp = { confOf: t => confOfTrip(t), esc, icon, $, openOverlay, closeOverlay, toast, render: () => render(), api, fwdAddr, itemName, dayHead, clock, flightLabel, placeLabel,
   whyLines: i => HI.whyLines(i), signedIn: () => !!NET.user, trip: id => S.trips.find(t => t.id === id) || null, currentTrip: () => (route() === 'trips' && hashParts().parts[1]) || null,
   trips: () => S.trips.filter(t => ofTrip(t)).map(t => ({ id: t.id, name: ofTrip(t).name })), items: () => IT.items || [], item: findItem, patch: itPatch, remove: itRemove,
   mergeItems: list => { IT.items = (IT.items || []).filter(x => !list.some(y => y.id === x.id)).concat(list); if (NET.user) itWrite(IT_SAVED, { uid: NET.user.id, items: IT.items, at: Date.now() }); },
   typeIn: async tid => { await itData(); kindPicker(tid); },
   edit: async (iid, tid) => { await itData(); const i = findItem(iid), t = S.trips.find(x => x.id === (tid || (i && i.tripId))) || S.trips[0]; if (i && t) editSheet(t.id, i.kind, i); } };
 let DOORS = null;
+/* the share sheet and the shared-links list (slice 6), loaded on demand like the doors */
+let SHAREM = null; const shareMod = () => SHAREM || (SHAREM = new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'itin-share.js'; s.onload = () => window.HoggyShare ? res(window.HoggyShare) : rej(new Error('share')); s.onerror = () => { SHAREM = null; rej(new Error('share')); }; document.head.appendChild(s); }));
 const doors = () => DOORS || (DOORS = new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'itin-doors.js'; s.onload = () => window.HoggyDoors ? res(window.HoggyDoors) : rej(new Error('doors')); s.onerror = () => { DOORS = null; rej(new Error('doors')); }; document.head.appendChild(s); }));
 /* the actions on the page and its sheets */
 async function itAct(a, el) {
   const id = el.dataset.id, tid = el.dataset.trip;
+  if (a.startsWith('it-share')) { try { return await (await shareMod()).act(a, el); } catch (e) { toast('Can\u2019t connect'); return true; } }
   if (a.startsWith('it-rv-') || a.startsWith('it-sender-') || a === 'it-read' || a === 'it-type') { try { return await (await doors()).act(a, el); } catch (e) { toast('Can\u2019t connect'); return true; } }
   if (a === 'it-unfiled') { try { await itData(); (await doors()).reviewSheet(null); } catch (e) { toast('Can\u2019t connect'); } return true; }
   const patch = async (iid, body) => { const cur = findItem(iid); const r = await api('/api/itinerary/items/' + iid, { method: 'PATCH', body: { version: cur.version, ...body } }); if (r.item) { IT.items = IT.items.map(x => x.id === iid ? r.item : x); itWrite(IT_SAVED, { uid: NET.user.id, items: IT.items, at: Date.now() }); } else toast(r.error === 'offline' ? 'Offline' : r.status === 409 ? 'Changed on another device' : r.error || 'Not saved'); return r; };
@@ -1160,7 +1163,7 @@ const VIEWS = {
       <div class="field"><label for="pcy">CPD year</label><input id="pcy" type="number" name="cpdYear" value="${esc(p.cpdYear)}"></div></div>
       <h2 class="sub-h">Your employer</h2><p class="note sub-note">Stays on this device.</p><div class="two">${[['name','Employer / health service','text'],['adminEmail',"Claims admin's email",'email'],['approverName',"Approver's name",'text'],['approverEmail',"Approver's email",'email'],['employeeId','Employee ID','text'],['costCentre','Cost centre','text'],['claimDays','Claim within (days)','number'],['hotelPerNight','Hotel limit per night (' + S.profile.currency + ')','number'],['mealsPerDay','Meals limit per day (' + S.profile.currency + ')','number'],['clause','Policy clause','text']].map(([k, l, ty]) => `<div class="field"><label for="emp-${k}">${l}</label><input id="emp-${k}" type="${ty}" data-emp="${k}" ${ty === 'number' ? 'min="0" step="any"' : 'maxlength="120"'} value="${esc((p.employer || {})[k] || '')}"${k === 'adminEmail' && inHosp() && HOSP.org.claimsEmail ? ` placeholder="${esc(HOSP.org.claimsEmail)} (your hospital)"` : ''}></div>`).join('')}</div><h2 class="sub-h">Caps per receipt (optional)</h2><div class="two">${CATS.map(k => `<div class="field"><label for="cap-${esc(k)}">${esc(k)}</label><input id="cap-${esc(k)}" type="number" min="0" data-cap="${esc(k)}" value="${esc(p.caps[k] || '')}"></div>`).join('')}</div>
       <button class="btn primary" type="submit">Save</button></form></div>
-    <div>${document.body.dataset.demo ? '<p class="demo-line">Preview · accounts and receipts reset sometimes.</p>' : ''}${hospPanel()}${NET.trouble ? `<div class="panel acct-panel"><h2>Account</h2><p style="color:var(--muted)">${TROUBLE}</p><p style="margin-top:12px"><button class="btn" data-act="retry">Try again</button></p></div>` : ''}${NET.online ? `<div class="panel acct-panel"><h2>Account</h2>${NET.user ? `<p style="color:var(--muted);margin-bottom:12px">Signed in as ${esc(NET.user.email || NET.user.name)}</p><button class="btn" data-act="signout">Sign out</button>` : '<p style="color:var(--muted);margin-bottom:12px">Sync across devices.</p><button class="btn primary" data-act="signin">Sign in</button>'}</div>` : ''}<div class="panel"><h2>Your data</h2><div class="row"><button class="btn" data-act="backup">Download backup</button><button class="btn danger" data-act="wipe">Erase this device</button>${NET.user ? '<button class="btn danger" data-act="delaccount">Delete account</button>' : ''}</div></div></div></div>`;
+    <div>${document.body.dataset.demo ? '<p class="demo-line">Preview · accounts and receipts reset sometimes.</p>' : ''}${hospPanel()}${NET.trouble ? `<div class="panel acct-panel"><h2>Account</h2><p style="color:var(--muted)">${TROUBLE}</p><p style="margin-top:12px"><button class="btn" data-act="retry">Try again</button></p></div>` : ''}${NET.online ? `<div class="panel acct-panel"><h2>Account</h2>${NET.user ? `<p style="color:var(--muted);margin-bottom:12px">Signed in as ${esc(NET.user.email || NET.user.name)}</p><button class="btn" data-act="signout">Sign out</button>` : '<p style="color:var(--muted);margin-bottom:12px">Sync across devices.</p><button class="btn primary" data-act="signin">Sign in</button>'}</div>` : ''}${NET.user ? '<div class="panel" id="itShares" aria-live="polite"></div>' : ''}<div class="panel"><h2>Your data</h2><div class="row"><button class="btn" data-act="backup">Download backup</button><button class="btn danger" data-act="wipe">Erase this device</button>${NET.user ? '<button class="btn danger" data-act="delaccount">Delete account</button>' : ''}</div></div></div></div>`;
   }
 };
 
@@ -1596,6 +1599,7 @@ const AFTER = {
     document.querySelectorAll('[data-file]').forEach(async el => { const k = el.dataset.file; if (!k) return; try { const b = await getFile(k); if (b && /^image\//.test(b.type)) { const u = URL.createObjectURL(b); el.innerHTML = `<img alt="" src="${u}">`; } } catch (e) {} });
   },
   settings() {
+    if (NET.user && $('#itShares')) shareMod().then(m => m.youPanel()).catch(() => { });
     $('#pf').addEventListener('submit', e => { e.preventDefault(); const f = new FormData(e.target); const p = S.profile;
       ['name', 'specialty', 'country', 'homeAirport', 'currency', 'theme', 'cpdBody', 'region'].forEach(k => p[k] = String(f.get(k) || '').slice(0, 80)); p.cpdTarget = Math.max(1, +f.get('cpdTarget') || 50); p.cpdYear = +f.get('cpdYear') || p.cpdYear;
       document.querySelectorAll('[data-cap]').forEach(i => p.caps[i.dataset.cap] = Math.max(0, +i.value || 0));
