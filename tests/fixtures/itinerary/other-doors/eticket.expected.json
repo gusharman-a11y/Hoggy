@@ -1,0 +1,20 @@
+{
+  "provenance": "synthetic",
+  "door": "upload",
+  "wrapper": null,
+  "type": "booking",
+  "items": [
+    {
+      "kind": "flight",
+      "critical": {
+        "flight": "VA1515",
+        "from": "MEL",
+        "to": "HBA",
+        "start": "2027-03-22T13:00",
+        "end": "2027-03-22T14:15",
+        "ref": "VX7QPL"
+      }
+    }
+  ],
+  "note": "A text-layer PDF e-ticket."
+}

@@ -1,0 +1,20 @@
+{
+ "provenance": "synthetic",
+ "door": "upload",
+ "wrapper": "raw",
+ "type": "booking",
+ "items": [
+  {
+   "kind": "car",
+   "critical": {
+    "company": "Avis",
+    "pickup": "CNS",
+    "pickupTime": "2027-08-03T15:00",
+    "return": "CNS",
+    "returnTime": "2027-08-07T09:00",
+    "ref": "AV77120934"
+   }
+  }
+ ],
+ "note": "A line that starts \"Plan:\" and one that starts \"Procedure:\"."
+}

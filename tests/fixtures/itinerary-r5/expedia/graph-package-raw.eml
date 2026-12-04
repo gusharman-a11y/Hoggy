@@ -1,0 +1,89 @@
+MIME-Version: 1.0
+Date: Mon, 3 May 2027 09:00:00 +1000
+From: Trips <travel@expedia.example>
+To: sam.example.md@gmail.com
+Subject: Trip confirmed: Sydney
+Content-Type: multipart/alternative; boundary="b0undary_PM_001"
+
+--b0undary_PM_001
+Content-Type: text/plain; charset="UTF-8"
+
+Trip confirmed. Reference W2KD7H. See the HTML version for details.
+--b0undary_PM_001
+Content-Type: text/html; charset="UTF-8"
+
+<html><body><script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "FlightReservation",
+      "reservationNumber": "W2KD7H",
+      "reservationStatus": "https://schema.org/ReservationConfirmed",
+      "underName": {
+        "@type": "Person",
+        "name": "Sam Example"
+      },
+      "reservationFor": {
+        "@type": "Flight",
+        "flightNumber": "739",
+        "airline": {
+          "@type": "Airline",
+          "name": "Qantas",
+          "iataCode": "QF"
+        },
+        "departureAirport": {
+          "@type": "Airport",
+          "iataCode": "ADL"
+        },
+        "departureTime": "2027-05-11T17:10:00+09:30",
+        "arrivalAirport": {
+          "@type": "Airport",
+          "iataCode": "SYD"
+        },
+        "arrivalTime": "2027-05-11T19:35:00+10:00"
+      }
+    },
+    {
+      "@type": "FlightReservation",
+      "reservationNumber": "W2KD7H",
+      "reservationStatus": "https://schema.org/ReservationConfirmed",
+      "underName": {
+        "@type": "Person",
+        "name": "Sam Example"
+      },
+      "reservationFor": {
+        "@type": "Flight",
+        "flightNumber": "741",
+        "airline": {
+          "@type": "Airline",
+          "name": "Qantas",
+          "iataCode": "QF"
+        },
+        "departureAirport": {
+          "@type": "Airport",
+          "iataCode": "SYD"
+        },
+        "departureTime": "2027-05-15T18:00:00+10:00",
+        "arrivalAirport": {
+          "@type": "Airport",
+          "iataCode": "ADL"
+        },
+        "arrivalTime": "2027-05-15T19:50:00+09:30"
+      }
+    },
+    {
+      "@type": "LodgingReservation",
+      "reservationNumber": "HX-448821",
+      "reservationFor": {
+        "@type": "LodgingBusiness",
+        "name": "Ovolo Woolloomooloo",
+        "address": "6 Cowper Wharf Roadway, Woolloomooloo NSW 2011"
+      },
+      "checkinDate": "2027-05-11",
+      "checkoutDate": "2027-05-15"
+    }
+  ]
+}
+</script><h1>Trip confirmed</h1><p>Reference W2KD7H</p></body></html>
+--b0undary_PM_001--

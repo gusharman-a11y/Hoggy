@@ -1,0 +1,42 @@
+MIME-Version: 1.0
+Date: Fri, 12 Feb 2027 08:14:22 +1100
+Message-ID: <fwd46@mail.gmail.com>
+From: Sam Example <sam.example.md@gmail.com>
+To: dr-0123456789abcdef0123@receipts.example.test
+Subject: Fwd: How was your stay at Hilton Brisbane?
+Content-Type: multipart/alternative; boundary="0000000000006c8349cc7260"
+
+--0000000000006c8349cc7260
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+---------- Forwarded message ---------
+From: Hilton <surveys@hilton.example>
+Date: Sun, 14 Feb 2027 at 18:00
+Subject: How was your stay at Hilton Brisbane?
+To: <sam.example.md@gmail.com>
+
+
+Thanks for staying with us, 14 Feb 2027 to 17 Feb 2027.
+Tell us about your stay at Hilton Brisbane.
+Rate your stay
+
+This is a synthetic test fixture. Names, references and addresses are made =
+up.
+
+
+--0000000000006c8349cc7260
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"ltr"><br><div class=3D"gmail_quote"><div dir=3D"ltr" class=3D"g=
+mail_attr">---------- Forwarded message ---------<br>From: <strong class=3D=
+"gmail_sendername">Hilton</strong> &lt;surveys@hilton.example&gt;<br>Date: =
+Sun, 14 Feb 2027 at 18:00<br>Subject: How was your stay at Hilton Brisbane?=
+<br>To: &lt;sam.example.md@gmail.com&gt;<br></div><br><br><p>Thanks for sta=
+ying with us, 14 Feb 2027 to 17 Feb 2027.</p><p>Tell us about your stay at =
+Hilton Brisbane.</p><p>Rate your stay</p><p style=3D"color:#777">This is a =
+synthetic test fixture. Names, references and addresses are made up.</p></d=
+iv></div>
+
+--0000000000006c8349cc7260--

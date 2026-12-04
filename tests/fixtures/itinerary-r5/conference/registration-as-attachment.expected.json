@@ -1,0 +1,17 @@
+{
+ "provenance": "synthetic",
+ "door": "upload",
+ "wrapper": "attachment",
+ "type": "booking",
+ "items": [
+  {
+   "kind": "event",
+   "critical": {
+    "name": "RACGP Rural Annual Scientific Meeting 2027",
+    "start": "2027-08-04",
+    "end": "2027-08-06"
+   }
+  }
+ ],
+ "note": ""
+}

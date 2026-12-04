@@ -1,0 +1,28 @@
+{
+  "provenance": "synthetic",
+  "door": "upload",
+  "wrapper": null,
+  "type": "booking",
+  "items": [
+    {
+      "kind": "flight",
+      "critical": {
+        "flight": "NZ104",
+        "from": "AKL",
+        "to": "SYD",
+        "start": "2027-08-05T07:00",
+        "end": "2027-08-05T09:00",
+        "ref": "5TQK2M"
+      }
+    },
+    {
+      "kind": "event",
+      "critical": {
+        "name": "Pacific Anaesthesia Meeting 2027",
+        "start": "2027-08-05",
+        "end": "2027-08-07"
+      }
+    }
+  ],
+  "note": "Times in UTC: 19:00Z is 7:00 am NZST in Auckland on 5 August; 23:00Z is 9:00 am AEST in Sydney."
+}

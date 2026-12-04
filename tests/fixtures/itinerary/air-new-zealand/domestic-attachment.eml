@@ -1,0 +1,80 @@
+MIME-Version: 1.0
+Date: Fri, 12 Feb 2027 08:14:22 +1100
+Message-ID: <fwd18@mail.gmail.com>
+From: Sam Example <sam.example.md@gmail.com>
+To: dr-0123456789abcdef0123@receipts.example.test
+Subject: Fwd: Your Air New Zealand booking confirmation 7KLM3R
+Content-Type: multipart/mixed; boundary="00000000000070efdf2ec9b0"
+
+--00000000000070efdf2ec9b0
+Content-Type: multipart/alternative; boundary="0000000000009bf31c7ff062"
+
+--0000000000009bf31c7ff062
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+See attached.
+
+
+--0000000000009bf31c7ff062
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div>See attached.</div>
+
+--0000000000009bf31c7ff062--
+
+--00000000000070efdf2ec9b0
+Content-Type: message/rfc822; name="booking.eml"
+Content-Disposition: attachment; filename="booking.eml"
+
+MIME-Version: 1.0
+Date: Thu, 11 Feb 2027 21:02:00 +1100
+Message-ID: <5802c1530519009d7c57582852506217@mail.example>
+From: Air New Zealand <airnz@airnz.example>
+To: Sam Example <sam.example.md@gmail.com>
+Subject: Your Air New Zealand booking confirmation 7KLM3R
+Content-Type: multipart/alternative; boundary="000000000000c74d97b01eae"
+
+--000000000000c74d97b01eae
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+Air New Zealand booking confirmation
+
+Booking reference: 7KLM3R
+
+Passenger: MR SAM EXAMPLE
+
+Thu 8 July 2027
+NZ601  Depart Christchurch (CHC) 11:30  Arrive Queenstown (ZQN) 12:35
+
+All times are local.
+
+This is a synthetic test fixture. Names, references and addresses are made =
+up.
+
+
+--000000000000c74d97b01eae
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html><html><head><meta charset=3D"utf-8"><script type=3D"applicat=
+ion/ld+json">[{"@context":"http://schema.org","@type":"FlightReservation","=
+reservationNumber":"7KLM3R","underName":{"@type":"Person","name":"Sam Examp=
+le"},"reservationFor":{"@type":"Flight","flightNumber":"601","airline":{"@t=
+ype":"Airline","name":"Air New Zealand","iataCode":"NZ"},"departureAirport"=
+:{"@type":"Airport","iataCode":"CHC"},"arrivalAirport":{"@type":"Airport","=
+iataCode":"ZQN"},"departureTime":"2027-07-08T11:30:00+12:00","arrivalTime":=
+"2027-07-08T12:35:00+12:00"}}]</script></head><body style=3D"font-family:Ar=
+ial,sans-serif"><h1>Booking reference: 7KLM3R</h1><p>Passenger: MR SAM EXAM=
+PLE</p><table cellpadding=3D"6" style=3D"border-collapse:collapse"><tr><td>=
+<b>Flight 1</b></td><td></td></tr><tr><td>NZ601</td><td>Thursday 08 July 20=
+27</td></tr><tr><td>Depart</td><td>Christchurch (CHC) 11:30</td></tr><tr><t=
+d>Arrive</td><td>Queenstown (ZQN) 12:35</td></tr></table><p>All times are l=
+ocal.</p><p style=3D"color:#777">This is a synthetic test fixture. Names, r=
+eferences and addresses are made up.</p></body></html>
+
+--000000000000c74d97b01eae--
+
+--00000000000070efdf2ec9b0--

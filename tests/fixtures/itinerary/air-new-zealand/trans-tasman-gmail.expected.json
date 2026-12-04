@@ -1,0 +1,31 @@
+{
+  "provenance": "synthetic",
+  "door": "forward",
+  "wrapper": "gmail",
+  "type": "booking",
+  "items": [
+    {
+      "kind": "flight",
+      "critical": {
+        "flight": "NZ702",
+        "from": "AKL",
+        "to": "SYD",
+        "start": "2027-02-22T07:00",
+        "end": "2027-02-22T08:45",
+        "ref": "6HJ2PQ"
+      }
+    },
+    {
+      "kind": "flight",
+      "critical": {
+        "flight": "NZ703",
+        "from": "SYD",
+        "to": "AKL",
+        "start": "2027-02-26T10:15",
+        "end": "2027-02-26T15:20",
+        "ref": "6HJ2PQ"
+      }
+    }
+  ],
+  "note": "Air NZ layout: date line, then flight with both ends on one line."
+}

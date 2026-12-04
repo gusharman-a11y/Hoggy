@@ -1,0 +1,20 @@
+{
+ "provenance": "synthetic",
+ "door": "upload",
+ "wrapper": "thunderbird",
+ "type": "booking",
+ "items": [
+  {
+   "kind": "flight",
+   "critical": {
+    "flight": "JQ989",
+    "from": "PER",
+    "to": "SYD",
+    "start": "2027-03-05T23:55",
+    "end": "2027-03-06T06:55",
+    "ref": "BX7Q2L"
+   }
+  }
+ ],
+ "note": ""
+}

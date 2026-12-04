@@ -1,0 +1,66 @@
+MIME-Version: 1.0
+Date: Fri, 12 Feb 2027 08:14:22 +1100
+Message-ID: <fwd7@mail.gmail.com>
+From: Sam Example <sam.example.md@gmail.com>
+To: dr-0123456789abcdef0123@receipts.example.test
+Subject: Fwd: Your Virgin Australia booking confirmation VK3LMN
+Content-Type: multipart/alternative; boundary="0000000000001679091c5a88"
+
+--0000000000001679091c5a88
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+
+
+Begin forwarded message:
+
+From: Virgin Australia <noreply@virginaustralia.example>
+Subject: Your Virgin Australia booking confirmation VK3LMN
+Date: 11 February 2027 at 9:02:00 pm AEDT
+To: Sam Example <sam.example.md@gmail.com>
+
+Virgin Australia booking confirmation
+
+Booking reference: VK3LMN
+
+Passenger: MR SAM EXAMPLE
+
+Flight 1
+VA921  Tuesday 16 February 2027
+Depart  Melbourne (MEL) 06:00
+Arrive  Brisbane (BNE) 07:25
+Economy  Seat 10C
+
+Flight 2
+VA934  Friday 19 February 2027
+Depart  Brisbane (BNE) 18:30
+Arrive  Melbourne (MEL) 21:15
+Economy  Seat 17C
+
+All times are local.
+
+This is a synthetic test fixture. Names, references and addresses are made =
+up.
+
+
+--0000000000001679091c5a88
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div><br><blockquote type=3D"cite"><div>Begin forwarded message:</div><br><=
+div><b>From: </b>Virgin Australia &lt;noreply@virginaustralia.example><br><=
+b>Subject: </b>Your Virgin Australia booking confirmation VK3LMN<br><b>Date=
+: </b>11 February 2027 at 9:02:00 pm AEDT<br><b>To: </b>Sam Example</div><b=
+r><h1>Booking reference: VK3LMN</h1><p>Passenger: MR SAM EXAMPLE</p><table =
+cellpadding=3D"6" style=3D"border-collapse:collapse"><tr><td><b>Flight 1</b=
+></td><td></td></tr><tr><td>VA921</td><td>Tuesday 16 February 2027</td></tr=
+><tr><td>Depart</td><td>Melbourne (MEL) 06:00</td></tr><tr><td>Arrive</td><=
+td>Brisbane (BNE) 07:25</td></tr></table><table cellpadding=3D"6" style=3D"=
+border-collapse:collapse"><tr><td><b>Flight 2</b></td><td></td></tr><tr><td=
+>VA934</td><td>Friday 19 February 2027</td></tr><tr><td>Depart</td><td>Bris=
+bane (BNE) 18:30</td></tr><tr><td>Arrive</td><td>Melbourne (MEL) 21:15</td>=
+</tr></table><p>All times are local.</p><p style=3D"color:#777">This is a s=
+ynthetic test fixture. Names, references and addresses are made up.</p></bl=
+ockquote></div>
+
+--0000000000001679091c5a88--

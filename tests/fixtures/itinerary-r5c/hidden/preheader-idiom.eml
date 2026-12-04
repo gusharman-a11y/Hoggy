@@ -1,0 +1,8 @@
+MIME-Version: 1.0
+Date: Fri, 12 Feb 2027 08:14:22 +1100
+From: Qantas <bookings@qantas.example>
+To: dr-0123456789abcdef0123@receipts.example.test
+Subject: Your Qantas booking confirmation K4TR9P
+Content-Type: text/html; charset=utf-8
+
+<html><head></head><body><script type="application/ld+json">{"@context":"https://schema.org","@type":"FlightReservation","reservationNumber":"ZZZ999","reservationFor":{"@type":"Flight","flightNumber":"9","airline":{"iataCode":"QF","name":"Qantas"},"departureAirport":{"iataCode":"SYD"},"departureTime":"2027-03-04T21:00:00+11:00","arrivalAirport":{"iataCode":"PER"},"arrivalTime":"2027-03-05T00:10:00+08:00"}}</script><div style="display:none;max-height:0;overflow:hidden">QF9 Thursday 4 March 2027 Sydney (SYD) 21:00 Perth (PER) 00:10 ZZZ999</div><h1>Booking reference: K4TR9P</h1><p>QF504 Thursday 04 March 2027<br>Depart Sydney (SYD) 07:05<br>Arrive Brisbane (BNE) 07:35</p></body></html>

@@ -1,0 +1,54 @@
+MIME-Version: 1.0
+Date: Fri, 12 Feb 2027 08:14:22 +1100
+From: Sam Example <sam.example.md@gmail.com>
+To: dr-0123456789abcdef0123@receipts.example.test
+Subject: Fwd: Admission confirmed at St Elsewhere Private Hospital
+Content-Type: multipart/alternative; boundary="b0undary_PM_001"
+
+--b0undary_PM_001
+Content-Type: text/plain; charset="UTF-8"
+
+---------- Forwarded message ---------
+From: Admissions <admissions@stelsewhere.example>
+Date: Tue, 2 Mar 2027 at 14:10
+Subject: Admission confirmed at St Elsewhere Private Hospital
+To: <sam.example.md@gmail.com>
+
+Dear Dr Example,
+
+Re: Mrs Jane Citizen, DOB 14/02/1951, UR number 4471882
+
+Your booking is confirmed at St Elsewhere Private Hospital
+Booking number: 88345217
+
+Check-in: 4 March 2027 from 6:30 am, Day Surgery reception, Level 2
+Check-out: 6 March 2027 (expected)
+
+Procedure: right total knee replacement. Anticoagulants ceased 27/02/2027. Allergies: penicillin.
+St Elsewhere Private Hospital
+12 Example Rd, Chermside QLD 4032
+
+--b0undary_PM_001
+Content-Type: text/html; charset="UTF-8"
+
+<html><body><div>---------- Forwarded message ---------<br>
+From: Admissions &lt;admissions@stelsewhere.example><br>
+Date: Tue, 2 Mar 2027 at 14:10<br>
+Subject: Admission confirmed at St Elsewhere Private Hospital<br>
+To: &lt;sam.example.md@gmail.com><br>
+<br>
+Dear Dr Example,<br>
+<br>
+Re: Mrs Jane Citizen, DOB 14/02/1951, UR number 4471882<br>
+<br>
+Your booking is confirmed at St Elsewhere Private Hospital<br>
+Booking number: 88345217<br>
+<br>
+Check-in: 4 March 2027 from 6:30 am, Day Surgery reception, Level 2<br>
+Check-out: 6 March 2027 (expected)<br>
+<br>
+Procedure: right total knee replacement. Anticoagulants ceased 27/02/2027. Allergies: penicillin.<br>
+St Elsewhere Private Hospital<br>
+12 Example Rd, Chermside QLD 4032<br>
+</div></body></html>
+--b0undary_PM_001--

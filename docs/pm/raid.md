@@ -18,6 +18,7 @@ Internal. DRAFT FOR ANGUS REVIEW. As at 6 Nov 2026. L = likelihood, I = impact (
 | R10 | Affiliate or booking partners reject or delay approval | M | M | Keep deep links as fallback (already live) | Angus | Open |
 | R11 | Parser errors put wrong amounts on claims | M | M | 50-receipt test set, user confirms fields before claim, show "parsed, please check" | Backend | Open |
 | R12 | Competitors (society calendars, general event sites) already cover listings | M | M | Differentiate on receipts-to-claim and CPD; do not claim "largest" until counts prove it, and cite the count and date | Angus | Open |
+| R13 | Itinerary import: markup in an email is backed by text the doctor cannot see, so a wrong booking files itself. Inline hiding (display:none, visibility:hidden, the hidden attribute, font-size:0, opacity:0, white text with no or a white background) is handled (review r5b, fix 4). Still open: hiding by a stylesheet class, white text on a parent's white background, off-screen positioning, clipping, and text the same colour as a coloured background | M | H | Markup files itself only when the visible text states the number, date, both airports and the departure time; anything else waits. Revisit with slice 4 templates | Engineer | Closed: review r5c decision 1. Booking data hidden in an email never files itself; it fills the booking, which waits for one tap (M1) |
 
 ## Assumptions
 

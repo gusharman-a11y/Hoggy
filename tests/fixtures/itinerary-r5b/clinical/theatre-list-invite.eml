@@ -1,0 +1,29 @@
+MIME-Version: 1.0
+Date: Fri, 12 Feb 2027 08:14:22 +1100
+From: Sam Example <sam.example.md@gmail.com>
+To: dr-0123456789abcdef0123@receipts.example.test
+Subject: Fwd: Thursday list
+Content-Type: multipart/mixed; boundary="tl_1"
+
+--tl_1
+Content-Type: text/plain
+
+See attached for Thursday.
+--tl_1
+Content-Type: text/calendar; name="list.ics"
+
+BEGIN:VCALENDAR
+VERSION:2.0
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:tl-1@example.test
+DTSTAMP:20270301T000000Z
+DTSTART;TZID=Australia/Brisbane:20270304T073000
+DTEND;TZID=Australia/Brisbane:20270304T093000
+SUMMARY:J Citizen 76F R TKR
+LOCATION:Theatre 4
+DESCRIPTION:UR 4471882. On apixaban, ceased 27/2. Latex reaction.
+END:VEVENT
+END:VCALENDAR
+
+--tl_1--

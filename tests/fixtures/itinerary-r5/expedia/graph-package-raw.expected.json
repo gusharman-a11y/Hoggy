@@ -1,0 +1,40 @@
+{
+ "provenance": "synthetic",
+ "door": "upload",
+ "wrapper": "raw",
+ "type": "booking",
+ "items": [
+  {
+   "kind": "flight",
+   "critical": {
+    "flight": "QF739",
+    "from": "ADL",
+    "to": "SYD",
+    "start": "2027-05-11T17:10",
+    "end": "2027-05-11T19:35",
+    "ref": "W2KD7H"
+   }
+  },
+  {
+   "kind": "flight",
+   "critical": {
+    "flight": "QF741",
+    "from": "SYD",
+    "to": "ADL",
+    "start": "2027-05-15T18:00",
+    "end": "2027-05-15T19:50",
+    "ref": "W2KD7H"
+   }
+  },
+  {
+   "kind": "stay",
+   "critical": {
+    "property": "Ovolo Woolloomooloo",
+    "checkin": "2027-05-11",
+    "checkout": "2027-05-15",
+    "ref": "HX-448821"
+   }
+  }
+ ],
+ "note": ""
+}

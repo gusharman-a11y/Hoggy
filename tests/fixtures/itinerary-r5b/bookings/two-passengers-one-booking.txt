@@ -1,0 +1,7 @@
+Booking reference: H2LLP9
+
+Passengers: DR SAM EXAMPLE, MS ALEX EXAMPLE
+
+VA 925 Thursday 4 March 2027
+Depart Sydney (SYD) 06:30
+Arrive Melbourne (MEL) 08:05

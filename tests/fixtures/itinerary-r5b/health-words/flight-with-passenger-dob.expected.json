@@ -1,0 +1,20 @@
+{
+ "provenance": "synthetic",
+ "door": "upload",
+ "wrapper": "gmail",
+ "type": "booking",
+ "items": [
+  {
+   "kind": "flight",
+   "critical": {
+    "flight": "NZ104",
+    "from": "SYD",
+    "to": "AKL",
+    "start": "2027-03-03T11:55",
+    "end": "2027-03-03T17:00",
+    "ref": "7HHK2Q"
+   }
+  }
+ ],
+ "note": "International bookings mention the date of birth for advance passenger information."
+}

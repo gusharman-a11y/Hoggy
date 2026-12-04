@@ -1,0 +1,58 @@
+MIME-Version: 1.0
+Date: Fri, 12 Feb 2027 08:14:22 +1100
+Message-ID: <fwd14@mail.gmail.com>
+From: Sam Example <sam.example.md@gmail.com>
+To: dr-0123456789abcdef0123@receipts.example.test
+Subject: Fwd: Your Air New Zealand booking confirmation 6HJ2PQ
+Content-Type: multipart/alternative; boundary="000000000000c51ce410c124"
+
+--000000000000c51ce410c124
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+---------- Forwarded message ---------
+From: Air New Zealand <airnz@airnz.example>
+Date: Thu, 11 Feb 2027 at 21:02
+Subject: Your Air New Zealand booking confirmation 6HJ2PQ
+To: <sam.example.md@gmail.com>
+
+
+Air New Zealand booking confirmation
+
+Booking reference: 6HJ2PQ
+
+Passenger: MR SAM EXAMPLE
+
+Mon 22 Feb 2027
+NZ702  Depart Auckland (AKL) 07:00  Arrive Sydney (SYD) 08:45
+
+Fri 26 Feb 2027
+NZ703  Depart Sydney (SYD) 10:15  Arrive Auckland (AKL) 15:20
+
+All times are local.
+
+This is a synthetic test fixture. Names, references and addresses are made =
+up.
+
+
+--000000000000c51ce410c124
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"ltr"><br><div class=3D"gmail_quote"><div dir=3D"ltr" class=3D"g=
+mail_attr">---------- Forwarded message ---------<br>From: <strong class=3D=
+"gmail_sendername">Air New Zealand</strong> &lt;airnz@airnz.example&gt;<br>=
+Date: Thu, 11 Feb 2027 at 21:02<br>Subject: Your Air New Zealand booking co=
+nfirmation 6HJ2PQ<br>To: &lt;sam.example.md@gmail.com&gt;<br></div><br><br>=
+<h1>Booking reference: 6HJ2PQ</h1><p>Passenger: MR SAM EXAMPLE</p><table ce=
+llpadding=3D"6" style=3D"border-collapse:collapse"><tr><td><b>Flight 1</b><=
+/td><td></td></tr><tr><td>NZ702</td><td>Monday 22 February 2027</td></tr><t=
+r><td>Depart</td><td>Auckland (AKL) 07:00</td></tr><tr><td>Arrive</td><td>S=
+ydney (SYD) 08:45</td></tr></table><table cellpadding=3D"6" style=3D"border=
+-collapse:collapse"><tr><td><b>Flight 2</b></td><td></td></tr><tr><td>NZ703=
+</td><td>Friday 26 February 2027</td></tr><tr><td>Depart</td><td>Sydney (SY=
+D) 10:15</td></tr><tr><td>Arrive</td><td>Auckland (AKL) 15:20</td></tr></ta=
+ble><p>All times are local.</p><p style=3D"color:#777">This is a synthetic =
+test fixture. Names, references and addresses are made up.</p></div></div>
+
+--000000000000c51ce410c124--

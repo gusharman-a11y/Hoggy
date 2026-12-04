@@ -1,0 +1,20 @@
+{
+  "provenance": "synthetic",
+  "door": "forward",
+  "wrapper": "attachment",
+  "type": "booking",
+  "items": [
+    {
+      "kind": "flight",
+      "critical": {
+        "flight": "NZ601",
+        "from": "CHC",
+        "to": "ZQN",
+        "start": "2027-07-08T11:30",
+        "end": "2027-07-08T12:35",
+        "ref": "7KLM3R"
+      }
+    }
+  ],
+  "note": "Christchurch to Queenstown in July (NZ winter time)."
+}

@@ -1,0 +1,20 @@
+{
+ "provenance": "synthetic",
+ "door": "paste",
+ "wrapper": null,
+ "type": "booking",
+ "items": [
+  {
+   "kind": "flight",
+   "critical": {
+    "flight": "VA925",
+    "from": "SYD",
+    "to": "MEL",
+    "start": "2027-03-04T06:30",
+    "end": "2027-03-04T08:05",
+    "ref": "H2LLP9"
+   }
+  }
+ ],
+ "note": ""
+}

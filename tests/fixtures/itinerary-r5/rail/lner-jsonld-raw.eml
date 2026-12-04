@@ -1,0 +1,8 @@
+MIME-Version: 1.0
+Date: Tue, 1 Jun 2027 09:00:00 +0100
+From: LNER <bookings@lner.example>
+To: sam.example.md@gmail.com
+Subject: Your booking confirmation TTK8842
+Content-Type: text/html; charset=UTF-8
+
+<html><body><script type='application/ld+json'>{"@context":"http://schema.org","@type":"TrainReservation","reservationNumber":"TTK8842","reservationFor":{"@type":"TrainTrip","provider":{"@type":"Organization","name":"LNER"},"trainNumber":"1S15","departureStation":{"@type":"TrainStation","name":"London Kings Cross"},"departureTime":"2027-06-09T10:00:00+01:00","arrivalStation":{"@type":"TrainStation","name":"Edinburgh Waverley"},"arrivalTime":"2027-06-09T14:21:00+01:00"}}</script><p>London Kings Cross 10:00 to Edinburgh Waverley 14:21, Wed 9 June 2027</p></body></html>

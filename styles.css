@@ -1131,3 +1131,19 @@ div.it-main{cursor:default}
 .it-tl .btn.sm,.it-tl .chip.sm,.it-sheet .btn.sm,.it-dirs .btn.sm{min-height:44px}
 .it-tl .linkbtn{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline}
 .tplan .mt-chips{margin:0;padding:0;flex-wrap:wrap;overflow:visible}
+
+/* slice 3: Add booking (S3) and Needs review (S5) */
+.it-doors{list-style:none;margin:0;padding:0}
+.it-door{padding:14px 0;border-bottom:1px solid var(--line)}
+.it-door h3{font:var(--t-body-b);margin:0 0 8px}
+.it-door.off h3{color:var(--muted);margin:0}
+.it-door textarea{width:100%;min-height:120px;font:var(--t-body-lg);background:var(--card);border:1px solid var(--line-2);border-radius:12px;padding:10px 12px}
+.it-door .note{margin:6px 0 0}
+.it-msg p{margin:12px 0 0;font:var(--t-body-b)}
+.it-msg .row{gap:8px}
+.it-why{font:var(--t-meta);color:var(--warn);margin:0 0 6px}
+.it-cards{list-style:none;margin:0;padding:0}
+.it-card{border:1.5px dashed var(--warn);border-radius:14px;padding:16px;margin:0 0 16px;background:var(--card)}
+.it-card h3{font:var(--t-meta-b);color:var(--muted);margin:0}
+.it-card-name{font:var(--t-title);margin:2px 0 6px;overflow-wrap:anywhere}
+.it-chips{display:flex;flex-wrap:wrap;gap:4px 12px;margin:0 0 6px}

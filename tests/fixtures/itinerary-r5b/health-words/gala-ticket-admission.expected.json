@@ -1,0 +1,17 @@
+{
+ "provenance": "synthetic",
+ "door": "upload",
+ "wrapper": "raw",
+ "type": "booking",
+ "items": [
+  {
+   "kind": "event",
+   "critical": {
+    "name": "College Gala Dinner 2027",
+    "start": "2027-08-05",
+    "end": "2027-08-05"
+   }
+  }
+ ],
+ "note": "Tickets say \"admission\"."
+}

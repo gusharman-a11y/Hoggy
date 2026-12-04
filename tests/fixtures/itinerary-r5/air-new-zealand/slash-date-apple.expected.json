@@ -1,0 +1,31 @@
+{
+ "provenance": "synthetic",
+ "door": "upload",
+ "wrapper": "apple",
+ "type": "booking",
+ "items": [
+  {
+   "kind": "flight",
+   "critical": {
+    "flight": "NZ104",
+    "from": "SYD",
+    "to": "AKL",
+    "start": "2027-03-03T11:55",
+    "end": "2027-03-03T17:00",
+    "ref": "8KLM3T"
+   }
+  },
+  {
+   "kind": "flight",
+   "critical": {
+    "flight": "NZ109",
+    "from": "AKL",
+    "to": "SYD",
+    "start": "2027-03-07T19:00",
+    "end": "2027-03-07T20:35",
+    "ref": "8KLM3T"
+   }
+  }
+ ],
+ "note": ""
+}

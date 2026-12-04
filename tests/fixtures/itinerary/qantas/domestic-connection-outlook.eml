@@ -1,0 +1,74 @@
+MIME-Version: 1.0
+Date: Fri, 12 Feb 2027 08:14:22 +1100
+Message-ID: <fwd4@mail.gmail.com>
+From: Sam Example <sam.example.md@gmail.com>
+To: dr-0123456789abcdef0123@receipts.example.test
+Subject: FW: Your Qantas booking confirmation R4MPLT
+Content-Type: multipart/alternative; boundary="000000000000eccbc87e4b5c"
+
+--000000000000eccbc87e4b5c
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+
+
+________________________________
+From: Qantas <bookings@qantas.example>
+Sent: Thursday, 11 February 2027 9:02 PM
+To: Sam Example <sam.example.md@gmail.com>
+Subject: Your Qantas booking confirmation R4MPLT
+
+Qantas booking confirmation
+
+Booking reference: R4MPLT
+
+Passenger: MR SAM EXAMPLE
+
+Flight 1
+QF2172  Sunday 14 February 2027
+Depart  Adelaide (ADL) 06:10
+Arrive  Melbourne (MEL) 08:15
+Economy  Seat 10C
+
+Flight 2
+QF611  Sunday 14 February 2027
+Depart  Melbourne (MEL) 09:30
+Arrive  Brisbane (BNE) 10:55
+Economy  Seat 17C
+
+Flight 3
+QF678  Thursday 18 February 2027
+Depart  Brisbane (BNE) 15:20
+Arrive  Adelaide (ADL) 17:50
+Economy  Seat 24C
+
+All times are local.
+
+This is a synthetic test fixture. Names, references and addresses are made =
+up.
+
+
+--000000000000eccbc87e4b5c
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div><br></div><hr style=3D"display:inline-block;width:98%"><div id=3D"divR=
+plyFwdMsg"><b>From:</b> Qantas &lt;bookings@qantas.example><br><b>Sent:</b>=
+ Thursday, 11 February 2027 9:02 PM<br><b>To:</b> Sam Example<br><b>Subject=
+:</b> Your Qantas booking confirmation R4MPLT</div><div><h1>Booking referen=
+ce: R4MPLT</h1><p>Passenger: MR SAM EXAMPLE</p><table cellpadding=3D"6" sty=
+le=3D"border-collapse:collapse"><tr><td><b>Flight 1</b></td><td></td></tr><=
+tr><td>QF2172</td><td>Sunday 14 February 2027</td></tr><tr><td>Depart</td><=
+td>Adelaide (ADL) 06:10</td></tr><tr><td>Arrive</td><td>Melbourne (MEL) 08:=
+15</td></tr></table><table cellpadding=3D"6" style=3D"border-collapse:colla=
+pse"><tr><td><b>Flight 2</b></td><td></td></tr><tr><td>QF611</td><td>Sunday=
+ 14 February 2027</td></tr><tr><td>Depart</td><td>Melbourne (MEL) 09:30</td=
+></tr><tr><td>Arrive</td><td>Brisbane (BNE) 10:55</td></tr></table><table c=
+ellpadding=3D"6" style=3D"border-collapse:collapse"><tr><td><b>Flight 3</b>=
+</td><td></td></tr><tr><td>QF678</td><td>Thursday 18 February 2027</td></tr=
+><tr><td>Depart</td><td>Brisbane (BNE) 15:20</td></tr><tr><td>Arrive</td><t=
+d>Adelaide (ADL) 17:50</td></tr></table><p>All times are local.</p><p style=
+=3D"color:#777">This is a synthetic test fixture. Names, references and add=
+resses are made up.</p></div>
+
+--000000000000eccbc87e4b5c--

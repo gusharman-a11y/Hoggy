@@ -380,7 +380,16 @@ function pubReview(r, me) {
 }
 const DIMS = RV.DIMS;
 const HOSP = makeHospitalApi({ db, now: () => now(), clean: (v, n) => clean(v, n), emailOk: e => emailOk(e), limited: (k, n, w) => limited(k, n, w), readJson: (r, l) => readJson(r, l), json: (r, c, o) => json(r, c, o), err: (r, c, msg) => err(r, c, msg), getConfs: () => getConfs(), isUnique: DB.isUnique });
-const ITIN = makeItineraryApi({ db, now: () => now(), rid: n => rid(n), readJson: (r, l) => readJson(r, l), json: (r, c, o) => json(r, c, o), err: (r, c, msg) => err(r, c, msg), limited: (k, n, w) => limited(k, n, w) });
+/* a doctor's trip as the itinerary needs it: id, plan and the conference (a course trip carries its event) */
+async function tripOf(uid, tripId) {
+  const st = await db.get('SELECT json FROM state WHERE user_id=?', uid); if (!st) return null;
+  let trips = []; try { trips = JSON.parse(st.json).trips || []; } catch (e) { return null; }
+  const t = trips.find(x => x && x.id === tripId); if (!t) return null;
+  let conf = null; try { conf = (await getConfs()).list.find(c => c.id === t.confId) || null; } catch (e) { }
+  if (!conf && t.event && t.event.start) conf = { id: t.confId, name: t.event.name, start: t.event.start, end: t.event.end || t.event.start, city: t.event.city, country: t.event.country, countryCode: t.event.countryCode };
+  return { id: t.id, plan: t.plan || {}, tag: t.tag || null, conf: conf && { id: conf.id, name: conf.name, start: conf.start, end: conf.end, city: conf.city, country: conf.country, countryCode: conf.countryCode } };
+}
+const ITIN = makeItineraryApi({ db, now: () => now(), rid: n => rid(n), readJson: (r, l) => readJson(r, l), json: (r, c, o) => json(r, c, o), err: (r, c, msg) => err(r, c, msg), limited: (k, n, w) => limited(k, n, w), tripOf });
 /* housekeeping: every 10 minutes per process, and on the first request after that on a serverless instance */
 let lastHk = 0;
 async function housekeep() {
@@ -897,7 +906,7 @@ async function backup() {
 /* ---------- static ---------- */
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.ico': 'image/x-icon', '.woff2': 'font/woff2' };
 const ICONS = new Set(['icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png', 'icons/og.png']);
-const PUBLIC = new Set(['index.html', 'app.js', 'parse.js', 'pack.js', 'stats.js', 'courses.js', 'data/courses/catalogue.json', 'data/courses/sessions.json', 'styles.css', 'lib/series.js', 'lib/coverage.js', 'lib/specialties.js', 'lib/listings.js', 'lib/search.js', 'lib/art.js', 'lib/experiences.js', 'lib/trip.js', 'lib/itinerary.js', 'data/experiences/experiences.json', 'motion.js', 'fonts/plex-sans-condensed-700.woff2', 'data/conferences.js', 'data/holidays.js', 'data/cpd-nz.js', 'admin.html', 'admin.js']);
+const PUBLIC = new Set(['index.html', 'app.js', 'parse.js', 'pack.js', 'stats.js', 'courses.js', 'data/courses/catalogue.json', 'data/courses/sessions.json', 'styles.css', 'lib/series.js', 'lib/coverage.js', 'lib/specialties.js', 'lib/listings.js', 'lib/search.js', 'lib/art.js', 'lib/experiences.js', 'lib/trip.js', 'lib/itinerary.js', 'itin-doors.js', 'data/experiences/experiences.json', 'motion.js', 'fonts/plex-sans-condensed-700.woff2', 'data/conferences.js', 'data/holidays.js', 'data/cpd-nz.js', 'admin.html', 'admin.js']);
 const DEMO_BODY = '<body data-demo="1">'; /* the app shows the "Preview" line under You, not over the page */
 /* ---------- first load (improve item 3): content hashes, ETags, compression ----------
    Every public file gets a content hash. index.html is rewritten to ask for /app.js?v=<hash> and so on; a request whose
@@ -1044,7 +1053,7 @@ async function handler(req, res) {
       }
       if (now() - lastHk > 600e3) housekeep();
     }
-    if (p === '/healthz') { const n = (await db.get("SELECT COUNT(*) n FROM conferences WHERE status='published'")).n; return json(res, 200, { ok: true, db: db.kind, conferences: n }); }
+    if (p === '/healthz') { const n = (await db.get("SELECT COUNT(*) n FROM conferences WHERE status='published'")).n; return json(res, 200, { ok: true, db: db.kind, conferences: n, reader: await ITIN_READER.selfTest() }); }
     if (p.startsWith('/api/')) return await api(req, res, url);
     if (req.method !== 'GET' && req.method !== 'HEAD') { res.writeHead(405); return res.end(); }
     if (await pages(req, res, url)) return;
@@ -1062,6 +1071,8 @@ async function handler(req, res) {
 /* Startup begins at module load, i.e. once per process or serverless cold start.
    `node server.js` listens; require('./server.js') only exports the handler (api/index.js uses it on Vercel). */
 whenReady().catch(e => console.error('startup failed (will retry on the next request):', e.message));
+/* the itinerary reader's mode ("worker" or "inline"), found once at start-up and shown in /healthz (review r5b, fix 1) */
+const ITIN_READER = require('./lib/itinerary-worker.js'); ITIN_READER.selfTest();
 const server = http.createServer(handler);
 if (require.main === module) server.listen(PORT, HOST, () => {
   console.log(`Hoggy running at http://${HOST}:${PORT} (${PG ? `postgres, schema ${db.schema}` : 'sqlite ' + path.join(DATA, 'hoggy.db')})`);

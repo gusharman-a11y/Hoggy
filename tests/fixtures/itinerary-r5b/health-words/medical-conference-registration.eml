@@ -1,0 +1,35 @@
+MIME-Version: 1.0
+Date: Fri, 12 Feb 2027 08:14:22 +1100
+From: Events <events@college.example>
+To: dr-0123456789abcdef0123@receipts.example.test
+Subject: Registration confirmed: Rural Medicine Australia 2027
+Content-Type: multipart/mixed; boundary="mc_1"
+
+--mc_1
+Content-Type: text/plain; charset=utf-8
+
+Dear Dr Example
+
+Thank you for registering for Rural Medicine Australia 2027, 4 to 6 August 2027, Cairns.
+Registration number: RMA27-00417
+
+Your workshops: emergency procedures for the rural hospital; anaesthetics update for GP anaesthetists; managing the deteriorating patient in a remote clinic.
+Please tell us about dietary needs or allergies by 1 July.
+--mc_1
+Content-Type: text/calendar; name="rma27.ics"
+
+BEGIN:VCALENDAR
+VERSION:2.0
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:rma-27@example.test
+DTSTAMP:20270201T000000Z
+DTSTART;VALUE=DATE:20270804
+DTEND;VALUE=DATE:20270807
+SUMMARY:Rural Medicine Australia 2027
+LOCATION:Cairns Convention Centre, Wharf St, Cairns City QLD 4870
+DESCRIPTION:Registration number: RMA27-00417
+END:VEVENT
+END:VCALENDAR
+
+--mc_1--

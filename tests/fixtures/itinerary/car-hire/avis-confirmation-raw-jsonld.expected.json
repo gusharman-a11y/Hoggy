@@ -1,0 +1,20 @@
+{
+  "provenance": "synthetic",
+  "door": "upload",
+  "wrapper": "raw",
+  "type": "booking",
+  "items": [
+    {
+      "kind": "car",
+      "critical": {
+        "company": "Avis",
+        "pickup": "BNE",
+        "pickupTime": "2027-02-16T08:15",
+        "return": "BNE",
+        "returnTime": "2027-02-19T16:00",
+        "ref": "AV12345678"
+      }
+    }
+  ],
+  "note": "RentalCarReservation markup."
+}

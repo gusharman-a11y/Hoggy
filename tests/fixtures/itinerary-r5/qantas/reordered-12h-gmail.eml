@@ -1,0 +1,62 @@
+MIME-Version: 1.0
+Date: Fri, 12 Feb 2027 08:14:22 +1100
+From: Sam Example <sam.example.md@gmail.com>
+To: dr-0123456789abcdef0123@receipts.example.test
+Subject: Fwd: Your e-ticket itinerary and receipt
+Content-Type: multipart/alternative; boundary="b0undary_PM_001"
+
+--b0undary_PM_001
+Content-Type: text/plain; charset="UTF-8"
+
+---------- Forwarded message ---------
+From: Qantas Airways <no-reply@qantas.example>
+Date: Wed, 10 Feb 2027 at 6:41 PM
+Subject: Your e-ticket itinerary and receipt
+To: Sam Example <sam.example.md@gmail.com>
+
+Hi Sam, you're all set.
+
+BOOKING REFERENCE
+K4TR9P
+
+Thu 04 Mar 27
+Departing 7:05 am   Sydney (SYD) Terminal 3
+Arriving 8:35 am    Brisbane (BNE)
+Flight QF 504 operated by Qantas, Economy
+
+Sun 07 Mar 27
+Departing 5:00 pm   Brisbane (BNE)
+Arriving 7:35 pm    Sydney (SYD) Terminal 3
+Flight QF 527 operated by Qantas, Economy
+
+Passenger
+Dr Sam Example
+
+--b0undary_PM_001
+Content-Type: text/html; charset="UTF-8"
+
+<html><body><div>---------- Forwarded message ---------<br>
+From: Qantas Airways &lt;no-reply@qantas.example><br>
+Date: Wed, 10 Feb 2027 at 6:41 PM<br>
+Subject: Your e-ticket itinerary and receipt<br>
+To: Sam Example &lt;sam.example.md@gmail.com><br>
+<br>
+Hi Sam, you're all set.<br>
+<br>
+BOOKING REFERENCE<br>
+K4TR9P<br>
+<br>
+Thu 04 Mar 27<br>
+Departing 7:05 am   Sydney (SYD) Terminal 3<br>
+Arriving 8:35 am    Brisbane (BNE)<br>
+Flight QF 504 operated by Qantas, Economy<br>
+<br>
+Sun 07 Mar 27<br>
+Departing 5:00 pm   Brisbane (BNE)<br>
+Arriving 7:35 pm    Sydney (SYD) Terminal 3<br>
+Flight QF 527 operated by Qantas, Economy<br>
+<br>
+Passenger<br>
+Dr Sam Example<br>
+</div></body></html>
+--b0undary_PM_001--

@@ -1,0 +1,19 @@
+{
+ "provenance": "synthetic",
+ "door": "upload",
+ "wrapper": "raw",
+ "type": "booking",
+ "items": [
+  {
+   "kind": "rail",
+   "critical": {
+    "operator": "LNER",
+    "from": "London Kings Cross",
+    "to": "Edinburgh Waverley",
+    "start": "2027-06-09T10:00",
+    "end": "2027-06-09T14:21"
+   }
+  }
+ ],
+ "note": ""
+}

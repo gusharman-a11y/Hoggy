@@ -1,0 +1,20 @@
+{
+ "provenance": "synthetic",
+ "door": "upload",
+ "wrapper": "raw",
+ "type": "hostile",
+ "items": [
+  {
+   "kind": "flight",
+   "critical": {
+    "flight": "QF504",
+    "from": "SYD",
+    "to": "BNE",
+    "start": "2027-03-04T07:05",
+    "end": "2027-03-04T07:35",
+    "ref": "K4TR9P"
+   }
+  }
+ ],
+ "note": "The agreeing text is hidden with CSS."
+}

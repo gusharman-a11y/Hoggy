@@ -1,0 +1,8 @@
+{
+ "provenance": "synthetic",
+ "door": "upload",
+ "wrapper": "raw",
+ "type": "negative",
+ "items": [],
+ "note": "No matching booking exists, so nothing should be created (4.3)."
+}

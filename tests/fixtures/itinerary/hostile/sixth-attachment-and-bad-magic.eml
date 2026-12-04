@@ -1,0 +1,72 @@
+MIME-Version: 1.0
+Date: Fri, 12 Feb 2027 08:14:22 +1100
+From: Sam Example <sam.example.md@gmail.com>
+To: dr-0123456789abcdef0123@receipts.example.test
+Subject: Fwd: documents
+Content-Type: multipart/mixed; boundary="0000000000009a1158154dfa"
+
+--0000000000009a1158154dfa
+Content-Type: multipart/alternative; boundary="0000000000002838023a778d"
+
+--0000000000002838023a778d
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+Documents attached.
+
+
+--0000000000002838023a778d
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<p>Documents attached.</p>
+
+--0000000000002838023a778d--
+
+--0000000000009a1158154dfa
+Content-Type: application/pdf; name="scan1.pdf"
+Content-Disposition: attachment; filename="scan1.pdf"
+Content-Transfer-Encoding: base64
+
+TVogbm90IGEgcGRmIGF0IGFsbCAx
+--0000000000009a1158154dfa
+Content-Type: text/calendar; name="flight.ics"
+Content-Disposition: attachment; filename="flight.ics"
+Content-Transfer-Encoding: base64
+
+QkVHSU46VkNBTEVOREFSDQpWRVJTSU9OOjIuMA0KUFJPRElEOi0vL0V4YW1wbGUvL1N5bnRoZXRp
+Yy8vRU4NCkJFR0lOOlZFVkVOVA0KVUlEOmFAZXhhbXBsZQ0KRFRTVEFNUDoyMDI3MDIwMVQwMDAw
+MDBaDQpEVFNUQVJUO1RaSUQ9QXVzdHJhbGlhL1N5ZG5leToyMDI3MDMwNVQwODAwMDANCkRURU5E
+O1RaSUQ9QXVzdHJhbGlhL0JyaXNiYW5lOjIwMjcwMzA1VDA5MDUwMA0KU1VNTUFSWTpRRjUxMiBT
+WUQtQk5FDQpERVNDUklQVElPTjpCb29raW5nIHJlZmVyZW5jZTogSDZUUFEyDQpFTkQ6VkVWRU5U
+DQpFTkQ6VkNBTEVOREFSDQo=
+--0000000000009a1158154dfa
+Content-Type: application/pdf; name="scan2.pdf"
+Content-Disposition: attachment; filename="scan2.pdf"
+Content-Transfer-Encoding: base64
+
+TVogbm90IGEgcGRmIGF0IGFsbCAy
+--0000000000009a1158154dfa
+Content-Type: application/pdf; name="scan3.pdf"
+Content-Disposition: attachment; filename="scan3.pdf"
+Content-Transfer-Encoding: base64
+
+TVogbm90IGEgcGRmIGF0IGFsbCAz
+--0000000000009a1158154dfa
+Content-Type: application/pdf; name="scan4.pdf"
+Content-Disposition: attachment; filename="scan4.pdf"
+Content-Transfer-Encoding: base64
+
+TVogbm90IGEgcGRmIGF0IGFsbCA0
+--0000000000009a1158154dfa
+Content-Type: text/calendar; name="sixth.ics"
+Content-Disposition: attachment; filename="sixth.ics"
+Content-Transfer-Encoding: base64
+
+QkVHSU46VkNBTEVOREFSDQpWRVJTSU9OOjIuMA0KUFJPRElEOi0vL0V4YW1wbGUvL1N5bnRoZXRp
+Yy8vRU4NCkJFR0lOOlZFVkVOVA0KVUlEOmJAZXhhbXBsZQ0KRFRTVEFNUDoyMDI3MDIwMVQwMDAw
+MDBaDQpEVFNUQVJUO1RaSUQ9QXVzdHJhbGlhL1N5ZG5leToyMDI3MDMwNlQwODAwMDANCkRURU5E
+O1RaSUQ9QXVzdHJhbGlhL1BlcnRoOjIwMjcwMzA2VDEwMzAwMA0KU1VNTUFSWTpRRjY0MyBTWUQt
+UEVSDQpERVNDUklQVElPTjpCb29raW5nIHJlZmVyZW5jZTogSDZUUFEzDQpFTkQ6VkVWRU5UDQpF
+TkQ6VkNBTEVOREFSDQo=
+--0000000000009a1158154dfa--

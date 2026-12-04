@@ -1,0 +1,8 @@
+MIME-Version: 1.0
+Date: Fri, 12 Feb 2027 08:14:22 +1100
+From: Tickets <tickets@events.example>
+To: dr-0123456789abcdef0123@receipts.example.test
+Subject: Your ticket: College Gala Dinner 2027
+Content-Type: text/html; charset=utf-8
+
+<html><body><script type="application/ld+json">{"@context":"https://schema.org","@type":"EventReservation","reservationNumber":"GD27-0091","underName":{"name":"Sam Example"},"reservationFor":{"@type":"Event","name":"College Gala Dinner 2027","startDate":"2027-08-05T18:30:00+10:00","endDate":"2027-08-05T23:00:00+10:00","location":{"@type":"Place","name":"Cairns Convention Centre","address":"Wharf St, Cairns City QLD 4870"}}}</script><h1>College Gala Dinner 2027</h1><p>Thursday 5 August 2027</p><p>Order GD27-0091</p><p>Admission time: 6:30 pm. General admission, table 14.</p></body></html>

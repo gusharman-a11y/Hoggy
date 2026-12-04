@@ -1,0 +1,55 @@
+MIME-Version: 1.0
+Date: Fri, 12 Feb 2027 08:14:22 +1100
+Message-ID: <fwd24@mail.gmail.com>
+From: Sam Example <sam.example.md@gmail.com>
+To: dr-0123456789abcdef0123@receipts.example.test
+Subject: Fwd: Your booking at Rydges Southbank Brisbane is confirmed
+Content-Type: multipart/alternative; boundary="00000000000037693cfc7480"
+
+--00000000000037693cfc7480
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+---------- Forwarded message ---------
+From: Booking.com <noreply@booking.example>
+Date: Mon, 8 Feb 2027 at 10:15
+Subject: Your booking at Rydges Southbank Brisbane is confirmed
+To: <sam.example.md@gmail.com>
+
+
+Booking.com reservation confirmation
+
+Your booking at Rydges Southbank Brisbane is confirmed.
+
+Property: Rydges Southbank Brisbane
+Address: 9 Glenelg St, South Brisbane QLD 4101, Australia
+Confirmation number: 4012345678
+Check-in: Tuesday 16 February 2027 (from 15:00)
+Check-out: Friday 19 February 2027 (until 11:00)
+Guest: Sam Example
+1 room, 2 adults
+
+This is a synthetic test fixture. Names, references and addresses are made =
+up.
+
+
+--00000000000037693cfc7480
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"ltr"><br><div class=3D"gmail_quote"><div dir=3D"ltr" class=3D"g=
+mail_attr">---------- Forwarded message ---------<br>From: <strong class=3D=
+"gmail_sendername">Booking.com</strong> &lt;noreply@booking.example&gt;<br>=
+Date: Mon, 8 Feb 2027 at 10:15<br>Subject: Your booking at Rydges Southbank=
+ Brisbane is confirmed<br>To: &lt;sam.example.md@gmail.com&gt;<br></div><br=
+><br><h1>Your booking at Rydges Southbank Brisbane is confirmed</h1><table =
+cellpadding=3D"6" style=3D"border-collapse:collapse"><tr><td>Property</td><=
+td>Rydges Southbank Brisbane</td></tr><tr><td>Address</td><td>9 Glenelg St,=
+ South Brisbane QLD 4101, Australia</td></tr><tr><td>Confirmation number</t=
+d><td>4012345678</td></tr><tr><td>Check-in</td><td>Tuesday 16 February 2027=
+ (from 15:00)</td></tr><tr><td>Check-out</td><td>Friday 19 February 2027 (u=
+ntil 11:00)</td></tr><tr><td>Guest</td><td>Sam Example</td></tr></table><p =
+style=3D"color:#777">This is a synthetic test fixture. Names, references an=
+d addresses are made up.</p></div></div>
+
+--00000000000037693cfc7480--

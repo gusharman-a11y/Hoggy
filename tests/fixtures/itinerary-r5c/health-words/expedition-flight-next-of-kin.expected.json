@@ -1,0 +1,20 @@
+{
+ "provenance": "synthetic",
+ "door": "upload",
+ "wrapper": "gmail",
+ "type": "booking",
+ "items": [
+  {
+   "kind": "flight",
+   "critical": {
+    "flight": "QF63",
+    "from": "SYD",
+    "to": "JNB",
+    "start": "2027-03-04T10:15",
+    "end": "2027-03-04T16:25",
+    "ref": "V5KK2D"
+   }
+  }
+ ],
+ "note": "International bookings ask for a next of kin."
+}

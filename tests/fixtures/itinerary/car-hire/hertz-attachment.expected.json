@@ -1,0 +1,20 @@
+{
+  "provenance": "synthetic",
+  "door": "forward",
+  "wrapper": "attachment",
+  "type": "booking",
+  "items": [
+    {
+      "kind": "car",
+      "critical": {
+        "company": "Hertz",
+        "pickup": "AKL",
+        "pickupTime": "2027-03-09T15:10",
+        "return": "AKL",
+        "returnTime": "2027-03-13T12:00",
+        "ref": "K7731904523"
+      }
+    }
+  ],
+  "note": "Forwarded as an attachment."
+}

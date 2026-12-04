@@ -160,11 +160,11 @@ Errors, one line each, no stack of hedges:
 | Case | Message | Next action |
 |---|---|---|
 | Unsupported type (HEIC, DOCX…) | `Can't read this file type` | `Type it in` |
-| Too large (over the limit in 5.9) | `File too large (4 MB max)` | |
-| Nothing recognised | `No booking found` | `Type it in` · `Keep file` |
+| Too large (over the limit in 5.9) | `File too large (3 MB max)` | |
+| Nothing recognised | `No booking found` | `Type it in` (`Keep file` waits for slice 8; until then nothing is kept: review r5 decision 6) |
 | Photo, reading off or no key | `Photos aren't read here` | `Type it in` (photo attached to the item) |
 | Offline | `Offline` | |
-| Rate limit | `Too many at once. Try in a minute` | |
+| Rate limit | `Too many imports. Try again in an hour` (30 an hour) | |
 
 First time an import would need Claude (key set, user not yet asked): a single dialog. Title `Read with Claude`. Body: `Sends this file to Anthropic (US).` Buttons `Allow` / `Not now`. The choice is stored and changeable under You. Never asked when no key is set.
 
@@ -568,7 +568,7 @@ Unit tests on `lib/itinerary.js`, run with the process zone set to `UTC`, `Ameri
 
 ### 5.9 Limits (stated, tested)
 
-Upload and inbound files: 4 MB each `[UNVERIFIED: Vercel's request body limit is believed to be 4.5 MB; confirm on the live plan]`. Five attachments read per email. Pasted text 50,000 chars. 200 items per trip. HEIC is refused with a clear line, as receipts do today.
+Upload and inbound files: 3 MB each (review r5 decision 5: base64 in JSON makes 3 MB about 4.0 MB of body) `[UNVERIFIED: Vercel's request body limit is believed to be 4.5 MB; confirm on the live plan]`. Five attachments read per email. Pasted text 50,000 chars. 200 items per trip. HEIC is refused with a clear line, as receipts do today.
 
 ### 5.10 Live site: what must be true, and what may wait
 
