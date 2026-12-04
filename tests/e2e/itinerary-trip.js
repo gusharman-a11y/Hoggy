@@ -201,18 +201,24 @@ async function run(browser, B, vp, scheme, tag) {
   const after = (await api('GET', '/api/itinerary?trip=' + tripId)).items;
   assert.ok(!after.some(i => i.id === c520)); assert.equal(after.find(i => i.id === c535).review, 0);
   await p.click('.it-review [data-act=close]');
-  /* review r5 fix 3 and 9: hidden markup that disagrees with the email waits, and says why on S5 and the detail sheet */
+  /* review r5c M1 and r5 fix 9: booking data hidden in an email fills the bookings but never files them; each waits and
+     says why, on S5 and the detail sheet (the PM's Expedia package: its text gives only the itinerary number) */
+  const WHY_MARKUP = 'Read from the email’s hidden booking data: check each detail';
   await p.click('[data-act="it-add"] >> nth=0'); await p.waitForSelector('.it-add');
-  await p.setInputFiles('#itUp', path.join(ROOT, 'tests/fixtures/itinerary-r5/hostile/markup-contradicts-text.eml'));
+  await p.setInputFiles('#itUp', path.join(ROOT, 'tests/fixtures/itinerary-r5/expedia/graph-package-raw.eml'));
   await p.waitForSelector('.it-review .it-card');
-  assert.ok((await p.locator('.it-review .it-card .it-why').allTextContents()).includes('The email’s hidden booking data doesn’t match its text'));
-  await shot('r6-markup-waits');
-  const qf9 = (await api('GET', '/api/itinerary?trip=' + tripId)).items.find(i => (i.details || {}).flight === 'QF9');
+  const mk = p.locator('.it-review .it-card'); assert.equal(await mk.count(), 3);
+  for (let k = 0; k < 3; k++) assert.ok((await mk.nth(k).locator('.it-why').allTextContents()).includes(WHY_MARKUP), 'card ' + k + ' says why');
+  await shot('r8-markup-waits');
+  const pkg = (await api('GET', '/api/itinerary?trip=' + tripId)).items.filter(i => i.review && ((i.details || {}).flight === 'QF739' || (i.details || {}).flight === 'QF741' || i.title === 'Ovolo Woolloomooloo'));
+  assert.equal(pkg.length, 3, 'all three wait');
+  const qf739 = pkg.find(i => (i.details || {}).flight === 'QF739');
   await p.click('.it-review [data-act=close]');
-  await p.click(`.it-row[data-id="${qf9.id}"] .it-main >> nth=0`); await p.waitForSelector('.it-sheet .it-why');
-  assert.ok((await p.locator('.it-sheet .it-why').allTextContents()).includes('The email’s hidden booking data doesn’t match its text'), 'the detail sheet too');
+  await p.click(`.it-row[data-id="${qf739.id}"] .it-main >> nth=0`); await p.waitForSelector('.it-sheet .it-why');
+  assert.ok((await p.locator('.it-sheet .it-why').allTextContents()).includes(WHY_MARKUP), 'the detail sheet too');
   await p.click('.it-sheet [data-act=close] >> nth=0');
-  await api('DELETE', '/api/itinerary/items/' + qf9.id); await p.reload(); /* the app reloads the list it holds */
+  for (const i of pkg) await api('DELETE', '/api/itinerary/items/' + i.id);
+  await p.reload(); /* the app reloads the list it holds */
   /* review r5 fixes 6 and 7: a patient letter creates nothing and is not kept; no "Keep file" */
   const nSrc = (await api('GET', '/api/itinerary')).sources.length;
   await go('#/trips/' + tripId); await p.waitForSelector('.it-tl');

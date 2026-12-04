@@ -733,8 +733,10 @@ test('r5 fixes 3 to 5: markup that disagrees with the text waits; invites create
   assert.ok(I.whyLines({ ...a, fieldsSrc: {} }).length >= 0);
   const r = await RD.read({ name: 'a.eml', data: R5('hostile/markup-contradicts-text.eml') }, { now: NOW, country: 'AU' });
   assert.deepEqual(r.items.map(i => i.details.flight), ['QF504'], 'the markup the text contradicts is dropped');
-  const only = await RD.read({ name: 'a.eml', data: Buffer.from(R5('hostile/markup-contradicts-text.eml').toString('latin1').replace(/<h1>[\s\S]*<\/p>/, '<p>Thanks for booking.</p>'), 'latin1') }, { now: NOW, country: 'AU' });
+  const only = await RD.read({ name: 'a.eml', data: Buffer.from(R5('hostile/markup-contradicts-text.eml').toString('latin1').replace(/<h1>[\s\S]*<\/p>/, '<p>Thanks for booking your trip on Thursday 4 March 2027.</p>'), 'latin1') }, { now: NOW, country: 'AU' });
   assert.deepEqual([only.items.map(i => i.details.flight), only.items[0]._why], [['QF9'], [RD.MARKUP_DISAGREES]], 'markup with no text reading is kept, and says it does not match');
+  const none = await RD.read({ name: 'a.eml', data: Buffer.from(R5('hostile/markup-contradicts-text.eml').toString('latin1').replace(/<h1>[\s\S]*<\/p>/, '<p>Thanks for booking.</p>'), 'latin1') }, { now: NOW, country: 'AU' });
+  assert.equal(none.items[0]._why, undefined, 'text that states no dates has nothing to disagree with: it waits as hidden booking data');
   for (const f of ['booking-com/confirmation-raw-jsonld.eml', 'virgin-australia/return-raw-jsonld.eml', 'car-hire/avis-confirmation-raw-jsonld.eml', 'rail/nsw-trainlink-raw-jsonld.eml', 'hilton/confirmation-microdata.eml'])
   {
     const expd = JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', 'itinerary', f.replace(/\.eml$/, '.expected.json')), 'utf8')).items, got = (await ING.ingestFixture(FX(f), { name: path.basename(f) })).items;
