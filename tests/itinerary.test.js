@@ -1021,3 +1021,130 @@ test('r8 fix 9: test servers take a free port from the system', () => {
   assert.equal(r.stdout, 'ok', 'the port can be listened on');
   for (const f of ['itinerary.test.js', 'reviews.test.js', 'pg.test.js', 'hoggy.test.js', 'e2e/itinerary-trip.js']) assert.doesNotMatch(read('tests/' + f), /Math\.random\(\) \* \d{5}/, f + ' takes a free port');
 });
+
+/* ---------- slice 5: lifecycle and matching (spec 4.3, 4.6, Gate 5.2) ---------- */
+const SECRET = 'test-inbound-secret-0123456789abcdef';
+const eml = (subject, date, body, from = 'Qantas <bookings@qantas.example>') => Buffer.from(`From: ${from}\r\nTo: Sam Example <sam@example.com>\r\nSubject: ${subject}\r\nDate: ${date}\r\nMIME-Version: 1.0\r\nContent-Type: text/plain; charset=utf-8\r\n\r\n${body}\r\n`);
+const leg = (no, day, from, fromCode, dep, to, toCode, arr, { ref = 'K4TR9P', pax = 'MR SAM EXAMPLE', extra = '' } = {}) => `Booking reference: ${ref}\nPassenger: ${pax}\n\n${no} ${day}\nDepart ${from} (${fromCode}) ${dep}\nArrive ${to} (${toCode}) ${arr}${extra}\n`;
+async function lifecycleServer(t) {
+  const S = await startServer(t, { HOGGY_MAIL_LIVE: '1', HOGGY_INBOUND_SECRET: SECRET }), a = client(S.B);
+  await a.register(`lc${Date.now()}${Math.random().toString(36).slice(2, 6)}@example.com`, 'Sam Example');
+  await a.call('/api/state', { method: 'PUT', body: JSON.stringify({ state: { trips: [{ id: 'trip-a', confId: 'ages-asm-2027', tag: 'ages27', status: 'planned' }, { id: 'trip-b', confId: 'allg-asm-2027', tag: 'allg27', status: 'planned' }] }, baseRev: 0 }) });
+  const up = async (buf, extra = {}) => (await a.call('/api/itinerary/import', { method: 'POST', body: JSON.stringify({ name: 'mail.eml', data: buf.toString('base64'), ...extra }) }))[1];
+  const items = async () => (await a.call('/api/itinerary'))[1].items;
+  const patch = async (it, body) => (await a.call('/api/itinerary/items/' + it.id, { method: 'PATCH', body: JSON.stringify({ version: it.version, ...body }) }))[1];
+  const me = (await a.call('/api/me'))[1].user;
+  const hook = (body, secret = SECRET) => fetch(S.B + '/api/inbound/email', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Hoggy-Secret': secret }, body: JSON.stringify(body) }).then(async r => [r.status, await r.json()]);
+  return { S, a, up, items, patch, me, hook };
+}
+const QF504 = (day = 'Thursday 04 March 2027', dep = '07:05', arr = '08:35', o = {}) => leg('QF504', day, 'Sydney', 'SYD', dep, 'Brisbane', 'BNE', arr, o);
+
+test('Gate 5.2: same email twice; a check-in reminder fills the seat; two hotel confirmations for one stay; trip matching by rule 3', async (t) => {
+  const { up, items } = await lifecycleServer(t);
+  const first = eml('Your Qantas booking K4TR9P', 'Wed, 10 Feb 2027 18:41:00 +1100', QF504());
+  const r1 = await up(first); assert.equal(r1.items.length, 1); assert.equal(r1.items[0].tripId, 'trip-a', 'rule 3: SYD to BNE on 4 March, inside the AGES window, Brisbane within 150 km');
+  const r2 = await up(first); assert.equal(r2.duplicate, true); assert.equal((await items()).length, 1, 'same email twice: one item');
+  const before = (await items())[0];
+  const r3 = await up(eml('Check in now for QF504', 'Wed, 3 Mar 2027 07:05:00 +1100', QF504(undefined, undefined, undefined, { extra: '\nSeat 14C' })));
+  const after = (await items()).filter(i => i.kind === 'flight');
+  assert.equal(after.length, 1, 'the reminder makes no second item'); assert.equal(after[0].details.seat, '14C', 'seat filled');
+  assert.deepEqual([after[0].reasons, after[0].review], [before.reasons, before.review], 'no new reason'); assert.equal(r3.message, null);
+  const stay = (from, ref) => eml('Booking confirmed', 'Mon, 8 Feb 2027 10:15:00 +1100', `Your booking at Rydges Southbank Brisbane is confirmed.\nAddress: 9 Glenelg St, South Brisbane QLD 4101, Australia\nConfirmation number: ${ref}\nCheck-in: Wednesday 3 March 2027\nCheck-out: Saturday 6 March 2027\nGuest: Sam Example`, from);
+  await up(stay('Booking.com <noreply@booking.example>', '4012345678')); await up(stay('Rydges <res@rydges.example>', 'RYD-88213'));
+  const stays = (await items()).filter(i => i.kind === 'stay');
+  assert.equal(stays.length, 1, 'one stay'); assert.deepEqual([stays[0].providerRef, stays[0].details.agent_ref], ['4012345678', 'RYD-88213'], 'both references kept');
+  assert.equal(stays[0].tripId, 'trip-a', 'rule 3: a stay in the conference city');
+});
+
+test('Gate 5.2: a schedule change is one item with history and Undo; a reschedule updates; an older email never wins; typed values are kept', async (t) => {
+  const { up, items, patch } = await lifecycleServer(t);
+  await up(eml('Your Qantas booking K4TR9P', 'Wed, 10 Feb 2027 18:41:00 +1100', QF504()));
+  await up(eml('Your flight time has changed', 'Fri, 12 Feb 2027 09:00:00 +1100', QF504(undefined, '09:10', '10:40')));
+  let [f] = await items();
+  assert.equal((await items()).length, 1); assert.deepEqual([f.startLocal, f.endLocal, f.reasons.includes('Changed'), f.review], ['2027-03-04T09:10', '2027-03-04T10:40', true, 1]);
+  const h = f.history.find(x => x.kind === 'change'); assert.deepEqual([h.before.startLocal, h.after.startLocal], ['2027-03-04T07:05', '2027-03-04T09:10'], 'history has the old time');
+  f = (await patch(f, { undo: true })).item; assert.deepEqual([f.startLocal, f.reasons.includes('Changed')], ['2027-03-04T07:05', false], 'Undo restores it');
+  /* an older email, forwarded late, changes nothing */
+  await up(eml('Your Qantas booking K4TR9P (old)', 'Mon, 1 Feb 2027 09:00:00 +1100', QF504(undefined, '06:00', '07:30')));
+  assert.equal((await items())[0].startLocal, '2027-03-04T07:05', 'older email: unchanged');
+  /* a reschedule: same reference and route, another number and date */
+  await up(eml('Your new flight', 'Sat, 13 Feb 2027 09:00:00 +1100', leg('QF506', 'Friday 05 March 2027', 'Sydney', 'SYD', '08:00', 'Brisbane', 'BNE', '09:30')));
+  const all = await items(); assert.equal(all.length, 1, 'not two items'); assert.deepEqual([all[0].details.flight, all[0].startLocal], ['QF506', '2027-03-05T08:00']);
+  /* the doctor types a time; a newer confirmation with another time keeps the doctor's */
+  f = all[0]; f = (await patch(f, { set: { startLocal: '2027-03-05T08:15' } })).item;
+  await up(eml('Your itinerary', 'Sun, 14 Feb 2027 09:00:00 +1100', leg('QF506', 'Friday 05 March 2027', 'Sydney', 'SYD', '08:00', 'Brisbane', 'BNE', '09:30', { extra: '\n' })));
+  f = (await items())[0];
+  assert.deepEqual([f.startLocal, f.reasons.includes('Typed by you')], ['2027-03-05T08:15', true], "doctor's value kept");
+  f = (await patch(f, { useEmail: true })).item; assert.deepEqual([f.startLocal, f.reasons.includes('Typed by you')], ['2027-03-05T08:00', false], 'Use email applies it');
+});
+
+test('Gate 5.2: a cancellation; one for an unknown booking; two travellers on one reference; clashing flights; +tag wins over the dates', async (t) => {
+  const { up, items, patch, me, hook, a } = await lifecycleServer(t);
+  await up(eml('Your Qantas booking K4TR9P', 'Wed, 10 Feb 2027 18:41:00 +1100', QF504()));
+  const cx = eml('Your Qantas booking K4TR9P has been cancelled', 'Mon, 15 Feb 2027 09:00:00 +1100', 'Booking reference: K4TR9P\nYour flight QF504 on Thursday 04 March 2027 has been cancelled.\n');
+  const rc = await up(cx); let [f] = await items();
+  assert.deepEqual([f.status, f.review, f.reasons.includes('Cancelled'), rc.items.length], ['cancelled', 1, true, 1], 'cancelled, in review, still listed');
+  f = (await patch(f, { keep: true })).item; assert.deepEqual([f.status, f.reasons.includes('Cancelled')], ['active', false], 'Keep restores active');
+  const unknown = await up(eml('Your booking ZZ9QQQ has been cancelled', 'Mon, 15 Feb 2027 09:00:00 +1100', 'Booking reference: ZZ9QQQ\nYour flight QF1 has been cancelled.\n'));
+  assert.deepEqual([unknown.items, unknown.message], [[], 'No booking found'], 'unknown booking: no item');
+  /* a second traveller on the same reference */
+  await up(eml('Your Qantas booking K4TR9P', 'Thu, 11 Feb 2027 18:41:00 +1100', QF504(undefined, undefined, undefined, { pax: 'MS ALEX OTHER' })));
+  const legs = (await items()).filter(i => (i.details || {}).flight === 'QF504');
+  assert.equal(legs.length, 2, 'not merged'); assert.ok(legs.find(i => (i.details.passengers || [])[0] === 'MS ALEX OTHER').reasons.includes('Different name'));
+  /* an overlapping flight */
+  await up(eml('Your Virgin Australia booking VZ2KLM', 'Thu, 11 Feb 2027 18:41:00 +1100', leg('VA920', 'Thursday 04 March 2027', 'Sydney', 'SYD', '07:30', 'Brisbane', 'BNE', '09:00', { ref: 'VZ2KLM' }), 'Virgin Australia <noreply@virginaustralia.example>'));
+  assert.ok((await items()).find(i => i.details.flight === 'VA920').reasons.includes('Clashes'), 'both kept, Clashes');
+  /* the return flight for trip A, forwarded to +allg27: filed to B, Outside trip dates */
+  const inbox = me.inbox.split('@'); const to = `${inbox[0]}+allg27@${inbox[1]}`;
+  const raw = eml('Your Qantas booking R2TKQ8', 'Wed, 10 Feb 2027 18:41:00 +1100', leg('QF527', 'Sunday 07 March 2027', 'Brisbane', 'BNE', '17:00', 'Sydney', 'SYD', '19:35', { ref: 'R2TKQ8' })).toString();
+  const [hs, hb] = await hook({ From: me.email, To: to, Subject: 'Fwd: Your Qantas booking R2TKQ8', TextBody: 'see below', RawEmail: raw });
+  assert.equal(hs, 200); assert.equal(hb.ok, true, 'the receipt path answers as before');
+  const ret = (await items()).find(i => i.details.flight === 'QF527');
+  assert.deepEqual([ret.tripId, ret.reasons.includes('Outside trip dates')], ['trip-b', true], 'the hint wins');
+  /* Remove deletes */
+  assert.equal((await a.call('/api/itinerary/items/' + f.id, { method: 'DELETE' }))[0], 200);
+});
+
+test('slice 5 webhook: +tag, MailboxHash and #tag; RawEmail or the parsed fields; the sender list; the receipt inbox unchanged; in the trip at once', async (t) => {
+  const { a, items, me, hook } = await lifecycleServer(t);
+  const [local, domain] = me.inbox.split('@');
+  const body = (ref, no, day) => leg(no, day, 'Sydney', 'SYD', '07:05', 'Brisbane', 'BNE', '08:35', { ref });
+  const t0 = Date.now();
+  /* no RawEmail: the message is rebuilt from TextBody; MailboxHash carries the tag */
+  let [s] = await hook({ From: `Sam Example <${me.email}>`, To: `${local}@${domain}`, MailboxHash: 'ages27', Subject: 'Fwd: Qantas booking A1BCDE', TextBody: body('A1BCDE', 'QF500', 'Thursday 04 March 2027') });
+  assert.equal(s, 200);
+  let it = (await items()).find(i => i.details.flight === 'QF500');
+  assert.ok(Date.now() - t0 < 60e3, 'within 60 s'); assert.deepEqual([it.tripId, it.reasons.includes('New sender'), it.sender], ['trip-a', false, me.email.toLowerCase()], 'the account address is on the list');
+  /* #tag in the subject, from an address not on the list */
+  [s] = await hook({ From: 'Sam at work <sam.example@hospital.example>', To: `${local}@${domain}`, Subject: 'Fwd: Qantas booking B2CDEF #allg27', TextBody: body('B2CDEF', 'QF520', 'Tuesday 04 May 2027') });
+  it = (await items()).find(i => i.details.flight === 'QF520');
+  assert.deepEqual([it.tripId, it.reasons.includes('New sender'), it.review], ['trip-b', true, 1], 'never files itself from a new sender');
+  /* add the address: New sender clears */
+  assert.equal((await a.call('/api/itinerary/senders', { method: 'POST', body: JSON.stringify({ email: 'sam.example@hospital.example' }) }))[0], 200);
+  assert.deepEqual((await a.call('/api/itinerary/senders'))[1].senders, ['sam.example@hospital.example']);
+  assert.equal((await items()).find(i => i.details.flight === 'QF520').reasons.includes('New sender'), false);
+  /* the receipt inbox still gets the mail, as before */
+  const inbox = (await a.call('/api/inbox'))[1]; assert.ok(Array.isArray(inbox) ? inbox.length >= 2 : (inbox.items || []).length >= 2, 'receipt path unchanged');
+  /* a wrong secret is still refused */
+  assert.equal((await hook({ To: `${local}@${domain}` }, 'wrong'))[0], 401);
+});
+
+test('slice 5 trip matching (4.6): a conference registration names its trip; two trips in range decide nothing; an unfiled item is filed once its trip exists', () => {
+  const L = require('../lib/itinerary-lifecycle.js'), RVm = require('../lib/reviews.js').mentions;
+  const A = { id: 'a', tag: 'ages27', plan: {}, conf: { name: 'AGES Annual Scientific Meeting 2027', start: '2027-03-04', end: '2027-03-06', city: 'Brisbane', lat: -27.47, lng: 153.03 } };
+  const B = { id: 'b', tag: 'x27', plan: {}, conf: { name: 'Example Brisbane Meeting 2027', start: '2027-03-05', end: '2027-03-07', city: 'Brisbane', lat: -27.47, lng: 153.03 } };
+  assert.equal(L.matchTrip({ kind: 'event', title: 'AGES Annual Scientific Meeting 2027', startLocal: '2027-03-04' }, [A, B], { mentions: RVm }).rule, 2);
+  assert.equal(L.matchTrip({ kind: 'flight', from: { code: 'SYD' }, to: { code: 'BNE' }, startLocal: '2027-03-04T07:05' }, [A, B], {}), null, 'two trips in range: Which trip?');
+  assert.equal(L.matchTrip({ kind: 'flight', from: { code: 'SYD' }, to: { code: 'BNE' }, startLocal: '2027-03-04T07:05' }, [A, B], { hint: 'X27' }).trip.id, 'b', 'rule 1');
+  assert.equal(L.matchTrip({ kind: 'flight', from: { code: 'SYD' }, to: { code: 'MEL' }, startLocal: '2027-03-04T07:05' }, [A], {}), null, 'neither end near Brisbane');
+  assert.equal(L.matchTrip({ kind: 'stay', to: { name: 'Hotel X', addr: '1 Example St, Brisbane City QLD 4000' }, startLocal: '2027-03-03' }, [A], {}).trip.id, 'a');
+});
+
+test('slice 5: an unfiled booking is filed when its trip is added (re-matched on fetch)', async (t) => {
+  const S = await startServer(t), a = client(S.B); await a.register(`rm${Date.now()}@example.com`, 'Sam Example');
+  const up = await a.call('/api/itinerary/import', { method: 'POST', body: JSON.stringify({ name: 'm.eml', data: eml('Your Qantas booking K4TR9P', 'Wed, 10 Feb 2027 18:41:00 +1100', QF504()).toString('base64') }) });
+  assert.deepEqual([up[1].items[0].tripId, up[1].items[0].reasons.includes('Which trip?')], [null, true]);
+  await a.call('/api/state', { method: 'PUT', body: JSON.stringify({ state: { trips: [{ id: 'trip-a', confId: 'ages-asm-2027', tag: 'ages27', status: 'planned' }] }, baseRev: 0 }) });
+  const [it] = (await a.call('/api/itinerary'))[1].items;
+  assert.deepEqual([it.tripId, it.reasons.includes('Which trip?')], ['trip-a', false]);
+});
