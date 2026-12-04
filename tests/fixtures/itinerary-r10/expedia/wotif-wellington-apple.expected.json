@@ -1,0 +1,18 @@
+{
+ "provenance": "synthetic",
+ "door": "upload",
+ "wrapper": "apple",
+ "type": "booking",
+ "items": [
+  {
+   "kind": "stay",
+   "critical": {
+    "property": "Rydges Wellington",
+    "checkin": "2027-06-17",
+    "checkout": "2027-06-19",
+    "ref": "90771230551"
+   }
+  }
+ ],
+ "note": ""
+}

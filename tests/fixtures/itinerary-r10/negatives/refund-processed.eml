@@ -1,0 +1,32 @@
+MIME-Version: 1.0
+Date: Mon, 12 Apr 2027 08:14:22 +1000
+From: Sam Example <sam.example.md@gmail.com>
+To: dr-0123456789abcdef0123@receipts.example.test
+Subject: Fwd: Your refund has been processed
+Content-Type: multipart/alternative; boundary="bnd_PM10"
+
+--bnd_PM10
+Content-Type: text/plain; charset="UTF-8"
+
+---------- Forwarded message ---------
+From: Virgin Australia <no-reply@virginaustralia.example>
+Date: Sat, 10 Apr 2027 at 18:41
+Subject: Your refund has been processed
+To: <sam.example.md@gmail.com>
+
+We've refunded $412.60 to your card for booking N5RR2K.
+
+VA 1430 Monday 24 May 2027 Sydney (SYD) 18:15 - Adelaide (ADL) 19:55 was removed from your booking at your request.
+--bnd_PM10
+Content-Type: text/html; charset="UTF-8"
+
+<html><body><div>---------- Forwarded message ---------</div>
+<div>From: Virgin Australia &lt;no-reply@virginaustralia.example></div>
+<div>Date: Sat, 10 Apr 2027 at 18:41</div>
+<div>Subject: Your refund has been processed</div>
+<div>To: &lt;sam.example.md@gmail.com></div>
+<br>
+<div>We've refunded $412.60 to your card for booking N5RR2K.</div>
+<br>
+<div>VA 1430 Monday 24 May 2027 Sydney (SYD) 18:15 - Adelaide (ADL) 19:55 was removed from your booking at your request.</div></body></html>
+--bnd_PM10--

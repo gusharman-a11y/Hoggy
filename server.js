@@ -855,8 +855,13 @@ async function inbound(res, b) {
   const u = await db.get('SELECT id, email, name FROM users WHERE inbox=?', m[1].toLowerCase());
   if (!u) return json(res, 202, { ok: false, reason: 'no matching inbox' });
   /* itinerary (slice 5): the same email goes through ingest() too; the receipt path below is unchanged */
-  try { await itineraryFromMail(u, b, { tag: m[2] || get('MailboxHash') || (String(subject).match(/(?:^|\s)#([a-z][a-z0-9-]{1,39})\b/i) || [])[1] || null, to, subject, sender }); }
+  let itin = null;
+  try { itin = await itineraryFromMail(u, b, { tag: m[2] || get('MailboxHash') || (String(subject).match(/(?:^|\s)#([a-z][a-z0-9-]{1,39})\b/i) || [])[1] || null, to, subject, sender }); }
   catch (e) { console.error('itinerary import from mail failed: ' + String((e && (e.code || e.name)) || 'error')); }
+  /* patient mail keeps nothing anywhere, the receipt inbox included (itinerary review r10, fix 4): what the itinerary
+     reader flagged, or, when it did not run, the same check on the subject and body. Receipts are otherwise unchanged */
+  const CL = require('./lib/clinical.js');
+  if ((itin && itin.nothing && itin.nothing.clinical) || (!itin && CL.clinical(`${subject}\n${text}`))) return json(res, 202, { ok: false, reason: 'not kept' });
   if ((await db.get('SELECT COUNT(*) n FROM inbox WHERE user_id=?', u.id)).n >= 50) return json(res, 202, { ok: false, reason: 'inbox full' });
   const forParse = `Subject: ${subject}\n${text.slice(0, 20000)}`;
   let parsed = parseReceipt(forParse.includes('From:') ? forParse : `From: ${sender}\n${forParse}`, 'AUD');
@@ -867,6 +872,7 @@ async function inbound(res, b) {
     if (!ALLOWED_FILES.has(type) || !data.length || data.length > 8e6 || !magicOk(type, data)) continue;
     fileId = rid(16); fileName = clean(a.Name || a.name || 'receipt', 100); fileType = type;
     if (type === 'application/pdf') pdfT = (await pdfText(data)) || '';
+    if (pdfT && !(itin && itin.itemIds && itin.itemIds.length) && require('./lib/clinical.js').clinical(pdfT)) return json(res, 202, { ok: false, reason: 'not kept' }); /* a patient letter as a PDF: nothing stored */
     if (type === 'application/pdf' && (parsed.amount == null || !parsed.date)) { /* fill gaps from the PDF's text layer; the email body wins where it already parsed */
       const pt = pdfT;
       if (pt) { const pp = parseReceipt(`From: ${sender}

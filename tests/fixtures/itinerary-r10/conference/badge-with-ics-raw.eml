@@ -1,0 +1,22 @@
+MIME-Version: 1.0
+Date: Mon, 12 Apr 2027 08:14:22 +1000
+From: GPCE <info@gpce.example>
+To: dr-0123456789abcdef0123@receipts.example.test
+Subject: Your GPCE Sydney 2027 badge
+Content-Type: multipart/mixed; boundary="g_1"
+
+--g_1
+Content-Type: text/plain; charset=utf-8
+
+Hi Sam, your badge for GPCE Sydney 2027 is attached. Add the dates to your calendar with the file below.
+--g_1
+Content-Type: text/calendar; name="gpce.ics"
+Content-Transfer-Encoding: base64
+
+QkVHSU46VkNBTEVOREFSDQpWRVJTSU9OOjIuMA0KTUVUSE9EOlBVQkxJU0gNCkJFR0lOOlZFVkVO
+VA0KVUlEOmdwY2UtMjdAZXhhbXBsZS50ZXN0DQpEVFNUQU1QOjIwMjcwNDAxVDAwMDAwMFoNCkRU
+U1RBUlQ7VkFMVUU9REFURToyMDI3MDUyMQ0KRFRFTkQ7VkFMVUU9REFURToyMDI3MDUyNA0KU1VN
+TUFSWTpHUENFIFN5ZG5leSAyMDI3DQpMT0NBVElPTjpJQ0MgU3lkbmV5LCAxNCBEYXJsaW5nIERy
+LCBTeWRuZXkgTlNXIDIwMDANCkRFU0NSSVBUSU9OOkJhZGdlIG51bWJlcjogMjA0MTcNCkVORDpW
+RVZFTlQNCkVORDpWQ0FMRU5EQVINCg==
+--g_1--

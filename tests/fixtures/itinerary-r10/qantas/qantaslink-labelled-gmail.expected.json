@@ -1,0 +1,31 @@
+{
+ "provenance": "synthetic",
+ "door": "upload",
+ "wrapper": "gmail",
+ "type": "booking",
+ "items": [
+  {
+   "kind": "flight",
+   "critical": {
+    "flight": "QF2212",
+    "from": "BNE",
+    "to": "EMD",
+    "start": "2027-05-04T06:25",
+    "end": "2027-05-04T08:10",
+    "ref": "4GKT8P"
+   }
+  },
+  {
+   "kind": "flight",
+   "critical": {
+    "flight": "QF2219",
+    "from": "EMD",
+    "to": "BNE",
+    "start": "2027-05-06T17:40",
+    "end": "2027-05-06T19:20",
+    "ref": "4GKT8P"
+   }
+  }
+ ],
+ "note": ""
+}

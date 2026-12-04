@@ -1,0 +1,31 @@
+{
+ "provenance": "synthetic",
+ "door": "upload",
+ "wrapper": "apple",
+ "type": "booking",
+ "items": [
+  {
+   "kind": "flight",
+   "critical": {
+    "flight": "NZ123",
+    "from": "AKL",
+    "to": "MEL",
+    "start": "2027-06-01T08:25",
+    "end": "2027-06-01T10:35",
+    "ref": "K8DD3F"
+   }
+  },
+  {
+   "kind": "flight",
+   "critical": {
+    "flight": "NZ124",
+    "from": "MEL",
+    "to": "AKL",
+    "start": "2027-06-04T11:50",
+    "end": "2027-06-04T17:25",
+    "ref": "K8DD3F"
+   }
+  }
+ ],
+ "note": ""
+}

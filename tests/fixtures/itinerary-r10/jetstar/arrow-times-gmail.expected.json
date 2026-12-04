@@ -1,0 +1,20 @@
+{
+ "provenance": "synthetic",
+ "door": "upload",
+ "wrapper": "gmail",
+ "type": "booking",
+ "items": [
+  {
+   "kind": "flight",
+   "critical": {
+    "flight": "JQ746",
+    "from": "MEL",
+    "to": "LST",
+    "start": "2027-06-03T09:50",
+    "end": "2027-06-03T10:55",
+    "ref": "F6NN2Q"
+   }
+  }
+ ],
+ "note": ""
+}

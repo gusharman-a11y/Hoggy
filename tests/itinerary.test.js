@@ -874,7 +874,7 @@ test('r5 fix 9: every reason has a why line, on the S5 card and the detail sheet
   assert.deepEqual(why(['Outside trip dates']), ['Starts Wed 3 Mar 2027, outside this trip’s dates']);
   assert.deepEqual(why(['Different name']), ['Booked for Pat Other']);
   assert.deepEqual(why(['Clashes']), ['Overlaps another booking on this trip']);
-  assert.deepEqual(why(['New sender']), ['First booking from this sender']);
+  assert.deepEqual(why(['New sender']), ['From an address you have not forwarded from']);
   assert.deepEqual(I.whyLines({ ...base, tripId: null, reasons: ['Which trip?'] }), ['Not on a trip yet: choose one']);
   for (const r of I.REASONS) assert.ok(why([r]).length, r + ' has a why line');
   /* a problem found at import is stored with the start field and shown */
@@ -1179,4 +1179,60 @@ test('r10 fix 1: a cancellation is a statement, not a word; a booking whose subj
   /* and a real one still cancels */
   await up(eml('Your booking has been cancelled', 'Thu, 11 Feb 2027 09:00:00 +1100', 'Your booking at Sofitel Brisbane Central has been cancelled.\nConfirmation number: 6612000901\nCancellation confirmed at no charge.', 'Sofitel <res@sofitel.example>'));
   assert.equal((await items()).find(i => i.kind === 'stay').status, 'cancelled');
+});
+
+/* a one-page text PDF, for the receipt path's patient check */
+function tinyPdf(lines) {
+  const esc = s => s.replace(/[\\()]/g, '\\$&'), content = 'BT /F1 12 Tf 14 TL 50 790 Td ' + lines.map(l => `(${esc(l)}) Tj T*`).join(' ') + ' ET';
+  const objs = ['<< /Type /Catalog /Pages 2 0 R >>', '<< /Type /Pages /Kids [3 0 R] /Count 1 >>', '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>', '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>', `<< /Length ${content.length} >>\nstream\n${content}\nendstream`];
+  let out = '%PDF-1.4\n'; const offs = []; objs.forEach((o, i) => { offs.push(out.length); out += `${i + 1} 0 obj\n${o}\nendobj\n`; });
+  const x = out.length; out += `xref\n0 ${objs.length + 1}\n0000000000 65535 f \n` + offs.map(o => String(o).padStart(10, '0') + ' 00000 n \n').join('') + `trailer\n<< /Size ${objs.length + 1} /Root 1 0 R >>\nstartxref\n${x}\n%%EOF\n`;
+  return Buffer.from(out, 'latin1');
+}
+test('r10 fixes 2 and 3: a flight removed from a booking cancels that leg only; a stranger\'s change or cancellation carries New sender', async (t) => {
+  const { up, items, me, hook } = await lifecycleServer(t);
+  const removed = 'We\'ve refunded $412.60 to your card for booking N5RR2K.\n\nVA 1430 Monday 24 May 2027 Sydney (SYD) 18:15 - Adelaide (ADL) 19:55 was removed from your booking at your request.\n';
+  assert.deepEqual((await up(eml('Your refund has been processed', 'Sat, 10 Apr 2027 18:41:00 +1000', removed, 'Virgin Australia <noreply@virginaustralia.example>'))).items, [], 'nothing held: nothing made');
+  const va = (no, day, dep, arr, from, fc, to, tc) => leg(no, day, from, fc, dep, to, tc, arr, { ref: 'N5RR2K' });
+  await up(eml('Your Virgin Australia booking N5RR2K', 'Fri, 2 Apr 2027 18:41:00 +1100', va('VA1430', 'Monday 24 May 2027', '18:15', '19:55', 'Sydney', 'SYD', 'Adelaide', 'ADL') + '\n' + va('VA1431', 'Friday 28 May 2027', '08:00', '10:15', 'Adelaide', 'ADL', 'Sydney', 'SYD'), 'Virgin Australia <noreply@virginaustralia.example>'));
+  await up(eml('Your refund has been processed', 'Sun, 11 Apr 2027 18:41:00 +1000', removed + '\n(resent)', 'Virgin Australia <noreply@virginaustralia.example>'));
+  const legs = Object.fromEntries((await items()).filter(i => i.providerRef === 'N5RR2K').map(i => [i.details.flight, i.status]));
+  assert.deepEqual(legs, { VA1430: 'cancelled', VA1431: 'active' }, 'that leg only');
+  /* a stranger changes, then cancels, a held booking: applied, flagged, undoable */
+  const [local, domain] = me.inbox.split('@');
+  await hook({ From: `Sam Example <${me.email}>`, To: `${local}@${domain}`, Subject: 'Fwd: Qantas NS2AAA', TextBody: leg('QF520', 'Wednesday 17 February 2027', 'Sydney', 'SYD', '09:05', 'Brisbane', 'BNE', '10:35', { ref: 'NS2AAA' }), Date: 'Mon, 1 Feb 2027 09:00:00 +1100' });
+  await hook({ From: 'stranger@elsewhere.example', To: `${local}@${domain}`, Subject: 'Your flight time has changed', TextBody: `Date: Tue, 9 Feb 2027 09:00:00 +1100\n` + leg('QF520', 'Wednesday 17 February 2027', 'Sydney', 'SYD', '21:00', 'Brisbane', 'BNE', '22:30', { ref: 'NS2AAA' }), Date: 'Tue, 9 Feb 2027 09:00:00 +1100' });
+  let f = (await items()).find(i => i.providerRef === 'NS2AAA');
+  assert.deepEqual([f.startLocal, f.reasons.includes('Changed'), f.reasons.includes('New sender')], ['2027-02-17T21:00', true, true]);
+  assert.ok(I.whyLines(f).includes('From an address you have not forwarded from'));
+  await hook({ From: 'stranger@elsewhere.example', To: `${local}@${domain}`, Subject: 'Your booking NS2AAA has been cancelled', TextBody: 'Cancellation confirmed.\nBooking reference: NS2AAA\nThe following flight has been cancelled and refunded:\nQF 520 Wednesday 17 February 2027\n', Date: 'Wed, 10 Feb 2027 09:00:00 +1100' });
+  f = (await items()).find(i => i.providerRef === 'NS2AAA');
+  assert.deepEqual([f.status, f.reasons.includes('Cancelled'), f.reasons.includes('New sender')], ['cancelled', true, true]);
+});
+
+test('r10 fix 4: patient mail keeps nothing in the receipt inbox either; receipts are otherwise unchanged', async (t) => {
+  const { a, me, hook } = await lifecycleServer(t);
+  const [local, domain] = me.inbox.split('@'), to = `${local}@${domain}`;
+  const count = async () => { const r = (await a.call('/api/inbox'))[1]; return (Array.isArray(r) ? r : r.items || []).length; };
+  const before = await count();
+  const [s1, b1] = await hook({ From: me.email, To: to, Subject: 'Fwd: Discharge summary', TextBody: 'Discharge summary\nPatient: Mr John Citizen, UR 4471882\nFollow-up in clinic on 12 March 2027.' });
+  assert.deepEqual([s1, b1.ok], [202, false]); assert.equal(await count(), before, 'no receipt row');
+  const pdf = tinyPdf(['Example Private Hospital', 'Discharge summary', 'MRN 00123456', 'Patient: Mrs Jane Citizen']).toString('base64');
+  const [s2] = await hook({ From: me.email, To: to, Subject: 'Fwd: letter', TextBody: 'See attached.', Attachments: [{ Name: 'letter.pdf', ContentType: 'application/pdf', Content: pdf }] });
+  assert.equal(s2, 202); assert.equal(await count(), before, 'no row and no file for a patient letter as a PDF');
+  /* a receipt is still a receipt */
+  const [s3, b3] = await hook({ From: me.email, To: to, Subject: 'Fwd: Your tax invoice', TextBody: 'Tax invoice\nExample Conference Pty Ltd\nRegistration fee $650.00\nDate: 2 February 2027' });
+  assert.deepEqual([s3, b3.ok], [200, true]); assert.equal(await count(), before + 1);
+});
+
+test('r10 fixes 6 and 7: a changed card shows its change lines only; a stay reads the address under its name and takes the trip\'s country', async (t) => {
+  const it = { kind: 'flight', details: { flight: 'QF540' }, from: { code: 'SYD' }, to: { code: 'BNE' }, startLocal: '2027-02-16T11:00', startUtc: 1, endUtc: 2, endLocal: '2027-02-16T12:30', tripId: 't', reasons: ['Check details', 'Changed'], fieldsSrc: {},
+    history: [{ kind: 'change', before: { startLocal: '2027-02-16T10:00' }, after: { startLocal: '2027-02-16T11:00' } }] };
+  assert.deepEqual(I.whyLines(it), ['Changed by a later email', 'Was start: Tue 16 Feb 2027 10:00']);
+  const { me, hook, items } = await lifecycleServer(t);
+  const [local, domain] = me.inbox.split('@');
+  await hook({ From: me.email, To: `${local}@${domain}`, Subject: 'Fwd: Your booking is confirmed at Sofitel Brisbane Central', TextBody: sofitel('6612000781', '\n\nFree cancellation until 14 February 2027.').replace('16 February', '3 March').replace('19 February', '6 March') });
+  const st = (await items()).find(i => i.kind === 'stay');
+  assert.deepEqual([st.tripId, st.to.addr, st.startTz], ['trip-a', '249 Turbot St, Brisbane City QLD 4000', 'Australia/Brisbane']);
+  assert.ok(!I.whyLines(st).includes('Time zone not known'));
 });

@@ -1,0 +1,31 @@
+{
+ "provenance": "synthetic",
+ "door": "upload",
+ "wrapper": "gmail",
+ "type": "booking",
+ "items": [
+  {
+   "kind": "flight",
+   "critical": {
+    "flight": "VA1385",
+    "from": "ADL",
+    "to": "SYD",
+    "start": "2027-05-22T06:05",
+    "end": "2027-05-22T08:30",
+    "ref": "N5RR2K"
+   }
+  },
+  {
+   "kind": "flight",
+   "critical": {
+    "flight": "VA1430",
+    "from": "SYD",
+    "to": "ADL",
+    "start": "2027-05-24T18:15",
+    "end": "2027-05-24T19:55",
+    "ref": "N5RR2K"
+   }
+  }
+ ],
+ "note": ""
+}

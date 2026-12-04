@@ -1,0 +1,17 @@
+{
+ "provenance": "synthetic",
+ "door": "upload",
+ "wrapper": "gmail",
+ "type": "booking",
+ "items": [
+  {
+   "kind": "event",
+   "critical": {
+    "name": "Emergency Medicine Update 2027",
+    "start": "2027-07-16",
+    "end": "2027-07-17"
+   }
+  }
+ ],
+ "note": "A ticketing site's order."
+}

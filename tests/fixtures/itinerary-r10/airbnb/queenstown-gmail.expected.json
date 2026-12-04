@@ -1,0 +1,18 @@
+{
+ "provenance": "synthetic",
+ "door": "upload",
+ "wrapper": "gmail",
+ "type": "booking",
+ "items": [
+  {
+   "kind": "stay",
+   "critical": {
+    "property": "Lakefront studio with mountain views",
+    "checkin": "2027-06-21",
+    "checkout": "2027-06-24",
+    "ref": "HM4TQ9ZKP2"
+   }
+  }
+ ],
+ "note": "Check-in and checkout stacked, not side by side."
+}

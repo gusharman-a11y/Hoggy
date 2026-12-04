@@ -1,0 +1,10 @@
+MIME-Version: 1.0
+Date: Mon, 12 Apr 2027 08:14:22 +1000
+From: Thrifty <bookings@thrifty.example>
+To: dr-0123456789abcdef0123@receipts.example.test
+Subject: Thrifty booking confirmation TH5512098
+Content-Type: text/html; charset=utf-8
+
+<html><body><p>Booking number: TH5512098</p><table><tr><th></th><th>Location</th><th>Date</th><th>Time</th></tr>
+<tr><td>Pick-up</td><td>Darwin Airport (DRW)</td><td>19 Jul 2027</td><td>13:15</td></tr>
+<tr><td>Return</td><td>Darwin Airport (DRW)</td><td>23 Jul 2027</td><td>11:00</td></tr></table></body></html>

@@ -1,0 +1,11 @@
+MIME-Version: 1.0
+Date: Mon, 12 Apr 2027 08:14:22 +1000
+From: Qantas <bookings@qantas.example>
+To: dr-0123456789abcdef0123@receipts.example.test
+Subject: Qantas booking confirmation 9XWL3T
+Content-Type: text/html; charset=utf-8
+
+<html><body><p>Booking reference <b>9XWL3T</b></p>
+<p><b>Tue, 11 May 2027</b><br>QF 507 Sydney (SYD) 11:00 &rarr; Melbourne (MEL) 12:35</p>
+<p><b>Thu, 13 May 2027</b><br>QF 472 Melbourne (MEL) 18:30 &rarr; Sydney (SYD) 19:55</p>
+<p>Passenger: Dr Sam Example</p></body></html>

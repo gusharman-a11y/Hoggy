@@ -1,0 +1,20 @@
+{
+ "provenance": "synthetic",
+ "door": "upload",
+ "wrapper": "raw",
+ "type": "booking",
+ "items": [
+  {
+   "kind": "car",
+   "critical": {
+    "company": "Thrifty",
+    "pickup": "DRW",
+    "pickupTime": "2027-07-19T13:15",
+    "return": "DRW",
+    "returnTime": "2027-07-23T11:00",
+    "ref": "TH5512098"
+   }
+  }
+ ],
+ "note": ""
+}

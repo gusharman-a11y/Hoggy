@@ -1,0 +1,20 @@
+{
+ "provenance": "synthetic",
+ "door": "upload",
+ "wrapper": "outlook",
+ "type": "booking",
+ "items": [
+  {
+   "kind": "flight",
+   "critical": {
+    "flight": "VA1385",
+    "from": "ADL",
+    "to": "SYD",
+    "start": "2027-05-22T07:10",
+    "end": "2027-05-22T09:35",
+    "ref": "N5RR2K"
+   }
+  }
+ ],
+ "note": "Only the new flight is the booking."
+}

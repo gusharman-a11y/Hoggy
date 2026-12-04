@@ -1,0 +1,29 @@
+{
+ "provenance": "synthetic",
+ "door": "upload",
+ "wrapper": "gmail",
+ "type": "booking",
+ "items": [
+  {
+   "kind": "flight",
+   "critical": {
+    "flight": "VA1385",
+    "from": "ADL",
+    "to": "SYD",
+    "start": "2027-05-22T06:05",
+    "end": "2027-05-22T08:30",
+    "ref": "QW3RT7"
+   }
+  },
+  {
+   "kind": "stay",
+   "critical": {
+    "property": "Vibe Hotel Sydney",
+    "checkin": "2027-05-22",
+    "checkout": "2027-05-24",
+    "ref": "90218834"
+   }
+  }
+ ],
+ "note": ""
+}

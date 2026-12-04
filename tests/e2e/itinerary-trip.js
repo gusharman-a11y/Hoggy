@@ -196,6 +196,8 @@ async function run(browser, B, vp, scheme, tag) {
   assert.match(await cards.nth(0).textContent(), /QF 520/); assert.match(await cards.nth(0).textContent(), /Check details/); assert.match(await cards.nth(0).textContent(), /Ref\s*L2MQ9X/); assert.match(await cards.nth(0).textContent(), /Pasted text/);
   /* review r5 fix 9: every card says why it waits */
   for (let k = 0; k < 2; k++) assert.ok((await cards.nth(k).locator('.it-why').allTextContents()).includes('Read from the text, not from booking data: check each detail'), 'card ' + k + ' has its why line');
+  /* review r10 fix 5: the Original link is a 44 px target */
+  for (let k = 0; k < 2; k++) { const bb = await cards.nth(k).locator('a[download]').boundingBox(); assert.ok(bb && bb.height >= 44, `Original link ${bb && bb.height} px tall`); }
   await noScroll('needs review'); await axe('needs review (S5)'); await shot('r6-needs-review');
   /* "Not mine" removes one (and keeps the other's file); "Looks right" files the other */
   const c520 = await cards.nth(0).getAttribute('data-id'), c535 = await cards.nth(1).getAttribute('data-id');
