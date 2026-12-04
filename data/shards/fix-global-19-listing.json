@@ -278,5 +278,33 @@
    "listing": "course"
   },
   "note": "global-19 2026-12-04: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "atuder-kritik-bak-m-ve-mekanik-ventilasyon-kursu-konya-dec-2026-2026-12-19",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-19 2026-12-04: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "atuder-kritik-bak-m-ve-mekanik-ventilasyon-kursu-samsun-dec-2026-2026-12-26",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-19 2026-12-04: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "atuder-kritik-bak-m-ve-mekanik-ventilasyon-kursu-elaz-g-jan-2027-2027-01-16",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-19 2026-12-04: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "atuder-ultimate-basic-ultrasound-course-kocaeli-mar-2027-2027-03-20",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-19 2026-12-04: one dated run of a course (no course session in data/courses)"
  }
 ]
