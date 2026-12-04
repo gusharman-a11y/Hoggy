@@ -950,3 +950,9 @@ test('slice 4 rules: changes read the new booking only, cancellations make nothi
     ['stay', () => RD.genericStay('hotel Check-in' + sp + 'Check-out' + sp, '', NOW, 'AU')], ['style classes', () => MIME.htmlToText('<style>' + '.a'.repeat(30000) + '</style><div class="a">x</div>')]])
     assert.ok(ms(fn) < 1000, name);
 });
+
+test('slice 4: a code beside its time is an airport; towns count only inside an airline template, so a letter that mentions a flight by town makes nothing', async () => {
+  const one = async t => (await ING.ingestFixture(Buffer.from(t), { name: 'a.txt' })).items.map(i => [i.details.flight, i.from.code, i.to.code, i.startLocal, i.endLocal]);
+  assert.deepEqual(await one('Your trip to Perth\nBooking ref: X7RT2K\nFri 9 Apr 2027\nQF 583 · SYD 08:30 → PER 11:25'), [['QF583', 'SYD', 'PER', '2027-04-09T08:30', '2027-04-09T11:25']]);
+  assert.deepEqual(await one('Booking reference: K9TT2M\nMrs Citizen flew QF 933 Brisbane to Perth on 4 March 2027, left 09:05, and was seen at 14:30.'), []);
+});
