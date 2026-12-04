@@ -53,6 +53,7 @@ The run fails on any page error, or on a console error while online.
 | `npm test` | 249 tests: 247 pass, 0 fail, 2 skipped (Postgres). One earlier run had a `fetch failed` in `receipts.test.js` under load. That test passes on its own, and the full suite passed when run again |
 | Postgres suite (throwaway PG 16, `/var/tmp/pg-itin13b`, deleted) | 236 tests: 235 pass, 1 skipped |
 | e2e: `offline`, `itinerary-trip`, `a11y`, `snap-flow`, `hospital-flow`, `mail-hidden`, `courses-flow` | All pass. a11y: 0 serious/critical |
+| Vercel preview of a077212 | **READY**. `/sw.js` served from the root, `no-cache`, with the page's bundle and stylesheet in its shell. The previews of 6a96d8b, f236d8f and a495f78 had failed on the `includeFiles` length; 5d075c9 is merged and keeps the 163-character form |
 | First load (`tools/itinerary-weight.js`) | The itinerary adds 33.3 KB gzipped, within the 40 KB budget |
 
 The hostile gate was not re-run: no reader file changed since r13, when it passed.
