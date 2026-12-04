@@ -894,3 +894,59 @@ test('r5c M1: booking data hidden in an email fills a booking but never files it
   const [pk] = await one('itinerary', 'structured/boarding-pass.pkpass'); assert.equal(pk.review, 0, 'a pass still files itself');
   for (const it of await one('itinerary', 'structured/flight-tzid.ics')) assert.equal(it.review, 0, 'a calendar file still files itself');
 });
+
+/* ---------- slice 4: vendor templates and generic rules ---------- */
+const TPLS = require('../lib/itinerary-templates.js');
+test('slice 4: the template registry; every template ships unverified and its readings wait, saying why', async () => {
+  assert.ok(TPLS.TEMPLATES.length >= 11);
+  for (const x of TPLS.TEMPLATES) { assert.equal(x.verified, false, x.id + ' ships verified: false (decision 5)'); assert.ok(Number.isInteger(x.version) && x.kinds.length && x.vendor, x.id); }
+  const pick = (from, subject) => (TPLS.templateFor({ from, subject, text: '' }) || {}).id;
+  assert.deepEqual([pick('Qantas <b@qantas.example>', 'x'), pick('x', 'Your Virgin Australia booking'), pick('Air New Zealand <a@airnz.example>', 'x'), pick('Jetstar <j@jetstar.example>', 'x'), pick('Booking.com <n@booking.example>', 'x'),
+    pick('Expedia <t@expedia.example>', 'x'), pick('Airbnb <a@airbnb.example>', 'x'), pick('Hilton <r@hilton.example>', 'x'), pick('x', 'Registration confirmed: X 2027'), pick('Europcar <r@europcar.example>', 'x'), pick('V/Line <b@vline.example>', 'x'), pick('A Friend <a@b.example>', 'hello')],
+    ['qantas', 'virgin-australia', 'air-new-zealand', 'jetstar', 'booking-com', 'expedia', 'airbnb', 'hotel-chains', 'conference-registration', 'car-hire', 'rail', undefined]);
+  const [nz] = (await ING.ingestFixture(FX('air-new-zealand/nz-domestic-outlook.eml'), { name: 'a.eml' })).items;
+  assert.deepEqual([nz.details.flight, nz.from.code, nz.to.code, nz.review, nz.reasons], ['NZ421', 'AKL', 'WLG', 1, ['Check details']], 'towns read by the Air New Zealand template');
+  const r = ING.assess({ items: [{ kind: 'flight', details: { flight: 'NZ421' }, from: { code: 'AKL' }, to: { code: 'WLG' }, startLocal: '2027-03-04T07:00', endLocal: '2027-03-04T08:05', providerRef: '4RTX9K', _how: 'template', _tpl: 'air-new-zealand' }], offsets: [] }, { now: NOW, trip: { id: 't' }, tripId: 't', senderOk: true });
+  assert.deepEqual([r[0].review, r[0].why], [true, ['Read with the Air New Zealand layout, not yet checked on real mail: check each detail']]);
+});
+
+test('slice 4 D: an email files itself only when a verified template\'s reading matches its hidden booking data on every critical field', async () => {
+  const f = 'virgin-australia/return-raw-jsonld.eml', va = TPLS.TEMPLATES.find(x => x.id === 'virgin-australia');
+  assert.ok((await ING.ingestFixture(FX(f), { name: 'a.eml' })).items.every(i => i.review === 1), 'unverified: waits');
+  va.verified = true;
+  try {
+    const items = (await ING.ingestFixture(FX(f), { name: 'a.eml' })).items;
+    assert.deepEqual(items.map(i => [i.details.flight, i.review]), [['VA921', 0], ['VA934', 0]], 'verified and agreeing: files');
+    assert.ok((await ING.ingestFixture(FX('virgin-australia/return-apple.eml'), { name: 'a.eml' })).items.every(i => i.review === 1), 'verified but no markup to agree with: waits');
+    const bad = Buffer.from(FX(f).toString('latin1').replace(/"departureTime":"2027-02-16T06:00:00\+11:00"/, '"departureTime":"2027-02-16T09:00:00+11:00"'), 'latin1');
+    const b = (await ING.ingestFixture(bad, { name: 'a.eml' })).items;
+    assert.deepEqual(b.map(i => [i.details.flight, i.startLocal, i.review]), [['VA921', '2027-02-16T06:00', 1], ['VA934', '2027-02-19T18:30', 0]], 'the leg whose markup differs on one field waits, read from the text; the leg that agrees files');
+  } finally { va.verified = false; }
+});
+
+test('slice 4 A-C: the three false drops are read; every clinical fixture still gives nothing or waits with Different name', async () => {
+  const dir = d => path.join(__dirname, 'fixtures', d);
+  for (const f of ['expedition-flight-next-of-kin.eml', 'flight-be-patient.eml', 'pathology-conference.eml'])
+    assert.equal((await ING.ingestFixture(fs.readFileSync(path.join(dir('itinerary-r5c'), 'health-words', f)), { name: f })).items.length, 1, f);
+  const clin = [['itinerary-r5', 'negatives', ['patient-admission-letter.eml', 'discharge-summary-mentions-flight.eml']], ['itinerary-r5b', 'clinical', fs.readdirSync(path.join(dir('itinerary-r5b'), 'clinical')).filter(x => !x.endsWith('.json'))],
+    ['itinerary-r5c', 'clinical', fs.readdirSync(path.join(dir('itinerary-r5c'), 'clinical')).filter(x => !x.endsWith('.json'))], ['itinerary', 'negatives', ['clinical.eml']]];
+  for (const [d, g, files] of clin) for (const f of files) {
+    const items = (await ING.ingestFixture(fs.readFileSync(path.join(dir(d), g, f)), { name: f })).items;
+    assert.ok(items.every(i => i.review === 1 && i.reasons.includes('Different name')), `${d}/${g}/${f}: nothing, or waits with Different name`);
+  }
+  assert.equal(ING.surname('EXAMPLE/SAM DR'), 'example'); assert.equal(ING.surname('MR SAM EXAMPLE'), 'example');
+});
+
+test('slice 4 rules: changes read the new booking only, cancellations make nothing, agent shorthand, linear time', async () => {
+  const one = async f => (await ING.ingestFixture(FX(f), { name: path.basename(f) })).items;
+  assert.deepEqual((await one('qantas/schedule-change-gmail.eml')).map(i => [i.details.flight, i.startLocal]), [['QF612', '2027-03-04T08:00']]);
+  assert.deepEqual((await one('virgin-australia/schedule-change-outlook.eml')).map(i => i.startLocal), ['2027-03-21T09:10']);
+  for (const f of ['qantas/cancellation-outlook.eml', 'jetstar/cancellation-gmail.eml', 'booking-com/cancellation-apple.eml', 'airbnb/cancellation-gmail.eml', 'negatives/check-in-reminder.eml']) assert.deepEqual(await one(f), [], f);
+  assert.deepEqual(RD.gdsLegs('QF 438 Y 04MAR SYDMEL HK1 0700 0835\nQF 1 Y 31DEC SYDLHR HK1 1600 0520+1', Date.parse('2027-02-01')).map(x => [x.details.flight, x.startLocal, x.endLocal]),
+    [['QF438', '2027-03-04T07:00', '2027-03-04T08:35'], ['QF1', '2027-12-31T16:00', '2028-01-01T05:20']]);
+  const sp = ' '.repeat(49000);
+  for (const [name, fn] of [['gds', () => RD.genericFlights('Booking ref K4TR9P\nQF504' + sp + '!', NOW)], ['towns', () => RD.genericFlights('Booking ref K4TR9P\nQF504 ' + 'Melbourne '.repeat(5000), NOW, '', { towns: true })],
+    ['date range', () => RD.dateRange('5 to' + sp + 'x', NOW)], ['car', () => RD.carHire('Pick up' + sp + '\nReturn' + sp + '\nReservation number: 12345', NOW, 'Avis', 'AU')], ['rail', () => RD.railTrips('A' + sp + 'to B\nDepart 10:00\nArrive 11:00', NOW, 'V/Line', 'AU')],
+    ['stay', () => RD.genericStay('hotel Check-in' + sp + 'Check-out' + sp, '', NOW, 'AU')], ['style classes', () => MIME.htmlToText('<style>' + '.a'.repeat(30000) + '</style><div class="a">x</div>')]])
+    assert.ok(ms(fn) < 1000, name);
+});

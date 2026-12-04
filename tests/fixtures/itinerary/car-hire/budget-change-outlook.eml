@@ -1,0 +1,47 @@
+MIME-Version: 1.0
+Date: Fri, 12 Feb 2027 08:14:22 +1100
+Message-ID: <fwd96@mail.gmail.com>
+From: Sam Example <sam.example.md@gmail.com>
+To: dr-0123456789abcdef0123@receipts.example.test
+Subject: FW: Budget: your reservation 30552188AU1 has been updated
+Content-Type: multipart/alternative; boundary="000000000000812b4ba287f5"
+
+--000000000000812b4ba287f5
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+
+
+________________________________
+From: Budget <reservations@budget.example>
+Sent: Wednesday, 10 February 2027 6:41 PM
+To: Sam Example <sam.example.md@gmail.com>
+Subject: Budget: your reservation 30552188AU1 has been updated
+
+Your reservation has been updated.
+
+Reservation number: 30552188AU1
+New pick-up: Melbourne Airport (MEL), Thu 11 Mar 2027 10:30 (was 08:30)
+Return: Melbourne Airport (MEL), Sun 14 Mar 2027 18:00
+Vehicle: Hyundai i30 or similar
+
+This is a synthetic test fixture. Names, references and addresses are made =
+up.
+
+
+--000000000000812b4ba287f5
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div><br></div><hr style=3D"display:inline-block;width:98%"><div id=3D"divR=
+plyFwdMsg"><b>From:</b> Budget &lt;reservations@budget.example><br><b>Sent:=
+</b> Wednesday, 10 February 2027 6:41 PM<br><b>To:</b> Sam Example<br><b>Su=
+bject:</b> Budget: your reservation 30552188AU1 has been updated</div><div>=
+<div>Your reservation has been updated.</div><br><div>Reservation number: 3=
+0552188AU1</div><div>New pick-up: Melbourne Airport (MEL), Thu 11 Mar 2027 =
+10:30 (was 08:30)</div><div>Return: Melbourne Airport (MEL), Sun 14 Mar 202=
+7 18:00</div><div>Vehicle: Hyundai i30 or similar</div><p style=3D"color:#7=
+77">This is a synthetic test fixture. Names, references and addresses are m=
+ade up.</p></div>
+
+--000000000000812b4ba287f5--

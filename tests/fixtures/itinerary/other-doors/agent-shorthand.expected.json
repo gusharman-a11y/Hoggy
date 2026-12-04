@@ -1,0 +1,31 @@
+{
+  "provenance": "synthetic",
+  "door": "paste",
+  "wrapper": null,
+  "type": "booking",
+  "items": [
+    {
+      "kind": "flight",
+      "critical": {
+        "flight": "QF438",
+        "from": "SYD",
+        "to": "MEL",
+        "start": "2027-03-04T07:00",
+        "end": "2027-03-04T08:35",
+        "ref": "P4HVNQ"
+      }
+    },
+    {
+      "kind": "flight",
+      "critical": {
+        "flight": "QF459",
+        "from": "MEL",
+        "to": "SYD",
+        "start": "2027-03-07T18:00",
+        "end": "2027-03-07T19:30",
+        "ref": "P4HVNQ"
+      }
+    }
+  ],
+  "note": "Travel-agent shorthand pasted from an email (class, status codes, times as four digits)."
+}

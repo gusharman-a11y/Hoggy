@@ -1,0 +1,20 @@
+{
+  "provenance": "synthetic",
+  "door": "upload",
+  "wrapper": "raw",
+  "type": "booking",
+  "items": [
+    {
+      "kind": "flight",
+      "critical": {
+        "flight": "NZ704",
+        "from": "AKL",
+        "to": "SYD",
+        "start": "2027-02-22T09:30",
+        "end": "2027-02-22T11:15",
+        "ref": "6HJ2PQ"
+      }
+    }
+  ],
+  "note": "A schedule change in the Air New Zealand layout: only the new flight is read."
+}

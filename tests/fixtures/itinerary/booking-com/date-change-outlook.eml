@@ -1,0 +1,60 @@
+MIME-Version: 1.0
+Date: Fri, 12 Feb 2027 08:14:22 +1100
+Message-ID: <fwd68@mail.gmail.com>
+From: Sam Example <sam.example.md@gmail.com>
+To: dr-0123456789abcdef0123@receipts.example.test
+Subject: FW: Your booking has been changed - Novotel Brisbane South Bank
+Content-Type: multipart/alternative; boundary="000000000000735b90b45681"
+
+--000000000000735b90b45681
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+
+
+________________________________
+From: Booking.com <noreply@booking.example>
+Sent: Wednesday, 10 February 2027 6:41 PM
+To: Sam Example <sam.example.md@gmail.com>
+Subject: Your booking has been changed - Novotel Brisbane South Bank
+
+Booking.com
+
+Your booking has been changed.
+
+Novotel Brisbane South Bank
+Confirmation number: 4012.887.231
+PIN code: 4471
+
+Your new dates
+Check-in  Friday, 5 March 2027 (from 14:00)
+Check-out  Sunday, 7 March 2027 (until 10:00)
+Previous dates: Thursday, 4 March 2027 to Sunday, 7 March 2027
+
+Address: 38 Vulture St, South Brisbane QLD 4101, Australia
+
+Need help? Contact the property or visit the Booking.com help centre.
+
+This is a synthetic test fixture. Names, references and addresses are made =
+up.
+
+
+--000000000000735b90b45681
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div><br></div><hr style=3D"display:inline-block;width:98%"><div id=3D"divR=
+plyFwdMsg"><b>From:</b> Booking.com &lt;noreply@booking.example><br><b>Sent=
+:</b> Wednesday, 10 February 2027 6:41 PM<br><b>To:</b> Sam Example<br><b>S=
+ubject:</b> Your booking has been changed - Novotel Brisbane South Bank</di=
+v><div><div>Booking.com</div><br><div>Your booking has been changed.</div><=
+br><div>Novotel Brisbane South Bank</div><div>Confirmation number: 4012.887=
+.231</div><div>PIN code: 4471</div><br><div>Your new dates</div><div>Check-=
+in  Friday, 5 March 2027 (from 14:00)</div><div>Check-out  Sunday, 7 March =
+2027 (until 10:00)</div><div>Previous dates: Thursday, 4 March 2027 to Sund=
+ay, 7 March 2027</div><br><div>Address: 38 Vulture St, South Brisbane QLD 4=
+101, Australia</div><br><div>Need help? Contact the property or visit the B=
+ooking.com help centre.</div><p style=3D"color:#777">This is a synthetic te=
+st fixture. Names, references and addresses are made up.</p></div>
+
+--000000000000735b90b45681--

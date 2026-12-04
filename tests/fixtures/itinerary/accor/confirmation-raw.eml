@@ -1,0 +1,38 @@
+MIME-Version: 1.0
+Date: Wed, 10 Feb 2027 18:41:00 +1100
+Message-ID: <8dff2dee060a3879793a0659e3359d08@mail.example>
+From: ALL Accor <confirmation@accor.example>
+To: Sam Example <sam.example.md@gmail.com>
+Subject: Your reservation at Pullman Melbourne on the Park
+Content-Type: multipart/alternative; boundary="000000000000c7e1249ffc03"
+
+--000000000000c7e1249ffc03
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+Thank you. Your reservation at Pullman Melbourne on the Park is confirmed.
+
+Reservation number: 4X8R2T
+Arrival: Thu 04/03/2027
+Departure: Sun 07/03/2027
+Address: 192 Wellington Parade, East Melbourne VIC 3002, Australia
+Guest: Mr Sam Example
+
+This is a synthetic test fixture. Names, references and addresses are made =
+up.
+
+
+--000000000000c7e1249ffc03
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html><html><head><meta charset=3D"utf-8"></head><body style=3D"fo=
+nt-family:Arial,sans-serif"><div>Thank you. Your reservation at Pullman Mel=
+bourne on the Park is confirmed.</div><br><div>Reservation number: 4X8R2T</=
+div><div>Arrival: Thu 04/03/2027</div><div>Departure: Sun 07/03/2027</div><=
+div>Address: 192 Wellington Parade, East Melbourne VIC 3002, Australia</div=
+><div>Guest: Mr Sam Example</div><p style=3D"color:#777">This is a syntheti=
+c test fixture. Names, references and addresses are made up.</p></body></ht=
+ml>
+
+--000000000000c7e1249ffc03--

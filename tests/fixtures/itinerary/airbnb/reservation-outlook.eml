@@ -1,0 +1,61 @@
+MIME-Version: 1.0
+Date: Fri, 12 Feb 2027 08:14:22 +1100
+Message-ID: <fwd80@mail.gmail.com>
+From: Sam Example <sam.example.md@gmail.com>
+To: dr-0123456789abcdef0123@receipts.example.test
+Subject: FW: Reservation confirmed - Sunny riverside apartment with city views
+Content-Type: multipart/alternative; boundary="000000000000d1fe173d08e9"
+
+--000000000000d1fe173d08e9
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+
+
+________________________________
+From: Airbnb <automated@airbnb.example>
+Sent: Wednesday, 10 February 2027 6:41 PM
+To: Sam Example <sam.example.md@gmail.com>
+Subject: Reservation confirmed - Sunny riverside apartment with city views
+
+Reservation confirmed
+
+You're going to Brisbane!
+Sunny riverside apartment with city views
+Entire rental unit hosted by Mia
+
+Check-in            Checkout
+Thu, 4 Mar 2027     Sun, 7 Mar 2027
+3:00 pm             10:00 am
+
+Address
+12 Example Lane, Kangaroo Point QLD 4169, Australia
+
+Guests
+1 adult
+
+Confirmation code
+HMQ4T8X2ZP
+
+This is a synthetic test fixture. Names, references and addresses are made =
+up.
+
+
+--000000000000d1fe173d08e9
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div><br></div><hr style=3D"display:inline-block;width:98%"><div id=3D"divR=
+plyFwdMsg"><b>From:</b> Airbnb &lt;automated@airbnb.example><br><b>Sent:</b=
+> Wednesday, 10 February 2027 6:41 PM<br><b>To:</b> Sam Example<br><b>Subje=
+ct:</b> Reservation confirmed - Sunny riverside apartment with city views</=
+div><div><div>Reservation confirmed</div><br><div>You're going to Brisbane!=
+</div><div>Sunny riverside apartment with city views</div><div>Entire renta=
+l unit hosted by Mia</div><br><div>Check-in            Checkout</div><div>T=
+hu, 4 Mar 2027     Sun, 7 Mar 2027</div><div>3:00 pm             10:00 am</=
+div><br><div>Address</div><div>12 Example Lane, Kangaroo Point QLD 4169, Au=
+stralia</div><br><div>Guests</div><div>1 adult</div><br><div>Confirmation c=
+ode</div><div>HMQ4T8X2ZP</div><p style=3D"color:#777">This is a synthetic t=
+est fixture. Names, references and addresses are made up.</p></div>
+
+--000000000000d1fe173d08e9--

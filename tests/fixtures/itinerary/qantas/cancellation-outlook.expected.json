@@ -1,0 +1,8 @@
+{
+  "provenance": "synthetic",
+  "door": "forward",
+  "wrapper": "outlook",
+  "type": "negative",
+  "items": [],
+  "note": "A Qantas cancellation. A cancellation creates nothing until slice 5 matches it to a booking held (spec 4.3)."
+}

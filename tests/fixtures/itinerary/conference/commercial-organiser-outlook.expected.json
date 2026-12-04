@@ -1,0 +1,17 @@
+{
+  "provenance": "synthetic",
+  "door": "forward",
+  "wrapper": "outlook",
+  "type": "booking",
+  "items": [
+    {
+      "kind": "event",
+      "critical": {
+        "name": "Australasian Example Surgical Congress 2027",
+        "start": "2027-05-12",
+        "end": "2027-05-14"
+      }
+    }
+  ],
+  "note": "A commercial organiser: \"Dates: Wednesday 12 May – Friday 14 May 2027\"."
+}

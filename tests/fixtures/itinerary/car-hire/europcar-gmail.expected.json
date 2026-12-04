@@ -1,0 +1,20 @@
+{
+  "provenance": "synthetic",
+  "door": "forward",
+  "wrapper": "gmail",
+  "type": "booking",
+  "items": [
+    {
+      "kind": "car",
+      "critical": {
+        "company": "Europcar",
+        "pickup": "AKL",
+        "pickupTime": "2027-03-09T15:10",
+        "return": "AKL",
+        "returnTime": "2027-03-13T12:00",
+        "ref": "1094482231"
+      }
+    }
+  ],
+  "note": "Europcar: pick-up and return as labelled blocks."
+}

@@ -1,0 +1,51 @@
+MIME-Version: 1.0
+Date: Fri, 12 Feb 2027 08:14:22 +1100
+Message-ID: <fwd98@mail.gmail.com>
+From: Sam Example <sam.example.md@gmail.com>
+To: dr-0123456789abcdef0123@receipts.example.test
+Subject: Fwd: Your Northern Explorer booking GJ88213
+Content-Type: multipart/alternative; boundary="000000000000e2ef524fbf3d"
+
+--000000000000e2ef524fbf3d
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+---------- Forwarded message ---------
+From: Great Journeys New Zealand <bookings@greatjourneysnz.example>
+Date: Wed, 10 Feb 2027 at 18:41
+Subject: Your Northern Explorer booking GJ88213
+To: <sam.example.md@gmail.com>
+
+
+Great Journeys New Zealand
+
+Your Northern Explorer booking is confirmed.
+Booking reference: GJ88213
+
+Auckland Strand to Wellington
+Monday 15 March 2027
+Departs 7:45am
+Arrives 6:25pm
+Carriage C, seat 22
+
+This is a synthetic test fixture. Names, references and addresses are made =
+up.
+
+
+--000000000000e2ef524fbf3d
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"ltr"><br><div class=3D"gmail_quote"><div dir=3D"ltr" class=3D"g=
+mail_attr">---------- Forwarded message ---------<br>From: <strong class=3D=
+"gmail_sendername">Great Journeys New Zealand</strong> &lt;bookings@greatjo=
+urneysnz.example&gt;<br>Date: Wed, 10 Feb 2027 at 18:41<br>Subject: Your No=
+rthern Explorer booking GJ88213<br>To: &lt;sam.example.md@gmail.com&gt;<br>=
+</div><br><br><div>Great Journeys New Zealand</div><br><div>Your Northern E=
+xplorer booking is confirmed.</div><div>Booking reference: GJ88213</div><br=
+><div>Auckland Strand to Wellington</div><div>Monday 15 March 2027</div><di=
+v>Departs 7:45am</div><div>Arrives 6:25pm</div><div>Carriage C, seat 22</di=
+v><p style=3D"color:#777">This is a synthetic test fixture. Names, referenc=
+es and addresses are made up.</p></div></div>
+
+--000000000000e2ef524fbf3d--

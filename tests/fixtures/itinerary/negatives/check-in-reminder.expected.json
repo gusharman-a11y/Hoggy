@@ -1,0 +1,8 @@
+{
+  "provenance": "synthetic",
+  "door": "forward",
+  "wrapper": "gmail",
+  "type": "negative",
+  "items": [],
+  "note": "A check-in reminder for a leg already held: it must update that leg, not add one (slice 5). It states one time, so no new leg is read."
+}

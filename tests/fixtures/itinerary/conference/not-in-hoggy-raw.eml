@@ -1,0 +1,37 @@
+MIME-Version: 1.0
+Date: Wed, 10 Feb 2027 18:41:00 +1100
+Message-ID: <201da4799b631d94e80d3d230b0e4dc3@mail.example>
+From: Northern Rivers GP Network <events@nrgp.example>
+To: Sam Example <sam.example.md@gmail.com>
+Subject: Registration confirmed: Northern Rivers GP Day 2027
+Content-Type: multipart/alternative; boundary="00000000000092cc227532d1"
+
+--00000000000092cc227532d1
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+Hi Sam,
+
+Registration confirmed: Northern Rivers GP Day 2027
+
+When: Saturday 20 March 2027, 8:30am to 4:30pm
+Where: Ballina RSL, 1 Grant St, Ballina NSW 2478
+Booking number: NRGP-3381
+
+This is a synthetic test fixture. Names, references and addresses are made =
+up.
+
+
+--00000000000092cc227532d1
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html><html><head><meta charset=3D"utf-8"></head><body style=3D"fo=
+nt-family:Arial,sans-serif"><div>Hi Sam,</div><br><div>Registration confirm=
+ed: Northern Rivers GP Day 2027</div><br><div>When: Saturday 20 March 2027,=
+ 8:30am to 4:30pm</div><div>Where: Ballina RSL, 1 Grant St, Ballina NSW 247=
+8</div><div>Booking number: NRGP-3381</div><p style=3D"color:#777">This is =
+a synthetic test fixture. Names, references and addresses are made up.</p><=
+/body></html>
+
+--00000000000092cc227532d1--

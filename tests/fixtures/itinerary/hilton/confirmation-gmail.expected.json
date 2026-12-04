@@ -1,0 +1,18 @@
+{
+  "provenance": "synthetic",
+  "door": "forward",
+  "wrapper": "gmail",
+  "type": "booking",
+  "items": [
+    {
+      "kind": "stay",
+      "critical": {
+        "property": "Hilton Brisbane",
+        "checkin": "2027-03-04",
+        "checkout": "2027-03-07",
+        "ref": "3409918822"
+      }
+    }
+  ],
+  "note": "Hilton: \"Arrival Date\" and \"Departure Date\", Gmail forward."
+}

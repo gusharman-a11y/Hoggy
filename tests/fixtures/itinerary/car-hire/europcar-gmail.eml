@@ -1,0 +1,56 @@
+MIME-Version: 1.0
+Date: Fri, 12 Feb 2027 08:14:22 +1100
+Message-ID: <fwd94@mail.gmail.com>
+From: Sam Example <sam.example.md@gmail.com>
+To: dr-0123456789abcdef0123@receipts.example.test
+Subject: Fwd: Europcar reservation confirmed 1094482231
+Content-Type: multipart/alternative; boundary="00000000000098dce83da57b"
+
+--00000000000098dce83da57b
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+---------- Forwarded message ---------
+From: Europcar <reservations@europcar.example>
+Date: Wed, 10 Feb 2027 at 18:41
+Subject: Europcar reservation confirmed 1094482231
+To: <sam.example.md@gmail.com>
+
+
+Europcar reservation confirmed
+
+Reservation number: 1094482231
+Driver: Sam Example
+
+Pick-up
+Tuesday 9 March 2027, 15:10
+Auckland Airport (AKL)
+
+Return
+Saturday 13 March 2027, 12:00
+Auckland Airport (AKL)
+
+Vehicle: Toyota RAV4 or similar
+
+This is a synthetic test fixture. Names, references and addresses are made =
+up.
+
+
+--00000000000098dce83da57b
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"ltr"><br><div class=3D"gmail_quote"><div dir=3D"ltr" class=3D"g=
+mail_attr">---------- Forwarded message ---------<br>From: <strong class=3D=
+"gmail_sendername">Europcar</strong> &lt;reservations@europcar.example&gt;<=
+br>Date: Wed, 10 Feb 2027 at 18:41<br>Subject: Europcar reservation confirm=
+ed 1094482231<br>To: &lt;sam.example.md@gmail.com&gt;<br></div><br><br><div=
+>Europcar reservation confirmed</div><br><div>Reservation number: 109448223=
+1</div><div>Driver: Sam Example</div><br><div>Pick-up</div><div>Tuesday 9 M=
+arch 2027, 15:10</div><div>Auckland Airport (AKL)</div><br><div>Return</div=
+><div>Saturday 13 March 2027, 12:00</div><div>Auckland Airport (AKL)</div><=
+br><div>Vehicle: Toyota RAV4 or similar</div><p style=3D"color:#777">This i=
+s a synthetic test fixture. Names, references and addresses are made up.</p=
+></div></div>
+
+--00000000000098dce83da57b--

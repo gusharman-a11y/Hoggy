@@ -1,0 +1,61 @@
+MIME-Version: 1.0
+Date: Fri, 12 Feb 2027 08:14:22 +1100
+Message-ID: <fwd62@mail.gmail.com>
+From: Sam Example <sam.example.md@gmail.com>
+To: dr-0123456789abcdef0123@receipts.example.test
+Subject: FW: Your Air New Zealand booking 4RTX9K
+Content-Type: multipart/alternative; boundary="0000000000007f39f8317fbd"
+
+--0000000000007f39f8317fbd
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+
+
+________________________________
+From: Air New Zealand <airnz@airnz.example>
+Sent: Wednesday, 10 February 2027 6:41 PM
+To: Sam Example <sam.example.md@gmail.com>
+Subject: Your Air New Zealand booking 4RTX9K
+
+Kia ora Sam,
+
+Your booking is confirmed.
+
+Booking reference: 4RTX9K
+Passenger: Mr Sam Example
+
+Auckland to Wellington
+Thu 4 Mar =C2=B7 NZ 421
+Departs 7:00am =C2=B7 Arrives 8:05am
+Seat 12A
+
+Wellington to Auckland
+Sun 7 Mar =C2=B7 NZ 450
+Departs 5:00pm =C2=B7 Arrives 6:05pm
+Seat 14C
+
+Check in online from 24 hours before departure.
+
+This is a synthetic test fixture. Names, references and addresses are made =
+up.
+
+
+--0000000000007f39f8317fbd
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div><br></div><hr style=3D"display:inline-block;width:98%"><div id=3D"divR=
+plyFwdMsg"><b>From:</b> Air New Zealand &lt;airnz@airnz.example><br><b>Sent=
+:</b> Wednesday, 10 February 2027 6:41 PM<br><b>To:</b> Sam Example<br><b>S=
+ubject:</b> Your Air New Zealand booking 4RTX9K</div><div><div>Kia ora Sam,=
+</div><br><div>Your booking is confirmed.</div><br><div>Booking reference: =
+4RTX9K</div><div>Passenger: Mr Sam Example</div><br><div>Auckland to Wellin=
+gton</div><div>Thu 4 Mar =C2=B7 NZ 421</div><div>Departs 7:00am =C2=B7 Arri=
+ves 8:05am</div><div>Seat 12A</div><br><div>Wellington to Auckland</div><di=
+v>Sun 7 Mar =C2=B7 NZ 450</div><div>Departs 5:00pm =C2=B7 Arrives 6:05pm</d=
+iv><div>Seat 14C</div><br><div>Check in online from 24 hours before departu=
+re.</div><p style=3D"color:#777">This is a synthetic test fixture. Names, r=
+eferences and addresses are made up.</p></div>
+
+--0000000000007f39f8317fbd--

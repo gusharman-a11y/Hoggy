@@ -1,0 +1,19 @@
+{
+  "provenance": "synthetic",
+  "door": "forward",
+  "wrapper": "outlook",
+  "type": "booking",
+  "items": [
+    {
+      "kind": "rail",
+      "critical": {
+        "operator": "V/Line",
+        "from": "Melbourne (Southern Cross)",
+        "to": "Bendigo",
+        "start": "2027-03-13T10:05",
+        "end": "2027-03-13T12:02"
+      }
+    }
+  ],
+  "note": "V/Line, Outlook forward."
+}

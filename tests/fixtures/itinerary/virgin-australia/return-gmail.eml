@@ -1,0 +1,56 @@
+MIME-Version: 1.0
+Date: Fri, 12 Feb 2027 08:14:22 +1100
+Message-ID: <fwd58@mail.gmail.com>
+From: Sam Example <sam.example.md@gmail.com>
+To: dr-0123456789abcdef0123@receipts.example.test
+Subject: Fwd: Your Virgin Australia booking VJ7PQR
+Content-Type: multipart/alternative; boundary="00000000000072b32a1f754b"
+
+--00000000000072b32a1f754b
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+---------- Forwarded message ---------
+From: Virgin Australia <noreply@virginaustralia.example>
+Date: Wed, 10 Feb 2027 at 18:41
+Subject: Your Virgin Australia booking VJ7PQR
+To: <sam.example.md@gmail.com>
+
+
+Your Virgin Australia booking is confirmed
+
+Booking reference  VJ7PQR
+Guest  Mr Sam Example
+
+Departing flight
+VA921  MEL =E2=86=92 BNE  Tue 16 Feb 2027  Departs 6:00am  Arrives 7:25am  =
+Economy Lite
+Return flight
+VA934  BNE =E2=86=92 MEL  Fri 19 Feb 2027  Departs 6:30pm  Arrives 9:15pm  =
+Economy Lite
+
+Baggage: 23kg checked, 7kg carry-on.
+
+This is a synthetic test fixture. Names, references and addresses are made =
+up.
+
+
+--00000000000072b32a1f754b
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"ltr"><br><div class=3D"gmail_quote"><div dir=3D"ltr" class=3D"g=
+mail_attr">---------- Forwarded message ---------<br>From: <strong class=3D=
+"gmail_sendername">Virgin Australia</strong> &lt;noreply@virginaustralia.ex=
+ample&gt;<br>Date: Wed, 10 Feb 2027 at 18:41<br>Subject: Your Virgin Austra=
+lia booking VJ7PQR<br>To: &lt;sam.example.md@gmail.com&gt;<br></div><br><br=
+><div>Your Virgin Australia booking is confirmed</div><br><div>Booking refe=
+rence  VJ7PQR</div><div>Guest  Mr Sam Example</div><br><div>Departing fligh=
+t</div><div>VA921  MEL =E2=86=92 BNE  Tue 16 Feb 2027  Departs 6:00am  Arri=
+ves 7:25am  Economy Lite</div><div>Return flight</div><div>VA934  BNE =E2=
+=86=92 MEL  Fri 19 Feb 2027  Departs 6:30pm  Arrives 9:15pm  Economy Lite</=
+div><br><div>Baggage: 23kg checked, 7kg carry-on.</div><p style=3D"color:#7=
+77">This is a synthetic test fixture. Names, references and addresses are m=
+ade up.</p></div></div>
+
+--00000000000072b32a1f754b--

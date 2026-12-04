@@ -1,0 +1,62 @@
+MIME-Version: 1.0
+Date: Fri, 12 Feb 2027 08:14:22 +1100
+Message-ID: <fwd54@mail.gmail.com>
+From: Sam Example <sam.example.md@gmail.com>
+To: dr-0123456789abcdef0123@receipts.example.test
+Subject: Fwd: Important: your Qantas flight time has changed (M8QRT4)
+Content-Type: multipart/alternative; boundary="000000000000d82c8d1619ad"
+
+--000000000000d82c8d1619ad
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+---------- Forwarded message ---------
+From: Qantas <bookings@qantas.example>
+Date: Wed, 10 Feb 2027 at 18:41
+Subject: Important: your Qantas flight time has changed (M8QRT4)
+To: <sam.example.md@gmail.com>
+
+
+Hi Sam,
+
+We've had to change your flight. Please check your new itinerary below.
+
+Booking reference: M8QRT4
+
+Previous flight
+QF 610  Thursday 04 March 2027
+Depart  Melbourne (MEL) 07:00
+Arrive  Brisbane (BNE) 08:20
+
+New flight
+QF 612  Thursday 04 March 2027
+Depart  Melbourne (MEL) 08:00
+Arrive  Brisbane (BNE) 09:20
+
+If the new time doesn't suit you, you can change your booking at no extra c=
+ost in Manage Booking.
+
+This is a synthetic test fixture. Names, references and addresses are made =
+up.
+
+
+--000000000000d82c8d1619ad
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"ltr"><br><div class=3D"gmail_quote"><div dir=3D"ltr" class=3D"g=
+mail_attr">---------- Forwarded message ---------<br>From: <strong class=3D=
+"gmail_sendername">Qantas</strong> &lt;bookings@qantas.example&gt;<br>Date:=
+ Wed, 10 Feb 2027 at 18:41<br>Subject: Important: your Qantas flight time h=
+as changed (M8QRT4)<br>To: &lt;sam.example.md@gmail.com&gt;<br></div><br><b=
+r><div>Hi Sam,</div><br><div>We've had to change your flight. Please check =
+your new itinerary below.</div><br><div>Booking reference: M8QRT4</div><br>=
+<div>Previous flight</div><div>QF 610  Thursday 04 March 2027</div><div>Dep=
+art  Melbourne (MEL) 07:00</div><div>Arrive  Brisbane (BNE) 08:20</div><br>=
+<div>New flight</div><div>QF 612  Thursday 04 March 2027</div><div>Depart  =
+Melbourne (MEL) 08:00</div><div>Arrive  Brisbane (BNE) 09:20</div><br><div>=
+If the new time doesn't suit you, you can change your booking at no extra c=
+ost in Manage Booking.</div><p style=3D"color:#777">This is a synthetic tes=
+t fixture. Names, references and addresses are made up.</p></div></div>
+
+--000000000000d82c8d1619ad--

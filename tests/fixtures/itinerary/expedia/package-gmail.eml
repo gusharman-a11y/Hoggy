@@ -1,0 +1,70 @@
+MIME-Version: 1.0
+Date: Fri, 12 Feb 2027 08:14:22 +1100
+Message-ID: <fwd72@mail.gmail.com>
+From: Sam Example <sam.example.md@gmail.com>
+To: dr-0123456789abcdef0123@receipts.example.test
+Subject: Fwd: Expedia travel confirmation - Canberra - (Itinerary # 73011458823)
+Content-Type: multipart/alternative; boundary="000000000000e2c420d928d4"
+
+--000000000000e2c420d928d4
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+---------- Forwarded message ---------
+From: Expedia <travel@expedia.example>
+Date: Fri, 12 Feb 2027 at 09:00
+Subject: Expedia travel confirmation - Canberra - (Itinerary # 73011458823)
+To: <sam.example.md@gmail.com>
+
+
+Your trip is booked!
+
+Itinerary # 73011458823
+Canberra, Mar 9 =E2=80=93 Mar 12, 2027
+
+Flights
+Departure  Tue, Mar 9
+Virgin Australia 1302 =C2=B7 Economy
+Melbourne (MEL) 7:40am =E2=86=92 Canberra (CBR) 8:55am
+Virgin Australia confirmation code: VB4RTN
+
+Return  Fri, Mar 12
+Virgin Australia 1319 =C2=B7 Economy
+Canberra (CBR) 5:15pm =E2=86=92 Melbourne (MEL) 6:30pm
+
+Hotel
+Hotel Realm
+18 National Circuit, Barton ACT 2600, Australia
+Check-in: Tue, Mar 9 (3:00pm)
+Check-out: Fri, Mar 12 (11:00am)
+Hotel confirmation number: 4482916
+
+Traveller: Sam Example
+
+This is a synthetic test fixture. Names, references and addresses are made =
+up.
+
+
+--000000000000e2c420d928d4
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"ltr"><br><div class=3D"gmail_quote"><div dir=3D"ltr" class=3D"g=
+mail_attr">---------- Forwarded message ---------<br>From: <strong class=3D=
+"gmail_sendername">Expedia</strong> &lt;travel@expedia.example&gt;<br>Date:=
+ Fri, 12 Feb 2027 at 09:00<br>Subject: Expedia travel confirmation - Canber=
+ra - (Itinerary # 73011458823)<br>To: &lt;sam.example.md@gmail.com&gt;<br><=
+/div><br><br><div>Your trip is booked!</div><br><div>Itinerary # 7301145882=
+3</div><div>Canberra, Mar 9 =E2=80=93 Mar 12, 2027</div><br><div>Flights</d=
+iv><div>Departure  Tue, Mar 9</div><div>Virgin Australia 1302 =C2=B7 Econom=
+y</div><div>Melbourne (MEL) 7:40am =E2=86=92 Canberra (CBR) 8:55am</div><di=
+v>Virgin Australia confirmation code: VB4RTN</div><br><div>Return  Fri, Mar=
+ 12</div><div>Virgin Australia 1319 =C2=B7 Economy</div><div>Canberra (CBR)=
+ 5:15pm =E2=86=92 Melbourne (MEL) 6:30pm</div><br><div>Hotel</div><div>Hote=
+l Realm</div><div>18 National Circuit, Barton ACT 2600, Australia</div><div=
+>Check-in: Tue, Mar 9 (3:00pm)</div><div>Check-out: Fri, Mar 12 (11:00am)</=
+div><div>Hotel confirmation number: 4482916</div><br><div>Traveller: Sam Ex=
+ample</div><p style=3D"color:#777">This is a synthetic test fixture. Names,=
+ references and addresses are made up.</p></div></div>
+
+--000000000000e2c420d928d4--

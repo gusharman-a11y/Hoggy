@@ -1,0 +1,59 @@
+MIME-Version: 1.0
+Date: Fri, 12 Feb 2027 09:00:00 +1100
+Message-ID: <62963c0729d6b08a24eefadafb56e7fc@mail.example>
+From: Expedia <travel@expedia.example>
+To: Sam Example <sam.example.md@gmail.com>
+Subject: Expedia travel confirmation - Canberra - (Itinerary # 73011458823)
+Content-Type: multipart/alternative; boundary="000000000000d2ddea18f006"
+
+--000000000000d2ddea18f006
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+Your trip is booked!
+
+Itinerary # 73011458823
+Canberra, Mar 9 =E2=80=93 Mar 12, 2027
+
+Flights
+Departure  Tue, Mar 9
+Virgin Australia 1302 =C2=B7 Economy
+Melbourne (MEL) 7:40am =E2=86=92 Canberra (CBR) 8:55am
+Virgin Australia confirmation code: VB4RTN
+
+Return  Fri, Mar 12
+Virgin Australia 1319 =C2=B7 Economy
+Canberra (CBR) 5:15pm =E2=86=92 Melbourne (MEL) 6:30pm
+
+Hotel
+Hotel Realm
+18 National Circuit, Barton ACT 2600, Australia
+Check-in: Tue, Mar 9 (3:00pm)
+Check-out: Fri, Mar 12 (11:00am)
+Hotel confirmation number: 4482916
+
+Traveller: Sam Example
+
+This is a synthetic test fixture. Names, references and addresses are made =
+up.
+
+
+--000000000000d2ddea18f006
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html><html><head><meta charset=3D"utf-8"></head><body style=3D"fo=
+nt-family:Arial,sans-serif"><div>Your trip is booked!</div><br><div>Itinera=
+ry # 73011458823</div><div>Canberra, Mar 9 =E2=80=93 Mar 12, 2027</div><br>=
+<div>Flights</div><div>Departure  Tue, Mar 9</div><div>Virgin Australia 130=
+2 =C2=B7 Economy</div><div>Melbourne (MEL) 7:40am =E2=86=92 Canberra (CBR) =
+8:55am</div><div>Virgin Australia confirmation code: VB4RTN</div><br><div>R=
+eturn  Fri, Mar 12</div><div>Virgin Australia 1319 =C2=B7 Economy</div><div=
+>Canberra (CBR) 5:15pm =E2=86=92 Melbourne (MEL) 6:30pm</div><br><div>Hotel=
+</div><div>Hotel Realm</div><div>18 National Circuit, Barton ACT 2600, Aust=
+ralia</div><div>Check-in: Tue, Mar 9 (3:00pm)</div><div>Check-out: Fri, Mar=
+ 12 (11:00am)</div><div>Hotel confirmation number: 4482916</div><br><div>Tr=
+aveller: Sam Example</div><p style=3D"color:#777">This is a synthetic test =
+fixture. Names, references and addresses are made up.</p></body></html>
+
+--000000000000d2ddea18f006--

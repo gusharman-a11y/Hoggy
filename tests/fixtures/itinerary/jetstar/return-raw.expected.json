@@ -1,0 +1,31 @@
+{
+  "provenance": "synthetic",
+  "door": "upload",
+  "wrapper": "raw",
+  "type": "booking",
+  "items": [
+    {
+      "kind": "flight",
+      "critical": {
+        "flight": "JQ501",
+        "from": "MEL",
+        "to": "OOL",
+        "start": "2027-03-11T06:05",
+        "end": "2027-03-11T07:55",
+        "ref": "JR4TPN"
+      }
+    },
+    {
+      "kind": "flight",
+      "critical": {
+        "flight": "JQ512",
+        "from": "OOL",
+        "to": "MEL",
+        "start": "2027-03-14T19:40",
+        "end": "2027-03-14T23:10",
+        "ref": "JR4TPN"
+      }
+    }
+  ],
+  "note": "Jetstar layout: airports named (Tullamarine, Coolangatta), no codes."
+}

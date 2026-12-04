@@ -1,0 +1,46 @@
+MIME-Version: 1.0
+Date: Wed, 10 Feb 2027 18:41:00 +1100
+Message-ID: <99c9449ac11e4028093bf00e262f9ec4@mail.example>
+From: Jetstar <noreply@jetstar.example>
+To: Sam Example <sam.example.md@gmail.com>
+Subject: Your Jetstar itinerary JR4TPN
+Content-Type: multipart/alternative; boundary="000000000000ea5d2f1c4608"
+
+--000000000000ea5d2f1c4608
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+Jetstar Itinerary
+
+Booking reference JR4TPN
+Passenger: Mr Sam Example
+
+Thu 11 Mar 2027
+JQ501  Melbourne (Tullamarine) T4 6:05am =E2=86=92 Gold Coast (Coolangatta)=
+ 7:55am
+
+Sun 14 Mar 2027
+JQ512  Gold Coast (Coolangatta) 7:40pm =E2=86=92 Melbourne (Tullamarine) T4=
+ 11:10pm
+
+Bags: 1 x 20kg checked.
+
+This is a synthetic test fixture. Names, references and addresses are made =
+up.
+
+
+--000000000000ea5d2f1c4608
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html><html><head><meta charset=3D"utf-8"></head><body style=3D"fo=
+nt-family:Arial,sans-serif"><div>Jetstar Itinerary</div><br><div>Booking re=
+ference JR4TPN</div><div>Passenger: Mr Sam Example</div><br><div>Thu 11 Mar=
+ 2027</div><div>JQ501  Melbourne (Tullamarine) T4 6:05am =E2=86=92 Gold Coa=
+st (Coolangatta) 7:55am</div><br><div>Sun 14 Mar 2027</div><div>JQ512  Gold=
+ Coast (Coolangatta) 7:40pm =E2=86=92 Melbourne (Tullamarine) T4 11:10pm</d=
+iv><br><div>Bags: 1 x 20kg checked.</div><p style=3D"color:#777">This is a =
+synthetic test fixture. Names, references and addresses are made up.</p></b=
+ody></html>
+
+--000000000000ea5d2f1c4608--

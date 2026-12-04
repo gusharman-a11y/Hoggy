@@ -1,0 +1,18 @@
+{
+  "provenance": "synthetic",
+  "door": "forward",
+  "wrapper": "gmail",
+  "type": "booking",
+  "items": [
+    {
+      "kind": "stay",
+      "critical": {
+        "property": "Sunny riverside apartment with city views",
+        "checkin": "2027-03-04",
+        "checkout": "2027-03-07",
+        "ref": "HMQ4T8X2ZP"
+      }
+    }
+  ],
+  "note": "Airbnb: the listing title is the property; check-in and checkout side by side."
+}

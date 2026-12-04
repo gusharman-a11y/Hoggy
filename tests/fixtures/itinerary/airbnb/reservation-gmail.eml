@@ -1,0 +1,62 @@
+MIME-Version: 1.0
+Date: Fri, 12 Feb 2027 08:14:22 +1100
+Message-ID: <fwd77@mail.gmail.com>
+From: Sam Example <sam.example.md@gmail.com>
+To: dr-0123456789abcdef0123@receipts.example.test
+Subject: Fwd: Reservation confirmed - Sunny riverside apartment with city views
+Content-Type: multipart/alternative; boundary="000000000000fbd7939d6749"
+
+--000000000000fbd7939d6749
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+---------- Forwarded message ---------
+From: Airbnb <automated@airbnb.example>
+Date: Wed, 10 Feb 2027 at 18:41
+Subject: Reservation confirmed - Sunny riverside apartment with city views
+To: <sam.example.md@gmail.com>
+
+
+Reservation confirmed
+
+You're going to Brisbane!
+Sunny riverside apartment with city views
+Entire rental unit hosted by Mia
+
+Check-in            Checkout
+Thu, 4 Mar 2027     Sun, 7 Mar 2027
+3:00 pm             10:00 am
+
+Address
+12 Example Lane, Kangaroo Point QLD 4169, Australia
+
+Guests
+1 adult
+
+Confirmation code
+HMQ4T8X2ZP
+
+This is a synthetic test fixture. Names, references and addresses are made =
+up.
+
+
+--000000000000fbd7939d6749
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"ltr"><br><div class=3D"gmail_quote"><div dir=3D"ltr" class=3D"g=
+mail_attr">---------- Forwarded message ---------<br>From: <strong class=3D=
+"gmail_sendername">Airbnb</strong> &lt;automated@airbnb.example&gt;<br>Date=
+: Wed, 10 Feb 2027 at 18:41<br>Subject: Reservation confirmed - Sunny river=
+side apartment with city views<br>To: &lt;sam.example.md@gmail.com&gt;<br><=
+/div><br><br><div>Reservation confirmed</div><br><div>You're going to Brisb=
+ane!</div><div>Sunny riverside apartment with city views</div><div>Entire r=
+ental unit hosted by Mia</div><br><div>Check-in            Checkout</div><d=
+iv>Thu, 4 Mar 2027     Sun, 7 Mar 2027</div><div>3:00 pm             10:00 =
+am</div><br><div>Address</div><div>12 Example Lane, Kangaroo Point QLD 4169=
+, Australia</div><br><div>Guests</div><div>1 adult</div><br><div>Confirmati=
+on code</div><div>HMQ4T8X2ZP</div><p style=3D"color:#777">This is a synthet=
+ic test fixture. Names, references and addresses are made up.</p></div></di=
+v>
+
+--000000000000fbd7939d6749--

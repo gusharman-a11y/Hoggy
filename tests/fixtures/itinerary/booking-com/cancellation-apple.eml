@@ -1,0 +1,55 @@
+MIME-Version: 1.0
+Date: Fri, 12 Feb 2027 08:14:22 +1100
+Message-ID: <fwd70@mail.gmail.com>
+From: Sam Example <sam.example.md@gmail.com>
+To: dr-0123456789abcdef0123@receipts.example.test
+Subject: Fwd: Your booking is cancelled - Novotel Brisbane South Bank
+Content-Type: multipart/alternative; boundary="00000000000014bfa6bb1487"
+
+--00000000000014bfa6bb1487
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+
+
+Begin forwarded message:
+
+From: Booking.com <noreply@booking.example>
+Subject: Your booking is cancelled - Novotel Brisbane South Bank
+Date: 10 February 2027 at 6:41:00 pm AEDT
+To: Sam Example <sam.example.md@gmail.com>
+
+Booking.com
+
+Your booking is cancelled.
+
+Novotel Brisbane South Bank
+Confirmation number: 4012.887.231
+Check-in  Friday, 5 March 2027
+Check-out  Sunday, 7 March 2027
+
+You won't be charged.
+
+Need help? Contact the property or visit the Booking.com help centre.
+
+This is a synthetic test fixture. Names, references and addresses are made =
+up.
+
+
+--00000000000014bfa6bb1487
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div><br><blockquote type=3D"cite"><div>Begin forwarded message:</div><br><=
+div><b>From: </b>Booking.com &lt;noreply@booking.example><br><b>Subject: </=
+b>Your booking is cancelled - Novotel Brisbane South Bank<br><b>Date: </b>1=
+0 February 2027 at 6:41:00 pm AEDT<br><b>To: </b>Sam Example</div><br><div>=
+Booking.com</div><br><div>Your booking is cancelled.</div><br><div>Novotel =
+Brisbane South Bank</div><div>Confirmation number: 4012.887.231</div><div>C=
+heck-in  Friday, 5 March 2027</div><div>Check-out  Sunday, 7 March 2027</di=
+v><br><div>You won't be charged.</div><br><div>Need help? Contact the prope=
+rty or visit the Booking.com help centre.</div><p style=3D"color:#777">This=
+ is a synthetic test fixture. Names, references and addresses are made up.<=
+/p></blockquote></div>
+
+--00000000000014bfa6bb1487--

@@ -1,0 +1,20 @@
+{
+  "provenance": "synthetic",
+  "door": "forward",
+  "wrapper": "gmail",
+  "type": "booking",
+  "items": [
+    {
+      "kind": "flight",
+      "critical": {
+        "flight": "QF612",
+        "from": "MEL",
+        "to": "BNE",
+        "start": "2027-03-04T08:00",
+        "end": "2027-03-04T09:20",
+        "ref": "M8QRT4"
+      }
+    }
+  ],
+  "note": "A schedule change: the previous flight is listed above the new one. Only the new flight is read; slice 5 updates the booking held."
+}

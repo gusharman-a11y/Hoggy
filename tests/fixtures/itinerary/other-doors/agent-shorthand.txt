@@ -1,0 +1,9 @@
+Hi Sam, as discussed, you're booked:
+
+QF 438 Y 04MAR SYDMEL HK1 0700 0835
+QF 459 Y 07MAR MELSYD HK1 1800 1930
+
+Booking ref P4HVNQ. Shout if anything needs changing.
+Jo (Example Corporate Travel)
+
+This is a synthetic test fixture. Names, references and addresses are made up.

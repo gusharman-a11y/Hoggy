@@ -1,0 +1,20 @@
+{
+  "provenance": "synthetic",
+  "door": "forward",
+  "wrapper": "outlook",
+  "type": "booking",
+  "items": [
+    {
+      "kind": "flight",
+      "critical": {
+        "flight": "VA1302",
+        "from": "CBR",
+        "to": "MEL",
+        "start": "2027-03-21T09:10",
+        "end": "2027-03-21T10:25",
+        "ref": "VQ8RTD"
+      }
+    }
+  ],
+  "note": "A retime written \"Was:\" and \"Now:\". Only the new times are read; slice 5 updates the booking held."
+}
