@@ -3,11 +3,13 @@
    each item's done-check, at 390x844 and 1280x900, light and dark. Every run: 0 console errors, no sideways scroll, axe
    serious/critical 0. Screenshots (deviceScaleFactor 1) go to the folder given, else docs/pm/shots/improve-r2/.
    Not part of npm test:  node tests/e2e/improve-r2.js [section names, default all] [screenshot folder]
-   Sections: n1 n2 n3 n4 6 7 8 9 10; round 2b: m1 m2 x (one count, "mar 27", bad address) 19 (language). Starts its own server on a throwaway SQLite folder. Exits 1 on any failed check. */
+   Sections: n1 n2 n3 n4 6 7 8 9 10; round 2b: m1 m2 x (one count, "mar 27", bad address) 19 (language);
+   round 2c: hdr (the header's text contrast at every scroll position), l1 (the language note counts what it hid). Starts its own server on a throwaway SQLite folder. Exits 1 on any failed check. */
 const { chromium } = require('playwright');
+const HSR = require('../../lib/search.js');
 const { spawn } = require('node:child_process'), path = require('node:path'), fs = require('node:fs'), os = require('node:os');
 const ROOT = path.join(__dirname, '..', '..'), AXE = require.resolve('axe-core/axe.min.js', { paths: [ROOT] }), ARGS = process.argv.slice(2);
-const NAMES = ['n1', 'n2', 'n3', 'n4', '6', '7', '8', '9', '10', 'm1', 'm2', 'x', '19'];
+const NAMES = ['n1', 'n2', 'n3', 'n4', '6', '7', '8', '9', '10', 'm1', 'm2', 'x', '19', 'hdr', 'l1', 'l2'];
 const ONLY = ARGS.filter(a => NAMES.includes(a)), want = n => !ONLY.length || ONLY.includes(n);
 const SHOTS = path.resolve(ARGS.find(a => !NAMES.includes(a)) || path.join(ROOT, 'docs/pm/shots/improve-r2'));
 const RUNS0 = [['phone', { width: 390, height: 844 }, 'light'], ['desktop', { width: 1280, height: 900 }, 'light'], ['phone-dark', { width: 390, height: 844 }, 'dark'], ['desktop-dark', { width: 1280, height: 900 }, 'dark']];
@@ -41,10 +43,9 @@ const check = (item, tag, name, ok, detail = '') => { results.push({ item, tag, 
         return { ctx, p };
       };
       const shot = async (p, name) => { await p.waitForTimeout(500); await p.screenshot({ path: path.join(SHOTS, `${tag}-${name}.png`) }); };
-      /* a finding must hold on a second look 1 s later: a page mid cross-fade (a redraw after sign-in) reads as low contrast */
       const axe = async (p, where) => { await p.waitForTimeout(300); await p.addScriptTag({ path: AXE });
         const run = () => p.evaluate(async () => (await window.axe.run(document, { resultTypes: ['violations'] })).violations.filter(v => ['serious', 'critical'].includes(v.impact)).map(v => v.id + ' ' + v.nodes.slice(0, 2).map(n => n.target.join(' ')).join(' | ')));
-        let v = await run(); if (v.length) { console.log(`axe re-read used: ${tag} · ${where} · ${v[0]}`); await p.waitForTimeout(1000); v = await run(); } /* S5: said when it fires */ for (const x of v) axeHits.push(`${where}: ${x}`); };
+        const v = await run(); for (const x of v) axeHits.push(`${where}: ${x}`); };
       const side = async (p, where) => { if (!(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1))) sideways.push(where); };
 
       if (want('n1')) {
@@ -358,7 +359,8 @@ const check = (item, tag, name, ok, detail = '') => { results.push({ item, tag, 
         check('19', tag, 'Discover default: none of the first 240 cards is in another language', d0.length >= 48 && !d0.some(id => other.has(id)), String(d0.length));
         await p.fill('#q', 'Kongresi'); await p.waitForTimeout(500);
         const note = await p.evaluate(() => { const n = document.querySelector('#langnote'); return n && !n.hidden ? n.textContent : ''; });
-        check('19', tag, 'a search that only finds other languages offers "+N in other languages"', /^\+[\d,]+ in other languages$/.test(note), note);
+        const kk = (() => { const d = new Date().toLocaleDateString('en-CA', { timeZone: 'Europe/London' }), r = HSR.search(LIST.filter(c => c.end >= d && c.listing !== 'course' && c.lang && c.lang !== 'en' && c.countryCode !== 'AU' && c.countryCode !== 'NZ'), 'Kongresi', {}); return r.exact ? r.rows.length : 0; })();
+        check('19', tag, `"Kongresi": the note offers the ${kk} rows it hid`, kk > 0 && (note === `+${kk.toLocaleString('en-AU')} in other languages` || note === `${kk.toLocaleString('en-AU')} result${kk === 1 ? '' : 's'} in other languages · Show all languages`), note);
         await side(p, '19 note'); await axe(p, 'discover, language note'); await shot(p, '19-language-note');
         await p.click('#langnote [data-act=langall]'); await p.waitForTimeout(500);
         const c1 = await p.evaluate(() => [...document.querySelectorAll('#results > article.card[data-act=open]')].map(e => e.dataset.id));
@@ -377,6 +379,53 @@ const check = (item, tag, name, ok, detail = '') => { results.push({ item, tag, 
         const a2 = await s.p.textContent('#count');
         check('19', tag, 'Australia: the same rows with or without the language filter', a1 === a2, `${a1} / ${a2}`);
         await s.ctx.close();
+      }
+
+      if (want('hdr')) {
+        /* A1 (r2c): the header's labels read at 4.5:1 over whatever has scrolled beneath, every 60 px from 0 to 2,400 */
+        const { ctx, p } = await open({ timezoneId: 'Europe/London' }); /* Anywhere: the longest list, the most posters */
+        await p.addInitScript(() => { try { localStorage.setItem('hoggy.lang', 'any'); } catch (e) { } });
+        const found = [];
+        for (const h of ['#/home', '#/discover']) {
+          await p.goto(B + '/' + h); await p.waitForSelector('#main article.card:not(.skel)'); await p.waitForTimeout(800);
+          await p.addScriptTag({ path: AXE });
+          for (let y = 0; y <= 2400; y += 60) {
+            await p.evaluate(y => window.scrollTo(0, y), y); await p.waitForTimeout(60);
+            const v = await p.evaluate(async () => { const r = await window.axe.run({ include: [['.side']] }, { runOnly: ['color-contrast'] }); return r.violations.flatMap(x => x.nodes.map(n => n.target.join(' '))); });
+            for (const t of v) found.push(`${h} @${y}: ${t}`);
+          }
+        }
+        check('hdr', tag, 'header text 4.5:1 over any content: Home and Discover, scroll 0 to 2,400 px every 60 px, 0 findings', !found.length, found.slice(0, 3).join(' | '));
+        await ctx.close();
+      }
+
+      if (want('l1') || want('l2')) {
+        /* L1, L2 (r2c): the note counts only what this list hid; browsing says it too; a meeting typed by its own name is shown */
+        /* Sydney, switched to Anywhere: the header counts on Sydney's date (one count), so the list must be on it too */
+        const day = new Date().toLocaleDateString('en-CA', { timeZone: 'Australia/Sydney' }), anz = c => c.countryCode === 'AU' || c.countryCode === 'NZ';
+        const up = LIST.filter(c => c.end >= day && c.listing !== 'course'), hid = up.filter(c => c.lang && c.lang !== 'en' && !anz(c));
+        const hiddenFor = q => { const r = HSR.search(hid, q, {}); return r.exact ? r.rows.length : 0; };
+        const { ctx, p } = await open();
+        await p.addInitScript(() => { try { localStorage.setItem('hoggy.scope', 'any'); } catch (e) { } });
+        const note = () => p.evaluate(() => { const n = document.querySelector('#langnote'); return n && !n.hidden ? n.textContent : ''; });
+        await p.goto(B + '/#/discover'); await p.waitForSelector('#results > article.card'); await p.waitForTimeout(500);
+        const head = +(await p.textContent('.page-head .note')).split(' ')[0].replace(/,/g, ''), res = +(await p.textContent('#count')).split(' ')[0].replace(/,/g, ''), n0 = await note();
+        check('l1', tag, `browsing Anywhere: "+${head - res} in other languages" = header minus results`, head - res > 0 && n0 === `+${(head - res).toLocaleString('en-AU')} in other languages`, `${head} - ${res} · ${n0}`);
+        await side(p, 'l1 browse'); await axe(p, 'discover, browse note'); await shot(p, 'l1-browse-note');
+        for (const q of ['cardiology germany', 'rheumatology', 'ASM']) {
+          await p.fill('#q', q); await p.waitForTimeout(500); const n = await note(), k = hiddenFor(q);
+          check('l1', tag, `"${q}": the note counts what this search hid (${k})`, k ? n === `+${k.toLocaleString('en-AU')} in other languages` : n === '', n || '(no note)');
+          if (q === 'cardiology germany') await shot(p, 'l1-cardiology-germany');
+        }
+        const dk = up.find(c => /^Deutscher Krebskongress/.test(c.name));
+        await p.fill('#q', 'Deutscher Krebskongress'); await p.waitForTimeout(600);
+        const r = await p.evaluate(() => ({ ids: [...document.querySelectorAll('#results > article.card[data-act=open]')].map(e => e.dataset.id), qn: document.querySelector('#qnote').hidden ? '' : document.querySelector('#qnote').textContent }));
+        const n2 = await note();
+        check('l2', tag, '"Deutscher Krebskongress": the meeting itself, "in other languages", no "Showing: deutscher"', dk && hid.includes(dk) ? r.ids.includes(dk.id) && /in other languages · Show all languages$/.test(n2) && !/Showing/.test(r.qn) : !/Showing: deutscher/.test(r.qn), `${r.ids.slice(0, 2).join(',')} · ${n2} · ${r.qn}`);
+        await side(p, 'l2'); await axe(p, 'discover, typed hidden meeting'); await shot(p, 'l2-deutscher-krebskongress');
+        await ctx.close();
+        const about = await (await fetch(B + '/about')).text();
+        check('l2', tag, '/about: "Shown by default: English or not stated."', /Shown by default: English or not stated\./.test(about));
       }
 
       if (want('n2')) {

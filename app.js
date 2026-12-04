@@ -1624,7 +1624,9 @@ function results() {
   if (UI.hol) L = L.filter(c => holHits(c, UI.hol).length);
   if (UI.cpd) L = L.filter(c => c.cpdVerified && c.cpdHours >= UI.cpd);
   if (UI.confirmed) L = L.filter(c => UI.confirmed === '2' ? dateEv(c) === 'confirmed' : c.datesConfirmed !== false);
-  const L0 = L.length; if (!langAll()) L = L.filter(inLang); const hidLang = L0 - L.length; /* other languages (item 19) */
+  /* other languages (item 19): HL is what the language default hid from this list; the note counts only what it hid from
+     what is on screen (r2c, L1) */
+  let HL = [], hidLang = 0, langOnly = false; if (!langAll()) { HL = L.filter(c => !inLang(c) && !isCourseDate(c)); L = L.filter(inLang); }
   const CD = L.filter(isCourseDate); L = L.filter(c => !isCourseDate(c)); /* course dates: only a search shows them, as courses (item 8) */
   /* "what do you want to do": still a list of conferences, narrowed to those with something on within 3 days */
   let TM = null;
@@ -1641,21 +1643,23 @@ function results() {
     const o = { country: homeCountry(), specialty: S.profile.specialty }, r = HSR.search(L, q, o);
     score = new Map(r.rows.map((c, i) => [c, r.scores[i]]));
     cm = COURSES.cat ? coursesInPlace(HC.searchCourses(COURSES.cat, q, COURSES.summary, o)) : [];
-    const cdr = TM ? { rows: [] } : HSR.search(CD, q, o);
+    const cdr = TM ? { rows: [] } : HSR.search(CD, q, o), hr = HL.length && !TM ? HSR.search(HL, q, o) : null;
+    hidLang = hr && hr.exact ? hr.rows.length : 0;
     if (r.exact) L = r.rows;
     else if (cm.length || (cdr.exact && cdr.rows.length)) L = [];
+    else if (hidLang) { L = hr.rows; langOnly = true; } /* L2: the meeting typed by name is in another language: show it, never a guess */
     else { L = r.rows; shown = r.used.join(' '); if (COURSES.cat) cm = coursesInPlace(HC.searchCourses(COURSES.cat, shown, COURSES.summary, o)); }
     const cdx = cdr.exact || !shown ? cdr : HSR.search(CD, shown, o); /* only rows that match every word used */
     cg = cdx.exact ? courseDateGroups(cdx.rows, cdx.scores, cm) : cg;
     if (UI.sort !== 'date') L.sort(srt[UI.sort]);
-  } else L.sort(srt[UI.sort]);
+  } else { L.sort(srt[UI.sort]); hidLang = TM ? 0 : HL.length; }
   drawTopList();
   if (!$('#results')) return;
   const sr = $('#scopeRow'); if (sr) sr.hidden = !!(q || UI.region || UI.country || UI.city);
   const qn = $('#qnote'); if (qn) { qn.hidden = !shown; qn.textContent = shown ? `No exact match. Showing: ${[shown, dq.said].filter(Boolean).join(' ')}` : ''; }
   const nc = cm.length + cg.cards.length;
   $('#count').textContent = `${L.length.toLocaleString('en-AU')} result${L.length === 1 ? '' : 's'}${nc ? ' · ' + plural(nc, 'course') : ''}${TM ? ` · ${HT.interestOf(UI.do).label.toLowerCase()} within 3 days` : ''}`;
-  const ln = $('#langnote'); if (ln) { const n = hidLang && (q || filtersOn()) ? hidLang : 0; ln.hidden = !n; ln.innerHTML = n ? `<button type="button" class="linkbtn" data-act="langall">+${n.toLocaleString('en-AU')} in other languages</button>` : ''; }
+  const ln = $('#langnote'); if (ln) { ln.hidden = !hidLang; ln.innerHTML = !hidLang ? '' : langOnly ? `${plural(hidLang, 'result')} in other languages · <button type="button" class="linkbtn" data-act="langall">Show all languages</button>` : `<button type="button" class="linkbtn" data-act="langall">+${hidLang.toLocaleString('en-AU')} in other languages</button>`; }
   const nf = [UI.region || UI.country || UI.city, whenOn(), langAll(), UI.hol, UI.cpd, UI.confirmed, UI.sort !== 'date', UI.spec !== 'All'].filter(Boolean).length, fn = $('#fN'), show = `Show ${L.length.toLocaleString('en-AU')} result${L.length === 1 ? '' : 's'}`; if (fn) { fn.hidden = !nf; fn.textContent = nf; } for (const b of [$('#fShow'), $('#sShow')]) if (b) b.textContent = show;
   const br = $('#browse'); if (br) br.hidden = filtersOn() || UI.sort !== 'date';
   if (MOTION) MOTION.scan($('#results'));

@@ -208,3 +208,20 @@ test('item 19 (r2b): a language for rows named in another language; English, unk
   assert.match(app, /const inLang = c => !c\.lang \|\| c\.lang === 'en' \|\| isANZ\(c\);/, 'AU/NZ rows always show');
   assert.match(app, /const upcoming = \(\) => \{ upcomingAll\(\); return \(langAll\(\) \? UPC\.list : UPC\.en\)\.slice\(\); \};/, 'Home shelves and Discover follow it');
 });
+
+/* ---------- round 2c (docs/pm/improve-review-r2b.md A1, L1, L2) ---------- */
+test('r2c A1: the bars behind text are near-opaque (labels keep 4.5:1 over any poster); the e2e has no axe re-read', () => {
+  const css = read('styles.css'), m = [...css.matchAll(/--bar-bg:rgba\(\d+,\d+,\d+,([\d.]+)\)/g)].map(x => +x[1]);
+  assert.ok(m.length === 3 && m.every(a => a >= 0.96), m.join(','));
+  const e2e = read('tests/e2e/improve-r2.js');
+  assert.doesNotMatch(e2e, /re-read|waitForTimeout\(1000\); v = await run\(\)/);
+  assert.match(e2e, /include: \[\['\.side'\]\]/, 'header contrast checked at every scroll position');
+});
+
+test('r2c L1, L2: the language note counts what this list hid; a meeting typed by name is shown, never a guess', () => {
+  const app = read('app.js');
+  assert.match(app, /hr = HL\.length && !TM \? HSR\.search\(HL, q, o\) : null;\n    hidLang = hr && hr\.exact \? hr\.rows\.length : 0;/);
+  assert.match(app, /else if \(hidLang\) \{ L = hr\.rows; langOnly = true; \}/, 'before any "No exact match" fallback');
+  assert.match(app, /\} else \{ L\.sort\(srt\[UI\.sort\]\); hidLang = TM \? 0 : HL\.length; \}/, 'browsing says it too');
+  assert.match(read('lib/pages.js'), /Shown by default: English or not stated\./);
+});
