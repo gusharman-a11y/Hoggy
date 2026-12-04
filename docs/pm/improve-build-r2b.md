@@ -38,6 +38,14 @@ Shots: `docs/pm/shots/improve-r2/` (deviceScaleFactor 1, prefixes `m1-`, `19-` f
 | `tests/e2e/client-ready.js` | passed |
 | `tests/e2e/perf.js`, local, 5 runs | median h1 **2,344 ms** · first card **3,150 ms** (2,996 to 3,191) · **488 KB** · second visit 4 KB. The same data before r2b (`7050ded`, measured alongside): 2,383 / 3,265 / **489 KB**. Weight did not grow |
 
+## Merged again before push
+
+`origin/data-combined` at `d85810e` (itinerary slice 5, reviews r10/r11) merged; one conflict, the `npm test` line in
+`package.json` (kept data-combined's r10 gate and added `tests/improve-r2.test.js`). Their `app.js`, `server.js` and
+`styles.css` changes touch the itinerary only. On the merged commit: `npm test` `# tests 248` · `# pass 246` · `# fail 0` ·
+`# skipped 2` (all gates through r10 pass); `tests/e2e/itinerary-trip.js` pass. The browser suites above ran on `14bb6c5`,
+before this merge.
+
 ## Notes
 
 - Language guesses are deliberately cautious: a name with any English meeting word stays "not stated" (shown). About
