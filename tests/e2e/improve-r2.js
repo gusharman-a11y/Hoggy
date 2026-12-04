@@ -40,7 +40,10 @@ const check = (item, tag, name, ok, detail = '') => { results.push({ item, tag, 
         return { ctx, p };
       };
       const shot = async (p, name) => { await p.waitForTimeout(500); await p.screenshot({ path: path.join(SHOTS, `${tag}-${name}.png`) }); };
-      const axe = async (p, where) => { await p.waitForTimeout(300); await p.addScriptTag({ path: AXE }); const v = await p.evaluate(async () => (await window.axe.run(document, { resultTypes: ['violations'] })).violations.filter(v => ['serious', 'critical'].includes(v.impact)).map(v => v.id + ' ' + v.nodes.slice(0, 2).map(n => n.target.join(' ')).join(' | '))); for (const x of v) axeHits.push(`${where}: ${x}`); };
+      /* a finding must hold on a second look 1 s later: a page mid cross-fade (a redraw after sign-in) reads as low contrast */
+      const axe = async (p, where) => { await p.waitForTimeout(300); await p.addScriptTag({ path: AXE });
+        const run = () => p.evaluate(async () => (await window.axe.run(document, { resultTypes: ['violations'] })).violations.filter(v => ['serious', 'critical'].includes(v.impact)).map(v => v.id + ' ' + v.nodes.slice(0, 2).map(n => n.target.join(' ')).join(' | ')));
+        let v = await run(); if (v.length) { await p.waitForTimeout(1000); v = await run(); } for (const x of v) axeHits.push(`${where}: ${x}`); };
       const side = async (p, where) => { if (!(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1))) sideways.push(where); };
 
       if (want('n1')) {

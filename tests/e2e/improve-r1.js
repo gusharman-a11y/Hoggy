@@ -93,6 +93,7 @@ async function search(p, q) { await p.fill('#q', q); await p.waitForTimeout(350)
         await p3.evaluate(() => { location.hash = '#/discover'; }); await p3.waitForSelector('#results article.card');
         await p3.fill('#q', 'emergency sydney'); await p3.waitForTimeout(400);
         await p3.click('#results article.card[data-id="swan-trauma-conference-2027"] .card-link'); await p3.waitForSelector('#overlay .dt');
+        await p3.waitForFunction(() => /“.+”/.test(document.querySelector('#overlay').textContent), null, { timeout: 8000 }).catch(() => { }); /* the sheet draws at once and fills in when the row arrives (F3) */
         const sheet = await p3.textContent('#overlay');
         check(3, tag, 'conference page has the full row (quote, blurb)', /“.+”/.test(sheet) && lists.some(u => /ids=swan-trauma-conference-2027/.test(u)), sheet.slice(0, 0));
         await p3.click('#overlay [data-act=plan]'); await p3.waitForTimeout(500);
