@@ -146,6 +146,37 @@ const check = (item, tag, name, ok, detail = '') => { results.push({ item, tag, 
         await ctx.close();
       }
 
+      if (want('7')) {
+        /* item 7: Add CPD entry. Every label inside the sheet; AU: no Māori themes, Type required, totals by type add up to
+           the dial; NZ: the themes as 44 px checkbox rows, no Type */
+        const inside = async p => { await p.waitForTimeout(700); return p.evaluate(() => { const sh = document.querySelector('#overlay .sheet').getBoundingClientRect();
+          return [...document.querySelectorAll('#overlay .sheet label, #overlay .sheet legend, #overlay .sheet .checks span')].map(e => { const r = e.getBoundingClientRect(); return { t: e.textContent.trim().slice(0, 30), ok: r.left >= sh.left - 0.5 && r.right <= sh.right + 0.5 && e.scrollWidth <= e.clientWidth + 1 }; }); }); };
+        const { ctx, p } = await open();
+        await p.goto(B + '/#/cpd'); await p.waitForSelector('.cpd-top'); await p.click('.page-head [data-act=addcpd]'); await p.waitForSelector('#overlay #c1');
+        let L = await inside(p), txt = await p.textContent('#overlay .sheet');
+        check('7', tag, 'AU (Sydney): every label fully inside the sheet', L.length >= 4 && L.every(x => x.ok), L.filter(x => !x.ok).map(x => x.t).join(', '));
+        check('7', tag, 'AU: no Māori themes; Type offers the three kinds', !/Māori|Te reo/.test(txt) && await p.locator('#c4 option').count() === 4 && await p.$eval('#c4', e => e.required));
+        await side(p, '7 add au'); await axe(p, 'add CPD entry (AU)'); await shot(p, '7-cpd-add-au');
+        await p.fill('#c1', 'Journal club'); await p.fill('#c3', '2'); await p.click('#sf button[type=submit]'); await p.waitForTimeout(300);
+        check('7', tag, 'AU: Type required (no entry saved without one)', await p.locator('#overlay #c1').count() === 1 && await p.evaluate(() => JSON.parse(localStorage.getItem('hoggy.v1') || '{"cpd":[]}').cpd.length === 0));
+        await p.selectOption('#c4', 'edu'); await p.click('#sf button[type=submit]'); await p.waitForSelector('#overlay', { state: 'hidden' });
+        for (const [t, h, ty] of [['Audit', '3.5', 'outcome'], ['Peer review', '1.5', 'review'], ['Course', '4', 'edu']]) {
+          await p.click('.page-head [data-act=addcpd]'); await p.waitForSelector('#overlay #c1'); await p.fill('#c1', t); await p.fill('#c3', h); await p.selectOption('#c4', ty); await p.click('#sf button[type=submit]'); await p.waitForSelector('#overlay', { state: 'hidden' });
+        }
+        await p.waitForTimeout(1500); const tt = await p.evaluate(() => ({ dial: parseFloat(document.querySelector('.cpd-top .fig').textContent), parts: [...document.querySelectorAll('.cpd-types div')].map(d => [d.querySelector('dt').textContent, parseFloat(d.querySelector('dd').textContent)]) }));
+        const sum = tt.parts.reduce((a, x) => a + x[1], 0);
+        check('7', tag, 'AU: totals by type add up to the dial', tt.dial === 11 && sum === tt.dial && JSON.stringify(tt.parts) === JSON.stringify([['Educational', 6], ['Reviewing performance', 1.5], ['Measuring outcomes', 3.5]]), JSON.stringify(tt));
+        await side(p, '7 cpd au'); await axe(p, 'CPD page with types'); await shot(p, '7-cpd-totals-au');
+        await ctx.close();
+        const nz = await open({ timezoneId: 'Pacific/Auckland', locale: 'en-NZ' });
+        await nz.p.goto(B + '/#/cpd'); await nz.p.waitForSelector('.cpd-top'); await nz.p.click('.page-head [data-act=addcpd]'); await nz.p.waitForSelector('#overlay #c1');
+        L = await inside(nz.p); txt = await nz.p.textContent('#overlay .sheet');
+        const rows = await nz.p.evaluate(() => [...document.querySelectorAll('#overlay .checks label')].map(l => { const r = l.getBoundingClientRect(), b = l.querySelector('input').getBoundingClientRect(), s = l.querySelector('span').getBoundingClientRect(); return r.height >= 44 && b.right <= s.left; }));
+        check('7', tag, 'NZ (Auckland): six theme rows, box left of the label, 44 px; every label inside; no Type', rows.length === 6 && rows.every(Boolean) && L.every(x => x.ok) && /Māori health/.test(txt) && !(await nz.p.locator('#c4').count()), JSON.stringify(rows) + ' ' + L.filter(x => !x.ok).map(x => x.t).join(', '));
+        await side(nz.p, '7 add nz'); await axe(nz.p, 'add CPD entry (NZ)'); await shot(nz.p, '7-cpd-add-nz');
+        await nz.ctx.close();
+      }
+
       if (want('n2')) {
         /* N2: Auckland, signed out: the first shelf leads with every NZ row it can have (up to 6), worked out from today's list */
         const { ctx, p } = await open({ timezoneId: 'Pacific/Auckland', locale: 'en-NZ' });

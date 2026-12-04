@@ -66,3 +66,21 @@ test('item 6: every one of the 71 specialties has a college entry (AU and NZ); s
   assert.match(app, /'Check college and home airport'/);
   assert.match(app, /region: prof\.region \}, profileFrom\(prof\)\)/, 'sign-up sets college, city and airport');
 });
+
+test('item 7: Add CPD entry: checkbox rows, NZ themes only in New Zealand, a required Type for Australia, totals by type', () => {
+  const app = read('app.js'), css = read('styles.css');
+  assert.match(app, /const themeBoxes = \(\) => NZ && nzDoc\(\) \? '<fieldset class="checks">/, 'NZ themes only for a doctor in New Zealand, in .checks rows');
+  assert.doesNotMatch(app, /<fieldset class="field"[^>]*><legend[^>]*>Counts toward/, 'not the old inline boxes that ran off the sheet');
+  assert.match(app, /const CPD_TYPES = \[\['edu', 'Educational'\], \['review', 'Reviewing performance'\], \['outcome', 'Measuring outcomes'\]\];/);
+  assert.match(app, /auDoc\(\) \? field\('c4', 'Type', `<select id="c4" name="type" required>/);
+  assert.match(app, /\.\.\.\(CPD_TYPES\.some\(t => t\[0\] === ty\) \? \{ type: ty \} : \{\}\)/);
+  assert.match(app, /<dl class="cpd-types">/);
+  assert.match(app, /\['Date', 'Activity', 'Type', 'Source', 'Hours'\]/, 'the export carries the type');
+  assert.match(css, /\.checks label\{display:flex;align-items:center;gap:12px;min-height:44px/);
+  /* the totals logic: parts add up to the year's total, entries without a type under "No type" */
+  const src = app.slice(app.indexOf('function cpdByType()'), app.indexOf('\n}\n', app.indexOf('function cpdByType()')) + 2);
+  const S = { profile: { cpdYear: 2026 }, cpd: [{ date: '2026-03-01', hours: 2, type: 'edu' }, { date: '2026-04-01', hours: 1.5, type: 'review' }, { date: '2026-05-01', hours: 3 }, { date: '2025-05-01', hours: 9, type: 'edu' }, { date: '2026-06-01', hours: 1, type: 'odd' }] };
+  const by = new Function('S', 'CPD_TYPES', src + '; return cpdByType();')(S, [['edu', 'Educational'], ['review', 'Reviewing performance'], ['outcome', 'Measuring outcomes']]);
+  assert.deepEqual(by.map(t => [t.l, t.h]), [['Educational', 2], ['Reviewing performance', 1.5], ['Measuring outcomes', 0], ['No type', 4]]);
+  assert.equal(by.reduce((a, t) => a + t.h, 0), 7.5);
+});

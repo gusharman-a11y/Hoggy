@@ -142,8 +142,20 @@ function ics(c) {
 }
 /* ---------- CPD ---------- */
 const NZ = window.HOGGY_CPD_NZ || null;
-const themeBoxes = () => NZ ? '<fieldset class="field" style="border:0;padding:0;margin:8px 0 0"><legend style="font-weight:600;margin-bottom:4px">Counts toward</legend>' + NZ.themes.map(([k, l]) => '<label style="display:inline-flex;gap:6px;margin:4px 14px 4px 0;font-weight:400"><input type="checkbox" name="theme" value="' + k + '"> ' + esc(l) + '</label>').join('') + '</fieldset>' : '';
-const themeKeys = f => NZ ? f.getAll('theme').filter(k => NZ.themes.some(t => t[0] === k)) : [];
+/* item 7: the Add entry sheet. Checkbox rows (box left, whole label right, 44 px); New Zealand's themes only for a doctor in New
+   Zealand; for Australia a required Type, the Medical Board's three kinds of CPD, totalled under the dial */
+const nzDoc = () => homePlace() === 'NZ', auDoc = () => homePlace() === 'AU';
+const themeBoxes = () => NZ && nzDoc() ? '<fieldset class="checks"><legend>Counts toward</legend>' + NZ.themes.map(([k, l]) => '<label><input type="checkbox" name="theme" value="' + k + '"><span>' + esc(l) + '</span></label>').join('') + '</fieldset>' : '';
+const CPD_TYPES = [['edu', 'Educational'], ['review', 'Reviewing performance'], ['outcome', 'Measuring outcomes']];
+const cpdTypeField = () => auDoc() ? field('c4', 'Type', `<select id="c4" name="type" required><option value="">Choose…</option>${CPD_TYPES.map(([k, l]) => `<option value="${k}">${l}</option>`).join('')}</select>`) : '';
+const cpdTypeLabel = k => (CPD_TYPES.find(t => t[0] === k) || [, ''])[1];
+/* this year's hours by type; entries without one (older, or outside Australia) under "No type", so the parts add up to the dial */
+function cpdByType() {
+  const yr = String(S.profile.cpdYear), out = CPD_TYPES.map(([k, l]) => ({ k, l, h: 0 })).concat([{ k: '', l: 'No type', h: 0 }]);
+  for (const e of S.cpd) if (String(e.date).startsWith(yr)) (out.find(t => t.k === (CPD_TYPES.some(x => x[0] === e.type) ? e.type : '')) || out[3]).h += Number(e.hours || 0);
+  return out.filter(t => t.k || t.h);
+}
+const themeKeys = f => NZ && nzDoc() ? f.getAll('theme').filter(k => NZ.themes.some(t => t[0] === k)) : [];
 function nzPanel() {
   if (!NZ) return '';
   const p = S.profile, b = NZ.bodies.find(x => x.id === p.nzBody) || NZ.bodies[0], yr = String(p.cpdYear);
@@ -1139,7 +1151,7 @@ const VIEWS = {
     /* the doctor's specialty (any, when it has none coming), in scope, local first, published CPD hours first */
     const futS = upcoming().filter(c => c.specialty === p.specialty), fut = inScope(futS.length ? futS : upcoming()).map((c, i) => [c, i]).sort((a, b) => ((b[0].cpdVerified && b[0].cpdHours) ? 1 : 0) - ((a[0].cpdVerified && a[0].cpdHours) ? 1 : 0) || a[1] - b[1]).map(x => x[0]).slice(0, 4);
     return `<div class="page-head"><div><h1>CPD</h1></div><div class="row"><button class="btn" data-act="exportcpd">Export log</button><button class="btn primary" data-act="addcpd">${icon('plus')} Add entry</button></div></div>${walletNav('cpd')}
-    <div class="cols"><div class="panel"><div class="cpd-top">${dialSvg(pct, 'lg')}<div><b class="fig xl">${count(tot, String(tot))}<small>of ${esc(p.cpdTarget)} hrs</small></b><h2>${esc(p.cpdYear)} target · ${p.cpdBody ? esc(p.cpdBody) : '<a class="u" href="#/settings">set your college</a>'}</h2><p class="muted">${left ? `${left} hours to go.` : 'Target reached.'}</p><p class="note">Weighting: check your college · <a class="u" href="#/settings">Edit target</a></p></div></div>
+    <div class="cols"><div class="panel"><div class="cpd-top">${dialSvg(pct, 'lg')}<div><b class="fig xl">${count(tot, String(tot))}<small>of ${esc(p.cpdTarget)} hrs</small></b><h2>${esc(p.cpdYear)} target · ${p.cpdBody ? esc(p.cpdBody) : '<a class="u" href="#/settings">set your college</a>'}</h2><p class="muted">${left ? `${left} hours to go.` : 'Target reached.'}</p>${auDoc() || cpdByType().some(t => t.k) ? `<dl class="cpd-types">${cpdByType().map(t => `<div><dt>${esc(t.l)}</dt><dd>${esc(t.h)} h</dd></div>`).join('')}</dl>` : ''}<p class="note">Weighting: check your college · <a class="u" href="#/settings">Edit target</a></p></div></div>
       <h2 class="sub-h">Log</h2>${es.length ? `<table class="log"><thead><tr><th>Date</th><th>Activity</th><th>Source</th><th style="text-align:right">Hours</th><th></th></tr></thead><tbody>${es.map(e => `<tr><td>${esc(fmtD(e.date))}</td><td>${esc(e.title)}</td><td><span class="tag">${esc(e.source)}</span></td><td style="text-align:right;font-weight:700">${esc(e.hours)}</td><td><button class="icon-btn" data-act="rmcpd" data-id="${esc(e.id)}" aria-label="Delete entry">${icon('x')}</button></td></tr>`).join('')}</tbody></table>` : '<div class="empty"><h2>No hours logged</h2><p style="margin-top:16px"><button class="btn primary" data-act="addcpd">Add entry</button></p></div>'}</div>
     <div><div class="panel"><h2>Upcoming CPD</h2><div class="list">${fut.map(c => `<div class="li" style="cursor:pointer" tabindex="0" role="button" data-act="open" data-id="${esc(c.id)}"><div class="thumb plate-thumb">${plate(c, 'mini')}</div><div class="grow"><div class="t">${esc(c.name)}</div><div class="s">${esc(c.city)} · ${esc(range(c))}</div></div><span class="tag">${c.cpdVerified && c.cpdHours ? esc(c.cpdHours) + 'h' : 'CPD?'}</span></div>`).join('')}</div></div></div></div>${nzPanel()}`;
   },
@@ -2712,9 +2724,9 @@ document.addEventListener('click', async e => {
     }
     S.receipts.forEach(r => { if (r.tripId === id && r.status === 'captured') r.status = 'claimed'; }); S.claims[id] = { ...(S.claims[id] || {}), submitted: today() }; save(); toast(inHosp() ? 'Sent to ' + HOSP.org.name + ' finance' : 'Marked submitted'); render(); return; }
   if (a === 'paidclaim') { S.receipts.forEach(r => { if (r.tripId === id && r.status === 'claimed') r.status = 'paid'; }); S.claims[id] = { ...(S.claims[id] || {}), paid: today() }; save(); toast('Reimbursement recorded'); render(); return; }
-  if (a === 'addcpd') { simpleDialog('Add CPD entry', `${field('c1', 'Activity', '<input id="c1" type="text" name="title" required maxlength="100" autofocus>')}<div class="two">${field('c2', 'Date', `<input id="c2" type="date" name="date" required value="${today()}">`)}${field('c3', 'Hours', '<input id="c3" type="number" name="hours" min="0.25" step="0.25" required>')}</div>${themeBoxes()}`, f => { S.cpd.push({ id: uid(), title: String(f.get('title')).slice(0, 100), date: f.get('date'), hours: +f.get('hours') || 0, source: 'manual', themes: themeKeys(f) }); save(); closeOverlay(); render(); }); return; }
+  if (a === 'addcpd') { simpleDialog('Add CPD entry', `${field('c1', 'Activity', '<input id="c1" type="text" name="title" required maxlength="100" autofocus>')}<div class="two">${field('c2', 'Date', `<input id="c2" type="date" name="date" required value="${today()}">`)}${field('c3', 'Hours', '<input id="c3" type="number" name="hours" min="0.25" step="0.25" required>')}</div>${cpdTypeField()}${themeBoxes()}`, f => { const ty = String(f.get('type') || ''); S.cpd.push({ id: uid(), title: String(f.get('title')).slice(0, 100), date: f.get('date'), hours: +f.get('hours') || 0, source: 'manual', themes: themeKeys(f), ...(CPD_TYPES.some(t => t[0] === ty) ? { type: ty } : {}) }); save(); closeOverlay(); render(); }); return; }
   if (a === 'rmcpd') { S.cpd = S.cpd.filter(x => x.id !== id); save(); render(); return; }
-  if (a === 'exportcpd') return download('cpd-log.csv', csv([['Date', 'Activity', 'Source', 'Hours'], ...S.cpd.map(e => [e.date, e.title, e.source, e.hours])]));
+  if (a === 'exportcpd') return download('cpd-log.csv', csv([['Date', 'Activity', 'Type', 'Source', 'Hours'], ...S.cpd.map(e => [e.date, e.title, cpdTypeLabel(e.type), e.source, e.hours])]));
   if (a === 'backup') return download('hoggy-backup.json', JSON.stringify(S, null, 2), 'application/json');
   if (a === 'wipe') { if (confirm('Erase Hoggy data on this device?' + (NET.user ? '\n\nYour account copy stays and reloads.' : '\n\nThis can\u2019t be undone.'))) { await DB.wipe(); FILES.clear(); UNSAVED.clear(); S = defaults(); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { } setOwner(''); if (NET.user) { await pullState(true); await syncFiles(); } render(); toast('Erased on this device'); } return; }
 });
