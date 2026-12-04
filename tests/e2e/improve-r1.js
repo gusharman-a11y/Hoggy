@@ -110,7 +110,7 @@ async function search(p, q) { await p.fill('#q', q); await p.waitForTimeout(350)
 
       if (want(4)) {
         const L = (await (await fetch(B + '/api/conferences?view=slim')).json()).conferences, by = new Map(L.map(c => [c.id, c]));
-        const day = new Date().toLocaleDateString('en-CA', { timeZone: 'Australia/Sydney' }), todays = L.filter(c => c.end >= day).sort((a, b) => a.start.localeCompare(b.start)).slice(0, 12).map(c => c.id);
+        const day = new Date().toLocaleDateString('en-CA', { timeZone: 'Australia/Sydney' }), todays = L.filter(c => c.end >= day && c.listing !== 'course').sort((a, b) => a.start.localeCompare(b.start)).slice(0, 12).map(c => c.id);
         const anz = ids => ids.every(id => by.get(id) && ['AU', 'NZ'].includes(by.get(id).countryCode));
         const ids = (pg, sel) => pg.evaluate(s => [...document.querySelectorAll(s)].map(e => e.dataset.id), sel);
         const ctx4 = await browser.newContext({ viewport: vp, deviceScaleFactor: 1, timezoneId: 'Australia/Sydney', locale: 'en-AU' }); /* a fresh browser */
@@ -125,7 +125,7 @@ async function search(p, q) { await p.fill('#q', q); await p.waitForTimeout(350)
         check(4, tag, 'Discover: the first 12 cards are AU or NZ', d.length >= 12 && anz(d.slice(0, 12)), d.slice(0, 12).map(id => by.get(id).countryCode).join(','));
         await p4.evaluate(() => document.querySelector('#resH').scrollIntoView()); await shot(p4, `${tag}-4-discover-anz`);
         await p4.click('#scopeRow [data-v=""]'); await p4.waitForTimeout(300); d = await ids(p4, '#results > article.card');
-        check(4, tag, 'Discover "Anywhere" restores the date-ordered list', JSON.stringify(d.slice(0, 12)) === JSON.stringify(todays), d.slice(0, 4).join(','));
+        check(4, tag, 'Discover "Anywhere" restores the date-ordered list (conferences; course dates out since r2 item 8)', JSON.stringify(d.slice(0, 12)) === JSON.stringify(todays), d.slice(0, 4).join(','));
         await p4.evaluate(() => document.querySelector('#resH').scrollIntoView()); await shot(p4, `${tag}-4-discover-anywhere`);
         await p4.evaluate(() => { location.hash = '#/home'; }); await p4.waitForSelector('#main .shelf article.card');
         first = await ids(p4, '#main section[aria-labelledby=exH] .shelf > article.card');
