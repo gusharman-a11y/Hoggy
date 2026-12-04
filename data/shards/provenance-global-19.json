@@ -8,12 +8,7 @@
   "datesSourceUrl": "https://www.semes.org/evento/37o-congreso-nacional-de-semes/",
   "datesQuote": "que se celebrará en Alicante del 2 al 4 de junio de 2027",
   "verifiedOn": "2026-12-04",
-  "city": "Alicante",
-  "country": "Spain",
-  "countryCode": "ES",
-  "lat": 38.3453,
-  "lng": -0.4831,
-  "note": "global-19 2026-12-04: organiser's page gives 2027-06-02 to 2027-06-04 in Alicante (was an estimate: 09/06, Madrid)"
+  "note": "global-19 2026-12-04: organiser's page gives 2027-06-02 to 2027-06-04 in Alicante (was confirmed)"
  },
  {
   "id": "aeu-congreso-2027",
@@ -24,12 +19,7 @@
   "datesSourceUrl": "https://www.aeu.es/eventos/90-o-congreso-nacional-de-urologia/",
   "datesQuote": "SANTANDER España Desde : 9/6/2027 Hasta : 11/6/2027",
   "verifiedOn": "2026-12-04",
-  "city": "Santander",
-  "country": "Spain",
-  "countryCode": "ES",
-  "lat": 43.4667,
-  "lng": -3.8,
-  "note": "global-19 2026-12-04: organiser's page gives 2027-06-09 to 2027-06-11 in Santander (was an estimate: Madrid)"
+  "note": "global-19 2026-12-04: organiser's page gives 2027-06-09 to 2027-06-11 in Santander (was confirmed)"
  },
  {
   "id": "sbmt-medtrop-2027",
@@ -40,12 +30,7 @@
   "datesSourceUrl": "https://sbmt.org.br/medtrop-2027-desembarca-em-natal-com-foco-em-ciencia-inovacao-e-dados/",
   "datesQuote": "O 62º Congresso da Sociedade Brasileira de Medicina Tropical será realizado de 22 a 25 de agosto de 2027",
   "verifiedOn": "2026-12-04",
-  "city": "Natal",
-  "country": "Brazil",
-  "countryCode": "BR",
-  "lat": -5.795,
-  "lng": -35.2089,
-  "note": "global-19 2026-12-04: organiser's page gives 2027-08-22 to 2027-08-25 in Natal (was an estimate: São Paulo)"
+  "note": "global-19 2026-12-04: organiser's page gives 2027-08-22 to 2027-08-25 in Natal (was confirmed)"
  },
  {
   "id": "dermacon-2027",
@@ -56,11 +41,6 @@
   "datesSourceUrl": "https://dermacon2027.com/conference-highlights.php",
   "datesQuote": "Indian Association of Dermatologists, Venereologists & Leprologists 4th to 7th February, 2027 Venue: Helipad Exhibition Centre (HEC), Secto",
   "verifiedOn": "2026-12-04",
-  "city": "Gandhinagar",
-  "country": "India",
-  "countryCode": "IN",
-  "lat": 23.2156,
-  "lng": 72.6369,
-  "note": "global-19 2026-12-04: organiser's page gives 2027-02-04 to 2027-02-07 in Gandhinagar (was an estimate: 21/01, Lucknow)"
+  "note": "global-19 2026-12-04: organiser's page gives 2027-02-04 to 2027-02-07 in Gandhinagar (was confirmed)"
  }
 ]
