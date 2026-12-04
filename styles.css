@@ -1157,7 +1157,7 @@ div.it-main{cursor:default}
 .sh-conf{color:var(--muted);margin:0 0 12px}
 .sh-acts .btn{min-height:44px}
 .sh-tl{list-style:none;padding:0;margin:16px 0 0}
-.sh-day{margin:0 0 18px;break-inside:avoid}
+.sh-day{margin:0 0 18px}
 .sh-day h2{font:var(--t-body-b);margin:0 0 6px;padding-bottom:4px;border-bottom:1px solid var(--line)}
 .sh-day ul{list-style:none;margin:0;padding:0}
 .sh-row{padding:8px 0;border-bottom:1px solid var(--line)}
@@ -1179,6 +1179,9 @@ div.it-main{cursor:default}
   .share-page,.share-page .sh-main{background:#fff;color:#000;max-width:none;padding:0}
   .sh-l2,.sh-l3,.sh-zone,.sh-conn,.sh-conf,.sh-foot{color:#333}
   body[data-route="trips"] .side,body[data-route="trips"] .nav,body[data-route="trips"] .it-acts,body[data-route="trips"] .it-banner,body[data-route="trips"] .app-foot,body[data-route="trips"] .btn,body[data-route="trips"] .chip,body[data-route="trips"] .net-banner{display:none!important}
-  body[data-route="trips"] .it-day{break-inside:avoid}
+  /* a page may break between rows inside a day, never inside a row; a day's heading stays with its first row (review r12, fix 7) */
+  .sh-row,.sh-conn,.sh-zone,body[data-route="trips"] .it-row,body[data-route="trips"] .it-conn,body[data-route="trips"] .it-zone{break-inside:avoid;page-break-inside:avoid}
+  .sh-day h2,body[data-route="trips"] .it-dh{break-after:avoid;page-break-after:avoid}
+  body[data-route="trips"] [data-act="it-venue"]{display:none!important}
   @page{size:A4;margin:14mm}
 }

@@ -24,7 +24,7 @@
       <div class="field" id="sh-datef" hidden><label for="sh-date">Date</label><input id="sh-date" type="date"></div>`;
     const link = !share ? `<p><button class="btn primary" data-act="it-share-make">Create link</button></p><p class="note">Anyone with the link can view.</p>`
       : `${url ? `<div class="copybox"><span style="flex:1;overflow-wrap:anywhere">${esc(url)}</span><button class="icon-btn" data-act="copy" data-v="${esc(url)}" aria-label="Copy link">${icon('copy')}</button></div><p class="row"><button class="btn" data-act="it-share-send">Share…</button></p>`
-        : `<p class="note">This link was made on another device. Make a new one to copy it here.</p><p><button class="btn" data-act="it-share-new">New link</button></p>`}
+        : `<p class="note">This link was made on another device. Make a new one to copy it here. The old link will stop working.</p><p><button class="btn" data-act="it-share-new">New link</button></p>`}
         <p class="note">Views: ${esc(share.views)}${share.lastViewed ? ` · last ${esc(dayOf(share.lastViewed))}` : ''} · expires ${esc(dayOf(share.expires))}</p>
         <p><button class="btn danger" data-act="it-share-off">Turn off link</button></p><p class="note">Anyone with the link can view.</p>`;
     A.openOverlay(`<div class="sheet center it-sharesheet" role="dialog" aria-modal="true" aria-label="Share"><div>

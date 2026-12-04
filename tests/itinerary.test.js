@@ -1268,7 +1268,7 @@ test('Gate 5.4: the token, the page and its calendar file with the defaults, not
     for (const secret of ['SECRETREF9', 'STAYREF88', 'REVONLY1', 'QF999', 'HIDDEN-ONE', 'Zylberstein', 'ZYLBERSTEIN', email, me.inbox.split('@')[0], 'SEAT77Q', 'NOTE-SECRET-1', '$']) assert.ok(!r.body.includes(secret), `${secret} is not shared`);
   }
   assert.match(pg.body, /<meta name="robots" content="noindex,nofollow">/); assert.match(pg.body, /Sam’s trip/); assert.match(pg.body, /AGES Annual Scientific Meeting 2027/);
-  assert.match(pg.body, /7:05 am AEDT Sydney SYD → 8:35 am AEST Brisbane BNE/, 'the same times and zones as the app');
+  assert.match(pg.body, /7:05 am AEDT Sydney SYD <span aria-hidden="true">→<\/span><span class="sr-only">to<\/span> 8:35 am AEST Brisbane BNE/, 'the same times and zones as the app');
   assert.match(pg.body, /1 Secret Lane, Brisbane City QLD 4000/, 'hotel address on by default');
   assert.match(pg.body, /&lt;script&gt;alert\(1\)&lt;\/script&gt; Hotel/); assert.doesNotMatch(pg.body, /<script>alert/, 'escaped');
   assert.doesNotMatch(pg.body, /<script|<img|src="https?:|href="https?:\/\/(?!www\.google\.com\/maps|maps\.apple\.com)/, 'no script and nothing from elsewhere but map links');
@@ -1333,4 +1333,110 @@ test('slice 6: the shared calendar file reads back with the same times (UTC inst
   const fl = back.find(x => x.kind === 'flight'); assert.deepEqual([fl.details.flight, fl.startLocal, fl.endLocal], ['QF504', '2027-03-03T07:05', '2027-03-03T08:35'], 'times survive the round trip');
   assert.match(cal, /DTSTART;VALUE=DATE:20270303\r\nDTEND;VALUE=DATE:20270307/, 'a stay is an all-day range, end exclusive');
   assert.match(SH.calendar({ trip: {}, items: SH.redact(items.map(i => ({ ...i, providerRef: 'SECRETREF9' })), SH.cleanOptions({ refs: true })), opts: SH.cleanOptions({ refs: true }), ownerName: 'Dr Sam Example' }), /DESCRIPTION:Ref SECRETREF9/);
+});
+
+/* ---------- review r12 (slice 6): fixes 1 to 9 ---------- */
+function r12Trip() {
+  const v = (x, id) => ({ ...I.validate(x, { now: NOW }).item, id, status: 'active' });
+  const items = [
+    v({ kind: 'flight', provider: 'Qantas', details: { flight: 'QF504' }, from: { code: 'SYD' }, to: { code: 'BNE' }, startLocal: '2027-03-03T07:05', endLocal: '2027-03-03T08:35' }, 'it-f1'),
+    v({ kind: 'stay', title: 'Sofitel Brisbane Central', to: { name: 'Sofitel Brisbane Central', addr: '249 Turbot St, Brisbane City QLD 4000', country: 'AU', lat: -27.4659, lng: 153.0262 }, startLocal: '2027-03-03', endLocal: '2027-03-06' }, 'it-s1'),
+    v({ kind: 'other', title: 'Dinner with Jo', from: { name: 'Gerard’s Bistro', addr: '14 James St, Fortitude Valley QLD 4006', country: 'AU' }, startLocal: '2027-03-04T19:00' }, 'it-o1'),
+    v({ kind: 'transfer', title: 'Shuttle to the venue', from: { name: 'Hotel lobby', country: 'AU' }, startLocal: '2027-03-05T07:30' }, 'it-t1'),
+    v({ kind: 'event', title: 'Faculty dinner', to: { name: 'Aria', addr: '1 Eagle St, Brisbane City QLD 4000', country: 'AU' }, startLocal: '2027-03-05', endLocal: '2027-03-05', details: { venue: 'Aria', venue_addr: '1 Eagle St, Brisbane City QLD 4000' } }, 'it-e1'),
+    v({ kind: 'flight', provider: 'Air New Zealand', details: { flight: 'NZ946' }, from: { code: 'AKL' }, to: { code: 'RAR' }, startLocal: '2027-03-07T10:00', endLocal: '2027-03-06T15:55' }, 'it-f2'),
+    v({ kind: 'flight', provider: 'Qantas', details: { flight: 'QF1' }, from: { code: 'SYD' }, to: { code: 'LHR' }, startLocal: '2027-03-08T15:55', endLocal: '2027-03-09T05:10' }, 'it-f3')
+  ];
+  const trip = { conf: { id: 'ages-asm-2027', name: 'AGES Annual Scientific Meeting 2027', start: '2027-03-04', end: '2027-03-06', city: 'Brisbane' } };
+  const SH = require('../lib/itinerary-share.js');
+  const page = (o, name) => { const opts = SH.cleanOptions(o || {}); return SH.page({ trip, items: SH.redact(items, opts), opts, ownerName: name == null ? 'Dr Sam Example' : name, token: 'x'.repeat(24) }); };
+  const cal = (o, name) => { const opts = SH.cleanOptions(o || {}); return SH.calendar({ trip, items: SH.redact(items, opts), opts, ownerName: name == null ? 'Dr Sam Example' : name }); };
+  return { SH, items, trip, page, cal };
+}
+const textOf = html => html.replace(/<span class="sr-only">[^<]*<\/span>/g, '').replace(/<[^>]+>/g, '').replace(/&#39;/g, "'").replace(/&amp;/g, '&');
+
+test('r12 fix 1: a typed dinner, transfer or other entry shows as the trip page shows it: time, title, then the place; no arrow without a destination', () => {
+  const { page } = r12Trip(), h = page();
+  const row = id => h.split('<li class="sh-row').find(x => x.includes(id)) || '';
+  const dinner = h.match(/<li class="sh-row k-other">.*?<\/li>/)[0];
+  assert.match(dinner, /<p class="sh-l1">7:00 pm AEST · Dinner with Jo<\/p><p class="sh-l2">Gerard’s Bistro<\/p>/, 'time, title, then the place');
+  assert.doesNotMatch(dinner, /→/, 'no arrow without a destination');
+  const shuttle = h.match(/<li class="sh-row k-transfer">.*?<\/li>/)[0];
+  assert.match(shuttle, /<p class="sh-l1">7:30 am( AEST)? · Shuttle to the venue<\/p><p class="sh-l2">Hotel lobby<\/p>/); assert.doesNotMatch(shuttle, /→/); void row;
+  assert.match(textOf(h), /Dinner with Jo/);
+});
+
+test('r12 fix 2: an arrival the day before shows −1 (U+2212), never +-1; the next day +1', () => {
+  const { page } = r12Trip(), h = page();
+  const rar = h.match(/<li class="sh-row k-flight"><p class="sh-l1">10:00 am NZDT Auckland AKL.*?<\/li>/)[0];
+  assert.match(rar, /3:55 pm GMT−10 <span class="sh-plus" aria-hidden="true">−1<\/span>/, 'AKL 10:00 to RAR 15:55 the day before');
+  assert.doesNotMatch(h, /\+-|\+−/);
+  assert.match(h, /<span class="sh-plus" aria-hidden="true">\+1<\/span><span class="sr-only">arrives the next day<\/span>/, 'SYD to LHR arrives the next day');
+});
+
+test('r12 fix 3: with Full name off the surname never shows (the five names in review 2A, and more)', () => {
+  const { SH, page, cal } = r12Trip();
+  const cases = [['Dr Sam Exampleson', 'Sam'], ['Dr Exampleson', ''], ['Exampleson, Sam', 'Sam'], ['S. Exampleson', ''], ['<img src=x onerror=1> Sam', ''],
+    ['Exampleson', ''], ['S Exampleson', ''], ['Exampleson, S.', ''], ['Prof. Exampleson', ''], ['A/Prof Kiri Te Rangi', 'Kiri'], ['Mary-Jane O’Neil', 'Mary-Jane'], ['Sam3 Exampleson', ''], ['', '']];
+  for (const [name, first] of cases) assert.equal(SH.shownName(name, false), first, JSON.stringify(name));
+  for (const [name, first] of cases) {
+    const h = page({}, name), c = cal({}, name), want = first ? `${first}’s trip` : 'Trip';
+    assert.match(h, new RegExp(`<h1>${want}</h1>`), name); assert.match(c, new RegExp(`X-WR-CALNAME:${want}\\r\\n`), name);
+    assert.doesNotMatch(h + c, /Exampleson|Rangi|O’Neil/, `${name}: no surname on the page or in the calendar`);
+  }
+  assert.equal(SH.shownName('Dr Sam Exampleson', true), 'Sam Exampleson', 'Full name on still shows it');
+});
+
+test('r12 fixes 4 and 5: Hotel address off removes the stay\'s street address and coordinates (map links and calendar); venue addresses stay', () => {
+  const { page, cal } = r12Trip();
+  const on = page({ address: true }), off = page({ address: false }), calOff = cal({ address: false });
+  assert.match(on, /-27\.4659/, 'with the address on, the coordinates are the destination');
+  for (const x of [off, calOff]) { assert.doesNotMatch(x, /-27\.4659|153\.0262/, 'no coordinates'); assert.doesNotMatch(x, /249 Turbot St/, 'no street address'); }
+  assert.match(off, /destination=Sofitel%20Brisbane%20Central"/, 'the map link goes by the hotel\'s name');
+  for (const x of [off, calOff]) assert.match(x, /Aria(, |\\, )1 Eagle St/, 'Aria, 1 Eagle St… stays');
+  assert.match(off, /Gerard’s Bistro/);
+});
+
+test('r12 fix 6: words for a screen reader: "to" for each arrow, map links named for their route, +1 read as words', () => {
+  const { page } = r12Trip(), h = page();
+  const arrows = (h.match(/→/g) || []).length; assert.ok(arrows >= 3);
+  assert.equal((h.match(/<span aria-hidden="true">→<\/span><span class="sr-only">to<\/span>/g) || []).length, arrows, 'every arrow is hidden and read as "to"');
+  assert.match(h, /aria-label="Directions from Brisbane Airport to Sofitel Brisbane Central in Google Maps">Google Maps<\/a>/);
+  assert.match(h, /aria-label="Directions from Brisbane Airport to Sofitel Brisbane Central in Apple Maps">Apple Maps<\/a>/);
+  const links = h.match(/<a [^>]*maps[^>]*>/g) || []; assert.ok(links.length >= 2 && links.every(a => /aria-label="Directions (from .+ )?to .+ in (Google|Apple) Maps"/.test(a)), 'every map link is named');
+  assert.match(h, /<span class="sr-only">arrives the next day<\/span>/); assert.match(h, /<span class="sr-only">arrives the day before<\/span>/);
+  assert.match(fs.readFileSync(path.join(__dirname, '..', 'styles.css'), 'utf8'), /\.sr-only\{position:absolute/, 'the shared page\'s stylesheet has sr-only');
+});
+
+test('r12 fix 7: print: a page may break between rows in a day, never inside a row; Add venue does not print', () => {
+  const css = fs.readFileSync(path.join(__dirname, '..', 'styles.css'), 'utf8');
+  assert.doesNotMatch(css, /\.sh-day\{[^}]*break-inside:avoid/, 'a day may break');
+  assert.doesNotMatch(css, /\.it-day\{[^}]*break-inside:avoid/, 'a trip-page day may break');
+  const print = css.slice(css.lastIndexOf('@media print{')).replace(/\/\*[\s\S]*?\*\//g, '');
+  const rule = print.match(/([^{}]*)\{break-inside:avoid;page-break-inside:avoid\}/), never = rule ? rule[1].split(',').map(x => x.trim()) : [];
+  for (const sel of ['.sh-row', '.sh-conn', '.sh-zone', 'body[data-route="trips"] .it-row', 'body[data-route="trips"] .it-conn', 'body[data-route="trips"] .it-zone']) assert.ok(never.includes(sel), sel + ' never splits');
+  assert.match(print, /\.sh-day h2,body\[data-route="trips"\] \.it-dh\{break-after:avoid/, 'a day heading stays with its first row');
+  assert.match(print, /body\[data-route="trips"\] \[data-act="it-venue"\]\{display:none!important\}/, 'Add venue does not print');
+});
+
+test('r12 fix 8: calendar UIDs are a hash, stable for each booking, never the internal id; the second-device line says the old link stops', () => {
+  const { cal, items } = r12Trip(), a = cal(), b = cal({ refs: true, address: false });
+  const uids = x => (x.match(/UID:[^\r]+/g) || []).map(u => u.slice(4));
+  assert.equal(uids(a).length, items.length + 1, 'one per booking and the conference');
+  for (const u of uids(a)) assert.match(u, /^[0-9a-f]{28}@hoggy$/);
+  for (const i of items) { assert.ok(!a.includes(i.id), 'no internal id'); assert.ok(uids(a).includes(I.uidOf(i.id) + '@hoggy')); }
+  assert.ok(!a.includes('ages-asm-2027'), 'not the conference id either');
+  assert.deepEqual(uids(a), uids(b), 'stable whatever the options');
+  assert.equal(new Set(uids(a)).size, uids(a).length, 'distinct');
+  assert.equal(I.uidOf('it-f1'), I.uidOf('it-f1')); assert.notEqual(I.uidOf('e1'), I.uidOf('f1'));
+  assert.match(fs.readFileSync(path.join(__dirname, '..', 'itin-share.js'), 'utf8'), /This link was made on another device\. Make a new one to copy it here\. The old link will stop working\.<\/p>/);
+});
+
+test('r12 fix 9: the itinerary\'s own first-load cost, built with and without it, is within the 40 KB (gzipped) budget', (t) => {
+  const W = require('../tools/itinerary-weight.js');
+  let r; try { r = W.measure(); } catch (e) { t.skip('needs the git history: ' + e.message); return; }
+  assert.ok(W.firstLoad().js.includes('lib/itinerary.js') && W.firstLoad().js.includes('app.js'));
+  assert.ok(!W.firstLoad().js.some(f => /itin-(doors|share)\.js/.test(f)), 'the import doors and the share sheet load on demand');
+  assert.ok(r.gzip.itinerary > 20 * 1024, `the measure finds the itinerary (${r.gzip.itinerary} bytes)`);
+  assert.ok(r.gzip.itinerary <= r.budget, `itinerary first-load cost ${(r.gzip.itinerary / 1024).toFixed(1)} KB gzipped, budget 40 KB`);
 });

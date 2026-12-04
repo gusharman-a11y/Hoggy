@@ -18,6 +18,8 @@ const HOTEL = { name: 'Sofitel Brisbane Central', addr: '249 Turbot St, Brisbane
 const GOOGLE = 'https://www.google.com/maps/dir/?api=1&origin=Brisbane%20International%20Airport%20(BNE)&destination=Sofitel%20Brisbane%20Central%2C%20249%20Turbot%20St%2C%20Brisbane%20City%20QLD%204000&travelmode=driving';
 const APPLE = 'https://maps.apple.com/?saddr=Brisbane%20International%20Airport%20(BNE)&daddr=Sofitel%20Brisbane%20Central%2C%20249%20Turbot%20St%2C%20Brisbane%20City%20QLD%204000&dirflg=d';
 
+/* the text of a PDF, by pdftotext when the machine has it (null otherwise: the page checks above still run) */
+function pdfText(file) { const r = require('node:child_process').spawnSync('pdftotext', ['-layout', file, '-'], { encoding: 'utf8' }); return r.status === 0 ? r.stdout : null; }
 let DIR = ''; const INBOUND_SECRET = 'e2e-inbound-secret-0123456789abcdef';
 async function startServer() {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'hoggy-e2e-')), port = require('../_port.js').freePort();
@@ -270,7 +272,17 @@ async function run(browser, B, vp, scheme, tag) {
 
   /* slice 6: Share (S6) -> Create link -> the shared page (S7) in a fresh browser with no session; references off by
      default, on when asked; Turn off link -> the one 404 page */
-  await go('#/trips/' + tripId); await p.waitForSelector('[data-act="it-share"]');
+  /* review r12 fix 1: a typed dinner shows by name on the shared page and in its PDF */
+  await api('POST', '/api/itinerary/items', { tripId, kind: 'other', title: 'Dinner with Jo', from: { name: 'Gerard’s Bistro', addr: '14 James St, Fortitude Valley QLD 4006', country: 'AU' }, startLocal: '2027-02-17T19:00' });
+  await p.reload(); await go('#/trips/' + tripId); await p.waitForSelector('[data-act="it-share"]');
+  /* review r12 fix 7: the owner's trip page prints no Add venue, and a page may break between rows, never inside one */
+  if (tag === 'phone') {
+    await p.emulateMedia({ media: 'print' });
+    const pr = await p.evaluate(() => ({ venue: [...document.querySelectorAll('[data-act="it-venue"]')].map(e => getComputedStyle(e).display), row: getComputedStyle(document.querySelector('.it-row')).breakInside, day: getComputedStyle(document.querySelector('.it-day')).breakInside }));
+    assert.ok(pr.venue.every(d => d === 'none'), 'Add venue does not print'); assert.equal(pr.row, 'avoid'); assert.notEqual(pr.day, 'avoid', 'a day may break between rows');
+    await p.pdf({ path: path.join(OUT, 'r13-trip-page-A4.pdf'), format: 'A4' }); await p.emulateMedia({ media: 'screen' });
+    const tt = pdfText(path.join(OUT, 'r13-trip-page-A4.pdf')); if (tt != null) { assert.doesNotMatch(tt, /Add venue/, 'Add venue not in the PDF'); assert.match(tt, /Dinner with Jo/); }
+  }
   await p.click('[data-act="it-share"]'); await p.waitForSelector('.it-sharesheet');
   assert.deepEqual(await p.evaluate(() => ['refs', 'address', 'fullName'].map(k => document.getElementById('sh-' + k).checked)), [false, true, false], 'decision 7 defaults');
   await noScroll('share sheet'); await axe('share sheet (S6)'); await shot('r12-share-sheet');
@@ -282,12 +294,19 @@ async function run(browser, B, vp, scheme, tag) {
   const gr = await g.goto(shareUrl); assert.equal(gr.status(), 200); assert.equal((await gr.allHeaders())['set-cookie'], undefined, 'no cookie');
   const gtext = await g.textContent('main');
   assert.match(gtext, /Sam’s trip/); assert.doesNotMatch(gtext, /Example’s|Q7XK2M|Ref /, 'no surname and no references by default');
-  assert.match(gtext, /7:05 am AEDT Sydney SYD → 7:35 am AEST Brisbane BNE/, 'the same times and zones as the trip page');
+  assert.match(gtext, /7:05 am AEDT Sydney SYD →to 7:35 am AEST Brisbane BNE/, 'the same times and zones as the trip page, the arrow read as "to"');
+  assert.match(gtext, /7:00 pm( AEST)? · Dinner with JoGerard’s Bistro/, 'the typed dinner by name, then its place (r12 fix 1)');
+  assert.ok(await g.evaluate(() => [...document.querySelectorAll('.sh-dir a')].every(a => /^Directions (from .+ )?to .+ in (Google|Apple) Maps$/.test(a.getAttribute('aria-label')))), 'map links named for their route (r12 fix 6)');
   assert.equal(await g.evaluate(() => document.querySelectorAll('script').length), 0, 'no script');
   await g.addScriptTag({ path: AXE }); const gv = await g.evaluate(async () => (await window.axe.run(document, { resultTypes: ['violations'] })).violations.filter(v => ['serious', 'critical'].includes(v.impact)).map(v => v.id));
   for (const x of gv) axeHits.push('shared page (S7): ' + x);
   await g.screenshot({ path: path.join(OUT, `r12-shared-page-${tag}.png`), fullPage: true });
-  if (tag === 'phone') { await g.emulateMedia({ media: 'print' }); await g.pdf({ path: path.join(OUT, 'r12-shared-page-A4.pdf'), format: 'A4', printBackground: false }); await g.emulateMedia({ media: 'screen' }); }
+  if (tag === 'phone') {
+    await g.emulateMedia({ media: 'print' });
+    assert.deepEqual(await g.evaluate(() => [getComputedStyle(document.querySelector('.sh-row')).breakInside, getComputedStyle(document.querySelector('.sh-day')).breakInside]), ['avoid', 'auto'], 'rows never split; days may (r12 fix 7)');
+    await g.pdf({ path: path.join(OUT, 'r12-shared-page-A4.pdf'), format: 'A4', printBackground: false }); await g.emulateMedia({ media: 'screen' });
+    const st = pdfText(path.join(OUT, 'r12-shared-page-A4.pdf')); if (st != null) assert.match(st, /Dinner with Jo/, 'the dinner by name in the PDF (r12 fix 1)');
+  }
   /* references on: the same link shows them */
   await p.click('#sh-refs'); await p.waitForSelector('.toast:text("Link updated")');
   await g.reload(); assert.match(await g.textContent('main'), /Ref Q7XK2M/);
@@ -350,9 +369,9 @@ async function run(browser, B, vp, scheme, tag) {
   assert.equal(await p.locator('.day-run').count(), 0);
 
   /* review r3 fix 8: removing the trip removes its bookings, after a confirm that names them */
-  const n = (await api('GET', '/api/itinerary?trip=' + tripId)).items.length; assert.equal(n, 9);
+  const n = (await api('GET', '/api/itinerary?trip=' + tripId)).items.length; assert.equal(n, 10); /* nine, and the dinner typed for the share (r12 fix 1) */
   await go('#/trips'); dialogs.length = 0; await p.click(`.ticket[data-trip="${tripId}"] [data-act=rmtrip]`); await p.waitForSelector(`.ticket[data-trip="${tripId}"]`, { state: 'detached' });
-  assert.deepEqual(dialogs, ['Remove this trip and its 9 bookings? Receipts stay, unlinked.']);
+  assert.deepEqual(dialogs, ['Remove this trip and its 10 bookings? Receipts stay, unlinked.']);
   assert.deepEqual((await api('GET', '/api/itinerary?trip=' + tripId)).items, [], 'none left on the server');
 
   assert.deepEqual(errors, [], tag + ': console errors');
