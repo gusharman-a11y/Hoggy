@@ -87,13 +87,13 @@ The one partial is `The Tasman` against `The Tasman, Hobart`, which your decisio
 
 ## Production `/healthz` (section 3 of your review)
 
-_To be recorded by the coordinator after this ships: three readings a few minutes apart, each with `reader` and `readerReason`._
+Recorded by the lead on hoggy.vercel.app on 4 Dec 2026, after the r8 fixes shipped (merge of c987503). Response times include the network from the session to Vercel.
 
 | Reading | Time | `reader` | `readerReason` |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| 1 | 12:45:58 UTC (1.51 s) | `worker` | none |
+| 2 | 12:48:29 UTC (0.94 s) | `worker` | none |
+| 3 | 12:51:00 UTC (1.01 s) | `worker` | none |
 
 **What to expect:**
 - `worker` once any request has run the self-test.
