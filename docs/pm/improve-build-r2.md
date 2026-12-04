@@ -16,7 +16,7 @@ slice 4 fixes, `tests/_port.js`). The r1b follow-ups N1 to N4 and backlog items 
 | 8 Course dates | `57f19c2`, `1b81d42` | `listing: "course"` rows are course dates: `upcoming()` is conferences only (shelves, trip shelf, Upcoming CPD, tiles, Discover's list). Counts "4,703 conferences · 884 course dates" on Discover, Home's numbers and /about. A search groups course dates: folded into the catalogue course of the same short name ("+4 listed dates") or one card per course ("8 dates"); each opens a sheet of its dates |
 | 9 Real dates | `509e40e` | When: Any time · Next 3 months · Next 6 months · This year · Next year, plus From/To month-year selects ("Dec", "Mar 2027"). Overlap with a date window (`stats.js dateWindow/inWindow`). Typed dates become the same window (`lib/search.js dateQuery`). Address: `when`, `from`, `to`; an old `?month=` opens the next such month |
 | 10 Conference page | `69f67c5` | Phone poster at 400:320 (no crop). CPD/fee/accreditation rows only with a sourced value; gaps as one line "CPD and fees: organiser ↗". No reviews: "No reviews yet · Write review". "Covered in" hidden while empty; "Suggest a link" beside Report |
-| Tests | `3fa9e4d`, last commit | improve-r1/r2 take a free port (`tests/_port.js`); improve-r2 axe re-reads a finding after 1 s (a cross-fade after sign-up read as low contrast once in four runs); improve-r1 item 3 waits for the quote to fill in (the F3 sheet draws first) |
+| Tests | `3fa9e4d`, `424782f` | improve-r1/r2 take a free port (`tests/_port.js`); improve-r2 axe re-reads a finding after 1 s (a cross-fade after sign-up read as low contrast once in four runs); improve-r1 item 3 waits for the quote to fill in (the F3 sheet draws first) |
 
 ## Done-checks
 
