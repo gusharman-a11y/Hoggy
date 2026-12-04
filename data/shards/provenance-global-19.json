@@ -8,7 +8,12 @@
   "datesSourceUrl": "https://www.semes.org/evento/37o-congreso-nacional-de-semes/",
   "datesQuote": "que se celebrará en Alicante del 2 al 4 de junio de 2027",
   "verifiedOn": "2026-12-04",
-  "note": "global-19 2026-12-04: organiser's page gives 2027-06-02 to 2027-06-04 in Alicante (was confirmed)"
+  "city": "Alicante",
+  "country": "Spain",
+  "countryCode": "ES",
+  "lat": 38.3453,
+  "lng": -0.4831,
+  "note": "global-19 2026-12-04: organiser's page gives 2027-06-02 to 2027-06-04 in Alicante (was confirmed: Madrid)"
  },
  {
   "id": "aeu-congreso-2027",
@@ -19,7 +24,12 @@
   "datesSourceUrl": "https://www.aeu.es/eventos/90-o-congreso-nacional-de-urologia/",
   "datesQuote": "SANTANDER España Desde : 9/6/2027 Hasta : 11/6/2027",
   "verifiedOn": "2026-12-04",
-  "note": "global-19 2026-12-04: organiser's page gives 2027-06-09 to 2027-06-11 in Santander (was confirmed)"
+  "city": "Santander",
+  "country": "Spain",
+  "countryCode": "ES",
+  "lat": 43.4667,
+  "lng": -3.8,
+  "note": "global-19 2026-12-04: organiser's page gives 2027-06-09 to 2027-06-11 in Santander (was confirmed: Madrid)"
  },
  {
   "id": "sbmt-medtrop-2027",
@@ -30,7 +40,12 @@
   "datesSourceUrl": "https://sbmt.org.br/medtrop-2027-desembarca-em-natal-com-foco-em-ciencia-inovacao-e-dados/",
   "datesQuote": "O 62º Congresso da Sociedade Brasileira de Medicina Tropical será realizado de 22 a 25 de agosto de 2027",
   "verifiedOn": "2026-12-04",
-  "note": "global-19 2026-12-04: organiser's page gives 2027-08-22 to 2027-08-25 in Natal (was confirmed)"
+  "city": "Natal",
+  "country": "Brazil",
+  "countryCode": "BR",
+  "lat": -5.795,
+  "lng": -35.2089,
+  "note": "global-19 2026-12-04: organiser's page gives 2027-08-22 to 2027-08-25 in Natal (was confirmed: São Paulo)"
  },
  {
   "id": "dermacon-2027",
@@ -41,7 +56,12 @@
   "datesSourceUrl": "https://dermacon2027.com/conference-highlights.php",
   "datesQuote": "Indian Association of Dermatologists, Venereologists & Leprologists 4th to 7th February, 2027 Venue: Helipad Exhibition Centre (HEC), Secto",
   "verifiedOn": "2026-12-04",
-  "note": "global-19 2026-12-04: organiser's page gives 2027-02-04 to 2027-02-07 in Gandhinagar (was confirmed)"
+  "city": "Gandhinagar",
+  "country": "India",
+  "countryCode": "IN",
+  "lat": 23.2156,
+  "lng": 72.6369,
+  "note": "global-19 2026-12-04: organiser's page gives 2027-02-04 to 2027-02-07 in Gandhinagar (was confirmed: Lucknow)"
  },
  {
   "id": "esicon-mumbai-2027-expected",
@@ -52,7 +72,12 @@
   "datesSourceUrl": "https://www.esicon2027.com/contact",
   "datesQuote": "Conference Venue MAYFAIR Sanctuary, Bhubaneswar, Odisha · 25–28 November 2027",
   "verifiedOn": "2026-12-04",
-  "note": "global-19 2026-12-04: organiser's page gives 2027-11-25 to 2027-11-28 in Bhubaneswar (was confirmed)"
+  "city": "Bhubaneswar",
+  "country": "India",
+  "countryCode": "IN",
+  "lat": 20.27,
+  "lng": 85.84,
+  "note": "global-19 2026-12-04: organiser's page gives 2027-11-25 to 2027-11-28 in Bhubaneswar (was confirmed: Mumbai)"
  },
  {
   "id": "asicon-2027",
@@ -63,7 +88,12 @@
   "datesSourceUrl": "https://www.asicon2027.com/registration-guidelines",
   "datesQuote": "87 th Annual Conference of the Association of Surgeons of India December 8-11, 2027 Venue: Grand Hyatt Kochi",
   "verifiedOn": "2026-12-04",
-  "note": "global-19 2026-12-04: organiser's page gives 2027-12-08 to 2027-12-11 in Kochi (was confirmed)"
+  "city": "Kochi",
+  "country": "India",
+  "countryCode": "IN",
+  "lat": 9.9667,
+  "lng": 76.2833,
+  "note": "global-19 2026-12-04: organiser's page gives 2027-12-08 to 2027-12-11 in Kochi (was confirmed: Hyderabad)"
  },
  {
   "id": "iria-hyderabad-2027-expected",
@@ -74,6 +104,11 @@
   "datesSourceUrl": "https://www.iria2027.com/og-committee.php",
   "datesQuote": "79 th Annual Conference of Indian Radiological & Imaging Association 7th - 10th January, 2027 Venue: Bharat Mandapam, Pragati Maidan, New Delhi",
   "verifiedOn": "2026-12-04",
-  "note": "global-19 2026-12-04: organiser's page gives 2027-01-07 to 2027-01-10 in New Delhi (was confirmed)"
+  "city": "New Delhi",
+  "country": "India",
+  "countryCode": "IN",
+  "lat": 28.61,
+  "lng": 77.21,
+  "note": "global-19 2026-12-04: organiser's page gives 2027-01-07 to 2027-01-10 in New Delhi (was confirmed: Hyderabad)"
  }
 ]
