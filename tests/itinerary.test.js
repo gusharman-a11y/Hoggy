@@ -1320,3 +1320,17 @@ test('Gate 5.4: each option changes only its own field; ownership; account delet
   assert.equal((await a.call('/api/account', { method: 'DELETE', body: JSON.stringify({ password: 'correct-horse-battery' }) }))[0], 200);
   assert.equal((await get('/t/' + token)).status, 404);
 });
+
+test('slice 6: the shared calendar file reads back with the same times (UTC instants), stays as all-day ranges, references only when on', () => {
+  const SH = require('../lib/itinerary-share.js');
+  const items = SH.redact([
+    I.validate({ kind: 'flight', details: { flight: 'QF504' }, from: { code: 'SYD' }, to: { code: 'BNE' }, startLocal: '2027-03-03T07:05', endLocal: '2027-03-03T08:35', providerRef: 'SECRETREF9' }, { now: NOW }).item,
+    I.validate({ kind: 'stay', title: 'Sofitel Brisbane Central', to: { name: 'Sofitel Brisbane Central', addr: '249 Turbot St, Brisbane City QLD 4000', country: 'AU' }, startLocal: '2027-03-03', endLocal: '2027-03-06' }, { now: NOW }).item
+  ].map((x, k) => ({ ...x, id: 'i' + k, status: 'active' })), SH.cleanOptions({}));
+  const cal = SH.calendar({ trip: { conf: { name: 'AGES Annual Scientific Meeting 2027', start: '2027-03-04', end: '2027-03-06', city: 'Brisbane' } }, items, opts: SH.cleanOptions({}), ownerName: 'Dr Sam Example' });
+  assert.match(cal, /X-WR-CALNAME:Sam’s trip/); assert.doesNotMatch(cal, /SECRETREF9|Example/);
+  const back = RD.readIcs(cal, { country: 'AU', cancels: [] });
+  const fl = back.find(x => x.kind === 'flight'); assert.deepEqual([fl.details.flight, fl.startLocal, fl.endLocal], ['QF504', '2027-03-03T07:05', '2027-03-03T08:35'], 'times survive the round trip');
+  assert.match(cal, /DTSTART;VALUE=DATE:20270303\r\nDTEND;VALUE=DATE:20270307/, 'a stay is an all-day range, end exclusive');
+  assert.match(SH.calendar({ trip: {}, items: SH.redact(items.map(i => ({ ...i, providerRef: 'SECRETREF9' })), SH.cleanOptions({ refs: true })), opts: SH.cleanOptions({ refs: true }), ownerName: 'Dr Sam Example' }), /DESCRIPTION:Ref SECRETREF9/);
+});
