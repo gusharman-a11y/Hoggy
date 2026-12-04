@@ -1,0 +1,79 @@
+[
+ {
+  "id": "estimulacion-cardiaca-al-servicio-del-clinico-sec-course-2027-02-05",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-20 2026-12-04: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "xi-programa-de-simulacion-para-residentes-de-cardiologia-sec-primera-2027-01-29",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-20 2026-12-04: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "xi-programa-de-simulacion-para-residentes-de-cardiologia-sec-segunda-2027-02-12",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-20 2026-12-04: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "xi-programa-de-simulacion-para-residentes-de-cardiologia-sec-tercera-2027-02-26",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-20 2026-12-04: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "xi-programa-de-simulacion-para-residentes-de-cardiologia-sec-cuarta-c-2027-05-21",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-20 2026-12-04: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "neurolab-istanbul-2027-excellence-in-the-treatment-of-movement-disord-2027-02-02",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-20 2026-12-04: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "noromuskuler-bileske-hastaliklari-okulu-2027-2027-01-29",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-20 2026-12-04: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "periferik-noropatiler-okulu-2027-2027-05-22",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-20 2026-12-04: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "motor-noron-hastaliklari-okulu-2027-2027-06-19",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-20 2026-12-04: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "miyopatiler-okulu-2027-2027-09-04",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-20 2026-12-04: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "noropatik-agri-okulu-2027-2027-11-13",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-20 2026-12-04: one dated run of a course (no course session in data/courses)"
+ }
+]

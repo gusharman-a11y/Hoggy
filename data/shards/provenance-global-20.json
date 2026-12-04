@@ -1,0 +1,38 @@
+[
+ {
+  "id": "sec-congreso-2027",
+  "verified": true,
+  "start": "2027-10-28",
+  "end": "2027-10-30",
+  "sourceUrl": "https://secardiologia.es/agenda/3551-congreso-sec-2027-congreso-de-la-salud-cardiovascular",
+  "datesSourceUrl": "https://secardiologia.es/agenda/3551-congreso-sec-2027-congreso-de-la-salud-cardiovascular",
+  "datesQuote": "Enviar evento Congreso SEC 2027 - Congreso de la salud cardiovascular Categoría Agenda SEC Fechas 28 de octubre de 2027 - 30 de octubre de 2027 Lugar Valencia Sitio web",
+  "verifiedOn": "2026-12-04",
+  "note": "global-20 2026-12-04: organiser's page gives 2027-10-28 to 2027-10-30 in Valencia (was estimated 2027-10-20, Seville)",
+  "city": "Valencia",
+  "lat": 39.47,
+  "lng": -0.38
+ },
+ {
+  "id": "klimik-infectious-diseases-congress-2027",
+  "verified": true,
+  "start": "2027-04-28",
+  "end": "2027-05-02",
+  "sourceUrl": "https://www.klimik.org.tr/2026/06/23/xxvii-turk-klinik-mikrobiyoloji-ve-infeksiyon-hastaliklari-kongresi-klimik-2027-28-nisan-2-mayis-2027de-antalyada-yapiliyor",
+  "datesSourceUrl": "https://www.klimik.org.tr/2026/06/23/xxvii-turk-klinik-mikrobiyoloji-ve-infeksiyon-hastaliklari-kongresi-klimik-2027-28-nisan-2-mayis-2027de-antalyada-yapiliyor",
+  "datesQuote": "Duyurular » XXVII. Türk Klinik Mikrobiyoloji ve İnfeksiyon Hastalıkları Kongresi (KLİMİK 2027) 28 Nisan-2 Mayıs 2027’de Antalya’da Yapılıyor TÜRK KLİNİK MİKROBİYOLOJİ VE İNFEKSİYON",
+  "verifiedOn": "2026-12-04",
+  "note": "global-20 2026-12-04: organiser's page gives 2027-04-28 to 2027-05-02 in Antalya (was estimated 2027-03-17, Antalya)"
+ },
+ {
+  "id": "pedkar-fethiye",
+  "verified": true,
+  "start": "2027-04-29",
+  "end": "2027-05-02",
+  "sourceUrl": "https://pedkarkongre.com/tr/genel-bilgiler.html",
+  "datesSourceUrl": "https://pedkarkongre.com/tr/genel-bilgiler.html",
+  "datesQuote": "ve Pediatrik Kalp Cerrahisi Kongresi Kongre Merkezi Libert Lykia Otel, Fethiye, Muğla Tarih 29 Nisan - 2 Mayıs 2027 Toplantı Ön Program 29 Nisan 2027, Perşembe Kayıt, Kurslar, Yeterlik",
+  "verifiedOn": "2026-12-04",
+  "note": "global-20 2026-12-04: organiser's page gives 2027-04-29 to 2027-05-02 in Fethiye (was confirmed without a stored quote)"
+ }
+]

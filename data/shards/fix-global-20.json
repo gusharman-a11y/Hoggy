@@ -1,0 +1,18 @@
+[
+ {
+  "id": "sec-congreso-2027",
+  "set": {
+   "name": "Congreso SEC 2027 – Congreso de la Salud Cardiovascular",
+   "blurb": "Annual congress of the Spanish Society of Cardiology (SEC), in Valencia."
+  },
+  "note": "global-20 2026-12-04: name/blurb after the dates were confirmed"
+ },
+ {
+  "id": "klimik-infectious-diseases-congress-2027",
+  "set": {
+   "name": "XXVII. Türk Klinik Mikrobiyoloji ve İnfeksiyon Hastalıkları Kongresi (KLİMİK 2027)",
+   "blurb": "National congress of the Turkish Society of Clinical Microbiology and Infectious Diseases (KLİMİK), in Antalya."
+  },
+  "note": "global-20 2026-12-04: name/blurb after the dates were confirmed"
+ }
+]
