@@ -6079,7 +6079,7 @@ window.HOGGY_CONFERENCES = [
  },
  {
   "id": "jp-jns-official-meeting-branch-cs102-2026-12-05",
-  "name": "第102回日本脳神経外科学会中国四国支部学術集会 (Izumo, Dec 2026)",
+  "name": "第102回日本脳神経外科学会中国四国支部学術集会 (CS, Izumo, Dec 2026)",
   "organiser": "日本脳神経外科学会中国四国支部学術集会",
   "specialty": "Neurosurgery",
   "city": "Izumo",
@@ -6135,7 +6135,7 @@ window.HOGGY_CONFERENCES = [
  },
  {
   "id": "jp-dm-net-jdnsg-kaisai-2026-12-05",
-  "name": "第37回日本糖尿病性腎症研究会 (Tokyo, Dec 2026)",
+  "name": "第37回日本糖尿病性腎症研究会 (JDNSG, Tokyo, Dec 2026)",
   "organiser": "日本糖尿病性腎症研究会",
   "specialty": "Nephrology",
   "city": "Tokyo",
@@ -6163,7 +6163,7 @@ window.HOGGY_CONFERENCES = [
  },
  {
   "id": "jp-congre-jcra2026-2026-12-05",
-  "name": "第41回日本臨床リウマチ学会 (Miyazaki, Dec 2026)",
+  "name": "第41回日本臨床リウマチ学会 (JCRA, Miyazaki, Dec 2026)",
   "organiser": "日本臨床リウマチ学会",
   "specialty": "Rheumatology",
   "city": "Miyazaki",
@@ -6332,7 +6332,7 @@ window.HOGGY_CONFERENCES = [
  },
  {
   "id": "jp-plaza-jpcakkse15th-2026-12-06",
-  "name": "第15回日本プライマリ・ケア連合学会関東甲信越ブロック地方会 (Yokohama, Dec 2026)",
+  "name": "第15回日本プライマリ・ケア連合学会関東甲信越ブロック地方会 (PLAZA, Yokohama, Dec 2026)",
   "organiser": "日本プライマリ・ケア連合学会関東甲信越ブロック地方会",
   "specialty": "General Practice",
   "city": "Yokohama",
@@ -8143,7 +8143,7 @@ window.HOGGY_CONFERENCES = [
  },
  {
   "id": "jp-ccvaa-2026-12-10",
-  "name": "脳心血管抗加齢研究会第22回学術大会 (Tokyo, Dec 2026)",
+  "name": "脳心血管抗加齢研究会第22回学術大会 (CCVAA, Tokyo, Dec 2026)",
   "organiser": "脳心血管抗加齢研究会",
   "specialty": "Cardiology",
   "city": "Tokyo",
@@ -8199,7 +8199,7 @@ window.HOGGY_CONFERENCES = [
  },
  {
   "id": "jp-jshe46-education-2026-12-11",
-  "name": "2026年度日本肝臓学会後期教育講演会 (Yokohama, Dec 2026)",
+  "name": "2026年度日本肝臓学会後期教育講演会 (JSHE, Yokohama, Dec 2026)",
   "organiser": "2026年度日本肝臓学会後期教育講演会",
   "specialty": "Gastroenterology",
   "city": "Yokohama",
@@ -8876,7 +8876,7 @@ window.HOGGY_CONFERENCES = [
  },
  {
   "id": "jp-kwcs-jrs-cs145sp-2026-12-11",
-  "name": "第145回日本医学放射線学会中国・四国地方会 (Yamaguchi, Dec 2026)",
+  "name": "第145回日本医学放射線学会中国・四国地方会 (JRS, Yamaguchi, Dec 2026)",
   "organiser": "日本医学放射線学会中国・四国地方会",
   "specialty": "Radiology",
   "city": "Yamaguchi",
@@ -9443,7 +9443,7 @@ window.HOGGY_CONFERENCES = [
  },
  {
   "id": "jp-jgeskinki117-councilor-2026-12-12",
-  "name": "第117回日本消化器内視鏡学会近畿支部例会 (Kyoto, Dec 2026)",
+  "name": "第117回日本消化器内視鏡学会近畿支部例会 (JGESKINKI, Kyoto, Dec 2026)",
   "organiser": "日本消化器内視鏡学会近畿支部例会",
   "specialty": "Gastroenterology",
   "city": "Kyoto",
@@ -9471,7 +9471,7 @@ window.HOGGY_CONFERENCES = [
  },
  {
   "id": "jp-jsoap-annual-meeting-2026-2026-12-12",
-  "name": "第130回日本産科麻酔学会学術集会 (Yokohama, Dec 2026)",
+  "name": "第130回日本産科麻酔学会学術集会 (ANNUAL, Yokohama, Dec 2026)",
   "organiser": "日本産科麻酔学会学術集会",
   "specialty": "Obstetrics & Gynaecology",
   "city": "Yokohama",
@@ -9527,7 +9527,7 @@ window.HOGGY_CONFERENCES = [
  },
  {
   "id": "jp-credoinc-jcrkanto2026-2026-12-12",
-  "name": "第36回日本リウマチ学会関東支部学術集会 (Chiba, Dec 2026)",
+  "name": "第36回日本リウマチ学会関東支部学術集会 (JCRKANTO, Chiba, Dec 2026)",
   "organiser": "日本リウマチ学会関東支部学術集会",
   "specialty": "Rheumatology",
   "city": "Chiba",
@@ -9555,7 +9555,7 @@ window.HOGGY_CONFERENCES = [
  },
  {
   "id": "jp-jgestokai70-s-2026-12-12",
-  "name": "第70回日本消化器内視鏡学会東海支部例会 (Hamamatsu, Dec 2026)",
+  "name": "第70回日本消化器内視鏡学会東海支部例会 (JGESTOKAI, Hamamatsu, Dec 2026)",
   "organiser": "日本消化器内視鏡学会東海支部例会",
   "specialty": "Gastroenterology",
   "city": "Hamamatsu",
@@ -9639,7 +9639,7 @@ window.HOGGY_CONFERENCES = [
  },
  {
   "id": "jp-congre-toseki58-2026-12-13",
-  "name": "第58回九州人工透析研究会総会 (Fukuoka, Dec 2026)",
+  "name": "第58回九州人工透析研究会総会 (TOSEKI, Fukuoka, Dec 2026)",
   "organiser": "九州人工透析研究会",
   "specialty": "Nephrology",
   "city": "Fukuoka",
@@ -10519,7 +10519,7 @@ window.HOGGY_CONFERENCES = [
  },
  {
   "id": "jp-jsprs-kiso2026-page0102-2026-12-17",
-  "name": "第35回日本形成外科学会基礎学術集会 (Naha, Dec 2026)",
+  "name": "第35回日本形成外科学会基礎学術集会 (PAGE, Naha, Dec 2026)",
   "organiser": "日本形成外科学会基礎学術集会",
   "specialty": "Plastic Surgery",
   "city": "Naha",
@@ -10547,7 +10547,7 @@ window.HOGGY_CONFERENCES = [
  },
  {
   "id": "jp-m-toyou-jsprf47-2026-12-17",
-  "name": "第47回日本小児腎不全学会学術集会 (Tokyo, Dec 2026)",
+  "name": "第47回日本小児腎不全学会学術集会 (JSPRF, Tokyo, Dec 2026)",
   "organiser": "日本小児腎不全学会学術集会",
   "specialty": "Nephrology",
   "city": "Tokyo",
@@ -10575,7 +10575,7 @@ window.HOGGY_CONFERENCES = [
  },
  {
   "id": "jp-square-jslm73-2026-12-17",
-  "name": "第73回日本臨床検査医学会学術集会 (Chiba, Dec 2026)",
+  "name": "第73回日本臨床検査医学会学術集会 (JSLM, Chiba, Dec 2026)",
   "organiser": "日本臨床検査医学会学術集会",
   "specialty": "Pathology",
   "city": "Chiba",
@@ -10800,7 +10800,7 @@ window.HOGGY_CONFERENCES = [
  },
  {
   "id": "jp-jscia56-2026-12-18",
-  "name": "第56回日本皮膚免疫アレルギー学会学術大会 (Kyoto, Dec 2026)",
+  "name": "第56回日本皮膚免疫アレルギー学会学術大会 (JSCIA, Kyoto, Dec 2026)",
   "organiser": "日本皮膚免疫アレルギー学会学術大会",
   "specialty": "Dermatology",
   "city": "Kyoto",
@@ -10972,7 +10972,7 @@ window.HOGGY_CONFERENCES = [
  },
  {
   "id": "jp-jhrs-kinki-kaisai-u-2026-12-19",
-  "name": "日本不整脈心電学会第6回近畿支部地方会 (Osaka, Dec 2026)",
+  "name": "日本不整脈心電学会第6回近畿支部地方会 (GAIYOU, Osaka, Dec 2026)",
   "organiser": "日本不整脈心電学会第6回近畿支部地方会",
   "specialty": "Cardiology",
   "city": "Osaka",
@@ -12170,7 +12170,7 @@ window.HOGGY_CONFERENCES = [
  },
  {
   "id": "jp-kinkijspm-70-57-e3-81-94-e6-8c-a8-e6-8b-b6-2027-01-10",
-  "name": "第70回日本心身医学会近畿地方会第57回近畿地区講習会 (Kyoto, Jan 2027)",
+  "name": "第70回日本心身医学会近畿地方会第57回近畿地区講習会 (KINKIJSPM, Kyoto, Jan 2027)",
   "organiser": "日本心身医学会近畿地方会",
   "specialty": "Psychiatry",
   "city": "Kyoto",
@@ -17605,7 +17605,7 @@ window.HOGGY_CONFERENCES = [
  },
  {
   "id": "jp-sites-view-jsppkansai24-2027-01-24",
-  "name": "第24回日本小児心身医学会関西地方会 (Kobe, Jan 2027)",
+  "name": "第24回日本小児心身医学会関西地方会 (JSPPKANSAI, Kobe, Jan 2027)",
   "organiser": "日本小児心身医学会関西地方会",
   "specialty": "Psychiatry",
   "city": "Kobe",
@@ -19457,7 +19457,7 @@ window.HOGGY_CONFERENCES = [
  },
  {
   "id": "jp-p-forest-jscrt60-2027-01-28",
-  "name": "第60回日本臨床腎移植学会 (Osaka, Jan 2027)",
+  "name": "第60回日本臨床腎移植学会 (JSCRT, Osaka, Jan 2027)",
   "organiser": "日本臨床腎移植学会",
   "specialty": "Nephrology",
   "city": "Osaka",
@@ -20755,7 +20755,7 @@ window.HOGGY_CONFERENCES = [
  },
  {
   "id": "jp-kangan35-s-2027-01-29",
-  "name": "第35回日本肝がん分子標的治療研究会 (Naha, Jan 2027)",
+  "name": "第35回日本肝がん分子標的治療研究会 (KANGAN, Naha, Jan 2027)",
   "organiser": "日本肝がん分子標的治療研究会",
   "specialty": "Oncology",
   "city": "Naha",
@@ -20783,7 +20783,7 @@ window.HOGGY_CONFERENCES = [
  },
  {
   "id": "jp-50-nursery-2027-01-29",
-  "name": "第50回日本眼科手術学会学術総会 (Tokyo, Jan 2027)",
+  "name": "第50回日本眼科手術学会学術総会 (NURSERY, Tokyo, Jan 2027)",
   "organiser": "日本眼科手術学会学術総会",
   "specialty": "Ophthalmology",
   "city": "Tokyo",
@@ -21249,7 +21249,7 @@ window.HOGGY_CONFERENCES = [
  },
  {
   "id": "jp-tohoku-kyoritz-ringe-miyagi-13-u-2027-01-30",
-  "name": "第13回日本臨床外科学会宮城県支部総会 (Sendai, Jan 2027)",
+  "name": "第13回日本臨床外科学会宮城県支部総会 (RINGE, Sendai, Jan 2027)",
   "organiser": "日本臨床外科学会宮城県支部総会",
   "specialty": "Surgery",
   "city": "Sendai",
@@ -21277,7 +21277,7 @@ window.HOGGY_CONFERENCES = [
  },
  {
   "id": "jp-cs-oto3-cjssh44-2027-01-30",
-  "name": "第44回中部日本手外科学会 (Yokkaichi, Jan 2027)",
+  "name": "第44回中部日本手外科学会 (CJSSH, Yokkaichi, Jan 2027)",
   "organiser": "中部日本手外科学会",
   "specialty": "Orthopaedics",
   "city": "Yokkaichi",
@@ -23962,7 +23962,7 @@ window.HOGGY_CONFERENCES = [
  },
  {
   "id": "jp-kwcs-39jsga-gree-2027-02-05",
-  "name": "第39回日本老年麻酔学会学術集会 (Tokushima, Feb 2027)",
+  "name": "第39回日本老年麻酔学会学術集会 (GREE, Tokushima, Feb 2027)",
   "organiser": "日本老年麻酔学会学術集会",
   "specialty": "Anaesthesia",
   "city": "Tokushima",
@@ -23990,7 +23990,7 @@ window.HOGGY_CONFERENCES = [
  },
  {
   "id": "jp-k-gakkai-jsnr56-2027-02-05",
-  "name": "第56回日本神経放射線学会 (Kumamoto, Feb 2027)",
+  "name": "第56回日本神経放射線学会 (JSNR, Kumamoto, Feb 2027)",
   "organiser": "日本神経放射線学会",
   "specialty": "Radiology",
   "city": "Kumamoto",
@@ -24386,7 +24386,7 @@ window.HOGGY_CONFERENCES = [
  },
  {
   "id": "jp-hgm34-s-2027-02-06",
-  "name": "第34回日本病院総合診療医学会学術総会 (Tokyo, Feb 2027)",
+  "name": "第34回日本病院総合診療医学会学術総会 (HGM, Tokyo, Feb 2027)",
   "organiser": "日本病院総合診療医学会学術総会",
   "specialty": "General Practice",
   "city": "Tokyo",
@@ -24414,7 +24414,7 @@ window.HOGGY_CONFERENCES = [
  },
  {
   "id": "jp-ejssh41-info-2027-02-06",
-  "name": "第41回東日本手外科研究会 (Tokyo, Feb 2027)",
+  "name": "第41回東日本手外科研究会 (EJSSH, Tokyo, Feb 2027)",
   "organiser": "東日本手外科研究会",
   "specialty": "Orthopaedics",
   "city": "Tokyo",
@@ -26379,7 +26379,7 @@ window.HOGGY_CONFERENCES = [
  },
  {
   "id": "jp-okinawa-congre-cornea2027-2027-02-11",
-  "name": "角膜カンファランス2027第51回日本角膜学会総会、第43回日本角膜移植学会総会 (Ginowan, Feb 2027)",
+  "name": "角膜カンファランス2027第51回日本角膜学会総会、第43回日本角膜移植学会総会 (CORNEA, Ginowan, Feb 2027)",
   "organiser": "角膜カンファランス2027第51回日本角膜学会総会",
   "specialty": "Transplantation",
   "city": "Ginowan",
@@ -27058,7 +27058,7 @@ window.HOGGY_CONFERENCES = [
  },
  {
   "id": "jp-plus-s-ac-jspg49-2027-02-12",
-  "name": "第49回日本小児遺伝学会学術集会 (Himeji, Feb 2027)",
+  "name": "第49回日本小児遺伝学会学術集会 (JSPG, Himeji, Feb 2027)",
   "organiser": "日本小児遺伝学会学術集会",
   "specialty": "Paediatrics",
   "city": "Himeji",
@@ -27480,7 +27480,7 @@ window.HOGGY_CONFERENCES = [
  },
  {
   "id": "jp-jalrm2027-2027-02-13",
-  "name": "第3回日本生活期リハビリテーション医学会学術集会 (Chiba, Feb 2027)",
+  "name": "第3回日本生活期リハビリテーション医学会学術集会 (JALRM, Chiba, Feb 2027)",
   "organiser": "日本生活期リハビリテーション医学会学術集会",
   "specialty": "Rehabilitation Medicine",
   "city": "Chiba",
@@ -30107,7 +30107,7 @@ window.HOGGY_CONFERENCES = [
  },
  {
   "id": "jp-site2-jsra2027-welcome-2027-02-18",
-  "name": "第57回日本人工関節学会 (Fukuoka, Feb 2027)",
+  "name": "第57回日本人工関節学会 (JSRA, Fukuoka, Feb 2027)",
   "organiser": "日本人工関節学会",
   "specialty": "Orthopaedics",
   "city": "Fukuoka",
@@ -30984,7 +30984,7 @@ window.HOGGY_CONFERENCES = [
  },
  {
   "id": "jp-kwcs-jsfc2027-gree-2027-02-19",
-  "name": "日本胎児心臓病学会第33回学術集会 (Tokushima, Feb 2027)",
+  "name": "日本胎児心臓病学会第33回学術集会 (JSFC, Tokushima, Feb 2027)",
   "organiser": "日本胎児心臓病学会学術集会",
   "specialty": "Cardiology",
   "city": "Tokushima",
@@ -31068,7 +31068,7 @@ window.HOGGY_CONFERENCES = [
  },
  {
   "id": "jp-cs-oto3-jrsacc2027-2027-02-19",
-  "name": "第59回制癌剤適応研究会 (Nagoya, Feb 2027)",
+  "name": "第59回制癌剤適応研究会 (JRSACC, Nagoya, Feb 2027)",
   "organiser": "制癌剤適応研究会",
   "specialty": "Oncology",
   "city": "Nagoya",
@@ -31096,7 +31096,7 @@ window.HOGGY_CONFERENCES = [
  },
  {
   "id": "jp-sites-g-ecc-u-tokyo-ac-jp-pseudomonas2027-2027-02-19",
-  "name": "第61回緑膿菌・グラム陰性菌感染症研究会 (Tokyo, Feb 2027)",
+  "name": "第61回緑膿菌・グラム陰性菌感染症研究会 (ECC, Tokyo, Feb 2027)",
   "organiser": "緑膿菌・グラム陰性菌感染症研究会",
   "specialty": "Infectious Disease",
   "city": "Tokyo",
@@ -31671,7 +31671,7 @@ window.HOGGY_CONFERENCES = [
  },
  {
   "id": "jp-kwcs-jsx29-2027-02-20",
-  "name": "第29回日本異種移植研究会 (Kobe, Feb 2027)",
+  "name": "第29回日本異種移植研究会 (JSX, Kobe, Feb 2027)",
   "organiser": "日本異種移植研究会",
   "specialty": "Transplantation",
   "city": "Kobe",
@@ -31699,7 +31699,7 @@ window.HOGGY_CONFERENCES = [
  },
  {
   "id": "jp-convention-gigan38-2027-02-20",
-  "name": "第38回日本眼瞼義眼床手術学会 (Kyoto, Feb 2027)",
+  "name": "第38回日本眼瞼義眼床手術学会 (GIGAN, Kyoto, Feb 2027)",
   "organiser": "日本眼瞼義眼床手術学会",
   "specialty": "Ophthalmology",
   "city": "Kyoto",
@@ -31727,7 +31727,7 @@ window.HOGGY_CONFERENCES = [
  },
  {
   "id": "jp-japa6-2027-02-20",
-  "name": "第6回日本周産期麻酔科学会学術集会 (Sendai, Feb 2027)",
+  "name": "第6回日本周産期麻酔科学会学術集会 (JAPA, Sendai, Feb 2027)",
   "organiser": "日本周産期麻酔科学会学術集会",
   "specialty": "Obstetrics & Gynaecology",
   "city": "Sendai",
@@ -31755,7 +31755,7 @@ window.HOGGY_CONFERENCES = [
  },
  {
   "id": "jp-site2-jsrfc2027-welcome-2027-02-20",
-  "name": "第6回日本腎不全合併症医学会学術集会・総会 (Hiroshima, Feb 2027)",
+  "name": "第6回日本腎不全合併症医学会学術集会・総会 (JSRFC, Hiroshima, Feb 2027)",
   "organiser": "日本腎不全合併症医学会学術集会",
   "specialty": "Nephrology",
   "city": "Hiroshima",
@@ -35498,7 +35498,7 @@ window.HOGGY_CONFERENCES = [
  },
  {
   "id": "jp-ffnj2027-e3-81-94-e6-8c-a8-e6-8b-b6-2027-02-26",
-  "name": "第14回日本脆弱性骨折ネットワーク学術集会 (Koriyama, Feb 2027)",
+  "name": "第14回日本脆弱性骨折ネットワーク学術集会 (FFNJ, Koriyama, Feb 2027)",
   "organiser": "日本脆弱性骨折ネットワーク学術集会",
   "specialty": "Orthopaedics",
   "city": "Koriyama",
@@ -35526,7 +35526,7 @@ window.HOGGY_CONFERENCES = [
  },
  {
   "id": "jp-congre-kyu-63-2027-02-26",
-  "name": "第62回九州内分泌外科学会 (Nagasaki, Feb 2027)",
+  "name": "第62回九州内分泌外科学会 (KYU, Nagasaki, Feb 2027)",
   "organiser": "九州内分泌外科学会",
   "specialty": "Endocrinology",
   "city": "Nagasaki",
@@ -38287,7 +38287,7 @@ window.HOGGY_CONFERENCES = [
  },
  {
   "id": "jp-ec-ph-jasbra46-2027-03-04",
-  "name": "第46回アルコール医学生物学研究会学術集会 (Sapporo, Mar 2027)",
+  "name": "第46回アルコール医学生物学研究会学術集会 (JASBRA, Sapporo, Mar 2027)",
   "organiser": "アルコール医学生物学研究会",
   "specialty": "Psychiatry",
   "city": "Sapporo",
@@ -38315,7 +38315,7 @@ window.HOGGY_CONFERENCES = [
  },
  {
   "id": "jp-jsaem63-2027-03-04",
-  "name": "第63回日本腹部救急医学会総会 (Fukuoka, Mar 2027)",
+  "name": "第63回日本腹部救急医学会総会 (JSAEM, Fukuoka, Mar 2027)",
   "organiser": "日本腹部救急医学会総会",
   "specialty": "Emergency Medicine",
   "city": "Fukuoka",
@@ -39421,7 +39421,7 @@ window.HOGGY_CONFERENCES = [
  },
  {
   "id": "jp-jsedo-jsedo40-2027-03-05",
-  "name": "第40回日本糖尿病・肥満動物学会年次学術集会 (Kumamoto, Mar 2027)",
+  "name": "第40回日本糖尿病・肥満動物学会年次学術集会 (JSEDO, Kumamoto, Mar 2027)",
   "organiser": "日本糖尿病・肥満動物学会年次学術集会",
   "specialty": "Endocrinology",
   "city": "Kumamoto",
@@ -39960,7 +39960,7 @@ window.HOGGY_CONFERENCES = [
  },
  {
   "id": "jp-k-gakkai-133jaam-kinki-2027-03-06",
-  "name": "第133回近畿救急医学研究会 (Kobe, Mar 2027)",
+  "name": "第133回近畿救急医学研究会 (KINKI, Kobe, Mar 2027)",
   "organiser": "近畿救急医学研究会",
   "specialty": "Emergency Medicine",
   "city": "Kobe",
@@ -40016,7 +40016,7 @@ window.HOGGY_CONFERENCES = [
  },
  {
   "id": "jp-pibd27-2027-03-06",
-  "name": "第27回日本小児IBD研究会学術集会 (Chiba, Mar 2027)",
+  "name": "第27回日本小児IBD研究会学術集会 (PIBD, Chiba, Mar 2027)",
   "organiser": "日本小児IBD研究会",
   "specialty": "Paediatrics",
   "city": "Chiba",
@@ -40072,7 +40072,7 @@ window.HOGGY_CONFERENCES = [
  },
  {
   "id": "jp-cs-oto3-jsitps2027-2027-03-06",
-  "name": "第32回日本形成外科手術手技学会 (Gifu, Mar 2027)",
+  "name": "第32回日本形成外科手術手技学会 (JSITPS, Gifu, Mar 2027)",
   "organiser": "日本形成外科手術手技学会",
   "specialty": "Plastic Surgery",
   "city": "Gifu",
@@ -40100,7 +40100,7 @@ window.HOGGY_CONFERENCES = [
  },
  {
   "id": "jp-cs-oto3-jbes37-2027-03-06",
-  "name": "第37回日本気管食道科学会認定気管食道科専門医大会 (Gifu, Mar 2027)",
+  "name": "第37回日本気管食道科学会認定気管食道科専門医大会 (JBES, Gifu, Mar 2027)",
   "organiser": "日本気管食道科学会認定気管食道科専門医大会",
   "specialty": "Gastroenterology",
   "city": "Gifu",
@@ -40293,7 +40293,7 @@ window.HOGGY_CONFERENCES = [
  },
  {
   "id": "jp-osdt-society-106th-2027-03-07",
-  "name": "第106回大阪透析研究会 (Osaka, Mar 2027)",
+  "name": "第106回大阪透析研究会 (SOCIETY, Osaka, Mar 2027)",
   "organiser": "大阪透析研究会",
   "specialty": "Nephrology",
   "city": "Osaka",
@@ -42693,7 +42693,7 @@ window.HOGGY_CONFERENCES = [
  },
  {
   "id": "jp-c-linkage-jshns36-2027-03-11",
-  "name": "第36回日本頭頸部外科学会総会ならびに学術講演会 (Sapporo, Mar 2027)",
+  "name": "第36回日本頭頸部外科学会総会ならびに学術講演会 (JSHNS, Sapporo, Mar 2027)",
   "organiser": "日本頭頸部外科学会総会",
   "specialty": "Otolaryngology (ENT)",
   "city": "Sapporo",
@@ -43864,7 +43864,7 @@ window.HOGGY_CONFERENCES = [
  },
  {
   "id": "jp-convention-jsod33-2027-03-12",
-  "name": "第33回日本糖尿病眼学会総会 (Kanazawa, Mar 2027)",
+  "name": "第33回日本糖尿病眼学会総会 (JSOD, Kanazawa, Mar 2027)",
   "organiser": "日本糖尿病眼学会総会",
   "specialty": "Endocrinology",
   "city": "Kanazawa",
@@ -44801,7 +44801,7 @@ window.HOGGY_CONFERENCES = [
  },
  {
   "id": "jp-neurorehab2027-2027-03-13",
-  "name": "第18回日本ニューロリハビリテーション学会学術集会 (Kagoshima, Mar 2027)",
+  "name": "第18回日本ニューロリハビリテーション学会学術集会 (NEUROREHAB, Kagoshima, Mar 2027)",
   "organiser": "日本ニューロリハビリテーション学会学術集会",
   "specialty": "Rehabilitation Medicine",
   "city": "Kagoshima",
@@ -44829,7 +44829,7 @@ window.HOGGY_CONFERENCES = [
  },
  {
   "id": "jp-k-kenkyukai-toyoshinshin-gakujutsu-2027-03-13",
-  "name": "第62回日本東洋心身医学研究会 (Tokyo, Mar 2027)",
+  "name": "第62回日本東洋心身医学研究会 (TOYOSHINSHIN, Tokyo, Mar 2027)",
   "organiser": "日本東洋心身医学研究会",
   "specialty": "Psychiatry",
   "city": "Tokyo",
@@ -49717,7 +49717,7 @@ window.HOGGY_CONFERENCES = [
  },
  {
   "id": "jp-gakkai-jsrr17-2027-03-20",
-  "name": "第17回日本腎臓リハビリテーション学会学術集会 (Yokohama, Mar 2027)",
+  "name": "第17回日本腎臓リハビリテーション学会学術集会 (JSRR, Yokohama, Mar 2027)",
   "organiser": "日本腎臓リハビリテーション学会学術集会",
   "specialty": "Nephrology",
   "city": "Yokohama",
@@ -49745,7 +49745,7 @@ window.HOGGY_CONFERENCES = [
  },
  {
   "id": "jp-square-jbcs24hkd-2027-03-20",
-  "name": "第24回日本乳癌学会北海道地方会 (Sapporo, Mar 2027)",
+  "name": "第24回日本乳癌学会北海道地方会 (SQUARE, Sapporo, Mar 2027)",
   "organiser": "日本乳癌学会北海道地方会",
   "specialty": "Oncology",
   "city": "Sapporo",
@@ -54160,7 +54160,7 @@ window.HOGGY_CONFERENCES = [
  },
  {
   "id": "jp-jns-official-meeting-branch-cs103-2027-04-03",
-  "name": "第103回日本脳神経外科学会中国四国支部学術集会 (Okayama, Apr 2027)",
+  "name": "第103回日本脳神経外科学会中国四国支部学術集会 (CS, Okayama, Apr 2027)",
   "organiser": "日本脳神経外科学会中国四国支部学術集会",
   "specialty": "Neurosurgery",
   "city": "Okayama",
@@ -58158,7 +58158,7 @@ window.HOGGY_CONFERENCES = [
  },
  {
   "id": "jp-kwcs-148chubu-2027-04-09",
-  "name": "第148回中部日本整形外科災害外科学会・学術集会 (Kurashiki, Apr 2027)",
+  "name": "第148回中部日本整形外科災害外科学会・学術集会 (KWCS, Kurashiki, Apr 2027)",
   "organiser": "中部日本整形外科災害外科学会・学術集会",
   "specialty": "Orthopaedics",
   "city": "Kurashiki",
@@ -58726,7 +58726,7 @@ window.HOGGY_CONFERENCES = [
  },
  {
   "id": "jp-plus-s-ac-jpa44-2027-04-11",
-  "name": "第44回日本臨床内科医会総合学術集会 (Osaka, Apr 2027)",
+  "name": "第44回日本臨床内科医会総合学術集会 (JPA, Osaka, Apr 2027)",
   "organiser": "日本臨床内科医会総合学術集会",
   "specialty": "Internal Medicine",
   "city": "Osaka",
@@ -63103,7 +63103,7 @@ window.HOGGY_CONFERENCES = [
  },
  {
   "id": "jp-tohoku-kyoritz-cvss2027-2027-04-17",
-  "name": "第14回日本心血管脳卒中学会学術集会 (Aomori, Apr 2027)",
+  "name": "第14回日本心血管脳卒中学会学術集会 (CVSS, Aomori, Apr 2027)",
   "organiser": "日本心血管脳卒中学会学術集会",
   "specialty": "Cardiology",
   "city": "Aomori",
@@ -63131,7 +63131,7 @@ window.HOGGY_CONFERENCES = [
  },
  {
   "id": "jp-jhrs-tokaihokuriku-kaisai-u-2027-04-17",
-  "name": "第7回日本不整脈心電学会東海・北陸支部地方会 (Kanazawa, Apr 2027)",
+  "name": "第7回日本不整脈心電学会東海・北陸支部地方会 (GAIYOU, Kanazawa, Apr 2027)",
   "organiser": "日本不整脈心電学会東海・北陸支部地方会",
   "specialty": "Cardiology",
   "city": "Kanazawa",
@@ -74858,7 +74858,7 @@ window.HOGGY_CONFERENCES = [
  },
  {
   "id": "jp-congre-jcns2027-2027-05-13",
-  "name": "第47回日本脳神経外科コングレス総会 (Sendai, May 2027)",
+  "name": "第47回日本脳神経外科コングレス総会 (JCNS, Sendai, May 2027)",
   "organiser": "日本脳神経外科コングレス総会",
   "specialty": "Neurosurgery",
   "city": "Sendai",
@@ -74886,7 +74886,7 @@ window.HOGGY_CONFERENCES = [
  },
  {
   "id": "jp-ace-enterprise-jrssci48-01-2027-05-13",
-  "name": "第48回癌免疫外科研究会 (Fukui, May 2027)",
+  "name": "第48回癌免疫外科研究会 (JRSSCI, Fukui, May 2027)",
   "organiser": "癌免疫外科研究会",
   "specialty": "Oncology",
   "city": "Fukui",
@@ -76955,7 +76955,7 @@ window.HOGGY_CONFERENCES = [
  },
  {
   "id": "jp-square-jsas115-2027-05-19",
-  "name": "第115回日本美容外科学会 (Tokyo, May 2027)",
+  "name": "第115回日本美容外科学会 (JSAS, Tokyo, May 2027)",
   "organiser": "日本美容外科学会",
   "specialty": "Plastic Surgery",
   "city": "Tokyo",
@@ -78759,7 +78759,7 @@ window.HOGGY_CONFERENCES = [
  },
  {
   "id": "jp-kwcs-jsrlrct49-gree-2027-05-21",
-  "name": "第49回日本癌局所療法研究会 (Osaka, May 2027)",
+  "name": "第49回日本癌局所療法研究会 (JSRLRCT, Osaka, May 2027)",
   "organiser": "日本癌局所療法研究会",
   "specialty": "Oncology",
   "city": "Osaka",
@@ -79073,7 +79073,7 @@ window.HOGGY_CONFERENCES = [
  },
  {
   "id": "jp-e-g-csjsrcr12-2027-05-22",
-  "name": "第12回日本呼吸ケア・リハビリテーション学会中国・四国支部学術集会 (Matsuyama, May 2027)",
+  "name": "第12回日本呼吸ケア・リハビリテーション学会中国・四国支部学術集会 (CSJSRCR, Matsuyama, May 2027)",
   "organiser": "日本呼吸ケア・リハビリテーション学会中国・四国支部学術集会",
   "specialty": "Rehabilitation Medicine",
   "city": "Matsuyama",
@@ -79101,7 +79101,7 @@ window.HOGGY_CONFERENCES = [
  },
  {
   "id": "jp-pcoworks-rtvs42-2027-05-22",
-  "name": "第42回腎移植・血管外科研究会 (Tokyo, May 2027)",
+  "name": "第42回腎移植・血管外科研究会 (RTVS, Tokyo, May 2027)",
   "organiser": "腎移植・血管外科研究会",
   "specialty": "Vascular Surgery",
   "city": "Tokyo",
@@ -79129,7 +79129,7 @@ window.HOGGY_CONFERENCES = [
  },
  {
   "id": "jp-jea57-2027-05-22",
-  "name": "第57回日本環境アレルギー学会総会・学術大会 (Tokyo, May 2027)",
+  "name": "第57回日本環境アレルギー学会総会・学術大会 (JEA, Tokyo, May 2027)",
   "organiser": "日本環境アレルギー学会総会",
   "specialty": "Allergy & Immunology",
   "city": "Tokyo",
@@ -80224,7 +80224,7 @@ window.HOGGY_CONFERENCES = [
  },
  {
   "id": "jp-convention-sanei100-2027-05-26",
-  "name": "第100回日本産業衛生学会 (Kitakyushu, May 2027)",
+  "name": "第100回日本産業衛生学会 (SANEI, Kitakyushu, May 2027)",
   "organiser": "日本産業衛生学会",
   "specialty": "Occupational Medicine",
   "city": "Kitakyushu",
@@ -80252,7 +80252,7 @@ window.HOGGY_CONFERENCES = [
  },
  {
   "id": "jp-52jcs2027-page0101-2027-05-26",
-  "name": "第52回日本外科系連合学会学術集会 (Tokyo, May 2027)",
+  "name": "第52回日本外科系連合学会学術集会 (PAGE, Tokyo, May 2027)",
   "organiser": "日本外科系連合学会学術集会",
   "specialty": "Surgery",
   "city": "Tokyo",
@@ -80280,7 +80280,7 @@ window.HOGGY_CONFERENCES = [
  },
  {
   "id": "jp-n-practice-jsvs55-2027-05-26",
-  "name": "第55回日本血管外科学会学術総会 The Okura (Tokyo, May 2027)",
+  "name": "第55回日本血管外科学会学術総会 The Okura (JSVS, Tokyo, May 2027)",
   "organiser": "日本血管外科学会学術総会",
   "specialty": "Vascular Surgery",
   "city": "Tokyo",
@@ -80956,7 +80956,7 @@ window.HOGGY_CONFERENCES = [
  },
  {
   "id": "jp-site2-jsps64-2027-05-27",
-  "name": "第64回日本小児外科学会学術集会 (Kyoto, May 2027)",
+  "name": "第64回日本小児外科学会学術集会 (JSPS, Kyoto, May 2027)",
   "organiser": "日本小児外科学会学術集会",
   "specialty": "Paediatric Surgery",
   "city": "Kyoto",
@@ -81436,7 +81436,7 @@ window.HOGGY_CONFERENCES = [
  },
  {
   "id": "jp-c-linkage-jcerg2027-2027-05-28",
-  "name": "日本放射線腫瘍学会第40回高精度放射線外部照射部会学術大会 (Osaka, May 2027)",
+  "name": "日本放射線腫瘍学会第40回高精度放射線外部照射部会学術大会 (JCERG, Osaka, May 2027)",
   "organiser": "日本放射線腫瘍学会第40回高精度放射線外部照射部会学術大会",
   "specialty": "Radiation Oncology",
   "city": "Osaka",
@@ -81521,7 +81521,7 @@ window.HOGGY_CONFERENCES = [
  },
  {
   "id": "jp-saiken24-2027-05-29",
-  "name": "第24回泌尿器科再建再生研究会 (Kofu, May 2027)",
+  "name": "第24回泌尿器科再建再生研究会 (SAIKEN, Kofu, May 2027)",
   "organiser": "泌尿器科再建再生研究会",
   "specialty": "Urology",
   "city": "Kofu",
@@ -82598,7 +82598,7 @@ window.HOGGY_CONFERENCES = [
  },
  {
   "id": "jp-site2-69jscn-2027-06-02",
-  "name": "第69回日本小児神経学会学術集会 (Kyoto, Jun 2027)",
+  "name": "第69回日本小児神経学会学術集会 (SITE, Kyoto, Jun 2027)",
   "organiser": "日本小児神経学会学術集会",
   "specialty": "Neurology",
   "city": "Kyoto",
@@ -83390,7 +83390,7 @@ window.HOGGY_CONFERENCES = [
  },
  {
   "id": "jp-anesth-74thmeeting-users-2027-06-03",
-  "name": "日本麻酔科学会第74回学術集会 (Kobe, Jun 2027)",
+  "name": "日本麻酔科学会第74回学術集会 (USERS, Kobe, Jun 2027)",
   "organiser": "日本麻酔科学会学術集会",
   "specialty": "Anaesthesia",
   "city": "Kobe",
@@ -84147,7 +84147,7 @@ window.HOGGY_CONFERENCES = [
  },
  {
   "id": "jp-tsot2027-2027-06-04",
-  "name": "第124回東北整形災害外科学会 (Morioka, Jun 2027)",
+  "name": "第124回東北整形災害外科学会 (TSOT, Morioka, Jun 2027)",
   "organiser": "東北整形災害外科学会",
   "specialty": "Orthopaedics",
   "city": "Morioka",
@@ -84175,7 +84175,7 @@ window.HOGGY_CONFERENCES = [
  },
  {
   "id": "jp-jspn2027-2027-06-04",
-  "name": "第55回日本小児神経外科学会 (Yokohama, Jun 2027)",
+  "name": "第55回日本小児神経外科学会 (JSPN, Yokohama, Jun 2027)",
   "organiser": "日本小児神経外科学会",
   "specialty": "Paediatrics",
   "city": "Yokohama",
@@ -84484,7 +84484,7 @@ window.HOGGY_CONFERENCES = [
  },
  {
   "id": "jp-ganki-jips2027-2027-06-05",
-  "name": "第16回日本視野画像学会学術集会 (Osaka, Jun 2027)",
+  "name": "第16回日本視野画像学会学術集会 (JIPS, Osaka, Jun 2027)",
   "organiser": "日本視野画像学会学術集会",
   "specialty": "Radiology",
   "city": "Osaka",
@@ -87300,7 +87300,7 @@ window.HOGGY_CONFERENCES = [
  },
  {
   "id": "jp-kekkaku-jstb102-2027-06-11",
-  "name": "第102回日本結核・非結核性抗酸菌症学会総会・学術講演会 (Tokyo, Jun 2027)",
+  "name": "第102回日本結核・非結核性抗酸菌症学会総会・学術講演会 (JSTB, Tokyo, Jun 2027)",
   "organiser": "日本結核・非結核性抗酸菌症学会総会",
   "specialty": "Respiratory",
   "city": "Tokyo",
@@ -87666,7 +87666,7 @@ window.HOGGY_CONFERENCES = [
  },
  {
   "id": "jp-orbit-cs-jsoprs2027-2027-06-12",
-  "name": "第14回日本眼形成再建外科学会学術集会 (Fukuoka, Jun 2027)",
+  "name": "第14回日本眼形成再建外科学会学術集会 (JSOPRS, Fukuoka, Jun 2027)",
   "organiser": "日本眼形成再建外科学会学術集会",
   "specialty": "Ophthalmology",
   "city": "Fukuoka",
@@ -89529,7 +89529,7 @@ window.HOGGY_CONFERENCES = [
  },
  {
   "id": "jp-congre-jsoa2027-2027-06-17",
-  "name": "日本スポーツ整形外科学会2027 (Sapporo, Jun 2027)",
+  "name": "日本スポーツ整形外科学会2027 (JSOA, Sapporo, Jun 2027)",
   "organiser": "日本スポーツ整形外科学会2027",
   "specialty": "Orthopaedics",
   "city": "Sapporo",
@@ -89557,7 +89557,7 @@ window.HOGGY_CONFERENCES = [
  },
  {
   "id": "jp-cs-oto3-jsct2027-2027-06-17",
-  "name": "第36回日本癌病態治療研究会 (Kofu, Jun 2027)",
+  "name": "第36回日本癌病態治療研究会 (JSCT, Kofu, Jun 2027)",
   "organiser": "日本癌病態治療研究会",
   "specialty": "Oncology",
   "city": "Kofu",
@@ -89585,7 +89585,7 @@ window.HOGGY_CONFERENCES = [
  },
  {
   "id": "jp-avanforce-70ktsa-gree-2027-06-17",
-  "name": "第70回関西胸部外科学会学術集会 (Kobe, Jun 2027)",
+  "name": "第70回関西胸部外科学会学術集会 (GREE, Kobe, Jun 2027)",
   "organiser": "関西胸部外科学会学術集会",
   "specialty": "Cardiothoracic Surgery",
   "city": "Kobe",
@@ -90070,7 +90070,7 @@ window.HOGGY_CONFERENCES = [
  },
  {
   "id": "jp-jsgu40-2027-06-18",
-  "name": "第40回日本老年泌尿器科学会 (Yokohama, Jun 2027)",
+  "name": "第40回日本老年泌尿器科学会 (JSGU, Yokohama, Jun 2027)",
   "organiser": "日本老年泌尿器科学会",
   "specialty": "Urology",
   "city": "Yokohama",
@@ -90321,7 +90321,7 @@ window.HOGGY_CONFERENCES = [
  },
  {
   "id": "jp-jsnd2027-2027-06-19",
-  "name": "第11回日本脳神経外科認知症学会学術総会 (Sapporo, Jun 2027)",
+  "name": "第11回日本脳神経外科認知症学会学術総会 (JSND, Sapporo, Jun 2027)",
   "organiser": "日本脳神経外科認知症学会学術総会",
   "specialty": "Neurosurgery",
   "city": "Sapporo",
@@ -92683,7 +92683,7 @@ window.HOGGY_CONFERENCES = [
  },
  {
   "id": "jp-okinawa-congre-jaamk31-about-2027-06-25",
-  "name": "第31回日本救急医学会九州地方会 (Naha, Jun 2027)",
+  "name": "第31回日本救急医学会九州地方会 (JAAMK, Naha, Jun 2027)",
   "organiser": "日本救急医学会九州地方会",
   "specialty": "Emergency Medicine",
   "city": "Naha",
@@ -92994,7 +92994,7 @@ window.HOGGY_CONFERENCES = [
  },
  {
   "id": "jp-jsan36-2027-06-26",
-  "name": "第36回日本聴神経腫瘍研究会 (Tokyo, Jun 2027)",
+  "name": "第36回日本聴神経腫瘍研究会 (JSAN, Tokyo, Jun 2027)",
   "organiser": "日本聴神経腫瘍研究会",
   "specialty": "Oncology",
   "city": "Tokyo",
@@ -93022,7 +93022,7 @@ window.HOGGY_CONFERENCES = [
  },
  {
   "id": "jp-square-jpa2027-2027-06-26",
-  "name": "第38回日本小児科医会総会フォーラム in 東京 (Tokyo, Jun 2027)",
+  "name": "第38回日本小児科医会総会フォーラム in 東京 (JPA, Tokyo, Jun 2027)",
   "organiser": "日本小児科医会総会",
   "specialty": "Paediatrics",
   "city": "Tokyo",
@@ -93794,7 +93794,7 @@ window.HOGGY_CONFERENCES = [
  },
  {
   "id": "jp-congre-jsipc42-2027-07-01",
-  "name": "第42回日本環境感染学会総会・学術集会 (Yokohama, Jul 2027)",
+  "name": "第42回日本環境感染学会総会・学術集会 (JSIPC, Yokohama, Jul 2027)",
   "organiser": "日本環境感染学会総会",
   "specialty": "Infectious Disease",
   "city": "Yokohama",
@@ -93962,7 +93962,7 @@ window.HOGGY_CONFERENCES = [
  },
  {
   "id": "jp-gakkai-jshnc51-2027-07-02",
-  "name": "第51回日本頭頸部癌学会総会・学術講演会 (Fukuoka, Jul 2027)",
+  "name": "第51回日本頭頸部癌学会総会・学術講演会 (JSHNC, Fukuoka, Jul 2027)",
   "organiser": "日本頭頸部癌学会総会",
   "specialty": "Otolaryngology (ENT)",
   "city": "Fukuoka",
@@ -93990,7 +93990,7 @@ window.HOGGY_CONFERENCES = [
  },
  {
   "id": "jp-kwcs-jsjd2027-gree-2027-07-02",
-  "name": "第55回日本関節病学会 (Kurashiki, Jul 2027)",
+  "name": "第55回日本関節病学会 (JSJD, Kurashiki, Jul 2027)",
   "organiser": "日本関節病学会",
   "specialty": "Orthopaedics",
   "city": "Kurashiki",
@@ -94047,7 +94047,7 @@ window.HOGGY_CONFERENCES = [
  },
  {
   "id": "jp-jsii2027-2027-07-03",
-  "name": "第27回日本術中画像情報学会 (Tokyo, Jul 2027)",
+  "name": "第27回日本術中画像情報学会 (JSII, Tokyo, Jul 2027)",
   "organiser": "日本術中画像情報学会",
   "specialty": "Radiology",
   "city": "Tokyo",
@@ -94075,7 +94075,7 @@ window.HOGGY_CONFERENCES = [
  },
  {
   "id": "jp-jspca43-2027-07-03",
-  "name": "第43回日本小児臨床アレルギー学会学術大会 (Otsu, Jul 2027)",
+  "name": "第43回日本小児臨床アレルギー学会学術大会 (JSPCA, Otsu, Jul 2027)",
   "organiser": "日本小児臨床アレルギー学会学術大会",
   "specialty": "Paediatrics",
   "city": "Otsu",
@@ -94858,7 +94858,7 @@ window.HOGGY_CONFERENCES = [
  },
  {
   "id": "jp-congre-jssmn2027-2027-07-08",
-  "name": "日本外科代謝栄養学会第64回学術集会 (Nagoya, Jul 2027)",
+  "name": "日本外科代謝栄養学会第64回学術集会 (JSSMN, Nagoya, Jul 2027)",
   "organiser": "日本外科代謝栄養学会学術集会",
   "specialty": "Surgery",
   "city": "Nagoya",
@@ -94886,7 +94886,7 @@ window.HOGGY_CONFERENCES = [
  },
  {
   "id": "jp-c-linkage-jbcs2027-2027-07-08",
-  "name": "第35回日本乳癌学会学術総会 (Kumamoto, Jul 2027)",
+  "name": "第35回日本乳癌学会学術総会 (JBCS, Kumamoto, Jul 2027)",
   "organiser": "日本乳癌学会学術総会",
   "specialty": "Oncology",
   "city": "Kumamoto",
@@ -94914,7 +94914,7 @@ window.HOGGY_CONFERENCES = [
  },
  {
   "id": "jp-pnu36-2027-07-08",
-  "name": "第36回日本腎泌尿器疾患予防医学研究会 (Kagoshima, Jul 2027)",
+  "name": "第36回日本腎泌尿器疾患予防医学研究会 (PNU, Kagoshima, Jul 2027)",
   "organiser": "日本腎泌尿器疾患予防医学研究会",
   "specialty": "Nephrology",
   "city": "Kagoshima",
@@ -95190,7 +95190,7 @@ window.HOGGY_CONFERENCES = [
  },
  {
   "id": "jp-site2-jssbji2027-2027-07-09",
-  "name": "第50回日本骨・関節感染症学会 (Yokohama, Jul 2027)",
+  "name": "第50回日本骨・関節感染症学会 (JSSBJI, Yokohama, Jul 2027)",
   "organiser": "日本骨・関節感染症学会",
   "specialty": "Orthopaedics",
   "city": "Yokohama",
@@ -95390,7 +95390,7 @@ window.HOGGY_CONFERENCES = [
  },
  {
   "id": "jp-tohoku-kyoritz-jscdp63-2027-07-10",
-  "name": "第63回日本循環器病予防学会学術集会 (Aomori, Jul 2027)",
+  "name": "第63回日本循環器病予防学会学術集会 (JSCDP, Aomori, Jul 2027)",
   "organiser": "日本循環器病予防学会学術集会",
   "specialty": "Cardiology",
   "city": "Aomori",
@@ -96355,7 +96355,7 @@ window.HOGGY_CONFERENCES = [
  },
  {
   "id": "jp-site2-jsem30-2027-07-15",
-  "name": "第30回日本臨床救急医学会総会・学術集会 (Yokohama, Jul 2027)",
+  "name": "第30回日本臨床救急医学会総会・学術集会 (JSEM, Yokohama, Jul 2027)",
   "organiser": "日本臨床救急医学会総会",
   "specialty": "Emergency Medicine",
   "city": "Yokohama",
@@ -96383,7 +96383,7 @@ window.HOGGY_CONFERENCES = [
  },
  {
   "id": "jp-congre-cvit2027-2027-07-15",
-  "name": "第35回日本心血管インターベンション治療学会; CVIT 2027学術集会 (Tokyo, Jul 2027)",
+  "name": "第35回日本心血管インターベンション治療学会; CVIT 2027学術集会 (CVIT, Tokyo, Jul 2027)",
   "organiser": "日本心血管インターベンション治療学会; CVIT 2027学術集会",
   "specialty": "Cardiology",
   "city": "Tokyo",
@@ -96636,7 +96636,7 @@ window.HOGGY_CONFERENCES = [
  },
  {
   "id": "jp-sites-view-jnef2027-e3-81-94-e6-8c-a8-e6-8b-b6-2027-07-16",
-  "name": "第41回日本脳神経外科国際学会フォーラム (Utsunomiya, Jul 2027)",
+  "name": "第41回日本脳神経外科国際学会フォーラム (JNEF, Utsunomiya, Jul 2027)",
   "organiser": "日本脳神経外科国際学会フォーラム",
   "specialty": "Neurosurgery",
   "city": "Utsunomiya",
@@ -97603,7 +97603,7 @@ window.HOGGY_CONFERENCES = [
  },
  {
   "id": "jp-jsswc19-2027-07-22",
-  "name": "第19回日本創傷外科学会総会・学術集会 (Tokyo, Jul 2027)",
+  "name": "第19回日本創傷外科学会総会・学術集会 (JSSWC, Tokyo, Jul 2027)",
   "organiser": "日本創傷外科学会総会",
   "specialty": "Surgery",
   "city": "Tokyo",
@@ -99835,7 +99835,7 @@ window.HOGGY_CONFERENCES = [
  },
  {
   "id": "jp-jsidm27-2027-08-07",
-  "name": "第27回日本糖尿病インフォマティクス学会年次学術集会 (Tokyo, Aug 2027)",
+  "name": "第27回日本糖尿病インフォマティクス学会年次学術集会 (JSIDM, Tokyo, Aug 2027)",
   "organiser": "日本糖尿病インフォマティクス学会年次学術集会",
   "specialty": "Endocrinology",
   "city": "Tokyo",
@@ -101380,7 +101380,7 @@ window.HOGGY_CONFERENCES = [
  },
  {
   "id": "jp-shun-convention-jads42-2027-08-21",
-  "name": "第42回日本皮膚外科学会総会・学術集会 (Saitama, Aug 2027)",
+  "name": "第42回日本皮膚外科学会総会・学術集会 (JADS, Saitama, Aug 2027)",
   "organiser": "日本皮膚外科学会総会",
   "specialty": "Dermatology",
   "city": "Saitama",
@@ -102541,7 +102541,7 @@ window.HOGGY_CONFERENCES = [
  },
  {
   "id": "jp-jota2027-2027-08-27",
-  "name": "第53回日本整形外傷学会学術集会 (Fukuoka, Aug 2027)",
+  "name": "第53回日本整形外傷学会学術集会 (JOTA, Fukuoka, Aug 2027)",
   "organiser": "日本整形外傷学会学術集会",
   "specialty": "Orthopaedics",
   "city": "Fukuoka",
@@ -103435,7 +103435,7 @@ window.HOGGY_CONFERENCES = [
  },
  {
   "id": "jp-congre-jpns2027-2027-09-02",
-  "name": "第38回日本末梢神経学会学術集会 (Sapporo, Sep 2027)",
+  "name": "第38回日本末梢神経学会学術集会 (JPNS, Sapporo, Sep 2027)",
   "organiser": "日本末梢神経学会学術集会",
   "specialty": "Neurology",
   "city": "Sapporo",
@@ -103774,7 +103774,7 @@ window.HOGGY_CONFERENCES = [
  },
  {
   "id": "jp-kwcs-56jrjs-2027-09-03",
-  "name": "第56回日本リウマチの外科学会 (Okayama, Sep 2027)",
+  "name": "第56回日本リウマチの外科学会 (KWCS, Okayama, Sep 2027)",
   "organiser": "日本リウマチの外科学会",
   "specialty": "Rheumatology",
   "city": "Okayama",
@@ -108894,7 +108894,7 @@ window.HOGGY_CONFERENCES = [
  },
  {
   "id": "jp-jsprf48-2027-09-16",
-  "name": "第48回日本小児腎不全学会学術集会 (Sapporo, Sep 2027)",
+  "name": "第48回日本小児腎不全学会学術集会 (JSPRF, Sapporo, Sep 2027)",
   "organiser": "日本小児腎不全学会学術集会",
   "specialty": "Nephrology",
   "city": "Sapporo",
@@ -112433,7 +112433,7 @@ window.HOGGY_CONFERENCES = [
  },
  {
   "id": "jp-jasou2027-2027-09-25",
-  "name": "第38回日本整形外科超音波学会 (Yokohama, Sep 2027)",
+  "name": "第38回日本整形外科超音波学会 (JASOU, Yokohama, Sep 2027)",
   "organiser": "日本整形外科超音波学会",
   "specialty": "Orthopaedics",
   "city": "Yokohama",
@@ -119727,7 +119727,7 @@ window.HOGGY_CONFERENCES = [
  },
  {
   "id": "jp-plaza-jspghan54-2027-10-15",
-  "name": "第54回日本小児栄養消化器肝臓学会学術集会 (Toyonaka, Oct 2027)",
+  "name": "第54回日本小児栄養消化器肝臓学会学術集会 (JSPGHAN, Toyonaka, Oct 2027)",
   "organiser": "日本小児栄養消化器肝臓学会学術集会",
   "specialty": "Gastroenterology",
   "city": "Toyonaka",
@@ -119755,7 +119755,7 @@ window.HOGGY_CONFERENCES = [
  },
  {
   "id": "jp-congre-hip54-2027-10-15",
-  "name": "第54回日本股関節学会学術集会 (Fukuoka, Oct 2027)",
+  "name": "第54回日本股関節学会学術集会 (HIP, Fukuoka, Oct 2027)",
   "organiser": "日本股関節学会学術集会",
   "specialty": "Orthopaedics",
   "city": "Fukuoka",
@@ -121973,7 +121973,7 @@ window.HOGGY_CONFERENCES = [
  },
  {
   "id": "jp-site2-42joakiso-welcome-2027-10-21",
-  "name": "第42回日本整形外科学会基礎学術集会 (Kyoto, Oct 2027)",
+  "name": "第42回日本整形外科学会基礎学術集会 (SITE, Kyoto, Oct 2027)",
   "organiser": "日本整形外科学会基礎学術集会",
   "specialty": "Orthopaedics",
   "city": "Kyoto",
