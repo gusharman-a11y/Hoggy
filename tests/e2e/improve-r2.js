@@ -14,7 +14,7 @@ const RUNS0 = [['phone', { width: 390, height: 844 }, 'light'], ['desktop', { wi
 const RUNS = process.env.R2_RUNS ? RUNS0.filter(r => process.env.R2_RUNS.split(',').includes(r[0])) : RUNS0;
 
 async function startServer(extra = {}) {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'hoggy-imp2-')), port = 21000 + Math.floor(Math.random() * 20000);
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'hoggy-imp2-')), port = require('../_port.js').freePort();
   const srv = spawn(process.execPath, [path.join(ROOT, 'server.js')], { env: { ...process.env, PORT: String(port), HOST: '127.0.0.1', HOGGY_DATA: dir, DATABASE_URL: '', ...extra }, stdio: ['ignore', 'pipe', 'pipe'] });
   let log = ''; srv.stdout.on('data', d => log += d); srv.stderr.on('data', d => log += d);
   const B = `http://127.0.0.1:${port}`;
