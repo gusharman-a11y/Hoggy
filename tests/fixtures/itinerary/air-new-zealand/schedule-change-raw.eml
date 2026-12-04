@@ -1,0 +1,51 @@
+MIME-Version: 1.0
+Date: Wed, 10 Feb 2027 18:41:00 +1100
+Message-ID: <45a7917976b17fea185c6d6ed2fd170a@mail.example>
+From: Air New Zealand <airnz@airnz.example>
+To: Sam Example <sam.example.md@gmail.com>
+Subject: Changes to your Air New Zealand booking 6HJ2PQ
+Content-Type: multipart/alternative; boundary="00000000000003afdbd66e79"
+
+--00000000000003afdbd66e79
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+Kia ora Sam,
+
+We've had to make a change to your flight.
+
+Booking reference: 6HJ2PQ
+Passenger: Mr Sam Example
+
+Previous flight
+Auckland to Sydney
+Mon 22 Feb =C2=B7 NZ 702
+Departs 7:00am =C2=B7 Arrives 8:45am
+
+New flight
+Auckland to Sydney
+Mon 22 Feb =C2=B7 NZ 704
+Departs 9:30am =C2=B7 Arrives 11:15am
+
+Check in online from 24 hours before departure.
+
+This is a synthetic test fixture. Names, references and addresses are made =
+up.
+
+
+--00000000000003afdbd66e79
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html><html><head><meta charset=3D"utf-8"></head><body style=3D"fo=
+nt-family:Arial,sans-serif"><div>Kia ora Sam,</div><br><div>We've had to ma=
+ke a change to your flight.</div><br><div>Booking reference: 6HJ2PQ</div><d=
+iv>Passenger: Mr Sam Example</div><br><div>Previous flight</div><div>Auckla=
+nd to Sydney</div><div>Mon 22 Feb =C2=B7 NZ 702</div><div>Departs 7:00am =
+=C2=B7 Arrives 8:45am</div><br><div>New flight</div><div>Auckland to Sydney=
+</div><div>Mon 22 Feb =C2=B7 NZ 704</div><div>Departs 9:30am =C2=B7 Arrives=
+ 11:15am</div><br><div>Check in online from 24 hours before departure.</div=
+><p style=3D"color:#777">This is a synthetic test fixture. Names, reference=
+s and addresses are made up.</p></body></html>
+
+--00000000000003afdbd66e79--

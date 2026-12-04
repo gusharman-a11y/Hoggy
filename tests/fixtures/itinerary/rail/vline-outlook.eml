@@ -1,0 +1,49 @@
+MIME-Version: 1.0
+Date: Fri, 12 Feb 2027 08:14:22 +1100
+Message-ID: <fwd100@mail.gmail.com>
+From: Sam Example <sam.example.md@gmail.com>
+To: dr-0123456789abcdef0123@receipts.example.test
+Subject: FW: V/Line booking confirmation VL99217
+Content-Type: multipart/alternative; boundary="000000000000ac627ab1ccbd"
+
+--000000000000ac627ab1ccbd
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+
+
+________________________________
+From: V/Line <bookings@vline.example>
+Sent: Wednesday, 10 February 2027 6:41 PM
+To: Sam Example <sam.example.md@gmail.com>
+Subject: V/Line booking confirmation VL99217
+
+V/Line booking confirmation
+
+Booking reference: VL99217
+
+Melbourne (Southern Cross) to Bendigo
+Saturday 13 March 2027
+Depart 10:05
+Arrive 12:02
+Service: 8023
+
+This is a synthetic test fixture. Names, references and addresses are made =
+up.
+
+
+--000000000000ac627ab1ccbd
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div><br></div><hr style=3D"display:inline-block;width:98%"><div id=3D"divR=
+plyFwdMsg"><b>From:</b> V/Line &lt;bookings@vline.example><br><b>Sent:</b> =
+Wednesday, 10 February 2027 6:41 PM<br><b>To:</b> Sam Example<br><b>Subject=
+:</b> V/Line booking confirmation VL99217</div><div><div>V/Line booking con=
+firmation</div><br><div>Booking reference: VL99217</div><br><div>Melbourne =
+(Southern Cross) to Bendigo</div><div>Saturday 13 March 2027</div><div>Depa=
+rt 10:05</div><div>Arrive 12:02</div><div>Service: 8023</div><p style=3D"co=
+lor:#777">This is a synthetic test fixture. Names, references and addresses=
+ are made up.</p></div>
+
+--000000000000ac627ab1ccbd--

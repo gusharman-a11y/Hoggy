@@ -1,0 +1,40 @@
+{
+  "provenance": "synthetic",
+  "door": "upload",
+  "wrapper": "raw",
+  "type": "booking",
+  "items": [
+    {
+      "kind": "flight",
+      "critical": {
+        "flight": "VA1302",
+        "from": "MEL",
+        "to": "CBR",
+        "start": "2027-03-09T07:40",
+        "end": "2027-03-09T08:55",
+        "ref": "VB4RTN"
+      }
+    },
+    {
+      "kind": "flight",
+      "critical": {
+        "flight": "VA1319",
+        "from": "CBR",
+        "to": "MEL",
+        "start": "2027-03-12T17:15",
+        "end": "2027-03-12T18:30",
+        "ref": "VB4RTN"
+      }
+    },
+    {
+      "kind": "stay",
+      "critical": {
+        "property": "Hotel Realm",
+        "checkin": "2027-03-09",
+        "checkout": "2027-03-12",
+        "ref": "4482916"
+      }
+    }
+  ],
+  "note": "The same package, the original message."
+}

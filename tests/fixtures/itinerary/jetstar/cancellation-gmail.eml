@@ -1,0 +1,49 @@
+MIME-Version: 1.0
+Date: Fri, 12 Feb 2027 08:14:22 +1100
+Message-ID: <fwd66@mail.gmail.com>
+From: Sam Example <sam.example.md@gmail.com>
+To: dr-0123456789abcdef0123@receipts.example.test
+Subject: Fwd: Your Jetstar flight has been cancelled
+Content-Type: multipart/alternative; boundary="000000000000fc490ca45c00"
+
+--000000000000fc490ca45c00
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+---------- Forwarded message ---------
+From: Jetstar <noreply@jetstar.example>
+Date: Wed, 10 Feb 2027 at 18:41
+Subject: Your Jetstar flight has been cancelled
+To: <sam.example.md@gmail.com>
+
+
+Hi Sam,
+
+We're sorry: your flight JQ501 on Thu 11 Mar 2027 from Melbourne (Tullamari=
+ne) 6:05am to Gold Coast (Coolangatta) 7:55am has been cancelled.
+
+Booking reference JR4TPN
+
+You can choose a new flight or a refund in My Booking.
+
+This is a synthetic test fixture. Names, references and addresses are made =
+up.
+
+
+--000000000000fc490ca45c00
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"ltr"><br><div class=3D"gmail_quote"><div dir=3D"ltr" class=3D"g=
+mail_attr">---------- Forwarded message ---------<br>From: <strong class=3D=
+"gmail_sendername">Jetstar</strong> &lt;noreply@jetstar.example&gt;<br>Date=
+: Wed, 10 Feb 2027 at 18:41<br>Subject: Your Jetstar flight has been cancel=
+led<br>To: &lt;sam.example.md@gmail.com&gt;<br></div><br><br><div>Hi Sam,</=
+div><br><div>We're sorry: your flight JQ501 on Thu 11 Mar 2027 from Melbour=
+ne (Tullamarine) 6:05am to Gold Coast (Coolangatta) 7:55am has been cancell=
+ed.</div><br><div>Booking reference JR4TPN</div><br><div>You can choose a n=
+ew flight or a refund in My Booking.</div><p style=3D"color:#777">This is a=
+ synthetic test fixture. Names, references and addresses are made up.</p></=
+div></div>
+
+--000000000000fc490ca45c00--

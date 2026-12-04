@@ -1,0 +1,17 @@
+{
+  "provenance": "synthetic",
+  "door": "forward",
+  "wrapper": "gmail",
+  "type": "booking",
+  "items": [
+    {
+      "kind": "event",
+      "critical": {
+        "name": "AGES Annual Scientific Meeting 2027",
+        "start": "2027-03-04",
+        "end": "2027-03-06"
+      }
+    }
+  ],
+  "note": "A society meeting that is in data/conferences.js (ages-asm-2027). The registration email is made up."
+}

@@ -1,0 +1,31 @@
+{
+  "provenance": "synthetic",
+  "door": "forward",
+  "wrapper": "outlook",
+  "type": "booking",
+  "items": [
+    {
+      "kind": "flight",
+      "critical": {
+        "flight": "NZ421",
+        "from": "AKL",
+        "to": "WLG",
+        "start": "2027-03-04T07:00",
+        "end": "2027-03-04T08:05",
+        "ref": "4RTX9K"
+      }
+    },
+    {
+      "kind": "flight",
+      "critical": {
+        "flight": "NZ450",
+        "from": "WLG",
+        "to": "AKL",
+        "start": "2027-03-07T17:00",
+        "end": "2027-03-07T18:05",
+        "ref": "4RTX9K"
+      }
+    }
+  ],
+  "note": "Air New Zealand layout: a \"town to town\" heading, no airport codes, dates without a year (the email date sets it)."
+}

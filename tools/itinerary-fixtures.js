@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 'use strict';
-/* Builds the synthetic itinerary corpus (tests/fixtures/itinerary, format in its README) for slice 3: the structured
-   group, the mail wrappers around AU/NZ vendor bookings, the other doors, negatives and hostile cases.
+/* Builds the synthetic itinerary corpus (tests/fixtures/itinerary, format in its README) for slices 3 and 4: the
+   structured group, the mail wrappers around AU/NZ vendor bookings, vendor layouts, changes and cancellations, the other
+   doors, negatives and hostile cases.
      node tools/itinerary-fixtures.js
    Everything is made up: people (Sam Example), references, addresses, phone numbers. Carriers, airports, hotel brands
    and their date styles are real so the files look like the real thing. Each fixture's expected.json is written from the
@@ -190,6 +191,320 @@ const icsB = ics(['BEGIN:VEVENT', 'UID:b@example', 'DTSTAMP:20270201T000000Z', '
 put('hostile', 'sixth-attachment-and-bad-magic.eml', message({ Date: fwdDate, From: `${ME.name} <${ME.email}>`, To: ME.inbox, Subject: 'Fwd: documents' },
   mixed(alternative('Documents attached.\n', '<p>Documents attached.</p>'), [fake(1), { type: 'text/calendar', name: 'flight.ics', data: icsA }, fake(2), fake(3), fake(4), { type: 'text/calendar', name: 'sixth.ics', data: icsB }])),
   { door: 'forward', wrapper: null, type: 'hostile', items: [{ kind: 'flight', critical: { flight: 'QF512', from: 'SYD', to: 'BNE', start: '2027-03-05T08:00', end: '2027-03-05T09:05', ref: 'H6TPQ2' } }], note: 'Six attachments: four claim to be PDFs and are not; only the first five are read, so the sixth calendar file adds nothing.' });
+
+/* ---------- slice 4: vendor layouts, changes and cancellations, the wrapper matrix (spec 5.1) ----------
+   Each vendor writes its own way: Air New Zealand names towns, not codes; Jetstar names airports; Virgin Australia puts a
+   leg on one line; Booking.com dots its numbers; Airbnb sets check-in and checkout side by side; Expedia packages a flight
+   and a hotel in one email. Changes list the old beside the new (slice 5 will update the held booking; today the new one
+   is read). Cancellations create nothing until slice 5 can match them to a booking held. */
+const html2 = text => htmlDoc(text.split('\n').map(l => l.trim() ? `<div>${l.replace(/&/g, '&amp;').replace(/</g, '&lt;')}</div>` : '<br>').join(''));
+const V = (from, subject, text, extra = {}) => ({ from, subject, date: 'Wed, 10 Feb 2027 18:41:00 +1100', gmailDate: 'Wed, 10 Feb 2027 at 18:41', outlookDate: 'Wednesday, 10 February 2027 6:41 PM', appleDate: '10 February 2027 at 6:41:00 pm AEDT', text, html: extra.html || html2(text), ...extra });
+const F = (flight, from, to, start, end, ref) => ({ kind: 'flight', critical: { flight, from, to, start, end, ref } });
+const S = (property, checkin, checkout, ref) => ({ kind: 'stay', critical: { property, checkin, checkout, ref } });
+const C = (company, pickup, pickupTime, ret, returnTime, ref) => ({ kind: 'car', critical: { company, pickup, pickupTime, return: ret, returnTime, ref } });
+const RL = (operator, from, to, start, end) => ({ kind: 'rail', critical: { operator, from, to, start, end } });
+const E = (name, start, end) => ({ kind: 'event', critical: { name, start, end } });
+const cancel = (door, wrapper, note) => ({ door, wrapper, type: 'negative', items: [], note: note + ' A cancellation creates nothing until slice 5 matches it to a booking held (spec 4.3).' });
+const wrap = { raw: v => original(v), gmail, outlook, apple, attachment };
+
+/* Qantas: a schedule change and a cancellation */
+const QFchg = V('Qantas <bookings@qantas.example>', 'Important: your Qantas flight time has changed (M8QRT4)', `Hi Sam,
+
+We've had to change your flight. Please check your new itinerary below.
+
+Booking reference: M8QRT4
+
+Previous flight
+QF 610  Thursday 04 March 2027
+Depart  Melbourne (MEL) 07:00
+Arrive  Brisbane (BNE) 08:20
+
+New flight
+QF 612  Thursday 04 March 2027
+Depart  Melbourne (MEL) 08:00
+Arrive  Brisbane (BNE) 09:20
+
+If the new time doesn't suit you, you can change your booking at no extra cost in Manage Booking.`);
+put('qantas', 'schedule-change-gmail.eml', gmail(QFchg), booking('forward', 'gmail', [F('QF612', 'MEL', 'BNE', '2027-03-04T08:00', '2027-03-04T09:20', 'M8QRT4')], 'A schedule change: the previous flight is listed above the new one. Only the new flight is read; slice 5 updates the booking held.'));
+const QFcx = V('Qantas <bookings@qantas.example>', 'Your Qantas booking R7TKQ2 has been cancelled', `Hi Sam,
+
+As requested, we've cancelled your booking.
+
+Booking reference: R7TKQ2
+
+Cancelled flight
+QF 431  Monday 15 March 2027
+Depart  Sydney (SYD) 07:00
+Arrive  Melbourne (MEL) 08:35
+
+A refund of $289.00 will be returned to your original form of payment within 10 business days.`);
+put('qantas', 'cancellation-outlook.eml', outlook(QFcx), cancel('forward', 'outlook', 'A Qantas cancellation.'));
+
+/* Virgin Australia: one line per leg */
+const vaText = (ref, legs, head = 'Your Virgin Australia booking is confirmed') => `${head}
+
+Booking reference  ${ref}
+Guest  Mr Sam Example
+
+${legs.join('\n')}
+
+Baggage: 23kg checked, 7kg carry-on.`;
+const VAg = V('Virgin Australia <noreply@virginaustralia.example>', 'Your Virgin Australia booking VJ7PQR', vaText('VJ7PQR', ['Departing flight', 'VA921  MEL → BNE  Tue 16 Feb 2027  Departs 6:00am  Arrives 7:25am  Economy Lite', 'Return flight', 'VA934  BNE → MEL  Fri 19 Feb 2027  Departs 6:30pm  Arrives 9:15pm  Economy Lite']));
+put('virgin-australia', 'return-gmail.eml', gmail(VAg), booking('forward', 'gmail', [F('VA921', 'MEL', 'BNE', '2027-02-16T06:00', '2027-02-16T07:25', 'VJ7PQR'), F('VA934', 'BNE', 'MEL', '2027-02-19T18:30', '2027-02-19T21:15', 'VJ7PQR')], 'Virgin Australia layout: each leg on one line, codes with an arrow, 12-hour times.'));
+const VAchg = V('Virgin Australia <noreply@virginaustralia.example>', 'Schedule change to your booking VQ8RTD', `Your flight has been retimed
+
+Booking reference  VQ8RTD
+Guest  Mr Sam Example
+
+Was: VA1302  CBR → MEL  Sun 21 Mar 2027  Departs 7:40am  Arrives 8:55am
+Now: VA1302  CBR → MEL  Sun 21 Mar 2027  Departs 9:10am  Arrives 10:25am
+
+No action is needed if the new time suits you.`);
+put('virgin-australia', 'schedule-change-outlook.eml', outlook(VAchg), booking('forward', 'outlook', [F('VA1302', 'CBR', 'MEL', '2027-03-21T09:10', '2027-03-21T10:25', 'VQ8RTD')], 'A retime written "Was:" and "Now:". Only the new times are read; slice 5 updates the booking held.'));
+
+/* Air New Zealand: towns, not codes; dates without a year */
+const nzText = (ref, blocks, head = 'Kia ora Sam,\n\nYour booking is confirmed.') => `${head}\n\nBooking reference: ${ref}\nPassenger: Mr Sam Example\n\n${blocks.join('\n\n')}\n\nCheck in online from 24 hours before departure.`;
+const NZdom = V('Air New Zealand <airnz@airnz.example>', 'Your Air New Zealand booking 4RTX9K', nzText('4RTX9K', ['Auckland to Wellington\nThu 4 Mar · NZ 421\nDeparts 7:00am · Arrives 8:05am\nSeat 12A', 'Wellington to Auckland\nSun 7 Mar · NZ 450\nDeparts 5:00pm · Arrives 6:05pm\nSeat 14C']));
+put('air-new-zealand', 'nz-domestic-outlook.eml', outlook(NZdom), booking('forward', 'outlook', [F('NZ421', 'AKL', 'WLG', '2027-03-04T07:00', '2027-03-04T08:05', '4RTX9K'), F('NZ450', 'WLG', 'AKL', '2027-03-07T17:00', '2027-03-07T18:05', '4RTX9K')], 'Air New Zealand layout: a "town to town" heading, no airport codes, dates without a year (the email date sets it).'));
+const NZchg = V('Air New Zealand <airnz@airnz.example>', 'Changes to your Air New Zealand booking 6HJ2PQ', nzText('6HJ2PQ', ['Previous flight\nAuckland to Sydney\nMon 22 Feb · NZ 702\nDeparts 7:00am · Arrives 8:45am', 'New flight\nAuckland to Sydney\nMon 22 Feb · NZ 704\nDeparts 9:30am · Arrives 11:15am'], 'Kia ora Sam,\n\nWe\'ve had to make a change to your flight.'));
+put('air-new-zealand', 'schedule-change-raw.eml', original(NZchg), booking('upload', 'raw', [F('NZ704', 'AKL', 'SYD', '2027-02-22T09:30', '2027-02-22T11:15', '6HJ2PQ')], 'A schedule change in the Air New Zealand layout: only the new flight is read.'));
+
+/* Jetstar: airports by name */
+const JQr = V('Jetstar <noreply@jetstar.example>', 'Your Jetstar itinerary JR4TPN', `Jetstar Itinerary
+
+Booking reference JR4TPN
+Passenger: Mr Sam Example
+
+Thu 11 Mar 2027
+JQ501  Melbourne (Tullamarine) T4 6:05am → Gold Coast (Coolangatta) 7:55am
+
+Sun 14 Mar 2027
+JQ512  Gold Coast (Coolangatta) 7:40pm → Melbourne (Tullamarine) T4 11:10pm
+
+Bags: 1 x 20kg checked.`);
+put('jetstar', 'return-raw.eml', original(JQr), booking('upload', 'raw', [F('JQ501', 'MEL', 'OOL', '2027-03-11T06:05', '2027-03-11T07:55', 'JR4TPN'), F('JQ512', 'OOL', 'MEL', '2027-03-14T19:40', '2027-03-14T23:10', 'JR4TPN')], 'Jetstar layout: airports named (Tullamarine, Coolangatta), no codes.'));
+const JQcx = V('Jetstar <noreply@jetstar.example>', 'Your Jetstar flight has been cancelled', `Hi Sam,
+
+We're sorry: your flight JQ501 on Thu 11 Mar 2027 from Melbourne (Tullamarine) 6:05am to Gold Coast (Coolangatta) 7:55am has been cancelled.
+
+Booking reference JR4TPN
+
+You can choose a new flight or a refund in My Booking.`);
+put('jetstar', 'cancellation-gmail.eml', gmail(JQcx), cancel('forward', 'gmail', 'A Jetstar cancellation.'));
+
+/* Booking.com: dotted numbers, a date change, a cancellation */
+const bkText = (lines) => `Booking.com\n\n${lines}\n\nNeed help? Contact the property or visit the Booking.com help centre.`;
+const BKchg = V('Booking.com <noreply@booking.example>', 'Your booking has been changed - Novotel Brisbane South Bank', bkText(`Your booking has been changed.
+
+Novotel Brisbane South Bank
+Confirmation number: 4012.887.231
+PIN code: 4471
+
+Your new dates
+Check-in  Friday, 5 March 2027 (from 14:00)
+Check-out  Sunday, 7 March 2027 (until 10:00)
+Previous dates: Thursday, 4 March 2027 to Sunday, 7 March 2027
+
+Address: 38 Vulture St, South Brisbane QLD 4101, Australia`));
+put('booking-com', 'date-change-outlook.eml', outlook(BKchg), booking('forward', 'outlook', [S('Novotel Brisbane South Bank', '2027-03-05', '2027-03-07', '4012887231')], 'Booking.com date change: the number is written with dots; the previous dates are not read.'));
+const BKcx = V('Booking.com <noreply@booking.example>', 'Your booking is cancelled - Novotel Brisbane South Bank', bkText(`Your booking is cancelled.
+
+Novotel Brisbane South Bank
+Confirmation number: 4012.887.231
+Check-in  Friday, 5 March 2027
+Check-out  Sunday, 7 March 2027
+
+You won't be charged.`));
+put('booking-com', 'cancellation-apple.eml', apple(BKcx), cancel('forward', 'apple', 'A Booking.com cancellation, Apple Mail forward.'));
+
+/* Expedia: a flight-and-hotel package (3 items), and a hotel on its own */
+const EXpk = V('Expedia <travel@expedia.example>', 'Expedia travel confirmation - Canberra - (Itinerary # 73011458823)', `Your trip is booked!
+
+Itinerary # 73011458823
+Canberra, Mar 9 – Mar 12, 2027
+
+Flights
+Departure  Tue, Mar 9
+Virgin Australia 1302 · Economy
+Melbourne (MEL) 7:40am → Canberra (CBR) 8:55am
+Virgin Australia confirmation code: VB4RTN
+
+Return  Fri, Mar 12
+Virgin Australia 1319 · Economy
+Canberra (CBR) 5:15pm → Melbourne (MEL) 6:30pm
+
+Hotel
+Hotel Realm
+18 National Circuit, Barton ACT 2600, Australia
+Check-in: Tue, Mar 9 (3:00pm)
+Check-out: Fri, Mar 12 (11:00am)
+Hotel confirmation number: 4482916
+
+Traveller: Sam Example`, { date: 'Fri, 12 Feb 2027 09:00:00 +1100', gmailDate: 'Fri, 12 Feb 2027 at 09:00' });
+const exItems = [F('VA1302', 'MEL', 'CBR', '2027-03-09T07:40', '2027-03-09T08:55', 'VB4RTN'), F('VA1319', 'CBR', 'MEL', '2027-03-12T17:15', '2027-03-12T18:30', 'VB4RTN'), S('Hotel Realm', '2027-03-09', '2027-03-12', '4482916')];
+put('expedia', 'package-gmail.eml', gmail(EXpk), booking('forward', 'gmail', exItems, 'An Expedia package: two flights and a hotel from one email. Airline written out ("Virgin Australia 1302"), US-style dates without a year.'));
+put('expedia', 'package-raw.eml', original(EXpk), booking('upload', 'raw', exItems, 'The same package, the original message.'));
+const EXh = V('Expedia <travel@expedia.example>', 'Expedia travel confirmation - Hobart - (Itinerary # 73022990154)', `Your trip is booked!
+
+Itinerary # 73022990154
+
+Hotel
+Hotel Grand Chancellor Hobart
+1 Davey St, Hobart TAS 7000, Australia
+Check-in: Mon, Mar 22 (2:00pm)
+Check-out: Thu, Mar 25 (10:00am)
+Hotel confirmation number: 5520187
+
+Traveller: Sam Example`);
+put('expedia', 'hotel-only-outlook.eml', outlook(EXh), booking('forward', 'outlook', [S('Hotel Grand Chancellor Hobart', '2027-03-22', '2027-03-25', '5520187')], 'Expedia, a hotel on its own, Outlook forward.'));
+
+/* Airbnb: check-in and checkout side by side */
+const abText = (head) => `${head}
+
+You're going to Brisbane!
+Sunny riverside apartment with city views
+Entire rental unit hosted by Mia
+
+Check-in            Checkout
+Thu, 4 Mar 2027     Sun, 7 Mar 2027
+3:00 pm             10:00 am
+
+Address
+12 Example Lane, Kangaroo Point QLD 4169, Australia
+
+Guests
+1 adult
+
+Confirmation code
+HMQ4T8X2ZP`;
+const AB = V('Airbnb <automated@airbnb.example>', 'Reservation confirmed - Sunny riverside apartment with city views', abText('Reservation confirmed'));
+const abItems = [S('Sunny riverside apartment with city views', '2027-03-04', '2027-03-07', 'HMQ4T8X2ZP')];
+put('airbnb', 'reservation-gmail.eml', gmail(AB), booking('forward', 'gmail', abItems, 'Airbnb: the listing title is the property; check-in and checkout side by side.'));
+put('airbnb', 'reservation-raw.eml', original(AB), booking('upload', 'raw', abItems, 'Airbnb, the original message.'));
+put('airbnb', 'reservation-outlook.eml', outlook(AB), booking('forward', 'outlook', abItems, 'Airbnb, Outlook forward.'));
+const ABcx = V('Airbnb <automated@airbnb.example>', 'Reservation cancelled - Sunny riverside apartment with city views', `Reservation cancelled
+
+Your reservation HMQ4T8X2ZP at Sunny riverside apartment with city views for Thu, 4 Mar 2027 to Sun, 7 Mar 2027 has been cancelled.
+You'll get a full refund.`);
+put('airbnb', 'cancellation-gmail.eml', gmail(ABcx), cancel('forward', 'gmail', 'An Airbnb cancellation.'));
+
+/* hotel groups: a modification, and Arrival/Departure wording */
+const MAmod = V('Marriott Bonvoy <reservations@marriott.example>', 'Your reservation has been modified - Sydney Harbour Marriott Hotel at Circular Quay', `Your reservation has been modified.
+
+Sydney Harbour Marriott Hotel at Circular Quay
+30 Pitt St, Sydney NSW 2000, Australia
+
+Confirmation Number: 81234567
+Arrival: Friday, March 5, 2027
+Departure: Monday, March 8, 2027
+Guest: Sam Example
+Room: Deluxe King, City View`);
+put('marriott', 'modification-gmail.eml', gmail(MAmod), booking('forward', 'gmail', [S('Sydney Harbour Marriott Hotel at Circular Quay', '2027-03-05', '2027-03-08', '81234567')], 'A Marriott modification: Arrival and Departure, US-style dates. Slice 5 updates the booking held.'));
+const HIg = V('Hilton <reservations@hilton.example>', 'Your Hilton Brisbane reservation confirmation', `Thank you for your reservation at Hilton Brisbane.
+
+Hilton Brisbane
+190 Elizabeth St, Brisbane City QLD 4000, Australia
+
+Confirmation: 3409918822
+Arrival Date: Thursday, 4 March 2027
+Departure Date: Sunday, 7 March 2027
+Guest Name: Sam Example`);
+put('hilton', 'confirmation-gmail.eml', gmail(HIg), booking('forward', 'gmail', [S('Hilton Brisbane', '2027-03-04', '2027-03-07', '3409918822')], 'Hilton: "Arrival Date" and "Departure Date", Gmail forward.'));
+const ACr = V('ALL Accor <confirmation@accor.example>', 'Your reservation at Pullman Melbourne on the Park', `Thank you. Your reservation at Pullman Melbourne on the Park is confirmed.
+
+Reservation number: 4X8R2T
+Arrival: Thu 04/03/2027
+Departure: Sun 07/03/2027
+Address: 192 Wellington Parade, East Melbourne VIC 3002, Australia
+Guest: Mr Sam Example`);
+put('accor', 'confirmation-raw.eml', original(ACr), booking('upload', 'raw', [S('Pullman Melbourne on the Park', '2027-03-04', '2027-03-07', '4X8R2T')], 'Accor, the original: day-first numeric dates.'));
+
+/* conference registrations: a society meeting in Hoggy's data, a commercial organiser, one not in Hoggy */
+const CF1 = V('AGES Secretariat <registrations@ages.example>', 'Registration confirmation – AGES Annual Scientific Meeting 2027', `Dear Dr Example,
+
+Thank you for registering for the AGES Annual Scientific Meeting 2027, 4–6 March 2027, Brisbane.
+
+Registration number: AGES27-10442
+Registration type: Full registration, member
+
+Venue: Brisbane Convention & Exhibition Centre, Merivale St, South Brisbane QLD 4101
+Your tax invoice is attached separately.`);
+put('conference', 'society-meeting-gmail.eml', gmail(CF1), booking('forward', 'gmail', [E('AGES Annual Scientific Meeting 2027', '2027-03-04', '2027-03-06')], 'A society meeting that is in data/conferences.js (ages-asm-2027). The registration email is made up.'));
+const CF2 = V('Example Events <register@exampleevents.example>', 'Your registration: Australasian Example Surgical Congress 2027', `Thank you for your registration to the Australasian Example Surgical Congress 2027.
+
+Dates: Wednesday 12 May – Friday 14 May 2027
+Venue: Melbourne Convention and Exhibition Centre, 1 Convention Pl, South Wharf VIC 3006
+Registration ID: REG-55821
+
+Workshops you selected: Laparoscopic skills (Wednesday).`);
+put('conference', 'commercial-organiser-outlook.eml', outlook(CF2), booking('forward', 'outlook', [E('Australasian Example Surgical Congress 2027', '2027-05-12', '2027-05-14')], 'A commercial organiser: "Dates: Wednesday 12 May – Friday 14 May 2027".'));
+const CF3 = V('Northern Rivers GP Network <events@nrgp.example>', 'Registration confirmed: Northern Rivers GP Day 2027', `Hi Sam,
+
+Registration confirmed: Northern Rivers GP Day 2027
+
+When: Saturday 20 March 2027, 8:30am to 4:30pm
+Where: Ballina RSL, 1 Grant St, Ballina NSW 2478
+Booking number: NRGP-3381`);
+put('conference', 'not-in-hoggy-raw.eml', original(CF3), booking('upload', 'raw', [E('Northern Rivers GP Day 2027', '2027-03-20', '2027-03-20')], 'A one-day meeting that is not in Hoggy.'));
+
+/* car hire: text layouts, a change of pick-up time */
+const EC = V('Europcar <reservations@europcar.example>', 'Europcar reservation confirmed 1094482231', `Europcar reservation confirmed
+
+Reservation number: 1094482231
+Driver: Sam Example
+
+Pick-up
+Tuesday 9 March 2027, 15:10
+Auckland Airport (AKL)
+
+Return
+Saturday 13 March 2027, 12:00
+Auckland Airport (AKL)
+
+Vehicle: Toyota RAV4 or similar`);
+put('car-hire', 'europcar-gmail.eml', gmail(EC), booking('forward', 'gmail', [C('Europcar', 'AKL', '2027-03-09T15:10', 'AKL', '2027-03-13T12:00', '1094482231')], 'Europcar: pick-up and return as labelled blocks.'));
+const BGchg = V('Budget <reservations@budget.example>', 'Budget: your reservation 30552188AU1 has been updated', `Your reservation has been updated.
+
+Reservation number: 30552188AU1
+New pick-up: Melbourne Airport (MEL), Thu 11 Mar 2027 10:30 (was 08:30)
+Return: Melbourne Airport (MEL), Sun 14 Mar 2027 18:00
+Vehicle: Hyundai i30 or similar`);
+put('car-hire', 'budget-change-outlook.eml', outlook(BGchg), booking('forward', 'outlook', [C('Budget', 'MEL', '2027-03-11T10:30', 'MEL', '2027-03-14T18:00', '30552188AU1')], 'Budget, a change of pick-up time ("was 08:30"). Slice 5 updates the booking held.'));
+
+/* rail: an NZ operator and V/Line */
+const KR = V('Great Journeys New Zealand <bookings@greatjourneysnz.example>', 'Your Northern Explorer booking GJ88213', `Great Journeys New Zealand
+
+Your Northern Explorer booking is confirmed.
+Booking reference: GJ88213
+
+Auckland Strand to Wellington
+Monday 15 March 2027
+Departs 7:45am
+Arrives 6:25pm
+Carriage C, seat 22`);
+put('rail', 'great-journeys-nz-gmail.eml', gmail(KR), booking('forward', 'gmail', [RL('Great Journeys New Zealand', 'Auckland Strand', 'Wellington', '2027-03-15T07:45', '2027-03-15T18:25')], 'Northern Explorer (New Zealand), Gmail forward.'));
+const VL = V('V/Line <bookings@vline.example>', 'V/Line booking confirmation VL99217', `V/Line booking confirmation
+
+Booking reference: VL99217
+
+Melbourne (Southern Cross) to Bendigo
+Saturday 13 March 2027
+Depart 10:05
+Arrive 12:02
+Service: 8023`);
+put('rail', 'vline-outlook.eml', outlook(VL), booking('forward', 'outlook', [RL('V/Line', 'Melbourne (Southern Cross)', 'Bendigo', '2027-03-13T10:05', '2027-03-13T12:02')], 'V/Line, Outlook forward.'));
+
+/* other doors and negatives */
+put('other-doors', 'agent-shorthand.txt', `Hi Sam, as discussed, you're booked:
+
+QF 438 Y 04MAR SYDMEL HK1 0700 0835
+QF 459 Y 07MAR MELSYD HK1 1800 1930
+
+Booking ref P4HVNQ. Shout if anything needs changing.
+Jo (Example Corporate Travel)
+
+${NOTE}\n`, booking('paste', null, [F('QF438', 'SYD', 'MEL', '2027-03-04T07:00', '2027-03-04T08:35', 'P4HVNQ'), F('QF459', 'MEL', 'SYD', '2027-03-07T18:00', '2027-03-07T19:30', 'P4HVNQ')], 'Travel-agent shorthand pasted from an email (class, status codes, times as four digits).'));
+neg('check-in-reminder.eml', 'Qantas <checkin@qantas.example>', 'Check in now for your flight to Brisbane', 'Hi Sam, check-in is open.\nQF 504 departs Sydney (SYD) tomorrow at 07:05.\nBooking reference: Q7XK2M\nCheck in online or in the Qantas app.', 'A check-in reminder for a leg already held: it must update that leg, not add one (slice 5). It states one time, so no new leg is read.');
 
 /* a one-page PDF with a text layer (Helvetica), built by hand */
 function pdf(lines) {

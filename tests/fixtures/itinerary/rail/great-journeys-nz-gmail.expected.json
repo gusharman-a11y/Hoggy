@@ -1,0 +1,19 @@
+{
+  "provenance": "synthetic",
+  "door": "forward",
+  "wrapper": "gmail",
+  "type": "booking",
+  "items": [
+    {
+      "kind": "rail",
+      "critical": {
+        "operator": "Great Journeys New Zealand",
+        "from": "Auckland Strand",
+        "to": "Wellington",
+        "start": "2027-03-15T07:45",
+        "end": "2027-03-15T18:25"
+      }
+    }
+  ],
+  "note": "Northern Explorer (New Zealand), Gmail forward."
+}

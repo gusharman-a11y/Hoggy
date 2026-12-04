@@ -1,0 +1,18 @@
+{
+  "provenance": "synthetic",
+  "door": "forward",
+  "wrapper": "gmail",
+  "type": "booking",
+  "items": [
+    {
+      "kind": "stay",
+      "critical": {
+        "property": "Sydney Harbour Marriott Hotel at Circular Quay",
+        "checkin": "2027-03-05",
+        "checkout": "2027-03-08",
+        "ref": "81234567"
+      }
+    }
+  ],
+  "note": "A Marriott modification: Arrival and Departure, US-style dates. Slice 5 updates the booking held."
+}

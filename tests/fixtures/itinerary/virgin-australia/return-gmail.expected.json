@@ -1,0 +1,31 @@
+{
+  "provenance": "synthetic",
+  "door": "forward",
+  "wrapper": "gmail",
+  "type": "booking",
+  "items": [
+    {
+      "kind": "flight",
+      "critical": {
+        "flight": "VA921",
+        "from": "MEL",
+        "to": "BNE",
+        "start": "2027-02-16T06:00",
+        "end": "2027-02-16T07:25",
+        "ref": "VJ7PQR"
+      }
+    },
+    {
+      "kind": "flight",
+      "critical": {
+        "flight": "VA934",
+        "from": "BNE",
+        "to": "MEL",
+        "start": "2027-02-19T18:30",
+        "end": "2027-02-19T21:15",
+        "ref": "VJ7PQR"
+      }
+    }
+  ],
+  "note": "Virgin Australia layout: each leg on one line, codes with an arrow, 12-hour times."
+}

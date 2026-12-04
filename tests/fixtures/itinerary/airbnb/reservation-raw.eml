@@ -1,0 +1,51 @@
+MIME-Version: 1.0
+Date: Wed, 10 Feb 2027 18:41:00 +1100
+Message-ID: <ab1d1e133bb6dfb78d488cc339b96705@mail.example>
+From: Airbnb <automated@airbnb.example>
+To: Sam Example <sam.example.md@gmail.com>
+Subject: Reservation confirmed - Sunny riverside apartment with city views
+Content-Type: multipart/alternative; boundary="00000000000035f4a8d465e6"
+
+--00000000000035f4a8d465e6
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+Reservation confirmed
+
+You're going to Brisbane!
+Sunny riverside apartment with city views
+Entire rental unit hosted by Mia
+
+Check-in            Checkout
+Thu, 4 Mar 2027     Sun, 7 Mar 2027
+3:00 pm             10:00 am
+
+Address
+12 Example Lane, Kangaroo Point QLD 4169, Australia
+
+Guests
+1 adult
+
+Confirmation code
+HMQ4T8X2ZP
+
+This is a synthetic test fixture. Names, references and addresses are made =
+up.
+
+
+--00000000000035f4a8d465e6
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html><html><head><meta charset=3D"utf-8"></head><body style=3D"fo=
+nt-family:Arial,sans-serif"><div>Reservation confirmed</div><br><div>You're=
+ going to Brisbane!</div><div>Sunny riverside apartment with city views</di=
+v><div>Entire rental unit hosted by Mia</div><br><div>Check-in            C=
+heckout</div><div>Thu, 4 Mar 2027     Sun, 7 Mar 2027</div><div>3:00 pm    =
+         10:00 am</div><br><div>Address</div><div>12 Example Lane, Kangaroo=
+ Point QLD 4169, Australia</div><br><div>Guests</div><div>1 adult</div><br>=
+<div>Confirmation code</div><div>HMQ4T8X2ZP</div><p style=3D"color:#777">Th=
+is is a synthetic test fixture. Names, references and addresses are made up=
+.</p></body></html>
+
+--00000000000035f4a8d465e6--

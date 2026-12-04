@@ -342,14 +342,14 @@ On ingest, for each extracted item:
 
 An item files itself (`review=0`) only when **all** of these hold. Otherwise it waits.
 
-1. Read by a structured source (`.ics`, `.pkpass`, JSON-LD or microdata) **or** by a vendor template marked `verified` in the template registry (5.2).
+1. Read from a calendar file (`.ics`) or a wallet pass (`.pkpass`); **or**, for an email, read by a vendor template marked `verified` in the template registry whose reading of the visible text matches the email's hidden booking data (JSON-LD or microdata) on every critical field. Hidden booking data alone fills a booking but never files it (review r5c, decision 1).
 2. Every critical field for the kind is present and passes validation: airport codes exist in the airport table; dates are real; arrival is 20 min to 20 h after departure once zones are applied; check-out is after check-in; the stay is 60 nights or fewer; the item starts no more than 400 days ahead and no more than 30 days in the past.
 3. Zones resolved for every timed field.
 4. The trip match is decisive (4.6).
 5. The sender is on the doctor's list, or the item came by upload or paste while signed in.
 6. No `Different name`, `Clashes` or `Outside trip dates` reason applies.
 
-Confidence labels: `high` structured or verified template; `medium` unverified template or generic rules with all critical fields; `low` anything with a critical field missing, and every Claude reading until confirmed. Generic rules and Claude never file on their own in this release.
+Confidence labels: `high` structured (a calendar file, a wallet pass, or an email's hidden booking data with no problems) or verified template; `medium` unverified template or generic rules with all critical fields; `low` anything with a critical field missing, and every Claude reading until confirmed. Generic rules and Claude never file on their own in this release.
 
 ### 4.5 Time and place
 

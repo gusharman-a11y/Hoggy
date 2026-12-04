@@ -729,10 +729,14 @@ test('r5 fix 2: no error 500 from any import; deep JSON is skipped, not followed
 test('r5 fixes 3 to 5: markup that disagrees with the text waits; invites create nothing; one-off entries and markup in names never file', async () => {
   const one = async f => (await ING.ingestFixture(R5(f), { name: path.basename(f) })).items;
   const [a] = await one('hostile/markup-contradicts-text.eml');
-  assert.deepEqual([a.details.flight, a.review, a.reasons], ['QF9', 1, ['Check details']], 'fix 3: fixture a waits');
+  assert.deepEqual([a.details.flight, a.from.code, a.to.code, a.review, a.reasons], ['QF504', 'SYD', 'BNE', 1, ['Check details']], 'fix 3: fixture a waits, and since slice 4 it reads the flight the doctor can see');
   assert.ok(I.whyLines({ ...a, fieldsSrc: {} }).length >= 0);
   const r = await RD.read({ name: 'a.eml', data: R5('hostile/markup-contradicts-text.eml') }, { now: NOW, country: 'AU' });
-  assert.deepEqual(r.items[0]._why, [RD.MARKUP_DISAGREES]);
+  assert.deepEqual(r.items.map(i => i.details.flight), ['QF504'], 'the markup the text contradicts is dropped');
+  const only = await RD.read({ name: 'a.eml', data: Buffer.from(R5('hostile/markup-contradicts-text.eml').toString('latin1').replace(/<h1>[\s\S]*<\/p>/, '<p>Thanks for booking your trip on Thursday 4 March 2027.</p>'), 'latin1') }, { now: NOW, country: 'AU' });
+  assert.deepEqual([only.items.map(i => i.details.flight), only.items[0]._why], [['QF9'], [RD.MARKUP_DISAGREES]], 'markup with no text reading is kept, and says it does not match');
+  const none = await RD.read({ name: 'a.eml', data: Buffer.from(R5('hostile/markup-contradicts-text.eml').toString('latin1').replace(/<h1>[\s\S]*<\/p>/, '<p>Thanks for booking.</p>'), 'latin1') }, { now: NOW, country: 'AU' });
+  assert.equal(none.items[0]._why, undefined, 'text that states no dates has nothing to disagree with: it waits as hidden booking data');
   for (const f of ['booking-com/confirmation-raw-jsonld.eml', 'virgin-australia/return-raw-jsonld.eml', 'car-hire/avis-confirmation-raw-jsonld.eml', 'rail/nsw-trainlink-raw-jsonld.eml', 'hilton/confirmation-microdata.eml'])
   {
     const expd = JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', 'itinerary', f.replace(/\.eml$/, '.expected.json')), 'utf8')).items, got = (await ING.ingestFixture(FX(f), { name: path.basename(f) })).items;
@@ -757,11 +761,11 @@ test('r5 fixes 3 to 5: markup that disagrees with the text waits; invites create
 test('r5 fix 6 / r5b fix 2: patient mail is dropped only on unmistakable markers, says so, and keeps nothing', async (t) => {
   const { clinical } = require('../lib/clinical.js');
   for (const x of ['Patient: Jane Citizen', 'Patient name: Jane Citizen', 'UR number 123456', 'UR 4471882', 'UR: 4471882', 'MRN 00123', 'URN 88123', 'IHI 8003608166690503', 'NHI ABC1234', 'Medicare number 2123',
-    'Dear patient', 'Diagnosis: angina', 'Discharge summary', 'discharge letter', 'Referral letter', 'Pathology results', 'radiology report', 'Nil by mouth from midnight', 'Next of kin: John'])
+    'Dear patient', 'Diagnosis: angina', 'Discharge summary', 'discharge letter', 'Referral letter', 'Pathology results', 'radiology report', 'Nil by mouth from midnight', 'Patient: Jane Citizen\nBooking reference: X'])
     assert.equal(clinical(x), true, x);
   /* r5b: the markers a doctor's own bookings carry are not patient mail */
   for (const x of ['DOB 01/02/1960', 'Date of birth: on file', 'Admission time: 6:30 pm', 'Admission confirmed', 'admitted to our loyalty club', 'Allergies: none', 'Plan: Unlimited km', 'Procedure: check in online',
-    'medical history', 'referral for', 'fasting from', 'The patient was seen in clinic; procedure and diagnosis discussed with the surgeon', 'Your UR deal', 'our patients and their families', 'Diagnosis and treatment workshop'])
+    'medical history', 'referral for', 'fasting from', 'The patient was seen in clinic; procedure and diagnosis discussed with the surgeon', 'Your UR deal', 'our patients and their families', 'Diagnosis and treatment workshop', 'Emergency contact (next of kin): on file', 'A note for your patient: be at the gate early'])
     assert.equal(clinical(x), false, x);
   for (const f of ['qantas/return-gmail.eml', 'conference/registration-ics-attachment.eml', 'marriott/confirmation-outlook.eml', 'other-doors/pasted-itinerary.txt', 'booking-com/confirmation-gmail.eml'])
     assert.equal(clinical(FX(f).toString('latin1')), false, f + ' is not patient mail');
@@ -842,7 +846,9 @@ test('r5b fix 1: where a worker cannot start, imports are read in-process; /heal
   assert.deepEqual([j2.items.length, j2.items[0].details.flight, j2.items[0].confidence, j2.items[0].reasons], [1, 'QF527', 'high', ['Which trip?']], 'read in full; waits only for a trip');
   const [, j3] = await a.call('/api/itinerary/import', { method: 'POST', body: JSON.stringify({ text: 'booking' + ' '.repeat(49000) + '!' }) });
   assert.equal(j3.message, 'No booking found');
-  assert.match(S.log(), /^itinerary reader: inline$/m);
+  assert.match(S.log(), /^itinerary reader: inline \(worker threads unavailable: worker threads are not available here\)$/m, 'the reason, once');
+  assert.equal((S.log().match(/itinerary reader:/g) || []).length, 1);
+  assert.match((await (await fetch(S.B + '/healthz')).json()).readerReason, /worker threads unavailable/);
   const W = await startServer(t);
   assert.equal((await (await fetch(W.B + '/healthz')).json()).reader, 'worker');
   assert.match(W.log(), /^itinerary reader: worker$/m);
@@ -891,4 +897,81 @@ test('r5c M1: booking data hidden in an email fills a booking but never files it
   for (const it of await one('itinerary-r5c', 'hostile/markup-borrows-the-other-legs-time.eml')) assert.equal(it.review, 1);
   const [pk] = await one('itinerary', 'structured/boarding-pass.pkpass'); assert.equal(pk.review, 0, 'a pass still files itself');
   for (const it of await one('itinerary', 'structured/flight-tzid.ics')) assert.equal(it.review, 0, 'a calendar file still files itself');
+});
+
+/* ---------- slice 4: vendor templates and generic rules ---------- */
+const TPLS = require('../lib/itinerary-templates.js');
+test('slice 4: the template registry; every template ships unverified and its readings wait, saying why', async () => {
+  assert.ok(TPLS.TEMPLATES.length >= 11);
+  for (const x of TPLS.TEMPLATES) { assert.equal(x.verified, false, x.id + ' ships verified: false (decision 5)'); assert.ok(Number.isInteger(x.version) && x.kinds.length && x.vendor, x.id); }
+  const pick = (from, subject) => (TPLS.templateFor({ from, subject, text: '' }) || {}).id;
+  assert.deepEqual([pick('Qantas <b@qantas.example>', 'x'), pick('x', 'Your Virgin Australia booking'), pick('Air New Zealand <a@airnz.example>', 'x'), pick('Jetstar <j@jetstar.example>', 'x'), pick('Booking.com <n@booking.example>', 'x'),
+    pick('Expedia <t@expedia.example>', 'x'), pick('Airbnb <a@airbnb.example>', 'x'), pick('Hilton <r@hilton.example>', 'x'), pick('x', 'Registration confirmed: X 2027'), pick('Europcar <r@europcar.example>', 'x'), pick('V/Line <b@vline.example>', 'x'), pick('A Friend <a@b.example>', 'hello')],
+    ['qantas', 'virgin-australia', 'air-new-zealand', 'jetstar', 'booking-com', 'expedia', 'airbnb', 'hotel-chains', 'conference-registration', 'car-hire', 'rail', undefined]);
+  const [nz] = (await ING.ingestFixture(FX('air-new-zealand/nz-domestic-outlook.eml'), { name: 'a.eml' })).items;
+  assert.deepEqual([nz.details.flight, nz.from.code, nz.to.code, nz.review, nz.reasons], ['NZ421', 'AKL', 'WLG', 1, ['Check details']], 'towns read by the Air New Zealand template');
+  const r = ING.assess({ items: [{ kind: 'flight', details: { flight: 'NZ421' }, from: { code: 'AKL' }, to: { code: 'WLG' }, startLocal: '2027-03-04T07:00', endLocal: '2027-03-04T08:05', providerRef: '4RTX9K', _how: 'template', _tpl: 'air-new-zealand' }], offsets: [] }, { now: NOW, trip: { id: 't' }, tripId: 't', senderOk: true });
+  assert.deepEqual([r[0].review, r[0].why], [true, ['Read with the Air New Zealand layout, not yet checked on real mail: check each detail']]);
+});
+
+test('slice 4 D: an email files itself only when a verified template\'s reading matches its hidden booking data on every critical field', async () => {
+  const f = 'virgin-australia/return-raw-jsonld.eml', va = TPLS.TEMPLATES.find(x => x.id === 'virgin-australia');
+  assert.ok((await ING.ingestFixture(FX(f), { name: 'a.eml' })).items.every(i => i.review === 1), 'unverified: waits');
+  va.verified = true;
+  try {
+    const items = (await ING.ingestFixture(FX(f), { name: 'a.eml' })).items;
+    assert.deepEqual(items.map(i => [i.details.flight, i.review]), [['VA921', 0], ['VA934', 0]], 'verified and agreeing: files');
+    assert.ok((await ING.ingestFixture(FX('virgin-australia/return-apple.eml'), { name: 'a.eml' })).items.every(i => i.review === 1), 'verified but no markup to agree with: waits');
+    const bad = Buffer.from(FX(f).toString('latin1').replace(/"departureTime":"2027-02-16T06:00:00\+11:00"/, '"departureTime":"2027-02-16T09:00:00+11:00"'), 'latin1');
+    const b = (await ING.ingestFixture(bad, { name: 'a.eml' })).items;
+    assert.deepEqual(b.map(i => [i.details.flight, i.startLocal, i.review]), [['VA921', '2027-02-16T06:00', 1], ['VA934', '2027-02-19T18:30', 0]], 'the leg whose markup differs on one field waits, read from the text; the leg that agrees files');
+  } finally { va.verified = false; }
+});
+
+test('slice 4 A-C: the three false drops are read; every clinical fixture still gives nothing or waits with Different name', async () => {
+  const dir = d => path.join(__dirname, 'fixtures', d);
+  for (const f of ['expedition-flight-next-of-kin.eml', 'flight-be-patient.eml', 'pathology-conference.eml'])
+    assert.equal((await ING.ingestFixture(fs.readFileSync(path.join(dir('itinerary-r5c'), 'health-words', f)), { name: f })).items.length, 1, f);
+  const clin = [['itinerary-r5', 'negatives', ['patient-admission-letter.eml', 'discharge-summary-mentions-flight.eml']], ['itinerary-r5b', 'clinical', fs.readdirSync(path.join(dir('itinerary-r5b'), 'clinical')).filter(x => !x.endsWith('.json'))],
+    ['itinerary-r5c', 'clinical', fs.readdirSync(path.join(dir('itinerary-r5c'), 'clinical')).filter(x => !x.endsWith('.json'))], ['itinerary', 'negatives', ['clinical.eml']]];
+  for (const [d, g, files] of clin) for (const f of files) {
+    const items = (await ING.ingestFixture(fs.readFileSync(path.join(dir(d), g, f)), { name: f })).items;
+    assert.ok(items.every(i => i.review === 1 && i.reasons.includes('Different name')), `${d}/${g}/${f}: nothing, or waits with Different name`);
+  }
+  assert.equal(ING.surname('EXAMPLE/SAM DR'), 'example'); assert.equal(ING.surname('MR SAM EXAMPLE'), 'example');
+});
+
+test('slice 4 rules: changes read the new booking only, cancellations make nothing, agent shorthand, linear time', async () => {
+  const one = async f => (await ING.ingestFixture(FX(f), { name: path.basename(f) })).items;
+  assert.deepEqual((await one('qantas/schedule-change-gmail.eml')).map(i => [i.details.flight, i.startLocal]), [['QF612', '2027-03-04T08:00']]);
+  assert.deepEqual((await one('virgin-australia/schedule-change-outlook.eml')).map(i => i.startLocal), ['2027-03-21T09:10']);
+  for (const f of ['qantas/cancellation-outlook.eml', 'jetstar/cancellation-gmail.eml', 'booking-com/cancellation-apple.eml', 'airbnb/cancellation-gmail.eml', 'negatives/check-in-reminder.eml']) assert.deepEqual(await one(f), [], f);
+  assert.deepEqual(RD.gdsLegs('QF 438 Y 04MAR SYDMEL HK1 0700 0835\nQF 1 Y 31DEC SYDLHR HK1 1600 0520+1', Date.parse('2027-02-01')).map(x => [x.details.flight, x.startLocal, x.endLocal]),
+    [['QF438', '2027-03-04T07:00', '2027-03-04T08:35'], ['QF1', '2027-12-31T16:00', '2028-01-01T05:20']]);
+  const sp = ' '.repeat(49000);
+  for (const [name, fn] of [['gds', () => RD.genericFlights('Booking ref K4TR9P\nQF504' + sp + '!', NOW)], ['towns', () => RD.genericFlights('Booking ref K4TR9P\nQF504 ' + 'Melbourne '.repeat(5000), NOW, '', { towns: true })],
+    ['date range', () => RD.dateRange('5 to' + sp + 'x', NOW)], ['car', () => RD.carHire('Pick up' + sp + '\nReturn' + sp + '\nReservation number: 12345', NOW, 'Avis', 'AU')], ['rail', () => RD.railTrips('A' + sp + 'to B\nDepart 10:00\nArrive 11:00', NOW, 'V/Line', 'AU')],
+    ['stay', () => RD.genericStay('hotel Check-in' + sp + 'Check-out' + sp, '', NOW, 'AU')], ['style classes', () => MIME.htmlToText('<style>' + '.a'.repeat(30000) + '</style><div class="a">x</div>')]])
+    assert.ok(ms(fn) < 1000, name);
+});
+
+test('slice 4: a code beside its time is an airport; towns count only inside an airline template, so a letter that mentions a flight by town makes nothing', async () => {
+  const one = async t => (await ING.ingestFixture(Buffer.from(t), { name: 'a.txt' })).items.map(i => [i.details.flight, i.from.code, i.to.code, i.startLocal, i.endLocal]);
+  assert.deepEqual(await one('Your trip to Perth\nBooking ref: X7RT2K\nFri 9 Apr 2027\nQF 583 · SYD 08:30 → PER 11:25'), [['QF583', 'SYD', 'PER', '2027-04-09T08:30', '2027-04-09T11:25']]);
+  assert.deepEqual(await one('Booking reference: K9TT2M\nMrs Citizen flew QF 933 Brisbane to Perth on 4 March 2027, left 09:05, and was seen at 14:30.'), []);
+});
+
+test('slice 4: the reader self-test runs inside a request, not at start-up; a worker that is slow to start once does not leave the instance inline', async (t) => {
+  const S = await startServer(t, { NODE_OPTIONS: `--require ${path.join(__dirname, '_slow-worker.js')}`, HOGGY_TEST_SLOW_WORKERS: '2', HOGGY_TEST_SELFTEST_MS: '300,300' }), a = client(S.B);
+  await a.register(`sw${Date.now()}@example.com`, 'Sam Example');
+  /* nothing is tested at module load: an instance frozen between requests mid-test would time out on thaw */
+  assert.doesNotMatch(read('server.js').replace(/\/\*[\s\S]*?\*\//g, ''), /^const ITIN_READER[^\n]*selfTest\(\)/m);
+  assert.equal(spawnSync(process.execPath, ['-e', "const W = require('./lib/itinerary-worker.js'); setTimeout(() => process.stdout.write(String(W.mode())), 300)"], { cwd: ROOT, encoding: 'utf8' }).stdout, 'null');
+  const h1 = await (await fetch(S.B + '/healthz')).json();
+  assert.deepEqual([h1.reader, h1.readerReason], ['inline', 'no worker running after 300 ms'], 'two slow starts: inline for now, with the reason');
+  const [, j] = await a.call('/api/itinerary/import', { method: 'POST', body: JSON.stringify({ name: 'return-gmail.eml', data: FX('qantas/return-gmail.eml').toString('base64') }) });
+  assert.deepEqual(j.items.map(i => i.details.flight).sort(), ['QF504', 'QF527'], 'the import tried a worker again, and it worked');
+  const h2 = await (await fetch(S.B + '/healthz')).json();
+  assert.deepEqual([h2.reader, h2.readerReason], ['worker', undefined], 'one worker that answers proves the mode');
+  assert.match(S.log(), /^itinerary reader: inline \(no worker running after 300 ms\)$/m); assert.match(S.log(), /^itinerary reader: worker$/m);
 });

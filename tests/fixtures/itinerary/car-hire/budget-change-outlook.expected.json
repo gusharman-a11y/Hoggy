@@ -1,0 +1,20 @@
+{
+  "provenance": "synthetic",
+  "door": "forward",
+  "wrapper": "outlook",
+  "type": "booking",
+  "items": [
+    {
+      "kind": "car",
+      "critical": {
+        "company": "Budget",
+        "pickup": "MEL",
+        "pickupTime": "2027-03-11T10:30",
+        "return": "MEL",
+        "returnTime": "2027-03-14T18:00",
+        "ref": "30552188AU1"
+      }
+    }
+  ],
+  "note": "Budget, a change of pick-up time (\"was 08:30\"). Slice 5 updates the booking held."
+}

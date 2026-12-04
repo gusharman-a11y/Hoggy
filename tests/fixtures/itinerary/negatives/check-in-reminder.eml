@@ -1,0 +1,43 @@
+MIME-Version: 1.0
+Date: Fri, 12 Feb 2027 08:14:22 +1100
+Message-ID: <fwd102@mail.gmail.com>
+From: Sam Example <sam.example.md@gmail.com>
+To: dr-0123456789abcdef0123@receipts.example.test
+Subject: Fwd: Check in now for your flight to Brisbane
+Content-Type: multipart/alternative; boundary="00000000000038b3eff8baf5"
+
+--00000000000038b3eff8baf5
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+---------- Forwarded message ---------
+From: Qantas <checkin@qantas.example>
+Date: Sun, 14 Feb 2027 at 18:00
+Subject: Check in now for your flight to Brisbane
+To: <sam.example.md@gmail.com>
+
+
+Hi Sam, check-in is open.
+QF 504 departs Sydney (SYD) tomorrow at 07:05.
+Booking reference: Q7XK2M
+Check in online or in the Qantas app.
+
+This is a synthetic test fixture. Names, references and addresses are made =
+up.
+
+
+--00000000000038b3eff8baf5
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"ltr"><br><div class=3D"gmail_quote"><div dir=3D"ltr" class=3D"g=
+mail_attr">---------- Forwarded message ---------<br>From: <strong class=3D=
+"gmail_sendername">Qantas</strong> &lt;checkin@qantas.example&gt;<br>Date: =
+Sun, 14 Feb 2027 at 18:00<br>Subject: Check in now for your flight to Brisb=
+ane<br>To: &lt;sam.example.md@gmail.com&gt;<br></div><br><br><p>Hi Sam, che=
+ck-in is open.</p><p>QF 504 departs Sydney (SYD) tomorrow at 07:05.</p><p>B=
+ooking reference: Q7XK2M</p><p>Check in online or in the Qantas app.</p><p =
+style=3D"color:#777">This is a synthetic test fixture. Names, references an=
+d addresses are made up.</p></div></div>
+
+--00000000000038b3eff8baf5--

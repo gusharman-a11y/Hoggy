@@ -1,0 +1,8 @@
+{
+  "provenance": "synthetic",
+  "door": "forward",
+  "wrapper": "apple",
+  "type": "negative",
+  "items": [],
+  "note": "A Booking.com cancellation, Apple Mail forward. A cancellation creates nothing until slice 5 matches it to a booking held (spec 4.3)."
+}

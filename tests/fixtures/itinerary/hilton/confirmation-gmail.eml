@@ -1,0 +1,50 @@
+MIME-Version: 1.0
+Date: Fri, 12 Feb 2027 08:14:22 +1100
+Message-ID: <fwd86@mail.gmail.com>
+From: Sam Example <sam.example.md@gmail.com>
+To: dr-0123456789abcdef0123@receipts.example.test
+Subject: Fwd: Your Hilton Brisbane reservation confirmation
+Content-Type: multipart/alternative; boundary="0000000000003ef815416f77"
+
+--0000000000003ef815416f77
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+---------- Forwarded message ---------
+From: Hilton <reservations@hilton.example>
+Date: Wed, 10 Feb 2027 at 18:41
+Subject: Your Hilton Brisbane reservation confirmation
+To: <sam.example.md@gmail.com>
+
+
+Thank you for your reservation at Hilton Brisbane.
+
+Hilton Brisbane
+190 Elizabeth St, Brisbane City QLD 4000, Australia
+
+Confirmation: 3409918822
+Arrival Date: Thursday, 4 March 2027
+Departure Date: Sunday, 7 March 2027
+Guest Name: Sam Example
+
+This is a synthetic test fixture. Names, references and addresses are made =
+up.
+
+
+--0000000000003ef815416f77
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"ltr"><br><div class=3D"gmail_quote"><div dir=3D"ltr" class=3D"g=
+mail_attr">---------- Forwarded message ---------<br>From: <strong class=3D=
+"gmail_sendername">Hilton</strong> &lt;reservations@hilton.example&gt;<br>D=
+ate: Wed, 10 Feb 2027 at 18:41<br>Subject: Your Hilton Brisbane reservation=
+ confirmation<br>To: &lt;sam.example.md@gmail.com&gt;<br></div><br><br><div=
+>Thank you for your reservation at Hilton Brisbane.</div><br><div>Hilton Br=
+isbane</div><div>190 Elizabeth St, Brisbane City QLD 4000, Australia</div><=
+br><div>Confirmation: 3409918822</div><div>Arrival Date: Thursday, 4 March =
+2027</div><div>Departure Date: Sunday, 7 March 2027</div><div>Guest Name: S=
+am Example</div><p style=3D"color:#777">This is a synthetic test fixture. N=
+ames, references and addresses are made up.</p></div></div>
+
+--0000000000003ef815416f77--

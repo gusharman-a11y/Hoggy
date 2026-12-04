@@ -1,0 +1,53 @@
+MIME-Version: 1.0
+Date: Fri, 12 Feb 2027 08:14:22 +1100
+Message-ID: <fwd84@mail.gmail.com>
+From: Sam Example <sam.example.md@gmail.com>
+To: dr-0123456789abcdef0123@receipts.example.test
+Subject: Fwd: Your reservation has been modified - Sydney Harbour Marriott Hotel at Circular Quay
+Content-Type: multipart/alternative; boundary="000000000000fe9fc289c3ff"
+
+--000000000000fe9fc289c3ff
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+---------- Forwarded message ---------
+From: Marriott Bonvoy <reservations@marriott.example>
+Date: Wed, 10 Feb 2027 at 18:41
+Subject: Your reservation has been modified - Sydney Harbour Marriott Hotel=
+ at Circular Quay
+To: <sam.example.md@gmail.com>
+
+
+Your reservation has been modified.
+
+Sydney Harbour Marriott Hotel at Circular Quay
+30 Pitt St, Sydney NSW 2000, Australia
+
+Confirmation Number: 81234567
+Arrival: Friday, March 5, 2027
+Departure: Monday, March 8, 2027
+Guest: Sam Example
+Room: Deluxe King, City View
+
+This is a synthetic test fixture. Names, references and addresses are made =
+up.
+
+
+--000000000000fe9fc289c3ff
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"ltr"><br><div class=3D"gmail_quote"><div dir=3D"ltr" class=3D"g=
+mail_attr">---------- Forwarded message ---------<br>From: <strong class=3D=
+"gmail_sendername">Marriott Bonvoy</strong> &lt;reservations@marriott.examp=
+le&gt;<br>Date: Wed, 10 Feb 2027 at 18:41<br>Subject: Your reservation has =
+been modified - Sydney Harbour Marriott Hotel at Circular Quay<br>To: &lt;s=
+am.example.md@gmail.com&gt;<br></div><br><br><div>Your reservation has been=
+ modified.</div><br><div>Sydney Harbour Marriott Hotel at Circular Quay</di=
+v><div>30 Pitt St, Sydney NSW 2000, Australia</div><br><div>Confirmation Nu=
+mber: 81234567</div><div>Arrival: Friday, March 5, 2027</div><div>Departure=
+: Monday, March 8, 2027</div><div>Guest: Sam Example</div><div>Room: Deluxe=
+ King, City View</div><p style=3D"color:#777">This is a synthetic test fixt=
+ure. Names, references and addresses are made up.</p></div></div>
+
+--000000000000fe9fc289c3ff--
