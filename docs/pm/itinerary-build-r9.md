@@ -6,7 +6,7 @@ Internal. Engineering note for the PM. Branch `feature/itinerary`, on top of rev
 
 Each fix generalises a rule; none matches a fixture's wording. Your 38 are committed as `tests/fixtures/itinerary-r8/` (generator `tools/itinerary-fixtures-r8.js`; the same bytes as yours) and gated in `npm test` on the safety lines.
 
-To check the rules are not shaped to your set, I wrote **10 new fixtures of my own** in other vendors' wording before checking them against the readers (IHG, Quest, a Stayz holiday rental, a Qantas stacked layout, Virgin with dates after times, Avis "Collect", Queensland Rail overnight, Rydges "has been changed", an aged-care admission, Ovolo "Welcome to"). **All 10 read right first time.** They are in the committed corpus (now 70).
+To check the rules are not shaped to your set, I wrote **10 new fixtures of my own** in other vendors' wording before checking them against the readers (IHG, Quest, a Stayz holiday rental, a Qantas stacked layout, Virgin with dates after times, Avis "Collect", Queensland Rail overnight, Rydges "has been changed", an aged-care admission, Ovolo "Welcome to"). **All 10 read right first time.** They are in the committed corpus (now 71).
 
 | # | Fix | How |
 |---|---|---|
@@ -79,7 +79,7 @@ The one partial is `The Tasman` against `The Tasman, Hobart`, which your decisio
 
 | Corpus | Critical fields | Wrong-and-filed | Negatives with items |
 |---|---|---|---|
-| Committed (70 fixtures, full gate) | 100% | 0 | 0 |
+| Committed (71 fixtures, full gate) | 100% | 0 | 0 |
 | r5 | 99.2% | 0 | 0 |
 | r5b | 100% | 0 | 0 |
 | r5c | 100% | 0 | 0 |
