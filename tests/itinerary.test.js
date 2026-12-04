@@ -842,7 +842,8 @@ test('r5b fix 1: where a worker cannot start, imports are read in-process; /heal
   assert.equal((await (await fetch(S.B + '/healthz')).json()).reader, 'inline');
   const [, j1] = await a.call('/api/itinerary/import', { method: 'POST', body: JSON.stringify({ name: 'return-gmail.eml', data: FX('qantas/return-gmail.eml').toString('base64') }) });
   assert.deepEqual(j1.items.map(i => i.details.flight).sort(), ['QF504', 'QF527']);
-  const [, j2] = await a.call('/api/itinerary/import', { method: 'POST', body: JSON.stringify({ name: 'boarding-pass.pkpass', data: FX('structured/boarding-pass.pkpass').toString('base64') }) });
+  const a2 = client(S.B); await a2.register(`nw2${Date.now()}@example.com`, 'Sam Example'); /* its own account: the synthetic pass shares the email's reference and route, so it would read as a reschedule (slice 5) */
+  const [, j2] = await a2.call('/api/itinerary/import', { method: 'POST', body: JSON.stringify({ name: 'boarding-pass.pkpass', data: FX('structured/boarding-pass.pkpass').toString('base64') }) });
   assert.deepEqual([j2.items.length, j2.items[0].details.flight, j2.items[0].confidence, j2.items[0].reasons], [1, 'QF527', 'high', ['Which trip?']], 'read in full; waits only for a trip');
   const [, j3] = await a.call('/api/itinerary/import', { method: 'POST', body: JSON.stringify({ text: 'booking' + ' '.repeat(49000) + '!' }) });
   assert.equal(j3.message, 'No booking found');
