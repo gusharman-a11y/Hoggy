@@ -306,5 +306,12 @@
    "listing": "course"
   },
   "note": "global-19 2026-12-04: one dated run of a course (no course session in data/courses)"
+ },
+ {
+  "id": "curso-de-ecografia-en-urgencias-semg-madrid-feb-2027-2027-02-05",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-19 2026-12-04: one dated run of a course (no course session in data/courses)"
  }
 ]
