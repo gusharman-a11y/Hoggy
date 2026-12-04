@@ -35,6 +35,13 @@
   "note": "global-20 2026-12-04: one dated run of a course (no course session in data/courses)"
  },
  {
+  "id": "viii-curso-nacional-de-atualizacao-em-pneumopediatria-sbpt-2027-04-16",
+  "set": {
+   "listing": "course"
+  },
+  "note": "global-20 2026-12-04: one dated run of a course (no course session in data/courses)"
+ },
+ {
   "id": "neurolab-istanbul-2027-excellence-in-the-treatment-of-movement-disord-2027-02-02",
   "set": {
    "listing": "course"

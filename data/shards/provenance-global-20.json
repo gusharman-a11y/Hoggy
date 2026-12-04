@@ -34,5 +34,41 @@
   "datesQuote": "ve Pediatrik Kalp Cerrahisi Kongresi Kongre Merkezi Libert Lykia Otel, Fethiye, Muğla Tarih 29 Nisan - 2 Mayıs 2027 Toplantı Ön Program 29 Nisan 2027, Perşembe Kayıt, Kurslar, Yeterlik",
   "verifiedOn": "2026-12-04",
   "note": "global-20 2026-12-04: organiser's page gives 2027-04-29 to 2027-05-02 in Fethiye (was confirmed without a stored quote)"
+ },
+ {
+  "id": "jsanes-kobe-2027-expected",
+  "verified": true,
+  "start": "2027-06-03",
+  "end": "2027-06-05",
+  "sourceUrl": "https://anesth.or.jp/users/person/academic_information/annual",
+  "datesSourceUrl": "https://anesth.or.jp/users/person/academic_information/annual",
+  "datesQuote": "第74回 2027年6月3日,4日,5日 神戸ポートピアホテル・神戸国際展示場・神戸国際会議場",
+  "verifiedOn": "2026-12-04",
+  "note": "global-20 2026-12-04: organiser's page gives 2027-06-03 to 2027-06-05 in Kobe (was estimated 2027-06-10, Kobe)"
+ },
+ {
+  "id": "jsanes-kobe-2028-expected",
+  "verified": true,
+  "start": "2028-06-08",
+  "end": "2028-06-10",
+  "sourceUrl": "https://anesth.or.jp/users/person/academic_information/annual",
+  "datesSourceUrl": "https://anesth.or.jp/users/person/academic_information/annual",
+  "datesQuote": "第75回 2028年6月8日,9日,10日 神戸ポートピアホテル・神戸国際展示場・神戸国際会議場",
+  "verifiedOn": "2026-12-04",
+  "note": "global-20 2026-12-04: organiser's page gives 2028-06-08 to 2028-06-10 in Kobe (was estimated 2028-06-12, Kobe)"
+ },
+ {
+  "id": "sid-congresso-2027",
+  "verified": true,
+  "start": "2027-05-12",
+  "end": "2027-05-15",
+  "sourceUrl": "https://www.siditalia.it/formazione/congressi-e-convegni",
+  "datesSourceUrl": "https://www.siditalia.it/formazione/congressi-e-convegni",
+  "datesQuote": "Cerca Congressi e convegni Panorama Diabete 2027 - Riccione, 12-15/05/2027 31° Congresso Nazionale SID | 28-31/10/2026 Panorama Diabete - Riccione, 18 - 21 maggio 2025 30°",
+  "verifiedOn": "2026-12-04",
+  "note": "global-20 2026-12-04: organiser's page gives 2027-05-12 to 2027-05-15 in Riccione (was estimated 2027-05-12, Rimini)",
+  "city": "Riccione",
+  "lat": 44,
+  "lng": 12.65
  }
 ]
