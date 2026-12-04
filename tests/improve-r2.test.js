@@ -84,3 +84,20 @@ test('item 7: Add CPD entry: checkbox rows, NZ themes only in New Zealand, a req
   assert.deepEqual(by.map(t => [t.l, t.h]), [['Educational', 2], ['Reviewing performance', 1.5], ['Measuring outcomes', 0], ['No type', 4]]);
   assert.equal(by.reduce((a, t) => a + t.h, 0), 7.5);
 });
+
+test('item 8: listing "course" rows are course dates: counted apart, never a shelf example, out of Discover\'s list', () => {
+  const HS = require('../stats.js'), vm = require('node:vm'), ctx = { window: {} };
+  vm.runInNewContext(read('data/conferences.js'), ctx);
+  const ALL = ctx.window.HOGGY_CONFERENCES, up = ALL.filter(c => c.end >= DAY), cd = up.filter(c => c.listing === 'course');
+  assert.ok(cd.length > 500, 'the data team tagged the course dates');
+  const st = HS.homeStats(ALL, DAY);
+  assert.equal(st.conferences, up.length - cd.length); assert.equal(st.courseDates, cd.length);
+  assert.equal(st.confirmed + st.unchecked + st.estimated, st.conferences, 'date labels count conferences only');
+  for (const L of [ALL, ALL.filter(HS.isANZ), ALL.map(HS.slimConference)]) assert.ok(!HS.exampleConfs(L, DAY, 12, 'AU').some(HS.isCourseDate), 'no course date in a shelf');
+  assert.ok(HS.isCourseDate(HS.slimConference(cd[0])), 'the slim list keeps listing');
+  const app = read('app.js');
+  assert.match(app, /UPC\.list = UPC\.all\.filter\(c => !isCourseDate\(c\)\)/, 'upcoming() is conferences only');
+  assert.match(app, /const CD = L\.filter\(isCourseDate\); L = L\.filter\(c => !isCourseDate\(c\)\);/, 'Discover lists conferences; course dates only through a search');
+  assert.match(app, /const into = cm\.find\(c => HC\.shortName\(c\) === g\.key\);/, 'a group folds into the catalogue course of the same short name');
+  assert.match(read('lib/pages.js'), /\$\{s\.courseDates \? ` · \$\{n\(s\.courseDates\)\} course dates` : ''\}/, '/about uses the same counts');
+});

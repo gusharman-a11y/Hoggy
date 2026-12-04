@@ -971,7 +971,11 @@ function planCosts(t, c) {
 /* upcoming conferences, soonest first: worked out once per list and day (Home and Discover ask many times per render).
    A copy each time, as before, so callers may sort or filter it. */
 const UPC = { key: '', list: [] };
-const upcoming = () => { const d = today(), k = d + '|' + CONFS.length + '|' + (CONFS[0] && CONFS[0].id); if (UPC.key !== k) { UPC.key = k; UPC.list = CONFS.filter(c => c.end >= d).sort((a, b) => a.start.localeCompare(b.start)); } return UPC.list.slice(); };
+const upcomingAll = () => { const d = today(), k = d + '|' + CONFS.length + '|' + (CONFS[0] && CONFS[0].id); if (UPC.key !== k) { UPC.key = k; UPC.all = CONFS.filter(c => c.end >= d).sort((a, b) => a.start.localeCompare(b.start)); UPC.list = UPC.all.filter(c => !isCourseDate(c)); } return UPC.all.slice(); };
+/* conferences only: a row tagged listing "course" is one date of a course (item 8). Shelves, counts and Discover's list use
+   this; a search finds course dates and shows each course once, with its dates (courseDateCards) */
+const upcoming = () => { upcomingAll(); return UPC.list.slice(); };
+const isCourseDate = c => window.HoggyStats.isCourseDate(c);
 /* ---------- local first (improve item 4) ----------
    Scope "Australia & NZ" (the default for an AU/NZ doctor, or signed out in an AU/NZ time zone, or when the time zone is
    unknown) or "Anywhere". One switch on Home and Discover; the choice is remembered on this device. Shelves put the
@@ -1054,7 +1058,7 @@ const VIEWS = {
     const how = `<section class="how" id="how" tabindex="-1" aria-labelledby="howH"><div class="section"><h2 id="howH">How it works</h2></div>
       <ol class="steps">${steps.map(([ic, t, d], i) => `<li class="step"><span class="step-n" aria-hidden="true">0${i + 1}</span>${vis[i]}<h3>${t}</h3><p>${d}</p></li>`).join('')}</ol></section>`;
     const live = DATA.ready && st && st.conferences ? `<section class="live" aria-labelledby="liveH"><div class="live-head"><h2 id="liveH">By the numbers</h2></div>
-      <dl class="live-grid"><div><dt>Upcoming conferences</dt><dd>${count(st.conferences)}</dd></div><div><dt>Countries</dt><dd>${count(st.countries)}</dd></div><div><dt>Specialties</dt><dd>${count(st.specialties)}</dd></div>${ct && ct.sessions ? `<div><dt>Course sessions</dt><dd>${count(ct.sessions)}<span class="live-sub">${n(ct.types)} course types · ${n(ct.countries)} countries</span></dd></div>` : ''}
+      <dl class="live-grid"><div><dt>Upcoming conferences</dt><dd>${count(st.conferences)}${st.courseDates ? `<span class="live-sub">${n(st.courseDates)} course dates</span>` : ''}</dd></div><div><dt>Countries</dt><dd>${count(st.countries)}</dd></div><div><dt>Specialties</dt><dd>${count(st.specialties)}</dd></div>${ct && ct.sessions ? `<div><dt>Course sessions</dt><dd>${count(ct.sessions)}<span class="live-sub">${n(ct.types)} course types · ${n(ct.countries)} countries</span></dd></div>` : ''}
       <div class="live-dates"><dt>Conference dates</dt><dd class="split-bar" aria-hidden="true"><i class="ok" style="flex:${st.confirmed}"></i><i class="mid" style="flex:${st.unchecked}"></i><i class="est" style="flex:${st.estimated}"></i></dd><dd class="split"><span class="ok"><b>${n(st.confirmed)}</b> confirmed</span><span class="mid"><b>${n(st.unchecked)}</b> re-checking</span><span class="est"><b>${n(st.estimated)}</b> estimates</span></dd></div></dl></section>` : '';
     const ex = !(DATA.ready || (DATA.part && homeEarly())) ? skelShelf('Coming up', 'exH') : shelf(examples.every(c => dateEv(c) === 'confirmed') ? 'Coming up, dates confirmed' : 'Coming up', examples.slice(0, 10).map(c => card(c, null, 'tall')).join(''), '<a href="#/discover">Show all</a>', 'exH');
     const top = topSection(); /* nothing at all until a series has 3 reviews */
@@ -1065,7 +1069,7 @@ const VIEWS = {
     { const hq = hashParts().q, d = hq.get('do'), sp = hq.get('spec'), ho = hq.get('hol'); readDiscHash(hq); if (d != null) UI.do = HT && HT.INTERESTS.some(i => i.key === d) ? d : ''; if (sp) UI.spec = !DATA.ready || CONFS.some(c => c.specialty === sp) ? sp : 'All'; if (ho) UI.hol = HOL.length ? ho : ''; }
     const ctry = [...new Set(CONFS.map(c => c.country))].sort();
     const HS = window.HoggyStats, ds = HS && HS.discoverSummary ? HS.discoverSummary(CONFS, today()) : null, n = v => Number(v).toLocaleString('en-AU');
-    const sub = !DATA.ready ? '&nbsp;' : ds && ds.conferences ? `${n(ds.conferences)} conferences · ${n(ds.countries)} countries` : `${n(upcoming().length)} conferences`;
+    const sub = !DATA.ready ? '&nbsp;' : ds && ds.conferences ? `${n(ds.conferences)} conferences${ds.courseDates ? ` · ${n(ds.courseDates)} course dates` : ''} · ${n(ds.countries)} countries` : `${n(upcoming().length)} conferences`;
     return `<div class="page-head"><div><h1>Discover</h1><p class="note">${sub}</p></div><a class="btn sm ghost" href="#/list-event">List your event</a></div>${segToggle('discover')}
     <div class="filters"><div class="spill" role="search">${icon('search')}<div class="spill-t"><label class="search"><span class="sr-only">Search conferences and courses</span><input id="q" type="search" placeholder="Where to?" autocomplete="off"></label><button type="button" class="spill-sub" id="spillSub" data-act="searchsheet" aria-haspopup="dialog">${esc(subLine())}</button></div>
       <button type="button" class="spill-f" data-act="filters" aria-expanded="${FS.open}" aria-controls="fsheet" aria-label="Filters">${icon('sliders')}<span class="badge" id="fN" hidden></span></button></div>
@@ -1224,7 +1228,7 @@ const commercialPill = x => x && x.providerType === 'commercial' ? '<span class=
 /* "Box Hill, VIC" in Australia and New Zealand; "Leiden, Netherlands" elsewhere */
 const placeOf = s => ['AU', 'NZ'].includes(s.country) ? `${s.city}, ${s.region}` : `${s.city}, ${HC.countryName(s.country)}`;
 /* place = where the list is looking; '' and 'any' mean everywhere / any language */
-function courseCard(c, place = listPlace(), lang = CUI.listLang, size = 'card') {
+function courseCard(c, place = listPlace(), lang = CUI.listLang, size = 'card', more = null) {
   const sum = COURSES.summary[c.id], k = HC.countFor(sum, place, lang), all = HC.countFor(sum, '', 'any'), v = HC.validityOf(c), eq = HC.equivalentLabel(COURSES.cat, c), body = HC.bodyLabel(c.id);
   const where = place ? HC.placeLabel(place) : '';
   const line = k.n ? `${plural(k.n, 'upcoming session')}${where ? ' in ' + esc(where) : ''}` : all.n ? `${plural(all.n, 'upcoming session')} elsewhere` : 'Dates: check provider';
@@ -1232,7 +1236,7 @@ function courseCard(c, place = listPlace(), lang = CUI.listLang, size = 'card') 
     <div class="art">${coursePlate(c, size)}</div>
     <div class="card-body"><p class="card-when">${k.n ? '<b>Next ' + esc(fmtD(k.next)) + '</b>' + (k.city ? ' · ' + esc(k.city) : '') : all.n ? '<b>Next ' + esc(fmtD(all.next)) + '</b>' + (all.city ? ' · ' + esc(all.city) : '') : 'Check provider'}</p><h3><a class="card-link" href="#/courses/${esc(c.id)}">${esc(c.name)}</a></h3>
     <p class="card-where">${body ? esc(body) + ' · ' : eq ? esc(eq) + ' · ' : ''}${line}</p>
-    <div class="card-meta"><span class="tag">Course</span>${v ? `<span class="tag">Certificate ${esc(v.years)} years</span>` : ''}${commercialPill(c)}</div></div></article>`;
+    <div class="card-meta"><span class="tag">Course</span>${v ? `<span class="tag">Certificate ${esc(v.years)} years</span>` : ''}${commercialPill(c)}${more ? `<button type="button" class="linkbtn more-dates" data-act="coursedates" data-id="${esc(more.key)}">+${plural(more.rows.length, 'listed date')}</button>` : ''}</div></div></article>`;
 }
 /* reminder card for Home (and the Courses page): certificates due within 6 months or expired.
    TODO(D3): outbound email reminders (6 and 3 months before expiry, and on expiry) need an email provider and sender domain
@@ -1541,11 +1545,42 @@ function coursesInPlace(cm) {
   if (cm.scores) out.scores = out.map(c => cm.scores[cm.indexOf(c)]);
   return out;
 }
+/* Course dates in a search (item 8): rows tagged listing "course" are grouped into one card per course, by the acronym in
+   the name ("(ATLS)") or else the name without its "(City, date)" tail. A group whose acronym is a catalogue course's short
+   name that the search also found folds into that course's card ("+3 listed dates"). Each card opens a sheet of its dates. */
+const CDG = new Map();
+const cdTail = n => String(n || '').replace(/\s*\([^()]*\b(19|20)\d\d\)\s*$/, '').trim();
+const cdKey = c => { const m = String(c.name).match(/\(([A-Z][A-Za-z0-9]{1,7})\)/); return m ? m[1] : cdTail(c.name).toLowerCase(); };
+function courseDateGroups(rows, scores, cm) {
+  const by = new Map();
+  rows.forEach((c, i) => { const k = cdKey(c), g = by.get(k) || { key: k, rows: [], s: 0 }; g.rows.push(c); g.s = Math.max(g.s, scores ? scores[i] : 0); by.set(k, g); });
+  const fold = new Map(), cards = [];
+  for (const g of by.values()) {
+    g.rows.sort((a, b) => a.start.localeCompare(b.start)); CDG.set(g.key, g);
+    const into = cm.find(c => HC.shortName(c) === g.key);
+    if (into) fold.set(into.id, g); else cards.push({ html: courseDateCard(g), s: g.s });
+  }
+  return { cards, fold };
+}
+function courseDateCard(g) {
+  const c = g.rows[0], name = g.rows.map(x => cdTail(x.name)).sort((a, b) => a.length - b.length)[0], orgs = [...new Set(g.rows.map(x => x.organiser).filter(Boolean))];
+  return `<article class="card course-card" data-act="coursedates" data-id="${esc(g.key)}">
+    <div class="art">${plate(c, 'card')}</div>
+    <div class="card-body"><p class="card-when"><b>Next ${esc(range(c))}</b> · ${esc(c.city)}</p><h3><a class="card-link" href="/conferences/${esc(encodeURIComponent(c.id))}" data-act="coursedates" data-id="${esc(g.key)}">${esc(name)}</a></h3>
+    <p class="card-where">${orgs.length === 1 ? esc(orgs[0]) + ' · ' : ''}${plural(g.rows.length, 'date')}</p>
+    <div class="card-meta"><span class="tag">Course</span></div></div></article>`;
+}
+function courseDatesSheet(key) {
+  const g = CDG.get(key); if (!g) return;
+  const name = g.rows.map(x => cdTail(x.name)).sort((a, b) => a.length - b.length)[0];
+  openOverlay(`<div class="sheet center" role="dialog" aria-modal="true" aria-labelledby="cdH"><div style="padding:22px"><div class="row" style="justify-content:space-between;margin-bottom:12px"><h2 id="cdH" style="font-size:22px;margin:0">${esc(name)}</h2><button type="button" class="icon-btn" data-act="close" aria-label="Close">${icon('x')}</button></div>
+    <p class="note" style="margin:0 0 8px">${plural(g.rows.length, 'date')}</p><div class="list">${g.rows.map(c => `<div class="li" style="cursor:pointer" tabindex="0" role="button" data-act="open" data-id="${esc(c.id)}"><div class="grow"><div class="t">${esc(range(c))}</div><div class="s">${esc(c.city)}, ${esc(c.country)}${c.organiser ? ' · ' + esc(c.organiser) : ''}</div></div>${CHEV}</div>`).join('')}</div></div></div>`, true);
+}
 function results() {
   if (route() === 'discover' && /^#\/discover(\?|$)/.test(location.hash) && location.hash !== discHash()) history.replaceState(history.state, '', discHash()); /* keeps a sheet's entry marked (N3) */
   if (!DATA.ready) { drawTopList(); const R = $('#results'); if (R) { R.setAttribute('aria-busy', 'true'); R.innerHTML = skelCards(8); $('#count').textContent = 'Loading…'; } return; }
   if ($('#results')) $('#results').removeAttribute('aria-busy');
-  let L = upcoming();
+  let L = upcomingAll();
   const q = UI.q.trim();
   if (UI.spec !== 'All') L = L.filter(c => c.specialty === UI.spec);
   if (UI.region) L = L.filter(c => inRegion(c, UI.region));
@@ -1556,6 +1591,7 @@ function results() {
   if (UI.hol) L = L.filter(c => holHits(c, UI.hol).length);
   if (UI.cpd) L = L.filter(c => c.cpdVerified && c.cpdHours >= UI.cpd);
   if (UI.confirmed) L = L.filter(c => UI.confirmed === '2' ? dateEv(c) === 'confirmed' : c.datesConfirmed !== false);
+  const CD = L.filter(isCourseDate); L = L.filter(c => !isCourseDate(c)); /* course dates: only a search shows them, as courses (item 8) */
   /* "what do you want to do": still a list of conferences, narrowed to those with something on within 3 days */
   let TM = null;
   if (UI.do && HT) {
@@ -1566,29 +1602,35 @@ function results() {
   const srt = { date: (a, b) => a.start.localeCompare(b.start), rating: (a, b) => (rating(b) || 0) - (rating(a) || 0), cpd: (a, b) => (b.cpdVerified ? b.cpdHours : 0) - (a.cpdVerified ? a.cpdHours : 0), price: (a, b) => (figPrice(a) || Infinity) - (figPrice(b) || Infinity) || a.start.localeCompare(b.start), match: (a, b) => matchScore(b) - matchScore(a) };
   /* search (lib/search.js): every word must match a field; closest match first unless another sort is chosen. Nothing at all:
      the weakest word is dropped and the rest shown, unless a course matched every word. */
-  let cm = [], shown = '', score = null;
+  let cm = [], shown = '', score = null, cg = { cards: [], fold: new Map() };
   if (q) {
     const o = { country: homeCountry(), specialty: S.profile.specialty }, r = HSR.search(L, q, o);
     score = new Map(r.rows.map((c, i) => [c, r.scores[i]]));
     cm = COURSES.cat ? coursesInPlace(HC.searchCourses(COURSES.cat, q, COURSES.summary, o)) : [];
+    const cdr = TM ? { rows: [] } : HSR.search(CD, q, o);
     if (r.exact) L = r.rows;
-    else if (cm.length) L = [];
+    else if (cm.length || (cdr.exact && cdr.rows.length)) L = [];
     else { L = r.rows; shown = r.used.join(' '); if (COURSES.cat) cm = coursesInPlace(HC.searchCourses(COURSES.cat, shown, COURSES.summary, o)); }
+    const cdx = cdr.exact || !shown ? cdr : HSR.search(CD, shown, o); /* only rows that match every word used */
+    cg = cdx.exact ? courseDateGroups(cdx.rows, cdx.scores, cm) : cg;
     if (UI.sort !== 'date') L.sort(srt[UI.sort]);
   } else L.sort(srt[UI.sort]);
   drawTopList();
   if (!$('#results')) return;
   const sr = $('#scopeRow'); if (sr) sr.hidden = !!(q || UI.region || UI.country || UI.city);
   const qn = $('#qnote'); if (qn) { qn.hidden = !shown; qn.textContent = shown ? `No exact match. Showing: ${shown}` : ''; }
-  $('#count').textContent = `${L.length.toLocaleString('en-AU')} result${L.length === 1 ? '' : 's'}${cm.length ? ' · ' + plural(cm.length, 'course') : ''}${TM ? ` · ${HT.interestOf(UI.do).label.toLowerCase()} within 3 days` : ''}`;
+  const nc = cm.length + cg.cards.length;
+  $('#count').textContent = `${L.length.toLocaleString('en-AU')} result${L.length === 1 ? '' : 's'}${nc ? ' · ' + plural(nc, 'course') : ''}${TM ? ` · ${HT.interestOf(UI.do).label.toLowerCase()} within 3 days` : ''}`;
   const nf = [UI.region || UI.country || UI.city, UI.month !== '', UI.hol, UI.cpd, UI.confirmed, UI.sort !== 'date', UI.spec !== 'All'].filter(Boolean).length, fn = $('#fN'), show = `Show ${L.length.toLocaleString('en-AU')} result${L.length === 1 ? '' : 's'}`; if (fn) { fn.hidden = !nf; fn.textContent = nf; } for (const b of [$('#fShow'), $('#sShow')]) if (b) b.textContent = show;
   const br = $('#browse'); if (br) br.hidden = filtersOn() || UI.sort !== 'date';
   if (MOTION) MOTION.scan($('#results'));
   /* a search lists courses among the conferences by how well each matched; a conference that matched better comes first */
   const page = L.slice(0, UI.limit), mixed = [];
-  if (score && UI.sort === 'date') { let j = 0; for (const c of page) { while (j < cm.length && (cm.scores ? cm.scores[j] : 0) > (score.get(c) || 0)) mixed.push(courseCard(cm[j++])); mixed.push(cardOf(c)); } while (j < cm.length) mixed.push(courseCard(cm[j++])); }
-  else mixed.push(...cm.map(c => courseCard(c)), ...page.map(cardOf));
-  $('#results').innerHTML = mixed.join('') + (L.length > UI.limit ? `<div class="more-row"><button class="btn" data-act="more">Show ${L.length - UI.limit} more</button></div>` : '') || (cm.length ? '' : q && whereKey() ? `<div class="empty wide"><h2>None in ${esc(whereLabel())}</h2><p style="margin-top:16px"><button class="btn primary" data-act="anywhere">${esc(q.charAt(0).toUpperCase() + q.slice(1))} anywhere</button></p></div>` : `<div class="empty wide"><h2>No conferences match</h2><p style="margin-top:16px"><button class="btn primary" data-act="clearfilters">Clear filters</button></p></div>`);
+  /* catalogue courses (with any listed dates folded in) and the courses made of listed dates, closest match first */
+  const cc = cm.map((c, i) => ({ html: courseCard(c, undefined, undefined, undefined, cg.fold.get(c.id)), s: cm.scores ? cm.scores[i] : 0 })).concat(cg.cards).sort((a, b) => b.s - a.s);
+  if (score && UI.sort === 'date') { let j = 0; for (const c of page) { while (j < cc.length && cc[j].s > (score.get(c) || 0)) mixed.push(cc[j++].html); mixed.push(cardOf(c)); } while (j < cc.length) mixed.push(cc[j++].html); }
+  else mixed.push(...cc.map(x => x.html), ...page.map(cardOf));
+  $('#results').innerHTML = mixed.join('') + (L.length > UI.limit ? `<div class="more-row"><button class="btn" data-act="more">Show ${L.length - UI.limit} more</button></div>` : '') || (nc ? '' : q && whereKey() ? `<div class="empty wide"><h2>None in ${esc(whereLabel())}</h2><p style="margin-top:16px"><button class="btn primary" data-act="anywhere">${esc(q.charAt(0).toUpperCase() + q.slice(1))} anywhere</button></p></div>` : `<div class="empty wide"><h2>No conferences match</h2><p style="margin-top:16px"><button class="btn primary" data-act="clearfilters">Clear filters</button></p></div>`);
 }
 const AFTER = {
   /* Trips and the trip page: the itinerary (and, on a trip page, the airport tables) load after the first paint */
@@ -2637,6 +2679,7 @@ document.addEventListener('click', async e => {
   if (a === 'covsuggest') { const c = byId(id); if (!c) return; if (!NET.user) return authDialog('Sign in to suggest a link', () => coverageDialog(c)); return coverageDialog(c); }
   if (a === 'ext') return; /* external link inside a clickable row: let it open, do nothing else */
   if (a === 'opencourse') { location.hash = '#/courses/' + id; return; }
+  if (a === 'coursedates') return courseDatesSheet(id);
   if (a === 'session') return sessionSheet(id);
   if (a === 'plancourse') return planCourse(id);
   if (a === 'moresess') { CUI.limit += 25; return sessionList(); }
@@ -2733,7 +2776,7 @@ document.addEventListener('click', async e => {
 document.addEventListener('submit', e => { if (e.target && e.target.id === 'heroSearch') { e.preventDefault(); UI.q = String(new FormData(e.target).get('q') || '').trim(); UI.limit = 48; location.hash = '#/discover'; } });
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape' && !$('#overlay').hidden) dismissSheet(); else if (e.key === 'Escape' && FS.open) filterSheet(false, true);
-  if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('.card, .sess')) { e.preventDefault(); const d = e.target.dataset; if (d.act === 'opencourse') location.hash = '#/courses/' + d.id; else if (d.act === 'session') sessionSheet(d.id); else openConf(d.id); }
+  if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('.card, .sess')) { e.preventDefault(); const d = e.target.dataset; if (d.act === 'opencourse') location.hash = '#/courses/' + d.id; else if (d.act === 'session') sessionSheet(d.id); else if (d.act === 'coursedates') courseDatesSheet(d.id); else openConf(d.id); }
 });
 window.addEventListener('hashchange', () => {
   /* Back from a conference to the page it was opened from: close the sheet, leave the page as it is (item 5) */

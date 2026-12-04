@@ -13,9 +13,12 @@ function dateEvidence(c) {
   if (c.datesSourceUrl && c.datesQuote && c.verifiedOn && !c.legacyConfirmed && !c.estimateReason) return 'confirmed';
   return 'unchecked';
 }
+/* A row the data team tagged listing: "course" is one dated run of a course (improve item 8), not a conference: it is
+   counted as a course date and kept off the conference shelves and counts. No listing means a conference. */
+const isCourseDate = c => !!c && c.listing === 'course';
 function homeStats(list, todayIso) {
   const all = Array.isArray(list) ? list : [];
-  const up = todayIso ? all.filter(c => c && c.end >= todayIso) : all;
+  const up0 = todayIso ? all.filter(c => c && c.end >= todayIso) : all, up = up0.filter(c => !isCourseDate(c));
   const confirmed = up.filter(c => dateEvidence(c) === 'confirmed').length, unchecked = up.filter(c => dateEvidence(c) === 'unchecked').length;
   return {
     conferences: up.length,
@@ -25,7 +28,8 @@ function homeStats(list, todayIso) {
     confirmedPct: up.length ? Math.floor(confirmed / up.length * 100) : 0,
     unchecked,
     uncheckedPct: up.length ? Math.floor(unchecked / up.length * 100) : 0,
-    estimated: up.length - confirmed - unchecked
+    estimated: up.length - confirmed - unchecked,
+    courseDates: up0.length - up.length
   };
 }
 /* Discover subtitle facts: the same exact counts as the home page plus the span of start dates actually listed,
@@ -33,7 +37,7 @@ function homeStats(list, todayIso) {
 function discoverSummary(list, todayIso) {
   const all = Array.isArray(list) ? list : [];
   const up = todayIso ? all.filter(c => c && c.end >= todayIso) : all;
-  const starts = up.map(c => c.start).filter(Boolean).sort();
+  const starts = up.filter(c => !isCourseDate(c)).map(c => c.start).filter(Boolean).sort();
   return Object.assign(homeStats(all, todayIso), { from: starts[0] || '', to: starts[starts.length - 1] || '' });
 }
 /* A few upcoming conferences with organiser-confirmed dates, soonest first, one per specialty: rows with stored evidence first,
@@ -42,7 +46,7 @@ function discoverSummary(list, todayIso) {
    Zealand however many Australian meetings come sooner; then the row fills from the whole list. */
 function exampleConfs(list, todayIso, n, home) {
   const seen = new Set(), out = [], k = n || 4;
-  const L = (Array.isArray(list) ? list : []).filter(c => c && c.end >= todayIso && (c.sourceUrl || c.ev)).sort((a, b) => a.start.localeCompare(b.start));
+  const L = (Array.isArray(list) ? list : []).filter(c => c && c.end >= todayIso && (c.sourceUrl || c.ev) && !isCourseDate(c)).sort((a, b) => a.start.localeCompare(b.start));
   const pick = (rows, max) => { for (const want of ['confirmed', 'unchecked']) for (const c of rows) {
     if (out.length >= max) return;
     if (dateEvidence(c) !== want || seen.has(c.specialty)) continue; seen.add(c.specialty); out.push(c);
@@ -96,6 +100,6 @@ function tzHome(timeZone) {
 }
 const localRank = (c, home) => (c.countryCode === home ? 2 : 0) + (isANZ(c) ? 1 : 0);
 const localOrder = (list, home) => list.map((c, i) => [c, i]).sort((a, b) => localRank(b[0], home) - localRank(a[0], home) || a[1] - b[1]).map(x => x[0]);
-const api = { tzHome, isANZ, defaultScope, localOrder, slimConference, SLIM_KEEP, dateEvidence, homeStats, discoverSummary, exampleConfs, travelLinks, addDays };
+const api = { isCourseDate, tzHome, isANZ, defaultScope, localOrder, slimConference, SLIM_KEEP, dateEvidence, homeStats, discoverSummary, exampleConfs, travelLinks, addDays };
 if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.HoggyStats = api;
 })(typeof window !== 'undefined' ? window : globalThis);

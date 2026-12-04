@@ -177,6 +177,46 @@ const check = (item, tag, name, ok, detail = '') => { results.push({ item, tag, 
         await nz.ctx.close();
       }
 
+      if (want('8')) {
+        /* item 8: course dates (listing "course") are not conferences: counts apart, off the shelves and Discover's list; a
+           search shows each course once with its dates */
+        const day = new Date().toLocaleDateString('en-CA', { timeZone: 'Australia/Sydney' }), up = LIST.filter(c => c.end >= day);
+        const isCD = new Set(up.filter(c => c.listing === 'course').map(c => c.id)), nConf = up.length - isCD.size, fmt = v => v.toLocaleString('en-AU');
+        const { ctx, p } = await open();
+        await p.goto(B + '/'); await p.waitForSelector('#main .shelf article.card:not(.skel)'); await p.waitForTimeout(1500);
+        const homeIds = await p.evaluate(() => [...document.querySelectorAll('#main .shelf article.card[data-act=open]')].map(e => e.dataset.id));
+        const live = await p.evaluate(() => (document.querySelector('.live-grid') || {}).textContent || '');
+        check('8', tag, 'Home: no course date on any shelf; By the numbers counts conferences and course dates apart', homeIds.length >= 10 && !homeIds.some(id => isCD.has(id)) && live.includes(fmt(nConf)) && live.includes(fmt(isCD.size) + ' course dates'), `${homeIds.length} cards; ${fmt(nConf)} / ${fmt(isCD.size)}`);
+        for (const sc of ['', 'any']) {
+          await p.evaluate(v => { location.hash = '#/discover'; if (v) document.querySelector('[data-act=scope][data-v=""]').click(); }, sc); await p.waitForSelector('#results > article.card'); if (sc) { await p.click('[data-act=scope][data-v=""]'); await p.waitForTimeout(300); }
+          const ids = await p.evaluate(() => [...document.querySelectorAll('#results > article.card[data-act=open]')].map(e => e.dataset.id));
+          const sub = await p.textContent('.page-head .note');
+          check('8', tag, `Discover (${sc ? 'Anywhere' : 'Australia & NZ'}): no course date in the list; "${fmt(nConf)} conferences · ${fmt(isCD.size)} course dates"`, ids.length >= 12 && !ids.some(id => isCD.has(id)) && sub.startsWith(`${fmt(nConf)} conferences · ${fmt(isCD.size)} course dates · `), sub);
+        }
+        if (!tag.includes('dark')) await shot(p, '8-discover-anywhere');
+        await p.click('[data-act=scope][data-v="ANZ"]');
+        /* "ATLS": one course card (the catalogue's ATLS, with the listed dates folded in), no card per date */
+        await p.fill('#q', 'ATLS'); await p.waitForSelector('#results [data-id="atls"]', { timeout: 10000 }).catch(() => { }); await p.waitForTimeout(400);
+        const atlsCD = up.filter(c => isCD.has(c.id) && /\(ATLS\)/.test(c.name)).length;
+        const at = await p.evaluate(() => ({ courses: [...document.querySelectorAll('#results .course-card')].map(e => e.dataset.id + ' ' + e.querySelector('h3').textContent), confs: [...document.querySelectorAll('#results > article.card[data-act=open]')].map(e => e.dataset.id), more: (document.querySelector('#results [data-id="atls"] .more-dates') || {}).textContent || '' }));
+        const dateCards = await p.locator('#results .course-card[data-act=coursedates]').count();
+        check('8', tag, '"ATLS": the listed dates fold into the ATLS course card; no card per date', dateCards === 0 && !at.confs.some(id => isCD.has(id)) && at.courses.some(t => /^atls /.test(t)) && (atlsCD ? at.more === `+${atlsCD} listed date${atlsCD === 1 ? '' : 's'}` : true), JSON.stringify(at).slice(0, 300));
+        await side(p, '8 atls'); await axe(p, 'search ATLS'); await shot(p, '8-search-atls');
+        if (atlsCD) {
+          await p.click('#results [data-id="atls"] .more-dates'); await p.waitForSelector('#overlay #cdH');
+          const n = await p.locator('#overlay .list .li').count();
+          check('8', tag, '"+N listed dates" opens the dates; one opens its page', n === atlsCD, String(n)); await axe(p, 'course dates sheet'); await shot(p, '8-atls-dates');
+          await p.click('#overlay .list .li >> nth=0'); await p.waitForSelector('#overlay .dt h2'); await p.keyboard.press('Escape'); await p.waitForTimeout(300);
+        }
+        /* a course with no catalogue entry: one card with its date count */
+        const g = {}; for (const c of up.filter(c => isCD.has(c.id) && /^CAEP AIME Airway Course/.test(c.name))) g[c.id] = 1;
+        await p.fill('#q', 'CAEP AIME Airway'); await p.waitForTimeout(500);
+        const ca = await p.evaluate(() => [...document.querySelectorAll('#results .course-card[data-act=coursedates]')].map(e => e.querySelector('.card-where').textContent));
+        const k = Object.keys(g).length;
+        check('8', tag, `"CAEP AIME Airway": one course card, "${k} dates"`, k ? ca.length === 1 && new RegExp(`\\b${k} dates?$`).test(ca[0]) : ca.length === 0, ca.join(' | '));
+        await ctx.close();
+      }
+
       if (want('n2')) {
         /* N2: Auckland, signed out: the first shelf leads with every NZ row it can have (up to 6), worked out from today's list */
         const { ctx, p } = await open({ timezoneId: 'Pacific/Auckland', locale: 'en-NZ' });
