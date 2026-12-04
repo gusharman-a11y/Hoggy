@@ -1,0 +1,17 @@
+{
+ "provenance": "synthetic",
+ "door": "upload",
+ "wrapper": "raw",
+ "type": "booking",
+ "items": [
+  {
+   "kind": "event",
+   "critical": {
+    "name": "RACP Congress 2027",
+    "start": "2027-05-03",
+    "end": "2027-05-05"
+   }
+  }
+ ],
+ "note": ""
+}

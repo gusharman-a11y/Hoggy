@@ -1,0 +1,20 @@
+{
+ "provenance": "synthetic",
+ "door": "upload",
+ "wrapper": "gmail",
+ "type": "booking",
+ "items": [
+  {
+   "kind": "car",
+   "critical": {
+    "company": "Hertz",
+    "pickup": "CNS",
+    "pickupTime": "2027-03-27T11:45",
+    "return": "CNS",
+    "returnTime": "2027-03-31T10:00",
+    "ref": "K7731904523"
+   }
+  }
+ ],
+ "note": ""
+}

@@ -1,0 +1,18 @@
+{
+  "provenance": "synthetic",
+  "door": "forward",
+  "wrapper": "outlook",
+  "type": "booking",
+  "items": [
+    {
+      "kind": "stay",
+      "critical": {
+        "property": "Quest Mascot",
+        "checkin": "2027-05-07",
+        "checkout": "2027-05-10",
+        "ref": "QM-220871"
+      }
+    }
+  ],
+  "note": "Quest: \"Check In: Fri 07-May-2027\", name over its address. Kept with the hotel groups."
+}

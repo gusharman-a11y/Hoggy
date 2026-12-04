@@ -1,0 +1,18 @@
+{
+  "provenance": "synthetic",
+  "door": "paste",
+  "wrapper": null,
+  "type": "booking",
+  "items": [
+    {
+      "kind": "stay",
+      "critical": {
+        "property": "Beach house in Byron Bay",
+        "checkin": "2027-05-07",
+        "checkout": "2027-05-10",
+        "ref": "STZ-449120"
+      }
+    }
+  ],
+  "note": "A holiday rental pasted: a date range with \"3 nights\". Kept with Airbnb."
+}

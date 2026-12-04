@@ -1,0 +1,12 @@
+MIME-Version: 1.0
+Date: Fri, 12 Feb 2027 08:14:22 +1100
+From: Qantas <eticket@qantas.example>
+To: dr-0123456789abcdef0123@receipts.example.test
+Subject: Your Qantas e-ticket itinerary P3VX8N
+Content-Type: text/html; charset=utf-8
+
+<html><body><h2>e-Ticket itinerary</h2><p>Booking ref: <b>P3VX8N</b></p>
+<table><tr><th>Flight</th><th>Departs</th><th>Arrives</th></tr>
+<tr><td>QF81</td><td>Sat 20 Mar 27 10:40am<br>Sydney (SYD)</td><td>Sat 20 Mar 27 4:00pm<br>Singapore (SIN)</td></tr>
+<tr><td>QF82</td><td>Fri 26 Mar 27 8:15pm<br>Singapore (SIN)</td><td>Sat 27 Mar 27 7:10am<br>Sydney (SYD)</td></tr></table>
+<p>Passenger: EXAMPLE/SAM DR</p></body></html>

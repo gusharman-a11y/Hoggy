@@ -1,0 +1,52 @@
+MIME-Version: 1.0
+Date: Fri, 12 Feb 2027 08:14:22 +1100
+From: Sam Example <sam.example.md@gmail.com>
+To: dr-0123456789abcdef0123@receipts.example.test
+Subject: Fwd: Reservation confirmed for Hobart
+Content-Type: multipart/alternative; boundary="bnd_PM8_001"
+
+--bnd_PM8_001
+Content-Type: text/plain; charset="UTF-8"
+
+---------- Forwarded message ---------
+From: Airbnb <automated@airbnb.example>
+Date: Wed, 10 Feb 2027 at 18:41
+Subject: Reservation confirmed for Hobart
+To: <sam.example.md@gmail.com>
+
+You're going to Hobart!
+Waterfront loft near Salamanca
+Entire rental unit hosted by Priya
+
+Check-in                 Checkout
+Thursday 8 Apr 2027      Sunday 11 Apr 2027
+3:00 pm                  10:00 am
+
+Address
+21 Example Wharf, Battery Point TAS 7004, Australia
+
+Guests 2
+Confirmation code HMXY4T2ABC
+--bnd_PM8_001
+Content-Type: text/html; charset="UTF-8"
+
+<html><body><table><tr><td>---------- Forwarded message ---------</td></tr>
+<tr><td>From: Airbnb &lt;automated@airbnb.example></td></tr>
+<tr><td>Date: Wed, 10 Feb 2027 at 18:41</td></tr>
+<tr><td>Subject: Reservation confirmed for Hobart</td></tr>
+<tr><td>To: &lt;sam.example.md@gmail.com></td></tr>
+<tr><td></td></tr>
+<tr><td>You're going to Hobart!</td></tr>
+<tr><td>Waterfront loft near Salamanca</td></tr>
+<tr><td>Entire rental unit hosted by Priya</td></tr>
+<tr><td></td></tr>
+<tr><td>Check-in                 Checkout</td></tr>
+<tr><td>Thursday 8 Apr 2027      Sunday 11 Apr 2027</td></tr>
+<tr><td>3:00 pm                  10:00 am</td></tr>
+<tr><td></td></tr>
+<tr><td>Address</td></tr>
+<tr><td>21 Example Wharf, Battery Point TAS 7004, Australia</td></tr>
+<tr><td></td></tr>
+<tr><td>Guests 2</td></tr>
+<tr><td>Confirmation code HMXY4T2ABC</td></tr></table></body></html>
+--bnd_PM8_001--

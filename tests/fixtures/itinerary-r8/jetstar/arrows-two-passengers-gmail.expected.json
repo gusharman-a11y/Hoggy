@@ -1,0 +1,31 @@
+{
+ "provenance": "synthetic",
+ "door": "upload",
+ "wrapper": "gmail",
+ "type": "booking",
+ "items": [
+  {
+   "kind": "flight",
+   "critical": {
+    "flight": "JQ404",
+    "from": "SYD",
+    "to": "OOL",
+    "start": "2027-03-25T07:10",
+    "end": "2027-03-25T07:35",
+    "ref": "B7QQ2M"
+   }
+  },
+  {
+   "kind": "flight",
+   "critical": {
+    "flight": "JQ411",
+    "from": "OOL",
+    "to": "SYD",
+    "start": "2027-03-28T18:20",
+    "end": "2027-03-28T20:50",
+    "ref": "B7QQ2M"
+   }
+  }
+ ],
+ "note": "Gold Coast is an hour behind Sydney in March: 07:10 to 07:35 is right."
+}

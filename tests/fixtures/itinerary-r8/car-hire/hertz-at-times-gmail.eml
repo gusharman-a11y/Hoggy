@@ -1,0 +1,48 @@
+MIME-Version: 1.0
+Date: Fri, 12 Feb 2027 08:14:22 +1100
+From: Sam Example <sam.example.md@gmail.com>
+To: dr-0123456789abcdef0123@receipts.example.test
+Subject: Fwd: Your Hertz reservation K7731904523
+Content-Type: multipart/alternative; boundary="bnd_PM8_001"
+
+--bnd_PM8_001
+Content-Type: text/plain; charset="UTF-8"
+
+---------- Forwarded message ---------
+From: Hertz <reservations@hertz.example>
+Date: Wed, 10 Feb 2027 at 18:41
+Subject: Your Hertz reservation K7731904523
+To: <sam.example.md@gmail.com>
+
+Thanks for your reservation, Sam.
+
+Confirmation number: K7731904523
+
+Pick-up: Sat 27 Mar 2027 at 11:45 AM
+Cairns Airport (CNS)
+
+Return: Wed 31 Mar 2027 at 10:00 AM
+Cairns Airport (CNS)
+
+Vehicle: Toyota RAV4 or similar (IFAR)
+--bnd_PM8_001
+Content-Type: text/html; charset="UTF-8"
+
+<html><body><table><tr><td>---------- Forwarded message ---------</td></tr>
+<tr><td>From: Hertz &lt;reservations@hertz.example></td></tr>
+<tr><td>Date: Wed, 10 Feb 2027 at 18:41</td></tr>
+<tr><td>Subject: Your Hertz reservation K7731904523</td></tr>
+<tr><td>To: &lt;sam.example.md@gmail.com></td></tr>
+<tr><td></td></tr>
+<tr><td>Thanks for your reservation, Sam.</td></tr>
+<tr><td></td></tr>
+<tr><td>Confirmation number: K7731904523</td></tr>
+<tr><td></td></tr>
+<tr><td>Pick-up: Sat 27 Mar 2027 at 11:45 AM</td></tr>
+<tr><td>Cairns Airport (CNS)</td></tr>
+<tr><td></td></tr>
+<tr><td>Return: Wed 31 Mar 2027 at 10:00 AM</td></tr>
+<tr><td>Cairns Airport (CNS)</td></tr>
+<tr><td></td></tr>
+<tr><td>Vehicle: Toyota RAV4 or similar (IFAR)</td></tr></table></body></html>
+--bnd_PM8_001--

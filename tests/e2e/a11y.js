@@ -10,7 +10,7 @@ const ROOT = path.join(__dirname, '..', '..'), AXE = require.resolve('axe-core/a
 const OUT = process.argv[2] || '';
 
 async function startServer(extra = {}) {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'hoggy-a11y-')), port = 21000 + Math.floor(Math.random() * 20000);
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'hoggy-a11y-')), port = require('../_port.js').freePort();
   const srv = spawn(process.execPath, [path.join(ROOT, 'server.js')], { env: { ...process.env, PORT: String(port), HOST: '127.0.0.1', HOGGY_DATA: dir, DATABASE_URL: '', HOGGY_ADMIN_KEY: 'a11y-admin-key', HOGGY_ADMINS: 'admin@example.com', ...extra }, stdio: ['ignore', 'pipe', 'pipe'] });
   let log = ''; srv.stdout.on('data', d => log += d); srv.stderr.on('data', d => log += d);
   const B = `http://127.0.0.1:${port}`;

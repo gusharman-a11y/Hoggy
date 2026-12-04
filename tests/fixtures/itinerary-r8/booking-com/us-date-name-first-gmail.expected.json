@@ -1,0 +1,18 @@
+{
+ "provenance": "synthetic",
+ "door": "upload",
+ "wrapper": "gmail",
+ "type": "booking",
+ "items": [
+  {
+   "kind": "stay",
+   "critical": {
+    "property": "QT Melbourne",
+    "checkin": "2027-03-20",
+    "checkout": "2027-03-23",
+    "ref": "4821556930"
+   }
+  }
+ ],
+ "note": ""
+}

@@ -1,0 +1,46 @@
+MIME-Version: 1.0
+Date: Fri, 12 Feb 2027 08:14:22 +1100
+Message-ID: <fwd113@mail.gmail.com>
+From: Sam Example <sam.example.md@gmail.com>
+To: dr-0123456789abcdef0123@receipts.example.test
+Subject: FW: Booking update
+Content-Type: multipart/alternative; boundary="0000000000007f6ffaa6bb0b"
+
+--0000000000007f6ffaa6bb0b
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+
+
+________________________________
+From: Rydges <reservations@rydges.example>
+Sent: Wednesday, 10 February 2027 6:41 PM
+To: Sam Example <sam.example.md@gmail.com>
+Subject: Booking update
+
+Your booking at Rydges Melbourne has been changed.
+
+Confirmation number: 7720115
+Check-in: Thursday 13 May 2027
+Check-out: Saturday 15 May 2027
+186 Exhibition St, Melbourne VIC 3000, Australia
+
+This is a synthetic test fixture. Names, references and addresses are made =
+up.
+
+
+--0000000000007f6ffaa6bb0b
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div><br></div><hr style=3D"display:inline-block;width:98%"><div id=3D"divR=
+plyFwdMsg"><b>From:</b> Rydges &lt;reservations@rydges.example><br><b>Sent:=
+</b> Wednesday, 10 February 2027 6:41 PM<br><b>To:</b> Sam Example<br><b>Su=
+bject:</b> Booking update</div><div><div>Your booking at Rydges Melbourne h=
+as been changed.</div><br><div>Confirmation number: 7720115</div><div>Check=
+-in: Thursday 13 May 2027</div><div>Check-out: Saturday 15 May 2027</div><d=
+iv>186 Exhibition St, Melbourne VIC 3000, Australia</div><p style=3D"color:=
+#777">This is a synthetic test fixture. Names, references and addresses are=
+ made up.</p></div>
+
+--0000000000007f6ffaa6bb0b--

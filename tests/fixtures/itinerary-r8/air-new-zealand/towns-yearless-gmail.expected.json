@@ -1,0 +1,31 @@
+{
+ "provenance": "synthetic",
+ "door": "upload",
+ "wrapper": "gmail",
+ "type": "booking",
+ "items": [
+  {
+   "kind": "flight",
+   "critical": {
+    "flight": "NZ615",
+    "from": "AKL",
+    "to": "ZQN",
+    "start": "2027-03-22T09:40",
+    "end": "2027-03-22T11:35",
+    "ref": "J8KQ4D"
+   }
+  },
+  {
+   "kind": "flight",
+   "critical": {
+    "flight": "NZ622",
+    "from": "ZQN",
+    "to": "AKL",
+    "start": "2027-03-26T14:10",
+    "end": "2027-03-26T16:00",
+    "ref": "J8KQ4D"
+   }
+  }
+ ],
+ "note": "Towns, no codes, no year. The year comes from the forwarded date (10 Feb 2027)."
+}

@@ -1,0 +1,62 @@
+MIME-Version: 1.0
+Date: Fri, 12 Feb 2027 08:14:22 +1100
+From: Sam Example <sam.example.md@gmail.com>
+To: dr-0123456789abcdef0123@receipts.example.test
+Subject: Fwd: Expedia travel confirmation - Cairns - (Itinerary # 72055119834)
+Content-Type: multipart/alternative; boundary="bnd_PM8_001"
+
+--bnd_PM8_001
+Content-Type: text/plain; charset="UTF-8"
+
+---------- Forwarded message ---------
+From: Expedia <travel@expedia.example>
+Date: Wed, 10 Feb 2027 at 18:41
+Subject: Expedia travel confirmation - Cairns - (Itinerary # 72055119834)
+To: <sam.example.md@gmail.com>
+
+Your trip to Cairns is booked.
+
+Itinerary # 72055119834
+
+Flight overview
+Qantas confirmation: 5PLT9A
+Sydney (SYD) → Cairns (CNS)
+Qantas 924 · Sat, 27 Mar · 9:05am - 11:15am
+
+Cairns (CNS) → Sydney (SYD)
+Qantas 925 · Wed, 31 Mar · 12:00pm - 4:05pm
+
+Hotel overview
+Pullman Cairns International
+17 Abbott St, Cairns City QLD 4870, Australia
+Check-in Sat, 27 Mar
+Check-out Wed, 31 Mar
+Hotel confirmation: 88120477
+--bnd_PM8_001
+Content-Type: text/html; charset="UTF-8"
+
+<html><body><table><tr><td>---------- Forwarded message ---------</td></tr>
+<tr><td>From: Expedia &lt;travel@expedia.example></td></tr>
+<tr><td>Date: Wed, 10 Feb 2027 at 18:41</td></tr>
+<tr><td>Subject: Expedia travel confirmation - Cairns - (Itinerary # 72055119834)</td></tr>
+<tr><td>To: &lt;sam.example.md@gmail.com></td></tr>
+<tr><td></td></tr>
+<tr><td>Your trip to Cairns is booked.</td></tr>
+<tr><td></td></tr>
+<tr><td>Itinerary # 72055119834</td></tr>
+<tr><td></td></tr>
+<tr><td>Flight overview</td></tr>
+<tr><td>Qantas confirmation: 5PLT9A</td></tr>
+<tr><td>Sydney (SYD) → Cairns (CNS)</td></tr>
+<tr><td>Qantas 924 · Sat, 27 Mar · 9:05am - 11:15am</td></tr>
+<tr><td></td></tr>
+<tr><td>Cairns (CNS) → Sydney (SYD)</td></tr>
+<tr><td>Qantas 925 · Wed, 31 Mar · 12:00pm - 4:05pm</td></tr>
+<tr><td></td></tr>
+<tr><td>Hotel overview</td></tr>
+<tr><td>Pullman Cairns International</td></tr>
+<tr><td>17 Abbott St, Cairns City QLD 4870, Australia</td></tr>
+<tr><td>Check-in Sat, 27 Mar</td></tr>
+<tr><td>Check-out Wed, 31 Mar</td></tr>
+<tr><td>Hotel confirmation: 88120477</td></tr></table></body></html>
+--bnd_PM8_001--

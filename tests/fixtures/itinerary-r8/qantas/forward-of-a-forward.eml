@@ -1,0 +1,80 @@
+MIME-Version: 1.0
+Date: Fri, 12 Feb 2027 08:14:22 +1100
+From: Sam Example <sam.example.md@gmail.com>
+To: dr-0123456789abcdef0123@receipts.example.test
+Subject: Fwd: FW: Your booking is confirmed
+Content-Type: multipart/alternative; boundary="bnd_PM8_001"
+
+--bnd_PM8_001
+Content-Type: text/plain; charset="UTF-8"
+
+---------- Forwarded message ---------
+From: Sam Example <sam.example@health.example>
+Date: Thu, 11 Feb 2027 at 07:02
+Subject: FW: Your booking is confirmed
+To: <sam.example.md@gmail.com>
+
+for the itinerary
+
+________________________________
+From: Qantas <no-reply@qantas.example>
+Sent: Wednesday, 10 February 2027 4:12 PM
+To: Sam Example <sam.example@health.example>
+Subject: Your booking is confirmed
+
+Your booking is confirmed
+
+Booking Reference
+6HTR2K
+
+Sydney to Melbourne
+Mon 15 Mar 2027
+QF419
+Departing 10:00 Sydney Domestic Airport (SYD) Terminal 3
+Arriving 11:35 Melbourne Airport (MEL) Terminal 1
+
+Melbourne to Sydney
+Thu 18 Mar 2027
+QF456
+Departing 17:30 Melbourne Airport (MEL) Terminal 1
+Arriving 18:55 Sydney Domestic Airport (SYD) Terminal 3
+
+Travellers
+Dr Sam Example  Economy Flex
+--bnd_PM8_001
+Content-Type: text/html; charset="UTF-8"
+
+<html><body><table><tr><td>---------- Forwarded message ---------</td></tr>
+<tr><td>From: Sam Example &lt;sam.example@health.example></td></tr>
+<tr><td>Date: Thu, 11 Feb 2027 at 07:02</td></tr>
+<tr><td>Subject: FW: Your booking is confirmed</td></tr>
+<tr><td>To: &lt;sam.example.md@gmail.com></td></tr>
+<tr><td></td></tr>
+<tr><td>for the itinerary</td></tr>
+<tr><td></td></tr>
+<tr><td>________________________________</td></tr>
+<tr><td>From: Qantas &lt;no-reply@qantas.example></td></tr>
+<tr><td>Sent: Wednesday, 10 February 2027 4:12 PM</td></tr>
+<tr><td>To: Sam Example &lt;sam.example@health.example></td></tr>
+<tr><td>Subject: Your booking is confirmed</td></tr>
+<tr><td></td></tr>
+<tr><td>Your booking is confirmed</td></tr>
+<tr><td></td></tr>
+<tr><td>Booking Reference</td></tr>
+<tr><td>6HTR2K</td></tr>
+<tr><td></td></tr>
+<tr><td>Sydney to Melbourne</td></tr>
+<tr><td>Mon 15 Mar 2027</td></tr>
+<tr><td>QF419</td></tr>
+<tr><td>Departing 10:00 Sydney Domestic Airport (SYD) Terminal 3</td></tr>
+<tr><td>Arriving 11:35 Melbourne Airport (MEL) Terminal 1</td></tr>
+<tr><td></td></tr>
+<tr><td>Melbourne to Sydney</td></tr>
+<tr><td>Thu 18 Mar 2027</td></tr>
+<tr><td>QF456</td></tr>
+<tr><td>Departing 17:30 Melbourne Airport (MEL) Terminal 1</td></tr>
+<tr><td>Arriving 18:55 Sydney Domestic Airport (SYD) Terminal 3</td></tr>
+<tr><td></td></tr>
+<tr><td>Travellers</td></tr>
+<tr><td>Dr Sam Example  Economy Flex</td></tr></table></body></html>
+--bnd_PM8_001--

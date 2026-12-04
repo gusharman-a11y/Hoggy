@@ -1,0 +1,15 @@
+MIME-Version: 1.0
+Date: Fri, 12 Feb 2027 08:14:22 +1100
+From: Deals <alerts@flights.example>
+To: dr-0123456789abcdef0123@receipts.example.test
+Subject: Prices dropped: Sydney to Melbourne from $89
+Content-Type: text/plain; charset=utf-8
+
+Your price alert
+
+Sydney (SYD) to Melbourne (MEL), Mon 15 Mar 2027
+QF419 10:00 - 11:35 from $89
+VA 824 10:15 - 11:50 from $95
+JQ 507 11:00 - 12:35 from $69
+
+Book now. Prices change often.

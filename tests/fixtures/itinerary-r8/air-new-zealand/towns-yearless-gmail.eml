@@ -1,0 +1,52 @@
+MIME-Version: 1.0
+Date: Fri, 12 Feb 2027 08:14:22 +1100
+From: Sam Example <sam.example.md@gmail.com>
+To: dr-0123456789abcdef0123@receipts.example.test
+Subject: Fwd: Your Air New Zealand eTicket - booking ref J8KQ4D
+Content-Type: multipart/alternative; boundary="bnd_PM8_001"
+
+--bnd_PM8_001
+Content-Type: text/plain; charset="UTF-8"
+
+---------- Forwarded message ---------
+From: Air New Zealand <noreply@airnz.example>
+Date: Wed, 10 Feb 2027 at 18:41
+Subject: Your Air New Zealand eTicket - booking ref J8KQ4D
+To: <sam.example.md@gmail.com>
+
+Kia ora Sam
+
+Booking reference J8KQ4D
+
+NZ 615
+Depart Auckland 9:40am Mon 22 Mar
+Arrive Queenstown 11:35am Mon 22 Mar
+Seat 14A  Seat+Bag
+
+NZ 622
+Depart Queenstown 2:10pm Fri 26 Mar
+Arrive Auckland 4:00pm Fri 26 Mar
+Seat 9C  Seat+Bag
+--bnd_PM8_001
+Content-Type: text/html; charset="UTF-8"
+
+<html><body><table><tr><td>---------- Forwarded message ---------</td></tr>
+<tr><td>From: Air New Zealand &lt;noreply@airnz.example></td></tr>
+<tr><td>Date: Wed, 10 Feb 2027 at 18:41</td></tr>
+<tr><td>Subject: Your Air New Zealand eTicket - booking ref J8KQ4D</td></tr>
+<tr><td>To: &lt;sam.example.md@gmail.com></td></tr>
+<tr><td></td></tr>
+<tr><td>Kia ora Sam</td></tr>
+<tr><td></td></tr>
+<tr><td>Booking reference J8KQ4D</td></tr>
+<tr><td></td></tr>
+<tr><td>NZ 615</td></tr>
+<tr><td>Depart Auckland 9:40am Mon 22 Mar</td></tr>
+<tr><td>Arrive Queenstown 11:35am Mon 22 Mar</td></tr>
+<tr><td>Seat 14A  Seat+Bag</td></tr>
+<tr><td></td></tr>
+<tr><td>NZ 622</td></tr>
+<tr><td>Depart Queenstown 2:10pm Fri 26 Mar</td></tr>
+<tr><td>Arrive Auckland 4:00pm Fri 26 Mar</td></tr>
+<tr><td>Seat 9C  Seat+Bag</td></tr></table></body></html>
+--bnd_PM8_001--

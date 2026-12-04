@@ -1,0 +1,17 @@
+{
+ "provenance": "synthetic",
+ "door": "upload",
+ "wrapper": "outlook",
+ "type": "booking",
+ "items": [
+  {
+   "kind": "event",
+   "critical": {
+    "name": "GP Education Day",
+    "start": "2027-05-15",
+    "end": "2027-05-15"
+   }
+  }
+ ],
+ "note": ""
+}

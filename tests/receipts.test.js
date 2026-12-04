@@ -175,7 +175,7 @@ test('reader: without a key, images are not read and PDFs with text use the pars
 
 /* ---------- server endpoint ---------- */
 async function startServer(t, extra = {}) {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'hoggy-r-')), port = 20000 + Math.floor(Math.random() * 30000);
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'hoggy-r-')), port = require('./_port.js').freePort();
   let srv; t.after(() => srv.kill());
   const env = { ...process.env, PORT: String(port), HOGGY_DATA: dir, HOST: '127.0.0.1', HOGGY_ADMIN_KEY: '', HOGGY_ADMINS: '', ANTHROPIC_API_KEY: '', HOGGY_FAKE_READER: '', ...TDB.isolate(t), ...extra };
   srv = spawn(process.execPath, [path.join(ROOT, 'server.js')], { env, stdio: ['ignore', 'pipe', 'pipe'] });

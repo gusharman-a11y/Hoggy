@@ -1,0 +1,19 @@
+{
+ "provenance": "synthetic",
+ "door": "upload",
+ "wrapper": "raw",
+ "type": "booking",
+ "items": [
+  {
+   "kind": "rail",
+   "critical": {
+    "operator": "NSW TrainLink",
+    "from": "Sydney Central",
+    "to": "Canberra",
+    "start": "2027-03-16T07:12",
+    "end": "2027-03-16T11:27"
+   }
+  }
+ ],
+ "note": ""
+}

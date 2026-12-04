@@ -1,0 +1,26 @@
+MIME-Version: 1.0
+Date: Fri, 12 Feb 2027 08:14:22 +1100
+From: Sam Example <sam.example.md@gmail.com>
+To: dr-0123456789abcdef0123@receipts.example.test
+Subject: Fwd: Your Hilton reservation has been updated
+Content-Type: text/plain; charset=utf-8
+
+---------- Forwarded message ---------
+From: Hilton <reservations@hilton.example>
+Date: Wed, 10 Feb 2027 at 18:41
+Subject: Your Hilton reservation has been updated
+To: <sam.example.md@gmail.com>
+
+Your reservation at Hilton Brisbane has been updated.
+
+Confirmation number: 3340118275
+
+New dates
+Arrival: Thursday, 6 May 2027
+Departure: Sunday, 9 May 2027
+
+Previous dates
+Arrival: Wednesday, 5 May 2027
+Departure: Saturday, 8 May 2027
+
+Hilton Brisbane, 190 Elizabeth St, Brisbane City QLD 4000, Australia

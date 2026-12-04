@@ -110,7 +110,7 @@ test('001_init.sql: runs on a fresh database, runs again, RLS on with no policie
     for (const tb of tables) assert.equal((await c.query(`SELECT has_table_privilege('${r}', 'hoggy.${tb.relname}', 'SELECT') p`)).rows[0].p, false, `${r} cannot read ${tb.relname}`);
   }
   /* the server's own migration is safe on top of a hand-applied schema: it re-runs the file once and records its hash */
-  const port = 20000 + Math.floor(Math.random() * 30000);
+  const port = require('./_port.js').freePort();
   srv = spawn(process.execPath, [path.join(ROOT, 'server.js')], { env: { ...process.env, PORT: String(port), HOST: '127.0.0.1', DATABASE_URL: u.href, HOGGY_PG_SCHEMA: '' }, stdio: ['ignore', 'pipe', 'pipe'] });
   let out = ''; srv.stdout.on('data', d => out += d); srv.stderr.on('data', d => out += d);
   let hz; for (let i = 0; i < 150 && !hz; i++) { try { hz = await (await fetch(`http://127.0.0.1:${port}/healthz`)).json(); } catch (e) { await new Promise(r => setTimeout(r, 100)); } }
@@ -121,7 +121,7 @@ test('001_init.sql: runs on a fresh database, runs again, RLS on with no policie
 
 /* ---------- two serverless instances: two processes, each loading api/index.js (as Vercel does), one database ---------- */
 function instance(t, env, name) {
-  const port = 20000 + Math.floor(Math.random() * 30000);
+  const port = require('./_port.js').freePort();
   const code = `const h = require(${JSON.stringify(path.join(ROOT, 'api', 'index.js'))}); require('node:http').createServer(h).listen(${port}, '127.0.0.1', () => console.log('listening'));`;
   const p = spawn(process.execPath, ['-e', code], { env: { ...process.env, VERCEL: '1', HOGGY_ADMIN_KEY: 'k2', HOGGY_ADMINS: 'boss@example.com', HOGGY_REPORT_MIN_AGE_H: '0', HOGGY_MAIL_LIVE: '1', ...env }, stdio: ['ignore', 'pipe', 'pipe'] });
   let out = ''; p.stdout.on('data', d => out += d); p.stderr.on('data', d => out += d); t.after(() => p.kill());

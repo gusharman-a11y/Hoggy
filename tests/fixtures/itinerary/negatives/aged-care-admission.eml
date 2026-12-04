@@ -1,0 +1,46 @@
+MIME-Version: 1.0
+Date: Fri, 12 Feb 2027 08:14:22 +1100
+Message-ID: <fwd115@mail.gmail.com>
+From: Sam Example <sam.example.md@gmail.com>
+To: dr-0123456789abcdef0123@receipts.example.test
+Subject: Fwd: Admission confirmed: Example Gardens Aged Care
+Content-Type: multipart/alternative; boundary="0000000000005fd0b37cd7db"
+
+--0000000000005fd0b37cd7db
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+---------- Forwarded message ---------
+From: Example Gardens Aged Care <admissions@gardens.example>
+Date: Sun, 14 Feb 2027 at 18:00
+Subject: Admission confirmed: Example Gardens Aged Care
+To: <sam.example.md@gmail.com>
+
+
+Welcome to Example Gardens Aged Care.
+Booking number: 22918
+Check-in: 3 May 2027
+Check-out: 17 May 2027
+Resident: Mr John Citizen
+Room 12, Wattle wing
+
+This is a synthetic test fixture. Names, references and addresses are made =
+up.
+
+
+--0000000000005fd0b37cd7db
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"ltr"><br><div class=3D"gmail_quote"><div dir=3D"ltr" class=3D"g=
+mail_attr">---------- Forwarded message ---------<br>From: <strong class=3D=
+"gmail_sendername">Example Gardens Aged Care</strong> &lt;admissions@garden=
+s.example&gt;<br>Date: Sun, 14 Feb 2027 at 18:00<br>Subject: Admission conf=
+irmed: Example Gardens Aged Care<br>To: &lt;sam.example.md@gmail.com&gt;<br=
+></div><br><br><p>Welcome to Example Gardens Aged Care.</p><p>Booking numbe=
+r: 22918</p><p>Check-in: 3 May 2027</p><p>Check-out: 17 May 2027</p><p>Resi=
+dent: Mr John Citizen</p><p>Room 12, Wattle wing</p><p style=3D"color:#777"=
+>This is a synthetic test fixture. Names, references and addresses are made=
+ up.</p></div></div>
+
+--0000000000005fd0b37cd7db--

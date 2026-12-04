@@ -1,0 +1,31 @@
+{
+ "provenance": "synthetic",
+ "door": "upload",
+ "wrapper": "outlook",
+ "type": "booking",
+ "items": [
+  {
+   "kind": "flight",
+   "critical": {
+    "flight": "NZ102",
+    "from": "SYD",
+    "to": "AKL",
+    "start": "2027-03-23T09:15",
+    "end": "2027-03-23T14:20",
+    "ref": "R2MM8H"
+   }
+  },
+  {
+   "kind": "flight",
+   "critical": {
+    "flight": "NZ107",
+    "from": "AKL",
+    "to": "SYD",
+    "start": "2027-03-28T16:30",
+    "end": "2027-03-28T18:05",
+    "ref": "R2MM8H"
+   }
+  }
+ ],
+ "note": ""
+}

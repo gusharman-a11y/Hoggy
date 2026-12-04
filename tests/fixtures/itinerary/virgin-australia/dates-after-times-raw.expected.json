@@ -1,0 +1,20 @@
+{
+  "provenance": "synthetic",
+  "door": "upload",
+  "wrapper": "raw",
+  "type": "booking",
+  "items": [
+    {
+      "kind": "flight",
+      "critical": {
+        "flight": "VA830",
+        "from": "SYD",
+        "to": "MEL",
+        "start": "2027-05-11T06:00",
+        "end": "2027-05-11T07:30",
+        "ref": "VT2LKP"
+      }
+    }
+  ],
+  "note": "Each time followed by its date on one line."
+}
