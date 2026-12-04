@@ -895,7 +895,7 @@ const doors = () => DOORS || (DOORS = new Promise((res, rej) => { const s = docu
 /* the actions on the page and its sheets */
 async function itAct(a, el) {
   const id = el.dataset.id, tid = el.dataset.trip;
-  if (a.startsWith('it-rv-') || a === 'it-read' || a === 'it-type') { try { return await (await doors()).act(a, el); } catch (e) { toast('Can\u2019t connect'); return true; } }
+  if (a.startsWith('it-rv-') || a.startsWith('it-sender-') || a === 'it-read' || a === 'it-type') { try { return await (await doors()).act(a, el); } catch (e) { toast('Can\u2019t connect'); return true; } }
   if (a === 'it-unfiled') { try { await itData(); (await doors()).reviewSheet(null); } catch (e) { toast('Can\u2019t connect'); } return true; }
   const patch = async (iid, body) => { const cur = findItem(iid); const r = await api('/api/itinerary/items/' + iid, { method: 'PATCH', body: { version: cur.version, ...body } }); if (r.item) { IT.items = IT.items.map(x => x.id === iid ? r.item : x); itWrite(IT_SAVED, { uid: NET.user.id, items: IT.items, at: Date.now() }); } else toast(r.error === 'offline' ? 'Offline' : r.status === 409 ? 'Changed on another device' : r.error || 'Not saved'); return r; };
   if (a === 'it-retry') { IT.error = false; IT.dataFailed = false; render(); await Promise.all([itLoad(true), itData()]); render(); return true; }

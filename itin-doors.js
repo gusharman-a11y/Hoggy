@@ -17,15 +17,21 @@
     A.openOverlay(`<div class="sheet center it-add" role="dialog" aria-modal="true" aria-label="Add booking"><div>
       <div class="row" style="justify-content:space-between;margin-bottom:8px"><h2>Add booking</h2><button type="button" class="icon-btn" data-act="close" aria-label="Close">${icon('x')}</button></div>
       <ul class="it-doors">
-        ${fwd && signed ? row('Forward an email', `<div class="copybox"><span style="flex:1">${esc(fwd)}</span><button class="icon-btn" data-act="copy" data-v="${esc(fwd)}" aria-label="Copy address">${icon('copy')}</button></div><p class="note">Forward booking emails only.</p>`)
+        ${fwd && signed ? row('Forward an email', `<div class="copybox"><span style="flex:1">${esc(fwd)}</span><button class="icon-btn" data-act="copy" data-v="${esc(fwd)}" aria-label="Copy address">${icon('copy')}</button></div><p class="note">Forward booking emails only.</p><details class="it-senders"><summary>Addresses you forward from</summary><ul id="itSenders" class="it-sender-list"></ul><div class="row"><label class="sr-only" for="itSenderNew">Another address</label><input id="itSenderNew" type="email" autocomplete="email" placeholder="Another address"><button class="btn sm" data-act="it-sender-add">Add</button></div></details>`)
           : row('Email import: coming soon', '', ' off')}
         ${row('Upload a file', signed ? `<label class="btn" for="itUp">${icon('file')} Choose file</label><input id="itUp" class="sr-only" type="file" accept="${ACCEPT}"><p class="note">PDF, photo, calendar file, wallet pass or email (.eml)</p>` : signin)}
         ${row('Paste text', signed ? `<label class="sr-only" for="itPaste">Booking text</label><textarea id="itPaste" rows="5" maxlength="${PASTE_MAX}" placeholder="Paste a booking confirmation"></textarea><p><button class="btn" data-act="it-read">Read</button></p>` : signin)}
         ${row('Type it in', `<button class="btn" data-act="it-type" data-trip="${esc(tripId)}">Type it in</button>`)}
       </ul>
       <div id="itMsg" class="it-msg" role="status" aria-live="polite"></div></div></div>`, true);
+    if ($('#itSenders')) senders();
     const up = $('#itUp');
     if (up) up.addEventListener('change', () => { const f = up.files && up.files[0]; if (f) upload(tripId, f); up.value = ''; });
+  }
+  /* S8: the addresses a doctor forwards from; mail from any other is never filed on its own ("New sender") */
+  async function senders() {
+    const r = await A.api('/api/itinerary/senders'), ul = $('#itSenders'); if (!ul || r.error) return;
+    ul.innerHTML = `<li>${esc(r.account)} <span class="note">(your account)</span></li>` + (r.senders || []).map(e => `<li>${esc(e)} <button class="btn sm ghost" data-act="it-sender-del" data-v="${esc(e)}" aria-label="Remove ${esc(e)}">Remove</button></li>`).join('');
   }
   function say(text, actions) {
     const m = $('#itMsg'); if (!m) return A.toast(text);
@@ -78,7 +84,7 @@
         <p class="it-chips">${chips.map(c => `<span class="it-flag">${esc(c)}</span>`).join('')}</p>${A.whyLines(i).map(w => `<p class="it-why">${esc(w)}</p>`).join('')}
         <dl class="ledger it-dl">${rows.map(([k, v]) => field(k, v)).join('')}${src ? `<div><dt>Source</dt><dd>${esc(src.label || 'You')}${i.firstSourceId ? ` · <a class="u" href="/api/itinerary/sources/${esc(i.firstSourceId)}/file" download>Original</a>` : ''}</dd></div>` : ''}</dl>
         ${!i.tripId ? `<div class="field"><label for="itTrip-${esc(i.id)}">Trip</label><select id="itTrip-${esc(i.id)}" data-trippick="${esc(i.id)}"><option value="">Choose a trip</option>${trips.map(t => `<option value="${esc(t.id)}" ${t.id === tripId ? 'selected' : ''}>${esc(t.name)}</option>`).join('')}</select></div>` : ''}
-        <div class="row it-sh-acts"><button class="btn primary" data-act="it-rv-ok" data-id="${esc(i.id)}">Looks right</button><button class="btn" data-act="it-rv-edit" data-id="${esc(i.id)}" data-trip="${esc(i.tripId || tripId || '')}">Edit</button><button class="btn danger" data-act="it-rv-no" data-id="${esc(i.id)}">Not mine</button></div></li>`;
+        <div class="row it-sh-acts">${acts(i, tripId)}</div></li>`;
     };
     A.openOverlay(`<div class="sheet it-sheet it-review" role="dialog" aria-modal="true" aria-label="Needs review"><div class="it-sh">
       <div class="row it-sh-top"><h2>Needs review</h2><button type="button" class="icon-btn" data-act="close" aria-label="Close">${icon('x')}</button></div>
@@ -86,6 +92,18 @@
     REVIEW.trip = tripId; REVIEW.only = only || null;
   }
   const REVIEW = { trip: null, only: null };
+  /* the buttons for a card (spec S5): a change, a cancellation and a typed value have their own pair; a new sender can be
+     added in one tap */
+  function acts(i, tripId) {
+    const R = i.reasons || [], b = (act, label, cls = '') => `<button class="btn${cls}" data-act="${act}" data-id="${esc(i.id)}"${act === 'it-rv-edit' ? ` data-trip="${esc(i.tripId || tripId || '')}"` : ''}>${label}</button>`;
+    const out = R.includes('Cancelled') ? [b('it-rv-remove', 'Remove', ' danger'), b('it-rv-keep', 'Keep', ' primary')]
+      : R.includes('Typed by you') ? [b('it-rv-ok', 'Keep mine', ' primary'), b('it-rv-email', 'Use email'), b('it-rv-edit', 'Edit')]
+      : R.includes('Changed') ? [b('it-rv-ok', 'Keep change', ' primary'), b('it-rv-undo', 'Undo'), b('it-rv-edit', 'Edit')]
+      : [b('it-rv-ok', 'Looks right', ' primary'), b('it-rv-edit', 'Edit'), b('it-rv-no', 'Not mine', ' danger')];
+    if (R.includes('New sender') && i.sender) out.push(`<button class="btn" data-act="it-rv-sender" data-id="${esc(i.id)}" data-v="${esc(i.sender)}">Add ${esc(i.sender)}</button>`);
+    return out.join('');
+  }
+  const again = (id, msg) => { A.render(); reviewSheet(REVIEW.trip, REVIEW.only && REVIEW.only.filter(x => x !== id)); A.toast(msg); return true; };
   async function act(a, el) {
     const id = el.dataset.id;
     if (a === 'it-read') { await paste(A.currentTrip()); return true; }
@@ -97,6 +115,18 @@
       if (!tripId) { if (pick) { pick.focus(); pick.setAttribute('aria-invalid', 'true'); } A.toast('Choose a trip'); return true; }
       const r = await A.patch(id, { confirm: true, ...(i.tripId ? {} : { tripId }) }); if (!r.item) return true;
       A.render(); reviewSheet(REVIEW.trip, REVIEW.only && REVIEW.only.filter(x => x !== id)); A.toast('Filed'); return true;
+    }
+    if (a === 'it-sender-add') { const v = ($('#itSenderNew') || {}).value || ''; const r = await A.api('/api/itinerary/senders', { method: 'POST', body: { email: v } }); if (r.error) { A.toast(r.error === 'offline' ? 'Offline' : r.error); return true; } $('#itSenderNew').value = ''; await senders(); return true; }
+    if (a === 'it-sender-del') { await A.api('/api/itinerary/senders/' + encodeURIComponent(el.dataset.v), { method: 'DELETE' }); await senders(); return true; }
+    if (a === 'it-rv-undo' || a === 'it-rv-email' || a === 'it-rv-keep') {
+      const r = await A.patch(id, a === 'it-rv-undo' ? { undo: true } : a === 'it-rv-email' ? { useEmail: true } : { keep: true }); if (!r.item) return true;
+      return again(id, a === 'it-rv-undo' ? 'Change undone' : a === 'it-rv-email' ? 'Email value used' : 'Kept');
+    }
+    if (a === 'it-rv-remove') { if (!confirm('Remove this cancelled booking?')) return true; if (!(await A.remove(id))) return true; return again(id, 'Removed'); }
+    if (a === 'it-rv-sender') {
+      const r = await A.api('/api/itinerary/senders', { method: 'POST', body: { email: el.dataset.v } }); if (r.error) { A.toast(r.error === 'offline' ? 'Offline' : r.error); return true; }
+      const fresh = await A.api('/api/itinerary'); if (fresh.items) A.mergeItems(fresh.items);
+      reviewSheet(REVIEW.trip, REVIEW.only); A.toast('Address added'); return true;
     }
     if (a === 'it-rv-no') {
       if (!confirm('Not mine: remove this booking and the file it came from?')) return true;
