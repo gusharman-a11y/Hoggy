@@ -1076,7 +1076,7 @@ const VIEWS = {
       ${HT ? `<div class="irow" id="doChips" role="group" aria-label="Make a trip of it">${interestRow(UI.do)}</div>` : ''}
       <div class="fsheet modal" id="fsheet" role="group" aria-label="Filters"><div class="fsheet-head"><span class="grab" aria-hidden="true"></span><h2>Filters</h2><button type="button" class="icon-btn" data-act="filtersclose" aria-label="Close filters">${icon('x')}</button></div>
         <div class="fgroup"><h3 id="fRegionL">Region</h3><div class="segc" id="fRegion" role="group" aria-labelledby="fRegionL">${[['AU', 'AU', 'Australia'], ['NZ', 'NZ', 'New Zealand'], ['Asia', 'Asia', 'Asia'], ['Europe', 'Europe', 'Europe'], ['', 'Anywhere', 'Anywhere']].map(([v, l, t]) => `<button type="button" data-act="fset" data-k="region" data-v="${v}" title="${t}" aria-pressed="false">${l}</button>`).join('')}</div></div>
-        <div class="fgroup"><h3 id="fMonthL">Month</h3>${monthChips('fMonthL')}</div>
+        <div class="fgroup"><h3 id="fMonthL">When</h3>${whenPicker('fMonthL', 'fW')}</div>
         <div class="fgroup"><label class="switch"><span>CPD hours published</span><input type="checkbox" role="switch" id="fCpd" data-fk="cpd"></label>${HOL.length ? '<label class="switch"><span>In AU or NZ school holidays</span><input type="checkbox" role="switch" id="fHolT" data-fk="hol"></label>' : ''}</div>
         <div class="fgroup"><h3 id="fSpecL">Specialty</h3>${specPicker()}</div>
         <div class="fgroup"><h3>More</h3><div class="more-sel">${moreSel('fCountry', 'Country', 'country', `<option value="">All countries</option>${ctry.map(r => `<option>${esc(r)}</option>`).join('')}`)}
@@ -1473,17 +1473,29 @@ function drawTopList() {
   el.innerHTML = head + (shown.length ? `<ol class="toprank">${shown.map((x, i) => `<li><span class="rank" aria-hidden="true">${i + 1}</span>${topCard(x, 'card')}</li>`).join('')}</ol>`
     : `<p class="note top-empty">None with 3 reviews yet · <button type="button" class="linkbtn" data-act="topfind">Review one</button></p>`);
 }
-const UI = { hol: '', confirmed: '', limit: 48, q: '', spec: 'All', region: '', country: '', city: '', month: '', cpd: 0, sort: 'date', do: '', browseAll: false };
+const UI = { hol: '', confirmed: '', limit: 48, q: '', spec: 'All', region: '', country: '', city: '', when: '', from: '', to: '', cpd: 0, sort: 'date', do: '', browseAll: false };
 /* ---------- Discover: the search pill, the Where/When/Specialty sheet, the filter sheet, specialty tiles ----------
    One state (UI) behind every control; buttons carry data-act="fset" with a key and value, and syncFilters() redraws them. */
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const REGIONS = [['AU', 'Australia'], ['NZ', 'New Zealand'], ['Asia', 'Asia'], ['Europe', 'Europe'], ['North America', 'North America'], ['Latin America', 'Latin America'], ['Middle East', 'Middle East'], ['Africa', 'Africa']];
 const whereKey = () => UI.city ? 'city:' + UI.city : UI.country ? 'country:' + UI.country : UI.region ? 'region:' + UI.region : '';
 const whereLabel = () => UI.city || UI.country || (REGIONS.find(r => r[0] === UI.region) || [, ''])[1];
-const subLine = () => [whereLabel(), UI.month !== '' ? new Date(2027, +UI.month, 1).toLocaleDateString('en-AU', { month: 'long' }) : 'Any month', UI.spec !== 'All' ? UI.spec : 'Any specialty'].filter(Boolean).join(' · ');
+const subLine = () => [whereLabel(), whenLabel(), UI.spec !== 'All' ? UI.spec : 'Any specialty'].filter(Boolean).join(' · ');
+/* When (item 9): a quick choice or a month range; months carry their year unless it is this one ("Dec", "Mar 2027") */
+const WHEN = [['', 'Any time'], ['n3', 'Next 3 months'], ['n6', 'Next 6 months'], ['ty', 'This year'], ['ny', 'Next year']];
+const ymLabel = ym => { const [y, m] = String(ym).split('-'); return MONTHS[+m - 1] + (+y === new Date().getFullYear() ? '' : ' ' + y); };
+function whenLabel() {
+  if (UI.from || UI.to) { const a = UI.from && ymLabel(UI.from), b = UI.to && ymLabel(UI.to); return a && b ? (a === b ? a : `${a} – ${b}`) : a ? 'From ' + a : 'Until ' + b; }
+  return (WHEN.find(w => w[0] === UI.when) || WHEN[0])[1];
+}
+const whenOn = () => !!(UI.when || UI.from || UI.to);
+/* the months a range can name: this month to the last month any conference starts in */
+function ymList() { const d = new Date(), last = upcoming().reduce((a, c) => c.start > a ? c.start : a, ''), out = []; let y = d.getFullYear(), m = d.getMonth(); for (let i = 0; i < 48; i++) { const ym = `${y}-${String(m + 1).padStart(2, '0')}`; if (last && ym > last.slice(0, 7)) break; out.push(ym); if (++m > 11) { m = 0; y++; } } return out; }
+const whenPicker = (lab, id) => { const o = ymList().map(x => `<option value="${x}">${esc(ymLabel(x))}</option>`).join('');
+  return `<div class="wchips" role="group" aria-labelledby="${lab}">${WHEN.map(([v, l]) => `<button type="button" class="chip" data-act="fset" data-k="when" data-v="${v}" aria-pressed="false">${l}</button>`).join('')}</div>
+  <div class="more-sel when-range">${moreSel(id + 'From', 'From', 'from', '<option value="">Any month</option>' + o)}${moreSel(id + 'To', 'To', 'to', '<option value="">Any month</option>' + o)}</div>`; };
 const inRegion = (c, r) => r === 'AU' || r === 'NZ' ? c.countryCode === r : r === 'Asia' ? c.region === 'Asia-Pacific' && c.countryCode !== 'AU' && c.countryCode !== 'NZ' : c.region === r;
 const specCounts = () => { const m = new Map(); for (const c of upcoming()) m.set(c.specialty, (m.get(c.specialty) || 0) + 1); return m; };
-const monthChips = lab => `<div class="mchips" role="group" aria-labelledby="${lab}">${MONTHS.map((m, i) => `<button type="button" class="chip" data-act="fset" data-k="month" data-v="${i}" aria-pressed="false">${esc(m)}</button>`).join('')}</div>`;
 const specPicker = () => { const m = specCounts(), specs = [...m.keys()].sort();
   return `<label class="search fsearch">${icon('search')}<span class="sr-only">Find a specialty</span><input type="search" data-specq placeholder="Search specialties" autocomplete="off"></label>
   <ul class="slist">${['All', ...specs].map(s => `<li><button type="button" data-act="fset" data-k="spec" data-v="${esc(s)}" aria-pressed="false">${s === 'All' ? 'All specialties' : esc(s)}<small>${(s === 'All' ? upcoming().length : m.get(s)).toLocaleString('en-AU')}</small></button></li>`).join('')}</ul>`; };
@@ -1494,10 +1506,10 @@ function browseTiles() {
   return (UI.browseAll ? top : top.slice(0, 8)).map(s => { const pal = ART ? ART.palette(s) : ['', '#EAE3D5', '#15130F'], ex = upcoming().find(c => c.specialty === s && dateEv(c) !== 'estimated') || upcoming().find(c => c.specialty === s);
     return `<button type="button" class="tile" data-act="fset" data-k="spec" data-v="${esc(s)}" style="--tg:${pal[1]};--ti:${pal[2]}"><span>${esc(s)}</span>${ex ? `<div class="tile-art" aria-hidden="true">${plate(ex, 'tall')}</div>` : ''}</button>`; }).join('');
 }
-const filtersOn = () => !!(UI.q.trim() || UI.spec !== 'All' || UI.do || UI.region || UI.country || UI.city || UI.month !== '' || UI.hol || UI.cpd || UI.confirmed);
+const filtersOn = () => !!(UI.q.trim() || UI.spec !== 'All' || UI.do || UI.region || UI.country || UI.city || whenOn() || UI.hol || UI.cpd || UI.confirmed);
 function setFilter(k, v) {
   if (k === 'spec') UI.spec = UI.spec === v && v !== 'All' ? 'All' : v;
-  else if (k === 'month') UI.month = String(UI.month) === v ? '' : v;
+  else if (k === 'when') Object.assign(UI, { when: UI.when === v ? '' : v, from: '', to: '' });
   else if (k === 'region') Object.assign(UI, { region: v, country: '', city: '' });
   else if (k === 'where') { const [t, ...r] = v.split(':'), x = r.join(':'); Object.assign(UI, { region: '', country: '', city: '' }); if (v && whereKey() !== v) UI[t] = x; }
   UI.limit = 48; syncFilters(); results();
@@ -1505,12 +1517,12 @@ function setFilter(k, v) {
 function syncFilters() {
   const wk = whereKey();
   document.querySelectorAll('[data-act=fset]').forEach(b => { const k = b.dataset.k, v = b.dataset.v;
-    const on = k === 'spec' ? UI.spec === v : k === 'month' ? String(UI.month) === v : k === 'region' ? (v ? wk === 'region:' + v : !wk) : k === 'where' ? wk === v : false;
+    const on = k === 'spec' ? UI.spec === v : k === 'when' ? !UI.from && !UI.to && UI.when === v : k === 'region' ? (v ? wk === 'region:' + v : !wk) : k === 'where' ? wk === v : false;
     b.setAttribute('aria-pressed', String(on)); });
   document.querySelectorAll('input[data-fk]').forEach(i => { i.checked = !!UI[i.dataset.fk]; });
   document.querySelectorAll('select[data-fsel]').forEach(s => { s.value = String(UI[s.dataset.fsel]); });
   document.querySelectorAll('[data-do]').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.do === UI.do)));
-  const sl = $('#spillSub'); if (sl) sl.textContent = subLine(); const sw = $('#sWhenV'), sp = $('#sSpecV'); if (sw) sw.textContent = UI.month !== '' ? MONTHS[+UI.month] : 'Any month'; if (sp) sp.textContent = UI.spec !== 'All' ? UI.spec : 'Any specialty';
+  const sl = $('#spillSub'); if (sl) sl.textContent = subLine(); const sw = $('#sWhenV'), sp = $('#sSpecV'); if (sw) sw.textContent = whenLabel(); if (sp) sp.textContent = UI.spec !== 'All' ? UI.spec : 'Any specialty';
 }
 /* the pill's second line opens Where, When and Specialty in one sheet (Airbnb) */
 function whereList(q) {
@@ -1525,17 +1537,17 @@ function whereList(q) {
 function searchSheet() {
   openOverlay(`<div class="sheet center ssheet" role="dialog" aria-modal="true" aria-label="Search"><button type="button" class="icon-btn close" data-act="close" aria-label="Close">${icon('x')}</button><div class="sbody">
     <section class="sstep" aria-labelledby="sWhereH"><h3 id="sWhereH">Where?</h3><label class="search">${icon('search')}<span class="sr-only">Search destinations</span><input type="search" id="sWhere" placeholder="City, country or region" autocomplete="off" autofocus></label><ul class="sugg" id="sWhereL">${whereList('')}</ul></section>
-    <details class="sstep"><summary><h3 id="sWhenH">When</h3><span id="sWhenV">${UI.month !== '' ? esc(MONTHS[+UI.month]) : 'Any month'}</span></summary>${monthChips('sWhenH')}${HOL.length ? '<label class="switch"><span>In AU or NZ school holidays</span><input type="checkbox" role="switch" data-fk="hol"></label>' : ''}</details>
+    <details class="sstep"><summary><h3 id="sWhenH">When</h3><span id="sWhenV">${esc(whenLabel())}</span></summary>${whenPicker('sWhenH', 'sW')}${HOL.length ? '<label class="switch"><span>In AU or NZ school holidays</span><input type="checkbox" role="switch" data-fk="hol"></label>' : ''}</details>
     <details class="sstep"><summary><h3 id="sSpecH">Specialty</h3><span id="sSpecV">${UI.spec !== 'All' ? esc(UI.spec) : 'Any specialty'}</span></summary>${specPicker()}</details>
     <div class="sfoot"><button type="button" class="linkbtn" data-act="clearfilters">Clear all</button><button type="button" class="btn dark" data-act="sshow" id="sShow">Show results</button></div></div></div>`, true);
   pushModal('search'); syncFilters(); results();
 }
 /* Discover's search and filters live in the address (#/discover?q=…&region=…), so Back, reload and a shared link keep
    them (item 5). Only what differs from the defaults is written. */
-const DISC_KEYS = ['q', 'spec', 'region', 'country', 'city', 'month', 'hol', 'cpd', 'confirmed', 'sort', 'do'];
-const DISC_DEF = { q: '', spec: 'All', region: '', country: '', city: '', month: '', hol: '', cpd: 0, confirmed: '', sort: 'date', do: '' };
+const DISC_KEYS = ['q', 'spec', 'region', 'country', 'city', 'when', 'from', 'to', 'hol', 'cpd', 'confirmed', 'sort', 'do'];
+const DISC_DEF = { q: '', spec: 'All', region: '', country: '', city: '', when: '', from: '', to: '', hol: '', cpd: 0, confirmed: '', sort: 'date', do: '' };
 function discHash() { const u = new URLSearchParams(); for (const k of DISC_KEYS) { const v = k === 'q' ? UI.q.trim() : UI[k]; if (String(v) !== String(DISC_DEF[k])) u.set(k, String(v)); } const t = u.toString().replace(/\+/g, '%20'); return '#/discover' + (t ? '?' + t : ''); }
-function readDiscHash(q) { if (![...q.keys()].some(k => DISC_KEYS.includes(k))) return; for (const k of DISC_KEYS) if (k !== 'do' && k !== 'spec' && k !== 'hol') UI[k] = q.has(k) ? (k === 'cpd' ? +q.get(k) || 0 : q.get(k)) : DISC_DEF[k]; }
+function readDiscHash(q) { if (![...q.keys()].some(k => DISC_KEYS.includes(k) || k === 'month')) return; for (const k of DISC_KEYS) if (k !== 'do' && k !== 'spec' && k !== 'hol') UI[k] = q.has(k) ? (k === 'cpd' ? +q.get(k) || 0 : q.get(k)) : DISC_DEF[k]; const m = q.get('month'); if (m != null && /^([0-9]|1[01])$/.test(m) && !UI.from && !UI.to) { const d = new Date(), y = d.getFullYear() + (+m < d.getMonth() ? 1 : 0); UI.from = UI.to = y + '-' + String(+m + 1).padStart(2, '0'); } } /* ?month=2 (before item 9): the next March */
 /* courses obey the place filter too (r2, N1): a course is in a place when it has an upcoming session there (its summary:
    the cities with sessions, and sessions per country) */
 const placeCodes = () => UI.country ? new Set(CONFS.filter(c => c.country === UI.country).map(c => c.countryCode).slice(0, 1)) : UI.region ? new Set(CONFS.filter(c => inRegion(c, UI.region)).map(c => c.countryCode)) : null;
@@ -1581,13 +1593,14 @@ function results() {
   if (!DATA.ready) { drawTopList(); const R = $('#results'); if (R) { R.setAttribute('aria-busy', 'true'); R.innerHTML = skelCards(8); $('#count').textContent = 'Loading…'; } return; }
   if ($('#results')) $('#results').removeAttribute('aria-busy');
   let L = upcomingAll();
-  const q = UI.q.trim();
+  /* dates typed into the search ("march 2027", "2027") work as the When filter does (item 9); the other words search */
+  const dq = HSR.dateQuery(UI.q, today()), q = dq.rest.trim(), HS = window.HoggyStats;
   if (UI.spec !== 'All') L = L.filter(c => c.specialty === UI.spec);
   if (UI.region) L = L.filter(c => inRegion(c, UI.region));
   else if (!q && !UI.country && !UI.city && scope() === 'ANZ') L = L.filter(isANZ); /* the scope (item 4); a search or a place overrides it */
   if (UI.city) L = L.filter(c => c.city === UI.city);
   if (UI.country) L = L.filter(c => c.country === UI.country);
-  if (UI.month !== '') L = L.filter(c => new Date(c.start + 'T00:00:00').getMonth() === +UI.month || new Date(c.end + 'T00:00:00').getMonth() === +UI.month);
+  for (const w of [HS.dateWindow({ when: UI.when, from: UI.from, to: UI.to }, today()), dq.window && HS.dateWindow(dq.window, today())]) if (w) L = L.filter(c => HS.inWindow(c, w));
   if (UI.hol) L = L.filter(c => holHits(c, UI.hol).length);
   if (UI.cpd) L = L.filter(c => c.cpdVerified && c.cpdHours >= UI.cpd);
   if (UI.confirmed) L = L.filter(c => UI.confirmed === '2' ? dateEv(c) === 'confirmed' : c.datesConfirmed !== false);
@@ -1618,10 +1631,10 @@ function results() {
   drawTopList();
   if (!$('#results')) return;
   const sr = $('#scopeRow'); if (sr) sr.hidden = !!(q || UI.region || UI.country || UI.city);
-  const qn = $('#qnote'); if (qn) { qn.hidden = !shown; qn.textContent = shown ? `No exact match. Showing: ${shown}` : ''; }
+  const qn = $('#qnote'); if (qn) { qn.hidden = !shown; qn.textContent = shown ? `No exact match. Showing: ${[shown, dq.said].filter(Boolean).join(' ')}` : ''; }
   const nc = cm.length + cg.cards.length;
   $('#count').textContent = `${L.length.toLocaleString('en-AU')} result${L.length === 1 ? '' : 's'}${nc ? ' · ' + plural(nc, 'course') : ''}${TM ? ` · ${HT.interestOf(UI.do).label.toLowerCase()} within 3 days` : ''}`;
-  const nf = [UI.region || UI.country || UI.city, UI.month !== '', UI.hol, UI.cpd, UI.confirmed, UI.sort !== 'date', UI.spec !== 'All'].filter(Boolean).length, fn = $('#fN'), show = `Show ${L.length.toLocaleString('en-AU')} result${L.length === 1 ? '' : 's'}`; if (fn) { fn.hidden = !nf; fn.textContent = nf; } for (const b of [$('#fShow'), $('#sShow')]) if (b) b.textContent = show;
+  const nf = [UI.region || UI.country || UI.city, whenOn(), UI.hol, UI.cpd, UI.confirmed, UI.sort !== 'date', UI.spec !== 'All'].filter(Boolean).length, fn = $('#fN'), show = `Show ${L.length.toLocaleString('en-AU')} result${L.length === 1 ? '' : 's'}`; if (fn) { fn.hidden = !nf; fn.textContent = nf; } for (const b of [$('#fShow'), $('#sShow')]) if (b) b.textContent = show;
   const br = $('#browse'); if (br) br.hidden = filtersOn() || UI.sort !== 'date';
   if (MOTION) MOTION.scan($('#results'));
   /* a search lists courses among the conferences by how well each matched; a conference that matched better comes first */
@@ -1924,12 +1937,12 @@ function dismissSheet() {
    Opening one adds an entry with the same address (history.state.hoggySheet); Back (popstate) closes it. Closing it with
    X, Escape or the scrim goes back the same way; code that closes it and moves on swaps the entry instead. */
 const MODAL = { kind: null };
-function pushModal(kind) { if (MODAL.kind) return; MODAL.kind = kind; history.pushState({ hoggySheet: kind }, '', location.href); }
+function pushModal(kind) { if (MODAL.kind) return; MODAL.kind = kind; MODAL.base = location.href; history.pushState({ hoggySheet: kind }, '', location.href); }
 window.addEventListener('popstate', () => {
   if (MODAL.stale) { const h = MODAL.stale; MODAL.stale = null; history.replaceState(null, '', h); return; } /* N3, below */
   if (!MODAL.kind || (history.state && history.state.hoggySheet === MODAL.kind)) return;
   const k = MODAL.kind; MODAL.kind = null; if (k === 'filters') filterSheet(false, true); else closeOverlay(true);
-  if (route() === 'discover' && /^#\/discover(\?|$)/.test(location.hash)) history.replaceState(null, '', discHash()); /* Back closed it: the filters chosen in it stay (N3) */
+  if (location.href === MODAL.base && route() === 'discover' && /^#\/discover(\?|$)/.test(location.hash)) history.replaceState(null, '', discHash()); /* Back closed it: the filters chosen in it stay (N3); a new address is left alone */
 });
 function closeOverlay(keepHash) {
   if (MODAL.kind && MODAL.kind !== 'filters') { if (history.state && history.state.hoggySheet === MODAL.kind) history.replaceState(null, '', location.href); MODAL.kind = null; }
@@ -2623,7 +2636,7 @@ document.addEventListener('change', e => {
 document.addEventListener('change', e => {
   const t = e.target; if (!t || !t.matches) return;
   if (t.matches('input[data-fk]')) { const k = t.dataset.fk; UI[k] = k === 'cpd' ? (t.checked ? 1 : 0) : t.checked ? 'ANZ' : ''; UI.limit = 48; syncFilters(); results(); }
-  else if (t.matches('select[data-fsel]')) { const k = t.dataset.fsel; UI[k] = t.value; if (k === 'country') Object.assign(UI, { region: '', city: '' }); UI.limit = 48; syncFilters(); results(); }
+  else if (t.matches('select[data-fsel]')) { const k = t.dataset.fsel; UI[k] = t.value; if (k === 'country') Object.assign(UI, { region: '', city: '' }); if (k === 'from' || k === 'to') { UI.when = ''; if (UI.from && UI.to && UI.to < UI.from) UI[k === 'from' ? 'to' : 'from'] = t.value; } UI.limit = 48; syncFilters(); results(); }
 });
 document.addEventListener('input', e => {
   const t = e.target; if (!t || !t.matches) return;
@@ -2649,7 +2662,7 @@ document.addEventListener('click', async e => {
   if (a === 'leagain') { LE.sent = false; render(); const n = $('#le-kind'); if (n) n.focus(); return; }
   if (a === 'rowretry') { fillRow(id); detail(id, false); return; }
   if (a === 'scope') { setScope(el.dataset.v); document.querySelectorAll('[data-act=scope]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === scope()))); if (route() === 'discover' && $('#results')) { UI.limit = 48; results(); } else bgRender(); return; }
-  if (a === 'clearfilters') { Object.assign(UI, { q: '', spec: 'All', region: '', country: '', city: '', month: '', cpd: 0, confirmed: '', hol: '', limit: 48, do: '', sort: 'date' }); history.replaceState(null, '', '#/discover'); if (!$('#overlay').hidden || FS.open) { const q = $('#q'); if (q) q.value = ''; syncFilters(); results(); return; } render(); const q = $('#q'); if (q) q.focus(); return; } /* don't put #main in the hash: the router would read it as a route */
+  if (a === 'clearfilters') { Object.assign(UI, { q: '', spec: 'All', region: '', country: '', city: '', when: '', from: '', to: '', cpd: 0, confirmed: '', hol: '', limit: 48, do: '', sort: 'date' }); history.replaceState(null, '', '#/discover'); if (!$('#overlay').hidden || FS.open) { const q = $('#q'); if (q) q.value = ''; syncFilters(); results(); return; } render(); const q = $('#q'); if (q) q.focus(); return; } /* don't put #main in the hash: the router would read it as a route */
   if (a === 'anywhere') { Object.assign(UI, { region: '', country: '', city: '', limit: 48 }); syncFilters(); results(); return; }
   if (a === 'fset') { setFilter(el.dataset.k, el.dataset.v); if (el.classList.contains('tile')) { const h = $('#resH'); if (h) { h.setAttribute('tabindex', '-1'); h.focus(); } } return; }
   if (a === 'searchsheet') return searchSheet();

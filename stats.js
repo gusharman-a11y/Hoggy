@@ -56,6 +56,22 @@ function exampleConfs(list, todayIso, n, home) {
   const rank = c => dateEvidence(c) === 'confirmed' ? 0 : 1;
   return home ? out.map((c, i) => [c, i]).sort((a, b) => rank(a[0]) - rank(b[0]) || a[0].start.localeCompare(b[0].start) || a[1] - b[1]).map(x => x[0]) : out;
 }
+/* Pick real dates (improve item 9). The When filter as a date window { from, to } (ISO days), or null for any time:
+   when 'n3' / 'n6' = from today for 3 or 6 months, 'ty' = the rest of this year, 'ny' = next year; or a month range
+   from 'YYYY-MM' to 'YYYY-MM' (either end open). A row is in the window when its days overlap it. */
+const pad2 = n => String(n).padStart(2, '0');
+const lastDay = ym => { const [y, m] = ym.split('-').map(Number); return `${ym}-${pad2(new Date(Date.UTC(y, m, 0)).getUTCDate())}`; };
+function addMonthsIso(iso, n) { const [y, m, d] = iso.split('-').map(Number), t = new Date(Date.UTC(y, m - 1 + n, 1)), last = new Date(Date.UTC(t.getUTCFullYear(), t.getUTCMonth() + 1, 0)).getUTCDate(); return `${t.getUTCFullYear()}-${pad2(t.getUTCMonth() + 1)}-${pad2(Math.min(d, last))}`; }
+const YM = /^\d{4}-(0[1-9]|1[0-2])$/;
+function dateWindow(w, todayIso) {
+  const o = w || {}, y = +String(todayIso).slice(0, 4), from = YM.test(o.from || '') ? o.from : '', to = YM.test(o.to || '') ? o.to : '';
+  if (from || to) { const a = from || to, b = to || from, lo = a <= b ? a : b, hi = a <= b ? b : a; return { from: from || !to ? lo + '-01' : todayIso, to: to || !from ? lastDay(hi) : '9999-12-31' }; }
+  if (o.when === 'n3' || o.when === 'n6') return { from: todayIso, to: addMonthsIso(todayIso, o.when === 'n3' ? 3 : 6) };
+  if (o.when === 'ty') return { from: todayIso, to: y + '-12-31' };
+  if (o.when === 'ny') return { from: (y + 1) + '-01-01', to: (y + 1) + '-12-31' };
+  return null;
+}
+const inWindow = (c, win) => !win || (!!c && c.start <= win.to && c.end >= win.from);
 /* Prefilled search links (Hoggy does not book). Google Flights reads "Flights to X from Y on DATE through DATE". */
 function addDays(iso, n) { const d = new Date(iso + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); }
 function travelLinks(c, from) {
@@ -100,6 +116,6 @@ function tzHome(timeZone) {
 }
 const localRank = (c, home) => (c.countryCode === home ? 2 : 0) + (isANZ(c) ? 1 : 0);
 const localOrder = (list, home) => list.map((c, i) => [c, i]).sort((a, b) => localRank(b[0], home) - localRank(a[0], home) || a[1] - b[1]).map(x => x[0]);
-const api = { isCourseDate, tzHome, isANZ, defaultScope, localOrder, slimConference, SLIM_KEEP, dateEvidence, homeStats, discoverSummary, exampleConfs, travelLinks, addDays };
+const api = { dateWindow, inWindow, addMonthsIso, isCourseDate, tzHome, isANZ, defaultScope, localOrder, slimConference, SLIM_KEEP, dateEvidence, homeStats, discoverSummary, exampleConfs, travelLinks, addDays };
 if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.HoggyStats = api;
 })(typeof window !== 'undefined' ? window : globalThis);

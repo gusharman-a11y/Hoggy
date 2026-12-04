@@ -10,7 +10,8 @@ const ROOT = path.join(__dirname, '..', '..'), AXE = require.resolve('axe-core/a
 const NAMES = ['n1', 'n2', 'n3', 'n4', '6', '7', '8', '9', '10'];
 const ONLY = ARGS.filter(a => NAMES.includes(a)), want = n => !ONLY.length || ONLY.includes(n);
 const SHOTS = path.resolve(ARGS.find(a => !NAMES.includes(a)) || path.join(ROOT, 'docs/pm/shots/improve-r2'));
-const RUNS = [['phone', { width: 390, height: 844 }, 'light'], ['desktop', { width: 1280, height: 900 }, 'light'], ['phone-dark', { width: 390, height: 844 }, 'dark'], ['desktop-dark', { width: 1280, height: 900 }, 'dark']];
+const RUNS0 = [['phone', { width: 390, height: 844 }, 'light'], ['desktop', { width: 1280, height: 900 }, 'light'], ['phone-dark', { width: 390, height: 844 }, 'dark'], ['desktop-dark', { width: 1280, height: 900 }, 'dark']];
+const RUNS = process.env.R2_RUNS ? RUNS0.filter(r => process.env.R2_RUNS.split(',').includes(r[0])) : RUNS0;
 
 async function startServer(extra = {}) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'hoggy-imp2-')), port = 21000 + Math.floor(Math.random() * 20000);
@@ -214,6 +215,38 @@ const check = (item, tag, name, ok, detail = '') => { results.push({ item, tag, 
         const ca = await p.evaluate(() => [...document.querySelectorAll('#results .course-card[data-act=coursedates]')].map(e => e.querySelector('.card-where').textContent));
         const k = Object.keys(g).length;
         check('8', tag, `"CAEP AIME Airway": one course card, "${k} dates"`, k ? ca.length === 1 && new RegExp(`\\b${k} dates?$`).test(ca[0]) : ca.length === 0, ca.join(' | '));
+        await ctx.close();
+      }
+
+      if (want('9')) {
+        /* item 9: When: quick choices and a month-year range; months carry the year unless it is this one; typed dates work as the filter */
+        const byId = new Map(LIST.map(c => [c.id, c])), { ctx, p } = await open();
+        const ids = () => p.evaluate(() => [...document.querySelectorAll('#results > article.card[data-act=open]')].map(e => e.dataset.id));
+        const cnt = () => p.evaluate(() => document.querySelector('#count').textContent);
+        await p.goto(B + '/#/discover'); await p.waitForSelector('#results > article.card'); await p.click('[data-act=scope][data-v=""]'); await p.waitForTimeout(300);
+        const opener = vp.width < 900 ? async () => { await p.click('[data-act="filters"]'); await p.waitForSelector('body.filters-open'); } : async () => { await p.click('[data-act="filters"]'); await p.waitForTimeout(300); };
+        await opener();
+        const labels = await p.evaluate(() => [...document.querySelectorAll('#fWFrom option')].map(o => o.textContent));
+        const yNow = String(new Date().getFullYear());
+        check('9', tag, 'From/To list months with the year unless it is this one; quick choices', labels[0] === 'Any month' && !labels[1].includes(yNow) && labels.includes('Mar 2027') && await p.locator('#fsheet [data-k=when]').count() === 5, labels.slice(0, 4).join(', '));
+        await p.selectOption('#fWFrom', '2027-02'); await p.selectOption('#fWTo', '2027-04'); await p.waitForTimeout(400);
+        await side(p, '9 filters'); await axe(p, 'filter sheet: When'); await shot(p, '9-when-range');
+        if (vp.width < 900) { await p.click('#fShow'); await p.waitForTimeout(400); }
+        const r1 = await ids(), sub = await p.textContent('#spillSub');
+        check('9', tag, 'Feb 2027 to Apr 2027: every card overlaps the window; the pill says "Feb 2027 – Apr 2027"', r1.length >= 12 && r1.every(id => { const c = byId.get(id); return c.start <= '2027-04-30' && c.end >= '2027-02-01'; }) && sub.includes('Feb 2027 – Apr 2027') && /from=2027-02&to=2027-04/.test(await p.evaluate(() => location.hash)), sub);
+        /* the Mar 2027 filter and "March 2027" typed give the same list */
+        await p.evaluate(() => { location.hash = '#/discover?from=2027-03&to=2027-03'; }); await p.waitForTimeout(500);
+        const fIds = await ids(), fCnt = await cnt();
+        await p.evaluate(() => { location.hash = '#/discover'; }); await p.waitForTimeout(300); await p.click('[data-act=clearfilters] >> nth=0').catch(() => { });
+        await p.evaluate(() => { location.hash = '#/discover?q=March%202027'; }); await p.waitForTimeout(600);
+        const sIds = await ids(), sCnt = await cnt();
+        check('9', tag, '"March 2027" in search = the Mar 2027 filter', fIds.length > 0 && JSON.stringify(sIds) === JSON.stringify(fIds) && sCnt === fCnt, `${fCnt} / ${sCnt} ` + await p.evaluate(() => location.hash + ' | ' + document.querySelector('#spillSub').textContent + ' | ' + document.querySelector('#q').value));
+        await shot(p, '9-search-march-2027');
+        /* Next 3 months */
+        await p.evaluate(() => { location.hash = '#/discover?when=n3'; }); await p.waitForTimeout(500);
+        const n3 = await ids(), d0 = new Date().toLocaleDateString('en-CA', { timeZone: 'Australia/Sydney' }), d3 = new Date(Date.now() + 92 * 864e5).toISOString().slice(0, 10);
+        check('9', tag, 'Next 3 months: every card starts within 3 months', n3.length > 0 && n3.every(id => byId.get(id).start <= d3 && byId.get(id).end >= d0), String(n3.length));
+        await side(p, '9 list'); await axe(p, 'discover, When on');
         await ctx.close();
       }
 

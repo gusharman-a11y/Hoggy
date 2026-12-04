@@ -101,3 +101,37 @@ test('item 8: listing "course" rows are course dates: counted apart, never a she
   assert.match(app, /const into = cm\.find\(c => HC\.shortName\(c\) === g\.key\);/, 'a group folds into the catalogue course of the same short name');
   assert.match(read('lib/pages.js'), /\$\{s\.courseDates \? ` · \$\{n\(s\.courseDates\)\} course dates` : ''\}/, '/about uses the same counts');
 });
+
+test('item 9: When as a date window; Feb 2027 to Apr 2027 returns exactly the rows that overlap it; "March 2027" typed = the Mar 2027 filter', () => {
+  const HS = require('../stats.js'), HSR = require('../lib/search.js'), vm = require('node:vm'), ctx = { window: {} };
+  vm.runInNewContext(read('data/conferences.js'), ctx);
+  const up = ctx.window.HOGGY_CONFERENCES.filter(c => c.end >= DAY && c.listing !== 'course');
+  const w = HS.dateWindow({ from: '2027-02', to: '2027-04' }, DAY);
+  assert.deepEqual(w, { from: '2027-02-01', to: '2027-04-30' });
+  const inn = up.filter(c => HS.inWindow(c, w)), out = up.filter(c => !HS.inWindow(c, w));
+  assert.ok(inn.length > 100);
+  assert.ok(inn.every(c => c.start <= '2027-04-30' && c.end >= '2027-02-01'), 'only rows overlapping the window');
+  assert.ok(out.every(c => c.end < '2027-02-01' || c.start > '2027-04-30'), 'every overlapping row is in');
+  assert.deepEqual(HS.dateWindow({ from: '2027-04', to: '2027-02' }, DAY), w, 'ends the wrong way round are swapped');
+  /* the quick choices */
+  assert.deepEqual(HS.dateWindow({ when: 'n3' }, '2026-12-04'), { from: '2026-12-04', to: '2027-03-04' });
+  assert.deepEqual(HS.dateWindow({ when: 'n6' }, '2026-08-31'), { from: '2026-08-31', to: '2027-02-28' }, 'month ends clamp');
+  assert.deepEqual(HS.dateWindow({ when: 'ty' }, '2026-12-04'), { from: '2026-12-04', to: '2026-12-31' });
+  assert.deepEqual(HS.dateWindow({ when: 'ny' }, '2026-12-04'), { from: '2027-01-01', to: '2027-12-31' });
+  assert.equal(HS.dateWindow({}, DAY), null); assert.equal(HS.dateWindow({ from: '2027-13' }, DAY), null, 'a bad month is ignored');
+  /* typed dates */
+  const typed = HSR.dateQuery('March 2027', DAY);
+  assert.equal(typed.rest, ''); assert.deepEqual(typed.window, { from: '2027-03', to: '2027-03' });
+  const a = up.filter(c => HS.inWindow(c, HS.dateWindow(typed.window, DAY))).map(c => c.id), b = up.filter(c => HS.inWindow(c, HS.dateWindow({ from: '2027-03', to: '2027-03' }, DAY))).map(c => c.id);
+  assert.ok(a.length > 50); assert.deepEqual(a, b, '"March 2027" typed = the Mar 2027 filter');
+  assert.deepEqual(HSR.dateQuery('mar 2027', DAY).window, typed.window);
+  assert.deepEqual(HSR.dateQuery('cardiology March 2027', DAY), { rest: 'cardiology', window: { from: '2027-03', to: '2027-03' }, said: 'march 2027' });
+  assert.deepEqual(HSR.dateQuery('2027', DAY).window, { from: '2027-01', to: '2027-12' });
+  assert.deepEqual(HSR.dateQuery('feb to apr 2027', DAY).window, { from: '2027-02', to: '2027-04' });
+  assert.deepEqual(HSR.dateQuery('march', '2027-05-10').window, { from: '2028-03', to: '2028-03' }, 'a month alone is the next one');
+  assert.deepEqual(HSR.dateQuery('ESC Congress', DAY), { rest: 'ESC Congress', window: null, said: '' });
+  const app = read('app.js');
+  assert.match(app, /const WHEN = \[\['', 'Any time'\], \['n3', 'Next 3 months'\], \['n6', 'Next 6 months'\], \['ty', 'This year'\], \['ny', 'Next year'\]\];/);
+  assert.match(app, /const ymLabel = ym => \{ const \[y, m\] = String\(ym\)\.split\('-'\); return MONTHS\[\+m - 1\] \+ \(\+y === new Date\(\)\.getFullYear\(\) \? '' : ' ' \+ y\); \};/, 'months show the year unless it is this one');
+  assert.match(app, /const dq = HSR\.dateQuery\(UI\.q, today\(\)\), q = dq\.rest\.trim\(\)/);
+});
