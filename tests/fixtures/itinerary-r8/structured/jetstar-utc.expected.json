@@ -1,0 +1,20 @@
+{
+ "provenance": "synthetic",
+ "door": "upload",
+ "wrapper": null,
+ "type": "booking",
+ "items": [
+  {
+   "kind": "flight",
+   "critical": {
+    "flight": "JQ220",
+    "from": "ZQN",
+    "to": "SYD",
+    "start": "2027-04-12T13:15",
+    "end": "2027-04-12T14:35",
+    "ref": "C9XD2P"
+   }
+  }
+ ],
+ "note": "UTC times: 01:15Z is 13:15 in Queenstown (NZST, UTC+12 after 4 Apr); 04:35Z is 14:35 in Sydney (AEST)."
+}

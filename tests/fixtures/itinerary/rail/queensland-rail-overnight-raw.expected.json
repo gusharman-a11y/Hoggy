@@ -1,0 +1,19 @@
+{
+  "provenance": "synthetic",
+  "door": "upload",
+  "wrapper": "raw",
+  "type": "booking",
+  "items": [
+    {
+      "kind": "rail",
+      "critical": {
+        "operator": "Queensland Rail",
+        "from": "Brisbane Roma Street",
+        "to": "Cairns",
+        "start": "2027-05-16T13:25",
+        "end": "2027-05-17T07:30"
+      }
+    }
+  ],
+  "note": "Rail from plain text, overnight: the arrival is the next day."
+}

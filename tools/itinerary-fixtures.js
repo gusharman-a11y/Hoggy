@@ -506,6 +506,73 @@ Jo (Example Corporate Travel)
 ${NOTE}\n`, booking('paste', null, [F('QF438', 'SYD', 'MEL', '2027-03-04T07:00', '2027-03-04T08:35', 'P4HVNQ'), F('QF459', 'MEL', 'SYD', '2027-03-07T18:00', '2027-03-07T19:30', 'P4HVNQ')], 'Travel-agent shorthand pasted from an email (class, status codes, times as four digits).'));
 neg('check-in-reminder.eml', 'Qantas <checkin@qantas.example>', 'Check in now for your flight to Brisbane', 'Hi Sam, check-in is open.\nQF 504 departs Sydney (SYD) tomorrow at 07:05.\nBooking reference: Q7XK2M\nCheck in online or in the Qantas app.', 'A check-in reminder for a leg already held: it must update that leg, not add one (slice 5). It states one time, so no new leg is read.');
 
+/* ---------- review r8: more forms, written before the readers were checked against them ---------- */
+const IHG = V('IHG Hotels & Resorts <reservations@ihg.example>', 'Reservation confirmation 61552908', `Dear Dr Example,
+
+Thank you for choosing Holiday Inn Express Melbourne Southbank.
+
+Confirmation number: 61552908
+Arrival date: 05/05/2027
+Departure date: 07/05/2027
+Room type: 1 King Bed
+Hotel address: 26 Southgate Ave, Southbank VIC 3006, Australia`);
+put('hilton', 'ihg-slash-dates-raw.eml', original(IHG), booking('upload', 'raw', [S('Holiday Inn Express Melbourne Southbank', '2027-05-05', '2027-05-07', '61552908')], 'IHG: "Thank you for choosing", "Arrival date: 05/05/2027" (day first). Kept with the hotel groups.'));
+const QU = V('Quest Apartment Hotels <stay@questapartments.example>', 'Your Quest Mascot booking confirmation', `Quest Mascot
+108 Bourke Rd, Mascot NSW 2020, Australia
+
+Booking ID: QM-220871
+Check In: Fri 07-May-2027
+Check Out: Mon 10-May-2027
+Guest Name: Sam Example`);
+put('accor', 'quest-hyphen-dates-outlook.eml', outlook(QU), booking('forward', 'outlook', [S('Quest Mascot', '2027-05-07', '2027-05-10', 'QM-220871')], 'Quest: "Check In: Fri 07-May-2027", name over its address. Kept with the hotel groups.'));
+put('airbnb', 'holiday-rental-paste.txt', `Stayz\nYour booking is confirmed\nBeach house in Byron Bay\n7–10 May 2027 · 3 nights\nBooking ID: STZ-449120\nAddress: 3 Example Pde, Byron Bay NSW 2481, Australia\n\n${NOTE}\n`,
+  booking('paste', null, [S('Beach house in Byron Bay', '2027-05-07', '2027-05-10', 'STZ-449120')], 'A holiday rental pasted: a date range with "3 nights". Kept with Airbnb.'));
+const QFst = V('Qantas <bookings@qantas.example>', 'Your Qantas itinerary - booking reference B3VWQ8', `Hi Sam,
+
+Booking reference: B3VWQ8
+
+QF 401
+Depart Sydney 6:00am Tue 4 May
+Arrive Melbourne 7:35am Tue 4 May
+
+QF 456
+Depart Melbourne 5:30pm Fri 7 May
+Arrive Sydney 6:55pm Fri 7 May`);
+put('qantas', 'stacked-towns-apple.eml', apple(QFst), booking('forward', 'apple', [F('QF401', 'SYD', 'MEL', '2027-05-04T06:00', '2027-05-04T07:35', 'B3VWQ8'), F('QF456', 'MEL', 'SYD', '2027-05-07T17:30', '2027-05-07T18:55', 'B3VWQ8')], 'Number on its own line, then "Depart <town> <time> <date>", no year.'));
+const VAd = V('Virgin Australia <noreply@virginaustralia.example>', 'Your Virgin Australia booking VT2LKP', `Booking reference  VT2LKP
+Guest  Mr Sam Example
+
+VA 830  Depart Sydney (SYD) 6:00am Tue 11 May 2027  Arrive Melbourne (MEL) 7:30am Tue 11 May 2027`);
+put('virgin-australia', 'dates-after-times-raw.eml', original(VAd), booking('upload', 'raw', [F('VA830', 'SYD', 'MEL', '2027-05-11T06:00', '2027-05-11T07:30', 'VT2LKP')], 'Each time followed by its date on one line.'));
+const AVc = V('Avis <reservations@avis.example>', 'Avis reservation confirmed 55319027AU', `Reservation number: 55319027AU
+Collect: Hobart Airport (HBA), 20/05/2027 10:15
+Return: Hobart Airport (HBA), 23/05/2027 16:00
+Car: Toyota Camry or similar`);
+put('car-hire', 'avis-collect-gmail.eml', gmail(AVc), booking('forward', 'gmail', [C('Avis', 'HBA', '2027-05-20T10:15', 'HBA', '2027-05-23T16:00', '55319027AU')], '"Collect:" for pick-up, day-first dates.'));
+const QR = V('Queensland Rail <bookings@queenslandrail.example>', 'Queensland Rail booking QR558120', `Booking reference: QR558120
+
+Brisbane Roma Street to Cairns
+Sun 16 May 2027
+Departs 13:25
+Arrives 07:30
+Spirit of Queensland, Railbed`);
+put('rail', 'queensland-rail-overnight-raw.eml', original(QR), booking('upload', 'raw', [RL('Queensland Rail', 'Brisbane Roma Street', 'Cairns', '2027-05-16T13:25', '2027-05-17T07:30')], 'Rail from plain text, overnight: the arrival is the next day.'));
+const RYchg = V('Rydges <reservations@rydges.example>', 'Booking update', `Your booking at Rydges Melbourne has been changed.
+
+Confirmation number: 7720115
+Check-in: Thursday 13 May 2027
+Check-out: Saturday 15 May 2027
+186 Exhibition St, Melbourne VIC 3000, Australia`);
+put('marriott', 'name-before-verb-outlook.eml', outlook(RYchg), booking('forward', 'outlook', [S('Rydges Melbourne', '2027-05-13', '2027-05-15', '7720115')], 'The name ends before "has been changed". Kept with the hotel groups.'));
+neg('aged-care-admission.eml', 'Example Gardens Aged Care <admissions@gardens.example>', 'Admission confirmed: Example Gardens Aged Care', 'Welcome to Example Gardens Aged Care.\nBooking number: 22918\nCheck-in: 3 May 2027\nCheck-out: 17 May 2027\nResident: Mr John Citizen\nRoom 12, Wattle wing', 'A respite admission at an aged-care home: not a stay.');
+const OV = V('Ovolo Hotels <stay@ovolohotels.example>', 'See you soon', `Welcome to Ovolo Laneways.
+
+Reservation number: OVL-8812
+Arrival: Wednesday 19 May 2027
+Departure: Friday 21 May 2027
+19 Little Bourke St, Melbourne VIC 3000, Australia`);
+put('accor', 'welcome-to-gmail.eml', gmail(OV), booking('forward', 'gmail', [S('Ovolo Laneways', '2027-05-19', '2027-05-21', 'OVL-8812')], '"Welcome to <name>." and a subject that names nothing. Kept with the hotel groups.'));
+
 /* a one-page PDF with a text layer (Helvetica), built by hand */
 function pdf(lines) {
   const esc = s => s.replace(/[\\()]/g, '\\$&');

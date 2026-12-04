@@ -1,0 +1,20 @@
+{
+ "provenance": "synthetic",
+ "door": "upload",
+ "wrapper": "attachment",
+ "type": "booking",
+ "items": [
+  {
+   "kind": "flight",
+   "critical": {
+    "flight": "JQ501",
+    "from": "SYD",
+    "to": "MEL",
+    "start": "2027-03-24T06:00",
+    "end": "2027-03-24T07:35",
+    "ref": "W4LLT9"
+   }
+  }
+ ],
+ "note": "Towns with terminals, no codes, base64 HTML inside a forwarded attachment."
+}

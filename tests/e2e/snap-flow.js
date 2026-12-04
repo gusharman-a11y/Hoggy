@@ -29,7 +29,7 @@ function receiptPng(w = 240, h = 400) {
 const PHOTO = { name: 'qantas-booking.png', mimeType: 'image/png', buffer: receiptPng() };
 
 async function startServer() {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'hoggy-e2e-')), port = 21000 + Math.floor(Math.random() * 20000);
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'hoggy-e2e-')), port = require('../_port.js').freePort();
   const srv = spawn(process.execPath, [path.join(ROOT, 'server.js')], { env: { ...process.env, PORT: String(port), HOST: '127.0.0.1', HOGGY_DATA: dir, DATABASE_URL: '', HOGGY_ADMIN_KEY: '', HOGGY_ADMINS: '', ANTHROPIC_API_KEY: '', HOGGY_FAKE_READER: '1' }, stdio: ['ignore', 'pipe', 'pipe'] });
   let log = ''; srv.stdout.on('data', d => log += d); srv.stderr.on('data', d => log += d);
   const B = `http://127.0.0.1:${port}`;

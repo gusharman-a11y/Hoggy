@@ -1,0 +1,20 @@
+MIME-Version: 1.0
+Date: Fri, 12 Feb 2027 08:14:22 +1100
+From: Sam Example <sam.example@health.example>
+To: dr-0123456789abcdef0123@receipts.example.test
+Subject: FW: Air New Zealand travel confirmation
+Content-Type: text/plain; charset=utf-8
+
+
+________________________________
+From: Air New Zealand <noreply@airnz.example>
+Sent: Wednesday, 10 February 2027 4:12 PM
+To: Sam Example <sam.example@health.example>
+Subject: Air New Zealand travel confirmation
+
+Booking reference: R2MM8H
+
+23 Mar 2027 | NZ102 | Sydney (SYD) 09:15 | Auckland (AKL) 14:20
+28 Mar 2027 | NZ107 | Auckland (AKL) 16:30 | Sydney (SYD) 18:05
+
+Passenger: Dr Sam Example

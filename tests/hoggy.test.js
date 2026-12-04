@@ -32,7 +32,7 @@ test('conference dataset: schema, unique ids, valid dates, https urls', () => {
 });
 
 test('server API', async (t) => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'hoggy-')), port = 20000 + Math.floor(Math.random() * 20000);
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'hoggy-')), port = require('./_port.js').freePort();
   let srv; t.after(() => { srv.kill(); });
   const env = { ...process.env, PORT: String(port), HOGGY_DATA: dir, HOST: '127.0.0.1', HOGGY_ADMIN_KEY: 'k', HOGGY_ADMINS: 'x@example.com', HOGGY_REPORT_MIN_AGE_H: '0', HOGGY_MAIL_LIVE: '1', ...TDB.isolate(t) };
   srv = spawn(process.execPath, [path.join(__dirname, '..', 'server.js')], { env, stdio: 'ignore' });
@@ -105,7 +105,7 @@ test('ingest: parsers, similarity, SSRF guard, validation', async () => {
 });
 
 test('healthz, review report/delete, seed versioning', async (t) => {
-  const dir = require('node:fs').mkdtempSync(require('node:path').join(require('node:os').tmpdir(), 'hoggy2-')), port = 20000 + Math.floor(Math.random() * 20000);
+  const dir = require('node:fs').mkdtempSync(require('node:path').join(require('node:os').tmpdir(), 'hoggy2-')), port = require('./_port.js').freePort();
   let srv; t.after(() => srv.kill());
   srv = require('node:child_process').spawn(process.execPath, [require('node:path').join(__dirname, '..', 'server.js')], { env: { ...process.env, PORT: String(port), HOGGY_DATA: dir, HOST: '127.0.0.1', HOGGY_ADMIN_KEY: 'k', HOGGY_ADMINS: 'x@example.com', HOGGY_REPORT_MIN_AGE_H: '0', ...TDB.isolate(t) }, stdio: 'ignore' });
   const B = `http://127.0.0.1:${port}`, H = { 'X-Requested-With': 'hoggy', 'Content-Type': 'application/json' };

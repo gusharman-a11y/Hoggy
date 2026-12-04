@@ -1,0 +1,31 @@
+{
+ "provenance": "synthetic",
+ "door": "upload",
+ "wrapper": "raw",
+ "type": "booking",
+ "items": [
+  {
+   "kind": "flight",
+   "critical": {
+    "flight": "QF81",
+    "from": "SYD",
+    "to": "SIN",
+    "start": "2027-03-20T10:40",
+    "end": "2027-03-20T16:00",
+    "ref": "P3VX8N"
+   }
+  },
+  {
+   "kind": "flight",
+   "critical": {
+    "flight": "QF82",
+    "from": "SIN",
+    "to": "SYD",
+    "start": "2027-03-26T20:15",
+    "end": "2027-03-27T07:10",
+    "ref": "P3VX8N"
+   }
+  }
+ ],
+ "note": ""
+}

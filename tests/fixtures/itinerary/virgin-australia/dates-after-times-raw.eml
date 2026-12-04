@@ -1,0 +1,34 @@
+MIME-Version: 1.0
+Date: Wed, 10 Feb 2027 18:41:00 +1100
+Message-ID: <5094a33503683879f0da20a077b78130@mail.example>
+From: Virgin Australia <noreply@virginaustralia.example>
+To: Sam Example <sam.example.md@gmail.com>
+Subject: Your Virgin Australia booking VT2LKP
+Content-Type: multipart/alternative; boundary="000000000000a3c65c297427"
+
+--000000000000a3c65c297427
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+Booking reference  VT2LKP
+Guest  Mr Sam Example
+
+VA 830  Depart Sydney (SYD) 6:00am Tue 11 May 2027  Arrive Melbourne (MEL) =
+7:30am Tue 11 May 2027
+
+This is a synthetic test fixture. Names, references and addresses are made =
+up.
+
+
+--000000000000a3c65c297427
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html><html><head><meta charset=3D"utf-8"></head><body style=3D"fo=
+nt-family:Arial,sans-serif"><div>Booking reference  VT2LKP</div><div>Guest =
+ Mr Sam Example</div><br><div>VA 830  Depart Sydney (SYD) 6:00am Tue 11 May=
+ 2027  Arrive Melbourne (MEL) 7:30am Tue 11 May 2027</div><p style=3D"color=
+:#777">This is a synthetic test fixture. Names, references and addresses ar=
+e made up.</p></body></html>
+
+--000000000000a3c65c297427--

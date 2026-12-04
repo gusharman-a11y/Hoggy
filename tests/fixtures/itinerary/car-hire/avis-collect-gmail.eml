@@ -1,0 +1,43 @@
+MIME-Version: 1.0
+Date: Fri, 12 Feb 2027 08:14:22 +1100
+Message-ID: <fwd110@mail.gmail.com>
+From: Sam Example <sam.example.md@gmail.com>
+To: dr-0123456789abcdef0123@receipts.example.test
+Subject: Fwd: Avis reservation confirmed 55319027AU
+Content-Type: multipart/alternative; boundary="0000000000002723d092b638"
+
+--0000000000002723d092b638
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+---------- Forwarded message ---------
+From: Avis <reservations@avis.example>
+Date: Wed, 10 Feb 2027 at 18:41
+Subject: Avis reservation confirmed 55319027AU
+To: <sam.example.md@gmail.com>
+
+
+Reservation number: 55319027AU
+Collect: Hobart Airport (HBA), 20/05/2027 10:15
+Return: Hobart Airport (HBA), 23/05/2027 16:00
+Car: Toyota Camry or similar
+
+This is a synthetic test fixture. Names, references and addresses are made =
+up.
+
+
+--0000000000002723d092b638
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"ltr"><br><div class=3D"gmail_quote"><div dir=3D"ltr" class=3D"g=
+mail_attr">---------- Forwarded message ---------<br>From: <strong class=3D=
+"gmail_sendername">Avis</strong> &lt;reservations@avis.example&gt;<br>Date:=
+ Wed, 10 Feb 2027 at 18:41<br>Subject: Avis reservation confirmed 55319027A=
+U<br>To: &lt;sam.example.md@gmail.com&gt;<br></div><br><br><div>Reservation=
+ number: 55319027AU</div><div>Collect: Hobart Airport (HBA), 20/05/2027 10:=
+15</div><div>Return: Hobart Airport (HBA), 23/05/2027 16:00</div><div>Car: =
+Toyota Camry or similar</div><p style=3D"color:#777">This is a synthetic te=
+st fixture. Names, references and addresses are made up.</p></div></div>
+
+--0000000000002723d092b638--

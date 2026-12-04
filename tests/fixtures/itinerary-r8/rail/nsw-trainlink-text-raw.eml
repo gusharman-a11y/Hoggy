@@ -1,0 +1,16 @@
+MIME-Version: 1.0
+Date: Fri, 12 Feb 2027 08:14:22 +1100
+From: NSW TrainLink <bookings@transportnsw.example>
+To: dr-0123456789abcdef0123@receipts.example.test
+Subject: NSW TrainLink booking confirmation TL8841K
+Content-Type: text/plain; charset=utf-8
+
+Booking reference: TL8841K
+
+Sydney Central to Canberra
+Tue 16 Mar 2027
+Departs 07:12
+Arrives 11:27
+Xplorer  Car C  Seat 22
+
+Passenger: Dr Sam Example (Adult)

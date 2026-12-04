@@ -34,7 +34,7 @@ test('budget: committed = approved and not claimed, spent = claim totals, pendin
 
 /* ---------- server ---------- */
 async function startServer(t, extra = {}) {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'hoggy-h-')), port = 20000 + Math.floor(Math.random() * 30000);
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'hoggy-h-')), port = require('./_port.js').freePort();
   let srv; t.after(() => srv.kill());
   const env = { ...process.env, PORT: String(port), HOGGY_DATA: dir, HOST: '127.0.0.1', HOGGY_ADMIN_KEY: '', HOGGY_ADMINS: '', HOGGY_TRUST_PROXY: '1', ...TDB.isolate(t), ...extra };
   srv = spawn(process.execPath, [path.join(ROOT, 'server.js')], { env, stdio: ['ignore', 'pipe', 'pipe'] });

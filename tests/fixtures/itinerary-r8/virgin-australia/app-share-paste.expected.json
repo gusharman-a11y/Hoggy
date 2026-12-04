@@ -1,0 +1,20 @@
+{
+ "provenance": "synthetic",
+ "door": "paste",
+ "wrapper": null,
+ "type": "booking",
+ "items": [
+  {
+   "kind": "flight",
+   "critical": {
+    "flight": "VA1516",
+    "from": "MEL",
+    "to": "HBA",
+    "start": "2027-03-20T14:05",
+    "end": "2027-03-20T15:20",
+    "ref": "LMNQ7Z"
+   }
+  }
+ ],
+ "note": ""
+}

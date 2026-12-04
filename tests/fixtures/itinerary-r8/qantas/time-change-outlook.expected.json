@@ -1,0 +1,20 @@
+{
+ "provenance": "synthetic",
+ "door": "upload",
+ "wrapper": "outlook",
+ "type": "booking",
+ "items": [
+  {
+   "kind": "flight",
+   "critical": {
+    "flight": "QF419",
+    "from": "SYD",
+    "to": "MEL",
+    "start": "2027-03-15T10:45",
+    "end": "2027-03-15T12:20",
+    "ref": "6HTR2K"
+   }
+  }
+ ],
+ "note": "Only the new time is the booking."
+}

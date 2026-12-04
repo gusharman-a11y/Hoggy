@@ -1,0 +1,20 @@
+{
+ "provenance": "synthetic",
+ "door": "upload",
+ "wrapper": "outlook",
+ "type": "booking",
+ "items": [
+  {
+   "kind": "car",
+   "critical": {
+    "company": "Europcar",
+    "pickup": "ZQN",
+    "pickupTime": "2027-04-12T12:30",
+    "return": "CHC",
+    "returnTime": "2027-04-15T09:00",
+    "ref": "1122334455"
+   }
+  }
+ ],
+ "note": "\"Collection\" and \"Drop-off\", day-first dates, one way."
+}

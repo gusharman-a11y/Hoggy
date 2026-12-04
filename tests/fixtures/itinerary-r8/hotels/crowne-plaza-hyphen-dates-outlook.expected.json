@@ -1,0 +1,18 @@
+{
+ "provenance": "synthetic",
+ "door": "upload",
+ "wrapper": "outlook",
+ "type": "booking",
+ "items": [
+  {
+   "kind": "stay",
+   "critical": {
+    "property": "Crowne Plaza Auckland",
+    "checkin": "2027-04-21",
+    "checkout": "2027-04-24",
+    "ref": "48221907"
+   }
+  }
+ ],
+ "note": ""
+}

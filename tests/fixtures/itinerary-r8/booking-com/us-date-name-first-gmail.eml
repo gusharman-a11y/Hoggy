@@ -1,0 +1,50 @@
+MIME-Version: 1.0
+Date: Fri, 12 Feb 2027 08:14:22 +1100
+From: Sam Example <sam.example.md@gmail.com>
+To: dr-0123456789abcdef0123@receipts.example.test
+Subject: Fwd: Your booking is confirmed at QT Melbourne
+Content-Type: multipart/alternative; boundary="bnd_PM8_001"
+
+--bnd_PM8_001
+Content-Type: text/plain; charset="UTF-8"
+
+---------- Forwarded message ---------
+From: Booking.com <customer.service@booking.example>
+Date: Wed, 10 Feb 2027 at 18:41
+Subject: Your booking is confirmed at QT Melbourne
+To: <sam.example.md@gmail.com>
+
+Thanks Sam! Your booking in Melbourne is confirmed.
+
+QT Melbourne
+133 Russell St, Melbourne VIC 3000, Australia
+
+Confirmation: 4821556930
+PIN: 7731
+
+Check-in     Sat, Mar 20, 2027 (from 15:00)
+Check-out    Tue, Mar 23, 2027 (until 11:00)
+Your reservation   3 nights, 1 room
+You booked for   2 adults
+--bnd_PM8_001
+Content-Type: text/html; charset="UTF-8"
+
+<html><body><table><tr><td>---------- Forwarded message ---------</td></tr>
+<tr><td>From: Booking.com &lt;customer.service@booking.example></td></tr>
+<tr><td>Date: Wed, 10 Feb 2027 at 18:41</td></tr>
+<tr><td>Subject: Your booking is confirmed at QT Melbourne</td></tr>
+<tr><td>To: &lt;sam.example.md@gmail.com></td></tr>
+<tr><td></td></tr>
+<tr><td>Thanks Sam! Your booking in Melbourne is confirmed.</td></tr>
+<tr><td></td></tr>
+<tr><td>QT Melbourne</td></tr>
+<tr><td>133 Russell St, Melbourne VIC 3000, Australia</td></tr>
+<tr><td></td></tr>
+<tr><td>Confirmation: 4821556930</td></tr>
+<tr><td>PIN: 7731</td></tr>
+<tr><td></td></tr>
+<tr><td>Check-in     Sat, Mar 20, 2027 (from 15:00)</td></tr>
+<tr><td>Check-out    Tue, Mar 23, 2027 (until 11:00)</td></tr>
+<tr><td>Your reservation   3 nights, 1 room</td></tr>
+<tr><td>You booked for   2 adults</td></tr></table></body></html>
+--bnd_PM8_001--

@@ -1,0 +1,40 @@
+{
+ "provenance": "synthetic",
+ "door": "upload",
+ "wrapper": "gmail",
+ "type": "booking",
+ "items": [
+  {
+   "kind": "flight",
+   "critical": {
+    "flight": "QF924",
+    "from": "SYD",
+    "to": "CNS",
+    "start": "2027-03-27T09:05",
+    "end": "2027-03-27T11:15",
+    "ref": "5PLT9A"
+   }
+  },
+  {
+   "kind": "flight",
+   "critical": {
+    "flight": "QF925",
+    "from": "CNS",
+    "to": "SYD",
+    "start": "2027-03-31T12:00",
+    "end": "2027-03-31T16:05",
+    "ref": "5PLT9A"
+   }
+  },
+  {
+   "kind": "stay",
+   "critical": {
+    "property": "Pullman Cairns International",
+    "checkin": "2027-03-27",
+    "checkout": "2027-03-31",
+    "ref": "88120477"
+   }
+  }
+ ],
+ "note": "Airline written out, no year, a time range per leg, and the hotel's own number."
+}
