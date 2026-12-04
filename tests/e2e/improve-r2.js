@@ -27,11 +27,12 @@ const check = (item, tag, name, ok, detail = '') => { results.push({ item, tag, 
 
 (async () => {
   fs.mkdirSync(SHOTS, { recursive: true });
-  const { B, srv } = await startServer();
-  const LIST = (await (await fetch(B + '/api/conferences?view=slim')).json()).conferences;
+  let B, srv, LIST;
   const browser = await chromium.launch();
   try {
     for (const [tag, vp, scheme] of RUNS) {
+      /* a fresh server per run: sign-ups are limited to 10 an hour from one address */
+      if (srv) srv.kill(); ({ B, srv } = await startServer()); LIST = (await (await fetch(B + '/api/conferences?view=slim')).json()).conferences;
       const dark = scheme === 'dark', axeHits = [], errors = [], sideways = [];
       /* one fresh browser per check that needs one; every page reports console errors, page errors and sideways scroll */
       const open = async (opts = {}, allow = null) => {
@@ -395,7 +396,7 @@ const check = (item, tag, name, ok, detail = '') => { results.push({ item, tag, 
       check(0, tag, 'axe serious/critical 0', !axeHits.length, axeHits.slice(0, 4).join(' || '));
       check(0, tag, '0 console errors', !errors.length, errors.slice(0, 3).join(' | '));
     }
-  } finally { await browser.close(); srv.kill(); }
+  } finally { await browser.close(); if (srv) srv.kill(); }
   const bad = results.filter(r => !r.ok);
   console.log(bad.length ? `FAIL: ${bad.length} of ${results.length}` : `PASS: ${results.length} checks`);
   process.exit(bad.length ? 1 : 0);
