@@ -97,6 +97,22 @@ const check = (item, tag, name, ok, detail = '') => { results.push({ item, tag, 
         await side(p, 'n3'); await ctx.close();
       }
 
+      if (want('n4')) {
+        /* N4: no list at all (the API and the bundled file both fail): Trips says so and offers Try again, which loads it */
+        const { ctx, p } = await open({}, /Failed to load resource/);
+        let down = true; await p.route(/\/api\/conferences|\/data\/conferences\.js/, r => down ? r.abort() : r.continue());
+        await p.goto(B + '/#/trips'); await p.waitForSelector('#main h1');
+        await p.evaluate(() => { const s = JSON.parse(localStorage.getItem('hoggy.v1') || 'null') || { profile: { name: '' } }; s.trips = [{ id: 'n4trip', confId: 'anzca-asm', status: 'planned', bookings: [] }]; localStorage.setItem('hoggy.v1', JSON.stringify(s)); });
+        await p.reload(); await p.waitForSelector('#main .trips-fail', { timeout: 15000 }).catch(() => { });
+        const t = await p.evaluate(() => ({ text: document.querySelector('#main').textContent, btn: !!document.querySelector('#main .trips-fail [data-act=retry]') }));
+        check('n4', tag, 'no list: Trips says "Can\u2019t load trips" with Try again (not a bare heading)', /Can\u2019t load trips/.test(t.text) && t.btn && !/No trips yet/.test(t.text), t.text.slice(0, 60));
+        await side(p, 'n4'); await axe(p, 'trips, no list'); await shot(p, 'n4-trips-no-list');
+        down = false; await p.click('#main .trips-fail [data-act=retry]');
+        await p.waitForSelector('#main article.ticket[data-trip="n4trip"]', { timeout: 15000 }).catch(() => { });
+        check('n4', tag, 'Try again loads the list and draws the trip', await p.locator('#main article.ticket[data-trip="n4trip"]').count() === 1 && !(await p.locator('#main .trips-fail').count()));
+        await ctx.close();
+      }
+
       if (want('n2')) {
         /* N2: Auckland, signed out: the first shelf leads with every NZ row it can have (up to 6), worked out from today's list */
         const { ctx, p } = await open({ timezoneId: 'Pacific/Auckland', locale: 'en-NZ' });

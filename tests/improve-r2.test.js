@@ -28,3 +28,10 @@ test('N3: a sheet\'s history entry keeps the page\'s filters, and a stale one is
   assert.match(app, /if \(history\.state && history\.state\.hoggySheet && history\.length > 1\) \{ MODAL\.stale = location\.href; history\.back\(\); \}/);
   assert.match(app, /if \(MODAL\.stale\) \{ const h = MODAL\.stale; MODAL\.stale = null; history\.replaceState\(null, '', h\); return; \}/);
 });
+
+test('N4: Trips with no list draws "Can\u2019t load trips" and Try again, never a bare heading or a crash', () => {
+  const app = read('app.js');
+  assert.match(app, /const ts = S\.trips\.filter\(t => ofTrip\(t\)\)\.sort\(/);
+  assert.match(app, /<h2>Can\\u2019t load trips<\/h2><p style="margin-top:16px"><button class="btn primary" data-act="retry">Try again<\/button>/);
+  assert.match(app, /trips = S\.trips\.filter\(t => t\.status === 'planned' && ofTrip\(t\)\)/, 'Home skips a trip it cannot draw');
+});

@@ -967,7 +967,7 @@ const holCode = () => { const r = myRegion(), c = homePlace(); return r && HOL.s
 const matchScore = c => (c.specialty === S.profile.specialty ? 50 : 0) + (c.country === homeCountry() ? 25 : 0) + (c.region === 'Asia-Pacific' ? 5 : 0) + c.cpdHours;
 const VIEWS = {
   home() {
-    const p = S.profile, trips = S.trips.filter(t => t.status === 'planned').sort((a, b) => ofTrip(a).start.localeCompare(ofTrip(b).start)), next = trips.find(t => ofTrip(t).end >= today()) || trips[0];
+    const p = S.profile, trips = S.trips.filter(t => t.status === 'planned' && ofTrip(t)).sort((a, b) => ofTrip(a).start.localeCompare(ofTrip(b).start)), next = trips.find(t => ofTrip(t).end >= today()) || trips[0];
     const cap = S.receipts.filter(r => r.status === 'captured'), unclaimed = cap.reduce((a, r) => a + homeAmt(r), 0), pending = S.receipts.filter(r => r.status === 'claimed').reduce((a, r) => a + homeAmt(r), 0);
     const tot = cpdTotal(), pct = Math.min(100, Math.round(tot / (p.cpdTarget || 1) * 100));
     const active = S.trips.length || S.receipts.length || S.cpd.length || S.certs.length || inHosp() || NET.user;
@@ -1072,10 +1072,12 @@ const VIEWS = {
   },
   trips() {
     const hp = hashParts().parts; if (hp[1]) return tripPage(hp[1], hp[2]);
-    const ts = S.trips.slice().sort((a, b) => ofTrip(a).start.localeCompare(ofTrip(b).start));
+    /* N4 (r2): a trip whose conference is not in the list (the list could not load at all) is not drawn; one line says so */
+    const ts = S.trips.filter(t => ofTrip(t)).sort((a, b) => ofTrip(a).start.localeCompare(ofTrip(b).start)), lost = S.trips.length - ts.length;
     const unfiled = (IT.items || []).filter(i => !i.tripId && i.status !== 'cancelled').length;
     return `<div class="page-head"><div><h1>Trips</h1></div><a class="btn primary" href="#/discover">${icon('plus')} Add conference</a></div>` +
       (unfiled ? `<button class="it-banner" data-act="it-unfiled">${icon('check')}<span>${plural(unfiled, 'booking')} without a trip</span></button>` : '') +
+      (lost ? `<div class="empty trips-fail" role="status"><h2>Can\u2019t load trips</h2><p style="margin-top:16px"><button class="btn primary" data-act="retry">Try again</button></p></div>` : '') +
       (ts.length ? ts.map(t => { const c = ofTrip(t), spent = S.receipts.filter(r => r.tripId === t.id).reduce((a, r) => a + homeAmt(r), 0), booked = (t.bookings || []).reduce((a, b) => a + Number(b.amount || 0), 0);
         const d = HC.daysBetween(today(), c.start), when = t.status === 'attended' ? '' : d > 0 ? `in ${plural(d, 'day')}` : c.end >= today() ? 'on now' : '';
         const nu = HI ? nextUp(t) : '', rc = toCheck(t);
@@ -1084,7 +1086,7 @@ const VIEWS = {
           ${nu ? `<p class="next-up"><span class="lbl">Next up</span> ${esc(nu)}</p>` : ''}
           <dl class="ledger"><div><dt>Booked</dt><dd>${money(booked)}</dd></div><div><dt>Receipts</dt><dd>${money(spent)}</dd></div></dl>
           <div class="row ticket-acts"><button class="btn sm" data-act="open" data-id="${esc(c.id)}">Details</button>${t.status === 'planned' ? `<button class="btn sm primary" data-act="attend" data-id="${esc(t.id)}">Mark attended</button>` : ''}<button class="btn sm danger" data-act="rmtrip" data-id="${esc(t.id)}">Remove</button></div></div></div></article>`; }).join('')
-        : `<div class="empty"><h2>No trips yet</h2><p style="margin-top:16px"><a class="btn primary" href="#/discover">Find conferences</a></p></div>`) +
+        : lost ? '' : `<div class="empty"><h2>No trips yet</h2><p style="margin-top:16px"><a class="btn primary" href="#/discover">Find conferences</a></p></div>`) +
       `<p class="note">You book with Google Flights and Booking.com.</p>`;
   },
   receipts() {
