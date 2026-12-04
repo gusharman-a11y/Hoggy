@@ -72,7 +72,7 @@ There are now 61 committed fixtures (29 new), with a vendor-specific layout for 
 The wrapper matrix:
 - every vendor group has a raw, a Gmail and an Outlook case;
 - Apple Mail: 4;
-- forwarded as an attachment: 5.
+- forwarded as an attachment: 4.
 
 **Not in it:**
 - the screenshot door (slice 8);
