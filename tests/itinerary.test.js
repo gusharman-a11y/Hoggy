@@ -1154,3 +1154,29 @@ test('slice 5: an unfiled booking is filed when its trip is added (re-matched on
   const [it] = (await a.call('/api/itinerary'))[1].items;
   assert.deepEqual([it.tripId, it.reasons.includes('Which trip?')], ['trip-a', false]);
 });
+
+/* ---------- review r10: fixes 1 to 7 (the PM's decoys and sequences) ---------- */
+const sofitel = (ref, extra = '') => `Your booking is confirmed at Sofitel Brisbane Central\n\nConfirmation number: ${ref}\nCheck-in: 16 February 2027\nCheck-out: 19 February 2027\nGuest name: Dr Sam Example\n\nSofitel Brisbane Central\n249 Turbot St, Brisbane City QLD 4000, Australia${extra}`;
+test('r10 fix 1: a cancellation is a statement, not a word; a booking whose subject says "free cancellation" is read', async (t) => {
+  const yes = ['Your booking at Emporium Hotel South Bank has been cancelled.', 'Cancellation confirmed at no charge.', "As requested, we've cancelled your booking.", 'Your flight QF 504 will no longer operate.', 'QF 520 was removed from your booking at your request.', 'Your booking is cancelled.'];
+  const no = ['Free cancellation until 14 February 2027.', 'You can still cancel free of charge until 14 February 2027. After that, cancellation fees apply.', 'Good news: your flight QF 520 is unaffected by the cancellations at Sydney today.',
+    'You can change or cancel your booking DC1AAA in the app. Cancellation fees may apply.', 'We could not process your cancellation request. Your booking remains confirmed and no changes were made.',
+    'Cancellation policy: cancel before 6 pm on 15 February 2027 for a full refund. If cancelled later, the first night is charged.', 'If your flight is cancelled, we will rebook you.', 'Your booking has not been cancelled.'];
+  for (const x of yes) assert.equal(RD.isCancellation(x), true, x);
+  for (const x of no) assert.equal(RD.isCancellation(x), false, x);
+  assert.ok(ms(() => RD.isCancellation('x'.repeat(200000))) < 1000);
+  const { up, items } = await lifecycleServer(t);
+  /* decoy 8, the live bug: a new booking whose subject says "free cancellation" */
+  const r8 = await up(eml('Booking confirmation (free cancellation)', 'Mon, 8 Feb 2027 10:00:00 +1100', sofitel('6612000901', '\n\nFree cancellation until 14 February 2027.'), 'Sofitel <res@sofitel.example>'));
+  assert.equal(r8.items.length, 1, 'the stay is created');
+  /* decoys 5 to 7 leave held bookings active */
+  await up(eml('Your Qantas booking DC1AAA', 'Mon, 8 Feb 2027 10:00:00 +1100', leg('QF520', 'Wednesday 17 February 2027', 'Sydney', 'SYD', '09:05', 'Brisbane', 'BNE', '10:35', { ref: 'DC1AAA' })));
+  await up(eml('Reminder: free cancellation ends soon', 'Wed, 10 Feb 2027 09:00:00 +1100', 'Hi Sam, a reminder about booking 6612000901 at Sofitel Brisbane Central.\nYou can still cancel free of charge until 14 February 2027. After that, cancellation fees apply.\nWe look forward to welcoming you on 16 February 2027.', 'Sofitel <res@sofitel.example>'));
+  await up(eml('Your cancellation request', 'Wed, 10 Feb 2027 12:00:00 +1100', 'Booking reference: DC1AAA\nWe could not process your cancellation request. Your booking remains confirmed and no changes were made.'));
+  await up(eml('Cancellation policy for your stay', 'Wed, 10 Feb 2027 13:00:00 +1100', 'Confirmation number: 6612000901\nCancellation policy: cancel before 6 pm on 15 February 2027 for a full refund. If cancelled later, the first night is charged.', 'Sofitel <res@sofitel.example>'));
+  await up(eml('Travel update for Sydney', 'Wed, 10 Feb 2027 10:00:00 +1100', 'Booking reference: DC1AAA\nGood news: your flight QF 520 on Wednesday 17 February 2027 is unaffected by the cancellations at Sydney today. No action is needed.'));
+  for (const i of await items()) assert.equal(i.status, 'active', `${i.title || i.details.flight} stays active`);
+  /* and a real one still cancels */
+  await up(eml('Your booking has been cancelled', 'Thu, 11 Feb 2027 09:00:00 +1100', 'Your booking at Sofitel Brisbane Central has been cancelled.\nConfirmation number: 6612000901\nCancellation confirmed at no charge.', 'Sofitel <res@sofitel.example>'));
+  assert.equal((await items()).find(i => i.kind === 'stay').status, 'cancelled');
+});
