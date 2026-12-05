@@ -8,7 +8,8 @@ const read = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
 const confs = () => { const ctx = { window: {} }; vm.runInNewContext(read('data/conferences.js'), ctx); return ctx.window.HOGGY_CONFERENCES; };
 
 test('home stats: exact counts, percentage rounded down, no padding', () => {
-  const C = confs(), day = '2026-11-11', up = C.filter(c => c.end >= day), s = homeStats(C, day);
+  const C = confs(), day = '2026-11-11', up = C.filter(c => c.end >= day && c.listing !== 'course'), s = homeStats(C, day);
+  assert.equal(s.courseDates, C.filter(c => c.end >= day && c.listing === 'course').length, 'course dates counted apart (item 8)'); assert.ok(s.courseDates > 0);
   assert.equal(s.conferences, up.length);
   assert.equal(s.countries, new Set(up.map(c => c.countryCode)).size);
   assert.equal(s.specialties, new Set(up.map(c => c.specialty)).size);
@@ -19,7 +20,7 @@ test('home stats: exact counts, percentage rounded down, no padding', () => {
   assert.ok(s.confirmedPct <= conf / up.length * 100 && s.confirmedPct > conf / up.length * 100 - 1, 'floor, never rounded up');
   const ev = { datesSourceUrl: 'https://x/2027', datesQuote: '1 January 2027', verifiedOn: '2026-01-01' };
   const t = homeStats([{ end: '2027-01-01', countryCode: 'AU', specialty: 'A', datesConfirmed: true, sourceUrl: 'https://x', ...ev }, { end: '2027-01-01', countryCode: 'AU', specialty: 'A', datesConfirmed: false }, { end: '2027-01-01', countryCode: 'NZ', specialty: 'B', datesConfirmed: false }], '2026-01-01');
-  assert.deepEqual(t, { conferences: 3, countries: 2, specialties: 2, confirmed: 1, confirmedPct: 33, unchecked: 0, uncheckedPct: 0, estimated: 2 });
+  assert.deepEqual(t, { conferences: 3, countries: 2, specialties: 2, confirmed: 1, confirmedPct: 33, unchecked: 0, uncheckedPct: 0, estimated: 2, courseDates: 0 });
   const u = homeStats([{ end: '2027-01-01', datesConfirmed: true, legacyConfirmed: true, sourceUrl: 'https://x' }, { end: '2027-01-01', datesConfirmed: true, sourceUrl: 'https://x', ...ev, legacyConfirmed: true }], '2026-01-01');
   assert.equal(u.confirmed, 0, 'legacy rows are never counted as confirmed, even with partial evidence'); assert.equal(u.unchecked, 2);
   assert.equal(homeStats([], day).confirmedPct, 0);

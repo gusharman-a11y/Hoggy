@@ -69,7 +69,7 @@ const icon = (n, c = 'ico') => `<svg class="${c}" viewBox="0 0 24 24" aria-hidde
 /* ---------- storage ---------- */
 const KEY = 'hoggy.v1';
 const defaults = () => ({
-  profile: { name: '', specialty: 'General Practice', country: 'Australia', city: 'Sydney', homeAirport: 'SYD', currency: 'AUD', cpdTarget: 50, cpdBody: 'RACGP', cpdYear: new Date().getFullYear(), inbox: 'dr-' + (crypto.randomUUID ? crypto.randomUUID().replace(/-/g, '').slice(0, 20) : uid() + uid()), theme: 'auto',
+  profile: { name: '', specialty: 'General Practice', country: 'Australia', city: 'Sydney', homeAirport: 'SYD', currency: 'AUD', cpdTarget: 50, cpdBody: '', cpdYear: new Date().getFullYear(), inbox: 'dr-' + (crypto.randomUUID ? crypto.randomUUID().replace(/-/g, '').slice(0, 20) : uid() + uid()), theme: 'auto',
     caps: {}, employer: {} },
   saved: [], trips: [], receipts: [], cpd: [], reviews: [], claims: {}, certs: []
 });
@@ -142,8 +142,25 @@ function ics(c) {
 }
 /* ---------- CPD ---------- */
 const NZ = window.HOGGY_CPD_NZ || null;
-const themeBoxes = () => NZ ? '<fieldset class="field" style="border:0;padding:0;margin:8px 0 0"><legend style="font-weight:600;margin-bottom:4px">Counts toward</legend>' + NZ.themes.map(([k, l]) => '<label style="display:inline-flex;gap:6px;margin:4px 14px 4px 0;font-weight:400"><input type="checkbox" name="theme" value="' + k + '"> ' + esc(l) + '</label>').join('') + '</fieldset>' : '';
-const themeKeys = f => NZ ? f.getAll('theme').filter(k => NZ.themes.some(t => t[0] === k)) : [];
+/* item 7: the Add entry sheet. Checkbox rows (box left, whole label right, 44 px); New Zealand's themes only for a doctor in New
+   Zealand; for Australia a required Type, the Medical Board's three kinds of CPD, totalled under the dial */
+/* the CPD page's country (r2b): the profile's once known; signed out, only an Australian or NZ time zone names one */
+const cpdPlace = () => profileKnown() ? HC.countryCodeOf(S.profile.country) : (tzHome() || { code: '' }).code;
+const nzDoc = () => cpdPlace() === 'NZ', auDoc = () => cpdPlace() === 'AU';
+/* r2b: New Zealand gets all six themes, Australia the four general ones (no Māori-specific rows), elsewhere none */
+const GENERAL_THEMES = ['cultural-safety', 'health-equity', 'professionalism', 'ethics'];
+const themeList = () => !NZ ? [] : nzDoc() ? NZ.themes : auDoc() ? NZ.themes.filter(t => GENERAL_THEMES.includes(t[0])) : [];
+const themeBoxes = () => themeList().length ? '<fieldset class="checks"><legend>Counts toward</legend>' + themeList().map(([k, l]) => '<label><input type="checkbox" name="theme" value="' + k + '"><span>' + esc(l) + '</span></label>').join('') + '</fieldset>' : '';
+const CPD_TYPES = [['edu', 'Educational'], ['review', 'Reviewing performance'], ['outcome', 'Measuring outcomes']];
+const cpdTypeField = () => auDoc() ? field('c4', 'Type', `<select id="c4" name="type" required><option value="">Choose…</option>${CPD_TYPES.map(([k, l]) => `<option value="${k}">${l}</option>`).join('')}</select>`) : '';
+const cpdTypeLabel = k => (CPD_TYPES.find(t => t[0] === k) || [, ''])[1];
+/* this year's hours by type; entries without one (older, or outside Australia) under "No type", so the parts add up to the dial */
+function cpdByType() {
+  const yr = String(S.profile.cpdYear), out = CPD_TYPES.map(([k, l]) => ({ k, l, h: 0 })).concat([{ k: '', l: 'No type', h: 0 }]);
+  for (const e of S.cpd) if (String(e.date).startsWith(yr)) (out.find(t => t.k === (CPD_TYPES.some(x => x[0] === e.type) ? e.type : '')) || out[3]).h += Number(e.hours || 0);
+  return out.filter(t => t.k || t.h);
+}
+const themeKeys = f => f.getAll('theme').filter(k => themeList().some(t => t[0] === k));
 function nzPanel() {
   if (!NZ) return '';
   const p = S.profile, b = NZ.bodies.find(x => x.id === p.nzBody) || NZ.bodies[0], yr = String(p.cpdYear);
@@ -174,6 +191,32 @@ function migrateSpecialty(p) {
   if (c) p.specialty = c; p.specV = SPEC_V; return true;
 }
 if (migrateSpecialty(S.profile)) { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { } }
+/* item 6: the college and home airport follow the doctor. At sign-up the specialty names the college and the state names the
+   home city and airport (QLD: Brisbane, BNE); a place outside Australia and New Zealand clears Sydney rather than keep it.
+   Saved profiles still carrying the old defaults (RACGP for every specialty) are put right once (profile.colV). */
+function profileFrom(pr) {
+  const SP = window.HoggySpecialties; if (!SP) return {};
+  const hm = SP.homeFor(pr.country, pr.region), out = { cpdBody: SP.collegeFor(pr.specialty, pr.country) };
+  if (hm) Object.assign(out, { city: hm.city, homeAirport: hm.airport });
+  else if (S.profile.city === 'Sydney' && S.profile.homeAirport === 'SYD') Object.assign(out, { city: '', homeAirport: '' });
+  return out;
+}
+/* M2 (r2b): Settings changed the specialty or country and the college is still the one Hoggy set (or none): set the new
+   one and return it (may be ''); a college the doctor typed is left alone. null = nothing changed */
+function collegeFollows(was, p) {
+  const SP = window.HoggySpecialties; if (!SP || (was.specialty === p.specialty && was.country === p.country)) return null;
+  const auto = SP.collegeFor(was.specialty, was.country);
+  if (p.cpdBody !== was.cpdBody || (was.cpdBody && was.cpdBody !== auto)) return null; /* typed now, or typed before */
+  const next = SP.collegeFor(p.specialty, p.country); if (next === p.cpdBody) return null;
+  p.cpdBody = next; return next;
+}
+function migrateCollege(p) {
+  const SP = window.HoggySpecialties; if (!p || p.colV || !SP) return false;
+  if (p.cpdBody === 'RACGP' && p.specialty !== 'General Practice') p.cpdBody = SP.collegeFor(p.specialty, p.country);
+  else if (p.cpdBody === 'RACGP' && !p.name && p.specialty === 'General Practice' && p.city === 'Sydney' && p.homeAirport === 'SYD') p.cpdBody = ''; /* the old signed-out default */
+  p.colV = 1; return true;
+}
+if (migrateCollege(S.profile)) { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { } }
 const FILES = new Set(); const UNSAVED = new Set(); let FILES_LOADED = false;
 const RH = { 'X-Requested-With': 'hoggy' };
 const fileUrl = (k, name) => '/api/rfile/' + encodeURIComponent(k) + (name ? '?name=' + encodeURIComponent(name) : '');
@@ -284,7 +327,7 @@ function onScroll() { const h = $('#main h1'), y = h ? h.getBoundingClientRect()
 const FS = { open: false, route: '' };
 function filterSheet(on, focus) {
   if (on && !FS.open) pushModal('filters');
-  else if (!on && MODAL.kind === 'filters') { MODAL.kind = null; if (history.state && history.state.hoggySheet === 'filters') history.back(); }
+  else if (!on && MODAL.kind === 'filters') { MODAL.kind = null; if (history.state && history.state.hoggySheet === 'filters') { MODAL.stale = location.href; history.back(); } }
   FS.open = !!on; document.body.classList.toggle('filters-open', FS.open);
   const b = $('[data-act=filters]'); if (b) b.setAttribute('aria-expanded', String(FS.open));
   if (focus) { const t = FS.open ? $('#fsheet select, #fsheet input') : b; if (t) t.focus({ preventScroll: true }); }
@@ -950,7 +993,11 @@ function planCosts(t, c) {
 /* upcoming conferences, soonest first: worked out once per list and day (Home and Discover ask many times per render).
    A copy each time, as before, so callers may sort or filter it. */
 const UPC = { key: '', list: [] };
-const upcoming = () => { const d = today(), k = d + '|' + CONFS.length + '|' + (CONFS[0] && CONFS[0].id); if (UPC.key !== k) { UPC.key = k; UPC.list = CONFS.filter(c => c.end >= d).sort((a, b) => a.start.localeCompare(b.start)); } return UPC.list.slice(); };
+const upcomingAll = () => { const d = today(), k = d + '|' + CONFS.length + '|' + (CONFS[0] && CONFS[0].id); if (UPC.key !== k) { UPC.key = k; UPC.all = CONFS.filter(c => c.end >= d).sort((a, b) => a.start.localeCompare(b.start)); UPC.list = UPC.all.filter(c => !isCourseDate(c)); UPC.en = UPC.list.filter(inLang); } return UPC.all.slice(); };
+/* conferences only: a row tagged listing "course" is one date of a course (item 8). Shelves, counts and Discover's list use
+   this; a search finds course dates and shows each course once, with its dates (courseDateCards) */
+const upcoming = () => { upcomingAll(); return (langAll() ? UPC.list : UPC.en).slice(); };
+const isCourseDate = c => window.HoggyStats.isCourseDate(c);
 /* ---------- local first (improve item 4) ----------
    Scope "Australia & NZ" (the default for an AU/NZ doctor, or signed out in an AU/NZ time zone, or when the time zone is
    unknown) or "Anywhere". One switch on Home and Discover; the choice is remembered on this device. Shelves put the
@@ -966,6 +1013,12 @@ function scope() {
   return window.HoggyStats.defaultScope({ known: profileKnown(), country: S.profile.country, timeZone: timeZone() });
 }
 const setScope = v => { try { localStorage.setItem(SCOPE_KEY, v === 'ANZ' ? 'ANZ' : 'any'); } catch (e) { } };
+/* item 19 (r2b): English or not stated by default (the server adds `lang` to a row whose name is in another language);
+   one switch shows every language. An Australian or New Zealand row always shows */
+const LANG_KEY = 'hoggy.lang';
+const langAll = () => { try { return localStorage.getItem(LANG_KEY) === 'any'; } catch (e) { return false; } };
+const setLangAll = on => { try { on ? localStorage.setItem(LANG_KEY, 'any') : localStorage.removeItem(LANG_KEY); } catch (e) { } UPC.key = ''; };
+const inLang = c => !c.lang || c.lang === 'en' || isANZ(c);
 /* a date-ordered list, local first (stable), cut to the scope */
 const localFirst = L => window.HoggyStats.localOrder(L, homePlace());
 const inScope = L => localFirst(scope() === 'ANZ' ? L.filter(isANZ) : L);
@@ -975,13 +1028,13 @@ const holCode = () => { const r = myRegion(), c = homePlace(); return r && HOL.s
 const matchScore = c => (c.specialty === S.profile.specialty ? 50 : 0) + (c.country === homeCountry() ? 25 : 0) + (c.region === 'Asia-Pacific' ? 5 : 0) + c.cpdHours;
 const VIEWS = {
   home() {
-    const p = S.profile, trips = S.trips.filter(t => t.status === 'planned').sort((a, b) => ofTrip(a).start.localeCompare(ofTrip(b).start)), next = trips.find(t => ofTrip(t).end >= today()) || trips[0];
+    const p = S.profile, trips = S.trips.filter(t => t.status === 'planned' && ofTrip(t)).sort((a, b) => ofTrip(a).start.localeCompare(ofTrip(b).start)), next = trips.find(t => ofTrip(t).end >= today()) || trips[0];
     const cap = S.receipts.filter(r => r.status === 'captured'), unclaimed = cap.reduce((a, r) => a + homeAmt(r), 0), pending = S.receipts.filter(r => r.status === 'claimed').reduce((a, r) => a + homeAmt(r), 0);
     const tot = cpdTotal(), pct = Math.min(100, Math.round(tot / (p.cpdTarget || 1) * 100));
     const active = S.trips.length || S.receipts.length || S.cpd.length || S.certs.length || inHosp() || NET.user;
     const fresh = S.onboard && !S.onboard.dismissed;
     const crs = certRows(), nextCert = crs.find(x => x.expires && x.st !== 'expired') || crs[0];
-    const HS = window.HoggyStats, st = HS ? HS.homeStats(CONFS, today()) : null, examples = HS ? (scope() === 'ANZ' ? localFirst(HS.exampleConfs(CONFS.filter(isANZ), today(), 12)) : HS.exampleConfs(CONFS, today(), 12)) : inScope(upcoming()).slice(0, 12), n = v => Number(v).toLocaleString('en-AU');
+    const HS = window.HoggyStats, st = HS ? HS.homeStats(CONFS, HS.countDay()) : null, examples = HS ? (scope() === 'ANZ' ? localFirst(HS.exampleConfs(CONFS.filter(isANZ), today(), 12, homePlace())) : HS.exampleConfs(langAll() ? CONFS : CONFS.filter(inLang), today(), 12)) : inScope(upcoming()).slice(0, 12), n = v => Number(v).toLocaleString('en-AU');
     const ct = COURSES.loaded ? HC.courseTotals(COURSES.summary, COURSES.cat) : null;
     const search = `<form class="hero-search" id="heroSearch" role="search"><label class="search">${icon('search')}<span class="sr-only">Search conferences and courses</span><input id="hq" type="search" name="q" placeholder="Specialty, city or name" autocomplete="off"></label><button class="btn primary" type="submit">Search</button></form>`;
     /* shelves (Spotify): one row each, swipe sideways, nothing at all when a row would be empty */
@@ -1006,7 +1059,7 @@ const VIEWS = {
     const savedL = S.saved.map(byId).filter(Boolean).slice(0, 12);
     const dash = `<section class="hero hero-dash"><p class="kicker">${esc(new Date().toLocaleDateString('en-AU', { weekday: 'long', day: 'numeric', month: 'long' }))}</p><h1>${fresh ? 'Welcome' : 'Welcome back'}${p.name ? ', ' + esc(firstName(p.name)) : ''}.</h1>${search}</section>
     ${getStarted()}${remindCard()}${hospHome()}<div class="dash">${nextBox}
-      <a class="dash-tile dash-cpd" href="#/cpd">${dialSvg(pct)}<div><span class="lbl">CPD ${esc(p.cpdYear)}${p.cpdBody ? ' · ' + esc(p.cpdBody) : ''}</span><b class="fig">${count(tot, String(tot))}<small>of ${esc(p.cpdTarget)} h</small></b><span class="dash-s">${left ? esc(left) + ' hours to go' : 'Target reached'}</span></div></a>
+      <a class="dash-tile dash-cpd" href="#/cpd">${dialSvg(pct)}<div><span class="lbl">CPD ${esc(p.cpdYear)} · ${esc(p.cpdBody || 'set your college')}</span><b class="fig">${count(tot, String(tot))}<small>of ${esc(p.cpdTarget)} h</small></b><span class="dash-s">${left ? esc(left) + ' hours to go' : 'Target reached'}</span></div></a>
       <a class="dash-tile" href="#/certs"><span class="lbl">Certificates</span><b class="fig">${count(crs.length)}</b><span class="dash-s">${nextCert && nextCert.expires ? esc(nextCert.short) + (nextCert.st === 'expired' ? ' expired ' : ' due ') + esc(fmtD(nextCert.expires)) : 'Add certificate'}</span></a>
       <a class="dash-tile" href="#/claims"><span class="lbl">Not yet claimed</span><b class="fig sm">${money(unclaimed)}</b><span class="dash-s">${plural(cap.length, 'receipt')} waiting</span></a>
       <a class="dash-tile" href="#/claims"><span class="lbl">Awaiting reimbursement</span><b class="fig sm">${money(pending)}</b><span class="dash-s">Submitted</span></a></div>
@@ -1033,7 +1086,7 @@ const VIEWS = {
     const how = `<section class="how" id="how" tabindex="-1" aria-labelledby="howH"><div class="section"><h2 id="howH">How it works</h2></div>
       <ol class="steps">${steps.map(([ic, t, d], i) => `<li class="step"><span class="step-n" aria-hidden="true">0${i + 1}</span>${vis[i]}<h3>${t}</h3><p>${d}</p></li>`).join('')}</ol></section>`;
     const live = DATA.ready && st && st.conferences ? `<section class="live" aria-labelledby="liveH"><div class="live-head"><h2 id="liveH">By the numbers</h2></div>
-      <dl class="live-grid"><div><dt>Upcoming conferences</dt><dd>${count(st.conferences)}</dd></div><div><dt>Countries</dt><dd>${count(st.countries)}</dd></div><div><dt>Specialties</dt><dd>${count(st.specialties)}</dd></div>${ct && ct.sessions ? `<div><dt>Course sessions</dt><dd>${count(ct.sessions)}<span class="live-sub">${n(ct.types)} course types · ${n(ct.countries)} countries</span></dd></div>` : ''}
+      <dl class="live-grid"><div><dt>Upcoming conferences</dt><dd>${count(st.conferences)}${st.courseDates ? `<span class="live-sub">${n(st.courseDates)} course dates</span>` : ''}</dd></div><div><dt>Countries</dt><dd>${count(st.countries)}</dd></div><div><dt>Specialties</dt><dd>${count(st.specialties)}</dd></div>${ct && ct.sessions ? `<div><dt>Course sessions</dt><dd>${count(ct.sessions)}<span class="live-sub">${n(ct.types)} course types · ${n(ct.countries)} countries</span></dd></div>` : ''}
       <div class="live-dates"><dt>Conference dates</dt><dd class="split-bar" aria-hidden="true"><i class="ok" style="flex:${st.confirmed}"></i><i class="mid" style="flex:${st.unchecked}"></i><i class="est" style="flex:${st.estimated}"></i></dd><dd class="split"><span class="ok"><b>${n(st.confirmed)}</b> confirmed</span><span class="mid"><b>${n(st.unchecked)}</b> re-checking</span><span class="est"><b>${n(st.estimated)}</b> estimates</span></dd></div></dl></section>` : '';
     const ex = !(DATA.ready || (DATA.part && homeEarly())) ? skelShelf('Coming up', 'exH') : shelf(examples.every(c => dateEv(c) === 'confirmed') ? 'Coming up, dates confirmed' : 'Coming up', examples.slice(0, 10).map(c => card(c, null, 'tall')).join(''), '<a href="#/discover">Show all</a>', 'exH');
     const top = topSection(); /* nothing at all until a series has 3 reviews */
@@ -1043,16 +1096,16 @@ const VIEWS = {
   discover() {
     { const hq = hashParts().q, d = hq.get('do'), sp = hq.get('spec'), ho = hq.get('hol'); readDiscHash(hq); if (d != null) UI.do = HT && HT.INTERESTS.some(i => i.key === d) ? d : ''; if (sp) UI.spec = !DATA.ready || CONFS.some(c => c.specialty === sp) ? sp : 'All'; if (ho) UI.hol = HOL.length ? ho : ''; }
     const ctry = [...new Set(CONFS.map(c => c.country))].sort();
-    const HS = window.HoggyStats, ds = HS && HS.discoverSummary ? HS.discoverSummary(CONFS, today()) : null, n = v => Number(v).toLocaleString('en-AU');
-    const sub = !DATA.ready ? '&nbsp;' : ds && ds.conferences ? `${n(ds.conferences)} conferences · ${n(ds.countries)} countries` : `${n(upcoming().length)} conferences`;
+    const HS = window.HoggyStats, ds = HS && HS.discoverSummary ? HS.discoverSummary(CONFS, HS.countDay()) : null, n = v => Number(v).toLocaleString('en-AU');
+    const sub = !DATA.ready ? '&nbsp;' : ds && ds.conferences ? `${n(ds.conferences)} conferences${ds.courseDates ? ` · ${n(ds.courseDates)} course dates` : ''} · ${n(ds.countries)} countries` : `${n(upcoming().length)} conferences`;
     return `<div class="page-head"><div><h1>Discover</h1><p class="note">${sub}</p></div><a class="btn sm ghost" href="#/list-event">List your event</a></div>${segToggle('discover')}
     <div class="filters"><div class="spill" role="search">${icon('search')}<div class="spill-t"><label class="search"><span class="sr-only">Search conferences and courses</span><input id="q" type="search" placeholder="Where to?" autocomplete="off"></label><button type="button" class="spill-sub" id="spillSub" data-act="searchsheet" aria-haspopup="dialog">${esc(subLine())}</button></div>
       <button type="button" class="spill-f" data-act="filters" aria-expanded="${FS.open}" aria-controls="fsheet" aria-label="Filters">${icon('sliders')}<span class="badge" id="fN" hidden></span></button></div>
       ${HT ? `<div class="irow" id="doChips" role="group" aria-label="Make a trip of it">${interestRow(UI.do)}</div>` : ''}
       <div class="fsheet modal" id="fsheet" role="group" aria-label="Filters"><div class="fsheet-head"><span class="grab" aria-hidden="true"></span><h2>Filters</h2><button type="button" class="icon-btn" data-act="filtersclose" aria-label="Close filters">${icon('x')}</button></div>
         <div class="fgroup"><h3 id="fRegionL">Region</h3><div class="segc" id="fRegion" role="group" aria-labelledby="fRegionL">${[['AU', 'AU', 'Australia'], ['NZ', 'NZ', 'New Zealand'], ['Asia', 'Asia', 'Asia'], ['Europe', 'Europe', 'Europe'], ['', 'Anywhere', 'Anywhere']].map(([v, l, t]) => `<button type="button" data-act="fset" data-k="region" data-v="${v}" title="${t}" aria-pressed="false">${l}</button>`).join('')}</div></div>
-        <div class="fgroup"><h3 id="fMonthL">Month</h3>${monthChips('fMonthL')}</div>
-        <div class="fgroup"><label class="switch"><span>CPD hours published</span><input type="checkbox" role="switch" id="fCpd" data-fk="cpd"></label>${HOL.length ? '<label class="switch"><span>In AU or NZ school holidays</span><input type="checkbox" role="switch" id="fHolT" data-fk="hol"></label>' : ''}</div>
+        <div class="fgroup"><h3 id="fMonthL">When</h3>${whenPicker('fMonthL', 'fW')}</div>
+        <div class="fgroup"><label class="switch"><span>English or not stated</span><input type="checkbox" role="switch" id="fLang" data-lang ${langAll() ? '' : 'checked'}></label><label class="switch"><span>CPD hours published</span><input type="checkbox" role="switch" id="fCpd" data-fk="cpd"></label>${HOL.length ? '<label class="switch"><span>In AU or NZ school holidays</span><input type="checkbox" role="switch" id="fHolT" data-fk="hol"></label>' : ''}</div>
         <div class="fgroup"><h3 id="fSpecL">Specialty</h3>${specPicker()}</div>
         <div class="fgroup"><h3>More</h3><div class="more-sel">${moreSel('fCountry', 'Country', 'country', `<option value="">All countries</option>${ctry.map(r => `<option>${esc(r)}</option>`).join('')}`)}
           ${HOL.length ? moreSel('fHol', 'School holidays', 'hol', `<option value="">Any time of year</option><option value="ANZ">In any AU or NZ school holidays</option><option value="AU">In any Australian school holidays</option>${HOL.map(r => `<option value="${esc(r.code)}">In ${esc(r.name)} school holidays</option>`).join('')}`) : ''}
@@ -1062,7 +1115,7 @@ const VIEWS = {
     <div class="scrim m" data-act="filtersclose"></div>
     <section id="browse" aria-labelledby="brH"><div class="section"><h2 id="brH">Browse by specialty</h2><button type="button" class="linkbtn tile-more" data-act="browseall" aria-expanded="${UI.browseAll}">${UI.browseAll ? 'Show fewer' : 'Show all'}</button></div><div class="tiles">${browseTiles()}</div></section>
     <section id="topList" class="toplist" aria-labelledby="topH" hidden></section>
-    <div class="section"><h2 id="resH">Conferences</h2><span class="count" id="count" role="status"></span></div><div class="scope-row" id="scopeRow">${scopeSwitch()}</div><p class="note qnote" id="qnote" hidden></p><div class="grid" id="results" aria-labelledby="resH"></div>`;
+    <div class="section"><h2 id="resH">Conferences</h2><span class="count" id="count" role="status"></span></div><div class="scope-row" id="scopeRow">${scopeSwitch()}</div><p class="note qnote" id="qnote" hidden></p><p class="note" id="langnote" hidden></p><div class="grid" id="results" aria-labelledby="resH"></div>`;
   },
   wallet() {
     const p = S.profile, cap = S.receipts.filter(r => r.status === 'captured'), unclaimed = cap.reduce((a, r) => a + homeAmt(r), 0), pending = S.receipts.filter(r => r.status === 'claimed').reduce((a, r) => a + homeAmt(r), 0);
@@ -1080,10 +1133,12 @@ const VIEWS = {
   },
   trips() {
     const hp = hashParts().parts; if (hp[1]) return tripPage(hp[1], hp[2]);
-    const ts = S.trips.slice().sort((a, b) => ofTrip(a).start.localeCompare(ofTrip(b).start));
+    /* N4 (r2): a trip whose conference is not in the list (the list could not load at all) is not drawn; one line says so */
+    const ts = S.trips.filter(t => ofTrip(t)).sort((a, b) => ofTrip(a).start.localeCompare(ofTrip(b).start)), lost = S.trips.length - ts.length;
     const unfiled = (IT.items || []).filter(i => !i.tripId && i.status !== 'cancelled').length;
     return `<div class="page-head"><div><h1>Trips</h1></div><a class="btn primary" href="#/discover">${icon('plus')} Add conference</a></div>` +
       (unfiled ? `<button class="it-banner" data-act="it-unfiled">${icon('check')}<span>${plural(unfiled, 'booking')} without a trip</span></button>` : '') +
+      (lost ? `<div class="empty trips-fail" role="status"><h2>Can\u2019t load trips</h2><p style="margin-top:16px"><button class="btn primary" data-act="retry">Try again</button></p></div>` : '') +
       (ts.length ? ts.map(t => { const c = ofTrip(t), spent = S.receipts.filter(r => r.tripId === t.id).reduce((a, r) => a + homeAmt(r), 0), booked = (t.bookings || []).reduce((a, b) => a + Number(b.amount || 0), 0);
         const d = HC.daysBetween(today(), c.start), when = t.status === 'attended' ? '' : d > 0 ? `in ${plural(d, 'day')}` : c.end >= today() ? 'on now' : '';
         const nu = HI ? nextUp(t) : '', rc = toCheck(t);
@@ -1092,7 +1147,7 @@ const VIEWS = {
           ${nu ? `<p class="next-up"><span class="lbl">Next up</span> ${esc(nu)}</p>` : ''}
           <dl class="ledger"><div><dt>Booked</dt><dd>${money(booked)}</dd></div><div><dt>Receipts</dt><dd>${money(spent)}</dd></div></dl>
           <div class="row ticket-acts"><button class="btn sm" data-act="open" data-id="${esc(c.id)}">Details</button>${t.status === 'planned' ? `<button class="btn sm primary" data-act="attend" data-id="${esc(t.id)}">Mark attended</button>` : ''}<button class="btn sm danger" data-act="rmtrip" data-id="${esc(t.id)}">Remove</button></div></div></div></article>`; }).join('')
-        : `<div class="empty"><h2>No trips yet</h2><p style="margin-top:16px"><a class="btn primary" href="#/discover">Find conferences</a></p></div>`) +
+        : lost ? '' : `<div class="empty"><h2>No trips yet</h2><p style="margin-top:16px"><a class="btn primary" href="#/discover">Find conferences</a></p></div>`) +
       `<p class="note">You book with Google Flights and Booking.com.</p>`;
   },
   receipts() {
@@ -1128,7 +1183,7 @@ const VIEWS = {
     /* the doctor's specialty (any, when it has none coming), in scope, local first, published CPD hours first */
     const futS = upcoming().filter(c => c.specialty === p.specialty), fut = inScope(futS.length ? futS : upcoming()).map((c, i) => [c, i]).sort((a, b) => ((b[0].cpdVerified && b[0].cpdHours) ? 1 : 0) - ((a[0].cpdVerified && a[0].cpdHours) ? 1 : 0) || a[1] - b[1]).map(x => x[0]).slice(0, 4);
     return `<div class="page-head"><div><h1>CPD</h1></div><div class="row"><button class="btn" data-act="exportcpd">Export log</button><button class="btn primary" data-act="addcpd">${icon('plus')} Add entry</button></div></div>${walletNav('cpd')}
-    <div class="cols"><div class="panel"><div class="cpd-top">${dialSvg(pct, 'lg')}<div><b class="fig xl">${count(tot, String(tot))}<small>of ${esc(p.cpdTarget)} hrs</small></b><h2>${esc(p.cpdYear)} target · ${esc(p.cpdBody || 'your college')}</h2><p class="muted">${left ? `${left} hours to go.` : 'Target reached.'}</p><p class="note">Weighting: check your college · <a class="u" href="#/settings">Edit target</a></p></div></div>
+    <div class="cols"><div class="panel"><div class="cpd-top">${dialSvg(pct, 'lg')}<div><b class="fig xl">${count(tot, String(tot))}<small>of ${esc(p.cpdTarget)} hrs</small></b><h2>${esc(p.cpdYear)} target · ${p.cpdBody ? esc(p.cpdBody) : '<a class="u" href="#/settings">set your college</a>'}</h2><p class="muted">${left ? `${left} hours to go.` : 'Target reached.'}</p>${auDoc() ? `<dl class="cpd-types">${cpdByType().map(t => `<div><dt>${esc(t.l)}</dt><dd>${esc(t.h)} h</dd></div>`).join('')}</dl>` : ''}<p class="note">Weighting: check your college · <a class="u" href="#/settings">Edit target</a></p></div></div>
       <h2 class="sub-h">Log</h2>${es.length ? `<table class="log"><thead><tr><th>Date</th><th>Activity</th><th>Source</th><th style="text-align:right">Hours</th><th></th></tr></thead><tbody>${es.map(e => `<tr><td>${esc(fmtD(e.date))}</td><td>${esc(e.title)}</td><td><span class="tag">${esc(e.source)}</span></td><td style="text-align:right;font-weight:700">${esc(e.hours)}</td><td><button class="icon-btn" data-act="rmcpd" data-id="${esc(e.id)}" aria-label="Delete entry">${icon('x')}</button></td></tr>`).join('')}</tbody></table>` : '<div class="empty"><h2>No hours logged</h2><p style="margin-top:16px"><button class="btn primary" data-act="addcpd">Add entry</button></p></div>'}</div>
     <div><div class="panel"><h2>Upcoming CPD</h2><div class="list">${fut.map(c => `<div class="li" style="cursor:pointer" tabindex="0" role="button" data-act="open" data-id="${esc(c.id)}"><div class="thumb plate-thumb">${plate(c, 'mini')}</div><div class="grow"><div class="t">${esc(c.name)}</div><div class="s">${esc(c.city)} · ${esc(range(c))}</div></div><span class="tag">${c.cpdVerified && c.cpdHours ? esc(c.cpdHours) + 'h' : 'CPD?'}</span></div>`).join('')}</div></div></div></div>${nzPanel()}`;
   },
@@ -1201,7 +1256,7 @@ const commercialPill = x => x && x.providerType === 'commercial' ? '<span class=
 /* "Box Hill, VIC" in Australia and New Zealand; "Leiden, Netherlands" elsewhere */
 const placeOf = s => ['AU', 'NZ'].includes(s.country) ? `${s.city}, ${s.region}` : `${s.city}, ${HC.countryName(s.country)}`;
 /* place = where the list is looking; '' and 'any' mean everywhere / any language */
-function courseCard(c, place = listPlace(), lang = CUI.listLang, size = 'card') {
+function courseCard(c, place = listPlace(), lang = CUI.listLang, size = 'card', more = null) {
   const sum = COURSES.summary[c.id], k = HC.countFor(sum, place, lang), all = HC.countFor(sum, '', 'any'), v = HC.validityOf(c), eq = HC.equivalentLabel(COURSES.cat, c), body = HC.bodyLabel(c.id);
   const where = place ? HC.placeLabel(place) : '';
   const line = k.n ? `${plural(k.n, 'upcoming session')}${where ? ' in ' + esc(where) : ''}` : all.n ? `${plural(all.n, 'upcoming session')} elsewhere` : 'Dates: check provider';
@@ -1209,7 +1264,7 @@ function courseCard(c, place = listPlace(), lang = CUI.listLang, size = 'card') 
     <div class="art">${coursePlate(c, size)}</div>
     <div class="card-body"><p class="card-when">${k.n ? '<b>Next ' + esc(fmtD(k.next)) + '</b>' + (k.city ? ' · ' + esc(k.city) : '') : all.n ? '<b>Next ' + esc(fmtD(all.next)) + '</b>' + (all.city ? ' · ' + esc(all.city) : '') : 'Check provider'}</p><h3><a class="card-link" href="#/courses/${esc(c.id)}">${esc(c.name)}</a></h3>
     <p class="card-where">${body ? esc(body) + ' · ' : eq ? esc(eq) + ' · ' : ''}${line}</p>
-    <div class="card-meta"><span class="tag">Course</span>${v ? `<span class="tag">Certificate ${esc(v.years)} years</span>` : ''}${commercialPill(c)}</div></div></article>`;
+    <div class="card-meta"><span class="tag">Course</span>${v ? `<span class="tag">Certificate ${esc(v.years)} years</span>` : ''}${commercialPill(c)}${more ? `<button type="button" class="linkbtn more-dates" data-act="coursedates" data-id="${esc(more.key)}">+${plural(more.rows.length, 'listed date')}</button>` : ''}</div></div></article>`;
 }
 /* reminder card for Home (and the Courses page): certificates due within 6 months or expired.
    TODO(D3): outbound email reminders (6 and 3 months before expiry, and on expiry) need an email provider and sender domain
@@ -1446,17 +1501,29 @@ function drawTopList() {
   el.innerHTML = head + (shown.length ? `<ol class="toprank">${shown.map((x, i) => `<li><span class="rank" aria-hidden="true">${i + 1}</span>${topCard(x, 'card')}</li>`).join('')}</ol>`
     : `<p class="note top-empty">None with 3 reviews yet · <button type="button" class="linkbtn" data-act="topfind">Review one</button></p>`);
 }
-const UI = { hol: '', confirmed: '', limit: 48, q: '', spec: 'All', region: '', country: '', city: '', month: '', cpd: 0, sort: 'date', do: '', browseAll: false };
+const UI = { hol: '', confirmed: '', limit: 48, q: '', spec: 'All', region: '', country: '', city: '', when: '', from: '', to: '', cpd: 0, sort: 'date', do: '', browseAll: false };
 /* ---------- Discover: the search pill, the Where/When/Specialty sheet, the filter sheet, specialty tiles ----------
    One state (UI) behind every control; buttons carry data-act="fset" with a key and value, and syncFilters() redraws them. */
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const REGIONS = [['AU', 'Australia'], ['NZ', 'New Zealand'], ['Asia', 'Asia'], ['Europe', 'Europe'], ['North America', 'North America'], ['Latin America', 'Latin America'], ['Middle East', 'Middle East'], ['Africa', 'Africa']];
 const whereKey = () => UI.city ? 'city:' + UI.city : UI.country ? 'country:' + UI.country : UI.region ? 'region:' + UI.region : '';
 const whereLabel = () => UI.city || UI.country || (REGIONS.find(r => r[0] === UI.region) || [, ''])[1];
-const subLine = () => [whereLabel(), UI.month !== '' ? new Date(2027, +UI.month, 1).toLocaleDateString('en-AU', { month: 'long' }) : 'Any month', UI.spec !== 'All' ? UI.spec : 'Any specialty'].filter(Boolean).join(' · ');
+const subLine = () => [whereLabel(), whenLabel(), UI.spec !== 'All' ? UI.spec : 'Any specialty'].filter(Boolean).join(' · ');
+/* When (item 9): a quick choice or a month range; months carry their year unless it is this one ("Dec", "Mar 2027") */
+const WHEN = [['', 'Any time'], ['n3', 'Next 3 months'], ['n6', 'Next 6 months'], ['ty', 'This year'], ['ny', 'Next year']];
+const ymLabel = ym => { const [y, m] = String(ym).split('-'); return MONTHS[+m - 1] + (+y === new Date().getFullYear() ? '' : ' ' + y); };
+function whenLabel() {
+  if (UI.from || UI.to) { const [lo, hi] = UI.from && UI.to && UI.to < UI.from ? [UI.to, UI.from] : [UI.from, UI.to], a = lo && ymLabel(lo), b = hi && ymLabel(hi); return a && b ? (a === b ? a : `${a} – ${b}`) : a ? 'From ' + a : 'Until ' + b; }
+  return (WHEN.find(w => w[0] === UI.when) || WHEN[0])[1];
+}
+const whenOn = () => !!(UI.when || UI.from || UI.to);
+/* the months a range can name: this month to the last month any conference starts in */
+function ymList() { const d = new Date(), last = upcoming().reduce((a, c) => c.start > a ? c.start : a, ''), out = []; let y = d.getFullYear(), m = d.getMonth(); for (let i = 0; i < 48; i++) { const ym = `${y}-${String(m + 1).padStart(2, '0')}`; if (last && ym > last.slice(0, 7)) break; out.push(ym); if (++m > 11) { m = 0; y++; } } return out; }
+const whenPicker = (lab, id) => { const o = ymList().map(x => `<option value="${x}">${esc(ymLabel(x))}</option>`).join('');
+  return `<div class="wchips" role="group" aria-labelledby="${lab}">${WHEN.map(([v, l]) => `<button type="button" class="chip" data-act="fset" data-k="when" data-v="${v}" aria-pressed="false">${l}</button>`).join('')}</div>
+  <div class="more-sel when-range">${moreSel(id + 'From', 'From', 'from', '<option value="">Any month</option>' + o)}${moreSel(id + 'To', 'To', 'to', '<option value="">Any month</option>' + o)}</div>`; };
 const inRegion = (c, r) => r === 'AU' || r === 'NZ' ? c.countryCode === r : r === 'Asia' ? c.region === 'Asia-Pacific' && c.countryCode !== 'AU' && c.countryCode !== 'NZ' : c.region === r;
 const specCounts = () => { const m = new Map(); for (const c of upcoming()) m.set(c.specialty, (m.get(c.specialty) || 0) + 1); return m; };
-const monthChips = lab => `<div class="mchips" role="group" aria-labelledby="${lab}">${MONTHS.map((m, i) => `<button type="button" class="chip" data-act="fset" data-k="month" data-v="${i}" aria-pressed="false">${esc(m)}</button>`).join('')}</div>`;
 const specPicker = () => { const m = specCounts(), specs = [...m.keys()].sort();
   return `<label class="search fsearch">${icon('search')}<span class="sr-only">Find a specialty</span><input type="search" data-specq placeholder="Search specialties" autocomplete="off"></label>
   <ul class="slist">${['All', ...specs].map(s => `<li><button type="button" data-act="fset" data-k="spec" data-v="${esc(s)}" aria-pressed="false">${s === 'All' ? 'All specialties' : esc(s)}<small>${(s === 'All' ? upcoming().length : m.get(s)).toLocaleString('en-AU')}</small></button></li>`).join('')}</ul>`; };
@@ -1467,10 +1534,10 @@ function browseTiles() {
   return (UI.browseAll ? top : top.slice(0, 8)).map(s => { const pal = ART ? ART.palette(s) : ['', '#EAE3D5', '#15130F'], ex = upcoming().find(c => c.specialty === s && dateEv(c) !== 'estimated') || upcoming().find(c => c.specialty === s);
     return `<button type="button" class="tile" data-act="fset" data-k="spec" data-v="${esc(s)}" style="--tg:${pal[1]};--ti:${pal[2]}"><span>${esc(s)}</span>${ex ? `<div class="tile-art" aria-hidden="true">${plate(ex, 'tall')}</div>` : ''}</button>`; }).join('');
 }
-const filtersOn = () => !!(UI.q.trim() || UI.spec !== 'All' || UI.do || UI.region || UI.country || UI.city || UI.month !== '' || UI.hol || UI.cpd || UI.confirmed);
+const filtersOn = () => !!(UI.q.trim() || UI.spec !== 'All' || UI.do || UI.region || UI.country || UI.city || whenOn() || UI.hol || UI.cpd || UI.confirmed);
 function setFilter(k, v) {
   if (k === 'spec') UI.spec = UI.spec === v && v !== 'All' ? 'All' : v;
-  else if (k === 'month') UI.month = String(UI.month) === v ? '' : v;
+  else if (k === 'when') Object.assign(UI, { when: UI.when === v ? '' : v, from: '', to: '' });
   else if (k === 'region') Object.assign(UI, { region: v, country: '', city: '' });
   else if (k === 'where') { const [t, ...r] = v.split(':'), x = r.join(':'); Object.assign(UI, { region: '', country: '', city: '' }); if (v && whereKey() !== v) UI[t] = x; }
   UI.limit = 48; syncFilters(); results();
@@ -1478,12 +1545,12 @@ function setFilter(k, v) {
 function syncFilters() {
   const wk = whereKey();
   document.querySelectorAll('[data-act=fset]').forEach(b => { const k = b.dataset.k, v = b.dataset.v;
-    const on = k === 'spec' ? UI.spec === v : k === 'month' ? String(UI.month) === v : k === 'region' ? (v ? wk === 'region:' + v : !wk) : k === 'where' ? wk === v : false;
+    const on = k === 'spec' ? UI.spec === v : k === 'when' ? !UI.from && !UI.to && UI.when === v : k === 'region' ? (v ? wk === 'region:' + v : !wk) : k === 'where' ? wk === v : false;
     b.setAttribute('aria-pressed', String(on)); });
-  document.querySelectorAll('input[data-fk]').forEach(i => { i.checked = !!UI[i.dataset.fk]; });
+  document.querySelectorAll('input[data-fk]').forEach(i => { i.checked = !!UI[i.dataset.fk]; }); { const lg = $('#fLang'); if (lg) lg.checked = !langAll(); }
   document.querySelectorAll('select[data-fsel]').forEach(s => { s.value = String(UI[s.dataset.fsel]); });
   document.querySelectorAll('[data-do]').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.do === UI.do)));
-  const sl = $('#spillSub'); if (sl) sl.textContent = subLine(); const sw = $('#sWhenV'), sp = $('#sSpecV'); if (sw) sw.textContent = UI.month !== '' ? MONTHS[+UI.month] : 'Any month'; if (sp) sp.textContent = UI.spec !== 'All' ? UI.spec : 'Any specialty';
+  const sl = $('#spillSub'); if (sl) sl.textContent = subLine(); const sw = $('#sWhenV'), sp = $('#sSpecV'); if (sw) sw.textContent = whenLabel(); if (sp) sp.textContent = UI.spec !== 'All' ? UI.spec : 'Any specialty';
 }
 /* the pill's second line opens Where, When and Specialty in one sheet (Airbnb) */
 function whereList(q) {
@@ -1498,32 +1565,77 @@ function whereList(q) {
 function searchSheet() {
   openOverlay(`<div class="sheet center ssheet" role="dialog" aria-modal="true" aria-label="Search"><button type="button" class="icon-btn close" data-act="close" aria-label="Close">${icon('x')}</button><div class="sbody">
     <section class="sstep" aria-labelledby="sWhereH"><h3 id="sWhereH">Where?</h3><label class="search">${icon('search')}<span class="sr-only">Search destinations</span><input type="search" id="sWhere" placeholder="City, country or region" autocomplete="off" autofocus></label><ul class="sugg" id="sWhereL">${whereList('')}</ul></section>
-    <details class="sstep"><summary><h3 id="sWhenH">When</h3><span id="sWhenV">${UI.month !== '' ? esc(MONTHS[+UI.month]) : 'Any month'}</span></summary>${monthChips('sWhenH')}${HOL.length ? '<label class="switch"><span>In AU or NZ school holidays</span><input type="checkbox" role="switch" data-fk="hol"></label>' : ''}</details>
+    <details class="sstep"><summary><h3 id="sWhenH">When</h3><span id="sWhenV">${esc(whenLabel())}</span></summary>${whenPicker('sWhenH', 'sW')}${HOL.length ? '<label class="switch"><span>In AU or NZ school holidays</span><input type="checkbox" role="switch" data-fk="hol"></label>' : ''}</details>
     <details class="sstep"><summary><h3 id="sSpecH">Specialty</h3><span id="sSpecV">${UI.spec !== 'All' ? esc(UI.spec) : 'Any specialty'}</span></summary>${specPicker()}</details>
     <div class="sfoot"><button type="button" class="linkbtn" data-act="clearfilters">Clear all</button><button type="button" class="btn dark" data-act="sshow" id="sShow">Show results</button></div></div></div>`, true);
   pushModal('search'); syncFilters(); results();
 }
 /* Discover's search and filters live in the address (#/discover?q=…&region=…), so Back, reload and a shared link keep
    them (item 5). Only what differs from the defaults is written. */
-const DISC_KEYS = ['q', 'spec', 'region', 'country', 'city', 'month', 'hol', 'cpd', 'confirmed', 'sort', 'do'];
-const DISC_DEF = { q: '', spec: 'All', region: '', country: '', city: '', month: '', hol: '', cpd: 0, confirmed: '', sort: 'date', do: '' };
+const DISC_KEYS = ['q', 'spec', 'region', 'country', 'city', 'when', 'from', 'to', 'hol', 'cpd', 'confirmed', 'sort', 'do'];
+const DISC_DEF = { q: '', spec: 'All', region: '', country: '', city: '', when: '', from: '', to: '', hol: '', cpd: 0, confirmed: '', sort: 'date', do: '' };
 function discHash() { const u = new URLSearchParams(); for (const k of DISC_KEYS) { const v = k === 'q' ? UI.q.trim() : UI[k]; if (String(v) !== String(DISC_DEF[k])) u.set(k, String(v)); } const t = u.toString().replace(/\+/g, '%20'); return '#/discover' + (t ? '?' + t : ''); }
-function readDiscHash(q) { if (![...q.keys()].some(k => DISC_KEYS.includes(k))) return; for (const k of DISC_KEYS) if (k !== 'do' && k !== 'spec' && k !== 'hol') UI[k] = q.has(k) ? (k === 'cpd' ? +q.get(k) || 0 : q.get(k)) : DISC_DEF[k]; }
+function readDiscHash(q) { if (![...q.keys()].some(k => DISC_KEYS.includes(k) || k === 'month')) return; for (const k of DISC_KEYS) if (k !== 'do' && k !== 'spec' && k !== 'hol') UI[k] = q.has(k) ? (k === 'cpd' ? +q.get(k) || 0 : q.get(k)) : DISC_DEF[k]; for (const k of ['from', 'to']) if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(UI[k])) UI[k] = ''; if (!['', 'n3', 'n6', 'ty', 'ny'].includes(UI.when)) UI.when = ''; const m = q.get('month'); if (m != null && /^([0-9]|1[01])$/.test(m) && !UI.from && !UI.to) { const d = new Date(), y = d.getFullYear() + (+m < d.getMonth() ? 1 : 0); UI.from = UI.to = y + '-' + String(+m + 1).padStart(2, '0'); } } /* ?month=2 (before item 9): the next March */
+/* courses obey the place filter too (r2, N1): a course is in a place when it has an upcoming session there (its summary:
+   the cities with sessions, and sessions per country) */
+const placeCodes = () => UI.country ? new Set(CONFS.filter(c => c.country === UI.country).map(c => c.countryCode).slice(0, 1)) : UI.region ? new Set(CONFS.filter(c => inRegion(c, UI.region)).map(c => c.countryCode)) : null;
+function coursesInPlace(cm) {
+  if (!UI.city && !UI.country && !UI.region) return cm;
+  const where = UI.city ? { city: UI.city } : { codes: placeCodes() }, out = cm.filter(c => HC.courseInPlace(COURSES.summary[c.id], where));
+  if (cm.scores) out.scores = out.map(c => cm.scores[cm.indexOf(c)]);
+  return out;
+}
+/* Course dates in a search (item 8): rows tagged listing "course" are grouped into one card per course, by the acronym in
+   the name ("(ATLS)") or else the name without its "(City, date)" tail. A group whose acronym is a catalogue course's short
+   name that the search also found folds into that course's card ("+3 listed dates"). Each card opens a sheet of its dates. */
+const CDG = new Map();
+const cdTail = n => String(n || '').replace(/\s*\([^()]*\b(19|20)\d\d\)\s*$/, '').trim();
+const cdKey = c => { const m = String(c.name).match(/\(([A-Z][A-Za-z0-9]{1,7})\)/); return m ? m[1] : cdTail(c.name).toLowerCase(); };
+function courseDateGroups(rows, scores, cm) {
+  const by = new Map();
+  rows.forEach((c, i) => { const k = cdKey(c), g = by.get(k) || { key: k, rows: [], s: 0 }; g.rows.push(c); g.s = Math.max(g.s, scores ? scores[i] : 0); by.set(k, g); });
+  const fold = new Map(), cards = [];
+  for (const g of by.values()) {
+    g.rows.sort((a, b) => a.start.localeCompare(b.start)); CDG.set(g.key, g);
+    const into = cm.find(c => HC.shortName(c) === g.key);
+    if (into) fold.set(into.id, g); else cards.push({ html: courseDateCard(g), s: g.s });
+  }
+  return { cards, fold };
+}
+function courseDateCard(g) {
+  const c = g.rows[0], name = g.rows.map(x => cdTail(x.name)).sort((a, b) => a.length - b.length)[0], orgs = [...new Set(g.rows.map(x => x.organiser).filter(Boolean))];
+  return `<article class="card course-card" data-act="coursedates" data-id="${esc(g.key)}">
+    <div class="art">${plate(c, 'card')}</div>
+    <div class="card-body"><p class="card-when"><b>Next ${esc(range(c))}</b> · ${esc(c.city)}</p><h3><a class="card-link" href="/conferences/${esc(encodeURIComponent(c.id))}" data-act="coursedates" data-id="${esc(g.key)}">${esc(name)}</a></h3>
+    <p class="card-where">${orgs.length === 1 ? esc(orgs[0]) + ' · ' : ''}${plural(g.rows.length, 'date')}</p>
+    <div class="card-meta"><span class="tag">Course</span></div></div></article>`;
+}
+function courseDatesSheet(key) {
+  const g = CDG.get(key); if (!g) return;
+  const name = g.rows.map(x => cdTail(x.name)).sort((a, b) => a.length - b.length)[0];
+  openOverlay(`<div class="sheet center" role="dialog" aria-modal="true" aria-labelledby="cdH"><div style="padding:22px"><div class="row" style="justify-content:space-between;margin-bottom:12px"><h2 id="cdH" style="font-size:22px;margin:0">${esc(name)}</h2><button type="button" class="icon-btn" data-act="close" aria-label="Close">${icon('x')}</button></div>
+    <p class="note" style="margin:0 0 8px">${plural(g.rows.length, 'date')}</p><div class="list">${g.rows.map(c => `<div class="li" style="cursor:pointer" tabindex="0" role="button" data-act="open" data-id="${esc(c.id)}"><div class="grow"><div class="t">${esc(range(c))}</div><div class="s">${esc(c.city)}, ${esc(c.country)}${c.organiser ? ' · ' + esc(c.organiser) : ''}</div></div>${CHEV}</div>`).join('')}</div></div></div>`, true);
+}
 function results() {
-  if (route() === 'discover' && /^#\/discover(\?|$)/.test(location.hash) && location.hash !== discHash()) history.replaceState(null, '', discHash());
+  if (route() === 'discover' && /^#\/discover(\?|$)/.test(location.hash) && location.hash !== discHash()) history.replaceState(history.state, '', discHash()); /* keeps a sheet's entry marked (N3) */
   if (!DATA.ready) { drawTopList(); const R = $('#results'); if (R) { R.setAttribute('aria-busy', 'true'); R.innerHTML = skelCards(8); $('#count').textContent = 'Loading…'; } return; }
   if ($('#results')) $('#results').removeAttribute('aria-busy');
-  let L = upcoming();
-  const q = UI.q.trim();
+  let L = upcomingAll();
+  /* dates typed into the search ("march 2027", "2027") work as the When filter does (item 9); the other words search */
+  const dq = HSR.dateQuery(UI.q, today()), q = dq.rest.trim(), HS = window.HoggyStats;
   if (UI.spec !== 'All') L = L.filter(c => c.specialty === UI.spec);
   if (UI.region) L = L.filter(c => inRegion(c, UI.region));
   else if (!q && !UI.country && !UI.city && scope() === 'ANZ') L = L.filter(isANZ); /* the scope (item 4); a search or a place overrides it */
   if (UI.city) L = L.filter(c => c.city === UI.city);
   if (UI.country) L = L.filter(c => c.country === UI.country);
-  if (UI.month !== '') L = L.filter(c => new Date(c.start + 'T00:00:00').getMonth() === +UI.month || new Date(c.end + 'T00:00:00').getMonth() === +UI.month);
+  for (const w of [HS.dateWindow({ when: UI.when, from: UI.from, to: UI.to }, today()), dq.window && HS.dateWindow(dq.window, today())]) if (w) L = L.filter(c => HS.inWindow(c, w));
   if (UI.hol) L = L.filter(c => holHits(c, UI.hol).length);
   if (UI.cpd) L = L.filter(c => c.cpdVerified && c.cpdHours >= UI.cpd);
   if (UI.confirmed) L = L.filter(c => UI.confirmed === '2' ? dateEv(c) === 'confirmed' : c.datesConfirmed !== false);
+  /* other languages (item 19): HL is what the language default hid from this list; the note counts only what it hid from
+     what is on screen (r2c, L1) */
+  let HL = [], hidLang = 0, langOnly = false; if (!langAll()) { HL = L.filter(c => !inLang(c) && !isCourseDate(c)); L = L.filter(inLang); }
+  const CD = L.filter(isCourseDate); L = L.filter(c => !isCourseDate(c)); /* course dates: only a search shows them, as courses (item 8) */
   /* "what do you want to do": still a list of conferences, narrowed to those with something on within 3 days */
   let TM = null;
   if (UI.do && HT) {
@@ -1534,29 +1646,38 @@ function results() {
   const srt = { date: (a, b) => a.start.localeCompare(b.start), rating: (a, b) => (rating(b) || 0) - (rating(a) || 0), cpd: (a, b) => (b.cpdVerified ? b.cpdHours : 0) - (a.cpdVerified ? a.cpdHours : 0), price: (a, b) => (figPrice(a) || Infinity) - (figPrice(b) || Infinity) || a.start.localeCompare(b.start), match: (a, b) => matchScore(b) - matchScore(a) };
   /* search (lib/search.js): every word must match a field; closest match first unless another sort is chosen. Nothing at all:
      the weakest word is dropped and the rest shown, unless a course matched every word. */
-  let cm = [], shown = '', score = null;
+  let cm = [], shown = '', score = null, cg = { cards: [], fold: new Map() };
   if (q) {
     const o = { country: homeCountry(), specialty: S.profile.specialty }, r = HSR.search(L, q, o);
     score = new Map(r.rows.map((c, i) => [c, r.scores[i]]));
-    cm = COURSES.cat ? HC.searchCourses(COURSES.cat, q, COURSES.summary, o) : [];
+    cm = COURSES.cat ? coursesInPlace(HC.searchCourses(COURSES.cat, q, COURSES.summary, o)) : [];
+    const cdr = TM ? { rows: [] } : HSR.search(CD, q, o), hr = HL.length && !TM ? HSR.search(HL, q, o) : null;
+    hidLang = hr && hr.exact ? hr.rows.length : 0;
     if (r.exact) L = r.rows;
-    else if (cm.length) L = [];
-    else { L = r.rows; shown = r.used.join(' '); if (COURSES.cat) cm = HC.searchCourses(COURSES.cat, shown, COURSES.summary, o); }
+    else if (cm.length || (cdr.exact && cdr.rows.length)) L = [];
+    else if (hidLang) { L = hr.rows; langOnly = true; } /* L2: the meeting typed by name is in another language: show it, never a guess */
+    else { L = r.rows; shown = r.used.join(' '); if (COURSES.cat) cm = coursesInPlace(HC.searchCourses(COURSES.cat, shown, COURSES.summary, o)); }
+    const cdx = cdr.exact || !shown ? cdr : HSR.search(CD, shown, o); /* only rows that match every word used */
+    cg = cdx.exact ? courseDateGroups(cdx.rows, cdx.scores, cm) : cg;
     if (UI.sort !== 'date') L.sort(srt[UI.sort]);
-  } else L.sort(srt[UI.sort]);
+  } else { L.sort(srt[UI.sort]); hidLang = TM ? 0 : HL.length; }
   drawTopList();
   if (!$('#results')) return;
   const sr = $('#scopeRow'); if (sr) sr.hidden = !!(q || UI.region || UI.country || UI.city);
-  const qn = $('#qnote'); if (qn) { qn.hidden = !shown; qn.textContent = shown ? `No exact match. Showing: ${shown}` : ''; }
-  $('#count').textContent = `${L.length.toLocaleString('en-AU')} result${L.length === 1 ? '' : 's'}${cm.length ? ' · ' + plural(cm.length, 'course') : ''}${TM ? ` · ${HT.interestOf(UI.do).label.toLowerCase()} within 3 days` : ''}`;
-  const nf = [UI.region || UI.country || UI.city, UI.month !== '', UI.hol, UI.cpd, UI.confirmed, UI.sort !== 'date', UI.spec !== 'All'].filter(Boolean).length, fn = $('#fN'), show = `Show ${L.length.toLocaleString('en-AU')} result${L.length === 1 ? '' : 's'}`; if (fn) { fn.hidden = !nf; fn.textContent = nf; } for (const b of [$('#fShow'), $('#sShow')]) if (b) b.textContent = show;
+  const qn = $('#qnote'); if (qn) { qn.hidden = !shown; qn.textContent = shown ? `No exact match. Showing: ${[shown, dq.said].filter(Boolean).join(' ')}` : ''; }
+  const nc = cm.length + cg.cards.length;
+  $('#count').textContent = `${L.length.toLocaleString('en-AU')} result${L.length === 1 ? '' : 's'}${nc ? ' · ' + plural(nc, 'course') : ''}${TM ? ` · ${HT.interestOf(UI.do).label.toLowerCase()} within 3 days` : ''}`;
+  const ln = $('#langnote'); if (ln) { ln.hidden = !hidLang; ln.innerHTML = !hidLang ? '' : langOnly ? `${plural(hidLang, 'result')} in other languages · <button type="button" class="linkbtn" data-act="langall">Show all languages</button>` : `<button type="button" class="linkbtn" data-act="langall">+${hidLang.toLocaleString('en-AU')} in other languages</button>`; }
+  const nf = [UI.region || UI.country || UI.city, whenOn(), langAll(), UI.hol, UI.cpd, UI.confirmed, UI.sort !== 'date', UI.spec !== 'All'].filter(Boolean).length, fn = $('#fN'), show = `Show ${L.length.toLocaleString('en-AU')} result${L.length === 1 ? '' : 's'}`; if (fn) { fn.hidden = !nf; fn.textContent = nf; } for (const b of [$('#fShow'), $('#sShow')]) if (b) b.textContent = show;
   const br = $('#browse'); if (br) br.hidden = filtersOn() || UI.sort !== 'date';
   if (MOTION) MOTION.scan($('#results'));
   /* a search lists courses among the conferences by how well each matched; a conference that matched better comes first */
   const page = L.slice(0, UI.limit), mixed = [];
-  if (score && UI.sort === 'date') { let j = 0; for (const c of page) { while (j < cm.length && (cm.scores ? cm.scores[j] : 0) > (score.get(c) || 0)) mixed.push(courseCard(cm[j++])); mixed.push(cardOf(c)); } while (j < cm.length) mixed.push(courseCard(cm[j++])); }
-  else mixed.push(...cm.map(c => courseCard(c)), ...page.map(cardOf));
-  $('#results').innerHTML = mixed.join('') + (L.length > UI.limit ? `<div class="more-row"><button class="btn" data-act="more">Show ${L.length - UI.limit} more</button></div>` : '') || (cm.length ? '' : `<div class="empty wide"><h2>No conferences match</h2><p style="margin-top:16px"><button class="btn primary" data-act="clearfilters">Clear filters</button></p></div>`);
+  /* catalogue courses (with any listed dates folded in) and the courses made of listed dates, closest match first */
+  const cc = cm.map((c, i) => ({ html: courseCard(c, undefined, undefined, undefined, cg.fold.get(c.id)), s: cm.scores ? cm.scores[i] : 0 })).concat(cg.cards).sort((a, b) => b.s - a.s);
+  if (score && UI.sort === 'date') { let j = 0; for (const c of page) { while (j < cc.length && cc[j].s > (score.get(c) || 0)) mixed.push(cc[j++].html); mixed.push(cardOf(c)); } while (j < cc.length) mixed.push(cc[j++].html); }
+  else mixed.push(...cc.map(x => x.html), ...page.map(cardOf));
+  $('#results').innerHTML = mixed.join('') + (L.length > UI.limit ? `<div class="more-row"><button class="btn" data-act="more">Show ${L.length - UI.limit} more</button></div>` : '') || (nc ? '' : q && whereKey() ? `<div class="empty wide"><h2>None in ${esc(whereLabel())}</h2><p style="margin-top:16px"><button class="btn primary" data-act="anywhere">${esc(q.charAt(0).toUpperCase() + q.slice(1))} anywhere</button></p></div>` : `<div class="empty wide"><h2>No conferences match</h2><p style="margin-top:16px"><button class="btn primary" data-act="clearfilters">Clear filters</button></p></div>`);
 }
 const AFTER = {
   /* Trips and the trip page: the itinerary (and, on a trip page, the airport tables) load after the first paint */
@@ -1606,9 +1727,11 @@ const AFTER = {
   settings() {
     if (NET.user && $('#itShares')) shareMod().then(m => m.youPanel()).catch(() => { });
     $('#pf').addEventListener('submit', e => { e.preventDefault(); const f = new FormData(e.target); const p = S.profile;
-      ['name', 'specialty', 'country', 'homeAirport', 'currency', 'theme', 'cpdBody', 'region'].forEach(k => p[k] = String(f.get(k) || '').slice(0, 80)); p.cpdTarget = Math.max(1, +f.get('cpdTarget') || 50); p.cpdYear = +f.get('cpdYear') || p.cpdYear;
-      document.querySelectorAll('[data-cap]').forEach(i => p.caps[i.dataset.cap] = Math.max(0, +i.value || 0));
-      p.employer = p.employer || {}; document.querySelectorAll('[data-emp]').forEach(i => { const v = i.type === 'number' ? Math.max(0, +i.value || 0) : String(i.value || '').trim().slice(0, 120); p.employer[i.dataset.emp] = v; }); save(); applyTheme(); toast('Saved'); renderNav(); });
+      const was = { specialty: p.specialty, country: p.country, cpdBody: p.cpdBody };
+      ['name', 'specialty', 'country', 'homeAirport', 'currency', 'theme', 'cpdBody', 'region'].forEach(k => p[k] = String(f.get(k) || '').slice(0, 80));
+      const col = collegeFollows(was, p); p.cpdTarget = Math.max(1, +f.get('cpdTarget') || 50); p.cpdYear = +f.get('cpdYear') || p.cpdYear;
+      document.querySelectorAll('[data-cap]').forEach(i => p.caps[i.dataset.cap] = Math.max(0, +i.value || 0)); if (S.onboard) S.onboard.checked = col == null; /* ticked once the college and airport were seen after the last change */
+      p.employer = p.employer || {}; document.querySelectorAll('[data-emp]').forEach(i => { const v = i.type === 'number' ? Math.max(0, +i.value || 0) : String(i.value || '').trim().slice(0, 120); p.employer[i.dataset.emp] = v; }); save(); applyTheme(); toast(col != null ? (col ? 'Saved · College: ' + col : 'Saved · College: none set') : 'Saved'); renderNav(); if (col != null) render(); });
     wireHospSettings();
   }
 };
@@ -1844,17 +1967,19 @@ function openConf(id) {
 /* the address of the page under the sheet ('' = the bare site address) */
 const underUrl = () => SHEET.under || location.pathname + location.search;
 function dismissSheet() {
-  if (MODAL.kind && history.state && history.state.hoggySheet === MODAL.kind) { MODAL.kind = null; closeOverlay(true); history.back(); return; } /* search sheet, sign-in (F10) */
+  if (MODAL.kind && history.state && history.state.hoggySheet === MODAL.kind) { MODAL.kind = null; MODAL.stale = location.href; closeOverlay(true); history.back(); return; } /* search sheet, sign-in (F10); the page keeps what was chosen in it (N3) */
   if (SHEET.hash && location.hash === SHEET.hash && !$('#overlay').hidden) history.back(); else closeOverlay();
 }
 /* ---------- Back closes the filter sheet, the search sheet and sign-in too (F10) ----------
    Opening one adds an entry with the same address (history.state.hoggySheet); Back (popstate) closes it. Closing it with
    X, Escape or the scrim goes back the same way; code that closes it and moves on swaps the entry instead. */
 const MODAL = { kind: null };
-function pushModal(kind) { if (MODAL.kind) return; MODAL.kind = kind; history.pushState({ hoggySheet: kind }, '', location.href); }
+function pushModal(kind) { if (MODAL.kind) return; MODAL.kind = kind; MODAL.base = location.href; history.pushState({ hoggySheet: kind }, '', location.href); }
 window.addEventListener('popstate', () => {
+  if (MODAL.stale) { const h = MODAL.stale; MODAL.stale = null; history.replaceState(null, '', h); return; } /* N3, below */
   if (!MODAL.kind || (history.state && history.state.hoggySheet === MODAL.kind)) return;
   const k = MODAL.kind; MODAL.kind = null; if (k === 'filters') filterSheet(false, true); else closeOverlay(true);
+  if (location.href === MODAL.base && route() === 'discover' && /^#\/discover(\?|$)/.test(location.hash)) history.replaceState(null, '', discHash()); /* Back closed it: the filters chosen in it stay (N3); a new address is left alone */
 });
 function closeOverlay(keepHash) {
   if (MODAL.kind && MODAL.kind !== 'filters') { if (history.state && history.state.hoggySheet === MODAL.kind) history.replaceState(null, '', location.href); MODAL.kind = null; }
@@ -1877,7 +2002,7 @@ const dtFrame = ({ label, posters, bar, main, book }) => `<div class="sheet deta
   <div class="dt-body"><div class="dt-main">${main}</div>${book}</div></div>`;
 const dtSec = (title, body) => `<section class="dt-sec"><h3>${title}</h3>${body}</section>`;
 const tripWin = c => { if (!HT || c.datesConfirmed === false) return ''; const w = HT.span(c, { before: TUI.id === c.id ? TUI.days : 2, after: TUI.id === c.id ? TUI.days : 2 }); return w.from === c.start && w.to === c.end ? '' : 'Trip window ' + HT.shortRange(w.from, w.to); };
-const dtBook = (c, action, extra = '') => `<aside class="dt-book" aria-label="Plan"><span class="dt-book-h">${c.datesConfirmed === false ? 'Estimate' : 'Dates'}</span><div class="dt-when"><button type="button" class="dt-dates" data-act="tripwin">${esc(range(c))}</button><span class="dt-win">${esc(tripWin(c) || (c.datesConfirmed === false ? 'Check organiser' : c.city))}</span></div>${action}${extra}</aside>`;
+const dtBook = (c, action, extra = '') => `<aside class="dt-book" aria-label="Plan"><span class="dt-book-h">${c.datesConfirmed === false ? 'Estimate' : 'Dates'}</span><div class="dt-when"><button type="button" class="dt-dates" data-act="tripwin">${esc(range(c))}</button><span class="dt-win">${esc(tripWin(c) || c.city)}</span></div>${action}${extra}</aside>`;
 function detail(id, fetchReviews = true) {
   const c = byId(id); if (!c) return;
   if (c.kind === 'course') return sessionSheet(c.sessionId, c);
@@ -1886,17 +2011,20 @@ function detail(id, fetchReviews = true) {
   const rowNote = rs === 'loading' ? '<span class="row-wait" aria-busy="true">Loading details…</span>' : `<span class="row-fail">Can\u2019t load details · <button type="button" class="linkbtn" data-act="rowretry" data-id="${esc(id)}">Try again</button></span>`;
   const on = S.saved.includes(id), trip = S.trips.find(t => t.confId === id), L = links(c), R = reviewsFor(c), sc = scoreOf(c), ev = dateEv(c), hol = holHits(c, 'ANZ');
   const src = ev === 'confirmed' && safeUrl(c.datesSourceUrl) !== '#' ? ` · <a class="u" target="_blank" rel="noopener noreferrer" href="${esc(safeUrl(c.datesSourceUrl))}">${esc(hostOf(c.datesSourceUrl))} ↗</a>` : '';
-  const honest = `<div class="honest card-meta quality" aria-label="Quality signals">${{ confirmed: '<span class="pill g">Confirmed</span>', unchecked: '<span class="pill">Re-checking</span>', estimated: '<span class="pill w">Estimate</span>' }[ev]}<span>${!full && ev !== 'estimated' ? '' : ev === 'confirmed' ? 'Checked ' + esc(fmtD(c.verifiedOn)) + src : ev === 'estimated' ? 'Check organiser' : 'Source not yet re-checked'}</span>${c.cpdBody && c.cpdVerified ? `<span class="pill g">Accreditation: ${esc(c.cpdBody)}</span>` : '<span class="pill w">Accreditation: check organiser</span>'}${orgPill(c)}${destTags(c)}${sc && sc.avg != null ? `<button type="button" class="tag" data-act="toreviews"><span class="stars" aria-hidden="true">★</span> ${sc.avg.toFixed(1)} · ${plural(sc.n, 'review')}</button>` : ''}</div>`;
+  const honest = `<div class="honest card-meta quality" aria-label="Quality signals">${{ confirmed: '<span class="pill g">Confirmed</span>', unchecked: '<span class="pill">Re-checking</span>', estimated: '<span class="pill w">Estimate</span>' }[ev]}<span>${!full && ev !== 'estimated' ? '' : ev === 'confirmed' ? 'Checked ' + esc(fmtD(c.verifiedOn)) + src : ev === 'estimated' ? '' : 'Source not yet re-checked'}</span>${c.cpdBody && c.cpdVerified ? `<span class="pill g">Accreditation: ${esc(c.cpdBody)}</span>` : ''}${orgPill(c)}${destTags(c)}${sc && sc.avg != null ? `<button type="button" class="tag" data-act="toreviews"><span class="stars" aria-hidden="true">★</span> ${sc.avg.toFixed(1)} · ${plural(sc.n, 'review')}</button>` : ''}</div>`;
   const when = `<p class="v">${esc(range(c))}</p><p class="note">${full || ev === 'estimated' ? dateNote(c) : rowNote}</p>${hol.length ? `<p class="note">School holidays: ${esc(hol.map(r => r.name).join(', '))}</p>` : ''}`;
   const where = `<p class="v">${esc(c.city)}, ${esc(c.country)}</p>${c.datesConfirmed === false ? '<p class="note">City estimated</p>' : ''}<dl class="dl"><div><dt>${figAtt(c) ? 'Size · format' : 'Format'}</dt><dd>${figAtt(c) ? '~' + esc(Number(figAtt(c)).toLocaleString()) + ' · ' : ''}${esc(c.format)}${figAtt(c) >= 3000 ? ' · large (3,000+)' : ''}</dd></div><div><dt>Run by</dt><dd>${esc(c.organiser)}${c.organiserType === 'commercial' ? '<span class="note"> · Commercial, not a college or society</span>' : ''}</dd></div>${c.audience ? `<div><dt>For</dt><dd>${esc(c.audience)}</dd></div>` : ''}</dl>`;
-  const cpd = `<p class="v">${c.cpdVerified && c.cpdHours ? esc(c.cpdHours) + ' hrs' + (c.cpdBody ? ' · ' + esc(c.cpdBody) : '') : 'Not confirmed'}</p>${c.accreditation ? `<p class="note">“${esc(c.accreditation.text)}” · ${srcLink(c.accreditation.sourceUrl)} · check your college</p>` : c.cpdVerified && c.cpdHours ? '' : '<p class="note">Check organiser</p>'}<dl class="dl"><div><dt>Registration (indicative)</dt><dd>${figPrice(c) ? 'about US$' + esc(Number(figPrice(c)).toLocaleString()) : 'Check organiser'}</dd></div></dl>`;
+  /* item 10: only what the organiser published; the gaps are one line at the end ("CPD and fees: organiser ↗") */
+  const hasCpd = !!(c.cpdVerified && c.cpdHours), hasFee = !!figPrice(c), orgUrl = safeUrl(c.url || c.sourceUrl);
+  const cpd = hasCpd || c.accreditation || hasFee ? `${hasCpd ? `<p class="v">${esc(c.cpdHours)} hrs${c.cpdBody ? ' · ' + esc(c.cpdBody) : ''}</p>` : ''}${c.accreditation ? `<p class="note">“${esc(c.accreditation.text)}” · ${srcLink(c.accreditation.sourceUrl)} · check your college</p>` : ''}${hasFee ? `<dl class="dl"><div><dt>Registration (indicative)</dt><dd>about US$${esc(Number(figPrice(c)).toLocaleString())}</dd></div></dl>` : ''}` : '';
+  const gaps = [hasCpd ? '' : 'CPD', hasFee ? '' : 'fees'].filter(Boolean), gapLine = gaps.length && orgUrl !== '#' ? `<p class="note org-line">${gaps.join(' and ').replace(/^./, x => x.toUpperCase())}: <a class="u" target="_blank" rel="noopener noreferrer" href="${esc(orgUrl)}">organiser ↗</a></p>` : '';
   const main = `<h2>${esc(c.name)}</h2><p class="dt-line">${esc(c.city)} · ${esc(c.specialty)} · ${esc(c.format)}</p>${honest}
   ${c.blurb ? `<p class="lede">${esc(c.blurb)}</p>` : ''}${schedLine(c, true)}${c.flagged ? '<p class="check warn">! Organiser site changed. Check before booking.</p>' : ''}
-  ${dtSec('When', when)}${dtSec('Where', where)}${dtSec('CPD', cpd)}
+  ${dtSec('When', when)}${dtSec('Where', where)}${cpd ? dtSec(hasCpd || c.accreditation ? 'CPD' : 'Fees', cpd) : ''}
   ${tripSection(c)}
   <div class="row travel">${c.url ? `<a class="btn sm ghost" target="_blank" rel="noopener noreferrer" href="${esc(safeUrl(c.url))}">Official site ${icon('ext')}</a>` : ''}<a class="btn sm" target="_blank" rel="noopener noreferrer" href="${esc(L.flights)}">${icon('plane')} Flights ${icon('ext')}</a><a class="btn sm" target="_blank" rel="noopener noreferrer" href="${esc(L.hotels)}">${icon('bed')} Hotels ${icon('ext')}</a><button class="btn sm" data-act="ics" data-id="${esc(id)}">${icon('cal')} Calendar</button><button class="btn sm" data-act="leave" data-id="${esc(id)}">Request leave</button></div>
   <p class="note"><a class="u" target="_blank" rel="noopener noreferrer" href="https://www.google.com/search?q=${encodeURIComponent(c.name + ' ' + c.start.slice(0, 4) + ' review')}">Web reviews ↗</a> · not in Hoggy’s score</p>
-  ${c.listingType === 'course' ? '<p class="note">Listed by organiser</p>' : ''}<p class="note report-line"><button type="button" class="linkbtn" data-act="report" data-kind="conference" data-id="${esc(id)}">Report a problem</button> · <a class="u" href="/conferences/${esc(encodeURIComponent(id))}">Link</a></p>
+  ${gapLine}${c.listingType === 'course' ? '<p class="note">Listed by organiser</p>' : ''}<p class="note report-line"><button type="button" class="linkbtn" data-act="report" data-kind="conference" data-id="${esc(id)}">Report a problem</button>${NET.online ? ` · <button type="button" class="linkbtn" data-act="covsuggest" data-id="${esc(id)}">Suggest a link</button>` : ''} · <a class="u" href="/conferences/${esc(encodeURIComponent(id))}">Link</a></p>
   ${reviewsSection(c, R)}${coverageSection(c)}`;
   openOverlay(dtFrame({ label: c.name, main,
     posters: [plate(c, 'hero')].concat(ART ? [1, 2, 3, 4].map(v => ART.plate(c, { size: 'square', ev, variant: v, bare: true })) : []),
@@ -1926,6 +2054,7 @@ function reviewsSection(c, R) {
   const key = skey(c), sc = scoreOf(c);
   if (!NET.online) return `<div class="section"><h3>Reviews</h3></div><p class="note">Reviews unavailable. Try again shortly.</p>${R.map(v => `<div class="review"><div class="who">${esc(v.author)} <span class="pill">On this device only</span></div><p>${esc(v.text)}</p></div>`).join('')}`;
   const dimsHtml = sc && sc.avg != null ? `<div class="dimgrid wide">${DIM_LABELS.filter(([k]) => sc.dims && sc.dims[k]).map(([k, l]) => `<div class="dim"><span>${l}</span><b>${sc.dims[k].avg.toFixed(1)} <small>(${sc.dims[k].n})</small></b></div>`).join('')}</div>` : '';
+  if (!(sc && sc.n) && !R.length) return `<section id="rvsec" data-id="${esc(c.id)}" aria-labelledby="rvh"><div class="section"><h3 id="rvh" tabindex="-1">Reviews</h3></div><p class="note rv-empty">No reviews yet · <button type="button" class="linkbtn" data-act="review" data-id="${esc(c.id)}">Write review</button></p></section>`; /* item 10: one line */
   return `<section id="rvsec" data-id="${esc(c.id)}" aria-labelledby="rvh"><div class="section"><h3 id="rvh" tabindex="-1">Reviews</h3><span class="rv-score">${scoreLine(sc)}</span></div>
   ${dimsHtml}<details class="how"><summary>How scores work</summary><p class="note">${esc(HOW_SCORES)}</p></details>
   <div class="row"><button class="btn sm" data-act="review" data-id="${esc(c.id)}">Write review</button><button class="btn sm ghost" data-act="copy" data-v="${esc(shareLink(key))}">${icon('copy')} Copy link</button></div>
@@ -1938,6 +2067,7 @@ function coverageSection(c) {
   const key = skey(c), L = NET.cov[key] || [];
   const items = window.HoggyCoverage ? L.map(l => window.HoggyCoverage.itemHtml(l, esc)).join('') : '';
   const suggest = `<button class="btn sm ghost" data-act="covsuggest" data-id="${esc(c.id)}">Suggest a link</button>`;
+  if (!items) return `<section id="covsec" class="cov" data-id="${esc(c.id)}" hidden></section>`; /* item 10: nothing to show; "Suggest a link" sits by Report */
   return `<section id="covsec" class="cov" data-id="${esc(c.id)}" aria-labelledby="covh"><div class="section"><h2 id="covh">Covered in</h2></div>
   ${items ? `<ul class="cov-list">${items}</ul>` : '<p class="note">None yet</p>'}
   <div class="row">${suggest}</div></section>`;
@@ -2418,7 +2548,7 @@ function authDialog(title, then, opts = {}) {
       if (reg) keepProf();
       NET.user = r.user; IT.items = null; IT.at = 0; itUpload().then(() => itLoad(true)).then(() => bgRender()); if (!S.profile.name && r.user.name) S.profile.name = r.user.name; closeOverlay(true); toast(reg ? 'Account created' : 'Signed in'); await pullState(); await pullInbox(); await loadMine(); await loadHosp(); syncFiles();
       if (reg) { /* after pullState, which may have reset this device for the new account */
-        Object.assign(S.profile, { name: prof.name.trim().slice(0, 80) || S.profile.name, specialty: prof.specialty, country: prof.country, region: prof.region }); S.onboard = { at: Date.now() }; save();
+        Object.assign(S.profile, { name: prof.name.trim().slice(0, 80) || S.profile.name, specialty: prof.specialty, country: prof.country, region: prof.region }, profileFrom(prof)); S.onboard = { at: Date.now() }; save();
         if (!then) { if (route() !== 'home') location.hash = '#/home'; }
       }
       render(); if (then) then(); }); };
@@ -2446,6 +2576,7 @@ function getStarted() {
   const items = [
     [!!S.profile.specialty, 'Pick specialty', S.profile.specialty ? esc(S.profile.specialty) : '', '#/settings'],
     [S.saved.length > 0, 'Save a conference', '', '#/discover'],
+    [!!S.onboard.checked, 'Check college and home airport', esc([S.profile.cpdBody || 'No college', S.profile.homeAirport || S.profile.city || 'No airport'].join(' · ')), '#/settings'],
     [S.trips.length > 0, 'Plan a trip', '', '#/discover'],
     [(S.certs || []).length > 0, 'Add a certificate', '', '#/certs']];
   const done = items.filter(x => x[0]).length;
@@ -2546,8 +2677,9 @@ document.addEventListener('change', e => {
 /* Discover filters: toggles, selects, and the type-to-narrow lists in the sheets */
 document.addEventListener('change', e => {
   const t = e.target; if (!t || !t.matches) return;
+  if (t.matches('input[data-lang]')) { setLangAll(!t.checked); UI.limit = 48; results(); return; }
   if (t.matches('input[data-fk]')) { const k = t.dataset.fk; UI[k] = k === 'cpd' ? (t.checked ? 1 : 0) : t.checked ? 'ANZ' : ''; UI.limit = 48; syncFilters(); results(); }
-  else if (t.matches('select[data-fsel]')) { const k = t.dataset.fsel; UI[k] = t.value; if (k === 'country') Object.assign(UI, { region: '', city: '' }); UI.limit = 48; syncFilters(); results(); }
+  else if (t.matches('select[data-fsel]')) { const k = t.dataset.fsel; UI[k] = t.value; if (k === 'country') Object.assign(UI, { region: '', city: '' }); if (k === 'from' || k === 'to') { UI.when = ''; if (UI.from && UI.to && UI.to < UI.from) UI[k === 'from' ? 'to' : 'from'] = t.value; } UI.limit = 48; syncFilters(); results(); }
 });
 document.addEventListener('input', e => {
   const t = e.target; if (!t || !t.matches) return;
@@ -2573,7 +2705,9 @@ document.addEventListener('click', async e => {
   if (a === 'leagain') { LE.sent = false; render(); const n = $('#le-kind'); if (n) n.focus(); return; }
   if (a === 'rowretry') { fillRow(id); detail(id, false); return; }
   if (a === 'scope') { setScope(el.dataset.v); document.querySelectorAll('[data-act=scope]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === scope()))); if (route() === 'discover' && $('#results')) { UI.limit = 48; results(); } else bgRender(); return; }
-  if (a === 'clearfilters') { Object.assign(UI, { q: '', spec: 'All', region: '', country: '', city: '', month: '', cpd: 0, confirmed: '', hol: '', limit: 48, do: '', sort: 'date' }); history.replaceState(null, '', '#/discover'); if (!$('#overlay').hidden || FS.open) { const q = $('#q'); if (q) q.value = ''; syncFilters(); results(); return; } render(); const q = $('#q'); if (q) q.focus(); return; } /* don't put #main in the hash: the router would read it as a route */
+  if (a === 'clearfilters') { setLangAll(false); Object.assign(UI, { q: '', spec: 'All', region: '', country: '', city: '', when: '', from: '', to: '', cpd: 0, confirmed: '', hol: '', limit: 48, do: '', sort: 'date' }); history.replaceState(null, '', '#/discover'); if (!$('#overlay').hidden || FS.open) { const q = $('#q'); if (q) q.value = ''; syncFilters(); results(); return; } render(); const q = $('#q'); if (q) q.focus(); return; } /* don't put #main in the hash: the router would read it as a route */
+  if (a === 'langall') { setLangAll(true); const s = $('#fLang'); if (s) s.checked = false; UI.limit = 48; results(); return; }
+  if (a === 'anywhere') { Object.assign(UI, { region: '', country: '', city: '', limit: 48 }); syncFilters(); results(); return; }
   if (a === 'fset') { setFilter(el.dataset.k, el.dataset.v); if (el.classList.contains('tile')) { const h = $('#resH'); if (h) { h.setAttribute('tabindex', '-1'); h.focus(); } } return; }
   if (a === 'searchsheet') return searchSheet();
   if (a === 'sshow') { dismissSheet(); return results(); }
@@ -2602,6 +2736,7 @@ document.addEventListener('click', async e => {
   if (a === 'covsuggest') { const c = byId(id); if (!c) return; if (!NET.user) return authDialog('Sign in to suggest a link', () => coverageDialog(c)); return coverageDialog(c); }
   if (a === 'ext') return; /* external link inside a clickable row: let it open, do nothing else */
   if (a === 'opencourse') { location.hash = '#/courses/' + id; return; }
+  if (a === 'coursedates') return courseDatesSheet(id);
   if (a === 'session') return sessionSheet(id);
   if (a === 'plancourse') return planCourse(id);
   if (a === 'moresess') { CUI.limit += 25; return sessionList(); }
@@ -2689,16 +2824,16 @@ document.addEventListener('click', async e => {
     }
     S.receipts.forEach(r => { if (r.tripId === id && r.status === 'captured') r.status = 'claimed'; }); S.claims[id] = { ...(S.claims[id] || {}), submitted: today() }; save(); toast(inHosp() ? 'Sent to ' + HOSP.org.name + ' finance' : 'Marked submitted'); render(); return; }
   if (a === 'paidclaim') { S.receipts.forEach(r => { if (r.tripId === id && r.status === 'claimed') r.status = 'paid'; }); S.claims[id] = { ...(S.claims[id] || {}), paid: today() }; save(); toast('Reimbursement recorded'); render(); return; }
-  if (a === 'addcpd') { simpleDialog('Add CPD entry', `${field('c1', 'Activity', '<input id="c1" type="text" name="title" required maxlength="100" autofocus>')}<div class="two">${field('c2', 'Date', `<input id="c2" type="date" name="date" required value="${today()}">`)}${field('c3', 'Hours', '<input id="c3" type="number" name="hours" min="0.25" step="0.25" required>')}</div>${themeBoxes()}`, f => { S.cpd.push({ id: uid(), title: String(f.get('title')).slice(0, 100), date: f.get('date'), hours: +f.get('hours') || 0, source: 'manual', themes: themeKeys(f) }); save(); closeOverlay(); render(); }); return; }
+  if (a === 'addcpd') { simpleDialog('Add CPD entry', `${field('c1', 'Activity', '<input id="c1" type="text" name="title" required maxlength="100" autofocus>')}<div class="two">${field('c2', 'Date', `<input id="c2" type="date" name="date" required value="${today()}">`)}${field('c3', 'Hours', '<input id="c3" type="number" name="hours" min="0.25" step="0.25" required>')}</div>${cpdTypeField()}${themeBoxes()}`, f => { const ty = String(f.get('type') || ''); S.cpd.push({ id: uid(), title: String(f.get('title')).slice(0, 100), date: f.get('date'), hours: +f.get('hours') || 0, source: 'manual', themes: themeKeys(f), ...(CPD_TYPES.some(t => t[0] === ty) ? { type: ty } : {}) }); save(); closeOverlay(); render(); }); return; }
   if (a === 'rmcpd') { S.cpd = S.cpd.filter(x => x.id !== id); save(); render(); return; }
-  if (a === 'exportcpd') return download('cpd-log.csv', csv([['Date', 'Activity', 'Source', 'Hours'], ...S.cpd.map(e => [e.date, e.title, e.source, e.hours])]));
+  if (a === 'exportcpd') return download('cpd-log.csv', csv([['Date', 'Activity', 'Type', 'Source', 'Hours'], ...S.cpd.map(e => [e.date, e.title, cpdTypeLabel(e.type), e.source, e.hours])]));
   if (a === 'backup') return download('hoggy-backup.json', JSON.stringify(S, null, 2), 'application/json');
   if (a === 'wipe') { if (confirm('Erase Hoggy data on this device?' + (NET.user ? '\n\nYour account copy stays and reloads.' : '\n\nThis can\u2019t be undone.'))) { await DB.wipe(); FILES.clear(); UNSAVED.clear(); S = defaults(); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { } setOwner(''); if (NET.user) { await pullState(true); await syncFiles(); } render(); toast('Erased on this device'); } return; }
 });
 document.addEventListener('submit', e => { if (e.target && e.target.id === 'heroSearch') { e.preventDefault(); UI.q = String(new FormData(e.target).get('q') || '').trim(); UI.limit = 48; location.hash = '#/discover'; } });
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape' && !$('#overlay').hidden) dismissSheet(); else if (e.key === 'Escape' && FS.open) filterSheet(false, true);
-  if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('.card, .sess')) { e.preventDefault(); const d = e.target.dataset; if (d.act === 'opencourse') location.hash = '#/courses/' + d.id; else if (d.act === 'session') sessionSheet(d.id); else openConf(d.id); }
+  if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('.card, .sess')) { e.preventDefault(); const d = e.target.dataset; if (d.act === 'opencourse') location.hash = '#/courses/' + d.id; else if (d.act === 'session') sessionSheet(d.id); else if (d.act === 'coursedates') courseDatesSheet(d.id); else openConf(d.id); }
 });
 window.addEventListener('hashchange', () => {
   /* Back from a conference to the page it was opened from: close the sheet, leave the page as it is (item 5) */
@@ -2708,6 +2843,9 @@ window.addEventListener('hashchange', () => {
   if (deepLink()) return; if (reviewHash()) { closeOverlay(true); render(); return openReviewLink(); } if (!knownRoute()) return; if (HOSP_ROUTES.some(([k]) => k === route())) { HOSP.pend = HOSP.team = HOSP.finance = null; } closeOverlay(); const go = () => { render(); $('#main').focus({ preventScroll: true }); window.scrollTo(0, 0); }; if (MOTION && FS.route !== hashParts().parts.join('/')) MOTION.swap(go); else go(); });
 S.certs = Array.isArray(S.certs) ? S.certs : []; /* trips and saved ids are checked against the list when it arrives (confsReady) */
 NET.offline = navigator.onLine === false;
+/* N3 (r2): a sheet's history entry outlives a reload. Step back onto the page's own entry and give it this address (with
+   the place chosen in the sheet), so one Back leaves the page */
+if (history.state && history.state.hoggySheet && history.length > 1) { MODAL.stale = location.href; history.back(); }
 if (!deepLink()) render();
 NET.started = true;
 boot();

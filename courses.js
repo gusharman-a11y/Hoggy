@@ -129,6 +129,15 @@ function countFor(sum, place, lang) {
   }
   return { n, next, city };
 }
+/* Discover's place filter on a course (r2, N1): a city ("Melbourne") matches a course with an upcoming session in that city;
+   a set of country codes matches one with a session in any of them; neither matches everything */
+function courseInPlace(sum, where) {
+  const w = where || {}, city = String(w.city || '').trim().toLowerCase();
+  if (!city && !w.codes) return true;
+  if (!sum) return false;
+  if (city) return (sum.places || []).some(p => p.split(',')[0].trim().toLowerCase() === city);
+  return sum.by.some(b => b[1] === '*' && w.codes.has(b[0]));
+}
 /* languages offered in a place, for the language select (most sessions first) */
 function languagesIn(summary, place) {
   const c = {};
@@ -245,6 +254,6 @@ function publicSession(s) {
 }
 const publicCatalogue = cat => ({ generated: cat && cat.generated, courses: ((cat && cat.courses) || []).map(publicCourse) });
 
-const api = { INTERNAL, CURATOR_LINT, publicCourse, publicSession, publicCatalogue, COUNTRY, countryName, countryCodeOf, WORLD, worldOf, inPlace, placeLabel, langsOf, langOk, languageLabel, courseSummary, countFor, languagesIn, countriesIn, courseTotals, FAMILIES, familyOf, bodyLabel, recognitionOf, relevanceOf, ARC_LIST, STATES_AU, STATUS_LABEL, VARIANT_LABEL, addMonths, addYears, daysBetween, validityOf, expiryFor, certStatus, needsAttention, shortName, courseById, equivalentLabel, isArcList, lengthLabel, upcomingSessions, filterSessions, filterOptions, sessionEvent, planTrip, regionOf, nearSessions, searchCourses };
+const api = { INTERNAL, CURATOR_LINT, publicCourse, publicSession, publicCatalogue, COUNTRY, countryName, countryCodeOf, WORLD, worldOf, inPlace, placeLabel, langsOf, langOk, languageLabel, courseSummary, countFor, courseInPlace, languagesIn, countriesIn, courseTotals, FAMILIES, familyOf, bodyLabel, recognitionOf, relevanceOf, ARC_LIST, STATES_AU, STATUS_LABEL, VARIANT_LABEL, addMonths, addYears, daysBetween, validityOf, expiryFor, certStatus, needsAttention, shortName, courseById, equivalentLabel, isArcList, lengthLabel, upcomingSessions, filterSessions, filterOptions, sessionEvent, planTrip, regionOf, nearSessions, searchCourses };
 if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.HoggyCourses = api;
 })(typeof window !== 'undefined' ? window : globalThis);

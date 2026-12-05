@@ -281,11 +281,15 @@ function courseBody(cc, id, all) {
 /* improve item 3: ?view=slim is the list the app loads first (stats.js slimConference: what cards, filters and search
    read), packed and compressed once per list version, ETag + no-cache so a change is seen at once and an unchanged list
    costs a 304. ?ids=a,b,c gives the full rows for one conference page or a doctor's trips (at most 60). */
-const HSTATS = require('./stats.js');
+const HSTATS = require('./stats.js'), LANG = require('./lib/lang.js');
+/* item 19 (r2b): a row's language when it is not English (its own `lang`, else lib/lang.js from the name); English and
+   unknown rows carry nothing, so the list stays the same size for them */
+const r2 = x => Math.round(x * 100) / 100; /* coordinates to 2 places (about 1 km) in the list: pays for `lang`; a conference page gets the exact row */
+const slimRow = c => { const o = HSTATS.slimConference(c), l = LANG.langOf(c); if (l && l !== 'en') o.lang = l; if (typeof o.lat === 'number') o.lat = r2(o.lat); if (typeof o.lng === 'number') o.lng = r2(o.lng); return o; };
 const PART = new Set(['anz', 'rest']);
 function slimPack(cc, part) {
   const key = 'slim:' + part;
-  if (!cc[key]) { const L = part === 'all' ? cc.list : cc.list.filter(c => HSTATS.isANZ(c) === (part === 'anz')); cc[key] = packBody(JSON.stringify({ updated: cc.updated, part, ...(cc.fallback ? { fallback: 'bundled' } : {}), conferences: L.map(HSTATS.slimConference) }), 'application/json; charset=utf-8'); }
+  if (!cc[key]) { const L = part === 'all' ? cc.list : cc.list.filter(c => HSTATS.isANZ(c) === (part === 'anz')); cc[key] = packBody(JSON.stringify({ updated: cc.updated, part, ...(cc.fallback ? { fallback: 'bundled' } : {}), conferences: L.map(slimRow) }), 'application/json; charset=utf-8'); }
   return cc[key];
 }
 /* after start-up: build the two list parts and compress them at the top brotli level off the main thread, so the first

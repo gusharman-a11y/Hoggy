@@ -66,3 +66,20 @@ test('F8: signed out, the time zone sets the country and state; unknown names no
   const app = read('app.js');
   assert.match(app, /const myRegion = \(\) => \{ if \(profileKnown\(\)\) return HC\.regionOf\(S\.profile\); const t = tzHome\(\); return t \? t\.state : ''; \};/);
 });
+
+test('N2 (r2): a home country leads the first shelf with up to 6 of its own rows, however many others come sooner', () => {
+  const nzSpecs = d => new Set(ALL.filter(c => c.countryCode === 'NZ' && c.end >= d && c.listing !== 'course' && ['confirmed', 'unchecked'].includes(HS.dateEvidence(c))).map(c => c.specialty)).size;
+  for (const d of ['2026-12-01', '2027-02-01', '2027-05-01', '2027-08-01', '2027-11-01']) {
+    const k = HS.localOrder(HS.exampleConfs(ALL.filter(HS.isANZ), d, 12, 'NZ'), 'NZ').map(c => c.countryCode), lead = Math.min(6, nzSpecs(d));
+    assert.ok(k.slice(0, lead).every(c => c === 'NZ'), d + ': ' + k.join(','));
+    assert.ok(k.length >= 8, d + ': the shelf still fills');
+  }
+  /* a synthetic list where every Australian row is sooner: NZ still leads */
+  const mk = (id, cc, start, specialty) => ({ id, countryCode: cc, start, end: start, specialty, ev: 'confirmed' });
+  const L = [...Array(12)].map((_, i) => mk('au' + i, 'AU', '2027-01-' + String(10 + i), 'S' + i)).concat([mk('nz1', 'NZ', '2027-09-01', 'S1'), mk('nz2', 'NZ', '2027-10-01', 'S20')]);
+  const out = HS.localOrder(HS.exampleConfs(L, '2027-01-01', 12, 'NZ'), 'NZ').map(c => c.id);
+  assert.deepEqual(out.slice(0, 2), ['nz1', 'nz2']);
+  assert.equal(out.length, 12);
+  assert.deepEqual(HS.exampleConfs(L, '2027-01-01', 4).map(c => c.id), ['au0', 'au1', 'au2', 'au3'], 'no home: as before');
+  assert.match(read('app.js'), /HS\.exampleConfs\(CONFS\.filter\(isANZ\), today\(\), 12, homePlace\(\)\)/);
+});

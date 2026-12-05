@@ -13,9 +13,12 @@ function dateEvidence(c) {
   if (c.datesSourceUrl && c.datesQuote && c.verifiedOn && !c.legacyConfirmed && !c.estimateReason) return 'confirmed';
   return 'unchecked';
 }
+/* A row the data team tagged listing: "course" is one dated run of a course (improve item 8), not a conference: it is
+   counted as a course date and kept off the conference shelves and counts. No listing means a conference. */
+const isCourseDate = c => !!c && c.listing === 'course';
 function homeStats(list, todayIso) {
   const all = Array.isArray(list) ? list : [];
-  const up = todayIso ? all.filter(c => c && c.end >= todayIso) : all;
+  const up0 = todayIso ? all.filter(c => c && c.end >= todayIso) : all, up = up0.filter(c => !isCourseDate(c));
   const confirmed = up.filter(c => dateEvidence(c) === 'confirmed').length, unchecked = up.filter(c => dateEvidence(c) === 'unchecked').length;
   return {
     conferences: up.length,
@@ -25,7 +28,8 @@ function homeStats(list, todayIso) {
     confirmedPct: up.length ? Math.floor(confirmed / up.length * 100) : 0,
     unchecked,
     uncheckedPct: up.length ? Math.floor(unchecked / up.length * 100) : 0,
-    estimated: up.length - confirmed - unchecked
+    estimated: up.length - confirmed - unchecked,
+    courseDates: up0.length - up.length
   };
 }
 /* Discover subtitle facts: the same exact counts as the home page plus the span of start dates actually listed,
@@ -33,20 +37,41 @@ function homeStats(list, todayIso) {
 function discoverSummary(list, todayIso) {
   const all = Array.isArray(list) ? list : [];
   const up = todayIso ? all.filter(c => c && c.end >= todayIso) : all;
-  const starts = up.map(c => c.start).filter(Boolean).sort();
+  const starts = up.filter(c => !isCourseDate(c)).map(c => c.start).filter(Boolean).sort();
   return Object.assign(homeStats(all, todayIso), { from: starts[0] || '', to: starts[starts.length - 1] || '' });
 }
 /* A few upcoming conferences with organiser-confirmed dates, soonest first, one per specialty: rows with stored evidence first,
-   then (only to fill the row) confirmed rows whose source has not been re-checked. The caller labels the section from the result. */
-function exampleConfs(list, todayIso, n) {
+   then (only to fill the row) confirmed rows whose source has not been re-checked. The caller labels the section from the result.
+   With a home country code (r2, N2), its rows are picked first, up to half the row, so a New Zealander's shelf opens on New
+   Zealand however many Australian meetings come sooner; then the row fills from the whole list. */
+function exampleConfs(list, todayIso, n, home) {
   const seen = new Set(), out = [], k = n || 4;
-  const L = (Array.isArray(list) ? list : []).filter(c => c && c.end >= todayIso && (c.sourceUrl || c.ev)).sort((a, b) => a.start.localeCompare(b.start));
-  for (const want of ['confirmed', 'unchecked']) for (const c of L) {
-    if (out.length >= k) break;
+  const L = (Array.isArray(list) ? list : []).filter(c => c && c.end >= todayIso && (c.sourceUrl || c.ev) && !isCourseDate(c)).sort((a, b) => a.start.localeCompare(b.start));
+  const pick = (rows, max) => { for (const want of ['confirmed', 'unchecked']) for (const c of rows) {
+    if (out.length >= max) return;
     if (dateEvidence(c) !== want || seen.has(c.specialty)) continue; seen.add(c.specialty); out.push(c);
-  }
-  return out;
+  } };
+  if (home) pick(L.filter(c => c.countryCode === home), Math.ceil(k / 2));
+  pick(L, k);
+  const rank = c => dateEvidence(c) === 'confirmed' ? 0 : 1;
+  return home ? out.map((c, i) => [c, i]).sort((a, b) => rank(a[0]) - rank(b[0]) || a[0].start.localeCompare(b[0].start) || a[1] - b[1]).map(x => x[0]) : out;
 }
+/* Pick real dates (improve item 9). The When filter as a date window { from, to } (ISO days), or null for any time:
+   when 'n3' / 'n6' = from today for 3 or 6 months, 'ty' = the rest of this year, 'ny' = next year; or a month range
+   from 'YYYY-MM' to 'YYYY-MM' (either end open). A row is in the window when its days overlap it. */
+const pad2 = n => String(n).padStart(2, '0');
+const lastDay = ym => { const [y, m] = ym.split('-').map(Number); return `${ym}-${pad2(new Date(Date.UTC(y, m, 0)).getUTCDate())}`; };
+function addMonthsIso(iso, n) { const [y, m, d] = iso.split('-').map(Number), t = new Date(Date.UTC(y, m - 1 + n, 1)), last = new Date(Date.UTC(t.getUTCFullYear(), t.getUTCMonth() + 1, 0)).getUTCDate(); return `${t.getUTCFullYear()}-${pad2(t.getUTCMonth() + 1)}-${pad2(Math.min(d, last))}`; }
+const YM = /^\d{4}-(0[1-9]|1[0-2])$/;
+function dateWindow(w, todayIso) {
+  const o = w || {}, y = +String(todayIso).slice(0, 4), from = YM.test(o.from || '') ? o.from : '', to = YM.test(o.to || '') ? o.to : '';
+  if (from || to) { const a = from || to, b = to || from, lo = a <= b ? a : b, hi = a <= b ? b : a; return { from: from || !to ? lo + '-01' : todayIso, to: to || !from ? lastDay(hi) : '9999-12-31' }; }
+  if (o.when === 'n3' || o.when === 'n6') return { from: todayIso, to: addMonthsIso(todayIso, o.when === 'n3' ? 3 : 6) };
+  if (o.when === 'ty') return { from: todayIso, to: y + '-12-31' };
+  if (o.when === 'ny') return { from: (y + 1) + '-01-01', to: (y + 1) + '-12-31' };
+  return null;
+}
+const inWindow = (c, win) => !win || (!!c && c.start <= win.to && c.end >= win.from);
 /* Prefilled search links (Hoggy does not book). Google Flights reads "Flights to X from Y on DATE through DATE". */
 function addDays(iso, n) { const d = new Date(iso + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); }
 function travelLinks(c, from) {
@@ -91,6 +116,9 @@ function tzHome(timeZone) {
 }
 const localRank = (c, home) => (c.countryCode === home ? 2 : 0) + (isANZ(c) ? 1 : 0);
 const localOrder = (list, home) => list.map((c, i) => [c, i]).sort((a, b) => localRank(b[0], home) - localRank(a[0], home) || a[1] - b[1]).map(x => x[0]);
-const api = { tzHome, isANZ, defaultScope, localOrder, slimConference, SLIM_KEEP, dateEvidence, homeStats, discoverSummary, exampleConfs, travelLinks, addDays };
+/* one day for every count (r2b): Australia's eastern date, on the server (/about) and in every browser (Home, Discover),
+   so the numbers agree whatever the time zone of the viewer or the server */
+const countDay = () => { try { return new Date().toLocaleDateString('en-CA', { timeZone: 'Australia/Sydney' }); } catch (e) { return new Date().toISOString().slice(0, 10); } };
+const api = { countDay, dateWindow, inWindow, addMonthsIso, isCourseDate, tzHome, isANZ, defaultScope, localOrder, slimConference, SLIM_KEEP, dateEvidence, homeStats, discoverSummary, exampleConfs, travelLinks, addDays };
 if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.HoggyStats = api;
 })(typeof window !== 'undefined' ? window : globalThis);

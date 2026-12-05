@@ -9,7 +9,7 @@
   --flare:#FF4D1F;--flare-2:#F03E10;--accent:#B8300A;--accent-ink:#15130F;--accent-soft:rgba(255,77,31,.12);
   --ok:#0E5A4E;--ok-soft:rgba(14,90,78,.1);--warn:#8A4B00;--warn-soft:rgba(138,75,0,.1);--bad:#A81E1E;--bad-soft:rgba(168,30,30,.08);--blue:#2740B8;
   --inv:#15130F;--inv-text:#FBF8F2;--inv-muted:#C9C1B2;
-  --bar-bg:rgba(244,239,230,.8);--tab-bg:rgba(244,239,230,.96);--tab-muted:#5E574C;
+  --bar-bg:rgba(244,239,230,.96);--tab-bg:rgba(244,239,230,.96);--tab-muted:#5E574C;
   --r:16px;--r-sm:12px;--shadow:0 18px 50px rgba(21,19,15,.18);--shadow-pill:0 1px 2px rgba(0,0,0,.06),0 4px 12px rgba(0,0,0,.06);--shadow-card:0 6px 16px rgba(0,0,0,.12);
   --gut:20px;--bar:64px;--tabs:49px;
   --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
@@ -27,7 +27,7 @@
   --line:#2E2B25;--line-2:#7D7566;--tabline:#3A362F;--rule:#2E2B25;
   --flare:#FF5B2E;--flare-2:#FF6E45;--accent:#FF8A66;--accent-ink:#15130F;--accent-soft:rgba(255,91,46,.16);
   --ok:#6FD3B8;--ok-soft:rgba(111,211,184,.12);--warn:#F2B45C;--warn-soft:rgba(242,180,92,.12);--bad:#FF8A80;--bad-soft:rgba(255,138,128,.12);--blue:#9DB0FF;
-  --inv:#F3EEE4;--inv-text:#15130F;--inv-muted:#5A5347;--bar-bg:rgba(18,17,14,.8);--tab-bg:rgba(18,17,14,.96);--tab-muted:#B8B0A2;
+  --inv:#F3EEE4;--inv-text:#15130F;--inv-muted:#5A5347;--bar-bg:rgba(18,17,14,.96);--tab-bg:rgba(18,17,14,.96);--tab-muted:#B8B0A2;
   --shadow:0 18px 50px rgba(0,0,0,.55);--shadow-pill:0 1px 2px rgba(0,0,0,.4),0 4px 12px rgba(0,0,0,.3);--shadow-card:0 6px 16px rgba(0,0,0,.5);color-scheme:dark;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){
@@ -36,7 +36,7 @@
   --line:#2E2B25;--line-2:#7D7566;--tabline:#3A362F;--rule:#2E2B25;
   --flare:#FF5B2E;--flare-2:#FF6E45;--accent:#FF8A66;--accent-ink:#15130F;--accent-soft:rgba(255,91,46,.16);
   --ok:#6FD3B8;--ok-soft:rgba(111,211,184,.12);--warn:#F2B45C;--warn-soft:rgba(242,180,92,.12);--bad:#FF8A80;--bad-soft:rgba(255,138,128,.12);--blue:#9DB0FF;
-  --inv:#F3EEE4;--inv-text:#15130F;--inv-muted:#5A5347;--bar-bg:rgba(18,17,14,.8);--tab-bg:rgba(18,17,14,.96);--tab-muted:#B8B0A2;
+  --inv:#F3EEE4;--inv-text:#15130F;--inv-muted:#5A5347;--bar-bg:rgba(18,17,14,.96);--tab-bg:rgba(18,17,14,.96);--tab-muted:#B8B0A2;
   --shadow:0 18px 50px rgba(0,0,0,.55);--shadow-pill:0 1px 2px rgba(0,0,0,.4),0 4px 12px rgba(0,0,0,.3);--shadow-card:0 6px 16px rgba(0,0,0,.5);color-scheme:dark;}}
 @media (min-width:901px){:root{--gut:40px}}
 @media (min-width:1280px){:root{--gut:80px}}
@@ -226,6 +226,7 @@ button.tag{text-decoration:underline;text-underline-offset:3px;min-height:24px}
 .card-meta>*{flex:none}
 .card-link{color:inherit}
 .card-link::after{content:"";position:absolute;inset:0;z-index:1}
+.card .more-dates{position:relative;z-index:2;min-height:44px;margin:-12px 0;font:var(--t-meta-b)} /* item 8: above the card's link */
 .card:hover .card-link{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
 .card-link:focus-visible{outline:none}
 .card:has(.card-link:focus-visible){outline:2.5px solid var(--accent);outline-offset:6px;border-radius:16px}
@@ -418,6 +419,10 @@ button.tag{text-decoration:underline;text-underline-offset:3px;min-height:24px}
 .mchips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 @media (min-width:641px){.mchips{grid-template-columns:repeat(6,minmax(0,1fr))}}
 .mchips .chip{padding:0 6px}
+/* When (item 9): quick choices wrap; From and To side by side */
+.wchips{display:flex;flex-wrap:wrap;gap:8px}
+.wchips .chip{min-height:44px}
+.when-range{margin-top:12px}
 .switch{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:44px;font:var(--t-body);cursor:pointer}
 .switch span small{display:block;font:var(--t-meta);color:var(--muted)}
 .switch input[type=checkbox]{appearance:none;-webkit-appearance:none;position:relative;flex:none;width:51px;height:31px;margin:0;border-radius:999px;background:var(--card-2);box-shadow:inset 0 0 0 1px var(--line-2);transition:background .2s;cursor:pointer}
@@ -513,6 +518,14 @@ textarea{width:100%;resize:vertical;min-height:96px}
 .field label,.rv-sheet legend,.rp-reasons legend{font:var(--t-meta-b);color:var(--text)}
 .field input,.field select{width:100%}
 .field-hint{margin-top:0}
+/* checkbox rows in a sheet (item 7): box left, the whole label right, 44 px a row */
+.checks{border:0;padding:0;margin:0 0 16px;min-width:0}
+.checks legend{font:var(--t-meta-b);color:var(--text);margin-bottom:4px;padding:0}
+.checks label{display:flex;align-items:center;gap:12px;min-height:44px;font:var(--t-body);cursor:pointer}
+.checks label span{min-width:0;overflow-wrap:anywhere}
+.cpd-types{display:flex;flex-wrap:wrap;gap:4px 16px;margin:10px 0 0;font:var(--t-meta);color:var(--muted)}
+.cpd-types div{display:flex;gap:6px}
+.cpd-types dd{margin:0;color:var(--text);font-weight:700}
 .field-hint.ok{color:var(--ok)}
 .field-hint.ok::after{content:' \2713'}
 .field-hint.bad{color:var(--bad)}
@@ -733,7 +746,9 @@ details.how .note{margin-top:0;max-width:62ch}
 .dt-hero>div{height:100%}
 .dt-hero>div+div{display:none}
 .dt-hero>.grab{top:12px}
-@media (max-width:900px){.sheet.dt{height:100dvh;max-height:100dvh;border-radius:0}}
+@media (max-width:900px){.sheet.dt{height:100dvh;max-height:100dvh;border-radius:0}
+  /* item 10: the poster at its own shape (400:320), so the numeral, coordinates and stamp are never cut off */
+  .dt-hero{height:auto;min-height:0;max-height:none;aspect-ratio:400/320}}
 .dt-body{position:relative;z-index:1;margin-top:-24px;border-radius:24px 24px 0 0;background:var(--bg-2);padding:28px 20px 0}
 .dt-main{min-width:0}
 .dt-main>h2{font:600 26px/30px var(--font);letter-spacing:-.3px;margin:0 0 6px;overflow-wrap:anywhere}

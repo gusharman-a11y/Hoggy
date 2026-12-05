@@ -14,7 +14,7 @@ const want = n => !ITEMS.length || ITEMS.includes(n);
 const SIZES = [['phone', { width: 390, height: 844 }], ['desktop', { width: 1280, height: 900 }]];
 
 async function startServer(extra = {}) {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'hoggy-imp-')), port = 21000 + Math.floor(Math.random() * 20000);
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'hoggy-imp-')), port = require('../_port.js').freePort();
   const srv = spawn(process.execPath, [path.join(ROOT, 'server.js')], { env: { ...process.env, PORT: String(port), HOST: '127.0.0.1', HOGGY_DATA: dir, DATABASE_URL: '', ...extra }, stdio: ['ignore', 'pipe', 'pipe'] });
   let log = ''; srv.stdout.on('data', d => log += d); srv.stderr.on('data', d => log += d);
   const B = `http://127.0.0.1:${port}`;
@@ -93,6 +93,7 @@ async function search(p, q) { await p.fill('#q', q); await p.waitForTimeout(350)
         await p3.evaluate(() => { location.hash = '#/discover'; }); await p3.waitForSelector('#results article.card');
         await p3.fill('#q', 'emergency sydney'); await p3.waitForTimeout(400);
         await p3.click('#results article.card[data-id="swan-trauma-conference-2027"] .card-link'); await p3.waitForSelector('#overlay .dt');
+        await p3.waitForFunction(() => /“.+”/.test(document.querySelector('#overlay').textContent), null, { timeout: 8000 }).catch(() => { }); /* the sheet draws at once and fills in when the row arrives (F3) */
         const sheet = await p3.textContent('#overlay');
         check(3, tag, 'conference page has the full row (quote, blurb)', /“.+”/.test(sheet) && lists.some(u => /ids=swan-trauma-conference-2027/.test(u)), sheet.slice(0, 0));
         await p3.click('#overlay [data-act=plan]'); await p3.waitForTimeout(500);
@@ -110,7 +111,7 @@ async function search(p, q) { await p.fill('#q', q); await p.waitForTimeout(350)
 
       if (want(4)) {
         const L = (await (await fetch(B + '/api/conferences?view=slim')).json()).conferences, by = new Map(L.map(c => [c.id, c]));
-        const day = new Date().toLocaleDateString('en-CA', { timeZone: 'Australia/Sydney' }), todays = L.filter(c => c.end >= day).sort((a, b) => a.start.localeCompare(b.start)).slice(0, 12).map(c => c.id);
+        const day = new Date().toLocaleDateString('en-CA', { timeZone: 'Australia/Sydney' }), todays = L.filter(c => c.end >= day && c.listing !== 'course' && (!c.lang || c.lang === 'en')).sort((a, b) => a.start.localeCompare(b.start)).slice(0, 12).map(c => c.id);
         const anz = ids => ids.every(id => by.get(id) && ['AU', 'NZ'].includes(by.get(id).countryCode));
         const ids = (pg, sel) => pg.evaluate(s => [...document.querySelectorAll(s)].map(e => e.dataset.id), sel);
         const ctx4 = await browser.newContext({ viewport: vp, deviceScaleFactor: 1, timezoneId: 'Australia/Sydney', locale: 'en-AU' }); /* a fresh browser */
@@ -125,7 +126,7 @@ async function search(p, q) { await p.fill('#q', q); await p.waitForTimeout(350)
         check(4, tag, 'Discover: the first 12 cards are AU or NZ', d.length >= 12 && anz(d.slice(0, 12)), d.slice(0, 12).map(id => by.get(id).countryCode).join(','));
         await p4.evaluate(() => document.querySelector('#resH').scrollIntoView()); await shot(p4, `${tag}-4-discover-anz`);
         await p4.click('#scopeRow [data-v=""]'); await p4.waitForTimeout(300); d = await ids(p4, '#results > article.card');
-        check(4, tag, 'Discover "Anywhere" restores the date-ordered list', JSON.stringify(d.slice(0, 12)) === JSON.stringify(todays), d.slice(0, 4).join(','));
+        check(4, tag, 'Discover "Anywhere" restores the date-ordered list (conferences, English or not stated: r2 items 8 and 19)', JSON.stringify(d.slice(0, 12)) === JSON.stringify(todays), d.slice(0, 4).join(','));
         await p4.evaluate(() => document.querySelector('#resH').scrollIntoView()); await shot(p4, `${tag}-4-discover-anywhere`);
         await p4.evaluate(() => { location.hash = '#/home'; }); await p4.waitForSelector('#main .shelf article.card');
         first = await ids(p4, '#main section[aria-labelledby=exH] .shelf > article.card');
@@ -246,8 +247,12 @@ async function search(p, q) { await p.fill('#q', q); await p.waitForTimeout(350)
         await qa.goto(B + '/'); await qa.waitForSelector('#main section[aria-labelledby=exH] .shelf > article.card');
         const firstA = await qa.evaluate(() => [...document.querySelectorAll('#main section[aria-labelledby=exH] .shelf > article.card')].map(e => e.dataset.id));
         const codesA = firstA.map(id => cc6.get(id)), nzN = codesA.filter(c => c === 'NZ').length;
+        /* robust to the data moving (r2): how many NZ cards can lead is worked out from today's list, not fixed. One per
+           specialty, dated rows with evidence, conferences only, up to 6 (half the shelf) */
+        const dayNZ = new Date().toLocaleDateString('en-CA', { timeZone: 'Pacific/Auckland' });
+        const leadNZ = Math.min(6, new Set(L6.filter(c => c.countryCode === 'NZ' && c.end >= dayNZ && c.listing !== 'course' && (c.ev === 'confirmed' || c.ev === 'unchecked')).map(c => c.specialty)).size);
         const textA = await qa.textContent('#main');
-        check(6, tag, 'F8: Auckland, signed out: the first shelf starts with its NZ rows; no "NSW" on the page', nzN > 0 && codesA.slice(0, nzN).every(c => c === 'NZ') && !/\bNSW\b/.test(textA), codesA.join(','));
+        check(6, tag, `F8: Auckland, signed out: the first shelf starts with ${leadNZ} NZ rows (all it can have, up to 6); no "NSW" on the page`, codesA.slice(0, leadNZ).every(c => c === 'NZ') && nzN >= leadNZ && codesA.slice(0, nzN).every(c => c === 'NZ') && !/\bNSW\b/.test(textA), codesA.join(','));
         await shot(qa, `${tag}-6-home-auckland`); await cA.close();
         const cP = await browser.newContext({ viewport: vp, deviceScaleFactor: 1, timezoneId: 'Australia/Perth' }), qp = await cP.newPage();
         await qp.goto(B + '/'); await qp.waitForSelector('#main .shelf article.card:not(.skel)'); await qp.waitForTimeout(500);

@@ -17,18 +17,21 @@ test('opening a conference pushes #/conference/<id>; closing goes back; Back clo
 });
 
 test('Discover search and filters round-trip through the address', () => {
-  assert.match(app, /const DISC_KEYS = \['q', 'spec', 'region', 'country', 'city', 'month', 'hol', 'cpd', 'confirmed', 'sort', 'do'\];/);
+  assert.match(app, /const DISC_KEYS = \['q', 'spec', 'region', 'country', 'city', 'when', 'from', 'to', 'hol', 'cpd', 'confirmed', 'sort', 'do'\];/);
   assert.match(app, /history\.replaceState\(null, '', discHash\(\)\)/, 'replaceState: typing does not add history entries');
   /* the encoder, run on its own */
   const src = app.match(/const DISC_KEYS[^\n]*\nconst DISC_DEF[^\n]*\nfunction discHash\(\)[^\n]*\nfunction readDiscHash[^\n]*/)[0];
   const make = new Function('UI', src + '\nreturn { discHash, readDiscHash };');
-  const UI = { q: ' ANZCA Annual ', spec: 'All', region: 'Europe', country: '', city: '', month: '3', hol: '', cpd: 0, confirmed: '', sort: 'date', do: '' };
+  const UI = { q: ' ANZCA Annual ', spec: 'All', region: 'Europe', country: '', city: '', when: '', from: '2027-02', to: '2027-04', hol: '', cpd: 0, confirmed: '', sort: 'date', do: '' };
   const f = make(UI);
-  assert.equal(f.discHash(), '#/discover?q=ANZCA%20Annual&region=Europe&month=3');
-  const UI2 = { ...UI, q: 'x', region: '', month: '' }, g = make(UI2);
-  g.readDiscHash(new URLSearchParams('q=ANZCA%20Annual&region=Europe&month=3'));
-  assert.deepEqual([UI2.q, UI2.region, UI2.month, UI2.cpd], ['ANZCA Annual', 'Europe', '3', 0]);
-  assert.equal(make({ ...UI, q: '', region: '', month: '' }).discHash(), '#/discover', 'defaults: a bare address');
+  assert.equal(f.discHash(), '#/discover?q=ANZCA%20Annual&region=Europe&from=2027-02&to=2027-04');
+  const UI2 = { ...UI, q: 'x', region: '', from: '', to: '' }, g = make(UI2);
+  g.readDiscHash(new URLSearchParams('q=ANZCA%20Annual&region=Europe&from=2027-02&to=2027-04'));
+  assert.deepEqual([UI2.q, UI2.region, UI2.from, UI2.to, UI2.cpd], ['ANZCA Annual', 'Europe', '2027-02', '2027-04', 0]);
+  assert.equal(make({ ...UI, q: '', region: '', from: '', to: '' }).discHash(), '#/discover', 'defaults: a bare address');
+  /* an old link (?month=2, before item 9) opens on the next March */
+  const UI3 = { ...UI, from: '', to: '' }; make(UI3).readDiscHash(new URLSearchParams('month=2'));
+  assert.ok(/^\d{4}-03$/.test(UI3.from) && UI3.to === UI3.from, UI3.from);
 });
 
 test('F9 and F10: no-hash pages, Forward, odd addresses; Back closes the filter sheet, search sheet and sign-in', () => {
