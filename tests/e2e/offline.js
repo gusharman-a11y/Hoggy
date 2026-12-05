@@ -75,6 +75,10 @@ async function journey(engine) {
   const tripId = 'trip-off', tripHash = '#/trips/' + tripId;
   const legs = () => p.locator('.it-row[data-role="leg"]').count();
   const openTrip = async (timeout = 15000) => { await p.evaluate(h => { if (location.hash !== h) location.hash = h; }, tripHash); await p.waitForSelector('.it-row[data-role="leg"]', { timeout }); };
+  /* a reload while Hoggy cannot be reached. WebKit under Playwright now and then fails such a navigation with "WebKit
+     encountered an internal error" before the worker answers; it is retried once and counted (round note r16) */
+  let retries = 0;
+  const downReload = async () => { try { await p.reload(); } catch (e) { if (tag !== 'webkit' || !/internal error/i.test(e.message)) throw e; retries++; await p.waitForTimeout(500); await p.goto(B + '/' + tripHash); } };
   const settled = async (want, gone) => { for (let k = 0; ; k++) { const st = await p.evaluate(async () => { const r = await navigator.serviceWorker.getRegistration(); return { keys: await caches.keys(), settled: !!(r && r.active && r.active.state === 'activated' && !r.waiting && !r.installing) }; }); if (st.settled && st.keys.includes('hoggy-shell-' + want) && !(gone && st.keys.includes('hoggy-shell-' + gone))) return; assert.ok(k < 80, `${tag}: the worker did not settle: ${JSON.stringify(st)}`); await p.waitForTimeout(250); } };
   /* the saved copy, read-only: every booking, one banner, actions disabled */
   const readOnly = async (where) => {
@@ -110,11 +114,11 @@ async function journey(engine) {
     step = '2';
     /* 2. the server cannot be reached; the browser still says online (fix 1) */
     excused = true; P.st.mode = 'down';
-    await p.reload(); await openTrip(10000); await readOnly('server down');
+    await downReload(); await openTrip(10000); await readOnly('server down');
     await p.addScriptTag({ path: AXE });
     assert.deepEqual(await p.evaluate(async () => (await window.axe.run(document, { resultTypes: ['violations'] })).violations.filter(v => ['serious', 'critical'].includes(v.impact)).map(v => v.id)), [], `${tag}: axe offline`);
     await p.screenshot({ path: path.join(OUT, `r15-offline-${tag}.png`), fullPage: true });
-    if (tag === 'chromium') { P.st.mode = 'up'; await ctx.setOffline(true); await p.reload(); await openTrip(10000); await readOnly('browser offline'); await ctx.setOffline(false); }
+    if (tag === 'chromium') { P.st.mode = 'up'; await ctx.setOffline(true); await downReload(); await openTrip(10000); await readOnly('browser offline'); await ctx.setOffline(false); }
     P.st.mode = 'up';
     step = '3';
     /* 3. /api held open: the saved copy within 5 s; released: live, the banner gone, Add booking enabled */
@@ -132,7 +136,7 @@ async function journey(engine) {
     assert.notEqual(v2, v1, 'a new deploy is a new worker');
     P.st.block = [new RegExp(newBundle.replace(/[?.]/g, '\\$&')), /^\/sw\.js/];
     await p.reload(); await p.waitForTimeout(2500);
-    P.st.mode = 'down'; await p.reload(); await openTrip(10000);
+    P.st.mode = 'down'; await downReload(); await openTrip(10000);
     assert.equal(await p.evaluate(() => window.__hoggyBuild), undefined, `${tag}: the previous build, whole`); await readOnly('half update');
     P.st.block = []; P.st.mode = 'up';
     /* then the deploy arrives: new code on the second load, only its shell cached, and offline too */
@@ -141,7 +145,7 @@ async function journey(engine) {
     await p.reload(); await p.waitForSelector('#main h1');
     assert.equal(await p.evaluate(() => window.__hoggyBuild), 'deploy-2', `${tag}: the second load runs the new code`);
     assert.deepEqual(await shellCaches(), ['hoggy-shell-' + v2], 'the old shell is gone');
-    excused = true; P.st.mode = 'down'; await p.reload(); await openTrip(10000);
+    excused = true; P.st.mode = 'down'; await downReload(); await openTrip(10000);
     assert.equal(await p.evaluate(() => window.__hoggyBuild), 'deploy-2', `${tag}: offline, the new shell`); await readOnly('after deploy');
     P.st.mode = 'up'; await p.reload(); await p.waitForSelector('#main h1'); await p.waitForTimeout(1500); excused = false; /* after the requests the reload cut off have reported */
 
@@ -185,7 +189,8 @@ async function journey(engine) {
 
     assert.deepEqual(pageErrors, [], `${tag}: no page errors`);
     assert.deepEqual(consoleErrors, [], `${tag}: no console errors while Hoggy is reachable`);
-    console.log(`offline ${tag}: pass`);
+    console.log(`offline ${tag}: pass` + (retries ? ` (WebKit navigation retried ${retries}x)` : ''));
+  } catch (e) { await p.screenshot({ path: path.join(OUT, `r15-fail-${tag}-step${step}.png`), fullPage: true }).catch(() => { }); console.error(`${tag} failed at step ${step}: ` + await p.evaluate(() => document.querySelector('#main') && document.querySelector('#main').textContent.slice(0, 300)).catch(() => '')); throw e;
   } finally {
     await browser.close(); await stop(s); P.srv.close();
     fs.rmSync(DATA, { recursive: true, force: true }); fs.rmSync(PROFILE, { recursive: true, force: true }); if (dep) fs.rmSync(dep, { recursive: true, force: true });
