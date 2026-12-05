@@ -64,3 +64,15 @@ test('S1: a past window says "That\'s in the past"; Where and the Australia & NZ
   assert.match(app, /\[\['anz', 'Australia & NZ', 'Region', 'globe'\], \['', 'Anywhere', 'All regions', 'globe'\]\]/);
   assert.match(app, /const whereOn = v => \{ const wk = whereKey\(\); return v === 'anz' \? !wk && scope\(\) === 'ANZ' : v === '' \? !wk && scope\(\) !== 'ANZ' : wk === v; \};/);
 });
+
+test('L3: the language guess catches more (the PM\'s misses), still nothing English, international or AU/NZ', () => {
+  const { guessLang } = require('../lib/lang.js'), vm = require('node:vm'), ctx = { window: {} }; vm.runInNewContext(read('data/conferences.js'), ctx);
+  const miss = [['FOMF Neurologie Refresher', 'DE', 'de'], ['DGAV: Cholezystektomie und Gallengangsrevision', 'DE', 'de'], ['61. DEGAM-Kongress 2027', 'DE', 'de'], ['Congresso Nazionale SIMG 2028', 'IT', 'it'],
+    ['Grunnkurs C, del 2 - Helsefremmende arbeid', 'NO', 'no'], ['SFAR Urgences en réanimation', 'FR', 'fr'], ['Landelijke jNVMO-onderwijsdag 2028', 'NL', 'nl'], ['Österreichischer Impftag 2027', 'AT', 'de'], ['Dni Nadciśnienia Tętniczego i Cukrzycy 2027', 'PL', 'pl']];
+  for (const [n, cc, l] of miss) assert.equal(guessLang({ name: n, countryCode: cc }), l, n);
+  for (const [n, cc] of [['ESC Congress 2027', 'ES'], ['International Congress on Neurology', 'DE'], ['Neurologie 2027', 'US'], ['World Congress of Dermatology', 'IT'], ['Cardiology Update 2027', 'DE'], ['Lung Cancer Summit', 'DE']]) assert.equal(guessLang({ name: n, countryCode: cc }), '', n);
+  const up = ctx.window.HOGGY_CONFERENCES.filter(c => c.end >= '2026-12-05' && c.listing !== 'course'), hid = up.filter(c => guessLang(c));
+  assert.equal(hid.filter(c => ['US', 'GB', 'IE', 'AU', 'NZ', 'SG', 'IN', 'ZA'].includes(c.countryCode)).map(c => c.name).join(' | '), '', 'none in an English-speaking country (AU/NZ never)');
+  assert.equal(hid.filter(c => /\b(European|International|World|Global|ESC|ESMO|EULAR)\b/.test(c.name)).map(c => c.name).join(' | '), '', 'no international meeting');
+  assert.ok(hid.length > 950, 'more found than round 2 (828 conferences): ' + hid.length);
+});
