@@ -5,6 +5,9 @@
    Items: 1 to 5 (round 1), 6 = round 1b (page errors over cold loads, the instant sheet, New Zealand, Back extras).
    A folder argument gets the screenshots; without one they go to docs/pm/shots/improve-r1/.
    Starts its own server on a throwaway SQLite folder. Exits 1 on any failed check. */
+/* routes are set on the browser context with service-worker network events on, so held and failed requests reach the
+   requests Hoggy's service worker makes (itinerary slice 7, review r14 fix 4); page.route cannot see those */
+process.env.PW_EXPERIMENTAL_SERVICE_WORKER_NETWORK_EVENTS = '1';
 const { chromium } = require('playwright');
 const { spawn } = require('node:child_process'), path = require('node:path'), fs = require('node:fs'), os = require('node:os');
 const ROOT = path.join(__dirname, '..', '..'), ARGS = process.argv.slice(2);
@@ -81,12 +84,12 @@ async function search(p, q) { await p.fill('#q', q); await p.waitForTimeout(350)
         const p3 = await ctx.newPage(), lists = [];
         p3.on('console', m => { if (m.type() === 'error') errors.push(m.text()); }); p3.on('pageerror', e => errors.push(String(e)));
         p3.on('request', q => { if (/\/api\/conferences|data\/conferences\.js/.test(q.url())) lists.push(q.url()); });
-        await p3.route('**/api/conferences?view=slim*', async r => { await new Promise(x => setTimeout(x, 1500)); await r.continue(); });
+        const hold3 = async r => { await new Promise(x => setTimeout(x, 1500)); await r.continue(); }; await ctx.route('**/api/conferences?view=slim*', hold3);
         await p3.goto(B + '/#/home'); await p3.waitForSelector('#main h1');
         const skel = await p3.locator('#main .card.skel').count();
         check(3, tag, 'Home draws its title and skeleton shelves before the list arrives', skel > 0 && await p3.locator('#hq').count() === 1, skel + ' placeholders');
         await shot(p3, `${tag}-3-home-skeleton`);
-        await p3.waitForSelector('#main .shelf article.card:not(.skel)', { timeout: 15000 }); await shot(p3, `${tag}-3-home-loaded`);
+        await p3.waitForSelector('#main .shelf article.card:not(.skel)', { timeout: 15000 }); await shot(p3, `${tag}-3-home-loaded`); await ctx.unroute('**/api/conferences?view=slim*', hold3);
         await p3.waitForTimeout(1500);
         check(3, tag, 'the conference list is requested once (Home: the AU/NZ part only, since r3 item 1)', lists.filter(u => /view=slim&part=anz|view=slim$|data\/conferences\.js/.test(u)).length === 1 && lists.filter(u => /part=rest/.test(u)).length <= 1, lists.join(' '));
         /* a conference page fetches its full row: dates quote and source */
@@ -103,10 +106,10 @@ async function search(p, q) { await p.fill('#q', q); await p.waitForTimeout(350)
         await p3.close();
         /* no API: the bundled list, loaded only then */
         const p4 = await ctx.newPage(); p4.on('pageerror', e => errors.push(String(e)));
-        await p4.route('**/api/conferences?view=slim*', r => r.abort());
+        const down4 = r => r.abort(); await ctx.route('**/api/conferences?view=slim*', down4);
         await p4.goto(B + '/#/discover'); await p4.waitForSelector('#results article.card:not(.skel)', { timeout: 30000 });
         check(3, tag, 'API down: the bundled list is used', await p4.locator('#results article.card').count() > 0);
-        await p4.close();
+        await p4.close(); await ctx.unroute('**/api/conferences?view=slim*', down4);
       }
 
       if (want(4)) {
@@ -219,7 +222,7 @@ async function search(p, q) { await p.fill('#q', q); await p.waitForTimeout(350)
         const c3 = await browser.newContext({ viewport: vp, deviceScaleFactor: 1, timezoneId: 'Australia/Sydney' }), q3 = await c3.newPage();
         q3.on('pageerror', e => errors.push(String(e)));
         let hold = 'slow', idsCalls = 0;
-        await q3.route('**/api/conferences?ids=*', async r => { idsCalls++; if (hold === 'fail') return r.abort(); await new Promise(x => setTimeout(x, 3000)); await r.continue(); });
+        await c3.route('**/api/conferences?ids=*', async r => { idsCalls++; if (hold === 'fail') return r.abort(); await new Promise(x => setTimeout(x, 3000)); await r.continue(); });
         await q3.goto(B + '/#/discover?q=emergency%20sydney'); await q3.waitForSelector('#results > article.card[data-id="swan-trauma-conference-2027"]');
         /* timed in the page: from the tap (pointerdown) to the sheet's title in the DOM */
         await q3.evaluate(() => { window.__t = null; document.addEventListener('pointerdown', () => { window.__t0 = performance.now(); }, { capture: true, once: true }); new MutationObserver((m, o) => { if (document.querySelector('#overlay .dt h2')) { window.__t = performance.now() - window.__t0; o.disconnect(); } }).observe(document.querySelector('#overlay'), { childList: true, subtree: true }); });
@@ -235,7 +238,7 @@ async function search(p, q) { await p.fill('#q', q); await p.waitForTimeout(350)
         const bad = await q3.textContent('#overlay');
         check(6, tag, 'F3: row request fails: "Can\u2019t load details · Try again", no "Checked —", no empty quote', /Can\u2019t load details/.test(bad) && !/Checked —|“”|Checked Invalid/.test(bad), '');
         await shot(q3, `${tag}-6-sheet-failed`);
-        hold = 'ok'; await q3.unroute('**/api/conferences?ids=*'); const n0 = idsCalls;
+        hold = 'ok'; await c3.unroute('**/api/conferences?ids=*'); const n0 = idsCalls;
         const req = q3.waitForRequest(u => /\/api\/conferences\?ids=anzca-asm/.test(u.url()), { timeout: 5000 });
         await q3.click('#overlay [data-act=rowretry]'); await req;
         await q3.waitForFunction(() => /“.+”/.test(document.querySelector('#overlay').textContent), null, { timeout: 8000 });

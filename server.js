@@ -20,6 +20,11 @@ const READER = require('./lib/receipt-reader.js');
 const zlib = require('node:zlib');
 const HC = require('./courses.js');
 const PAGES = require('./lib/pages.js');
+const SW = require('./lib/sw.js');
+/* /sw.js changes with every deploy (it is built from index.html as served); never cached by the browser.
+   HOGGY_SW=off: a worker that removes itself and its caches, and the page registers none (runbook: docs/pm/runbook.md) */
+const SW_OFF = () => process.env.HOGGY_SW === 'off';
+const SW_ROUTES = { '/sw.js': (req, res) => send(req, res, 'text/javascript; charset=utf-8', SW.script(indexSource(), { off: SW_OFF() })), '/sw-off': (req, res) => html(req, res, 200, SW.offPage()), '/sw-off.js': (req, res) => send(req, res, 'text/javascript; charset=utf-8', SW.offScript()) };
 const LST = require('./lib/listings.js');
 const { evidenceProblem, isSiteRoot } = require('./tools/evidence.js');
 const { lint } = require('./tools/copy-lint.js');
@@ -1070,7 +1075,7 @@ function serveStatic(req, res, url) {
   if (rel === 'bundle.js') indexSource(); /* built with index.html */
   if (!PUBLIC.has(rel) && !ICONS.has(rel) && !(rel === 'bundle.js' && ASSETS.get(rel))) return html(req, res, 404, PAGES.notFound(req));
   if (rel === 'index.html') {
-    let t = indexSource().replace(/%ORIGIN%/g, PAGES.originOf(req)); if (DEMO) t = t.replace('<body>', DEMO_BODY);
+    let t = indexSource().replace(/%ORIGIN%/g, PAGES.originOf(req)); if (DEMO) t = t.replace('<body>', DEMO_BODY); if (SW_OFF()) t = t.replace('</head>', '<meta name="hoggy-sw" content="off">\n</head>');
     return sendPacked(req, res, packBody(t, MIME['.html']), 'no-cache');
   }
   const a = asset(rel); if (!a) return html(req, res, 404, PAGES.notFound(req));
@@ -1126,6 +1131,7 @@ async function handler(req, res) {
     if (req.method !== 'GET' && req.method !== 'HEAD') { res.writeHead(405); return res.end(); }
     if (p.startsWith('/t/')) return await shareRoute(req, res, p); /* a shared trip (slice 6) */
     if (await pages(req, res, url)) return;
+    if (SW_ROUTES[p]) return SW_ROUTES[p](req, res); /* the service worker and its kill switch (itinerary slice 7) */
     serveStatic(req, res, url);
   } catch (e) {
     if (e && e.code === 413) return err(res, 413, 'payload too large');
