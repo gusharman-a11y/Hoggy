@@ -96,7 +96,9 @@ async function run(browser, B, vp, tag) {
   /* Discover: estimates counted and labelled, "Usually <Month YYYY>" on estimated cards */
   await go('#/discover'); await p.waitForSelector('.page-head p');
   const sub = await p.textContent('.page-head p');
-  assert.match(sub, /^\d[\d,]* conferences · \d+ countries$/);
+  /* round 2 item 8 put "· N course dates" in this line; round 3 item 5 counts course dates once, under Courses (and Home's
+     "Course dates"), so the Discover line is conferences and countries again */
+  assert.match(sub, /^\d[\d,]* conferences · \d+ countries$/); assert.doesNotMatch(sub, /course dates/);
   await p.waitForTimeout(300);
   /* the soonest 48 can all be confirmed (the January ski meetings), so page on until an estimate shows */
   for (let i = 0; i < 12 && !/Usually [A-Z][a-z]+ 20\d\d/.test(await p.textContent('#results')); i++) { const m = await p.$('[data-act=more]'); if (!m) break; await m.click(); await p.waitForTimeout(150); }
