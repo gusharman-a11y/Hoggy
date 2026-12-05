@@ -9,7 +9,7 @@ test('item 1: Home asks for the AU/NZ part only; the rest of the world when a pa
   const app = read('app.js');
   assert.match(app, /const restNeeded = \(\) => route\(\) !== 'home' \|\| scope\(\) !== 'ANZ' \|\| S\.trips\.length > 0 \|\| S\.saved\.length > 0 \|\| !!NET\.user/);
   assert.match(app, /function listChecks\(\) \{ if \(!CONFS\.length \|\| !haveRest\(\) \|\| DATA\.checked\) return;/, 'saved ids and trips never dropped against half a list');
-  assert.match(app, /if \(DATA\.ready && !haveRest\(\) && restNeeded\(\)\) ensureRest\(\);/, 'any page that needs it asks');
+  assert.match(app, /if \(DATA\.ready && CONFS\.length && !haveRest\(\) && !REST\.failed && restNeeded\(\)\) ensureRest\(\);/, 'any page that needs it asks, once; after a failure only Try again');
   assert.match(read('server.js'), /\.\.\.\(part === 'rest' \? \{\} : \{ counts: listCounts\(cc\) \}\)/);
   assert.match(read('package.json'), /tests\/budget\.test\.js/, 'the weight gate runs in npm test');
 });
