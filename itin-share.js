@@ -58,12 +58,18 @@
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'trip.ics'; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
   }
   /* S8: every active link, with Turn off */
+  /* the overseas-processing line (APP 8; decision 6), in the dialog and under the switch */
+  const CLAUDE_LINE = 'Sends the file you choose to Anthropic (US), outside Australia, to read the booking. Off by default; nothing is sent unless you turn it on.';
   async function youPanel() {
     const el = $('#itShares'); if (!el) return;
-    const r = await A.api('/api/itinerary/shares'); if (r.error) { el.hidden = true; return; }
-    const list = r.shares || []; el.hidden = !list.length; if (!list.length) return;
-    el.innerHTML = `<h2>Shared links</h2><ul class="sh-links">${list.map(s => { const t = A.trip(s.tripId), name = t ? ((A.confOf(t) || {}).name || 'Trip') : 'Trip';
-      return `<li><span>${esc(name)}<span class="note"> · ${esc(s.views)} view${s.views === 1 ? '' : 's'} · expires ${esc(dayOf(s.expires))}</span></span><button class="btn sm danger" data-act="it-share-off" data-id="${esc(s.id)}">Turn off</button></li>`; }).join('')}</ul>`;
+    const [r, rd] = await Promise.all([A.api('/api/itinerary/shares'), A.api('/api/itinerary/reader')]);
+    const list = r.error ? [] : r.shares || [], reader = !rd.error && rd.available; /* the switch shows only when the server has a key (slice 8) */
+    el.hidden = !list.length && !reader; if (el.hidden) return;
+    const sw = reader ? `<h2>Reading bookings</h2><label class="tick" for="itReader"><input id="itReader" type="checkbox"${rd.choice === 'on' ? ' checked' : ''}> Read with Claude</label><p class="note">${esc(CLAUDE_LINE)}</p>` : '';
+    el.innerHTML = sw + (list.length ? `<h2>Shared links</h2><ul class="sh-links">${list.map(s => { const t = A.trip(s.tripId), name = t ? ((A.confOf(t) || {}).name || 'Trip') : 'Trip';
+      return `<li><span>${esc(name)}<span class="note"> · ${esc(s.views)} view${s.views === 1 ? '' : 's'} · expires ${esc(dayOf(s.expires))}</span></span><button class="btn sm danger" data-act="it-share-off" data-id="${esc(s.id)}">Turn off</button></li>`; }).join('')}</ul>` : '');
+    const box = $('#itReader');
+    if (box) box.addEventListener('change', async () => { const r2 = await A.api('/api/itinerary/reader', { method: 'PUT', body: { choice: box.checked ? 'on' : 'off' } }); if (r2.error) { box.checked = !box.checked; return A.toast(r2.error === 'offline' ? 'Offline' : r2.error); } A.toast(box.checked ? 'Claude reading on' : 'Claude reading off'); });
   }
   async function off(id) {
     if (!confirm('Turn off this link? Anyone who has it will no longer see the trip.')) return;

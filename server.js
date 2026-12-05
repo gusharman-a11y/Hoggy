@@ -402,7 +402,11 @@ async function tripsOf(uid) {
   });
 }
 async function tripOf(uid, tripId) { return (await tripsOf(uid)).find(t => t.id === tripId) || null; }
-const ITIN = makeItineraryApi({ db, now: () => now(), rid: n => rid(n), readJson: (r, l) => readJson(r, l), json: (r, c, o) => json(r, c, o), err: (r, c, msg) => err(r, c, msg), limited: (k, n, w) => limited(k, n, w), tripOf, tripsOf, mentions: RV.mentions });
+/* Claude reading of bookings (itinerary slice 8): a client only when ANTHROPIC_API_KEY is set (or HOGGY_FAKE_READER=1 off
+   Vercel); otherwise null, and no path calls out. Models: ITINERARY_MODEL (Haiku 5.5), then ITINERARY_MODEL_ESCALATE */
+const ITIN_CLAUDE = require('./lib/itinerary-claude.js').clientFromEnv(process.env);
+const ITIN_MODELS = { first: process.env.ITINERARY_MODEL || 'claude-haiku-5-5', escalate: process.env.ITINERARY_MODEL_ESCALATE || 'claude-sonnet-5-5' };
+const ITIN = makeItineraryApi({ db, now: () => now(), rid: n => rid(n), readJson: (r, l) => readJson(r, l), json: (r, c, o) => json(r, c, o), err: (r, c, msg) => err(r, c, msg), limited: (k, n, w) => limited(k, n, w), tripOf, tripsOf, mentions: RV.mentions, claude: ITIN_CLAUDE, pdfText, claudeModels: ITIN_MODELS });
 /* housekeeping: every 10 minutes per process, and on the first request after that on a serverless instance */
 let lastHk = 0;
 async function housekeep() {
@@ -413,6 +417,8 @@ async function housekeep() {
     await db.run('DELETE FROM files WHERE id IN (SELECT file_id FROM inbox WHERE created < ? AND file_id IS NOT NULL)', old);
     await db.run('DELETE FROM inbox WHERE created < ?', old);
     await db.run('DELETE FROM notifications WHERE created < ?', t - 120 * 864e5);
+    await db.run("DELETE FROM files WHERE id IN (SELECT file_id FROM itin_sources WHERE status='unread' AND purge_after < ? AND file_id IS NOT NULL)", t); /* kept for Claude reading, 7 days at most (slice 8) */
+    await db.run("DELETE FROM itin_sources WHERE status='unread' AND purge_after < ?", t);
   } catch (e) { console.error('housekeeping failed', e.message); }
 }
 setInterval(() => { if (ready) housekeep(); }, 600e3).unref();
@@ -549,7 +555,7 @@ async function api(req, res, url) {
 
   let mm0;
   const u = await userOf(req);
-  if (p === '/api/me' && m === 'GET') return json(res, 200, { user: u ? pub(u) : null, mail: { live: MAIL_LIVE } });
+  if (p === '/api/me' && m === 'GET') return json(res, 200, { user: u ? pub(u) : null, mail: { live: MAIL_LIVE }, reader: { available: !!ITIN_CLAUDE, choice: u && ITIN_CLAUDE ? ((await db.get('SELECT itin_reader FROM users WHERE id=?', u.id)) || {}).itin_reader || null : null } });
   if (!u) return err(res, 401, 'sign in required');
 
   if (p.startsWith('/api/admin/')) {

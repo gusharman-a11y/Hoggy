@@ -46,25 +46,48 @@
     say('Reading…');
     const data = await new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result).split(',')[1] || ''); r.onerror = rej; r.readAsDataURL(file); }).catch(() => null);
     if (data == null) return say('Can’t read this file type', typeBtn(tripId));
-    return done(tripId, await A.api('/api/itinerary/import', { method: 'POST', body: { name: file.name, type: file.type, data, tripId } }));
+    const body = { name: file.name, type: file.type, data, tripId };
+    return done(tripId, await A.api('/api/itinerary/import', { method: 'POST', body }), body);
   }
   async function paste(tripId) {
     const ta = $('#itPaste'), text = ta ? ta.value : ''; if (!text.trim()) { if (ta) ta.focus(); return; }
     if (text.length > PASTE_MAX) return say('Pasted text is over 50,000 characters');
     say('Reading…');
-    return done(tripId, await A.api('/api/itinerary/import', { method: 'POST', body: { text, tripId } }));
+    const body = { text, tripId };
+    return done(tripId, await A.api('/api/itinerary/import', { method: 'POST', body }), body);
   }
   /* the answer: filed -> a toast; waiting -> Needs review for those bookings; nothing -> the line and what to do next */
-  async function done(tripId, r) {
+  async function done(tripId, r, body) {
     if (r.error) return say(r.error === 'offline' ? 'Offline' : r.error, r.status === 415 ? typeBtn(tripId) : '');
+    /* slice 8: kept for Claude reading (the doctor said yes): read it now; the answer is handled as any import's */
+    if (r.unread && !r.message) { say('Reading with Claude…'); return done(tripId, await A.api('/api/itinerary/sources/' + encodeURIComponent(r.unread.id) + '/read', { method: 'POST', body: { tripId } })); }
+    /* slice 8: the first time a file would need Claude (the server has a key, the doctor was never asked): one question */
+    if (r.ask && body) return askClaude(tripId, r, body);
     const items = r.items || [];
     if (items.length) A.mergeItems(items);
     if (r.message === 'Already added') { A.closeOverlay(); A.toast('Already added'); return A.render(); }
-    if (!items.length) return say(r.message || 'No booking found', typeBtn(tripId)); /* nothing is kept when nothing is found (review r5, fix 7); keeping a file waits for slice 8 */
+    if (!items.length) return say(r.message || 'No booking found', typeBtn(tripId)); /* nothing is kept when nothing is found (review r5, fix 7), but for Claude reading (slice 8) */
     const waiting = items.filter(i => i.review);
     A.closeOverlay(); A.render();
     if (!waiting.length) return A.toast(items.length === 1 ? 'Added · ' + A.itemName(items[0]) : `${items.length} bookings added`);
     return reviewSheet(tripId, waiting.map(i => i.id));
+  }
+
+  /* "Read with Claude" (spec S3, decision 6): Allow sends this file, and later ones, to Anthropic; Not now keeps the
+     usual answer. Changeable under You. Only reached when the server has a key (the import answer says ask). */
+  function askClaude(tripId, r, body) {
+    const m = $('#itMsg'); if (!m) return say(r.message || 'No booking found', typeBtn(tripId));
+    m.innerHTML = `<section class="it-ask" role="group" aria-labelledby="itAskH"><h3 id="itAskH">Read with Claude</h3><p>Sends this file to Anthropic (US).</p><p class="note">It is processed outside Australia, only for the files you choose. You can turn this off under You.</p>
+      <p class="row"><button class="btn primary" id="itAskYes">Allow</button><button class="btn" id="itAskNo">Not now</button></p></section>`;
+    const choose = async choice => {
+      const s2 = await A.api('/api/itinerary/reader', { method: 'PUT', body: { choice } });
+      if (s2.error) return say(s2.error === 'offline' ? 'Offline' : s2.error);
+      if (choice === 'off') return say(r.message || 'No booking found', typeBtn(tripId));
+      say('Reading with Claude…');
+      return done(tripId, await A.api('/api/itinerary/import', { method: 'POST', body }));
+    };
+    $('#itAskYes').addEventListener('click', () => choose('on')); $('#itAskNo').addEventListener('click', () => choose('off'));
+    $('#itAskYes').focus();
   }
 
   /* ---------- S5: Needs review ---------- */
