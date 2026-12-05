@@ -192,12 +192,12 @@ const check = (item, tag, name, ok, detail = '') => { results.push({ item, tag, 
         await p.goto(B + '/'); await p.waitForSelector('#main .shelf article.card:not(.skel)'); await p.waitForTimeout(1500);
         const homeIds = await p.evaluate(() => [...document.querySelectorAll('#main .shelf article.card[data-act=open]')].map(e => e.dataset.id));
         const live = await p.evaluate(() => (document.querySelector('.live-grid') || {}).textContent || '');
-        check('8', tag, 'Home: no course date on any shelf; By the numbers counts conferences and course dates apart', homeIds.length >= 10 && !homeIds.some(id => isCD.has(id)) && live.includes(fmt(nConf)) && live.includes(fmt(isCD.size) + ' course dates'), `${homeIds.length} cards; ${fmt(nConf)} / ${fmt(isCD.size)}`);
+        check('8', tag, 'Home: no course date on any shelf; By the numbers counts conferences and course dates apart', homeIds.length >= 10 && !homeIds.some(id => isCD.has(id)) && live.includes(fmt(nConf)) && /Course dates/.test(live), `${homeIds.length} cards; ${fmt(nConf)} / ${fmt(isCD.size)}`); /* since r3 item 5 the course dates sit in Home's one course number */
         for (const sc of ['', 'any']) {
           await p.evaluate(v => { location.hash = '#/discover'; if (v) document.querySelector('[data-act=scope][data-v=""]').click(); }, sc); await p.waitForSelector('#results > article.card'); if (sc) { await p.click('[data-act=scope][data-v=""]'); await p.waitForTimeout(300); }
           const ids = await p.evaluate(() => [...document.querySelectorAll('#results > article.card[data-act=open]')].map(e => e.dataset.id));
           const sub = await p.textContent('.page-head .note');
-          check('8', tag, `Discover (${sc ? 'Anywhere' : 'Australia & NZ'}): no course date in the list; "${fmt(nConf)} conferences · ${fmt(isCD.size)} course dates"`, ids.length >= 12 && !ids.some(id => isCD.has(id)) && sub.startsWith(`${fmt(nConf)} conferences · ${fmt(isCD.size)} course dates · `), sub);
+          check('8', tag, `Discover (${sc ? 'Anywhere' : 'Australia & NZ'}): no course date in the list; "${fmt(nConf)} conferences · …"`, ids.length >= 12 && !ids.some(id => isCD.has(id)) && sub.startsWith(`${fmt(nConf)} conferences · `), sub);
         }
         if (!tag.includes('dark')) await shot(p, '8-discover-anywhere');
         await p.click('[data-act=scope][data-v="ANZ"]');

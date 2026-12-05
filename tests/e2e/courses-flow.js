@@ -40,7 +40,7 @@ async function run(browser, B, vp, tag) {
 
   /* Home: course counts and the three-way date split */
   await p.goto(B + '/#/'); await p.waitForSelector('.live-dates');
-  await p.waitForFunction(() => /Course sessions/.test(document.querySelector('.live-grid').textContent));
+  await p.waitForFunction(() => /Course dates/.test(document.querySelector('.live-grid').textContent));
   const live = await p.textContent('.live-grid');
   assert.match(live, /\d confirmed/); assert.match(live, /\d re-checking/); assert.match(live, /\d estimates/);
   assert.match(live, /course types · \d+ countries/);

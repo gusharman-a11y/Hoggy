@@ -46,3 +46,13 @@ test('item 4: CPD by country: a target only where sourced or set, the NZ block f
   assert.match(app, /if \(h > 24 && w && w\.hidden\) \{ w\.hidden = false; w\.textContent = `\$\{h\} hours in one entry\? Save again to keep it\.`;/);
   assert.match(app, /if \(tg !== \+p\.cpdTarget\) p\.cpdTargetSet = true;/, 'a target typed in Settings counts');
 });
+
+test('item 5: one count (the server\'s, on the counting day) on Home, Discover and /about; one course-dates number; listed dates under Courses', () => {
+  const app = read('app.js'), srv = read('server.js');
+  assert.match(app, /st = HS \? NET\.counts \|\| HS\.homeStats\(CONFS, HS\.countDay\(\)\) : null/);
+  assert.match(app, /ds = HS && HS\.discoverSummary \? NET\.counts \|\| HS\.discoverSummary\(CONFS, HS\.countDay\(\)\) : null/);
+  assert.match(srv, /PAGES\.about\(req, n\)/); assert.match(read('lib/pages.js'), /function about\(req, counts\) \{\n  const s = counts \|\|/);
+  assert.match(app, /<dt>Course dates<\/dt><dd>\$\{count\(ct\.sessions \+ \(st\.courseDates \|\| 0\)\)\}/);
+  assert.match(app, /\$\{n0\(tot\.sessions \+ cdN\)\} course dates · /);
+  assert.match(app, /<h2 id="cdH2">Listed course dates/);
+});

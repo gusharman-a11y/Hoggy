@@ -1102,7 +1102,7 @@ const VIEWS = {
     const how = `<section class="how" id="how" tabindex="-1" aria-labelledby="howH"><div class="section"><h2 id="howH">How it works</h2></div>
       <ol class="steps">${steps.map(([ic, t, d], i) => `<li class="step"><span class="step-n" aria-hidden="true">0${i + 1}</span>${vis[i]}<h3>${t}</h3><p>${d}</p></li>`).join('')}</ol></section>`;
     const live = DATA.ready && st && st.conferences ? `<section class="live" aria-labelledby="liveH"><div class="live-head"><h2 id="liveH">By the numbers</h2></div>
-      <dl class="live-grid"><div><dt>Upcoming conferences</dt><dd>${count(st.conferences)}${st.courseDates ? `<span class="live-sub">${n(st.courseDates)} course dates</span>` : ''}</dd></div><div><dt>Countries</dt><dd>${count(st.countries)}</dd></div><div><dt>Specialties</dt><dd>${count(st.specialties)}</dd></div>${ct && ct.sessions ? `<div><dt>Course sessions</dt><dd>${count(ct.sessions)}<span class="live-sub">${n(ct.types)} course types · ${n(ct.countries)} countries</span></dd></div>` : ''}
+      <dl class="live-grid"><div><dt>Upcoming conferences</dt><dd>${count(st.conferences)}</dd></div><div><dt>Countries</dt><dd>${count(st.countries)}</dd></div><div><dt>Specialties</dt><dd>${count(st.specialties)}</dd></div>${ct && ct.sessions ? `<div><dt>Course dates</dt><dd>${count(ct.sessions + (st.courseDates || 0))}<span class="live-sub">${n(ct.types)} course types · ${n(ct.countries)} countries</span></dd></div>` : ''}
       <div class="live-dates"><dt>Conference dates</dt><dd class="split-bar" aria-hidden="true"><i class="ok" style="flex:${st.confirmed}"></i><i class="mid" style="flex:${st.unchecked}"></i><i class="est" style="flex:${st.estimated}"></i></dd><dd class="split"><span class="ok"><b>${n(st.confirmed)}</b> confirmed</span><span class="mid"><b>${n(st.unchecked)}</b> re-checking</span><span class="est"><b>${n(st.estimated)}</b> estimates</span></dd></div></dl></section>` : '';
     const ex = !(DATA.ready || (DATA.part && homeEarly())) ? skelShelf('Coming up', 'exH') : shelf(examples.every(c => dateEv(c) === 'confirmed') ? 'Coming up, dates confirmed' : 'Coming up', examples.slice(0, 10).map(c => card(c, null, 'tall')).join(''), '<a href="#/discover">Show all</a>', 'exH');
     const top = topSection(); /* nothing at all until a series has 3 reviews */
@@ -1113,7 +1113,7 @@ const VIEWS = {
     { const hq = hashParts().q, d = hq.get('do'), sp = hq.get('spec'), ho = hq.get('hol'); readDiscHash(hq); if (d != null) UI.do = HT && HT.INTERESTS.some(i => i.key === d) ? d : ''; if (sp) UI.spec = !DATA.ready || CONFS.some(c => c.specialty === sp) ? sp : 'All'; if (ho) UI.hol = HOL.length ? ho : ''; }
     const ctry = [...new Set(CONFS.map(c => c.country))].sort();
     const HS = window.HoggyStats, ds = HS && HS.discoverSummary ? NET.counts || HS.discoverSummary(CONFS, HS.countDay()) : null, n = v => Number(v).toLocaleString('en-AU');
-    const sub = !DATA.ready ? '&nbsp;' : ds && ds.conferences ? `${n(ds.conferences)} conferences${ds.courseDates ? ` · ${n(ds.courseDates)} course dates` : ''} · ${n(ds.countries)} countries` : `${n(upcoming().length)} conferences`;
+    const sub = !DATA.ready ? '&nbsp;' : ds && ds.conferences ? `${n(ds.conferences)} conferences · ${n(ds.countries)} countries` : `${n(upcoming().length)} conferences`;
     return `<div class="page-head"><div><h1>Discover</h1><p class="note">${sub}</p></div><a class="btn sm ghost" href="#/list-event">List your event</a></div>${segToggle('discover')}
     <div class="filters"><div class="spill" role="search">${icon('search')}<div class="spill-t"><label class="search"><span class="sr-only">Search conferences and courses</span><input id="q" type="search" placeholder="Where to?" autocomplete="off"></label><button type="button" class="spill-sub" id="spillSub" data-act="searchsheet" aria-haspopup="dialog">${esc(subLine())}</button></div>
       <button type="button" class="spill-f" data-act="filters" aria-expanded="${FS.open}" aria-controls="fsheet" aria-label="Filters">${icon('sliders')}<span class="badge" id="fN" hidden></span></button></div>
@@ -1421,11 +1421,16 @@ function courseListView() {
   const show = c => match(c) && (here(c) > 0 ? (HC.relevanceOf(c) > 0 || place || lang !== 'en') : !HC.countFor(COURSES.summary[c.id], '', 'any').n && (!place || (c.countries || []).some(cc => HC.inPlace(cc, place))));
   const rest = COURSES.cat.courses.filter(c => !inFam.has(c.id) && show(c))
     .sort((a, b) => HC.relevanceOf(b) - HC.relevanceOf(a) || (here(b) > 0) - (here(a) > 0) || (a.verified === true ? 0 : 1) - (b.verified === true ? 0 : 1) || a.name.localeCompare(b.name));
+  /* r3 item 5: course dates the conference list carries (listing "course") are listed here too, one card per course, in the
+     place, language and search chosen; and counted in the one dates number below */
+  const cdAll = haveRest() ? upcomingAll().filter(c => isCourseDate(c) && (!place || HC.inPlace(c.countryCode, place)) && (lang !== 'en' || inLang(c))) : [], cdN = (NET.counts || window.HoggyStats.homeStats(CONFS, window.HoggyStats.countDay())).courseDates || 0;
+  const cdRows = q ? (r => r.exact ? r.rows : [])(HSR.search(cdAll, q, { country: homeCountry() })) : cdAll, cdG = courseDateGroups(cdRows, null, []).cards;
   const cards = rest.slice(0, CUI.lim).map(c => courseCard(c, place, lang)).join('') + (rest.length > CUI.lim ? `<div class="more-row"><button class="btn" data-act="morecourses">Show ${rest.length - CUI.lim} more</button></div>` : '');
   return filters + (fams ? `<div class="section"><h2>Life support and trauma</h2></div><div class="fam-grid">${fams}</div>` : '')
     + `<div class="section"><h2>${q ? 'Courses matching “' + esc(CUI.q) + '”' : 'Other courses'}${place ? ' · ' + esc(HC.placeLabel(place)) : ''}</h2><span class="count">${plural(rest.length, 'course')}</span></div>`
     + (cards ? `<div class="grid">${cards}</div>` : '<div class="empty"><h2>No other courses here</h2><p style="margin-top:16px"><a class="btn ghost" href="#/list-event">List a session</a></p></div>')
-    + `<p class="note">${n0(tot.sessions)} sessions · ${n0(tot.types)} course types · ${n0(tot.countries)} countries · checked ${esc(fmtD(COURSES.cat.generated))}</p>`;
+    + (cdG.length ? `<div class="section"><h2 id="cdH2">Listed course dates${place ? ' · ' + esc(HC.placeLabel(place)) : ''}</h2><span class="count">${plural(cdG.length, 'course')} · ${plural(cdRows.length, 'date')}</span></div><div class="grid" aria-labelledby="cdH2">${cdG.slice(0, CUI.lim).map(x => x.html).join('')}</div>` : '')
+    + `<p class="note">${n0(tot.sessions + cdN)} course dates · ${n0(tot.types)} course types · ${n0(tot.countries)} countries · checked ${esc(fmtD(COURSES.cat.generated))}</p>`;
 }
 const n0 = v => Number(v || 0).toLocaleString('en-AU');
 function planCourse(sid) {

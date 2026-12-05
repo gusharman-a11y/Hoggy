@@ -132,6 +132,34 @@ const check = (item, tag, name, ok, detail = '') => { results.push({ item, tag, 
         await ctx.close();
       }
 
+      if (want('5')) {
+        /* item 5: one count on Home, Discover and /about, in Sydney and in London; one course-dates number on Home and Courses;
+           the listed course dates under Courses */
+        const about = ((await (await fetch(B + '/about')).text()).match(/<p>([\d,]+) upcoming conferences/) || [])[1];
+        for (const tz of ['Australia/Sydney', 'Europe/London']) {
+          const { ctx, p } = await open({ timezoneId: tz });
+          await p.goto(B + '/'); await p.waitForSelector('.live-grid'); await p.waitForTimeout(600);
+          const home = await p.evaluate(() => [...document.querySelectorAll('.live-grid > div')].map(d => [d.querySelector('dt').textContent, d.querySelector('dd').firstChild.textContent]));
+          const hc = (home.find(x => x[0] === 'Upcoming conferences') || [])[1], hd = (home.find(x => x[0] === 'Course dates') || [])[1];
+          await p.evaluate(() => { location.hash = '#/discover'; }); await p.waitForSelector('#results > article.card'); const disc = (await p.textContent('.page-head .note')).split(' ')[0];
+          check('5', tag, `${tz}: Home, Discover and /about say the same number of conferences`, hc && hc === disc && disc === about, `${hc} / ${disc} / ${about}`);
+          await p.evaluate(() => { location.hash = '#/courses'; }); await p.waitForSelector('#cq'); await p.waitForTimeout(800);
+          const foot = await p.evaluate(() => [...document.querySelectorAll('#main p.note')].map(e => e.textContent).find(t => /course dates · /.test(t)) || '');
+          check('5', tag, `${tz}: one course-dates number (Home "Course dates" = Courses)`, hd && foot.startsWith(hd + ' course dates'), `${hd} / ${foot.slice(0, 30)}`);
+          if (tz === 'Australia/Sydney') {
+            await p.selectOption('#cPlace', '').catch(async () => { await p.click('[data-act=filters]'); await p.selectOption('#cPlace', ''); });
+            await p.waitForSelector('#cdH2', { timeout: 8000 }).catch(() => { });
+            const sec = await p.evaluate(() => { const h = document.querySelector('#cdH2'); return h ? [h.textContent, h.parentElement.querySelector('.count').textContent, document.querySelectorAll('[aria-labelledby=cdH2] .course-card').length] : []; });
+            check('5', tag, 'Courses, all countries: "Listed course dates" lists them, one card per course', sec.length && sec[2] > 0 && /course.* · [\d,]+ dates?/.test(sec[1]), sec.join(' | '));
+            await p.locator('#cdH2').scrollIntoViewIfNeeded(); await side(p, '5 courses'); await axe(p, 'courses with listed dates'); await shot(p, '5-courses-listed-dates');
+            await p.fill('#cq', 'CAEP AIME Airway'); await p.waitForTimeout(800);
+            const c2 = await p.evaluate(() => [...document.querySelectorAll('[aria-labelledby=cdH2] .course-card .card-where')].map(e => e.textContent));
+            check('5', tag, 'a course search there finds a listed course ("CAEP AIME Airway": one card with its dates)', c2.length === 1 && /\d+ dates?$/.test(c2[0]), c2.join(' | '));
+          }
+          await ctx.close();
+        }
+      }
+
       check(0, tag, 'no sideways scroll', !sideways.length, sideways.join(', '));
       check(0, tag, 'axe serious/critical 0', !axeHits.length, axeHits.slice(0, 4).join(' || '));
       check(0, tag, '0 console errors', !errors.length, errors.slice(0, 3).join(' | '));
