@@ -119,6 +119,15 @@ const localOrder = (list, home) => list.map((c, i) => [c, i]).sort((a, b) => loc
 /* one day for every count (r2b): Australia's eastern date, on the server (/about) and in every browser (Home, Discover),
    so the numbers agree whatever the time zone of the viewer or the server */
 const countDay = () => { try { return new Date().toLocaleDateString('en-CA', { timeZone: 'Australia/Sydney' }); } catch (e) { return new Date().toISOString().slice(0, 10); } };
-const api = { countDay, dateWindow, inWindow, addMonthsIso, isCourseDate, tzHome, isANZ, defaultScope, localOrder, slimConference, SLIM_KEEP, dateEvidence, homeStats, discoverSummary, exampleConfs, travelLinks, addDays };
+/* "Event page" (backlog item 11, r3 item 3): the organiser's page for this event. A row's url is often the society's home
+   page; then the page the dates were read from (sourceUrl) is the event's own page. '' when there is neither */
+const urlPath = u => { try { return new URL(u).pathname.replace(/\/+$/, ''); } catch (e) { return null; } };
+function eventUrl(c) {
+  const u = c && c.url, s = c && c.sourceUrl, up = u ? urlPath(u) : null;
+  if (u && up) return u;
+  if (s && urlPath(s) != null) return s;
+  return u || '';
+}
+const api = { eventUrl, countDay, dateWindow, inWindow, addMonthsIso, isCourseDate, tzHome, isANZ, defaultScope, localOrder, slimConference, SLIM_KEEP, dateEvidence, homeStats, discoverSummary, exampleConfs, travelLinks, addDays };
 if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.HoggyStats = api;
 })(typeof window !== 'undefined' ? window : globalThis);

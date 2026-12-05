@@ -81,6 +81,29 @@ const check = (item, tag, name, ok, detail = '') => { results.push({ item, tag, 
         await ctx.close();
       }
 
+      if (want('3')) {
+        /* item 3: "Event page" opens the event's own page; a future trip asks to book, not to mark attended; "View trip" */
+        const { ctx, p } = await open();
+        await p.goto(B + '/#/conference/anzca-asm'); await p.waitForSelector('#overlay .dt h2'); await p.waitForFunction(() => !document.querySelector('#overlay .row-wait'), null, { timeout: 8000 }).catch(() => { });
+        const ev = await p.evaluate(() => { const a = [...document.querySelectorAll('#overlay a')].find(x => /Event page/.test(x.textContent)); return a ? a.href : ''; });
+        check('3', tag, '"Event page" opens the event\'s own page, not the society\'s home page', /2027-anzca-annual-scientific-meeting/.test(ev) && !(await p.evaluate(() => /Official site/.test(document.querySelector('#overlay').textContent))), ev);
+        await p.click('#overlay [data-act=plan]'); await p.waitForSelector('#main h1:text("Trips")'); await p.waitForTimeout(400);
+        const tx = await p.textContent('#main'), act = await p.evaluate(() => { const b = document.querySelector('.ticket-acts .primary'); return b ? [b.textContent, b.getAttribute('href') || ''] : []; });
+        check('3', tag, 'a trip 140+ days away: "Book flights" first; no "Mark attended", no "Missing"', act[0] === 'Book flights' && /google\.com\/travel\/flights/.test(act[1]) && !/Mark attended|Missing/.test(tx), act.join(' '));
+        await side(p, '3 trips'); await axe(p, 'trips, future trip'); await shot(p, '3-trip-card');
+        await p.evaluate(() => { location.hash = '#/conference/anzca-asm'; }); await p.waitForSelector('#overlay .dt h2');
+        const vt = await p.evaluate(() => { const a = [...document.querySelectorAll('#overlay .dt-book a')].find(x => /View trip/.test(x.textContent)); return a ? a.getAttribute('href') : ''; });
+        await p.click('#overlay .dt-book a:has-text("View trip")'); await p.waitForTimeout(800);
+        const tid = await p.evaluate(() => JSON.parse(localStorage.getItem('hoggy.v1')).trips[0].id), h = await p.evaluate(() => location.hash);
+        check('3', tag, '"In trips" is now "View trip" and opens that trip', vt === '#/trips/' + tid && h === '#/trips/' + tid, vt + ' -> ' + h);
+        const pc = p.locator('nav.subnav a:text("Plan & costs")'); if (await pc.count()) { await pc.click(); await p.waitForSelector('[data-testid="checklist"]'); }
+        const cl = await p.evaluate(() => (document.querySelector('[data-testid="checklist"]') || {}).textContent || '');
+        check('3', tag, 'the trip\'s checklist says "To book" before the event, never "Missing"', /To book/.test(cl) && !/Missing/.test(cl), cl.replace(/\s+/g, ' ').slice(0, 80));
+        await shot(p, '3-trip-checklist'); await ctx.close();
+        const pg = await (await fetch(B + '/conferences/anzca-asm')).text();
+        check('3', tag, 'the server page\'s button is "Event page" with the event\'s path', /href="https:\/\/www\.anzca\.edu\.au\/events-and-courses\/2027-anzca-annual-scientific-meeting-\(asm\)"[^>]*>Event page/.test(pg));
+      }
+
       check(0, tag, 'no sideways scroll', !sideways.length, sideways.join(', '));
       check(0, tag, 'axe serious/critical 0', !axeHits.length, axeHits.slice(0, 4).join(' || '));
       check(0, tag, '0 console errors', !errors.length, errors.slice(0, 3).join(' | '));

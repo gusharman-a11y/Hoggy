@@ -22,3 +22,17 @@ test('item 2: compact rows on phones with the specialty and a status dot; a reme
   assert.match(css, /#results\.rows>article\.card\{display:grid;grid-template-columns:72px minmax\(0,1fr\)/);
   assert.match(css, /#results\.rows>article\.card\[data-ev=confirmed\] \.card-when::before\{background:var\(--ok\)\}/);
 });
+
+test('item 3: "Event page" is the event\'s own page for every row whose source has a path; future trips book first', () => {
+  const HS = require('../stats.js'), vm = require('node:vm'), ctx = { window: {} }; vm.runInNewContext(read('data/conferences.js'), ctx);
+  const pathOf = u => { try { return new URL(u).pathname.replace(/\/+$/, ''); } catch (e) { return null; } };
+  let n = 0;
+  for (const c of ctx.window.HOGGY_CONFERENCES) if (c.sourceUrl && pathOf(c.sourceUrl)) { n++; assert.ok(pathOf(HS.eventUrl(c)), c.id + ': ' + HS.eventUrl(c)); }
+  assert.ok(n > 4000, 'rows checked: ' + n);
+  assert.equal(HS.eventUrl({ url: 'https://www.anzca.edu.au', sourceUrl: 'https://www.anzca.edu.au/events/asm' }), 'https://www.anzca.edu.au/events/asm');
+  assert.equal(HS.eventUrl({ url: 'https://x.org/asm-2027', sourceUrl: 'https://x.org/news' }), 'https://x.org/asm-2027', 'a url with a path stays');
+  const app = read('app.js');
+  assert.doesNotMatch(app, /Official site|'In trips'/);
+  assert.match(app, /if \(!c \|\| c\.start <= today\(\)\) return `<button class="btn sm primary" data-act="attend"/, '"Mark attended" from day one only');
+  assert.match(app, /\$\{tripOver\(t\) \? 'Missing' : 'To book'\}/);
+});

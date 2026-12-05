@@ -275,9 +275,21 @@ function tripEstimate(t) {
   return t.estimate || ((S.leave || {})[c && c.id] || {}).est || null;
 }
 const tripChecklist = t => { const c = ofTrip(t); return HP().checklist({ estimate: tripEstimate(t), kind: c && c.kind === 'course' ? 'course' : 'conference' }, S.receipts.filter(r => r.tripId === t.id), (S.claims[t.id] || {}).waived); };
+/* r3 item 3 (backlog 13): before a trip the next step is booking, not "Mark attended" or "Missing". Book flights, then the
+   hotel, then a receipt; "Mark attended" from the first day of the event */
+const tripOver = t => { const c = ofTrip(t); return !!c && c.end < today(); };
+function nextAction(t, c) {
+  if (!c || c.start <= today()) return `<button class="btn sm primary" data-act="attend" data-id="${esc(t.id)}">Mark attended</button>`;
+  const rs = S.receipts.filter(r => r.tripId === t.id), bk = (t.bookings || []).map(b => String(b.type || '').toLowerCase()), it = typeof tripItems === 'function' ? tripItems(t).filter(i => i.status !== 'cancelled') : [];
+  const has = (cat, word, kind) => rs.some(r => r.category === cat) || bk.includes(word) || it.some(i => i.kind === kind);
+  const L = links(c);
+  if (!has('Flights', 'flight', 'flight')) return `<a class="btn sm primary" target="_blank" rel="noopener noreferrer" href="${esc(L.flights)}">Book flights</a>`;
+  if (!has('Accommodation', 'hotel', 'stay')) return `<a class="btn sm primary" target="_blank" rel="noopener noreferrer" href="${esc(L.hotels)}">Book hotel</a>`;
+  return `<button class="btn sm primary" data-act="addreceipt">Add receipt</button>`;
+}
 function checklistHtml(t) {
   const list = tripChecklist(t);
-  return `<div class="checklist" data-testid="checklist" data-trip="${esc(t.id)}"><h3>Receipt checklist</h3><ul>${list.map(i => `<li class="ci ${i.status}" data-key="${esc(i.key)}" data-status="${esc(i.status)}"><span class="ci-mark" aria-hidden="true">${i.status === 'ok' ? '✓' : i.status === 'waived' ? '–' : '○'}</span><span class="ci-t"><b>${esc(i.label)}</b> ${i.status === 'ok' ? `<span class="note">${plural(i.receipts, 'receipt')}</span>` : i.status === 'waived' ? `<span class="note">No receipt: ${esc(i.reason)}</span>` : '<span class="note">Missing</span>'}</span>${i.status === 'missing' ? `<button class="btn sm ghost" data-act="noreceipt" data-id="${esc(t.id)}" data-v="${esc(i.key)}">Add reason</button>` : i.status === 'waived' ? `<button class="btn sm ghost" data-act="undonoreceipt" data-id="${esc(t.id)}" data-v="${esc(i.key)}">Undo</button>` : ''}<span class="sr-only">${i.status === 'ok' ? 'done' : i.status === 'waived' ? 'no receipt, reason given' : 'missing'}</span></li>`).join('')}</ul></div>`;
+  return `<div class="checklist" data-testid="checklist" data-trip="${esc(t.id)}"><h3>Receipt checklist</h3><ul>${list.map(i => `<li class="ci ${i.status}" data-key="${esc(i.key)}" data-status="${esc(i.status)}"><span class="ci-mark" aria-hidden="true">${i.status === 'ok' ? '✓' : i.status === 'waived' ? '–' : '○'}</span><span class="ci-t"><b>${esc(i.label)}</b> ${i.status === 'ok' ? `<span class="note">${plural(i.receipts, 'receipt')}</span>` : i.status === 'waived' ? `<span class="note">No receipt: ${esc(i.reason)}</span>` : `<span class="note">${tripOver(t) ? 'Missing' : 'To book'}</span>`}</span>${i.status === 'missing' ? `<button class="btn sm ghost" data-act="noreceipt" data-id="${esc(t.id)}" data-v="${esc(i.key)}">Add reason</button>` : i.status === 'waived' ? `<button class="btn sm ghost" data-act="undonoreceipt" data-id="${esc(t.id)}" data-v="${esc(i.key)}">Undo</button>` : ''}<span class="sr-only">${i.status === 'ok' ? 'done' : i.status === 'waived' ? 'no receipt, reason given' : tripOver(t) ? 'missing' : 'to book'}</span></li>`).join('')}</ul></div>`;
 }
 /* amounts by currency on a claim, so foreign receipts are never added to the home total unconverted */
 function currencyHtml(rs) {
@@ -1146,7 +1158,7 @@ const VIEWS = {
           <div class="card-meta"><span class="pill ${t.status === 'attended' ? 'g' : 'w'}">${t.status === 'attended' ? 'Attended' : 'Planned'}</span><span class="tag">${esc(cpdLabel(c))}</span>${rc ? `<span class="pill w it-badge">${rc} to check</span>` : ''}</div>
           ${nu ? `<p class="next-up"><span class="lbl">Next up</span> ${esc(nu)}</p>` : ''}
           <dl class="ledger"><div><dt>Booked</dt><dd>${money(booked)}</dd></div><div><dt>Receipts</dt><dd>${money(spent)}</dd></div></dl>
-          <div class="row ticket-acts"><button class="btn sm" data-act="open" data-id="${esc(c.id)}">Details</button>${t.status === 'planned' ? `<button class="btn sm primary" data-act="attend" data-id="${esc(t.id)}">Mark attended</button>` : ''}<button class="btn sm danger" data-act="rmtrip" data-id="${esc(t.id)}">Remove</button></div></div></div></article>`; }).join('')
+          <div class="row ticket-acts"><button class="btn sm" data-act="open" data-id="${esc(c.id)}">Details</button>${t.status === 'planned' ? nextAction(t, c) : ''}<button class="btn sm danger" data-act="rmtrip" data-id="${esc(t.id)}">Remove</button></div></div></div></article>`; }).join('')
         : lost ? '' : `<div class="empty"><h2>No trips yet</h2><p style="margin-top:16px"><a class="btn primary" href="#/discover">Find conferences</a></p></div>`) +
       `<p class="note">You book with Google Flights and Booking.com.</p>`;
   },
@@ -1287,7 +1299,7 @@ function sessionRow(s) {
   return `<div class="li sess" data-act="session" data-id="${esc(s.id)}">
     <div class="sdate" aria-hidden="true"><b>${d.getDate()}</b><span>${esc(d.toLocaleDateString('en-AU', { month: 'short' }))} ${String(d.getFullYear()).slice(2)}</span></div>
     <div class="grow"><div class="t"><button type="button" class="linkbtn sess-open" data-act="session" data-id="${esc(s.id)}" aria-label="${esc(HC.shortName(c))} ${esc(range(s))}, ${esc(s.city)}: details">${esc(range(s))}</button> · ${esc(HC.lengthLabel(s))}</div><div class="s">${esc(placeOf(s))}${s.venue ? ' · ' + esc(s.venue) : ''}</div><div class="s">${esc(s.provider)} · ${esc(m.price)}${m.seats ? ' · ' + esc(m.seats) : ''}</div>${pills ? `<div class="card-meta">${pills}</div>` : ''}</div>
-    <div class="sess-acts">${extA(s.bookingUrl, esc(bookLabel(s)))}<button class="btn sm primary" data-act="plancourse" data-id="${esc(s.id)}" ${planned ? 'disabled' : ''}>${planned ? 'In trips' : 'Plan trip'}</button></div></div>`;
+    <div class="sess-acts">${extA(s.bookingUrl, esc(bookLabel(s)))}${planned ? `<a class="btn sm primary" href="#/trips/${esc((S.trips.find(t => t.confId === 'crs-' + s.id) || {}).id || '')}">View trip</a>` : `<button class="btn sm primary" data-act="plancourse" data-id="${esc(s.id)}">Plan trip</button>`}</div></div>`;
 }
 const sessFilter = () => ({ courseId: CUI.course, country: CUI.country, lang: CUI.lang, state: CUI.state, city: CUI.city, month: CUI.month });
 function sessionList() {
@@ -1379,7 +1391,7 @@ function sessionSheet(sid, fallback) {
   <div class="row travel"><a class="btn sm" target="_blank" rel="noopener noreferrer" href="${esc(L.flights)}">${icon('plane')} Flights ${icon('ext')}</a><a class="btn sm" target="_blank" rel="noopener noreferrer" href="${esc(L.hotels)}">${icon('bed')} Hotels ${icon('ext')}</a><button class="btn sm" data-act="ics" data-id="${esc(e.id)}">${icon('cal')} Calendar</button>${c ? `<a class="btn sm ghost" href="#/courses/${esc(c.id)}">About course</a>` : ''}</div>`;
   openOverlay(dtFrame({ label: name + ' session', main, bar: '',
     posters: ART ? [ART.dial(key, lab, { size: 'hero', sub })].concat([1, 2, 3, 4].map(v => ART.dial(key + '|' + v, lab, { size: 'square' }))) : [],
-    book: s ? dtBook(e, `<button class="btn primary lg" data-act="plancourse" data-id="${esc(s.id)}" ${trip ? 'disabled' : ''}>${trip ? 'In trips' : 'Plan trip'}</button>`, extA(s.bookingUrl, esc(bookLabel(s)), 'btn alt')) : '' }));
+    book: s ? dtBook(e, trip ? `<a class="btn primary lg" href="#/trips/${esc(trip.id)}">View trip</a>` : `<button class="btn primary lg" data-act="plancourse" data-id="${esc(s.id)}">Plan trip</button>`, extA(s.bookingUrl, esc(bookLabel(s)), 'btn alt')) : '' }));
 }
 /* the Courses list: country or region (default: the profile's country), language (default English or not stated), search;
    certificate families grouped with the certifying body named; the rest as cards, most relevant first, paged */
@@ -2024,14 +2036,14 @@ function detail(id, fetchReviews = true) {
   ${c.blurb ? `<p class="lede">${esc(c.blurb)}</p>` : ''}${schedLine(c, true)}${c.flagged ? '<p class="check warn">! Organiser site changed. Check before booking.</p>' : ''}
   ${dtSec('When', when)}${dtSec('Where', where)}${cpd ? dtSec(hasCpd || c.accreditation ? 'CPD' : 'Fees', cpd) : ''}
   ${tripSection(c)}
-  <div class="row travel">${c.url ? `<a class="btn sm ghost" target="_blank" rel="noopener noreferrer" href="${esc(safeUrl(c.url))}">Official site ${icon('ext')}</a>` : ''}<a class="btn sm" target="_blank" rel="noopener noreferrer" href="${esc(L.flights)}">${icon('plane')} Flights ${icon('ext')}</a><a class="btn sm" target="_blank" rel="noopener noreferrer" href="${esc(L.hotels)}">${icon('bed')} Hotels ${icon('ext')}</a><button class="btn sm" data-act="ics" data-id="${esc(id)}">${icon('cal')} Calendar</button><button class="btn sm" data-act="leave" data-id="${esc(id)}">Request leave</button></div>
+  <div class="row travel">${window.HoggyStats.eventUrl(c) ? `<a class="btn sm ghost" target="_blank" rel="noopener noreferrer" href="${esc(safeUrl(window.HoggyStats.eventUrl(c)))}">Event page ${icon('ext')}</a>` : ''}<a class="btn sm" target="_blank" rel="noopener noreferrer" href="${esc(L.flights)}">${icon('plane')} Flights ${icon('ext')}</a><a class="btn sm" target="_blank" rel="noopener noreferrer" href="${esc(L.hotels)}">${icon('bed')} Hotels ${icon('ext')}</a><button class="btn sm" data-act="ics" data-id="${esc(id)}">${icon('cal')} Calendar</button><button class="btn sm" data-act="leave" data-id="${esc(id)}">Request leave</button></div>
   <p class="note"><a class="u" target="_blank" rel="noopener noreferrer" href="https://www.google.com/search?q=${encodeURIComponent(c.name + ' ' + c.start.slice(0, 4) + ' review')}">Web reviews ↗</a> · not in Hoggy’s score</p>
   ${gapLine}${c.listingType === 'course' ? '<p class="note">Listed by organiser</p>' : ''}<p class="note report-line"><button type="button" class="linkbtn" data-act="report" data-kind="conference" data-id="${esc(id)}">Report a problem</button>${NET.online ? ` · <button type="button" class="linkbtn" data-act="covsuggest" data-id="${esc(id)}">Suggest a link</button>` : ''} · <a class="u" href="/conferences/${esc(encodeURIComponent(id))}">Link</a></p>
   ${reviewsSection(c, R)}${coverageSection(c)}`;
   openOverlay(dtFrame({ label: c.name, main,
     posters: [plate(c, 'hero')].concat(ART ? [1, 2, 3, 4].map(v => ART.plate(c, { size: 'square', ev, variant: v, bare: true })) : []),
     bar: `<button class="rbtn" data-act="share" data-id="${esc(id)}" aria-label="Share">${icon('share')}</button><button class="rbtn save-btn ${on ? 'on' : ''}" data-act="save" data-id="${esc(id)}" aria-pressed="${on}" aria-label="Save">${icon('heart')}</button>`,
-    book: dtBook(c, `<button class="btn primary lg" data-act="plan" data-id="${esc(id)}" ${trip ? 'disabled' : ''}>${trip ? 'In trips' : 'Plan trip'}</button>`) }));
+    book: dtBook(c, trip ? `<a class="btn primary lg" href="#/trips/${esc(trip.id)}">View trip</a>` : `<button class="btn primary lg" data-act="plan" data-id="${esc(id)}">Plan trip</button>`) }));
   $('#overlay').dataset.conf = id;
   if (NET.online && fetchReviews) loadCoverage(skey(c)).then(ok => { if (ok && !$('#overlay').hidden && $('#covsec') && $('#covsec').dataset.id === id) $('#covsec').outerHTML = coverageSection(c); });
   if (NET.online && fetchReviews) loadReviews(id).then(ok => { if (ok && !$('#overlay').hidden && $('#rvsec') && $('#rvsec').dataset.id === id) detail(id, false); }); /* fetch once per open; re-rendering with fetch again looped forever */
