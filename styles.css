@@ -224,6 +224,27 @@ button.tag{text-decoration:underline;text-underline-offset:3px;min-height:24px}
 .card-where{font:var(--t-meta);color:var(--muted)}
 .card-meta{margin-top:2px;flex-wrap:nowrap;overflow:hidden;white-space:nowrap}
 .card-meta>*{flex:none}
+/* r3 item 2: compact rows on phones (#results.rows): a 72 px poster, dates and city with a status dot, the name, the
+   specialty. While a search or filter is on, the phone page keeps only what the list needs above it (body.disc-q) */
+.card-spec{display:none;font:var(--t-meta);color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.segc.view-tog{display:none;margin-left:auto}
+@media (max-width:640px){
+  .segc.view-tog{display:inline-flex}
+  .disc-q #doChips,.disc-q .page-head .note{display:none}
+  .disc-q #resH{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .disc-q #resH+.count{margin-right:auto}
+  .disc-q .section:has(#resH){margin-top:12px}
+  #results.rows{gap:8px}
+  #results.rows>article.card{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;align-items:center;min-height:72px}
+  #results.rows>article.card>.art{width:72px;aspect-ratio:1;border-radius:12px}
+  #results.rows>article.card .save,#results.rows>article.card:not(.course-card) .card-meta{display:none}
+  #results.rows .card-spec{display:block}
+  #results.rows .card h3{-webkit-line-clamp:1}
+  #results.rows>article.card[data-ev] .card-when::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px;background:var(--muted)}
+  #results.rows>article.card[data-ev=confirmed] .card-when::before{background:var(--ok)}
+  #results.rows>article.card[data-ev=estimated] .card-when::before{background:var(--warn)}
+  #results.rows .more-dates{margin:0}
+}
 .card-link{color:inherit}
 .card-link::after{content:"";position:absolute;inset:0;z-index:1}
 .card .more-dates{position:relative;z-index:2;min-height:44px;margin:-12px 0;font:var(--t-meta-b)} /* item 8: above the card's link */

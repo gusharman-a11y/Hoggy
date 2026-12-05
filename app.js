@@ -364,9 +364,9 @@ const skelShelf = (title, id) => `<section class="shelf-sec" aria-labelledby="${
 const holPill = c => { if (typeof holHits !== 'function') return ''; const h = holHits(c, 'ANZ'); return h.length ? `<span class="tag" title="${esc(h.map(r => r.name).join(', '))}">School hols: ${esc(h.map(r => r.code).join(' '))}</span>` : ''; };
 function card(c, trip, size = 'card') {
   const on = S.saved.includes(c.id), sc = scoreShown(c), n = reviewCount(c);
-  return `<article class="card" data-act="open" data-id="${esc(c.id)}">
+  return `<article class="card" data-act="open" data-id="${esc(c.id)}" data-ev="${esc(dateEv(c))}">
     <div class="art">${plate(c, size)}<button class="save ${on ? 'on' : ''}" data-act="save" data-id="${esc(c.id)}" aria-label="Save ${esc(c.name)}" aria-pressed="${on}">${icon('heart')}</button></div>
-    <div class="card-body"><p class="card-when"><b>${esc(range(c))}</b> · ${esc(c.city)}</p><h3><a class="card-link" href="/conferences/${esc(encodeURIComponent(c.id))}" data-act="open" data-id="${esc(c.id)}">${esc(c.name)}</a></h3>${trip ? tripLine(trip) : ''}
+    <div class="card-body"><p class="card-when"><b>${esc(range(c))}</b> · ${esc(c.city)}</p><h3><a class="card-link" href="/conferences/${esc(encodeURIComponent(c.id))}" data-act="open" data-id="${esc(c.id)}">${esc(c.name)}</a></h3><p class="card-spec">${esc(c.specialty)}</p>${trip ? tripLine(trip) : ''}
     <div class="card-meta">${evLine(c)}${c.organiserType === 'commercial' ? '<span class="tag" title="Not a college or society">Commercial</span>' : ''}${c.cpdVerified && c.cpdHours ? `<span class="tag" title="Stated by the organiser">${esc(cpdLabel(c))}</span>` : ''}${sc != null ? `<span class="tag"><span class="stars" aria-hidden="true">★</span> ${sc.toFixed(1)}<span class="sr-only"> out of 5</span></span>` : n ? `<span class="tag">${n} early review${n > 1 ? 's' : ''}</span>` : ''}</div></div></article>`;
 }
 
@@ -1010,6 +1010,11 @@ function scope() {
 const setScope = v => { try { localStorage.setItem(SCOPE_KEY, v === 'ANZ' ? 'ANZ' : 'any'); } catch (e) { } };
 /* item 19 (r2b): English or not stated by default (the server adds `lang` to a row whose name is in another language);
    one switch shows every language. An Australian or New Zealand row always shows */
+/* r3 item 2: phones list results as compact rows (a 72 px poster, name, dates and city, specialty, status) unless the
+   doctor picks the grid; the choice is remembered. Desktop keeps the grid (the switch shows on phones only) */
+const VIEW_KEY = 'hoggy.view';
+const listView = () => { let v = null; try { v = localStorage.getItem(VIEW_KEY); } catch (e) { } return v === 'grid' ? 'grid' : 'rows'; };
+const setListView = v => { try { localStorage.setItem(VIEW_KEY, v === 'grid' ? 'grid' : 'rows'); } catch (e) { } };
 const LANG_KEY = 'hoggy.lang';
 const langAll = () => { try { return localStorage.getItem(LANG_KEY) === 'any'; } catch (e) { return false; } };
 const setLangAll = on => { try { on ? localStorage.setItem(LANG_KEY, 'any') : localStorage.removeItem(LANG_KEY); } catch (e) { } UPC.key = ''; };
@@ -1110,7 +1115,7 @@ const VIEWS = {
     <div class="scrim m" data-act="filtersclose"></div>
     <section id="browse" aria-labelledby="brH"><div class="section"><h2 id="brH">Browse by specialty</h2><button type="button" class="linkbtn tile-more" data-act="browseall" aria-expanded="${UI.browseAll}">${UI.browseAll ? 'Show fewer' : 'Show all'}</button></div><div class="tiles">${browseTiles()}</div></section>
     <section id="topList" class="toplist" aria-labelledby="topH" hidden></section>
-    <div class="section"><h2 id="resH">Conferences</h2><span class="count" id="count" role="status"></span></div><div class="scope-row" id="scopeRow">${scopeSwitch()}</div><p class="note qnote" id="qnote" hidden></p><p class="note" id="langnote" hidden></p><div class="grid" id="results" aria-labelledby="resH"></div>`;
+    <div class="section"><h2 id="resH">Conferences</h2><span class="count" id="count" role="status"></span><div class="segc view-tog" role="group" aria-label="Show as">${[['rows', 'List'], ['grid', 'Grid']].map(([k, l]) => `<button type="button" data-act="view" data-v="${k}" aria-pressed="${listView() === k}">${l}</button>`).join('')}</div></div><div class="scope-row" id="scopeRow">${scopeSwitch()}</div><p class="note qnote" id="qnote" hidden></p><p class="note" id="langnote" hidden></p><div class="grid" id="results" aria-labelledby="resH"></div>`;
   },
   wallet() {
     const p = S.profile, cap = S.receipts.filter(r => r.status === 'captured'), unclaimed = cap.reduce((a, r) => a + homeAmt(r), 0), pending = S.receipts.filter(r => r.status === 'claimed').reduce((a, r) => a + homeAmt(r), 0);
@@ -1614,7 +1619,7 @@ function courseDatesSheet(key) {
 function results() {
   if (route() === 'discover' && /^#\/discover(\?|$)/.test(location.hash) && location.hash !== discHash()) history.replaceState(history.state, '', discHash()); /* keeps a sheet's entry marked (N3) */
   if (!DATA.ready || !haveRest()) { drawTopList(); const R = $('#results'); if (R) { if (REST.failed) { R.removeAttribute('aria-busy'); R.innerHTML = `<div class="empty wide"><h2>Can\u2019t load the list</h2><p style="margin-top:16px"><button class="btn primary" data-act="restretry">Try again</button></p></div>`; $('#count').textContent = ''; return; } R.setAttribute('aria-busy', 'true'); R.innerHTML = skelCards(8); $('#count').textContent = 'Loading…'; } if (DATA.ready) ensureRest().then(ok => { if (ok && route() === 'discover') results(); }); return; }
-  if ($('#results')) $('#results').removeAttribute('aria-busy');
+  if ($('#results')) { $('#results').removeAttribute('aria-busy'); $('#results').classList.toggle('rows', listView() === 'rows'); }
   let L = upcomingAll();
   /* dates typed into the search ("march 2027", "2027") work as the When filter does (item 9); the other words search */
   const dq = HSR.dateQuery(UI.q, today()), q = dq.rest.trim(), HS = window.HoggyStats;
@@ -1637,7 +1642,9 @@ function results() {
     if (!EXP.list) { if ($('#count')) $('#count').textContent = 'Loading…'; $('#results').setAttribute('aria-busy', 'true'); loadExp().then(ok => { $('#results') && $('#results').removeAttribute('aria-busy'); if (ok && route() === 'discover') results(); }); return; }
     TM = new Map(tripSuggest({ interests: [UI.do] }).map(x => [x.conference.id, x])); L = L.filter(c => TM.has(c.id));
   }
-  const cardOf = c => { const x = TM && TM.get(c.id); return card(c, x ? (x.matches.length ? x.matches : UI.do === 'ski' ? 'Ski resort' : UI.do === 'beach' ? 'Beach resort' : 'Family-friendly venue') : null); };
+  const rowsNow = listView() === 'rows' && matchMedia('(max-width:640px)').matches; /* r3 item 2: rows take the small poster */
+  document.body.classList.toggle('disc-q', rowsNow && filtersOn());
+  const cardOf = c => { const x = TM && TM.get(c.id); return card(c, x ? (x.matches.length ? x.matches : UI.do === 'ski' ? 'Ski resort' : UI.do === 'beach' ? 'Beach resort' : 'Family-friendly venue') : null, rowsNow ? 'mini' : 'card'); };
   const srt = { date: (a, b) => a.start.localeCompare(b.start), rating: (a, b) => (rating(b) || 0) - (rating(a) || 0), cpd: (a, b) => (b.cpdVerified ? b.cpdHours : 0) - (a.cpdVerified ? a.cpdHours : 0), price: (a, b) => (figPrice(a) || Infinity) - (figPrice(b) || Infinity) || a.start.localeCompare(b.start), match: (a, b) => matchScore(b) - matchScore(a) };
   /* search (lib/search.js): every word must match a field; closest match first unless another sort is chosen. Nothing at all:
      the weakest word is dropped and the rest shown, unless a course matched every word. */
@@ -2720,6 +2727,7 @@ document.addEventListener('click', async e => {
   if (a === 'scope') { setScope(el.dataset.v); document.querySelectorAll('[data-act=scope]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === scope()))); if (route() === 'discover' && $('#results')) { UI.limit = 48; results(); } else bgRender(); return; }
   if (a === 'clearfilters') { setLangAll(false); Object.assign(UI, { q: '', spec: 'All', region: '', country: '', city: '', when: '', from: '', to: '', cpd: 0, confirmed: '', hol: '', limit: 48, do: '', sort: 'date' }); history.replaceState(null, '', '#/discover'); if (!$('#overlay').hidden || FS.open) { const q = $('#q'); if (q) q.value = ''; syncFilters(); results(); return; } render(); const q = $('#q'); if (q) q.focus(); return; } /* don't put #main in the hash: the router would read it as a route */
   if (a === 'langall') { setLangAll(true); const s = $('#fLang'); if (s) s.checked = false; UI.limit = 48; results(); return; }
+  if (a === 'view') { setListView(el.dataset.v); document.querySelectorAll('[data-act=view]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === listView()))); const R = $('#results'); if (R) R.classList.toggle('rows', listView() === 'rows'); return; }
   if (a === 'restretry') { ensureRest().then(ok => { if (route() === 'discover') results(); }); results(); return; }
   if (a === 'anywhere') { Object.assign(UI, { region: '', country: '', city: '', limit: 48 }); syncFilters(); results(); return; }
   if (a === 'fset') { setFilter(el.dataset.k, el.dataset.v); if (el.classList.contains('tile')) { const h = $('#resH'); if (h) { h.setAttribute('tabindex', '-1'); h.focus(); } } return; }

@@ -65,6 +65,22 @@ const check = (item, tag, name, ok, detail = '') => { results.push({ item, tag, 
         check('1', tag, 'Home on Anywhere asks for the rest', a2.length === 1); await side(s.p, '1 home anywhere'); await s.ctx.close();
       }
 
+      if (want('2')) {
+        /* item 2: at 390x844, at least 5 results in view after a search, each with its specialty; a grid switch remembered */
+        const { ctx, p } = await open();
+        await p.goto(B + '/#/discover'); await p.waitForSelector('#results > article.card'); await p.fill('#q', 'cardiology'); await p.waitForTimeout(600);
+        await p.evaluate(() => window.scrollTo(0, 0)); await p.waitForTimeout(200);
+        const seen = await p.evaluate(() => { const nav = document.querySelector('.tabs, #nav'), navTop = nav && getComputedStyle(nav).position === 'fixed' ? nav.getBoundingClientRect().top : innerHeight;
+          const lim = Math.min(innerHeight, navTop); return [...document.querySelectorAll('#results > article.card')].filter(e => { const r = e.getBoundingClientRect(); return r.top >= 0 && r.bottom <= lim; }).map(e => ({ spec: (e.querySelector('.card-spec, .card-where') || {}).textContent || '', vis: getComputedStyle(e.querySelector('.card-spec') || e).display !== 'none' })); });
+        if (vp.width < 641) {
+          check('2', tag, `"cardiology" at 390x844: ${seen.length} results in view without scrolling (5 or more), each showing its specialty`, seen.length >= 5 && seen.every(x => x.spec && x.vis), String(seen.length));
+          await side(p, '2 rows'); await axe(p, 'discover rows'); await shot(p, '2-rows-cardiology');
+          await p.click('[data-act=view][data-v=grid]'); await p.waitForTimeout(300); await p.reload(); await p.waitForSelector('#results > article.card'); await p.waitForTimeout(400);
+          check('2', tag, 'Grid is remembered across a reload', !(await p.evaluate(() => document.querySelector('#results').classList.contains('rows'))) && await p.getAttribute('[data-act=view][data-v=grid]', 'aria-pressed') === 'true');
+        } else check('2', tag, 'desktop keeps the grid (no list switch shown)', !(await p.isVisible('.view-tog')));
+        await ctx.close();
+      }
+
       check(0, tag, 'no sideways scroll', !sideways.length, sideways.join(', '));
       check(0, tag, 'axe serious/critical 0', !axeHits.length, axeHits.slice(0, 4).join(' || '));
       check(0, tag, '0 console errors', !errors.length, errors.slice(0, 3).join(' | '));
