@@ -5,6 +5,9 @@
    Not part of npm test:  node tests/e2e/improve-r2.js [section names, default all] [screenshot folder]
    Sections: n1 n2 n3 n4 6 7 8 9 10; round 2b: m1 m2 x (one count, "mar 27", bad address) 19 (language);
    round 2c: hdr (the header's text contrast at every scroll position), l1 (the language note counts what it hid). Starts its own server on a throwaway SQLite folder. Exits 1 on any failed check. */
+/* routes on the browser context with service-worker network events on, so they reach the requests Hoggy's service
+   worker makes (itinerary slice 7, review r14 fix 4) */
+process.env.PW_EXPERIMENTAL_SERVICE_WORKER_NETWORK_EVENTS = '1';
 const { chromium } = require('playwright');
 const HSR = require('../../lib/search.js');
 const { spawn } = require('node:child_process'), path = require('node:path'), fs = require('node:fs'), os = require('node:os');
@@ -106,7 +109,7 @@ const check = (item, tag, name, ok, detail = '') => { results.push({ item, tag, 
       if (want('n4')) {
         /* N4: no list at all (the API and the bundled file both fail): Trips says so and offers Try again, which loads it */
         const { ctx, p } = await open({}, /Failed to load resource/);
-        let down = true; await p.route(/\/api\/conferences|\/data\/conferences\.js/, r => down ? r.abort() : r.continue());
+        let down = true; await ctx.route(/\/api\/conferences|\/data\/conferences\.js/, r => down ? r.abort() : r.continue());
         await p.goto(B + '/#/trips'); await p.waitForSelector('#main h1');
         await p.evaluate(() => { const s = JSON.parse(localStorage.getItem('hoggy.v1') || 'null') || { profile: { name: '' } }; s.trips = [{ id: 'n4trip', confId: 'anzca-asm', status: 'planned', bookings: [] }]; localStorage.setItem('hoggy.v1', JSON.stringify(s)); });
         await p.reload(); await p.waitForSelector('#main .trips-fail', { timeout: 15000 }).catch(() => { });

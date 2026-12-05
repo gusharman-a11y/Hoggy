@@ -335,6 +335,7 @@ function filterSheet(on, focus) {
 /* ---------- connection banner, footer ---------- */
 const TROUBLE = 'Can\u2019t connect. Try again shortly.';
 function netBanner() {
+  if (route() === 'trips' && hashParts().parts[1] && (NET.offline || IT.stale)) return ''; /* the trip page says it itself: "Offline · saved copy" (review r14, decision 2) */
   if (NET.offline) return `<div class="net-banner" role="status"><span>Offline. Changes sync when you\u2019re back.</span></div>`;
   if (NET.trouble) return `<div class="net-banner" role="status"><span>${TROUBLE}</span><button type="button" class="btn sm" data-act="retry">Try again</button></div>`;
   return '';
@@ -587,7 +588,7 @@ function itData() {
 async function itLoad(force) {
   if (!NET.user) {
     /* offline before the account could be checked (slice 7): the saved copy, read-only, with anything typed on the device */
-    const saved = (NET.offline || NET.meFailed) && !NET.online && !NET.booted && itRead(IT_SAVED);
+    const saved = (NET.offline || NET.meFailed || NET.meSlow) && !NET.online && !NET.booted && itRead(IT_SAVED);
     if (saved && Array.isArray(saved.items)) { IT.items = saved.items.concat(localItems()); IT.error = false; IT.stale = true; return; }
     IT.items = localItems(); IT.error = false; IT.stale = false; return;
   }
@@ -2490,11 +2491,14 @@ async function boot() {
   try { await boot0(); } finally { NET.booting = false; }
 }
 async function boot0() {
+  /* the account not confirmed within 4 s (a hotel wifi sign-in page, one bar, the server down): the trip page shows the
+     saved copy, read-only, until the answer comes (review r14 fix 1) */
+  const slow = NET.booted ? 0 : setTimeout(() => { if (NET.online) return; NET.meSlow = true; IT.items = null; bgRender(); }, 4000);
   await loadConferences();
   if (!COURSES.loaded) loadCourses(); /* after the conference list: it would share the line with it */
-  const me = await api('/api/me');
-  if (me.error) { NET.online = false; NET.meFailed = true; if (me.status >= 500) noteTrouble(true); renderAcct(); syncFiles(); bgRender(); return; }
-  NET.online = true; NET.user = me.user; NET.mail = me.mail || { live: false }; noteTrouble(false); await Promise.all([loadRatings(), loadTop('')]);
+  const me = await api('/api/me'); clearTimeout(slow);
+  if (me.error) { NET.meSlow = false; if (!NET.meFailed) IT.items = null; NET.online = false; NET.meFailed = true; if (me.status >= 500) noteTrouble(true); renderAcct(); syncFiles(); bgRender(); return; }
+  NET.online = true; NET.meSlow = NET.meFailed = false; NET.user = me.user; NET.mail = me.mail || { live: false }; noteTrouble(false); await Promise.all([loadRatings(), loadTop('')]);
   if (NET.user) { await pullState(); await pullInbox(); await loadMine(); await loadHosp(); await itUpload(); }
   IT.items = null; IT.at = 0;
   if (ensureTags()) save();
@@ -2747,7 +2751,7 @@ document.addEventListener('click', async e => {
   if (a === 'rmcert') { const c = S.certs.find(x => x.id === id); if (c && confirm(`Delete your ${c.short || ''} certificate?`)) { if (c.fileKey) delFile(c.fileKey); S.certs = S.certs.filter(x => x.id !== id); save(); render(); toast('Certificate deleted'); } return; }
   if (a === 'ics') { const c = byId(id); if (c) download(c.id + '.ics', ics(c), 'text/calendar'); return; }
   if (a === 'signin') return authDialog();
-  if (a === 'signout') { await pushState(); await api('/api/logout', { method: 'POST' }); NET.user = null; IT.items = null; IT.at = 0; try { localStorage.removeItem(IT_SAVED); } catch (e) { } NET.rev = 0; resetHosp(); if (confirm('Signed out. Remove your data from this device too?\n\nOK: remove (shared computers). Your account copy stays.\nCancel: keep it.')) { await DB.wipe(); FILES.clear(); UNSAVED.clear(); const th = S.profile.theme; S = defaults(); if (th) S.profile.theme = th; try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { } setOwner(''); } toast('Signed out'); render(); return; }
+  if (a === 'signout') { await pushState(); await api('/api/logout', { method: 'POST' }); NET.user = null; IT.items = null; IT.at = 0; try { localStorage.removeItem(IT_SAVED); } catch (e) { } if (window.caches) caches.open('hoggy-data-v1').then(c => c.keys().then(ks => Promise.all(ks.filter(k => /[?&]ids=/.test(k.url)).map(k => c.delete(k))))).catch(() => { }); /* the conferences opened (review r14 fix 7) */ NET.rev = 0; resetHosp(); if (confirm('Signed out. Remove your data from this device too?\n\nOK: remove (shared computers). Your account copy stays.\nCancel: keep it.')) { await DB.wipe(); FILES.clear(); UNSAVED.clear(); const th = S.profile.theme; S = defaults(); if (th) S.profile.theme = th; try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { } setOwner(''); } toast('Signed out'); render(); return; }
   if (a === 'checkinbox') return pullInbox(true);
   if (a === 'delaccount') { if (confirm('Delete your account, synced data and reviews? This device keeps its copy until erased.')) { const pw = prompt('Password'); if (!pw) return; const r = await api('/api/account', { method: 'DELETE', body: { password: pw } }); if (r.error) return toast(r.error === 'offline' ? 'Can\u2019t connect. Try again shortly.' : r.error); NET.user = null; resetHosp(); toast('Account deleted'); render(); } return; }
   if (a === 'tripdays' || a === 'tripall' || (a === 'pinexp' && !el.dataset.trip)) {
@@ -2850,7 +2854,13 @@ if (!deepLink()) render();
 NET.started = true;
 boot();
 /* offline (itinerary slice 7): a service worker keeps the shell so a trip opens in the air; /sw-off turns it off here */
-window.addEventListener('load', () => { let off = false; try { off = !!localStorage.getItem('hoggy.sw.off'); } catch (e) { } if (!off && window.isSecureContext && navigator.serviceWorker) navigator.serviceWorker.register('/sw.js', { updateViaCache: 'none' }).then(r => r.update()).catch(() => { }); /* update(): a deploy is picked up on this load, the new shell serves the next */ });
+window.addEventListener('load', () => {
+  if (!window.isSecureContext || !navigator.serviceWorker) return;
+  let off = false; try { off = !!localStorage.getItem('hoggy.sw.off'); } catch (e) { }
+  /* HOGGY_SW=off on the server: no worker, and any this browser has goes, with its caches (review r14 fix 3) */
+  if (document.querySelector('meta[name="hoggy-sw"][content="off"]')) return navigator.serviceWorker.getRegistrations().then(rs => Promise.all(rs.map(r => r.unregister()))).then(() => window.caches && caches.keys()).then(ks => Promise.all((ks || []).filter(k => k.startsWith('hoggy-')).map(k => caches.delete(k)))).catch(() => { });
+  if (!off) navigator.serviceWorker.register('/sw.js', { updateViaCache: 'none' }).then(r => r.update()).catch(() => { }); /* update(): a deploy is picked up on this load, the new shell serves the next */
+});
 /* what's on around each conference: fetched once the list is in and drawn (confsReady), so it never shares the line with
    the list or delays the first cards; Home's shelf and the conference sheet then have it ready */
 function startExp() { (window.requestIdleCallback || (f => setTimeout(f, 1200)))(() => loadExp().then(ok => { if (ok && route() === 'home') fillTripShelf(); }), { timeout: 4000 }); }
