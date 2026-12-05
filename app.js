@@ -177,6 +177,10 @@ function nzPanel() {
     + (courses.length ? '<h4 style="margin:18px 0 6px">Cultural safety and te reo</h4><p class="note" style="margin:0 0 8px">Check hours with your college.</p><div class="list">' + courses.map(c => '<a class="li" style="text-decoration:none;color:inherit" href="' + esc(c.url) + '" target="_blank" rel="noopener noreferrer"><div class="grow"><div class="t">' + esc(c.name) + '</div><div class="s">' + esc(c.provider || '') + (c.format ? ' · ' + esc(c.format) : '') + (c.note ? ' · ' + esc(c.note).slice(0, 140) : '') + '</div></div><span class="pill">' + esc(c.type || '') + '</span></a>').join('') + '</div>' : '')
     + '</div>';
 }
+/* r3 item 4: an hour target is named only where one is sourced (Australia: the Medical Board's 50 a year) or the doctor set
+   one in Settings; elsewhere the CPD numbers are hours logged this year. 0 = no target */
+const cpdGoal = () => auDoc() || S.profile.cpdTargetSet ? +S.profile.cpdTarget || 0 : 0;
+const CURRENCY_OF = { AU: 'AUD', NZ: 'NZD', GB: 'GBP', IE: 'EUR', US: 'USD', CA: 'CAD', SG: 'SGD', DE: 'EUR', FR: 'EUR', IT: 'EUR', ES: 'EUR', NL: 'EUR', BE: 'EUR', AT: 'EUR', PT: 'EUR', FI: 'EUR', GR: 'EUR' };
 const cpdTotal = () => S.cpd.filter(e => String(e.date).startsWith(String(S.profile.cpdYear))).reduce((a, e) => a + Number(e.hours || 0), 0);
 
 /* ---------- receipt files: device copy (IndexedDB) plus a server copy when signed in ---------- */
@@ -196,7 +200,7 @@ if (migrateSpecialty(S.profile)) { try { localStorage.setItem(KEY, JSON.stringif
    Saved profiles still carrying the old defaults (RACGP for every specialty) are put right once (profile.colV). */
 function profileFrom(pr) {
   const SP = window.HoggySpecialties; if (!SP) return {};
-  const hm = SP.homeFor(pr.country, pr.region), out = { cpdBody: SP.collegeFor(pr.specialty, pr.country) };
+  const hm = SP.homeFor(pr.country, pr.region), out = { cpdBody: SP.collegeFor(pr.specialty, pr.country), currency: CURRENCY_OF[HC.countryCodeOf(pr.country)] || S.profile.currency }; /* r3 item 4 */
   if (hm) Object.assign(out, { city: hm.city, homeAirport: hm.airport });
   else if (S.profile.city === 'Sydney' && S.profile.homeAirport === 'SYD') Object.assign(out, { city: '', homeAirport: '' });
   return out;
@@ -1042,7 +1046,7 @@ const VIEWS = {
   home() {
     const p = S.profile, trips = S.trips.filter(t => t.status === 'planned' && ofTrip(t)).sort((a, b) => ofTrip(a).start.localeCompare(ofTrip(b).start)), next = trips.find(t => ofTrip(t).end >= today()) || trips[0];
     const cap = S.receipts.filter(r => r.status === 'captured'), unclaimed = cap.reduce((a, r) => a + homeAmt(r), 0), pending = S.receipts.filter(r => r.status === 'claimed').reduce((a, r) => a + homeAmt(r), 0);
-    const tot = cpdTotal(), pct = Math.min(100, Math.round(tot / (p.cpdTarget || 1) * 100));
+    const tot = cpdTotal(), goal = cpdGoal(), pct = goal ? Math.min(100, Math.round(tot / goal * 100)) : 0;
     const active = S.trips.length || S.receipts.length || S.cpd.length || S.certs.length || inHosp() || NET.user;
     const fresh = S.onboard && !S.onboard.dismissed;
     const crs = certRows(), nextCert = crs.find(x => x.expires && x.st !== 'expired') || crs[0];
@@ -1056,7 +1060,7 @@ const VIEWS = {
     const holShelf = shelf(`Near ${holName}school holidays`, hols.map(c => card(c, null, 'tall')).join(''), `<a href="#/discover?hol=${esc(hc)}">Show all</a>`, 'holH');
     const tripsH = spec => EXP.list ? tripShelf(spec, 'food') : `<div id="tripShelf" data-spec="${esc(spec)}"></div>`;
     /* ----- signed in, or already using it: the dashboard ----- */
-    const nc = next ? ofTrip(next) : null, days = nc ? HC.daysBetween(today(), nc.start) : 0, left = Math.max(0, p.cpdTarget - tot);
+    const nc = next ? ofTrip(next) : null, days = nc ? HC.daysBetween(today(), nc.start) : 0, left = Math.max(0, goal - tot);
     const nu = next && HI ? nextUp(next) : '';
     const nextBox = nc ? `<a class="dash-next" href="#/trips/${esc(next.id)}"><div class="dash-plate">${plate(nc, 'tall')}</div><div class="dash-next-b"><span class="lbl">Next trip</span>
         ${days > 0 ? `<b class="fig">${count(days)}<small>${days === 1 ? 'day' : 'days'} to go</small></b>` : `<b class="fig"><small>${nc.end >= today() ? 'On now' : 'Finished ' + esc(whenText(nc.end))}</small></b>`}
@@ -1071,7 +1075,7 @@ const VIEWS = {
     const savedL = S.saved.map(byId).filter(Boolean).slice(0, 12);
     const dash = `<section class="hero hero-dash"><p class="kicker">${esc(new Date().toLocaleDateString('en-AU', { weekday: 'long', day: 'numeric', month: 'long' }))}</p><h1>${fresh ? 'Welcome' : 'Welcome back'}${p.name ? ', ' + esc(firstName(p.name)) : ''}.</h1>${search}</section>
     ${getStarted()}${remindCard()}${hospHome()}<div class="dash">${nextBox}
-      <a class="dash-tile dash-cpd" href="#/cpd">${dialSvg(pct)}<div><span class="lbl">CPD ${esc(p.cpdYear)} · ${esc(p.cpdBody || 'set your college')}</span><b class="fig">${count(tot, String(tot))}<small>of ${esc(p.cpdTarget)} h</small></b><span class="dash-s">${left ? esc(left) + ' hours to go' : 'Target reached'}</span></div></a>
+      <a class="dash-tile dash-cpd" href="#/cpd">${dialSvg(pct)}<div><span class="lbl">CPD ${esc(p.cpdYear)} · ${esc(p.cpdBody || 'set your college')}</span><b class="fig">${count(tot, String(tot))}<small>${goal ? `of ${esc(goal)} h` : 'h this year'}</small></b><span class="dash-s">${!goal ? 'No target set' : left ? esc(left) + ' hours to go' : 'Target reached'}</span></div></a>
       <a class="dash-tile" href="#/certs"><span class="lbl">Certificates</span><b class="fig">${count(crs.length)}</b><span class="dash-s">${nextCert && nextCert.expires ? esc(nextCert.short) + (nextCert.st === 'expired' ? ' expired ' : ' due ') + esc(fmtD(nextCert.expires)) : 'Add certificate'}</span></a>
       <a class="dash-tile" href="#/claims"><span class="lbl">Not yet claimed</span><b class="fig sm">${money(unclaimed)}</b><span class="dash-s">${plural(cap.length, 'receipt')} waiting</span></a>
       <a class="dash-tile" href="#/claims"><span class="lbl">Awaiting reimbursement</span><b class="fig sm">${money(pending)}</b><span class="dash-s">Submitted</span></a></div>
@@ -1132,13 +1136,13 @@ const VIEWS = {
   wallet() {
     const p = S.profile, cap = S.receipts.filter(r => r.status === 'captured'), unclaimed = cap.reduce((a, r) => a + homeAmt(r), 0), pending = S.receipts.filter(r => r.status === 'claimed').reduce((a, r) => a + homeAmt(r), 0);
     const need = cap.filter(r => !ready(r)).length, claimsN = S.trips.filter(t => S.receipts.some(r => r.tripId === t.id)).length;
-    const tot = cpdTotal(), pct = Math.min(100, Math.round(tot / (p.cpdTarget || 1) * 100)), left = Math.max(0, p.cpdTarget - tot), crs = certRows(), nextCert = crs.find(x => x.expires && x.st !== 'expired') || crs[0], due = crs.filter(x => HC.needsAttention(x.st)).length;
+    const tot = cpdTotal(), goal = cpdGoal(), pct = goal ? Math.min(100, Math.round(tot / goal * 100)) : 0, left = Math.max(0, goal - tot), crs = certRows(), nextCert = crs.find(x => x.expires && x.st !== 'expired') || crs[0], due = crs.filter(x => HC.needsAttention(x.st)).length;
     const row = (href, k, fig, s, extra = '') => `<a class="wrow" href="${href}"><span class="wrow-k">${k}</span><b class="fig">${fig}</b><span class="wrow-s">${s}</span>${extra}${CHEV}</a>`;
     return `<div class="page-head"><div><h1>Wallet</h1></div><div class="row head-acts">${snapBtn('', true)}<button class="btn" data-act="addreceipt">${icon('plus')} Add receipt</button></div></div>${walletNav('wallet')}
     <div class="wallet">
       ${row('#/receipts', 'Receipts', count(S.receipts.length), cap.length ? `${plural(cap.length, 'receipt')} not yet claimed · ${money(unclaimed)}${need ? ` · <span class="pill w">${need} need${need === 1 ? 's' : ''} info</span>` : ''}` : S.receipts.length ? 'All claimed' : 'None yet')}
       ${row('#/claims', 'Claims', count(claimsN), claimsN ? `${money(pending)} awaiting payment` : 'None yet')}
-      ${row('#/cpd', 'CPD ' + esc(p.cpdYear), `${count(tot, String(tot))}<small>of ${esc(p.cpdTarget)} h</small>`, left ? `${esc(left)} hours to go${p.cpdBody ? ' · ' + esc(p.cpdBody) : ''}` : 'Target reached', dialSvg(pct, 'sm'))}
+      ${row('#/cpd', 'CPD ' + esc(p.cpdYear), `${count(tot, String(tot))}<small>${goal ? `of ${esc(goal)} h` : 'h this year'}</small>`, !goal ? `Hours logged${p.cpdBody ? ' · ' + esc(p.cpdBody) : ''}` : left ? `${esc(left)} hours to go${p.cpdBody ? ' · ' + esc(p.cpdBody) : ''}` : 'Target reached', dialSvg(pct, 'sm'))}
       ${row('#/certs', 'Certificates', count(crs.length), nextCert && nextCert.expires ? `${esc(nextCert.short)} ${nextCert.st === 'expired' ? 'expired' : 'due'} ${esc(fmtD(nextCert.expires))}${due ? ` · <span class="pill w">${due} to renew</span>` : ''}` : 'Add certificate')}
     </div>
     <p class="note">Saved on this device. Syncs when you sign in.</p>`;
@@ -1191,13 +1195,13 @@ const VIEWS = {
         : `<div class="empty"><h2>No claims yet</h2><p style="margin-top:16px"><a class="btn primary" href="#/receipts">Add receipt</a></p></div>`);
   },
   cpd() {
-    const p = S.profile, tot = cpdTotal(), pct = Math.min(100, Math.round(tot / (p.cpdTarget || 1) * 100)), es = S.cpd.slice().sort((a, b) => b.date.localeCompare(a.date)), left = Math.max(0, p.cpdTarget - tot);
+    const p = S.profile, tot = cpdTotal(), goal = cpdGoal(), pct = goal ? Math.min(100, Math.round(tot / goal * 100)) : 0, es = S.cpd.slice().sort((a, b) => b.date.localeCompare(a.date)), left = Math.max(0, goal - tot);
     /* the doctor's specialty (any, when it has none coming), in scope, local first, published CPD hours first */
     const futS = upcoming().filter(c => c.specialty === p.specialty), fut = inScope(futS.length ? futS : upcoming()).map((c, i) => [c, i]).sort((a, b) => ((b[0].cpdVerified && b[0].cpdHours) ? 1 : 0) - ((a[0].cpdVerified && a[0].cpdHours) ? 1 : 0) || a[1] - b[1]).map(x => x[0]).slice(0, 4);
     return `<div class="page-head"><div><h1>CPD</h1></div><div class="row"><button class="btn" data-act="exportcpd">Export log</button><button class="btn primary" data-act="addcpd">${icon('plus')} Add entry</button></div></div>${walletNav('cpd')}
-    <div class="cols"><div class="panel"><div class="cpd-top">${dialSvg(pct, 'lg')}<div><b class="fig xl">${count(tot, String(tot))}<small>of ${esc(p.cpdTarget)} hrs</small></b><h2>${esc(p.cpdYear)} target · ${p.cpdBody ? esc(p.cpdBody) : '<a class="u" href="#/settings">set your college</a>'}</h2><p class="muted">${left ? `${left} hours to go.` : 'Target reached.'}</p>${auDoc() ? `<dl class="cpd-types">${cpdByType().map(t => `<div><dt>${esc(t.l)}</dt><dd>${esc(t.h)} h</dd></div>`).join('')}</dl>` : ''}<p class="note">Weighting: check your college · <a class="u" href="#/settings">Edit target</a></p></div></div>
+    <div class="cols"><div class="panel"><div class="cpd-top">${dialSvg(pct, 'lg')}<div><b class="fig xl">${count(tot, String(tot))}<small>${goal ? `of ${esc(goal)} hrs` : 'hrs this year'}</small></b><h2>${esc(p.cpdYear)}${goal ? ' target' : ''} · ${p.cpdBody ? esc(p.cpdBody) : '<a class="u" href="#/settings">set your college</a>'}</h2><p class="muted">${!goal ? 'No target set.' : left ? `${left} hours to go.` : 'Target reached.'}</p>${auDoc() ? `<dl class="cpd-types">${cpdByType().map(t => `<div><dt>${esc(t.l)}</dt><dd>${esc(t.h)} h</dd></div>`).join('')}</dl>` : ''}<p class="note">Weighting: check your college · <a class="u" href="#/settings">Edit target</a></p></div></div>
       <h2 class="sub-h">Log</h2>${es.length ? `<table class="log"><thead><tr><th>Date</th><th>Activity</th><th>Source</th><th style="text-align:right">Hours</th><th></th></tr></thead><tbody>${es.map(e => `<tr><td>${esc(fmtD(e.date))}</td><td>${esc(e.title)}</td><td><span class="tag">${esc(e.source)}</span></td><td style="text-align:right;font-weight:700">${esc(e.hours)}</td><td><button class="icon-btn" data-act="rmcpd" data-id="${esc(e.id)}" aria-label="Delete entry">${icon('x')}</button></td></tr>`).join('')}</tbody></table>` : '<div class="empty"><h2>No hours logged</h2><p style="margin-top:16px"><button class="btn primary" data-act="addcpd">Add entry</button></p></div>'}</div>
-    <div><div class="panel"><h2>Upcoming CPD</h2><div class="list">${fut.map(c => `<div class="li" style="cursor:pointer" tabindex="0" role="button" data-act="open" data-id="${esc(c.id)}"><div class="thumb plate-thumb">${plate(c, 'mini')}</div><div class="grow"><div class="t">${esc(c.name)}</div><div class="s">${esc(c.city)} · ${esc(range(c))}</div></div><span class="tag">${c.cpdVerified && c.cpdHours ? esc(c.cpdHours) + 'h' : 'CPD?'}</span></div>`).join('')}</div></div></div></div>${nzPanel()}`;
+    <div><div class="panel"><h2>Upcoming CPD</h2><div class="list">${fut.map(c => `<div class="li" style="cursor:pointer" tabindex="0" role="button" data-act="open" data-id="${esc(c.id)}"><div class="thumb plate-thumb">${plate(c, 'mini')}</div><div class="grow"><div class="t">${esc(c.name)}</div><div class="s">${esc(c.city)} · ${esc(range(c))}</div></div><span class="tag">${c.cpdVerified && c.cpdHours ? esc(c.cpdHours) + 'h' : 'CPD?'}</span></div>`).join('')}</div></div></div></div>${nzDoc() ? nzPanel() : ''}`;
   },
   courses() {
     const { parts, q } = hashParts();
@@ -1743,7 +1747,7 @@ const AFTER = {
     $('#pf').addEventListener('submit', e => { e.preventDefault(); const f = new FormData(e.target); const p = S.profile;
       const was = { specialty: p.specialty, country: p.country, cpdBody: p.cpdBody };
       ['name', 'specialty', 'country', 'homeAirport', 'currency', 'theme', 'cpdBody', 'region'].forEach(k => p[k] = String(f.get(k) || '').slice(0, 80));
-      const col = collegeFollows(was, p); p.cpdTarget = Math.max(1, +f.get('cpdTarget') || 50); p.cpdYear = +f.get('cpdYear') || p.cpdYear;
+      const col = collegeFollows(was, p); { const tg = Math.max(1, +f.get('cpdTarget') || 50); if (tg !== +p.cpdTarget) p.cpdTargetSet = true; p.cpdTarget = tg; } p.cpdYear = +f.get('cpdYear') || p.cpdYear;
       document.querySelectorAll('[data-cap]').forEach(i => p.caps[i.dataset.cap] = Math.max(0, +i.value || 0)); if (S.onboard) S.onboard.checked = col == null; /* ticked once the college and airport were seen after the last change */
       p.employer = p.employer || {}; document.querySelectorAll('[data-emp]').forEach(i => { const v = i.type === 'number' ? Math.max(0, +i.value || 0) : String(i.value || '').trim().slice(0, 120); p.employer[i.dataset.emp] = v; }); save(); applyTheme(); toast(col != null ? (col ? 'Saved · College: ' + col : 'Saved · College: none set') : 'Saved'); renderNav(); if (col != null) render(); });
     wireHospSettings();
@@ -2858,7 +2862,7 @@ document.addEventListener('click', async e => {
     }
     S.receipts.forEach(r => { if (r.tripId === id && r.status === 'captured') r.status = 'claimed'; }); S.claims[id] = { ...(S.claims[id] || {}), submitted: today() }; save(); toast(inHosp() ? 'Sent to ' + HOSP.org.name + ' finance' : 'Marked submitted'); render(); return; }
   if (a === 'paidclaim') { S.receipts.forEach(r => { if (r.tripId === id && r.status === 'claimed') r.status = 'paid'; }); S.claims[id] = { ...(S.claims[id] || {}), paid: today() }; save(); toast('Reimbursement recorded'); render(); return; }
-  if (a === 'addcpd') { simpleDialog('Add CPD entry', `${field('c1', 'Activity', '<input id="c1" type="text" name="title" required maxlength="100" autofocus>')}<div class="two">${field('c2', 'Date', `<input id="c2" type="date" name="date" required value="${today()}">`)}${field('c3', 'Hours', '<input id="c3" type="number" name="hours" min="0.25" step="0.25" required>')}</div>${cpdTypeField()}${themeBoxes()}`, f => { const ty = String(f.get('type') || ''); S.cpd.push({ id: uid(), title: String(f.get('title')).slice(0, 100), date: f.get('date'), hours: +f.get('hours') || 0, source: 'manual', themes: themeKeys(f), ...(CPD_TYPES.some(t => t[0] === ty) ? { type: ty } : {}) }); save(); closeOverlay(); render(); }); return; }
+  if (a === 'addcpd') { simpleDialog('Add CPD entry', `${field('c1', 'Activity', '<input id="c1" type="text" name="title" required maxlength="100" autofocus>')}<div class="two">${field('c2', 'Date', `<input id="c2" type="date" name="date" required value="${today()}">`)}${field('c3', 'Hours', '<input id="c3" type="number" name="hours" min="0.25" step="0.25" required>')}</div>${cpdTypeField()}${themeBoxes()}<p class="note" id="cpdHrs" role="alert" hidden></p>`, f => { const ty = String(f.get('type') || ''), h = +f.get('hours') || 0, w = $('#cpdHrs'); if (h > 24 && w && w.hidden) { w.hidden = false; w.textContent = `${h} hours in one entry? Save again to keep it.`; $('#c3').focus(); return; } S.cpd.push({ id: uid(), title: String(f.get('title')).slice(0, 100), date: f.get('date'), hours: +f.get('hours') || 0, source: 'manual', themes: themeKeys(f), ...(CPD_TYPES.some(t => t[0] === ty) ? { type: ty } : {}) }); save(); closeOverlay(); render(); }); return; }
   if (a === 'rmcpd') { S.cpd = S.cpd.filter(x => x.id !== id); save(); render(); return; }
   if (a === 'exportcpd') return download('cpd-log.csv', csv([['Date', 'Activity', 'Type', 'Source', 'Hours'], ...S.cpd.map(e => [e.date, e.title, cpdTypeLabel(e.type), e.source, e.hours])]));
   if (a === 'backup') return download('hoggy-backup.json', JSON.stringify(S, null, 2), 'application/json');

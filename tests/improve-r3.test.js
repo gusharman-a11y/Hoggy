@@ -36,3 +36,13 @@ test('item 3: "Event page" is the event\'s own page for every row whose source h
   assert.match(app, /if \(!c \|\| c\.start <= today\(\)\) return `<button class="btn sm primary" data-act="attend"/, '"Mark attended" from day one only');
   assert.match(app, /\$\{tripOver\(t\) \? 'Missing' : 'To book'\}/);
 });
+
+test('item 4: CPD by country: a target only where sourced or set, the NZ block for NZ, currency at sign-up, 24 hours asked once', () => {
+  const app = read('app.js');
+  assert.match(app, /const cpdGoal = \(\) => auDoc\(\) \|\| S\.profile\.cpdTargetSet \? \+S\.profile\.cpdTarget \|\| 0 : 0;/);
+  assert.doesNotMatch(app, /of \$\{esc\(p\.cpdTarget\)\} h/, 'no "of 50" from the default profile');
+  assert.match(app, /\$\{nzDoc\(\) \? nzPanel\(\) : ''\}/);
+  assert.match(app, /currency: CURRENCY_OF\[HC\.countryCodeOf\(pr\.country\)\] \|\| S\.profile\.currency/);
+  assert.match(app, /if \(h > 24 && w && w\.hidden\) \{ w\.hidden = false; w\.textContent = `\$\{h\} hours in one entry\? Save again to keep it\.`;/);
+  assert.match(app, /if \(tg !== \+p\.cpdTarget\) p\.cpdTargetSet = true;/, 'a target typed in Settings counts');
+});

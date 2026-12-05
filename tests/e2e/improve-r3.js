@@ -104,6 +104,34 @@ const check = (item, tag, name, ok, detail = '') => { results.push({ item, tag, 
         check('3', tag, 'the server page\'s button is "Event page" with the event\'s path', /href="https:\/\/www\.anzca\.edu\.au\/events-and-courses\/2027-anzca-annual-scientific-meeting-\(asm\)"[^>]*>Event page/.test(pg));
       }
 
+      if (want('4')) {
+        /* item 4: CPD for the doctor's country: the 50-hour target in Australia only, the NZ block in NZ only, currency from
+           the country at sign-up, and an entry over 24 hours asked about once */
+        for (const [who, tz, goal, nzBlock] of [['AU (Sydney)', 'Australia/Sydney', true, false], ['NZ (Auckland)', 'Pacific/Auckland', false, true], ['UK (London)', 'Europe/London', false, false]]) {
+          const { ctx, p } = await open({ timezoneId: tz });
+          await p.goto(B + '/#/cpd'); await p.waitForSelector('.cpd-top'); const t = await p.textContent('#main');
+          check('4', tag, `${who}: ${goal ? '"of 50 hrs"' : 'no hour target ("hrs this year")'}; ${nzBlock ? 'the' : 'no'} New Zealand block`, (goal ? /of 50 hrs/.test(t) : /hrs this year/.test(t) && !/of 50/.test(t)) && /New Zealand requirements/.test(t) === nzBlock, t.match(/(of 50 hrs|hrs this year)/) ? t.match(/(of 50 hrs|hrs this year)/)[0] : '');
+          if (goal) {
+            await p.click('.page-head [data-act=addcpd]'); await p.waitForSelector('#overlay #c1'); await p.fill('#c1', 'Conference week'); await p.fill('#c3', '30'); await p.selectOption('#c4', 'edu');
+            await p.click('#sf button[type=submit]'); await p.waitForTimeout(300);
+            const w = await p.evaluate(() => { const e = document.querySelector('#cpdHrs'); return e && !e.hidden ? e.textContent : ''; }), n0 = await p.evaluate(() => (JSON.parse(localStorage.getItem('hoggy.v1') || '{"cpd":[]}').cpd || []).length);
+            await shot(p, '4-cpd-24h'); await axe(p, 'add CPD, over 24 hours');
+            await p.click('#sf button[type=submit]'); await p.waitForSelector('#overlay', { state: 'hidden' });
+            const n1 = await p.evaluate(() => JSON.parse(localStorage.getItem('hoggy.v1')).cpd.length);
+            check('4', tag, 'an entry of 30 hours is asked about once ("30 hours in one entry? Save again to keep it."), then saved', w === '30 hours in one entry? Save again to keep it.' && n0 === 0 && n1 === 1, w);
+          }
+          if (!goal && !nzBlock) { await side(p, '4 uk'); await axe(p, 'CPD UK'); await shot(p, '4-cpd-uk'); }
+          await ctx.close();
+        }
+        const { ctx, p } = await open({ timezoneId: 'Pacific/Auckland' });
+        await p.goto(B + '/#/home'); await p.waitForSelector('.hero-intro [data-act="register"]'); await p.click('.hero-intro [data-act="register"]'); await p.waitForSelector('#au4');
+        await p.fill('#au1', 'Dr Kiwi'); await p.fill('#au2', `r3-${tag}-${Date.now()}@example.com`); await p.fill('#au3', 'correct-horse-battery-3'); await p.selectOption('#au4', 'General Practice');
+        await p.selectOption('#au5', 'New Zealand'); await p.waitForSelector('#au6 option:text("Canterbury")', { state: 'attached' }); await p.selectOption('#au6', 'Canterbury'); await p.click('#asub'); await p.waitForSelector('.getstarted');
+        const tile = await p.textContent('.dash-cpd'); await p.evaluate(() => { location.hash = '#/settings'; }); await p.waitForSelector('#pcu');
+        check('4', tag, 'an NZ GP: currency NZD, no hour target on Home', await p.inputValue('#pcu') === 'NZD' && /h this year/.test(tile) && !/of 50/.test(tile), tile.replace(/\s+/g, ' '));
+        await ctx.close();
+      }
+
       check(0, tag, 'no sideways scroll', !sideways.length, sideways.join(', '));
       check(0, tag, 'axe serious/critical 0', !axeHits.length, axeHits.slice(0, 4).join(' || '));
       check(0, tag, '0 console errors', !errors.length, errors.slice(0, 3).join(' | '));
