@@ -14,8 +14,13 @@ const { chromium } = require('playwright');
 const http = require('node:http'), zlib = require('node:zlib');
 const args = process.argv.slice(2), BASE0 = args.find(a => /^https?:/.test(a)), GZ = args.includes('--gzip'), FAST = args.includes('--fast');
 const RUNS = +(args[args.indexOf('--runs') + 1] || 3) || 3;
-/* --budget KB[,ms]: exit 1 when the median cold visit is over KB on the wire or its first card over ms (r3 item 1) */
+/* The budget rule (docs/pm/improve-review-r3.md), worker traffic included:
+   --budget KB[,cardMs[,h1Ms]]  Gate A: the cold first visit to Home (median) over KB on the wire, first card or h1 over
+                                its ms: exit 1. The PM's line: --budget 400,4000,2500
+   --budget-b KB                Gate B: the same cold visit, then Discover, cumulative (median) over KB: exit 1. --budget-b 600
+   Gate B adds one journey a run in a fresh profile. */
 const BUDGET = args.includes('--budget') ? String(args[args.indexOf('--budget') + 1] || '400').split(',').map(Number) : null;
+const BUDGET_B = args.includes('--budget-b') ? +args[args.indexOf('--budget-b') + 1] || 600 : null;
 
 let BUNDLE_HITS = 0; /* bundle requests that reached the server (through the --gzip proxy only) */
 function gzipProxy(target) {
@@ -36,16 +41,16 @@ function gzipProxy(target) {
   });
 }
 
-async function visit(page, cdp, url, ctx) {
+async function visit(page, cdp, url, ctx, hashOnly) {
   const bytes = new Map(), reqs = [], sw = { bytes: 0, requests: 0, open: 0 }, hits0 = BUNDLE_HITS;
-  const onSwReq = r => { if (r.serviceWorker()) { sw.requests++; sw.open++; } }; /* not in reqs: the page's own request for the same URL is there already */
+  const swUrls = [], onSwReq = r => { if (r.serviceWorker()) { sw.requests++; sw.open++; swUrls.push(r.url()); } }; /* not in reqs: the page's own request for the same URL is there already */
   const onSwEnd = async r => { if (!r.serviceWorker()) return; sw.open--; try { const z = await r.sizes(); sw.bytes += z.responseBodySize + z.responseHeadersSize; } catch (e) { } };
   const onSwFail = r => { if (r.serviceWorker()) sw.open--; };
   ctx.on('request', onSwReq); ctx.on('requestfinished', onSwEnd); ctx.on('requestfailed', onSwFail);
   const open = new Set(), onReq = e => { reqs.push(e.request.url); open.add(e.requestId); }, onFin = e => { bytes.set(e.requestId, e.encodedDataLength); open.delete(e.requestId); }, onFail = e => open.delete(e.requestId);
   cdp.on('Network.requestWillBeSent', onReq); cdp.on('Network.loadingFinished', onFin); cdp.on('Network.loadingFailed', onFail);
   const t0 = Date.now();
-  await page.goto(url, { waitUntil: 'commit' });
+  if (hashOnly) await page.evaluate(h => { location.hash = h; }, url); else await page.goto(url, { waitUntil: 'commit' });
   const h1 = await page.waitForFunction(() => { const h = document.querySelector('#main h1'); return h && h.offsetHeight > 0 && h.textContent.trim() ? performance.now() : 0; }, null, { timeout: 60000, polling: 50 }).then(h => h.jsonValue());
   const card = await page.waitForFunction(() => { const c = document.querySelector('#main .shelf article.card, #main #results article.card'); return c && c.offsetHeight > 0 ? performance.now() : 0; }, null, { timeout: 90000, polling: 50 }).then(h => h.jsonValue());
   /* then until the network is quiet for 2 s (Home's idle fetches included) */
@@ -53,7 +58,7 @@ async function visit(page, cdp, url, ctx) {
   cdp.off('Network.requestWillBeSent', onReq); cdp.off('Network.loadingFinished', onFin); cdp.off('Network.loadingFailed', onFail);
   ctx.off('request', onSwReq); ctx.off('requestfinished', onSwEnd); ctx.off('requestfailed', onSwFail);
   const total = [...bytes.values()].reduce((a, b) => a + b, 0) + sw.bytes;
-  return { h1: Math.round(h1), card: Math.round(card), kb: Math.round(total / 1024), swKb: Math.round(sw.bytes / 1024), swRequests: sw.requests, bundleFromServer: GZ ? BUNDLE_HITS - hits0 : null, requests: reqs.length, listRequests: reqs.filter(u => /\/api\/conferences\?view=slim(&part=anz)?$|data\/conferences\.js/.test(u)).length, listParts: reqs.filter(u => /\/api\/conferences\?view=slim/.test(u)).length };
+  return { h1: Math.round(h1), card: Math.round(card), kb: Math.round(total / 1024), swKb: Math.round(sw.bytes / 1024), swRequests: sw.requests, bundleFromServer: GZ ? BUNDLE_HITS - hits0 : null, requests: reqs.length, listRequests: reqs.filter(u => /\/api\/conferences\?view=slim(&part=anz)?$|data\/conferences\.js/.test(u)).length, listParts: reqs.filter(u => /\/api\/conferences\?view=slim/.test(u)).length, restRequests: reqs.concat(swUrls).filter(u => /part=rest/.test(u)).length };
   /* listRequests: how many times the list was fetched (its two parts, AU/NZ and the rest, count once together) */
 }
 
@@ -74,12 +79,23 @@ async function visit(page, cdp, url, ctx) {
     const cold = await visit(page, cdp, base + '/#/home', ctx);
     await page.goto('about:blank');
     const warm = await visit(page, cdp, base + '/#/home', ctx);
-    out.push({ cold, warm }); console.log(`run ${i + 1}: cold ${JSON.stringify(cold)} | second ${JSON.stringify(warm)}`);
+    let journey = null;
+    if (BUDGET_B) { /* Gate B: a fresh profile, Home cold, then Discover */
+      const cb = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, ignoreHTTPSErrors: !!proxy, timezoneId: 'Australia/Sydney', locale: 'en-AU' }), pb = await cb.newPage(), db = await cb.newCDPSession(pb);
+      await db.send('Network.enable'); if (!FAST) { await db.send('Network.emulateNetworkConditions', { offline: false, latency: 562.5, downloadThroughput: 1474.56 * 1024 / 8, uploadThroughput: 607.5 * 1024 / 8 }); await db.send('Emulation.setCPUThrottlingRate', { rate: 4 }); }
+      const h = await visit(pb, db, base + '/#/home', cb), d = await visit(pb, db, '#/discover', cb, true);
+      journey = { homeKb: h.kb, discoverKb: d.kb, kb: h.kb + d.kb, discoverCard: d.card, restRequests: d.listParts }; await cb.close();
+    }
+    out.push({ cold, warm, journey }); console.log(`run ${i + 1}: cold ${JSON.stringify(cold)} | second ${JSON.stringify(warm)}${journey ? ` | Home then Discover ${JSON.stringify(journey)}` : ''}`);
     await ctx.close();
   }
   const med = (f) => { const v = out.map(f).sort((a, b) => a - b); return v[Math.floor(v.length / 2)]; };
   console.log(`median of ${RUNS} (${FAST ? 'no throttling' : 'slow 4G + 4x CPU'}${GZ ? ', gzip proxy' : ''}): h1 ${med(r => r.cold.h1)} ms · first card ${med(r => r.cold.card)} ms · ${med(r => r.cold.kb)} KB (worker ${med(r => r.cold.swKb)} KB, ${med(r => r.cold.swRequests)} requests) · ${med(r => r.cold.requests)} requests · conference list requested ${med(r => r.cold.listRequests)}x ·${GZ ? ` bundle from the server ${med(r => r.cold.bundleFromServer)}x ·` : ''} second visit ${med(r => r.warm.kb)} KB, h1 ${med(r => r.warm.h1)} ms, first card ${med(r => r.warm.card)} ms`);
   await browser.close(); if (px) px.srv.close();
-  if (BUDGET) { const kb = med(r => r.cold.kb), card = med(r => r.cold.card), over = kb > BUDGET[0] || (BUDGET[1] && card > BUDGET[1]);
-    console.log(`budget ${BUDGET[0]} KB${BUDGET[1] ? ', first card ' + BUDGET[1] + ' ms' : ''}: ${over ? 'FAIL' : 'PASS'} (${kb} KB, ${card} ms)`); if (over) process.exit(1); }
+  let fail = false;
+  if (BUDGET) { const kb = med(r => r.cold.kb), card = med(r => r.cold.card), h1 = med(r => r.cold.h1), rest = Math.max(...out.map(r => r.cold.restRequests || 0)), over = kb > BUDGET[0] || (BUDGET[1] && card > BUDGET[1]) || (BUDGET[2] && h1 > BUDGET[2]) || rest > 0;
+    console.log(`Gate A (Home) ${BUDGET[0]} KB${BUDGET[1] ? ', first card ' + BUDGET[1] + ' ms' : ''}${BUDGET[2] ? ', h1 ' + BUDGET[2] + ' ms' : ''}, no rest-of-world request: ${over ? 'FAIL' : 'PASS'} (${kb} KB, card ${card} ms, h1 ${h1} ms, rest requests ${rest})`); fail = fail || over; }
+  if (BUDGET_B) { const kb = med(r => r.journey.kb), over = kb > BUDGET_B;
+    console.log(`Gate B (Home then Discover) ${BUDGET_B} KB: ${over ? 'FAIL' : 'PASS'} (${kb} KB: Home ${med(r => r.journey.homeKb)} + Discover ${med(r => r.journey.discoverKb)})`); fail = fail || over; }
+  if (fail) process.exit(1);
 })().catch(e => { console.error(e); process.exit(1); });

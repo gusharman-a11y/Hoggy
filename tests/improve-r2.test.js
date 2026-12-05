@@ -99,7 +99,7 @@ test('item 8: listing "course" rows are course dates: counted apart, never a she
   assert.match(app, /UPC\.list = UPC\.all\.filter\(c => !isCourseDate\(c\)\)/, 'upcoming() is conferences only');
   assert.match(app, /const CD = L\.filter\(isCourseDate\); L = L\.filter\(c => !isCourseDate\(c\)\);/, 'Discover lists conferences; course dates only through a search');
   assert.match(app, /const into = cm\.find\(c => HC\.shortName\(c\) === g\.key\);/, 'a group folds into the catalogue course of the same short name');
-  assert.match(read('lib/pages.js'), /\$\{s\.courseDates \? ` · \$\{n\(s\.courseDates\)\} course dates` : ''\}/, '/about uses the same counts');
+  assert.match(read('lib/pages.js'), /\$\{n\(s\.courseSessions \+ \(s\.courseDates \|\| 0\)\)\} course dates/, '/about counts course dates as Home and Courses do (r3 G2)');
 });
 
 test('item 9: When as a date window; Feb 2027 to Apr 2027 returns exactly the rows that overlap it; "March 2027" typed = the Mar 2027 filter', () => {

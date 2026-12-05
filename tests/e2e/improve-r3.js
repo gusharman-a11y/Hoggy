@@ -135,7 +135,7 @@ const check = (item, tag, name, ok, detail = '') => { results.push({ item, tag, 
       if (want('5')) {
         /* item 5: one count on Home, Discover and /about, in Sydney and in London; one course-dates number on Home and Courses;
            the listed course dates under Courses */
-        const about = ((await (await fetch(B + '/about')).text()).match(/<p>([\d,]+) upcoming conferences/) || [])[1];
+        const aboutHtml = await (await fetch(B + '/about')).text(), about = (aboutHtml.match(/<p>([\d,]+) upcoming conferences/) || [])[1], aboutCd = (aboutHtml.match(/ · ([\d,]+) course dates/) || [])[1];
         for (const tz of ['Australia/Sydney', 'Europe/London']) {
           const { ctx, p } = await open({ timezoneId: tz });
           await p.goto(B + '/'); await p.waitForSelector('.live-grid'); await p.waitForTimeout(600);
@@ -145,7 +145,7 @@ const check = (item, tag, name, ok, detail = '') => { results.push({ item, tag, 
           check('5', tag, `${tz}: Home, Discover and /about say the same number of conferences`, hc && hc === disc && disc === about, `${hc} / ${disc} / ${about}`);
           await p.evaluate(() => { location.hash = '#/courses'; }); await p.waitForSelector('#cq'); await p.waitForTimeout(800);
           const foot = await p.evaluate(() => [...document.querySelectorAll('#main p.note')].map(e => e.textContent).find(t => /course dates · /.test(t)) || '');
-          check('5', tag, `${tz}: one course-dates number (Home "Course dates" = Courses)`, hd && foot.startsWith(hd + ' course dates'), `${hd} / ${foot.slice(0, 30)}`);
+          check('5', tag, `${tz}: one course-dates number (Home "Course dates" = Courses = /about)`, hd && foot.startsWith(hd + ' course dates') && aboutCd === hd, `${hd} / ${foot.slice(0, 30)} / ${aboutCd}`);
           if (tz === 'Australia/Sydney') {
             await p.selectOption('#cPlace', '').catch(async () => { await p.click('[data-act=filters]'); await p.selectOption('#cPlace', ''); });
             await p.waitForSelector('#cdH2', { timeout: 8000 }).catch(() => { });

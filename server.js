@@ -271,8 +271,8 @@ function getCourses() {
   const sessions = (raw.ses.sessions || []).filter(s => s.end >= day).sort((a, b) => a.start < b.start ? -1 : a.start > b.start ? 1 : 0);
   const byCourse = new Map(); for (const s of sessions) (byCourse.get(s.courseId) || byCourse.set(s.courseId, []).get(s.courseId)).push(s);
   const pack = obj => { const body = JSON.stringify(obj); return { body, gz: zlib.gzipSync(body), etag: '"' + sha(body).slice(0, 20) + '"' }; };
-  const list = pack({ generated: raw.cat.generated, courses: raw.cat.courses, summary: HC.courseSummary(sessions, day), sessionsTotal: sessions.length });
-  return (courseCache = { day, raw, list, byCourse, pack, packed: new Map(), all: null, sessions });
+  const summary = HC.courseSummary(sessions, day), list = pack({ generated: raw.cat.generated, courses: raw.cat.courses, summary, sessionsTotal: sessions.length });
+  return (courseCache = { day, raw, list, byCourse, pack, packed: new Map(), all: null, sessions, totals: HC.courseTotals(summary, raw.cat) });
 }
 function courseBody(cc, id, all) {
   if (all) return cc.all || (cc.all = cc.pack({ generated: cc.raw.cat.generated, courses: cc.raw.cat.courses, sessions: cc.sessions }));
@@ -1091,7 +1091,8 @@ async function pages(req, res, url) {
   const p = url.pathname.replace(/\/+$/, '') || '/';
   if (p === '/privacy') return html(req, res, 200, PAGES.privacy(req)), true;
   if (p === '/terms') return html(req, res, 200, PAGES.terms(req)), true;
-  if (p === '/about') { let n = null; try { n = listCounts(await Promise.race([getConfs(), new Promise((_, rej) => setTimeout(() => rej(new Error('slow')), 1500).unref())])); } catch (e) { } /* slow database: the bundled counts */ return html(req, res, 200, PAGES.about(req, n)), true; }
+  if (p === '/about') { let n = null; try { n = listCounts(await Promise.race([getConfs(), new Promise((_, rej) => setTimeout(() => rej(new Error('slow')), 1500).unref())])); } catch (e) { }
+    try { if (n) n = { ...n, courseSessions: getCourses().totals.sessions }; } catch (e) { } /* G2 (r3): the one course-dates number, as Home and Courses count it */ /* slow database: the bundled counts */ return html(req, res, 200, PAGES.about(req, n)), true; }
   if (p === '/robots.txt') return send(req, res, 'text/plain; charset=utf-8', PAGES.robots(req)), true;
   if (p === '/manifest.webmanifest') return send(req, res, 'application/manifest+json; charset=utf-8', PAGES.manifest(), 'public, max-age=3600'), true;
   if (p === '/sitemap.xml') {
