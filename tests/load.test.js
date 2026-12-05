@@ -80,7 +80,8 @@ test('app: the list is requested once at start-up, the bundled file only as a fa
   const app = read('app.js'), html = read('index.html');
   assert.doesNotMatch(html, /data\/conferences\.js/);
   assert.equal((app.match(/fetch\('\/api\/conferences\?view=slim&part=' \+ p/g) || []).length, 1, 'one place asks for the list');
-  assert.match(app, /const LIST = DATA\.ready \? null : \[listPart\('anz'\), listPart\('rest'\)\];/, 'its two parts, once, at start-up');
+  assert.match(app, /const LIST = DATA\.ready \? null : listPart\('anz'\);/, 'the AU/NZ part at start-up (r3 item 1)');
+  assert.match(app, /if \(restNeeded\(\)\) ensureRest\(\);/, 'the rest alongside it when the page needs it, else when one does (ensureRest)');
   assert.match(app, /loadScript\('\/data\/conferences\.js'\)/);
   assert.match(app, /return !CONFS\.length \|\| !!byId\(t\.confId\)/, 'trips are never dropped because the list has not arrived');
   assert.doesNotMatch(app, /S\.trips = S\.trips\.filter\(keepTrip\); S\.saved = S\.saved\.filter\(id => CONFS\.some\(c => c\.id === id\)\);\nNET\.offline/, 'not filtered at start-up');

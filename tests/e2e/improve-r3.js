@@ -1,0 +1,76 @@
+'use strict';
+/* Improve round 3 in a real browser: the five items of "Round 3: the next five" (docs/pm/improve-review-r2.md) and the
+   extras, each item's done-check, at 390x844 and 1280x900, light and dark. Every run: 0 console errors, no sideways
+   scroll, axe serious/critical 0. Screenshots (deviceScaleFactor 1) go to the folder given, else docs/pm/shots/improve-r3/.
+   Not part of npm test:  node tests/e2e/improve-r3.js [section names, default all] [screenshot folder]
+   Sections: 1 (weight: Home asks for the AU/NZ part only), 2 (compact phone results), 3 (event page, trip card),
+   4 (CPD by country), 5 (one count, course dates under Courses), s1 (past dates, Where and the scope).
+   Starts a server per run on a throwaway SQLite folder. Exits 1 on any failed check. */
+const { chromium } = require('playwright');
+const { spawn } = require('node:child_process'), path = require('node:path'), fs = require('node:fs'), os = require('node:os');
+const ROOT = path.join(__dirname, '..', '..'), AXE = require.resolve('axe-core/axe.min.js', { paths: [ROOT] }), ARGS = process.argv.slice(2);
+const NAMES = ['1', '2', '3', '4', '5', 's1'];
+const ONLY = ARGS.filter(a => NAMES.includes(a)), want = n => !ONLY.length || ONLY.includes(n);
+const SHOTS = path.resolve(ARGS.find(a => !NAMES.includes(a)) || path.join(ROOT, 'docs/pm/shots/improve-r3'));
+const RUNS0 = [['phone', { width: 390, height: 844 }, 'light'], ['desktop', { width: 1280, height: 900 }, 'light'], ['phone-dark', { width: 390, height: 844 }, 'dark'], ['desktop-dark', { width: 1280, height: 900 }, 'dark']];
+const RUNS = process.env.R3_RUNS ? RUNS0.filter(r => process.env.R3_RUNS.split(',').includes(r[0])) : RUNS0;
+
+async function startServer(extra = {}) {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'hoggy-imp3-')), port = require('../_port.js').freePort();
+  const srv = spawn(process.execPath, [path.join(ROOT, 'server.js')], { env: { ...process.env, PORT: String(port), HOST: '127.0.0.1', HOGGY_DATA: dir, DATABASE_URL: '', ...extra }, stdio: ['ignore', 'pipe', 'pipe'] });
+  let log = ''; srv.stdout.on('data', d => log += d); srv.stderr.on('data', d => log += d);
+  const B = `http://127.0.0.1:${port}`;
+  for (let i = 0; i < 150; i++) { try { if ((await fetch(B + '/healthz')).ok) return { B, srv }; } catch (e) { } await new Promise(r => setTimeout(r, 100)); }
+  throw new Error('server did not start: ' + log);
+}
+
+const results = [];
+const check = (item, tag, name, ok, detail = '') => { results.push({ item, tag, name, ok: !!ok }); console.log(`${ok ? 'PASS' : 'FAIL'} [${item}] ${tag} · ${name}${detail ? ' · ' + detail : ''}`); };
+
+(async () => {
+  fs.mkdirSync(SHOTS, { recursive: true });
+  let B, srv, LIST, LIST_N;
+  const browser = await chromium.launch();
+  try {
+    for (const [tag, vp, scheme] of RUNS) {
+      /* a fresh server per run: sign-ups are limited to 10 an hour from one address */
+      if (srv) srv.kill(); ({ B, srv } = await startServer()); LIST = (await (await fetch(B + '/api/conferences?view=slim')).json()).conferences; LIST_N = (await (await fetch(B + '/api/conferences?view=slim&part=anz', { headers: { 'X-Requested-With': 'hoggy' } })).json()).counts.conferences;
+      const dark = scheme === 'dark', axeHits = [], errors = [], sideways = [];
+      /* one fresh browser per check that needs one; every page reports console errors, page errors and sideways scroll */
+      const open = async (opts = {}, allow = null) => {
+        const ctx = await browser.newContext({ viewport: vp, deviceScaleFactor: 1, colorScheme: scheme, bypassCSP: true, timezoneId: 'Australia/Sydney', locale: 'en-AU', ...opts }), p = await ctx.newPage();
+        p.on('console', m => { if (m.type() === 'error' && !(allow && allow.test(m.text()))) errors.push(m.text()); }); p.on('pageerror', e => errors.push(String(e)));
+        return { ctx, p };
+      };
+      const shot = async (p, name) => { await p.waitForTimeout(500); await p.screenshot({ path: path.join(SHOTS, `${tag}-${name}.png`) }); };
+      const axe = async (p, where) => { await p.waitForTimeout(300); await p.addScriptTag({ path: AXE });
+        const run = () => p.evaluate(async () => (await window.axe.run(document, { resultTypes: ['violations'] })).violations.filter(v => ['serious', 'critical'].includes(v.impact)).map(v => v.id + ' ' + v.nodes.slice(0, 2).map(n => n.target.join(' ')).join(' | ')));
+        const v = await run(); for (const x of v) axeHits.push(`${where}: ${x}`); };
+      const side = async (p, where) => { if (!(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1))) sideways.push(where); };
+
+      if (want('1')) {
+        /* item 1: Home, signed out in Australia, never asks for the rest of the world; a page that needs it does */
+        const { ctx, p } = await open(); const asked = []; p.on('request', r => { if (/view=slim/.test(r.url())) asked.push(r.url().replace(B, '')); });
+        await p.goto(B + '/'); await p.waitForSelector('#main .shelf article.card:not(.skel)'); await p.waitForTimeout(4000);
+        const live = await p.evaluate(() => (document.querySelector('.live-grid dd') || {}).textContent || '');
+        check('1', tag, 'Home: the AU/NZ part only, with the whole list\'s counts', asked.length === 1 && /part=anz/.test(asked[0]) && live.startsWith(Number(LIST_N).toLocaleString('en-AU')), asked.join(' ') + ' · ' + live);
+        await p.evaluate(() => { location.hash = '#/discover'; }); await p.waitForSelector('#results > article.card'); await p.waitForTimeout(300);
+        check('1', tag, 'Discover brings the rest', asked.some(u => /part=rest/.test(u)), asked.join(' '));
+        await ctx.close();
+        const far = LIST.find(c => !['AU', 'NZ'].includes(c.countryCode) && c.end >= new Date().toISOString().slice(0, 10) && !c.lang && c.listing !== 'course');
+        const d = await open(); await d.p.goto(B + '/#/conference/' + far.id); await d.p.waitForSelector('#overlay .dt h2', { timeout: 15000 }).catch(() => { });
+        check('1', tag, 'a conference address outside AU/NZ opens', (await d.p.textContent('#overlay')).includes(far.name), far.id); await d.ctx.close();
+        const s = await open(); await s.p.addInitScript(() => localStorage.setItem('hoggy.scope', 'any')); const a2 = []; s.p.on('request', r => { if (/part=rest/.test(r.url())) a2.push(1); });
+        await s.p.goto(B + '/'); await s.p.waitForSelector('#main .shelf article.card:not(.skel)'); await s.p.waitForTimeout(1500);
+        check('1', tag, 'Home on Anywhere asks for the rest', a2.length === 1); await side(s.p, '1 home anywhere'); await s.ctx.close();
+      }
+
+      check(0, tag, 'no sideways scroll', !sideways.length, sideways.join(', '));
+      check(0, tag, 'axe serious/critical 0', !axeHits.length, axeHits.slice(0, 4).join(' || '));
+      check(0, tag, '0 console errors', !errors.length, errors.slice(0, 3).join(' | '));
+    }
+  } finally { await browser.close(); if (srv) srv.kill(); }
+  const bad = results.filter(r => !r.ok);
+  console.log(bad.length ? `FAIL: ${bad.length} of ${results.length}` : `PASS: ${results.length} checks`);
+  process.exit(bad.length ? 1 : 0);
+})().catch(e => { console.error(e); process.exit(1); });

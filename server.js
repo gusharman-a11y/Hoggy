@@ -284,9 +284,14 @@ const HSTATS = require('./stats.js'), LANG = require('./lib/lang.js');
 const r2 = x => Math.round(x * 100) / 100; /* coordinates to 2 places (about 1 km) in the list: pays for `lang`; a conference page gets the exact row */
 const slimRow = c => { const o = HSTATS.slimConference(c), l = LANG.langOf(c); if (l && l !== 'en') o.lang = l; if (typeof o.lat === 'number') o.lat = r2(o.lat); if (typeof o.lng === 'number') o.lng = r2(o.lng); return o; };
 const PART = new Set(['anz', 'rest']);
+/* improve r3 item 1 and 5: the AU/NZ part (and the whole list) carry the counts of the whole list, worked out here on the
+   counting day (stats.js countDay), so Home can draw its numbers without the rest of the world and every page shows the
+   same ones (/about uses listCounts too). The day is in the cache key, so the body (and its ETag) change at midnight. */
+function listCounts(cc) { const day = HSTATS.countDay(); if (!cc.counts || cc.counts.day !== day) cc.counts = { day, ...HSTATS.discoverSummary(cc.list, day) }; return cc.counts; }
 function slimPack(cc, part) {
-  const key = 'slim:' + part;
-  if (!cc[key]) { const L = part === 'all' ? cc.list : cc.list.filter(c => HSTATS.isANZ(c) === (part === 'anz')); cc[key] = packBody(JSON.stringify({ updated: cc.updated, part, ...(cc.fallback ? { fallback: 'bundled' } : {}), conferences: L.map(slimRow) }), 'application/json; charset=utf-8'); }
+  const day = part === 'rest' ? '' : HSTATS.countDay(), key = 'slim:' + part + ':' + day;
+  if (!cc[key]) { for (const k of Object.keys(cc)) if (k.startsWith('slim:' + part + ':') && k !== key) delete cc[k];
+    const L = part === 'all' ? cc.list : cc.list.filter(c => HSTATS.isANZ(c) === (part === 'anz')); cc[key] = packBody(JSON.stringify({ updated: cc.updated, part, ...(cc.fallback ? { fallback: 'bundled' } : {}), ...(part === 'rest' ? {} : { counts: listCounts(cc) }), conferences: L.map(slimRow) }), 'application/json; charset=utf-8'); }
   return cc[key];
 }
 /* after start-up: build the two list parts and compress them at the top brotli level off the main thread, so the first
@@ -1081,7 +1086,7 @@ async function pages(req, res, url) {
   const p = url.pathname.replace(/\/+$/, '') || '/';
   if (p === '/privacy') return html(req, res, 200, PAGES.privacy(req)), true;
   if (p === '/terms') return html(req, res, 200, PAGES.terms(req)), true;
-  if (p === '/about') return html(req, res, 200, PAGES.about(req)), true;
+  if (p === '/about') { let n = null; try { n = listCounts(await Promise.race([getConfs(), new Promise((_, rej) => setTimeout(() => rej(new Error('slow')), 1500).unref())])); } catch (e) { } /* slow database: the bundled counts */ return html(req, res, 200, PAGES.about(req, n)), true; }
   if (p === '/robots.txt') return send(req, res, 'text/plain; charset=utf-8', PAGES.robots(req)), true;
   if (p === '/manifest.webmanifest') return send(req, res, 'application/manifest+json; charset=utf-8', PAGES.manifest(), 'public, max-age=3600'), true;
   if (p === '/sitemap.xml') {

@@ -10,6 +10,8 @@ const { chromium } = require('playwright');
 const http = require('node:http'), zlib = require('node:zlib');
 const args = process.argv.slice(2), BASE0 = args.find(a => /^https?:/.test(a)), GZ = args.includes('--gzip'), FAST = args.includes('--fast');
 const RUNS = +(args[args.indexOf('--runs') + 1] || 3) || 3;
+/* --budget KB[,ms]: exit 1 when the median cold visit is over KB on the wire or its first card over ms (r3 item 1) */
+const BUDGET = args.includes('--budget') ? String(args[args.indexOf('--budget') + 1] || '400').split(',').map(Number) : null;
 
 function gzipProxy(target) {
   return new Promise(res => {
@@ -68,4 +70,6 @@ async function visit(page, cdp, url) {
   const med = (f) => { const v = out.map(f).sort((a, b) => a - b); return v[Math.floor(v.length / 2)]; };
   console.log(`median of ${RUNS} (${FAST ? 'no throttling' : 'slow 4G + 4x CPU'}${GZ ? ', gzip proxy' : ''}): h1 ${med(r => r.cold.h1)} ms · first card ${med(r => r.cold.card)} ms · ${med(r => r.cold.kb)} KB · ${med(r => r.cold.requests)} requests · conference list requested ${med(r => r.cold.listRequests)}x · second visit ${med(r => r.warm.kb)} KB, h1 ${med(r => r.warm.h1)} ms, first card ${med(r => r.warm.card)} ms`);
   await browser.close(); if (px) px.srv.close();
+  if (BUDGET) { const kb = med(r => r.cold.kb), card = med(r => r.cold.card), over = kb > BUDGET[0] || (BUDGET[1] && card > BUDGET[1]);
+    console.log(`budget ${BUDGET[0]} KB${BUDGET[1] ? ', first card ' + BUDGET[1] + ' ms' : ''}: ${over ? 'FAIL' : 'PASS'} (${kb} KB, ${card} ms)`); if (over) process.exit(1); }
 })().catch(e => { console.error(e); process.exit(1); });

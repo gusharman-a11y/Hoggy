@@ -11,7 +11,7 @@ const homeEarly = () => scope() === 'ANZ' && !S.trips.length;
    Two parts, asked for together: the Australian and NZ rows (small, so Home's first shelf draws while the rest arrives),
    then every other row. No row comes twice. */
 const listPart = p => fetch('/api/conferences?view=slim&part=' + p, { headers: { 'X-Requested-With': 'hoggy' }, credentials: 'same-origin' }).then(r => r.ok ? r.json() : null).catch(() => null);
-const LIST = DATA.ready ? null : [listPart('anz'), listPart('rest')];
+const LIST = DATA.ready ? null : listPart('anz'); /* the rest of the world: ensureRest() (r3 item 1) */
 const $ = (s, r = document) => r.querySelector(s);
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
@@ -319,7 +319,7 @@ function bgRender() {
   const y = window.scrollY; render(); if (window.scrollY !== y) window.scrollTo(0, y);
 }
 const MOTION = window.HoggyMotion || null;
-function render() { applyTheme(); renderNav(); const r = route(); document.body.dataset.route = r; { const k = hashParts().parts.join('/'); if (FS.route !== k) { FS.open = false; FS.route = k; if (MODAL.kind === 'filters') MODAL.kind = null; } } document.body.classList.toggle('filters-open', FS.open); $('#main').innerHTML = netBanner() + (!DATA.ready && S.trips.length && !['settings', 'list-event', 'discover', 'courses'].includes(r) ? `<div class="page-head"><div><h1>${r === 'home' ? 'Welcome back' : esc(ROUTES[r][0])}</h1></div></div><div class="grid" aria-busy="true">${skelCards(4)}</div>` : VIEWS[r]()) + appFooter(); (AFTER[r] || (() => { }))(); document.title = r === 'home' ? 'Hoggy · Medical conferences and courses' : `${r === 'settings' ? 'Settings' : ROUTES[r][0]} · Hoggy`; const h1 = $('#main h1'), st = $('#sideTitle'); if (st) st.textContent = r === 'home' || !h1 ? '' : h1.textContent; onScroll(); if (MOTION) MOTION.scan($('#main')); }
+function render() { applyTheme(); renderNav(); const r = route(); if (DATA.ready && !haveRest() && restNeeded()) ensureRest(); document.body.dataset.route = r; { const k = hashParts().parts.join('/'); if (FS.route !== k) { FS.open = false; FS.route = k; if (MODAL.kind === 'filters') MODAL.kind = null; } } document.body.classList.toggle('filters-open', FS.open); $('#main').innerHTML = netBanner() + (!DATA.ready && S.trips.length && !['settings', 'list-event', 'discover', 'courses'].includes(r) ? `<div class="page-head"><div><h1>${r === 'home' ? 'Welcome back' : esc(ROUTES[r][0])}</h1></div></div><div class="grid" aria-busy="true">${skelCards(4)}</div>` : VIEWS[r]()) + appFooter(); (AFTER[r] || (() => { }))(); document.title = r === 'home' ? 'Hoggy · Medical conferences and courses' : `${r === 'settings' ? 'Settings' : ROUTES[r][0]} · Hoggy`; const h1 = $('#main h1'), st = $('#sideTitle'); if (st) st.textContent = r === 'home' || !h1 ? '' : h1.textContent; onScroll(); if (MOTION) MOTION.scan($('#main')); }
 /* phones: the large title scrolls away and its name settles, small and centred, in the translucent bar (Apple) */
 function onScroll() { const h = $('#main h1'), y = h ? h.getBoundingClientRect().bottom : 0; document.body.classList.toggle('scrolled', window.scrollY > 4 && y < 44); }
 { let raf = 0; window.addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; onScroll(); }); }, { passive: true }); }
@@ -1029,7 +1029,7 @@ const VIEWS = {
     const active = S.trips.length || S.receipts.length || S.cpd.length || S.certs.length || inHosp() || NET.user;
     const fresh = S.onboard && !S.onboard.dismissed;
     const crs = certRows(), nextCert = crs.find(x => x.expires && x.st !== 'expired') || crs[0];
-    const HS = window.HoggyStats, st = HS ? HS.homeStats(CONFS, HS.countDay()) : null, examples = HS ? (scope() === 'ANZ' ? localFirst(HS.exampleConfs(CONFS.filter(isANZ), today(), 12, homePlace())) : HS.exampleConfs(langAll() ? CONFS : CONFS.filter(inLang), today(), 12)) : inScope(upcoming()).slice(0, 12), n = v => Number(v).toLocaleString('en-AU');
+    const HS = window.HoggyStats, st = HS ? NET.counts || HS.homeStats(CONFS, HS.countDay()) : null, examples = HS ? (scope() === 'ANZ' ? localFirst(HS.exampleConfs(CONFS.filter(isANZ), today(), 12, homePlace())) : HS.exampleConfs(langAll() ? CONFS : CONFS.filter(inLang), today(), 12)) : inScope(upcoming()).slice(0, 12), n = v => Number(v).toLocaleString('en-AU');
     const ct = COURSES.loaded ? HC.courseTotals(COURSES.summary, COURSES.cat) : null;
     const search = `<form class="hero-search" id="heroSearch" role="search"><label class="search">${icon('search')}<span class="sr-only">Search conferences and courses</span><input id="hq" type="search" name="q" placeholder="Specialty, city or name" autocomplete="off"></label><button class="btn primary" type="submit">Search</button></form>`;
     /* shelves (Spotify): one row each, swipe sideways, nothing at all when a row would be empty */
@@ -1091,7 +1091,7 @@ const VIEWS = {
   discover() {
     { const hq = hashParts().q, d = hq.get('do'), sp = hq.get('spec'), ho = hq.get('hol'); readDiscHash(hq); if (d != null) UI.do = HT && HT.INTERESTS.some(i => i.key === d) ? d : ''; if (sp) UI.spec = !DATA.ready || CONFS.some(c => c.specialty === sp) ? sp : 'All'; if (ho) UI.hol = HOL.length ? ho : ''; }
     const ctry = [...new Set(CONFS.map(c => c.country))].sort();
-    const HS = window.HoggyStats, ds = HS && HS.discoverSummary ? HS.discoverSummary(CONFS, HS.countDay()) : null, n = v => Number(v).toLocaleString('en-AU');
+    const HS = window.HoggyStats, ds = HS && HS.discoverSummary ? NET.counts || HS.discoverSummary(CONFS, HS.countDay()) : null, n = v => Number(v).toLocaleString('en-AU');
     const sub = !DATA.ready ? '&nbsp;' : ds && ds.conferences ? `${n(ds.conferences)} conferences${ds.courseDates ? ` · ${n(ds.courseDates)} course dates` : ''} · ${n(ds.countries)} countries` : `${n(upcoming().length)} conferences`;
     return `<div class="page-head"><div><h1>Discover</h1><p class="note">${sub}</p></div><a class="btn sm ghost" href="#/list-event">List your event</a></div>${segToggle('discover')}
     <div class="filters"><div class="spill" role="search">${icon('search')}<div class="spill-t"><label class="search"><span class="sr-only">Search conferences and courses</span><input id="q" type="search" placeholder="Where to?" autocomplete="off"></label><button type="button" class="spill-sub" id="spillSub" data-act="searchsheet" aria-haspopup="dialog">${esc(subLine())}</button></div>
@@ -1613,7 +1613,7 @@ function courseDatesSheet(key) {
 }
 function results() {
   if (route() === 'discover' && /^#\/discover(\?|$)/.test(location.hash) && location.hash !== discHash()) history.replaceState(history.state, '', discHash()); /* keeps a sheet's entry marked (N3) */
-  if (!DATA.ready) { drawTopList(); const R = $('#results'); if (R) { R.setAttribute('aria-busy', 'true'); R.innerHTML = skelCards(8); $('#count').textContent = 'Loading…'; } return; }
+  if (!DATA.ready || !haveRest()) { drawTopList(); const R = $('#results'); if (R) { if (REST.failed) { R.removeAttribute('aria-busy'); R.innerHTML = `<div class="empty wide"><h2>Can\u2019t load the list</h2><p style="margin-top:16px"><button class="btn primary" data-act="restretry">Try again</button></p></div>`; $('#count').textContent = ''; return; } R.setAttribute('aria-busy', 'true'); R.innerHTML = skelCards(8); $('#count').textContent = 'Loading…'; } if (DATA.ready) ensureRest().then(ok => { if (ok && route() === 'discover') results(); }); return; }
   if ($('#results')) $('#results').removeAttribute('aria-busy');
   let L = upcomingAll();
   /* dates typed into the search ("march 2027", "2027") work as the When filter does (item 9); the other words search */
@@ -2408,24 +2408,42 @@ let listUsed = false;
 /* the list in start order (then id), as the server keeps it */
 const byStart = (a, b) => a.start < b.start ? -1 : a.start > b.start ? 1 : a.id < b.id ? -1 : a.id > b.id ? 1 : 0;
 const okList = r => r && Array.isArray(r.conferences);
+/* improve r3 item 1: the rest of the world is asked for only when a page needs it. Home, signed out, Australia & NZ, no
+   trips or saved conferences draws from the AU/NZ part alone (with the whole list's counts from the server); Discover, a
+   search, "Anywhere", a trip, a saved conference, an account or a conference address bring the rest. */
+const REST = { p: null, failed: false };
+const haveRest = () => !!(DATA.rest || DATA.full);
+const restNeeded = () => route() !== 'home' || scope() !== 'ANZ' || S.trips.length > 0 || S.saved.length > 0 || !!NET.user || /^#\/(conference|report)\//.test(location.hash);
+function ensureRest() {
+  if (haveRest()) return Promise.resolve(true);
+  if (!REST.p) { REST.failed = false; REST.p = listPart('rest').then(b => {
+    if (!okList(b)) { REST.p = null; REST.failed = true; if (DATA.ready && NET.started) bgRender(); return false; }
+    const have = new Set(CONFS.map(c => c.id)); b.conferences.forEach(c => { if (!have.has(c.id)) CONFS.push(slimDefaults(c)); }); CONFS.sort(byStart); UPC.key = ''; DATA.rest = true;
+    if (DATA.ready) { listChecks(); if (NET.started) bgRender(); } /* a late arrival: what confsReady would have checked */
+    return true; }); }
+  return REST.p;
+}
 async function loadConferences() {
-  /* the requests made at start-up, once; a later call (Try again) asks again */
-  const [pa, pb] = LIST && !listUsed ? (listUsed = true, LIST) : [listPart('anz'), listPart('rest')];
+  /* the request made at start-up, once; a later call (Try again) asks again */
+  const pa = LIST && !listUsed ? (listUsed = true, LIST) : listPart('anz');
+  if (restNeeded()) ensureRest(); /* asked for alongside, as before, when this page will need it */
   const a = await pa;
-  /* the AU/NZ part first: Home (scope Australia & NZ, no trips to check) draws its shelves from it while the rest arrives */
-  if (okList(a) && !DATA.ready && !CONFS.length) { a.conferences.forEach(c => CONFS.push(slimDefaults(c))); CONFS.sort(byStart); UPC.key = ''; DATA.part = true; if (NET.started && route() === 'home' && homeEarly()) bgRender(); }
-  const b = await pb, r = okList(a) && okList(b) ? { updated: Math.max(a.updated || 0, b.updated || 0), fallback: a.fallback || b.fallback, conferences: a.conferences.concat(b.conferences) } : { error: 'offline' };
-  DATA.part = false;
-  if (!r.error && r.conferences.length >= 10) { CONFS.length = 0; r.conferences.forEach(c => CONFS.push(slimDefaults(c))); CONFS.sort(byStart); UPC.key = ''; FULL.clear(); DATA.full = false; NET.confUpdated = r.updated; if (r.fallback) noteTrouble(true); }
-  else if (!DATA.ready && CONFS.length) { CONFS.length = 0; UPC.key = ''; } /* half a list is no list: the bundled one, below */
-  else if (!CONFS.length && (await loadScript('/data/conferences.js')) && Array.isArray(window.HOGGY_CONFERENCES)) { window.HOGGY_CONFERENCES.forEach(c => CONFS.push(c)); DATA.full = true; }
+  if (okList(a) && a.conferences.length) {
+    NET.counts = a.counts || null; NET.confUpdated = a.updated; if (a.fallback) noteTrouble(true);
+    if (!DATA.ready || !CONFS.length) { CONFS.length = 0; a.conferences.forEach(c => CONFS.push(slimDefaults(c))); CONFS.sort(byStart); UPC.key = ''; FULL.clear(); DATA.full = false; DATA.rest = false; }
+    if (REST.p) { DATA.part = true; if (NET.started && route() === 'home' && homeEarly()) bgRender(); const ok = await ensureRest(); DATA.part = false;
+      if (!ok) { CONFS.length = 0; UPC.key = ''; } } /* half a list is no list: the bundled one, below */
+  }
+  if (!CONFS.length && (await loadScript('/data/conferences.js')) && Array.isArray(window.HOGGY_CONFERENCES)) { window.HOGGY_CONFERENCES.forEach(c => CONFS.push(c)); DATA.full = true; NET.counts = null; }
   confsReady();
 }
 /* first time the list is in: drop saved ids that are gone, fetch the full rows of the doctor's trips and saved
    conferences, open a waiting deep link, redraw */
+/* drop saved ids and trips whose conference is gone: only against the whole list, never the AU/NZ part alone */
+function listChecks() { if (!CONFS.length || !haveRest() || DATA.checked) return; DATA.checked = true; S.trips = S.trips.filter(keepTrip); S.saved = S.saved.filter(id => CONFS.some(c => c.id === id)); }
 function confsReady() {
   const first = !DATA.ready; DATA.ready = true;
-  if (first && CONFS.length) { S.trips = S.trips.filter(keepTrip); S.saved = S.saved.filter(id => CONFS.some(c => c.id === id)); }
+  if (first) listChecks();
   hydrate(S.trips.map(t => t.confId).concat(S.saved)).then(n => { if (n && NET.started) bgRender(); });
   if (DEEP.wait) { const f = DEEP.wait; DEEP.wait = null; f(); }
   if (first) setTimeout(startExp, 0);
@@ -2561,7 +2579,7 @@ function deepLink() {
   const id = m[2].toLowerCase();
   if (m[1] === 'report/course') { history.replaceState(null, '', '#/courses/' + id); render(); reportDialog('course', id); return true; }
   history.replaceState(null, '', '#/discover'); render();
-  const open = () => { if (!byId(id)) return toast('Listing removed'); if (m[1] === 'conference') return openConf(id); detail(id); if (m[1] === 'report/conference') reportDialog('conference', id); };
+  const open = () => { if (!byId(id) && !haveRest()) return ensureRest().then(ok => ok && byId(id) ? open() : toast('Listing removed')); if (!byId(id)) return toast('Listing removed'); if (m[1] === 'conference') return openConf(id); detail(id); if (m[1] === 'report/conference') reportDialog('conference', id); };
   if (byId(id)) open(); else DEEP.wait = open;
   return true;
 }
@@ -2702,6 +2720,7 @@ document.addEventListener('click', async e => {
   if (a === 'scope') { setScope(el.dataset.v); document.querySelectorAll('[data-act=scope]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === scope()))); if (route() === 'discover' && $('#results')) { UI.limit = 48; results(); } else bgRender(); return; }
   if (a === 'clearfilters') { setLangAll(false); Object.assign(UI, { q: '', spec: 'All', region: '', country: '', city: '', when: '', from: '', to: '', cpd: 0, confirmed: '', hol: '', limit: 48, do: '', sort: 'date' }); history.replaceState(null, '', '#/discover'); if (!$('#overlay').hidden || FS.open) { const q = $('#q'); if (q) q.value = ''; syncFilters(); results(); return; } render(); const q = $('#q'); if (q) q.focus(); return; } /* don't put #main in the hash: the router would read it as a route */
   if (a === 'langall') { setLangAll(true); const s = $('#fLang'); if (s) s.checked = false; UI.limit = 48; results(); return; }
+  if (a === 'restretry') { ensureRest().then(ok => { if (route() === 'discover') results(); }); results(); return; }
   if (a === 'anywhere') { Object.assign(UI, { region: '', country: '', city: '', limit: 48 }); syncFilters(); results(); return; }
   if (a === 'fset') { setFilter(el.dataset.k, el.dataset.v); if (el.classList.contains('tile')) { const h = $('#resH'); if (h) { h.setAttribute('tabindex', '-1'); h.focus(); } } return; }
   if (a === 'searchsheet') return searchSheet();

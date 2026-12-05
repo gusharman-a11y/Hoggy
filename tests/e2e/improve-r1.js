@@ -88,7 +88,7 @@ async function search(p, q) { await p.fill('#q', q); await p.waitForTimeout(350)
         await shot(p3, `${tag}-3-home-skeleton`);
         await p3.waitForSelector('#main .shelf article.card:not(.skel)', { timeout: 15000 }); await shot(p3, `${tag}-3-home-loaded`);
         await p3.waitForTimeout(1500);
-        check(3, tag, 'the conference list is requested once', lists.filter(u => /view=slim&part=anz|view=slim$|data\/conferences\.js/.test(u)).length === 1 && lists.filter(u => /part=rest/.test(u)).length === 1, lists.join(' '));
+        check(3, tag, 'the conference list is requested once (Home: the AU/NZ part only, since r3 item 1)', lists.filter(u => /view=slim&part=anz|view=slim$|data\/conferences\.js/.test(u)).length === 1 && lists.filter(u => /part=rest/.test(u)).length <= 1, lists.join(' '));
         /* a conference page fetches its full row: dates quote and source */
         await p3.evaluate(() => { location.hash = '#/discover'; }); await p3.waitForSelector('#results article.card');
         await p3.fill('#q', 'emergency sydney'); await p3.waitForTimeout(400);
