@@ -18,3 +18,6 @@ These are the calls made under that delegation, so the build and data loops do n
 | 11 | Research-lab conferences (data) | Kept out of the shipped data (`docs/research/global-10-held-research-conferences.json`) | Hoggy is for doctors' clinical meetings |
 | 12 | Online events (data) | Not counted (Angus, 29 Nov: "no online") | Owner decision |
 | 13 | Shipping cadence | Each data round and each itinerary slice goes live once all tests pass and, for slices, the PM's review passes | Angus: "ship it", "keep looping" |
+| 14 | First-visit weight with the offline worker (itinerary review r14b) | Worker traffic counts. Cap 600 KB on a first visit (old 500 + itinerary 40 + worker 15 + 45 data room); code 200 KB, worker 15 KB; first card under 4.0 s and second visit under 50 KB unchanged. **For Angus to confirm.** | Offline needs the worker; the cap keeps the site fast on a phone |
+| 15 | Offline kill switches | `/sw-off` (one device) and `HOGGY_SW=off` (everyone, Vercel env var). Neither is set. See docs/pm/runbook.md | A bad worker can strand phones on an old version; this is the way out |
+| 16 | Language filter default | English or not stated by default on Home and Discover, with "+N in other languages" and one tap to show all; AU/NZ and English-speaking countries never hidden | ~1,000 non-English titles cluttered results for AU/NZ doctors |
