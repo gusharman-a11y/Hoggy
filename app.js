@@ -1529,6 +1529,8 @@ const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', '
 const REGIONS = [['AU', 'Australia'], ['NZ', 'New Zealand'], ['Asia', 'Asia'], ['Europe', 'Europe'], ['North America', 'North America'], ['Latin America', 'Latin America'], ['Middle East', 'Middle East'], ['Africa', 'Africa']];
 const whereKey = () => UI.city ? 'city:' + UI.city : UI.country ? 'country:' + UI.country : UI.region ? 'region:' + UI.region : '';
 const whereLabel = () => UI.city || UI.country || (REGIONS.find(r => r[0] === UI.region) || [, ''])[1];
+/* S1 (r3): in the search sheet the Australia & NZ switch is a place like the others: one of the two is lit, never both */
+const whereOn = v => { const wk = whereKey(); return v === 'anz' ? !wk && scope() === 'ANZ' : v === '' ? !wk && scope() !== 'ANZ' : wk === v; };
 const subLine = () => [whereLabel(), whenLabel(), UI.spec !== 'All' ? UI.spec : 'Any specialty'].filter(Boolean).join(' · ');
 /* When (item 9): a quick choice or a month range; months carry their year unless it is this one ("Dec", "Mar 2027") */
 const WHEN = [['', 'Any time'], ['n3', 'Next 3 months'], ['n6', 'Next 6 months'], ['ty', 'This year'], ['ny', 'Next year']];
@@ -1559,29 +1561,30 @@ const filtersOn = () => !!(UI.q.trim() || UI.spec !== 'All' || UI.do || UI.regio
 function setFilter(k, v) {
   if (k === 'spec') UI.spec = UI.spec === v && v !== 'All' ? 'All' : v;
   else if (k === 'when') Object.assign(UI, { when: UI.when === v ? '' : v, from: '', to: '' });
-  else if (k === 'region') Object.assign(UI, { region: v, country: '', city: '' });
-  else if (k === 'where') { const [t, ...r] = v.split(':'), x = r.join(':'); Object.assign(UI, { region: '', country: '', city: '' }); if (v && whereKey() !== v) UI[t] = x; }
+  else if (k === 'region') { Object.assign(UI, { region: v, country: '', city: '' }); if (!v) setScope('any'); }
+  else if (k === 'where') { const [t, ...r] = v.split(':'), x = r.join(':'); Object.assign(UI, { region: '', country: '', city: '' }); if (v === 'anz' || v === '') setScope(v === 'anz' ? 'ANZ' : 'any'); else if (whereKey() !== v) UI[t] = x; }
   UI.limit = 48; syncFilters(); results();
 }
 function syncFilters() {
   const wk = whereKey();
   document.querySelectorAll('[data-act=fset]').forEach(b => { const k = b.dataset.k, v = b.dataset.v;
-    const on = k === 'spec' ? UI.spec === v : k === 'when' ? !UI.from && !UI.to && UI.when === v : k === 'region' ? (v ? wk === 'region:' + v : !wk) : k === 'where' ? wk === v : false;
+    const on = k === 'spec' ? UI.spec === v : k === 'when' ? !UI.from && !UI.to && UI.when === v : k === 'region' ? (v ? wk === 'region:' + v : !wk && scope() !== 'ANZ') : k === 'where' ? whereOn(v) : false;
     b.setAttribute('aria-pressed', String(on)); });
   document.querySelectorAll('input[data-fk]').forEach(i => { i.checked = !!UI[i.dataset.fk]; }); { const lg = $('#fLang'); if (lg) lg.checked = !langAll(); }
   document.querySelectorAll('select[data-fsel]').forEach(s => { s.value = String(UI[s.dataset.fsel]); });
   document.querySelectorAll('[data-do]').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.do === UI.do)));
+  document.querySelectorAll('[data-act=scope]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === scope())));
   const sl = $('#spillSub'); if (sl) sl.textContent = subLine(); const sw = $('#sWhenV'), sp = $('#sSpecV'); if (sw) sw.textContent = whenLabel(); if (sp) sp.textContent = UI.spec !== 'All' ? UI.spec : 'Any specialty';
 }
 /* the pill's second line opens Where, When and Specialty in one sheet (Airbnb) */
 function whereList(q) {
   q = String(q || '').trim().toLowerCase();
   const U = upcoming(), cities = [...new Set(U.map(c => c.city + '|' + c.country))], countries = [...new Set(U.map(c => c.country))];
-  const items = !q ? [['', 'Anywhere', 'All regions', 'globe']].concat(REGIONS.slice(0, 4).map(([v, l]) => ['region:' + v, l, 'Region', 'globe']))
+  const items = !q ? [['anz', 'Australia & NZ', 'Region', 'globe'], ['', 'Anywhere', 'All regions', 'globe']].concat(REGIONS.slice(0, 4).map(([v, l]) => ['region:' + v, l, 'Region', 'globe']))
     : REGIONS.filter(r => r[1].toLowerCase().includes(q)).map(([v, l]) => ['region:' + v, l, 'Region', 'globe'])
       .concat(countries.filter(c => c.toLowerCase().includes(q)).sort().map(c => ['country:' + c, c, 'Country', 'globe']))
       .concat(cities.filter(x => x.toLowerCase().includes(q)).sort().map(x => { const [c, k] = x.split('|'); return ['city:' + c, c, k, 'pin']; })).slice(0, 8);
-  return items.length ? items.map(([v, l, s, ic]) => `<li><button type="button" data-act="fset" data-k="where" data-v="${esc(v)}" aria-pressed="${whereKey() === v}"><span class="sic" aria-hidden="true">${icon(ic)}</span><span><b>${esc(l)}</b><small>${esc(s)}</small></span></button></li>`).join('') : '<li class="note">No match</li>';
+  return items.length ? items.map(([v, l, s, ic]) => `<li><button type="button" data-act="fset" data-k="where" data-v="${esc(v)}" aria-pressed="${whereOn(v)}"><span class="sic" aria-hidden="true">${icon(ic)}</span><span><b>${esc(l)}</b><small>${esc(s)}</small></span></button></li>`).join('') : '<li class="note">No match</li>';
 }
 function searchSheet() {
   openOverlay(`<div class="sheet center ssheet" role="dialog" aria-modal="true" aria-label="Search"><button type="button" class="icon-btn close" data-act="close" aria-label="Close">${icon('x')}</button><div class="sbody">
@@ -1649,7 +1652,8 @@ function results() {
   else if (!q && !UI.country && !UI.city && scope() === 'ANZ') L = L.filter(isANZ); /* the scope (item 4); a search or a place overrides it */
   if (UI.city) L = L.filter(c => c.city === UI.city);
   if (UI.country) L = L.filter(c => c.country === UI.country);
-  for (const w of [HS.dateWindow({ when: UI.when, from: UI.from, to: UI.to }, today()), dq.window && HS.dateWindow(dq.window, today())]) if (w) L = L.filter(c => HS.inWindow(c, w));
+  const wins = [HS.dateWindow({ when: UI.when, from: UI.from, to: UI.to }, today()), dq.window && HS.dateWindow(dq.window, today())].filter(Boolean), past = wins.some(w => w.to < today()); /* S1: a window that has ended */
+  for (const w of wins) L = L.filter(c => HS.inWindow(c, w));
   if (UI.hol) L = L.filter(c => holHits(c, UI.hol).length);
   if (UI.cpd) L = L.filter(c => c.cpdVerified && c.cpdHours >= UI.cpd);
   if (UI.confirmed) L = L.filter(c => UI.confirmed === '2' ? dateEv(c) === 'confirmed' : c.datesConfirmed !== false);
@@ -1700,7 +1704,7 @@ function results() {
   const cc = cm.map((c, i) => ({ html: courseCard(c, undefined, undefined, undefined, cg.fold.get(c.id)), s: cm.scores ? cm.scores[i] : 0 })).concat(cg.cards).sort((a, b) => b.s - a.s);
   if (score && UI.sort === 'date') { let j = 0; for (const c of page) { while (j < cc.length && cc[j].s > (score.get(c) || 0)) mixed.push(cc[j++].html); mixed.push(cardOf(c)); } while (j < cc.length) mixed.push(cc[j++].html); }
   else mixed.push(...cc.map(x => x.html), ...page.map(cardOf));
-  $('#results').innerHTML = mixed.join('') + (L.length > UI.limit ? `<div class="more-row"><button class="btn" data-act="more">Show ${L.length - UI.limit} more</button></div>` : '') || (nc ? '' : q && whereKey() ? `<div class="empty wide"><h2>None in ${esc(whereLabel())}</h2><p style="margin-top:16px"><button class="btn primary" data-act="anywhere">${esc(q.charAt(0).toUpperCase() + q.slice(1))} anywhere</button></p></div>` : `<div class="empty wide"><h2>No conferences match</h2><p style="margin-top:16px"><button class="btn primary" data-act="clearfilters">Clear filters</button></p></div>`);
+  $('#results').innerHTML = mixed.join('') + (L.length > UI.limit ? `<div class="more-row"><button class="btn" data-act="more">Show ${L.length - UI.limit} more</button></div>` : '') || (nc ? '' : past ? `<div class="empty wide"><h2>That\u2019s in the past</h2><p style="margin-top:16px"><button class="btn primary" data-act="anytime">Any time</button></p></div>` : q && whereKey() ? `<div class="empty wide"><h2>None in ${esc(whereLabel())}</h2><p style="margin-top:16px"><button class="btn primary" data-act="anywhere">${esc(q.charAt(0).toUpperCase() + q.slice(1))} anywhere</button></p></div>` : `<div class="empty wide"><h2>No conferences match</h2><p style="margin-top:16px"><button class="btn primary" data-act="clearfilters">Clear filters</button></p></div>`);
 }
 const AFTER = {
   /* Trips and the trip page: the itinerary (and, on a trip page, the airport tables) load after the first paint */
@@ -2745,10 +2749,11 @@ document.addEventListener('click', async e => {
   if (a === 'dismissonboard') { S.onboard = { ...(S.onboard || {}), dismissed: true }; save(); render(); toast('Checklist hidden'); return; }
   if (a === 'leagain') { LE.sent = false; render(); const n = $('#le-kind'); if (n) n.focus(); return; }
   if (a === 'rowretry') { fillRow(id); detail(id, false); return; }
-  if (a === 'scope') { setScope(el.dataset.v); document.querySelectorAll('[data-act=scope]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === scope()))); if (route() === 'discover' && $('#results')) { UI.limit = 48; results(); } else bgRender(); return; }
+  if (a === 'scope') { setScope(el.dataset.v); document.querySelectorAll('[data-act=scope]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === scope()))); if (route() === 'discover' && $('#results')) { UI.limit = 48; syncFilters(); results(); } else bgRender(); return; }
   if (a === 'clearfilters') { setLangAll(false); Object.assign(UI, { q: '', spec: 'All', region: '', country: '', city: '', when: '', from: '', to: '', cpd: 0, confirmed: '', hol: '', limit: 48, do: '', sort: 'date' }); history.replaceState(null, '', '#/discover'); if (!$('#overlay').hidden || FS.open) { const q = $('#q'); if (q) q.value = ''; syncFilters(); results(); return; } render(); const q = $('#q'); if (q) q.focus(); return; } /* don't put #main in the hash: the router would read it as a route */
   if (a === 'langall') { setLangAll(true); const s = $('#fLang'); if (s) s.checked = false; UI.limit = 48; results(); return; }
   if (a === 'view') { setListView(el.dataset.v); document.querySelectorAll('[data-act=view]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === listView()))); const R = $('#results'); if (R) R.classList.toggle('rows', listView() === 'rows'); return; }
+  if (a === 'anytime') { Object.assign(UI, { when: '', from: '', to: '', q: HSR.dateQuery(UI.q, today()).rest, limit: 48 }); const qi = $('#q'); if (qi) qi.value = UI.q; syncFilters(); results(); return; }
   if (a === 'restretry') { ensureRest().then(ok => { if (route() === 'discover') results(); }); results(); return; }
   if (a === 'anywhere') { Object.assign(UI, { region: '', country: '', city: '', limit: 48 }); syncFilters(); results(); return; }
   if (a === 'fset') { setFilter(el.dataset.k, el.dataset.v); if (el.classList.contains('tile')) { const h = $('#resH'); if (h) { h.setAttribute('tabindex', '-1'); h.focus(); } } return; }

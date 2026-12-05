@@ -160,6 +160,26 @@ const check = (item, tag, name, ok, detail = '') => { results.push({ item, tag, 
         }
       }
 
+      if (want('s1')) {
+        /* S1: a past window says so; in the search sheet, "Australia & NZ" and "Anywhere" are one choice with the switch */
+        const { ctx, p } = await open();
+        for (const h of ['#/discover?q=january%202026', '#/discover?from=2026-01&to=2026-06']) {
+          await p.goto(B + '/' + h); await p.waitForSelector('#results .empty, #results > article.card'); await p.waitForTimeout(500);
+          const t = await p.textContent('#results');
+          check('s1', tag, `${h.split('?')[1]}: "That\u2019s in the past" with "Any time"`, /That\u2019s in the past/.test(t) && await p.locator('#results [data-act=anytime]').count() === 1, t.slice(0, 40));
+        }
+        await shot(p, 's1-past'); await p.click('#results [data-act=anytime]'); await p.waitForTimeout(500);
+        check('s1', tag, '"Any time" clears the dates and lists conferences', await p.locator('#results > article.card').count() > 0 && !/from=|to=/.test(await p.evaluate(() => location.hash)));
+        await p.goto(B + '/#/discover'); await p.waitForSelector('#results > article.card'); await p.click('[data-act="searchsheet"]'); await p.waitForSelector('#overlay .ssheet');
+        const lit = () => p.evaluate(() => [...document.querySelectorAll('#sWhereL button[aria-pressed=true]')].map(b => b.querySelector('b').textContent));
+        const a1 = await lit(), n1 = await p.textContent('#sShow');
+        await p.click('#sWhereL button[data-v=""]'); await p.waitForTimeout(400); const a2 = await lit(), n2 = await p.textContent('#sShow');
+        check('s1', tag, 'search sheet: "Australia & NZ" lit with the switch on; "Anywhere" switches it off and the count follows', JSON.stringify(a1) === '["Australia & NZ"]' && JSON.stringify(a2) === '["Anywhere"]' && n1 !== n2, `${a1} ${n1} -> ${a2} ${n2}`);
+        await axe(p, 'search sheet, where'); await shot(p, 's1-where'); await p.keyboard.press('Escape'); await p.waitForTimeout(300);
+        check('s1', tag, 'the page\'s switch agrees (Anywhere)', await p.getAttribute('#scopeRow [data-act=scope][data-v=""]', 'aria-pressed') === 'true');
+        await side(p, 's1'); await ctx.close();
+      }
+
       check(0, tag, 'no sideways scroll', !sideways.length, sideways.join(', '));
       check(0, tag, 'axe serious/critical 0', !axeHits.length, axeHits.slice(0, 4).join(' || '));
       check(0, tag, '0 console errors', !errors.length, errors.slice(0, 3).join(' | '));

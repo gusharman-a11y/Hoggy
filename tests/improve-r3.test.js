@@ -56,3 +56,11 @@ test('item 5: one count (the server\'s, on the counting day) on Home, Discover a
   assert.match(app, /\$\{n0\(tot\.sessions \+ cdN\)\} course dates · /);
   assert.match(app, /<h2 id="cdH2">Listed course dates/);
 });
+
+test('S1: a past window says "That\'s in the past"; Where and the Australia & NZ switch are one choice', () => {
+  const app = read('app.js');
+  assert.match(app, /past = wins\.some\(w => w\.to < today\(\)\)/);
+  assert.match(app, /<h2>That\\u2019s in the past<\/h2>/);
+  assert.match(app, /\[\['anz', 'Australia & NZ', 'Region', 'globe'\], \['', 'Anywhere', 'All regions', 'globe'\]\]/);
+  assert.match(app, /const whereOn = v => \{ const wk = whereKey\(\); return v === 'anz' \? !wk && scope\(\) === 'ANZ' : v === '' \? !wk && scope\(\) !== 'ANZ' : wk === v; \};/);
+});
