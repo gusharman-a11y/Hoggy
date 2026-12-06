@@ -1110,7 +1110,7 @@ const VIEWS = {
     const live = DATA.ready && st && st.conferences ? `<section class="live" aria-labelledby="liveH"><div class="live-head"><h2 id="liveH">By the numbers</h2></div>
       <dl class="live-grid"><div><dt>Upcoming conferences</dt><dd>${count(st.conferences)}</dd></div><div><dt>Countries</dt><dd>${count(st.countries)}</dd></div><div><dt>Specialties</dt><dd>${count(st.specialties)}</dd></div>${ct && ct.sessions ? `<div><dt>Course dates</dt><dd>${count(ct.sessions + (st.courseDates || 0))}<span class="live-sub">${n(ct.types)} course types · ${n(ct.countries)} countries</span></dd></div>` : ''}
       <div class="live-dates"><dt>Conference dates</dt><dd class="split-bar" aria-hidden="true"><i class="ok" style="flex:${st.confirmed}"></i><i class="mid" style="flex:${st.unchecked}"></i><i class="est" style="flex:${st.estimated}"></i></dd><dd class="split"><span class="ok"><b>${n(st.confirmed)}</b> confirmed</span><span class="mid"><b>${n(st.unchecked)}</b> re-checking</span><span class="est"><b>${n(st.estimated)}</b> estimates</span></dd></div></dl></section>` : '';
-    const ex = !(DATA.ready || (DATA.part && homeEarly())) ? skelShelf('Coming up', 'exH') : shelf(examples.every(c => dateEv(c) === 'confirmed') ? 'Coming up, dates confirmed' : 'Coming up', examples.slice(0, 10).map(c => card(c, null, 'tall')).join(''), '<a href="#/discover">Show all</a>', 'exH');
+    const ex = !(DATA.ready || (DATA.part && homeEarly())) || (scope() !== 'ANZ' && !haveRest()) ? skelShelf('Coming up', 'exH') /* F2: Anywhere waits for the world, never shows the Australian shelf */ : shelf(examples.every(c => dateEv(c) === 'confirmed') ? 'Coming up, dates confirmed' : 'Coming up', examples.slice(0, 10).map(c => card(c, null, 'tall')).join(''), '<a href="#/discover">Show all</a>', 'exH');
     const top = topSection(); /* nothing at all until a series has 3 reviews */
     const sw = `<div class="scope-row">${scopeSwitch()}</div>`;
     return active ? dash.replace('<!--scope-->', sw) + top + live : hero + sw + ex + tripsH('') + holShelf + top + how + live;
@@ -1646,9 +1646,12 @@ function courseDatesSheet(key) {
   openOverlay(`<div class="sheet center" role="dialog" aria-modal="true" aria-labelledby="cdH"><div style="padding:22px"><div class="row" style="justify-content:space-between;margin-bottom:12px"><h2 id="cdH" style="font-size:22px;margin:0">${esc(name)}</h2><button type="button" class="icon-btn" data-act="close" aria-label="Close">${icon('x')}</button></div>
     <p class="note" style="margin:0 0 8px">${plural(g.rows.length, 'date')}</p><div class="list">${g.rows.map(c => `<div class="li" style="cursor:pointer" tabindex="0" role="button" data-act="open" data-id="${esc(c.id)}"><div class="grow"><div class="t">${esc(range(c))}</div><div class="s">${esc(c.city)}, ${esc(c.country)}${c.organiser ? ' · ' + esc(c.organiser) : ''}</div></div>${CHEV}</div>`).join('')}</div></div></div>`, true);
 }
+/* r4 item 1: a list the AU/NZ part can draw by itself (no search, no place outside Australia and New Zealand, the
+   Australia & NZ scope) draws at once; the rest of the world loads behind it */
+const anzView = () => !UI.q.trim() && !UI.country && !UI.city && (UI.region ? UI.region === 'AU' || UI.region === 'NZ' : scope() === 'ANZ');
 function results() {
   if (route() === 'discover' && /^#\/discover(\?|$)/.test(location.hash) && location.hash !== discHash()) history.replaceState(history.state, '', discHash()); /* keeps a sheet's entry marked (N3) */
-  if (!DATA.ready || !haveRest()) { drawTopList(); const R = $('#results'); if (R) { if (REST.failed) { R.removeAttribute('aria-busy'); R.innerHTML = `<div class="empty wide"><h2>Can\u2019t load the list</h2><p style="margin-top:16px"><button class="btn primary" data-act="restretry">Try again</button></p></div>`; $('#count').textContent = ''; return; } R.setAttribute('aria-busy', 'true'); R.innerHTML = skelCards(8); $('#count').textContent = 'Loading…'; } if (DATA.ready) ensureRest().then(ok => { if (ok && route() === 'discover') results(); }); return; }
+  if (!DATA.ready || (!haveRest() && !anzView())) { drawTopList(); const R = $('#results'); if (R) { if (REST.failed) { R.removeAttribute('aria-busy'); R.innerHTML = `<div class="empty wide"><h2>Can\u2019t load the list</h2><p style="margin-top:16px"><button class="btn primary" data-act="restretry">Try again</button></p></div>`; $('#count').textContent = ''; return; } R.setAttribute('aria-busy', 'true'); R.innerHTML = skelCards(8); $('#count').textContent = 'Loading…'; } if (DATA.ready) ensureRest().then(ok => { if (ok && route() === 'discover') results(); }); return; }
   if ($('#results')) { $('#results').removeAttribute('aria-busy'); $('#results').classList.toggle('rows', listView() === 'rows'); }
   let L = upcomingAll();
   /* dates typed into the search ("march 2027", "2027") work as the When filter does (item 9); the other words search */
@@ -2457,7 +2460,7 @@ function ensureRest() {
   if (!REST.p) { REST.failed = false; REST.p = listPart('rest').then(b => {
     if (!okList(b)) { REST.p = null; REST.failed = true; if (DATA.ready && NET.started) bgRender(); return false; }
     const have = new Set(CONFS.map(c => c.id)); b.conferences.forEach(c => { if (!have.has(c.id)) CONFS.push(slimDefaults(c)); }); CONFS.sort(byStart); UPC.key = ''; DATA.rest = true;
-    if (DATA.ready) { listChecks(); if (NET.started) bgRender(); } /* a late arrival: what confsReady would have checked */
+    if (DATA.ready) { listChecks(); if (route() === 'discover') { const t = $('#browse .tiles'); if (t) t.innerHTML = browseTiles(); } if (NET.started) bgRender(); } /* a late arrival: what confsReady would have checked */
     return true; }); }
   return REST.p;
 }
