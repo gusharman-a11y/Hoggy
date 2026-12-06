@@ -1,36 +1,7 @@
 {
- "generated": "2026-12-03",
+ "generated": "2026-12-06",
  "note": "Courses wave 17 (1 Dec 2026): course sessions read from providers' own pages (tools/courses/x10/courses17-build.js).",
  "courses": [
-  {
-   "cpdHours": 0,
-   "verified": true,
-   "cpdNote": "check provider",
-   "id": "abls",
-   "name": "Advanced Burn Life Support (ABLS) Live, American Burn Association",
-   "certifyingBody": "American Burn Association",
-   "providers": [
-    {
-     "name": "ABLS Live course sites (hospitals and burn centres) approved by the American Burn Association",
-     "url": "https://www.ameriburn.org/burn-care-team/education/advance-career/abls",
-     "calendar": "https://www.ameriburn.org/events?category=abls",
-     "verified": true
-    }
-   ],
-   "countries": [
-    "CA",
-    "US"
-   ],
-   "typicalLength": "1 day (some sites run it over two days)",
-   "formatEvidence": {
-    "sourceUrl": "https://www.ameriburn.org/burn-care-team/education/advance-career/abls",
-    "quote": "Physicians and nurses may also earn continuing education credit.",
-    "lastVerified": "2026-12-03"
-   },
-   "relatedCourses": [],
-   "notes": "The American Burn Association's course on emergency burn care in the first 24 hours, taught in person (ABLS Live). ABA's page lists emergency physicians among the audience. Dates and places from the ABA course list; registration is through the coordinator named on each course page. Instructor courses are not included.",
-   "lastVerified": "2026-12-03"
-  },
   {
    "cpdHours": 0,
    "verified": true,
@@ -80,11 +51,11 @@
    "formatEvidence": {
     "sourceUrl": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
     "quote": "AO Trauma provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-06"
    },
    "relatedCourses": [],
    "notes": "An AO Foundation (AO Trauma) course for orthopaedic trauma surgeons; AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Trauma's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
-   "lastVerified": "2026-12-01"
+   "lastVerified": "2026-12-06"
   },
   {
    "cpdHours": 0,
@@ -127,11 +98,11 @@
    "formatEvidence": {
     "sourceUrl": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
     "quote": "AO Trauma provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-06"
    },
    "relatedCourses": [],
    "notes": "An AO Foundation (AO Trauma) course for orthopaedic trauma surgeons; AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Trauma's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
-   "lastVerified": "2026-12-01"
+   "lastVerified": "2026-12-06"
   },
   {
    "cpdHours": 0,
@@ -156,11 +127,11 @@
    "formatEvidence": {
     "sourceUrl": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
     "quote": "AO Trauma provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-06"
    },
    "relatedCourses": [],
    "notes": "An AO Foundation (AO Trauma) course for orthopaedic trauma surgeons; AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Trauma's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
-   "lastVerified": "2026-12-01"
+   "lastVerified": "2026-12-06"
   },
   {
    "cpdHours": 0,
@@ -187,11 +158,11 @@
    "formatEvidence": {
     "sourceUrl": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
     "quote": "AO Trauma provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-06"
    },
    "relatedCourses": [],
    "notes": "An AO Foundation (AO Trauma) course for orthopaedic trauma surgeons; AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Trauma's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
-   "lastVerified": "2026-12-01"
+   "lastVerified": "2026-12-06"
   },
   {
    "cpdHours": 0,
@@ -215,11 +186,11 @@
    "formatEvidence": {
     "sourceUrl": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
     "quote": "AO Trauma provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-06"
    },
    "relatedCourses": [],
    "notes": "An AO Foundation (AO Trauma) course for orthopaedic trauma surgeons; AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Trauma's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
-   "lastVerified": "2026-12-01"
+   "lastVerified": "2026-12-06"
   },
   {
    "cpdHours": 0,
@@ -243,11 +214,11 @@
    "formatEvidence": {
     "sourceUrl": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
     "quote": "AO Trauma provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-06"
    },
    "relatedCourses": [],
    "notes": "An AO Foundation (AO Trauma) course for orthopaedic trauma surgeons; AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Trauma's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
-   "lastVerified": "2026-12-01"
+   "lastVerified": "2026-12-06"
   },
   {
    "cpdHours": 0,
@@ -271,11 +242,11 @@
    "formatEvidence": {
     "sourceUrl": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
     "quote": "AO Trauma provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-06"
    },
    "relatedCourses": [],
    "notes": "An AO Foundation (AO Trauma) course for orthopaedic trauma surgeons; AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Trauma's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
-   "lastVerified": "2026-12-01"
+   "lastVerified": "2026-12-06"
   },
   {
    "cpdHours": 0,
@@ -299,11 +270,11 @@
    "formatEvidence": {
     "sourceUrl": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
     "quote": "AO Trauma provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-06"
    },
    "relatedCourses": [],
    "notes": "An AO Foundation (AO Trauma) course for orthopaedic trauma surgeons; AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Trauma's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
-   "lastVerified": "2026-12-01"
+   "lastVerified": "2026-12-06"
   },
   {
    "cpdHours": 0,
@@ -327,11 +298,11 @@
    "formatEvidence": {
     "sourceUrl": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
     "quote": "AO Trauma provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-06"
    },
    "relatedCourses": [],
    "notes": "An AO Foundation (AO Trauma) course for orthopaedic trauma surgeons; AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Trauma's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
-   "lastVerified": "2026-12-01"
+   "lastVerified": "2026-12-06"
   },
   {
    "cpdHours": 0,
@@ -357,11 +328,11 @@
    "formatEvidence": {
     "sourceUrl": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
     "quote": "AO Trauma provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-06"
    },
    "relatedCourses": [],
    "notes": "An AO Foundation (AO Trauma) course for orthopaedic trauma surgeons; AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Trauma's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
-   "lastVerified": "2026-12-01"
+   "lastVerified": "2026-12-06"
   },
   {
    "cpdHours": 0,
@@ -385,11 +356,11 @@
    "formatEvidence": {
     "sourceUrl": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
     "quote": "AO Trauma provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-06"
    },
    "relatedCourses": [],
    "notes": "An AO Foundation (AO Trauma) course for orthopaedic trauma surgeons; AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Trauma's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
-   "lastVerified": "2026-12-01"
+   "lastVerified": "2026-12-06"
   },
   {
    "cpdHours": 0,
@@ -413,11 +384,11 @@
    "formatEvidence": {
     "sourceUrl": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
     "quote": "AO Trauma provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-06"
    },
    "relatedCourses": [],
    "notes": "An AO Foundation (AO Trauma) course for orthopaedic trauma surgeons; AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Trauma's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
-   "lastVerified": "2026-12-01"
+   "lastVerified": "2026-12-06"
   },
   {
    "cpdHours": 0,
@@ -441,11 +412,11 @@
    "formatEvidence": {
     "sourceUrl": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
     "quote": "AO Trauma provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-06"
    },
    "relatedCourses": [],
    "notes": "An AO Foundation (AO Trauma) course for orthopaedic trauma surgeons; AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Trauma's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
-   "lastVerified": "2026-12-01"
+   "lastVerified": "2026-12-06"
   },
   {
    "cpdHours": 0,
@@ -469,11 +440,11 @@
    "formatEvidence": {
     "sourceUrl": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
     "quote": "AO Trauma provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-06"
    },
    "relatedCourses": [],
    "notes": "An AO Foundation (AO Trauma) course for orthopaedic trauma surgeons; AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Trauma's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
-   "lastVerified": "2026-12-01"
+   "lastVerified": "2026-12-06"
   },
   {
    "cpdHours": 0,
@@ -497,11 +468,11 @@
    "formatEvidence": {
     "sourceUrl": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
     "quote": "AO Trauma provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-06"
    },
    "relatedCourses": [],
    "notes": "An AO Foundation (AO Trauma) course for orthopaedic trauma surgeons; AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Trauma's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
-   "lastVerified": "2026-12-01"
+   "lastVerified": "2026-12-06"
   },
   {
    "cpdHours": 0,
@@ -525,11 +496,11 @@
    "formatEvidence": {
     "sourceUrl": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
     "quote": "AO Trauma provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-06"
    },
    "relatedCourses": [],
    "notes": "An AO Foundation (AO Trauma) course for orthopaedic trauma surgeons; AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Trauma's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
-   "lastVerified": "2026-12-01"
+   "lastVerified": "2026-12-06"
   },
   {
    "cpdHours": 0,
@@ -553,11 +524,11 @@
    "formatEvidence": {
     "sourceUrl": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
     "quote": "AO Trauma provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-06"
    },
    "relatedCourses": [],
    "notes": "An AO Foundation (AO Trauma) course for orthopaedic trauma surgeons; AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Trauma's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
-   "lastVerified": "2026-12-01"
+   "lastVerified": "2026-12-06"
   },
   {
    "cpdHours": 0,
@@ -581,11 +552,11 @@
    "formatEvidence": {
     "sourceUrl": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
     "quote": "AO Trauma provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-06"
    },
    "relatedCourses": [],
    "notes": "An AO Foundation (AO Trauma) course for orthopaedic trauma surgeons; AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Trauma's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
-   "lastVerified": "2026-12-01"
+   "lastVerified": "2026-12-06"
   },
   {
    "cpdHours": 0,
@@ -609,11 +580,11 @@
    "formatEvidence": {
     "sourceUrl": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
     "quote": "AO Trauma provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-06"
    },
    "relatedCourses": [],
    "notes": "An AO Foundation (AO Trauma) course for orthopaedic trauma surgeons; AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Trauma's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
-   "lastVerified": "2026-12-01"
+   "lastVerified": "2026-12-06"
   },
   {
    "cpdHours": 0,
@@ -638,11 +609,11 @@
    "formatEvidence": {
     "sourceUrl": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
     "quote": "AO Trauma provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-06"
    },
    "relatedCourses": [],
    "notes": "An AO Foundation (AO Trauma) course for orthopaedic trauma surgeons; AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Trauma's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
-   "lastVerified": "2026-12-01"
+   "lastVerified": "2026-12-06"
   },
   {
    "cpdHours": 0,
@@ -666,11 +637,11 @@
    "formatEvidence": {
     "sourceUrl": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
     "quote": "AO Trauma provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-06"
    },
    "relatedCourses": [],
    "notes": "An AO Foundation (AO Trauma) course for orthopaedic trauma surgeons; AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Trauma's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
-   "lastVerified": "2026-12-01"
+   "lastVerified": "2026-12-06"
   },
   {
    "cpdHours": 0,
@@ -694,11 +665,11 @@
    "formatEvidence": {
     "sourceUrl": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
     "quote": "AO Trauma provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-06"
    },
    "relatedCourses": [],
    "notes": "An AO Foundation (AO Trauma) course for orthopaedic trauma surgeons; AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Trauma's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
-   "lastVerified": "2026-12-01"
+   "lastVerified": "2026-12-06"
   },
   {
    "cpdHours": 0,
@@ -722,11 +693,11 @@
    "formatEvidence": {
     "sourceUrl": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
     "quote": "AO Trauma provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-06"
    },
    "relatedCourses": [],
    "notes": "An AO Foundation (AO Trauma) course for orthopaedic trauma surgeons; AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Trauma's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
-   "lastVerified": "2026-12-01"
+   "lastVerified": "2026-12-06"
   },
   {
    "cpdHours": 0,
@@ -750,11 +721,11 @@
    "formatEvidence": {
     "sourceUrl": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
     "quote": "AO Trauma provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-06"
    },
    "relatedCourses": [],
    "notes": "An AO Foundation (AO Trauma) course for orthopaedic trauma surgeons; AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Trauma's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
-   "lastVerified": "2026-12-01"
+   "lastVerified": "2026-12-06"
   },
   {
    "cpdHours": 0,
@@ -778,11 +749,11 @@
    "formatEvidence": {
     "sourceUrl": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
     "quote": "AO Trauma provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-06"
    },
    "relatedCourses": [],
    "notes": "An AO Foundation (AO Trauma) course for orthopaedic trauma surgeons; AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Trauma's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
-   "lastVerified": "2026-12-01"
+   "lastVerified": "2026-12-06"
   },
   {
    "cpdHours": 0,
@@ -807,11 +778,11 @@
    "formatEvidence": {
     "sourceUrl": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
     "quote": "AO Trauma provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-06"
    },
    "relatedCourses": [],
    "notes": "An AO Foundation (AO Trauma) course for orthopaedic trauma surgeons; AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Trauma's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
-   "lastVerified": "2026-12-01"
+   "lastVerified": "2026-12-06"
   },
   {
    "cpdHours": 0,
@@ -835,11 +806,11 @@
    "formatEvidence": {
     "sourceUrl": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
     "quote": "AO Trauma provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-06"
    },
    "relatedCourses": [],
    "notes": "An AO Foundation (AO Trauma) course for orthopaedic trauma surgeons; AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Trauma's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
-   "lastVerified": "2026-12-01"
+   "lastVerified": "2026-12-06"
   },
   {
    "cpdHours": 0,
@@ -863,11 +834,11 @@
    "formatEvidence": {
     "sourceUrl": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
     "quote": "AO Trauma provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-06"
    },
    "relatedCourses": [],
    "notes": "An AO Foundation (AO Trauma) course for orthopaedic trauma surgeons; AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Trauma's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
-   "lastVerified": "2026-12-01"
+   "lastVerified": "2026-12-06"
   },
   {
    "cpdHours": 0,
@@ -891,11 +862,11 @@
    "formatEvidence": {
     "sourceUrl": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
     "quote": "AO Trauma provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-06"
    },
    "relatedCourses": [],
    "notes": "An AO Foundation (AO Trauma) course for orthopaedic trauma surgeons; AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Trauma's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
-   "lastVerified": "2026-12-01"
+   "lastVerified": "2026-12-06"
   },
   {
    "cpdHours": 0,
@@ -919,11 +890,11 @@
    "formatEvidence": {
     "sourceUrl": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
     "quote": "AO Trauma provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-06"
    },
    "relatedCourses": [],
    "notes": "An AO Foundation (AO Trauma) course for orthopaedic trauma surgeons; AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Trauma's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
-   "lastVerified": "2026-12-01"
+   "lastVerified": "2026-12-06"
   },
   {
    "cpdHours": 0,
@@ -947,11 +918,11 @@
    "formatEvidence": {
     "sourceUrl": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
     "quote": "AO Trauma provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-06"
    },
    "relatedCourses": [],
    "notes": "An AO Foundation (AO Trauma) course for orthopaedic trauma surgeons; AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Trauma's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
-   "lastVerified": "2026-12-01"
+   "lastVerified": "2026-12-06"
   },
   {
    "cpdHours": 0,
@@ -975,11 +946,11 @@
    "formatEvidence": {
     "sourceUrl": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
     "quote": "AO Trauma provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-06"
    },
    "relatedCourses": [],
    "notes": "An AO Foundation (AO Trauma) course for orthopaedic trauma surgeons; AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Trauma's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
-   "lastVerified": "2026-12-01"
+   "lastVerified": "2026-12-06"
   },
   {
    "cpdHours": 0,
@@ -1003,11 +974,11 @@
    "formatEvidence": {
     "sourceUrl": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
     "quote": "AO Trauma provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-06"
    },
    "relatedCourses": [],
    "notes": "An AO Foundation (AO Trauma) course for orthopaedic trauma surgeons; AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Trauma's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
-   "lastVerified": "2026-12-01"
+   "lastVerified": "2026-12-06"
   },
   {
    "cpdHours": 0,
@@ -1031,11 +1002,11 @@
    "formatEvidence": {
     "sourceUrl": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
     "quote": "AO Trauma provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-06"
    },
    "relatedCourses": [],
    "notes": "An AO Foundation (AO Trauma) course for orthopaedic trauma surgeons; AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Trauma's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
-   "lastVerified": "2026-12-01"
+   "lastVerified": "2026-12-06"
   },
   {
    "cpdHours": 0,
@@ -1059,11 +1030,11 @@
    "formatEvidence": {
     "sourceUrl": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
     "quote": "AO Trauma provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-06"
    },
    "relatedCourses": [],
    "notes": "An AO Foundation (AO Trauma) course for orthopaedic trauma surgeons; AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Trauma's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
-   "lastVerified": "2026-12-01"
+   "lastVerified": "2026-12-06"
   },
   {
    "cpdHours": 0,
@@ -1087,11 +1058,11 @@
    "formatEvidence": {
     "sourceUrl": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
     "quote": "AO Trauma provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-06"
    },
    "relatedCourses": [],
    "notes": "An AO Foundation (AO Trauma) course for orthopaedic trauma surgeons; AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Trauma's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
-   "lastVerified": "2026-12-01"
+   "lastVerified": "2026-12-06"
   },
   {
    "cpdHours": 0,
@@ -1115,11 +1086,11 @@
    "formatEvidence": {
     "sourceUrl": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
     "quote": "AO Trauma provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-06"
    },
    "relatedCourses": [],
    "notes": "An AO Foundation (AO Trauma) course for orthopaedic trauma surgeons; AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Trauma's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
-   "lastVerified": "2026-12-01"
+   "lastVerified": "2026-12-06"
   },
   {
    "cpdHours": 0,
@@ -1143,11 +1114,11 @@
    "formatEvidence": {
     "sourceUrl": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
     "quote": "AO Trauma provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-06"
    },
    "relatedCourses": [],
    "notes": "An AO Foundation (AO Trauma) course for orthopaedic trauma surgeons; AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Trauma's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
-   "lastVerified": "2026-12-01"
+   "lastVerified": "2026-12-06"
   },
   {
    "cpdHours": 0,
@@ -1171,11 +1142,11 @@
    "formatEvidence": {
     "sourceUrl": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
     "quote": "AO Trauma provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-06"
    },
    "relatedCourses": [],
    "notes": "An AO Foundation (AO Trauma) course for orthopaedic trauma surgeons; AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Trauma's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
-   "lastVerified": "2026-12-01"
+   "lastVerified": "2026-12-06"
   },
   {
    "cpdHours": 0,
@@ -1199,11 +1170,11 @@
    "formatEvidence": {
     "sourceUrl": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
     "quote": "AO Trauma provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-06"
    },
    "relatedCourses": [],
    "notes": "An AO Foundation (AO Trauma) course for orthopaedic trauma surgeons; AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Trauma's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
-   "lastVerified": "2026-12-01"
+   "lastVerified": "2026-12-06"
   },
   {
    "cpdHours": 0,
@@ -1227,11 +1198,11 @@
    "formatEvidence": {
     "sourceUrl": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
     "quote": "AO Trauma provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-06"
    },
    "relatedCourses": [],
    "notes": "An AO Foundation (AO Trauma) course for orthopaedic trauma surgeons; AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Trauma's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
-   "lastVerified": "2026-12-01"
+   "lastVerified": "2026-12-06"
   },
   {
    "cpdHours": 0,
@@ -1255,11 +1226,11 @@
    "formatEvidence": {
     "sourceUrl": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
     "quote": "AO Trauma provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-06"
    },
    "relatedCourses": [],
    "notes": "An AO Foundation (AO Trauma) course for orthopaedic trauma surgeons; AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Trauma's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
-   "lastVerified": "2026-12-01"
+   "lastVerified": "2026-12-06"
   },
   {
    "cpdHours": 0,
@@ -1283,11 +1254,11 @@
    "formatEvidence": {
     "sourceUrl": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
     "quote": "AO Trauma provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-06"
    },
    "relatedCourses": [],
    "notes": "An AO Foundation (AO Trauma) course for orthopaedic trauma surgeons; AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Trauma's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
-   "lastVerified": "2026-12-01"
+   "lastVerified": "2026-12-06"
   },
   {
    "cpdHours": 0,
@@ -1311,11 +1282,11 @@
    "formatEvidence": {
     "sourceUrl": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
     "quote": "AO Trauma provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-06"
    },
    "relatedCourses": [],
    "notes": "An AO Foundation (AO Trauma) course for orthopaedic trauma surgeons; AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Trauma's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
-   "lastVerified": "2026-12-01"
+   "lastVerified": "2026-12-06"
   },
   {
    "cpdHours": 0,
@@ -1339,11 +1310,11 @@
    "formatEvidence": {
     "sourceUrl": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
     "quote": "AO Trauma provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-06"
    },
    "relatedCourses": [],
    "notes": "An AO Foundation (AO Trauma) course for orthopaedic trauma surgeons; AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Trauma's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
-   "lastVerified": "2026-12-01"
+   "lastVerified": "2026-12-06"
   },
   {
    "cpdHours": 0,
@@ -1367,11 +1338,11 @@
    "formatEvidence": {
     "sourceUrl": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
     "quote": "AO Trauma provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-06"
    },
    "relatedCourses": [],
    "notes": "An AO Foundation (AO Trauma) course for orthopaedic trauma surgeons; AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Trauma's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
-   "lastVerified": "2026-12-01"
+   "lastVerified": "2026-12-06"
   },
   {
    "cpdHours": 0,
@@ -1395,11 +1366,11 @@
    "formatEvidence": {
     "sourceUrl": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
     "quote": "AO Trauma provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-06"
    },
    "relatedCourses": [],
    "notes": "An AO Foundation (AO Trauma) course for orthopaedic trauma surgeons; AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Trauma's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
-   "lastVerified": "2026-12-01"
+   "lastVerified": "2026-12-06"
   },
   {
    "cpdHours": 0,
@@ -1423,11 +1394,11 @@
    "formatEvidence": {
     "sourceUrl": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
     "quote": "AO Trauma provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-06"
    },
    "relatedCourses": [],
    "notes": "An AO Foundation (AO Trauma) course for orthopaedic trauma surgeons; AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Trauma's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
-   "lastVerified": "2026-12-01"
+   "lastVerified": "2026-12-06"
   },
   {
    "cpdHours": 0,
@@ -1451,11 +1422,11 @@
    "formatEvidence": {
     "sourceUrl": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
     "quote": "AO Trauma provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-06"
    },
    "relatedCourses": [],
    "notes": "An AO Foundation (AO Trauma) course for orthopaedic trauma surgeons; AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Trauma's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
-   "lastVerified": "2026-12-01"
+   "lastVerified": "2026-12-06"
   },
   {
    "cpdHours": 0,
@@ -1479,11 +1450,11 @@
    "formatEvidence": {
     "sourceUrl": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
     "quote": "AO Trauma provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-06"
    },
    "relatedCourses": [],
    "notes": "An AO Foundation (AO Trauma) course for orthopaedic trauma surgeons; AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Trauma's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
-   "lastVerified": "2026-12-01"
+   "lastVerified": "2026-12-06"
   },
   {
    "cpdHours": 0,
@@ -1507,11 +1478,11 @@
    "formatEvidence": {
     "sourceUrl": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
     "quote": "AO Trauma provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-06"
    },
    "relatedCourses": [],
    "notes": "An AO Foundation (AO Trauma) course for orthopaedic trauma surgeons; AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Trauma's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
-   "lastVerified": "2026-12-01"
+   "lastVerified": "2026-12-06"
   },
   {
    "cpdHours": 0,
@@ -1535,11 +1506,11 @@
    "formatEvidence": {
     "sourceUrl": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
     "quote": "AO Trauma provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-06"
    },
    "relatedCourses": [],
    "notes": "An AO Foundation (AO Trauma) course for orthopaedic trauma surgeons; AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Trauma's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
-   "lastVerified": "2026-12-01"
+   "lastVerified": "2026-12-06"
   },
   {
    "cpdHours": 0,
@@ -1563,11 +1534,11 @@
    "formatEvidence": {
     "sourceUrl": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
     "quote": "AO Trauma provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-06"
    },
    "relatedCourses": [],
    "notes": "An AO Foundation (AO Trauma) course for orthopaedic trauma surgeons; AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Trauma's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
-   "lastVerified": "2026-12-01"
+   "lastVerified": "2026-12-06"
   },
   {
    "cpdHours": 0,
@@ -1591,11 +1562,11 @@
    "formatEvidence": {
     "sourceUrl": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
     "quote": "AO Trauma provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-06"
    },
    "relatedCourses": [],
    "notes": "An AO Foundation (AO Trauma) course for orthopaedic trauma surgeons; AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Trauma's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
-   "lastVerified": "2026-12-01"
+   "lastVerified": "2026-12-06"
   },
   {
    "cpdHours": 0,
@@ -1619,11 +1590,11 @@
    "formatEvidence": {
     "sourceUrl": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
     "quote": "AO Trauma provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-06"
    },
    "relatedCourses": [],
    "notes": "An AO Foundation (AO Trauma) course for orthopaedic trauma surgeons; AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Trauma's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
-   "lastVerified": "2026-12-01"
+   "lastVerified": "2026-12-06"
   },
   {
    "cpdHours": 0,
@@ -1650,11 +1621,11 @@
    "formatEvidence": {
     "sourceUrl": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
     "quote": "AO Spine provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-06"
    },
    "relatedCourses": [],
    "notes": "An AO Foundation (AO Spine) course for spine surgeons (orthopaedic and neurosurgical); AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Spine's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
-   "lastVerified": "2026-12-01"
+   "lastVerified": "2026-12-06"
   },
   {
    "cpdHours": 0,
@@ -1678,11 +1649,11 @@
    "formatEvidence": {
     "sourceUrl": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
     "quote": "AO Spine provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-06"
    },
    "relatedCourses": [],
    "notes": "An AO Foundation (AO Spine) course for spine surgeons (orthopaedic and neurosurgical); AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Spine's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
-   "lastVerified": "2026-12-01"
+   "lastVerified": "2026-12-06"
   },
   {
    "cpdHours": 0,
@@ -1707,11 +1678,11 @@
    "formatEvidence": {
     "sourceUrl": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
     "quote": "AO Spine provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-06"
    },
    "relatedCourses": [],
    "notes": "An AO Foundation (AO Spine) course for spine surgeons (orthopaedic and neurosurgical); AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Spine's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
-   "lastVerified": "2026-12-01"
+   "lastVerified": "2026-12-06"
   },
   {
    "cpdHours": 0,
@@ -1735,11 +1706,11 @@
    "formatEvidence": {
     "sourceUrl": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
     "quote": "AO Spine provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-06"
    },
    "relatedCourses": [],
    "notes": "An AO Foundation (AO Spine) course for spine surgeons (orthopaedic and neurosurgical); AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Spine's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
-   "lastVerified": "2026-12-01"
+   "lastVerified": "2026-12-06"
   },
   {
    "cpdHours": 0,
@@ -1765,11 +1736,11 @@
    "formatEvidence": {
     "sourceUrl": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
     "quote": "AO Spine provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-06"
    },
    "relatedCourses": [],
    "notes": "An AO Foundation (AO Spine) course for spine surgeons (orthopaedic and neurosurgical); AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Spine's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
-   "lastVerified": "2026-12-01"
+   "lastVerified": "2026-12-06"
   },
   {
    "cpdHours": 0,
@@ -1793,11 +1764,11 @@
    "formatEvidence": {
     "sourceUrl": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
     "quote": "AO Spine provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-06"
    },
    "relatedCourses": [],
    "notes": "An AO Foundation (AO Spine) course for spine surgeons (orthopaedic and neurosurgical); AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Spine's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
-   "lastVerified": "2026-12-01"
+   "lastVerified": "2026-12-06"
   },
   {
    "cpdHours": 0,
@@ -1821,11 +1792,11 @@
    "formatEvidence": {
     "sourceUrl": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
     "quote": "AO Spine provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-06"
    },
    "relatedCourses": [],
    "notes": "An AO Foundation (AO Spine) course for spine surgeons (orthopaedic and neurosurgical); AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Spine's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
-   "lastVerified": "2026-12-01"
+   "lastVerified": "2026-12-06"
   },
   {
    "cpdHours": 0,
@@ -1851,11 +1822,11 @@
    "formatEvidence": {
     "sourceUrl": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
     "quote": "AO Spine provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-06"
    },
    "relatedCourses": [],
    "notes": "An AO Foundation (AO Spine) course for spine surgeons (orthopaedic and neurosurgical); AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Spine's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
-   "lastVerified": "2026-12-01"
+   "lastVerified": "2026-12-06"
   },
   {
    "cpdHours": 0,
@@ -1879,11 +1850,11 @@
    "formatEvidence": {
     "sourceUrl": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
     "quote": "AO Spine provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-06"
    },
    "relatedCourses": [],
    "notes": "An AO Foundation (AO Spine) course for spine surgeons (orthopaedic and neurosurgical); AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Spine's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
-   "lastVerified": "2026-12-01"
+   "lastVerified": "2026-12-06"
   },
   {
    "cpdHours": 0,
@@ -1907,11 +1878,11 @@
    "formatEvidence": {
     "sourceUrl": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
     "quote": "AO Spine provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-06"
    },
    "relatedCourses": [],
    "notes": "An AO Foundation (AO Spine) course for spine surgeons (orthopaedic and neurosurgical); AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Spine's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
-   "lastVerified": "2026-12-01"
+   "lastVerified": "2026-12-06"
   },
   {
    "cpdHours": 0,
@@ -1935,11 +1906,11 @@
    "formatEvidence": {
     "sourceUrl": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
     "quote": "AO Spine provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-06"
    },
    "relatedCourses": [],
    "notes": "An AO Foundation (AO Spine) course for spine surgeons (orthopaedic and neurosurgical); AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Spine's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
-   "lastVerified": "2026-12-01"
+   "lastVerified": "2026-12-06"
   },
   {
    "cpdHours": 0,
@@ -1963,11 +1934,11 @@
    "formatEvidence": {
     "sourceUrl": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
     "quote": "AO Spine provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-06"
    },
    "relatedCourses": [],
    "notes": "An AO Foundation (AO Spine) course for spine surgeons (orthopaedic and neurosurgical); AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Spine's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
-   "lastVerified": "2026-12-01"
+   "lastVerified": "2026-12-06"
   },
   {
    "cpdHours": 0,
@@ -1991,11 +1962,11 @@
    "formatEvidence": {
     "sourceUrl": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
     "quote": "AO Spine provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-06"
    },
    "relatedCourses": [],
    "notes": "An AO Foundation (AO Spine) course for spine surgeons (orthopaedic and neurosurgical); AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Spine's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
-   "lastVerified": "2026-12-01"
+   "lastVerified": "2026-12-06"
   },
   {
    "cpdHours": 0,
@@ -2019,11 +1990,11 @@
    "formatEvidence": {
     "sourceUrl": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
     "quote": "AO Spine provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-06"
    },
    "relatedCourses": [],
    "notes": "An AO Foundation (AO Spine) course for spine surgeons (orthopaedic and neurosurgical); AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Spine's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
-   "lastVerified": "2026-12-01"
+   "lastVerified": "2026-12-06"
   },
   {
    "cpdHours": 0,
@@ -2047,11 +2018,11 @@
    "formatEvidence": {
     "sourceUrl": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
     "quote": "AO Spine provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-06"
    },
    "relatedCourses": [],
    "notes": "An AO Foundation (AO Spine) course for spine surgeons (orthopaedic and neurosurgical); AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Spine's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
-   "lastVerified": "2026-12-01"
+   "lastVerified": "2026-12-06"
   },
   {
    "cpdHours": 0,
@@ -2075,11 +2046,11 @@
    "formatEvidence": {
     "sourceUrl": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
     "quote": "AO Spine provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-06"
    },
    "relatedCourses": [],
    "notes": "An AO Foundation (AO Spine) course for spine surgeons (orthopaedic and neurosurgical); AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Spine's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
-   "lastVerified": "2026-12-01"
+   "lastVerified": "2026-12-06"
   },
   {
    "cpdHours": 0,
@@ -2103,11 +2074,11 @@
    "formatEvidence": {
     "sourceUrl": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
     "quote": "AO Spine provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-06"
    },
    "relatedCourses": [],
    "notes": "An AO Foundation (AO Spine) course for spine surgeons (orthopaedic and neurosurgical); AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Spine's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
-   "lastVerified": "2026-12-01"
+   "lastVerified": "2026-12-06"
   },
   {
    "cpdHours": 0,
@@ -2132,11 +2103,11 @@
    "formatEvidence": {
     "sourceUrl": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
     "quote": "AO Spine provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-06"
    },
    "relatedCourses": [],
    "notes": "An AO Foundation (AO Spine) course for spine surgeons (orthopaedic and neurosurgical); AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Spine's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
-   "lastVerified": "2026-12-01"
+   "lastVerified": "2026-12-06"
   },
   {
    "cpdHours": 0,
@@ -2160,11 +2131,11 @@
    "formatEvidence": {
     "sourceUrl": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
     "quote": "AO Spine provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-06"
    },
    "relatedCourses": [],
    "notes": "An AO Foundation (AO Spine) course for spine surgeons (orthopaedic and neurosurgical); AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Spine's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
-   "lastVerified": "2026-12-01"
+   "lastVerified": "2026-12-06"
   },
   {
    "cpdHours": 0,
@@ -2188,11 +2159,11 @@
    "formatEvidence": {
     "sourceUrl": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
     "quote": "AO Spine provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-06"
    },
    "relatedCourses": [],
    "notes": "An AO Foundation (AO Spine) course for spine surgeons (orthopaedic and neurosurgical); AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Spine's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
-   "lastVerified": "2026-12-01"
+   "lastVerified": "2026-12-06"
   },
   {
    "cpdHours": 0,
@@ -2216,11 +2187,11 @@
    "formatEvidence": {
     "sourceUrl": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
     "quote": "AO Spine provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-06"
    },
    "relatedCourses": [],
    "notes": "An AO Foundation (AO Spine) course for spine surgeons (orthopaedic and neurosurgical); AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Spine's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
-   "lastVerified": "2026-12-01"
+   "lastVerified": "2026-12-06"
   },
   {
    "cpdHours": 0,
@@ -2244,11 +2215,11 @@
    "formatEvidence": {
     "sourceUrl": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
     "quote": "AO Spine provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-06"
    },
    "relatedCourses": [],
    "notes": "An AO Foundation (AO Spine) course for spine surgeons (orthopaedic and neurosurgical); AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Spine's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
-   "lastVerified": "2026-12-01"
+   "lastVerified": "2026-12-06"
   },
   {
    "cpdHours": 0,
@@ -2272,11 +2243,11 @@
    "formatEvidence": {
     "sourceUrl": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
     "quote": "AO Spine provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-06"
    },
    "relatedCourses": [],
    "notes": "An AO Foundation (AO Spine) course for spine surgeons (orthopaedic and neurosurgical); AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Spine's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
-   "lastVerified": "2026-12-01"
+   "lastVerified": "2026-12-06"
   },
   {
    "cpdHours": 0,
@@ -2300,11 +2271,11 @@
    "formatEvidence": {
     "sourceUrl": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
     "quote": "AO Spine provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-06"
    },
    "relatedCourses": [],
    "notes": "An AO Foundation (AO Spine) course for spine surgeons (orthopaedic and neurosurgical); AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Spine's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
-   "lastVerified": "2026-12-01"
+   "lastVerified": "2026-12-06"
   },
   {
    "cpdHours": 0,
@@ -2328,11 +2299,11 @@
    "formatEvidence": {
     "sourceUrl": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
     "quote": "AO Spine provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-06"
    },
    "relatedCourses": [],
    "notes": "An AO Foundation (AO Spine) course for spine surgeons (orthopaedic and neurosurgical); AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Spine's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
-   "lastVerified": "2026-12-01"
+   "lastVerified": "2026-12-06"
   },
   {
    "cpdHours": 0,
@@ -2356,11 +2327,11 @@
    "formatEvidence": {
     "sourceUrl": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
     "quote": "AO Spine provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-06"
    },
    "relatedCourses": [],
    "notes": "An AO Foundation (AO Spine) course for spine surgeons (orthopaedic and neurosurgical); AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Spine's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
-   "lastVerified": "2026-12-01"
+   "lastVerified": "2026-12-06"
   },
   {
    "cpdHours": 0,
@@ -2384,11 +2355,11 @@
    "formatEvidence": {
     "sourceUrl": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
     "quote": "AO Spine provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-06"
    },
    "relatedCourses": [],
    "notes": "An AO Foundation (AO Spine) course for spine surgeons (orthopaedic and neurosurgical); AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Spine's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
-   "lastVerified": "2026-12-01"
+   "lastVerified": "2026-12-06"
   },
   {
    "cpdHours": 0,
@@ -2412,11 +2383,11 @@
    "formatEvidence": {
     "sourceUrl": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
     "quote": "AO Spine provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-06"
    },
    "relatedCourses": [],
    "notes": "An AO Foundation (AO Spine) course for spine surgeons (orthopaedic and neurosurgical); AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Spine's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
-   "lastVerified": "2026-12-01"
+   "lastVerified": "2026-12-06"
   },
   {
    "cpdHours": 0,
@@ -2440,39 +2411,11 @@
    "formatEvidence": {
     "sourceUrl": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
     "quote": "AO Spine provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-06"
    },
    "relatedCourses": [],
    "notes": "An AO Foundation (AO Spine) course for spine surgeons (orthopaedic and neurosurgical); AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Spine's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
-   "lastVerified": "2026-12-01"
-  },
-  {
-   "cpdHours": 0,
-   "verified": true,
-   "cpdNote": "check provider",
-   "id": "ao-spine-endoscopia-monoportal-en-columna-lumbosacra",
-   "name": "AO Spine course: Endoscopia Monoportal en Columna Lumbosacra",
-   "certifyingBody": "AO Foundation",
-   "providers": [
-    {
-     "name": "AO Spine (AO Foundation) and its regional and national chapters",
-     "url": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
-     "calendar": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
-     "verified": true
-    }
-   ],
-   "countries": [
-    "CO"
-   ],
-   "typicalLength": "1–5 days (see each session)",
-   "formatEvidence": {
-    "sourceUrl": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
-    "quote": "AO Spine provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
-    "lastVerified": "2026-12-01"
-   },
-   "relatedCourses": [],
-   "notes": "An AO Foundation (AO Spine) course for spine surgeons (orthopaedic and neurosurgical); AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Spine's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
-   "lastVerified": "2026-12-01"
+   "lastVerified": "2026-12-06"
   },
   {
    "cpdHours": 0,
@@ -2496,11 +2439,11 @@
    "formatEvidence": {
     "sourceUrl": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
     "quote": "AO Spine provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-06"
    },
    "relatedCourses": [],
    "notes": "An AO Foundation (AO Spine) course for spine surgeons (orthopaedic and neurosurgical); AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Spine's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
-   "lastVerified": "2026-12-01"
+   "lastVerified": "2026-12-06"
   },
   {
    "cpdHours": 0,
@@ -2524,11 +2467,11 @@
    "formatEvidence": {
     "sourceUrl": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
     "quote": "AO Spine provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-06"
    },
    "relatedCourses": [],
    "notes": "An AO Foundation (AO Spine) course for spine surgeons (orthopaedic and neurosurgical); AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Spine's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
-   "lastVerified": "2026-12-01"
+   "lastVerified": "2026-12-06"
   },
   {
    "cpdHours": 0,
@@ -2552,11 +2495,11 @@
    "formatEvidence": {
     "sourceUrl": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
     "quote": "AO Spine provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-06"
    },
    "relatedCourses": [],
    "notes": "An AO Foundation (AO Spine) course for spine surgeons (orthopaedic and neurosurgical); AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Spine's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
-   "lastVerified": "2026-12-01"
+   "lastVerified": "2026-12-06"
   },
   {
    "cpdHours": 0,
@@ -2581,11 +2524,11 @@
    "formatEvidence": {
     "sourceUrl": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
     "quote": "AO Spine provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-06"
    },
    "relatedCourses": [],
    "notes": "An AO Foundation (AO Spine) course for spine surgeons (orthopaedic and neurosurgical); AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Spine's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
-   "lastVerified": "2026-12-01"
+   "lastVerified": "2026-12-06"
   },
   {
    "cpdHours": 0,
@@ -2609,11 +2552,11 @@
    "formatEvidence": {
     "sourceUrl": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
     "quote": "AO Spine provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-06"
    },
    "relatedCourses": [],
    "notes": "An AO Foundation (AO Spine) course for spine surgeons (orthopaedic and neurosurgical); AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Spine's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
-   "lastVerified": "2026-12-01"
+   "lastVerified": "2026-12-06"
   },
   {
    "cpdHours": 0,
@@ -2637,11 +2580,11 @@
    "formatEvidence": {
     "sourceUrl": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
     "quote": "AO Spine provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-06"
    },
    "relatedCourses": [],
    "notes": "An AO Foundation (AO Spine) course for spine surgeons (orthopaedic and neurosurgical); AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Spine's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
-   "lastVerified": "2026-12-01"
+   "lastVerified": "2026-12-06"
   },
   {
    "cpdHours": 0,
@@ -2665,11 +2608,11 @@
    "formatEvidence": {
     "sourceUrl": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
     "quote": "AO Spine provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-06"
    },
    "relatedCourses": [],
    "notes": "An AO Foundation (AO Spine) course for spine surgeons (orthopaedic and neurosurgical); AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Spine's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
-   "lastVerified": "2026-12-01"
+   "lastVerified": "2026-12-06"
   },
   {
    "cpdHours": 0,
@@ -2693,11 +2636,11 @@
    "formatEvidence": {
     "sourceUrl": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
     "quote": "AO Spine provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-06"
    },
    "relatedCourses": [],
    "notes": "An AO Foundation (AO Spine) course for spine surgeons (orthopaedic and neurosurgical); AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Spine's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
-   "lastVerified": "2026-12-01"
+   "lastVerified": "2026-12-06"
   },
   {
    "cpdHours": 0,
@@ -2721,11 +2664,11 @@
    "formatEvidence": {
     "sourceUrl": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
     "quote": "AO Spine provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-06"
    },
    "relatedCourses": [],
    "notes": "An AO Foundation (AO Spine) course for spine surgeons (orthopaedic and neurosurgical); AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Spine's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
-   "lastVerified": "2026-12-01"
+   "lastVerified": "2026-12-06"
   },
   {
    "cpdHours": 0,
@@ -2749,11 +2692,11 @@
    "formatEvidence": {
     "sourceUrl": "https://www.aofoundation.org/spine/education/AO-Spine-course-calendars",
     "quote": "AO Spine provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-06"
    },
    "relatedCourses": [],
    "notes": "An AO Foundation (AO Spine) course for spine surgeons (orthopaedic and neurosurgical); AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Spine's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
-   "lastVerified": "2026-12-01"
+   "lastVerified": "2026-12-06"
   },
   {
    "cpdHours": 0,
@@ -2789,11 +2732,11 @@
    "formatEvidence": {
     "sourceUrl": "https://www.aofoundation.org/recon/education/course-calendars",
     "quote": "AO Recon provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-06"
    },
    "relatedCourses": [],
    "notes": "An AO Foundation (AO Recon) course for orthopaedic surgeons (hip and knee arthroplasty); AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Recon's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
-   "lastVerified": "2026-12-01"
+   "lastVerified": "2026-12-06"
   },
   {
    "cpdHours": 0,
@@ -2830,11 +2773,11 @@
    "formatEvidence": {
     "sourceUrl": "https://www.aofoundation.org/recon/education/course-calendars",
     "quote": "AO Recon provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-06"
    },
    "relatedCourses": [],
    "notes": "An AO Foundation (AO Recon) course for orthopaedic surgeons (hip and knee arthroplasty); AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Recon's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
-   "lastVerified": "2026-12-01"
+   "lastVerified": "2026-12-06"
   },
   {
    "cpdHours": 0,
@@ -2858,11 +2801,11 @@
    "formatEvidence": {
     "sourceUrl": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
     "quote": "AO Trauma provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-06"
    },
    "relatedCourses": [],
    "notes": "An AO Foundation (AO Trauma) course for orthopaedic trauma surgeons; AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Trauma's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
-   "lastVerified": "2026-12-01"
+   "lastVerified": "2026-12-06"
   },
   {
    "cpdHours": 0,
@@ -2886,39 +2829,11 @@
    "formatEvidence": {
     "sourceUrl": "https://www.aofoundation.org/trauma/education/AO-Trauma-course-calendars",
     "quote": "AO Trauma provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-06"
    },
    "relatedCourses": [],
    "notes": "An AO Foundation (AO Trauma) course for orthopaedic trauma surgeons; AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Trauma's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
-   "lastVerified": "2026-12-01"
-  },
-  {
-   "cpdHours": 0,
-   "verified": true,
-   "cpdNote": "check provider",
-   "id": "ao-recon-comprehensive-periprosthetic-management-of-hip-and-knee",
-   "name": "AO Recon course: Comprehensive Periprosthetic Management of Hip and Knee",
-   "certifyingBody": "AO Foundation",
-   "providers": [
-    {
-     "name": "AO Recon (AO Foundation) and its regional and national chapters",
-     "url": "https://www.aofoundation.org/recon/education/course-calendars",
-     "calendar": "https://www.aofoundation.org/recon/education/course-calendars",
-     "verified": true
-    }
-   ],
-   "countries": [
-    "US"
-   ],
-   "typicalLength": "1–5 days (see each session)",
-   "formatEvidence": {
-    "sourceUrl": "https://www.aofoundation.org/recon/education/course-calendars",
-    "quote": "AO Recon provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
-    "lastVerified": "2026-12-01"
-   },
-   "relatedCourses": [],
-   "notes": "An AO Foundation (AO Recon) course for orthopaedic surgeons (hip and knee arthroplasty); AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Recon's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
-   "lastVerified": "2026-12-01"
+   "lastVerified": "2026-12-06"
   },
   {
    "cpdHours": 0,
@@ -2942,11 +2857,11 @@
    "formatEvidence": {
     "sourceUrl": "https://www.aofoundation.org/recon/education/course-calendars",
     "quote": "AO Recon provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-06"
    },
    "relatedCourses": [],
    "notes": "An AO Foundation (AO Recon) course for orthopaedic surgeons (hip and knee arthroplasty); AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Recon's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
-   "lastVerified": "2026-12-01"
+   "lastVerified": "2026-12-06"
   },
   {
    "cpdHours": 0,
@@ -2972,11 +2887,11 @@
    "formatEvidence": {
     "sourceUrl": "https://www.aofoundation.org/recon/education/course-calendars",
     "quote": "AO Recon provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-06"
    },
    "relatedCourses": [],
    "notes": "An AO Foundation (AO Recon) course for orthopaedic surgeons (hip and knee arthroplasty); AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Recon's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
-   "lastVerified": "2026-12-01"
+   "lastVerified": "2026-12-06"
   },
   {
    "cpdHours": 0,
@@ -3004,11 +2919,11 @@
    "formatEvidence": {
     "sourceUrl": "https://www.aofoundation.org/recon/education/course-calendars",
     "quote": "AO Recon provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-06"
    },
    "relatedCourses": [],
    "notes": "An AO Foundation (AO Recon) course for orthopaedic surgeons (hip and knee arthroplasty); AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO Recon's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
-   "lastVerified": "2026-12-01"
+   "lastVerified": "2026-12-06"
   },
   {
    "cpdHours": 0,
@@ -3033,11 +2948,11 @@
    "formatEvidence": {
     "sourceUrl": "https://www.aofoundation.org/cmf/education/AO-CMF-course-calendars",
     "quote": "AO CMF provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-06"
    },
    "relatedCourses": [],
    "notes": "An AO Foundation (AO CMF) course for craniomaxillofacial, oral and maxillofacial, plastic and ENT surgeons; AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO CMF's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
-   "lastVerified": "2026-12-01"
+   "lastVerified": "2026-12-06"
   },
   {
    "cpdHours": 0,
@@ -3070,11 +2985,11 @@
    "formatEvidence": {
     "sourceUrl": "https://www.aofoundation.org/cmf/education/AO-CMF-course-calendars",
     "quote": "AO CMF provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-06"
    },
    "relatedCourses": [],
    "notes": "An AO Foundation (AO CMF) course for craniomaxillofacial, oral and maxillofacial, plastic and ENT surgeons; AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO CMF's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
-   "lastVerified": "2026-12-01"
+   "lastVerified": "2026-12-06"
   },
   {
    "cpdHours": 0,
@@ -3100,11 +3015,11 @@
    "formatEvidence": {
     "sourceUrl": "https://www.aofoundation.org/cmf/education/AO-CMF-course-calendars",
     "quote": "AO CMF provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-06"
    },
    "relatedCourses": [],
    "notes": "An AO Foundation (AO CMF) course for craniomaxillofacial, oral and maxillofacial, plastic and ENT surgeons; AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO CMF's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
-   "lastVerified": "2026-12-01"
+   "lastVerified": "2026-12-06"
   },
   {
    "cpdHours": 0,
@@ -3128,11 +3043,11 @@
    "formatEvidence": {
     "sourceUrl": "https://www.aofoundation.org/cmf/education/AO-CMF-course-calendars",
     "quote": "AO CMF provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-06"
    },
    "relatedCourses": [],
    "notes": "An AO Foundation (AO CMF) course for craniomaxillofacial, oral and maxillofacial, plastic and ENT surgeons; AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO CMF's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
-   "lastVerified": "2026-12-01"
+   "lastVerified": "2026-12-06"
   },
   {
    "cpdHours": 0,
@@ -3156,11 +3071,11 @@
    "formatEvidence": {
     "sourceUrl": "https://www.aofoundation.org/cmf/education/AO-CMF-course-calendars",
     "quote": "AO CMF provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-06"
    },
    "relatedCourses": [],
    "notes": "An AO Foundation (AO CMF) course for craniomaxillofacial, oral and maxillofacial, plastic and ENT surgeons; AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO CMF's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
-   "lastVerified": "2026-12-01"
+   "lastVerified": "2026-12-06"
   },
   {
    "cpdHours": 0,
@@ -3184,11 +3099,11 @@
    "formatEvidence": {
     "sourceUrl": "https://www.aofoundation.org/cmf/education/AO-CMF-course-calendars",
     "quote": "AO CMF provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-06"
    },
    "relatedCourses": [],
    "notes": "An AO Foundation (AO CMF) course for craniomaxillofacial, oral and maxillofacial, plastic and ENT surgeons; AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO CMF's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
-   "lastVerified": "2026-12-01"
+   "lastVerified": "2026-12-06"
   },
   {
    "cpdHours": 0,
@@ -3212,11 +3127,11 @@
    "formatEvidence": {
     "sourceUrl": "https://www.aofoundation.org/cmf/education/AO-CMF-course-calendars",
     "quote": "AO CMF provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-06"
    },
    "relatedCourses": [],
    "notes": "An AO Foundation (AO CMF) course for craniomaxillofacial, oral and maxillofacial, plastic and ENT surgeons; AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO CMF's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
-   "lastVerified": "2026-12-01"
+   "lastVerified": "2026-12-06"
   },
   {
    "cpdHours": 0,
@@ -3240,11 +3155,11 @@
    "formatEvidence": {
     "sourceUrl": "https://www.aofoundation.org/cmf/education/AO-CMF-course-calendars",
     "quote": "AO CMF provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-06"
    },
    "relatedCourses": [],
    "notes": "An AO Foundation (AO CMF) course for craniomaxillofacial, oral and maxillofacial, plastic and ENT surgeons; AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO CMF's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
-   "lastVerified": "2026-12-01"
+   "lastVerified": "2026-12-06"
   },
   {
    "cpdHours": 0,
@@ -3268,11 +3183,11 @@
    "formatEvidence": {
     "sourceUrl": "https://www.aofoundation.org/cmf/education/AO-CMF-course-calendars",
     "quote": "AO CMF provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-06"
    },
    "relatedCourses": [],
    "notes": "An AO Foundation (AO CMF) course for craniomaxillofacial, oral and maxillofacial, plastic and ENT surgeons; AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO CMF's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
-   "lastVerified": "2026-12-01"
+   "lastVerified": "2026-12-06"
   },
   {
    "cpdHours": 0,
@@ -3296,11 +3211,11 @@
    "formatEvidence": {
     "sourceUrl": "https://www.aofoundation.org/cmf/education/AO-CMF-course-calendars",
     "quote": "AO CMF provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-06"
    },
    "relatedCourses": [],
    "notes": "An AO Foundation (AO CMF) course for craniomaxillofacial, oral and maxillofacial, plastic and ENT surgeons; AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO CMF's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
-   "lastVerified": "2026-12-01"
+   "lastVerified": "2026-12-06"
   },
   {
    "cpdHours": 0,
@@ -3324,11 +3239,11 @@
    "formatEvidence": {
     "sourceUrl": "https://www.aofoundation.org/cmf/education/AO-CMF-course-calendars",
     "quote": "AO CMF provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-06"
    },
    "relatedCourses": [],
    "notes": "An AO Foundation (AO CMF) course for craniomaxillofacial, oral and maxillofacial, plastic and ENT surgeons; AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO CMF's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
-   "lastVerified": "2026-12-01"
+   "lastVerified": "2026-12-06"
   },
   {
    "cpdHours": 0,
@@ -3352,11 +3267,11 @@
    "formatEvidence": {
     "sourceUrl": "https://www.aofoundation.org/cmf/education/AO-CMF-course-calendars",
     "quote": "AO CMF provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-06"
    },
    "relatedCourses": [],
    "notes": "An AO Foundation (AO CMF) course for craniomaxillofacial, oral and maxillofacial, plastic and ENT surgeons; AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO CMF's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
-   "lastVerified": "2026-12-01"
+   "lastVerified": "2026-12-06"
   },
   {
    "cpdHours": 0,
@@ -3380,11 +3295,11 @@
    "formatEvidence": {
     "sourceUrl": "https://www.aofoundation.org/cmf/education/AO-CMF-course-calendars",
     "quote": "AO CMF provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-06"
    },
    "relatedCourses": [],
    "notes": "An AO Foundation (AO CMF) course for craniomaxillofacial, oral and maxillofacial, plastic and ENT surgeons; AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO CMF's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
-   "lastVerified": "2026-12-01"
+   "lastVerified": "2026-12-06"
   },
   {
    "cpdHours": 0,
@@ -3408,11 +3323,11 @@
    "formatEvidence": {
     "sourceUrl": "https://www.aofoundation.org/cmf/education/AO-CMF-course-calendars",
     "quote": "AO CMF provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-06"
    },
    "relatedCourses": [],
    "notes": "An AO Foundation (AO CMF) course for craniomaxillofacial, oral and maxillofacial, plastic and ENT surgeons; AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO CMF's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
-   "lastVerified": "2026-12-01"
+   "lastVerified": "2026-12-06"
   },
   {
    "cpdHours": 0,
@@ -3437,11 +3352,40 @@
    "formatEvidence": {
     "sourceUrl": "https://www.aofoundation.org/cmf/education/AO-CMF-course-calendars",
     "quote": "AO CMF provides accredited and high-quality educational activities to thousands of surgeons and health care professionals each year.",
-    "lastVerified": "2026-12-01"
+    "lastVerified": "2026-12-06"
    },
    "relatedCourses": [],
    "notes": "An AO Foundation (AO CMF) course for craniomaxillofacial, oral and maxillofacial, plastic and ENT surgeons; AO's course calendar page says its courses are for surgeons and health care professionals. Dates, city and language from AO CMF's regional course calendars (PDF). Operating room personnel (ORP) courses, webinars, seminars and symposia in the same calendars are not included. Many courses are blended (online modules first) and some use anatomical specimens.",
-   "lastVerified": "2026-12-01"
+   "lastVerified": "2026-12-06"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "abls",
+   "name": "Advanced Burn Life Support (ABLS) Live, American Burn Association",
+   "certifyingBody": "American Burn Association",
+   "providers": [
+    {
+     "name": "ABLS Live course sites (hospitals and burn centres) approved by the American Burn Association",
+     "url": "https://www.ameriburn.org/burn-care-team/education/advance-career/abls",
+     "calendar": "https://www.ameriburn.org/events?category=abls",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "CA",
+    "US"
+   ],
+   "typicalLength": "1 day (some sites run it over two days)",
+   "formatEvidence": {
+    "sourceUrl": "https://www.ameriburn.org/burn-care-team/education/advance-career/abls",
+    "quote": "Physicians and nurses may also earn continuing education credit.",
+    "lastVerified": "2026-12-06"
+   },
+   "relatedCourses": [],
+   "notes": "The American Burn Association's course on emergency burn care in the first 24 hours, taught in person (ABLS Live). ABA's page lists emergency physicians among the audience. Dates and places from the ABA course list; registration is through the coordinator named on each course page. Instructor courses are not included.",
+   "lastVerified": "2026-12-06"
   },
   {
    "cpdHours": 0,

@@ -1,0 +1,270 @@
+{
+ "generated": "2026-12-06",
+ "note": "Courses wave 20 (6 Dec 2026): course sessions read from providers' own pages (tools/courses/x10/courses20-build.js).",
+ "courses": [
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "hwq-rural-emergency-medicine",
+   "name": "Rural Emergency Medicine workshop, Health Workforce Queensland",
+   "providers": [
+    {
+     "name": "Health Workforce Queensland",
+     "url": "https://www.healthworkforce.com.au/events",
+     "calendar": "https://www.healthworkforce.com.au/events",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "AU"
+   ],
+   "typicalLength": "2.5 days",
+   "formatEvidence": {
+    "sourceUrl": "https://www.healthworkforce.com.au/events",
+    "quote": "Health Workforce Queensland delivers Professional Development Workshops throughout the year, which are specifically targeted to remote and rural general practitioners.",
+    "lastVerified": "2026-12-06"
+   },
+   "relatedCourses": [],
+   "notes": "A practical two-and-a-half-day workshop for remote and rural GPs led by emergency physicians: the critically ill patient, cardiac emergencies, CPR, ECGs and pacing, paediatric and obstetric emergencies, airway management and emergency procedures, orthopaedics and trauma, with case-based learning, skills stations and simulation. The page says it is eligible for the ACRRM and RACGP Rural Procedural Training Grant (emergency medicine) and is BLS (not ALS) accredited. For remote and rural general practitioners (Health Workforce Queensland's workshops are targeted to them); submitted for ACRRM and RACGP CPD accreditation. Dates and town from the 2027 workshop calendar and the workshop's own page.",
+   "lastVerified": "2026-12-06"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "hwq-emergency-mental-health",
+   "name": "Emergency Mental Health Workshop, Health Workforce Queensland",
+   "providers": [
+    {
+     "name": "Health Workforce Queensland",
+     "url": "https://www.healthworkforce.com.au/events",
+     "calendar": "https://www.healthworkforce.com.au/events",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "AU"
+   ],
+   "typicalLength": "2 days",
+   "formatEvidence": {
+    "sourceUrl": "https://www.healthworkforce.com.au/events",
+    "quote": "Health Workforce Queensland delivers Professional Development Workshops throughout the year, which are specifically targeted to remote and rural general practitioners.",
+    "lastVerified": "2026-12-06"
+   },
+   "relatedCourses": [],
+   "notes": "A practical two-day workshop for rural GPs and rural generalists, taught by psychiatrists and a rural generalist: mental state examination, suicide and violence risk, acute crisis management, alcohol and other drug presentations, and the legal and ethical side of mental health emergencies. The page says it is eligible for the ACRRM and RACGP Rural Procedural Training Grant (emergency medicine or emergency mental health). For remote and rural general practitioners (Health Workforce Queensland's workshops are targeted to them); submitted for ACRRM and RACGP CPD accreditation. Dates and town from the 2027 workshop calendar and the workshop's own page.",
+   "lastVerified": "2026-12-06"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "hwq-skin-cancer-workshop",
+   "name": "Skin Cancer Workshop, Health Workforce Queensland",
+   "providers": [
+    {
+     "name": "Health Workforce Queensland",
+     "url": "https://www.healthworkforce.com.au/events",
+     "calendar": "https://www.healthworkforce.com.au/events",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "AU"
+   ],
+   "typicalLength": "2 days",
+   "formatEvidence": {
+    "sourceUrl": "https://www.healthworkforce.com.au/events",
+    "quote": "Health Workforce Queensland delivers Professional Development Workshops throughout the year, which are specifically targeted to remote and rural general practitioners.",
+    "lastVerified": "2026-12-06"
+   },
+   "relatedCourses": [],
+   "notes": "A practical two-day workshop for rural GPs, taught by a dermatologist and a plastic surgeon: skin examination, dermoscopy, biopsy techniques and elliptical excision and closure, with supervised practical sessions. The page says it is eligible for the RACGP Rural Procedural Training Grant (surgery). For remote and rural general practitioners (Health Workforce Queensland's workshops are targeted to them); submitted for ACRRM and RACGP CPD accreditation. Dates and town from the 2027 workshop calendar and the workshop's own page.",
+   "lastVerified": "2026-12-06"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "sims-pleural-disease-thoracic-ultrasound-workshop",
+   "name": "SingHealth Pleural Disease and Thoracic Ultrasound Workshop, SingHealth SIMS",
+   "providers": [
+    {
+     "name": "SingHealth Duke-NUS Institute for Medical Simulation (SIMS), SingHealth Academy",
+     "url": "https://www.singhealthacademy.edu.sg/sims/events-programmes/academia.html",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "SG"
+   ],
+   "typicalLength": "2.5 days",
+   "formatEvidence": {
+    "sourceUrl": "https://www.singhealthacademy.edu.sg/sims/events-programmes/academia/Singhealth-Pleural-Disease-and-Thoracic-Ultrasound-Workshop.html",
+    "quote": "Practitioners with an interest in pleural and respiratory medicine, including physicians, trainees, residents, nurses and allied health professionals",
+    "lastVerified": "2026-12-06"
+   },
+   "relatedCourses": [],
+   "notes": "A 2.5-day workshop in pleural medicine: lectures and case discussions with small-group hands-on thoracic ultrasound and pleural procedures (thoracoscopy, indwelling pleural catheter insertion, image-guided pleural biopsy), taught by respiratory, radiology, cardiothoracic and oncology faculty; for physicians, trainees and residents in respiratory, general, emergency and critical care medicine, thoracic surgery and oncology, and for nurses and allied health staff. Dates, fee and venue from the course's SIMS page.",
+   "lastVerified": "2026-12-06"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "sims-basic-surgical-skills-workshop",
+   "name": "Basic Surgical Skills Workshop, SingHealth SIMS",
+   "providers": [
+    {
+     "name": "SingHealth Duke-NUS Institute for Medical Simulation (SIMS), SingHealth Academy",
+     "url": "https://www.singhealthacademy.edu.sg/sims/events-programmes/academia.html",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "SG"
+   ],
+   "typicalLength": "half day (after e-learning)",
+   "formatEvidence": {
+    "sourceUrl": "https://www.singhealthacademy.edu.sg/sims/events-programmes/academia/basic-surgical-skills.html",
+    "quote": "House Officers, Residents, Medical Officers Clinicians who seek to equip themselves with good basic surgical techniques.",
+    "lastVerified": "2026-12-06"
+   },
+   "relatedCourses": [],
+   "notes": "SingHealth's basic surgical skills workshop (running since 2009): pre-course e-learning, then demonstrations and hands-on practice of basic surgical techniques on synthetic models, pork tissue and laparoscopic simulators, taught by surgeons; recommended for surgical residents (general surgery, orthopaedics, ENT, O&G, hand, plastic surgery and urology), house officers and medical officers. SingHealth surgical trainees have priority. Not the RCS England intercollegiate BSS course. Dates, fee and venue from the course's SIMS page.",
+   "lastVerified": "2026-12-06"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "aos-basic-operative-surgical-course",
+   "name": "Basic Operative Surgical Course (BOS-c), Academy of Sciences (Saudi Arabia)",
+   "providers": [
+    {
+     "name": "Academy of Sciences (AOS), Saudi Arabia",
+     "url": "https://www.aos-ksa.com/en/course/194",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "SA"
+   ],
+   "typicalLength": "2 days",
+   "formatEvidence": {
+    "sourceUrl": "https://www.aos-ksa.com/en/course/194",
+    "quote": "Target Audience: | Emergency physicians | Residents of all specialties",
+    "lastVerified": "2026-12-06"
+   },
+   "relatedCourses": [],
+   "notes": "A two-day hands-on course in basic surgical techniques (instruments, knots, suturing, wound and skin procedures) taught by senior surgeons; for emergency physicians, residents of all specialties, obstetrics and gynaecology, interns and other health practitioners. Accredited by Academy of Sciences (as the page states). Dates and city from the course page; the page's prices are not given because it prints no currency.",
+   "lastVerified": "2026-12-06"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "aos-atom",
+   "name": "Advanced Trauma Operative Management (ATOM), Academy of Sciences (Saudi Arabia)",
+   "certifyingBody": "American College of Surgeons",
+   "providers": [
+    {
+     "name": "Academy of Sciences (AOS), Saudi Arabia",
+     "url": "https://www.aos-ksa.com/en/course/253",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "SA"
+   ],
+   "typicalLength": "1 day",
+   "formatEvidence": {
+    "sourceUrl": "https://www.aos-ksa.com/en/course/253",
+    "quote": "The Advanced Trauma Operative Management (ATOM), the course is designed for | surgeons to increase their surgical competency and confidence when operating on",
+    "lastVerified": "2026-12-06"
+   },
+   "relatedCourses": [],
+   "notes": "The American College of Surgeons' ATOM course: lectures and an animal lab in which each surgeon identifies and manages 12 penetrating thoracic and abdominal injuries with a 1:1 instructor ratio; for senior surgical residents, registrars, trauma fellows and general and subspecialty surgeons. Accredited by Academy of Sciences and American College of Surgeons (as the page states). Dates and city from the course page; the page's prices are not given because it prints no currency.",
+   "lastVerified": "2026-12-06"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "aos-pocus",
+   "name": "Point of Care Ultrasound (POCUS) Course, Academy of Sciences (Saudi Arabia)",
+   "providers": [
+    {
+     "name": "Academy of Sciences (AOS), Saudi Arabia",
+     "url": "https://www.aos-ksa.com/en/course/348",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "SA"
+   ],
+   "typicalLength": "2 days",
+   "formatEvidence": {
+    "sourceUrl": "https://www.aos-ksa.com/en/course/348",
+    "quote": "Target Audience: | Emergency Physicians | General Practitioners | General Surgeons | Anesthesiologists",
+    "lastVerified": "2026-12-06"
+   },
+   "relatedCourses": [],
+   "notes": "A two-day point-of-care ultrasound course (8 am to 5:30 pm) for emergency physicians, general practitioners, general surgeons, anaesthesiologists and residents. Accredited by Academy of Sciences and Saudi Commission for Health Specialties (as the page states). Dates and city from the course page; the page's prices are not given because it prints no currency.",
+   "lastVerified": "2026-12-06"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "aos-basic-suturing-knotting",
+   "name": "Basic Suturing and Knotting Course, Academy of Sciences (Saudi Arabia)",
+   "providers": [
+    {
+     "name": "Academy of Sciences (AOS), Saudi Arabia",
+     "url": "https://www.aos-ksa.com/en/course/85",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "SA"
+   ],
+   "typicalLength": "1 day",
+   "formatEvidence": {
+    "sourceUrl": "https://www.aos-ksa.com/en/course/85",
+    "quote": "Target Audience | Medical Students | Interns | Residents",
+    "lastVerified": "2026-12-06"
+   },
+   "relatedCourses": [],
+   "notes": "A one-day workshop in basic knotting and suturing taught by board-certified surgeons; for interns and residents (also medical students, dentists and nurses). Accredited by Academy of Sciences and Saudi Commission for Health Specialties (as the page states). Dates and city from the course page; the page's prices are not given because it prints no currency.",
+   "lastVerified": "2026-12-06"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "aos-sha-nrp",
+   "name": "Neonatal Resuscitation Program (SHA NRP), Saudi Heart Association, at the Academy of Sciences (Saudi Arabia)",
+   "providers": [
+    {
+     "name": "Academy of Sciences (AOS), Saudi Arabia",
+     "url": "https://www.aos-ksa.com/en/course/507",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "SA"
+   ],
+   "typicalLength": "1 day",
+   "formatEvidence": {
+    "sourceUrl": "https://www.aos-ksa.com/en/course/507",
+    "quote": "is intended to all healthcare professionals who are involved in the care of critically or seriously ill neonates including neonatologists",
+    "lastVerified": "2026-12-06"
+   },
+   "relatedCourses": [],
+   "notes": "The Saudi Heart Association's neonatal resuscitation provider course (four modules) for professionals who care for critically ill newborns, including neonatologists, paramedics, respiratory therapists and nurses. Accredited by Saudi Heart Association (as the page states). Dates and city from the course page; the page's prices are not given because it prints no currency.",
+   "lastVerified": "2026-12-06"
+  }
+ ]
+}

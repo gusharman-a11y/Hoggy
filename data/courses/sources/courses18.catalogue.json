@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-03",
+ "generated": "2026-12-06",
  "note": "Courses wave 18 (1 Dec 2026): course sessions read from providers' own pages (tools/courses/x10/courses18-build.js).",
  "courses": [
   {
@@ -25,12 +25,276 @@
     "aha-acls"
    ],
    "notes": "KACPR's own advanced life support course for health professionals, developed, certified and quality-assured by the Korean Association of Cardiopulmonary Resuscitation; KACPR's course page lists doctors first among those who may take it. Taught in Korean at hospitals and training centres. Dates, audience, fee and site from each course's page on KACPR's schedule. Only runs whose audience names doctors and is not a closed group (one hospital's staff, one college's students) are listed, and only where the city is stated (a metropolitan-city tag or the venue address).",
-   "lastVerified": "2026-12-03",
+   "lastVerified": "2026-12-06",
    "formatEvidence": {
     "sourceUrl": "https://www.kacpr.org/page/page.php?category_idx=1&category1_code=1247206237&category2_code=1528172801&page_idx=1109",
     "quote": "의사, 치과의사, 간호사, 1급 응급구조사, 간호학과/응급구조학과 교수, 의학과(본과 3, 4학년), 간호과(최종학년), 응급구조과(최종학년) 학생",
     "lastVerified": "2026-12-01"
    }
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "efsumb-integrated-neuromuscular-ultrasound-electrodiagnostic-course",
+   "name": "Integrated Neuromuscular Ultrasound-Electrodiagnostic Course \"A Focus on Focal Mononeuropathies\" (EFSUMB-endorsed course)",
+   "certifyingBody": "European Federation of Societies for Ultrasound in Medicine and Biology (EFSUMB)",
+   "providers": [
+    {
+     "name": "Course organiser (EFSUMB-endorsed)",
+     "url": "https://efsumb.org/endorsed-courses/",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "GR"
+   ],
+   "typicalLength": "1 day",
+   "relatedCourses": [],
+   "notes": "An in-person ultrasound course endorsed by EFSUMB (European Federation of Societies for Ultrasound in Medicine and Biology), for doctors who perform ultrasound in this field. Date and venue from EFSUMB's endorsed-courses list.",
+   "lastVerified": "2026-12-06"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "efsumb-musculoskeletal-ultrasound-in-sports-medicine-and-degenerati",
+   "name": "Musculoskeletal Ultrasound in Sports Medicine and Degenerative Diseases (EFSUMB-endorsed course)",
+   "certifyingBody": "European Federation of Societies for Ultrasound in Medicine and Biology (EFSUMB)",
+   "providers": [
+    {
+     "name": "Course organiser (EFSUMB-endorsed)",
+     "url": "https://efsumb.org/endorsed-courses/",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "GR"
+   ],
+   "typicalLength": "1 day",
+   "relatedCourses": [],
+   "notes": "An in-person ultrasound course endorsed by EFSUMB (European Federation of Societies for Ultrasound in Medicine and Biology), for doctors who perform ultrasound in this field. Date and venue from EFSUMB's endorsed-courses list.",
+   "lastVerified": "2026-12-06"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "efsumb-intensive-breast-ultrasound-course-the-compact-refresher-for",
+   "name": "Intensive Breast Ultrasound Course – The Compact Refresher for Radiologists and Gynecologists (EFSUMB-endorsed course)",
+   "certifyingBody": "European Federation of Societies for Ultrasound in Medicine and Biology (EFSUMB)",
+   "providers": [
+    {
+     "name": "Course organiser (EFSUMB-endorsed)",
+     "url": "https://efsumb.org/endorsed-courses/",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "GR"
+   ],
+   "typicalLength": "1 day",
+   "relatedCourses": [],
+   "notes": "An in-person ultrasound course endorsed by EFSUMB (European Federation of Societies for Ultrasound in Medicine and Biology), for doctors who perform ultrasound in this field (radiologists and gynaecologists). Date and venue from EFSUMB's endorsed-courses list.",
+   "lastVerified": "2026-12-06"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "efsumb-mastering-vascular-ultrasound-ultrasound-in-polymyalgia-rheu",
+   "name": "Mastering Vascular Ultrasound – Ultrasound in Polymyalgia Rheumatica (PMR) and Giant Cell Arteritis (GCA) (EFSUMB-endorsed course)",
+   "certifyingBody": "European Federation of Societies for Ultrasound in Medicine and Biology (EFSUMB)",
+   "providers": [
+    {
+     "name": "Course organiser (EFSUMB-endorsed)",
+     "url": "https://efsumb.org/endorsed-courses/",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "GR"
+   ],
+   "typicalLength": "1 day",
+   "relatedCourses": [],
+   "notes": "An in-person ultrasound course endorsed by EFSUMB (European Federation of Societies for Ultrasound in Medicine and Biology), for doctors who perform ultrasound in this field. Date and venue from EFSUMB's endorsed-courses list.",
+   "lastVerified": "2026-12-06"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "efsumb-modern-urological-ultrasound-and-precision-prostate-imaging",
+   "name": "Modern Urological Ultrasound and Precision Prostate Imaging from Fundamentals to MRI Fusion, Micro-US and Robotic Navigation (EFSUMB-endorsed course)",
+   "certifyingBody": "European Federation of Societies for Ultrasound in Medicine and Biology (EFSUMB)",
+   "providers": [
+    {
+     "name": "Course organiser (EFSUMB-endorsed)",
+     "url": "https://efsumb.org/endorsed-courses/",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "GR"
+   ],
+   "typicalLength": "1 day",
+   "relatedCourses": [],
+   "notes": "An in-person ultrasound course endorsed by EFSUMB (European Federation of Societies for Ultrasound in Medicine and Biology), for doctors who perform ultrasound in this field. Date and venue from EFSUMB's endorsed-courses list.",
+   "lastVerified": "2026-12-06"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "efsumb-chest-ultrasound-transthoracic",
+   "name": "Chest Ultrasound – Transthoracic (EFSUMB-endorsed course)",
+   "certifyingBody": "European Federation of Societies for Ultrasound in Medicine and Biology (EFSUMB)",
+   "providers": [
+    {
+     "name": "Course organiser (EFSUMB-endorsed)",
+     "url": "https://efsumb.org/endorsed-courses/",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "GR"
+   ],
+   "typicalLength": "1 day",
+   "relatedCourses": [],
+   "notes": "An in-person ultrasound course endorsed by EFSUMB (European Federation of Societies for Ultrasound in Medicine and Biology), for doctors who perform ultrasound in this field. Date and venue from EFSUMB's endorsed-courses list.",
+   "lastVerified": "2026-12-06"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "efsumb-musculosketetal-elastography-in-athletic-medicine-from-muscl",
+   "name": "Musculosketetal elastography in athletic medicine: from muscle to tendon injuries (EFSUMB-endorsed course)",
+   "certifyingBody": "European Federation of Societies for Ultrasound in Medicine and Biology (EFSUMB)",
+   "providers": [
+    {
+     "name": "Course organiser (EFSUMB-endorsed)",
+     "url": "https://efsumb.org/endorsed-courses/",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "GR"
+   ],
+   "typicalLength": "1 day",
+   "relatedCourses": [],
+   "notes": "An in-person ultrasound course endorsed by EFSUMB (European Federation of Societies for Ultrasound in Medicine and Biology), for doctors who perform ultrasound in this field. Date and venue from EFSUMB's endorsed-courses list.",
+   "lastVerified": "2026-12-06"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "efsumb-ultrasound-guided-botulinum-toxin-injections-in-spasticity-a",
+   "name": "Ultrasound-Guided Botulinum Toxin Injections in Spasticity and Dystonia (EFSUMB-endorsed course)",
+   "certifyingBody": "European Federation of Societies for Ultrasound in Medicine and Biology (EFSUMB)",
+   "providers": [
+    {
+     "name": "Course organiser (EFSUMB-endorsed)",
+     "url": "https://efsumb.org/endorsed-courses/",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "GR"
+   ],
+   "typicalLength": "1 day",
+   "relatedCourses": [],
+   "notes": "An in-person ultrasound course endorsed by EFSUMB (European Federation of Societies for Ultrasound in Medicine and Biology), for doctors who perform ultrasound in this field. Date and venue from EFSUMB's endorsed-courses list.",
+   "lastVerified": "2026-12-06"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "efsumb-ultrasound-guided-minimally-invasive-surgery-in-entrapment-n",
+   "name": "Ultrasound guided minimally invasive surgery in entrapment neuropathies (EFSUMB-endorsed course)",
+   "certifyingBody": "European Federation of Societies for Ultrasound in Medicine and Biology (EFSUMB)",
+   "providers": [
+    {
+     "name": "Course organiser (EFSUMB-endorsed)",
+     "url": "https://efsumb.org/endorsed-courses/",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "GR"
+   ],
+   "typicalLength": "1 day",
+   "relatedCourses": [],
+   "notes": "An in-person ultrasound course endorsed by EFSUMB (European Federation of Societies for Ultrasound in Medicine and Biology), for doctors who perform ultrasound in this field. Date and venue from EFSUMB's endorsed-courses list.",
+   "lastVerified": "2026-12-06"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "efsumb-liverpool-head-neck-ultrasound-course",
+   "name": "Liverpool Head & Neck Ultrasound Course (EFSUMB-endorsed course)",
+   "certifyingBody": "European Federation of Societies for Ultrasound in Medicine and Biology (EFSUMB)",
+   "providers": [
+    {
+     "name": "Course organiser (EFSUMB-endorsed)",
+     "url": "https://efsumb.org/endorsed-courses/",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "GB"
+   ],
+   "typicalLength": "2 days",
+   "relatedCourses": [],
+   "notes": "An in-person ultrasound course endorsed by EFSUMB (European Federation of Societies for Ultrasound in Medicine and Biology), for doctors who perform ultrasound in this field. Date and venue from EFSUMB's endorsed-courses list.",
+   "lastVerified": "2026-12-06"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "efsumb-denta-x-aarhus-university-hospital-head-neck-ultrasound-cour",
+   "name": "The 9th DENTA X Aarhus University Hospital Head & Neck Ultrasound Course (EFSUMB-endorsed course)",
+   "certifyingBody": "European Federation of Societies for Ultrasound in Medicine and Biology (EFSUMB)",
+   "providers": [
+    {
+     "name": "Course organiser (EFSUMB-endorsed)",
+     "url": "https://efsumb.org/endorsed-courses/",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "DK"
+   ],
+   "typicalLength": "2 days",
+   "relatedCourses": [],
+   "notes": "An in-person ultrasound course endorsed by EFSUMB (European Federation of Societies for Ultrasound in Medicine and Biology), for doctors who perform ultrasound in this field. Date and venue from EFSUMB's endorsed-courses list.",
+   "lastVerified": "2026-12-06"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "efsumb-interventional-ultrasound",
+   "name": "Interventional Ultrasound (Euroson School, EFSUMB)",
+   "certifyingBody": "European Federation of Societies for Ultrasound in Medicine and Biology (EFSUMB)",
+   "providers": [
+    {
+     "name": "EFSUMB",
+     "url": "https://efsumb.org/euroson-schools",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "DE"
+   ],
+   "typicalLength": "3 days",
+   "relatedCourses": [],
+   "notes": "A Euroson School: EFSUMB's own in-person postgraduate ultrasound course for doctors who perform ultrasound. Dates and city from EFSUMB's Euroson Schools list.",
+   "lastVerified": "2026-12-06"
   },
   {
    "cpdHours": 0,
@@ -617,270 +881,6 @@
    },
    "relatedCourses": [],
    "notes": "A two-day hands-on workshop in resuscitative and life-saving procedures for emergency and trauma doctors, developed by the National Trauma Research Institute at The Alfred with Monash University; these runs are held in Europe. Dates from The Alfred's events listing, which tags them emergency & trauma education.",
-   "lastVerified": "2026-12-01"
-  },
-  {
-   "cpdHours": 0,
-   "verified": true,
-   "cpdNote": "check provider",
-   "id": "efsumb-integrated-neuromuscular-ultrasound-electrodiagnostic-course",
-   "name": "Integrated Neuromuscular Ultrasound-Electrodiagnostic Course \"A Focus on Focal Mononeuropathies\" (EFSUMB-endorsed course)",
-   "certifyingBody": "European Federation of Societies for Ultrasound in Medicine and Biology (EFSUMB)",
-   "providers": [
-    {
-     "name": "Course organiser (EFSUMB-endorsed)",
-     "url": "https://efsumb.org/endorsed-courses/",
-     "verified": true
-    }
-   ],
-   "countries": [
-    "GR"
-   ],
-   "typicalLength": "1 day",
-   "relatedCourses": [],
-   "notes": "An in-person ultrasound course endorsed by EFSUMB (European Federation of Societies for Ultrasound in Medicine and Biology), for doctors who perform ultrasound in this field. Date and venue from EFSUMB's endorsed-courses list.",
-   "lastVerified": "2026-12-01"
-  },
-  {
-   "cpdHours": 0,
-   "verified": true,
-   "cpdNote": "check provider",
-   "id": "efsumb-musculoskeletal-ultrasound-in-sports-medicine-and-degenerati",
-   "name": "Musculoskeletal Ultrasound in Sports Medicine and Degenerative Diseases (EFSUMB-endorsed course)",
-   "certifyingBody": "European Federation of Societies for Ultrasound in Medicine and Biology (EFSUMB)",
-   "providers": [
-    {
-     "name": "Course organiser (EFSUMB-endorsed)",
-     "url": "https://efsumb.org/endorsed-courses/",
-     "verified": true
-    }
-   ],
-   "countries": [
-    "GR"
-   ],
-   "typicalLength": "1 day",
-   "relatedCourses": [],
-   "notes": "An in-person ultrasound course endorsed by EFSUMB (European Federation of Societies for Ultrasound in Medicine and Biology), for doctors who perform ultrasound in this field. Date and venue from EFSUMB's endorsed-courses list.",
-   "lastVerified": "2026-12-01"
-  },
-  {
-   "cpdHours": 0,
-   "verified": true,
-   "cpdNote": "check provider",
-   "id": "efsumb-intensive-breast-ultrasound-course-the-compact-refresher-for",
-   "name": "Intensive Breast Ultrasound Course – The Compact Refresher for Radiologists and Gynecologists (EFSUMB-endorsed course)",
-   "certifyingBody": "European Federation of Societies for Ultrasound in Medicine and Biology (EFSUMB)",
-   "providers": [
-    {
-     "name": "Course organiser (EFSUMB-endorsed)",
-     "url": "https://efsumb.org/endorsed-courses/",
-     "verified": true
-    }
-   ],
-   "countries": [
-    "GR"
-   ],
-   "typicalLength": "1 day",
-   "relatedCourses": [],
-   "notes": "An in-person ultrasound course endorsed by EFSUMB (European Federation of Societies for Ultrasound in Medicine and Biology), for doctors who perform ultrasound in this field (radiologists and gynaecologists). Date and venue from EFSUMB's endorsed-courses list.",
-   "lastVerified": "2026-12-01"
-  },
-  {
-   "cpdHours": 0,
-   "verified": true,
-   "cpdNote": "check provider",
-   "id": "efsumb-mastering-vascular-ultrasound-ultrasound-in-polymyalgia-rheu",
-   "name": "Mastering Vascular Ultrasound – Ultrasound in Polymyalgia Rheumatica (PMR) and Giant Cell Arteritis (GCA) (EFSUMB-endorsed course)",
-   "certifyingBody": "European Federation of Societies for Ultrasound in Medicine and Biology (EFSUMB)",
-   "providers": [
-    {
-     "name": "Course organiser (EFSUMB-endorsed)",
-     "url": "https://efsumb.org/endorsed-courses/",
-     "verified": true
-    }
-   ],
-   "countries": [
-    "GR"
-   ],
-   "typicalLength": "1 day",
-   "relatedCourses": [],
-   "notes": "An in-person ultrasound course endorsed by EFSUMB (European Federation of Societies for Ultrasound in Medicine and Biology), for doctors who perform ultrasound in this field. Date and venue from EFSUMB's endorsed-courses list.",
-   "lastVerified": "2026-12-01"
-  },
-  {
-   "cpdHours": 0,
-   "verified": true,
-   "cpdNote": "check provider",
-   "id": "efsumb-modern-urological-ultrasound-and-precision-prostate-imaging",
-   "name": "Modern Urological Ultrasound and Precision Prostate Imaging from Fundamentals to MRI Fusion, Micro-US and Robotic Navigation (EFSUMB-endorsed course)",
-   "certifyingBody": "European Federation of Societies for Ultrasound in Medicine and Biology (EFSUMB)",
-   "providers": [
-    {
-     "name": "Course organiser (EFSUMB-endorsed)",
-     "url": "https://efsumb.org/endorsed-courses/",
-     "verified": true
-    }
-   ],
-   "countries": [
-    "GR"
-   ],
-   "typicalLength": "1 day",
-   "relatedCourses": [],
-   "notes": "An in-person ultrasound course endorsed by EFSUMB (European Federation of Societies for Ultrasound in Medicine and Biology), for doctors who perform ultrasound in this field. Date and venue from EFSUMB's endorsed-courses list.",
-   "lastVerified": "2026-12-01"
-  },
-  {
-   "cpdHours": 0,
-   "verified": true,
-   "cpdNote": "check provider",
-   "id": "efsumb-chest-ultrasound-transthoracic",
-   "name": "Chest Ultrasound – Transthoracic (EFSUMB-endorsed course)",
-   "certifyingBody": "European Federation of Societies for Ultrasound in Medicine and Biology (EFSUMB)",
-   "providers": [
-    {
-     "name": "Course organiser (EFSUMB-endorsed)",
-     "url": "https://efsumb.org/endorsed-courses/",
-     "verified": true
-    }
-   ],
-   "countries": [
-    "GR"
-   ],
-   "typicalLength": "1 day",
-   "relatedCourses": [],
-   "notes": "An in-person ultrasound course endorsed by EFSUMB (European Federation of Societies for Ultrasound in Medicine and Biology), for doctors who perform ultrasound in this field. Date and venue from EFSUMB's endorsed-courses list.",
-   "lastVerified": "2026-12-01"
-  },
-  {
-   "cpdHours": 0,
-   "verified": true,
-   "cpdNote": "check provider",
-   "id": "efsumb-musculosketetal-elastography-in-athletic-medicine-from-muscl",
-   "name": "Musculosketetal elastography in athletic medicine: from muscle to tendon injuries (EFSUMB-endorsed course)",
-   "certifyingBody": "European Federation of Societies for Ultrasound in Medicine and Biology (EFSUMB)",
-   "providers": [
-    {
-     "name": "Course organiser (EFSUMB-endorsed)",
-     "url": "https://efsumb.org/endorsed-courses/",
-     "verified": true
-    }
-   ],
-   "countries": [
-    "GR"
-   ],
-   "typicalLength": "1 day",
-   "relatedCourses": [],
-   "notes": "An in-person ultrasound course endorsed by EFSUMB (European Federation of Societies for Ultrasound in Medicine and Biology), for doctors who perform ultrasound in this field. Date and venue from EFSUMB's endorsed-courses list.",
-   "lastVerified": "2026-12-01"
-  },
-  {
-   "cpdHours": 0,
-   "verified": true,
-   "cpdNote": "check provider",
-   "id": "efsumb-ultrasound-guided-botulinum-toxin-injections-in-spasticity-a",
-   "name": "Ultrasound-Guided Botulinum Toxin Injections in Spasticity and Dystonia (EFSUMB-endorsed course)",
-   "certifyingBody": "European Federation of Societies for Ultrasound in Medicine and Biology (EFSUMB)",
-   "providers": [
-    {
-     "name": "Course organiser (EFSUMB-endorsed)",
-     "url": "https://efsumb.org/endorsed-courses/",
-     "verified": true
-    }
-   ],
-   "countries": [
-    "GR"
-   ],
-   "typicalLength": "1 day",
-   "relatedCourses": [],
-   "notes": "An in-person ultrasound course endorsed by EFSUMB (European Federation of Societies for Ultrasound in Medicine and Biology), for doctors who perform ultrasound in this field. Date and venue from EFSUMB's endorsed-courses list.",
-   "lastVerified": "2026-12-01"
-  },
-  {
-   "cpdHours": 0,
-   "verified": true,
-   "cpdNote": "check provider",
-   "id": "efsumb-ultrasound-guided-minimally-invasive-surgery-in-entrapment-n",
-   "name": "Ultrasound guided minimally invasive surgery in entrapment neuropathies (EFSUMB-endorsed course)",
-   "certifyingBody": "European Federation of Societies for Ultrasound in Medicine and Biology (EFSUMB)",
-   "providers": [
-    {
-     "name": "Course organiser (EFSUMB-endorsed)",
-     "url": "https://efsumb.org/endorsed-courses/",
-     "verified": true
-    }
-   ],
-   "countries": [
-    "GR"
-   ],
-   "typicalLength": "1 day",
-   "relatedCourses": [],
-   "notes": "An in-person ultrasound course endorsed by EFSUMB (European Federation of Societies for Ultrasound in Medicine and Biology), for doctors who perform ultrasound in this field. Date and venue from EFSUMB's endorsed-courses list.",
-   "lastVerified": "2026-12-01"
-  },
-  {
-   "cpdHours": 0,
-   "verified": true,
-   "cpdNote": "check provider",
-   "id": "efsumb-liverpool-head-neck-ultrasound-course",
-   "name": "Liverpool Head & Neck Ultrasound Course (EFSUMB-endorsed course)",
-   "certifyingBody": "European Federation of Societies for Ultrasound in Medicine and Biology (EFSUMB)",
-   "providers": [
-    {
-     "name": "Course organiser (EFSUMB-endorsed)",
-     "url": "https://efsumb.org/endorsed-courses/",
-     "verified": true
-    }
-   ],
-   "countries": [
-    "GB"
-   ],
-   "typicalLength": "2 days",
-   "relatedCourses": [],
-   "notes": "An in-person ultrasound course endorsed by EFSUMB (European Federation of Societies for Ultrasound in Medicine and Biology), for doctors who perform ultrasound in this field. Date and venue from EFSUMB's endorsed-courses list.",
-   "lastVerified": "2026-12-01"
-  },
-  {
-   "cpdHours": 0,
-   "verified": true,
-   "cpdNote": "check provider",
-   "id": "efsumb-denta-x-aarhus-university-hospital-head-neck-ultrasound-cour",
-   "name": "The 9th DENTA X Aarhus University Hospital Head & Neck Ultrasound Course (EFSUMB-endorsed course)",
-   "certifyingBody": "European Federation of Societies for Ultrasound in Medicine and Biology (EFSUMB)",
-   "providers": [
-    {
-     "name": "Course organiser (EFSUMB-endorsed)",
-     "url": "https://efsumb.org/endorsed-courses/",
-     "verified": true
-    }
-   ],
-   "countries": [
-    "DK"
-   ],
-   "typicalLength": "2 days",
-   "relatedCourses": [],
-   "notes": "An in-person ultrasound course endorsed by EFSUMB (European Federation of Societies for Ultrasound in Medicine and Biology), for doctors who perform ultrasound in this field. Date and venue from EFSUMB's endorsed-courses list.",
-   "lastVerified": "2026-12-01"
-  },
-  {
-   "cpdHours": 0,
-   "verified": true,
-   "cpdNote": "check provider",
-   "id": "efsumb-interventional-ultrasound",
-   "name": "Interventional Ultrasound (Euroson School, EFSUMB)",
-   "certifyingBody": "European Federation of Societies for Ultrasound in Medicine and Biology (EFSUMB)",
-   "providers": [
-    {
-     "name": "EFSUMB",
-     "url": "https://efsumb.org/euroson-schools",
-     "verified": true
-    }
-   ],
-   "countries": [
-    "DE"
-   ],
-   "typicalLength": "3 days",
-   "relatedCourses": [],
-   "notes": "A Euroson School: EFSUMB's own in-person postgraduate ultrasound course for doctors who perform ultrasound. Dates and city from EFSUMB's Euroson Schools list.",
    "lastVerified": "2026-12-01"
   },
   {

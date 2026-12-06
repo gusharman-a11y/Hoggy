@@ -1,7 +1,217 @@
 {
- "generated": "2026-12-03",
+ "generated": "2026-12-06",
  "note": "Courses wave 15 (30 Nov 2026): course sessions read from providers' own pages (tools/courses/x10/courses15-build.js).",
  "courses": [
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "auc-tdsc",
+   "name": "TDSC: Terror and Disaster Surgical Care (AUC / DGU)",
+   "certifyingBody": "AUC - Akademie der Unfallchirurgie GmbH (Deutsche Gesellschaft für Unfallchirurgie)",
+   "providers": [
+    {
+     "name": "AUC - Akademie der Unfallchirurgie",
+     "url": "https://kurse.auc-online.de/",
+     "calendar": "https://kurse.auc-online.de/terminuebersicht.html",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "DE"
+   ],
+   "typicalLength": "1–2 days",
+   "relatedCourses": [
+    "atls-acs"
+   ],
+   "notes": "Course of the German Trauma Society's academy on surgical decision-making in mass-casualty and terror incidents, for surgeons (part of the AUC \"Notfallchirurg\" curriculum). Dates, city, fee and venue from the AUC course overview; taught in German.",
+   "lastVerified": "2026-12-06"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "auc-orthoplastic",
+   "name": "Orthoplastic surgery modules (AUC)",
+   "certifyingBody": "AUC - Akademie der Unfallchirurgie GmbH (Deutsche Gesellschaft für Unfallchirurgie)",
+   "providers": [
+    {
+     "name": "AUC - Akademie der Unfallchirurgie",
+     "url": "https://kurse.auc-online.de/",
+     "calendar": "https://kurse.auc-online.de/terminuebersicht.html",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "DE"
+   ],
+   "typicalLength": "3 days",
+   "relatedCourses": [
+    "atls-acs"
+   ],
+   "notes": "Strategies and operative techniques for reconstructing complex bone and soft-tissue defects of the limbs; for trauma, orthopaedic and plastic surgeons. Dates, city, fee and venue from the AUC course overview; taught in German.",
+   "lastVerified": "2026-12-06"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "auc-txt",
+   "name": "TXT: thoracic trauma course with wet lab (AUC)",
+   "certifyingBody": "AUC - Akademie der Unfallchirurgie GmbH (Deutsche Gesellschaft für Unfallchirurgie)",
+   "providers": [
+    {
+     "name": "AUC - Akademie der Unfallchirurgie",
+     "url": "https://kurse.auc-online.de/",
+     "calendar": "https://kurse.auc-online.de/terminuebersicht.html",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "DE"
+   ],
+   "typicalLength": "1–2 days",
+   "relatedCourses": [
+    "atls-acs"
+   ],
+   "notes": "Thoracic trauma: theory, skills and wet-lab training for surgeons (\"für Chirurg:innen\"). Dates, city, fee and venue from the AUC course overview; taught in German.",
+   "lastVerified": "2026-12-06"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "auc-paediatric-trauma",
+   "name": "Paediatric trauma modules with osteosynthesis workshop (AUC / DGU)",
+   "certifyingBody": "AUC - Akademie der Unfallchirurgie GmbH (Deutsche Gesellschaft für Unfallchirurgie)",
+   "providers": [
+    {
+     "name": "AUC - Akademie der Unfallchirurgie",
+     "url": "https://kurse.auc-online.de/",
+     "calendar": "https://kurse.auc-online.de/terminuebersicht.html",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "DE"
+   ],
+   "typicalLength": "1–2 days",
+   "relatedCourses": [
+    "atls-acs"
+   ],
+   "notes": "Modular course in paediatric fracture care with hands-on osteosynthesis workshops, for trauma surgeons and orthopaedic surgeons. Dates, city, fee and venue from the AUC course overview; taught in German.",
+   "lastVerified": "2026-12-06"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "auc-geriatric-trauma-master",
+   "name": "Geriatric trauma master course (AUC / DGU)",
+   "certifyingBody": "AUC - Akademie der Unfallchirurgie GmbH (Deutsche Gesellschaft für Unfallchirurgie)",
+   "providers": [
+    {
+     "name": "AUC - Akademie der Unfallchirurgie",
+     "url": "https://kurse.auc-online.de/",
+     "calendar": "https://kurse.auc-online.de/terminuebersicht.html",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "DE"
+   ],
+   "typicalLength": "1–2 days",
+   "relatedCourses": [
+    "atls-acs"
+   ],
+   "notes": "Master course on orthogeriatric co-management and fracture care, in a version for trauma surgeons and one for geriatricians. Dates, city, fee and venue from the AUC course overview; taught in German.",
+   "lastVerified": "2026-12-06"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "auc-boah-airway",
+   "name": "BOAH airway course: airway management in HEMS, doctors' version (AUC)",
+   "certifyingBody": "AUC - Akademie der Unfallchirurgie GmbH (Deutsche Gesellschaft für Unfallchirurgie)",
+   "providers": [
+    {
+     "name": "AUC - Akademie der Unfallchirurgie",
+     "url": "https://kurse.auc-online.de/",
+     "calendar": "https://kurse.auc-online.de/terminuebersicht.html",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "DE"
+   ],
+   "typicalLength": "1 day",
+   "relatedCourses": [
+    "atls-acs"
+   ],
+   "notes": "One-day airway management course for prehospital and HEMS doctors (the page runs a separate version for paramedics and nurses, not listed here). Dates, city, fee and venue from the AUC course overview; taught in German.",
+   "lastVerified": "2026-12-06"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "auc-3t",
+   "name": "3T: Traumatic Arrest Team Training, doctors' version (AUC)",
+   "certifyingBody": "AUC - Akademie der Unfallchirurgie GmbH (Deutsche Gesellschaft für Unfallchirurgie)",
+   "providers": [
+    {
+     "name": "AUC - Akademie der Unfallchirurgie",
+     "url": "https://kurse.auc-online.de/",
+     "calendar": "https://kurse.auc-online.de/terminuebersicht.html",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "DE"
+   ],
+   "typicalLength": "1 day",
+   "relatedCourses": [
+    "atls-acs"
+   ],
+   "notes": "One-day team training in invasive emergency procedures for traumatic cardiac arrest, for doctors (the version for paramedics, HEMS crew and nurses is not listed here). Dates, city, fee and venue from the AUC course overview; taught in German.",
+   "lastVerified": "2026-12-06"
+  },
+  {
+   "cpdHours": 0,
+   "verified": true,
+   "cpdNote": "check provider",
+   "id": "jatec",
+   "name": "JATEC: Japan Advanced Trauma Evaluation and Care course",
+   "certifyingBody": "Japan Trauma Care and Research (JTCR) / Japanese Association for the Surgery of Trauma",
+   "providers": [
+    {
+     "name": "Japan Trauma Care and Research (JTCR)",
+     "url": "https://www.jtcr-jatec.org/jatec_stu_gaiyou.html",
+     "calendar": "https://www.jtcr-jatec.org/jatec_stu_sche.html",
+     "verified": true
+    }
+   ],
+   "countries": [
+    "JP"
+   ],
+   "typicalLength": "2 days (web seminar, then one in-person day a week later)",
+   "variants": {
+    "schedule-a": "A schedule: web seminar on a Saturday, in-person day the following Saturday",
+    "schedule-b": "B schedule: web seminar on a Saturday, in-person day the following Sunday"
+   },
+   "formatEvidence": {
+    "sourceUrl": "https://www.jtcr-jatec.org/jatec_stu_gaiyou.html",
+    "quote": "医師免許を有すること",
+    "lastVerified": "2026-11-30"
+   },
+   "relatedCourses": [
+    "atls",
+    "atls-acs"
+   ],
+   "notes": "Japan's initial trauma care course for doctors (the outline page requires a medical licence and says the course assumes some clinical experience). Since July 2022 day 1 is a web seminar and day 2 an in-person course (JTCR renewal notice, www.jtcr-jatec.org/jatec-renewal_220311.pdf). Dates and venue from the JTCR schedule page; courses whose venue is named only by prefecture and institution are left out. Taught in Japanese.",
+   "lastVerified": "2026-12-06"
+  },
   {
    "cpdHours": 0,
    "verified": true,
@@ -730,216 +940,6 @@
     "famus"
    ],
    "notes": "Ultrasound courses certified by the German Society for Ultrasound in Medicine (DEGUM) in its multi-level training scheme (basic, advanced and final courses, modules); DEGUM says its certified courses are aimed at doctors of the various specialties. Dates, format, venue and fee from each course's page on the Ultraschall-Akademie course portal; courses held online only are left out, and courses with theory online and practical exercises on site are marked. Taught in German unless the page says otherwise; the organiser is named on the course page.",
-   "lastVerified": "2026-11-30"
-  },
-  {
-   "cpdHours": 0,
-   "verified": true,
-   "cpdNote": "check provider",
-   "id": "auc-tdsc",
-   "name": "TDSC: Terror and Disaster Surgical Care (AUC / DGU)",
-   "certifyingBody": "AUC - Akademie der Unfallchirurgie GmbH (Deutsche Gesellschaft für Unfallchirurgie)",
-   "providers": [
-    {
-     "name": "AUC - Akademie der Unfallchirurgie",
-     "url": "https://kurse.auc-online.de/",
-     "calendar": "https://kurse.auc-online.de/terminuebersicht.html",
-     "verified": true
-    }
-   ],
-   "countries": [
-    "DE"
-   ],
-   "typicalLength": "1–2 days",
-   "relatedCourses": [
-    "atls-acs"
-   ],
-   "notes": "Course of the German Trauma Society's academy on surgical decision-making in mass-casualty and terror incidents, for surgeons (part of the AUC \"Notfallchirurg\" curriculum). Dates, city, fee and venue from the AUC course overview; taught in German.",
-   "lastVerified": "2026-11-30"
-  },
-  {
-   "cpdHours": 0,
-   "verified": true,
-   "cpdNote": "check provider",
-   "id": "auc-orthoplastic",
-   "name": "Orthoplastic surgery modules (AUC)",
-   "certifyingBody": "AUC - Akademie der Unfallchirurgie GmbH (Deutsche Gesellschaft für Unfallchirurgie)",
-   "providers": [
-    {
-     "name": "AUC - Akademie der Unfallchirurgie",
-     "url": "https://kurse.auc-online.de/",
-     "calendar": "https://kurse.auc-online.de/terminuebersicht.html",
-     "verified": true
-    }
-   ],
-   "countries": [
-    "DE"
-   ],
-   "typicalLength": "3 days",
-   "relatedCourses": [
-    "atls-acs"
-   ],
-   "notes": "Strategies and operative techniques for reconstructing complex bone and soft-tissue defects of the limbs; for trauma, orthopaedic and plastic surgeons. Dates, city, fee and venue from the AUC course overview; taught in German.",
-   "lastVerified": "2026-11-30"
-  },
-  {
-   "cpdHours": 0,
-   "verified": true,
-   "cpdNote": "check provider",
-   "id": "auc-txt",
-   "name": "TXT: thoracic trauma course with wet lab (AUC)",
-   "certifyingBody": "AUC - Akademie der Unfallchirurgie GmbH (Deutsche Gesellschaft für Unfallchirurgie)",
-   "providers": [
-    {
-     "name": "AUC - Akademie der Unfallchirurgie",
-     "url": "https://kurse.auc-online.de/",
-     "calendar": "https://kurse.auc-online.de/terminuebersicht.html",
-     "verified": true
-    }
-   ],
-   "countries": [
-    "DE"
-   ],
-   "typicalLength": "1–2 days",
-   "relatedCourses": [
-    "atls-acs"
-   ],
-   "notes": "Thoracic trauma: theory, skills and wet-lab training for surgeons (\"für Chirurg:innen\"). Dates, city, fee and venue from the AUC course overview; taught in German.",
-   "lastVerified": "2026-11-30"
-  },
-  {
-   "cpdHours": 0,
-   "verified": true,
-   "cpdNote": "check provider",
-   "id": "auc-paediatric-trauma",
-   "name": "Paediatric trauma modules with osteosynthesis workshop (AUC / DGU)",
-   "certifyingBody": "AUC - Akademie der Unfallchirurgie GmbH (Deutsche Gesellschaft für Unfallchirurgie)",
-   "providers": [
-    {
-     "name": "AUC - Akademie der Unfallchirurgie",
-     "url": "https://kurse.auc-online.de/",
-     "calendar": "https://kurse.auc-online.de/terminuebersicht.html",
-     "verified": true
-    }
-   ],
-   "countries": [
-    "DE"
-   ],
-   "typicalLength": "1–2 days",
-   "relatedCourses": [
-    "atls-acs"
-   ],
-   "notes": "Modular course in paediatric fracture care with hands-on osteosynthesis workshops, for trauma surgeons and orthopaedic surgeons. Dates, city, fee and venue from the AUC course overview; taught in German.",
-   "lastVerified": "2026-11-30"
-  },
-  {
-   "cpdHours": 0,
-   "verified": true,
-   "cpdNote": "check provider",
-   "id": "auc-geriatric-trauma-master",
-   "name": "Geriatric trauma master course (AUC / DGU)",
-   "certifyingBody": "AUC - Akademie der Unfallchirurgie GmbH (Deutsche Gesellschaft für Unfallchirurgie)",
-   "providers": [
-    {
-     "name": "AUC - Akademie der Unfallchirurgie",
-     "url": "https://kurse.auc-online.de/",
-     "calendar": "https://kurse.auc-online.de/terminuebersicht.html",
-     "verified": true
-    }
-   ],
-   "countries": [
-    "DE"
-   ],
-   "typicalLength": "1–2 days",
-   "relatedCourses": [
-    "atls-acs"
-   ],
-   "notes": "Master course on orthogeriatric co-management and fracture care, in a version for trauma surgeons and one for geriatricians. Dates, city, fee and venue from the AUC course overview; taught in German.",
-   "lastVerified": "2026-11-30"
-  },
-  {
-   "cpdHours": 0,
-   "verified": true,
-   "cpdNote": "check provider",
-   "id": "auc-boah-airway",
-   "name": "BOAH airway course: airway management in HEMS, doctors' version (AUC)",
-   "certifyingBody": "AUC - Akademie der Unfallchirurgie GmbH (Deutsche Gesellschaft für Unfallchirurgie)",
-   "providers": [
-    {
-     "name": "AUC - Akademie der Unfallchirurgie",
-     "url": "https://kurse.auc-online.de/",
-     "calendar": "https://kurse.auc-online.de/terminuebersicht.html",
-     "verified": true
-    }
-   ],
-   "countries": [
-    "DE"
-   ],
-   "typicalLength": "1 day",
-   "relatedCourses": [
-    "atls-acs"
-   ],
-   "notes": "One-day airway management course for prehospital and HEMS doctors (the page runs a separate version for paramedics and nurses, not listed here). Dates, city, fee and venue from the AUC course overview; taught in German.",
-   "lastVerified": "2026-11-30"
-  },
-  {
-   "cpdHours": 0,
-   "verified": true,
-   "cpdNote": "check provider",
-   "id": "auc-3t",
-   "name": "3T: Traumatic Arrest Team Training, doctors' version (AUC)",
-   "certifyingBody": "AUC - Akademie der Unfallchirurgie GmbH (Deutsche Gesellschaft für Unfallchirurgie)",
-   "providers": [
-    {
-     "name": "AUC - Akademie der Unfallchirurgie",
-     "url": "https://kurse.auc-online.de/",
-     "calendar": "https://kurse.auc-online.de/terminuebersicht.html",
-     "verified": true
-    }
-   ],
-   "countries": [
-    "DE"
-   ],
-   "typicalLength": "1 day",
-   "relatedCourses": [
-    "atls-acs"
-   ],
-   "notes": "One-day team training in invasive emergency procedures for traumatic cardiac arrest, for doctors (the version for paramedics, HEMS crew and nurses is not listed here). Dates, city, fee and venue from the AUC course overview; taught in German.",
-   "lastVerified": "2026-11-30"
-  },
-  {
-   "cpdHours": 0,
-   "verified": true,
-   "cpdNote": "check provider",
-   "id": "jatec",
-   "name": "JATEC: Japan Advanced Trauma Evaluation and Care course",
-   "certifyingBody": "Japan Trauma Care and Research (JTCR) / Japanese Association for the Surgery of Trauma",
-   "providers": [
-    {
-     "name": "Japan Trauma Care and Research (JTCR)",
-     "url": "https://www.jtcr-jatec.org/jatec_stu_gaiyou.html",
-     "calendar": "https://www.jtcr-jatec.org/jatec_stu_sche.html",
-     "verified": true
-    }
-   ],
-   "countries": [
-    "JP"
-   ],
-   "typicalLength": "2 days (web seminar, then one in-person day a week later)",
-   "variants": {
-    "schedule-a": "A schedule: web seminar on a Saturday, in-person day the following Saturday",
-    "schedule-b": "B schedule: web seminar on a Saturday, in-person day the following Sunday"
-   },
-   "formatEvidence": {
-    "sourceUrl": "https://www.jtcr-jatec.org/jatec_stu_gaiyou.html",
-    "quote": "医師免許を有すること",
-    "lastVerified": "2026-11-30"
-   },
-   "relatedCourses": [
-    "atls",
-    "atls-acs"
-   ],
-   "notes": "Japan's initial trauma care course for doctors (the outline page requires a medical licence and says the course assumes some clinical experience). Since July 2022 day 1 is a web seminar and day 2 an in-person course (JTCR renewal notice, www.jtcr-jatec.org/jatec-renewal_220311.pdf). Dates and venue from the JTCR schedule page; courses whose venue is named only by prefecture and institution are left out. Taught in Japanese.",
    "lastVerified": "2026-11-30"
   },
   {

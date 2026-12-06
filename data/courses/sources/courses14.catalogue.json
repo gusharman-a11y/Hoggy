@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-03",
+ "generated": "2026-12-06",
  "note": "Courses wave 14 (30 Nov 2026): course sessions read from providers' own pages (tools/courses/x10/courses14-build.js).",
  "courses": [
   {
@@ -28,6 +28,7 @@
     "CH",
     "CL",
     "CY",
+    "CZ",
     "DK",
     "EC",
     "ES",
@@ -67,7 +68,7 @@
     "erc-etc"
    ],
    "notes": "NAEMT's prehospital trauma course for EMS practitioners, nurses, physician assistants and physicians. Dates, city and training center from each course's NAEMT directory page; only courses marked \"Open to the public: Yes\" are listed. First-responder and instructor courses are not included.",
-   "lastVerified": "2026-12-03"
+   "lastVerified": "2026-12-06"
   },
   {
    "cpdHours": 0,
@@ -96,7 +97,6 @@
     "HN",
     "IT",
     "JP",
-    "KR",
     "MX",
     "NO",
     "PL",
@@ -110,7 +110,7 @@
     "refresher": "Refresher"
    },
    "notes": "NAEMT's assessment-based course on medical emergencies (EMS practitioners, nurses, physician assistants, physicians). Dates, city and training center from each course's NAEMT directory page; only courses open to the public are listed; instructor courses are not included.",
-   "lastVerified": "2026-12-03"
+   "lastVerified": "2026-12-06"
   },
   {
    "cpdHours": 0,
@@ -131,26 +131,31 @@
      "verified": true
     },
     {
-     "name": "ATLS India (course sites approved by ATLS India)",
-     "url": "https://www.atls.in/",
-     "calendar": "https://www.atls.in/coursecalenders.aspx?type=prov",
-     "verified": true
-    },
-    {
      "name": "AUC - Akademie der Unfallchirurgie (ATLS Germany)",
      "url": "https://kurse.auc-online.de/",
      "calendar": "https://kurse.auc-online.de/terminuebersicht.html",
      "verified": true
     },
     {
-     "name": "ATLS Sverige",
-     "url": "https://atls.se/",
-     "calendar": "https://atls.se/grundkurser/",
+     "name": "Academy of Sciences (AOS), Saudi Arabia (ACS-accredited ATLS course site)",
+     "url": "https://www.aos-ksa.com/en/course/73",
+     "verified": true
+    },
+    {
+     "name": "ATLS India (course sites approved by ATLS India)",
+     "url": "https://www.atls.in/",
+     "calendar": "https://www.atls.in/coursecalenders.aspx?type=prov",
      "verified": true
     },
     {
      "name": "Iowa hospital ATLS sites (University of Iowa Health Care CPSS; UnityPoint Health Iowa Methodist)",
      "url": "https://medicine.uiowa.edu/cpss/content/atls-information-page",
+     "verified": true
+    },
+    {
+     "name": "ATLS Sverige",
+     "url": "https://atls.se/",
+     "calendar": "https://atls.se/grundkurser/",
      "verified": true
     }
    ],
@@ -159,6 +164,7 @@
     "DE",
     "IE",
     "IN",
+    "SA",
     "SE",
     "US"
    ],
@@ -178,7 +184,7 @@
     "emst"
    ],
    "notes": "The ACS ATLS provider course as run by national chapters and course sites outside the UK (UK courses are under \"atls\", run by RCS England / RCSEd). RCSI says applicants must practise in Ireland and be registered with the Medical Council of Ireland. AUC (ATLS Germany) describes its provider course as \"Schockraummanagement für Ärzte aller Fachrichtungen\" (for doctors of all specialties).",
-   "lastVerified": "2026-12-03"
+   "lastVerified": "2026-12-06"
   },
   {
    "cpdHours": 0,

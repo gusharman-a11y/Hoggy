@@ -267,11 +267,32 @@ module.exports = ({ lines, has, html, warn }) => {
         seatsStatus: left ? 'open' : null, ...(left ? { availabilityText: left } : {}), languages: ['Swedish'],
         src: u, quote: `${pl} | ${dl}`, sourceKind: 'ATLS Sverige course page (Grundkurs: site, dates, fee, places left)' });
     }
+    /* courses wave 20: Academy of Sciences (AOS), Riyadh, an ACS-accredited ATLS course site (www.aos-ksa.com/en/course/N; see
+       courses20-aos.js): the provider course (11th edition), the hybrid course (day 1 online, day 2 on site) and the refresher. The
+       page names doctors and interns as the audience. Runs whose city cell is not a city we can name are left out. */
+    {
+      const aos = require('./courses20-aos');
+      for (const [n, variant] of [[73, 'full'], [89, 'hybrid'], [545, 'refresher']]) {
+        const u = `https://www.aos-ksa.com/en/course/${n}`; if (!has(u)) continue;
+        const L = lines(u), M = aos.meta(L);
+        if (!M.accredited.includes('American College of Surgeons') || M.attendance !== 'On-Site Courses') { warn(`aos ${n}: not an ACS-accredited on-site course`); continue; }
+        for (const r of aos.rows(L)) {
+          if (!r.city) { warn(`aos ${n}: city not named: ${r.cell}`); continue; }
+          atlsUsed.push('SA');
+          sess({ id: slug('atls-acs', variant === 'full' ? null : variant, 'sa', r.city, r.start, 'aos'), courseId: 'atls-acs', variant, provider: 'Academy of Sciences (AOS), Saudi Arabia (ACS-accredited ATLS course site)',
+            city: r.city, region: 'SA', country: 'SA', venueNote: 'the page names the city; the venue is sent to participants the day before', start: r.start, end: r.end, languages: ['English'],
+            ...(variant === 'hybrid' || r.hybrid ? { sessionNote: 'Hybrid: the first day is online (Zoom lectures, after 13 online modules), the second day is on site (skills and exam)' } : {}),
+            src: u, quote: [M.title, r.quote].join(' | '), sourceKind: 'Academy of Sciences (AOS) course page (accreditation, audience, available dates and city)', sourceRef: `aos:${n}:${r.start}:${r.city}`,
+            bookingUrlNote: 'book on the AOS course page' });
+        }
+      }
+    }
     if (atlsUsed.length) course({ id: 'atls-acs', name: 'Advanced Trauma Life Support (ATLS), American College of Surgeons programme (outside the UK)', certifyingBody: 'American College of Surgeons Committee on Trauma',
       providers: [{ name: 'RCSI (ATLS Ireland)', url: 'https://www.rcsi.com/online/find-a-course/cpd/a/d/advanced-trauma-life-support-provider-04-dublin', verified: true },
         { name: 'South Dakota Department of Health (SD Trauma Education)', url: SDU, verified: true },
         ...(atlsUsed.some(c => c === 'DE' || c === 'AT') ? [{ name: 'AUC - Akademie der Unfallchirurgie (ATLS Germany)', url: 'https://kurse.auc-online.de/', calendar: AUC, verified: true }] : []),
         ...(atlsUsed.includes('SE') ? [{ name: 'ATLS Sverige', url: 'https://atls.se/', calendar: 'https://atls.se/grundkurser/', verified: true }] : []),
+        ...(atlsUsed.includes('SA') ? [{ name: 'Academy of Sciences (AOS), Saudi Arabia (ACS-accredited ATLS course site)', url: 'https://www.aos-ksa.com/en/course/73', verified: true }] : []),
         ...(atlsUsed.includes('IN') ? [{ name: 'ATLS India (course sites approved by ATLS India)', url: 'https://www.atls.in/', calendar: 'https://www.atls.in/coursecalenders.aspx?type=prov', verified: true }] : []),
         ...(sessions.some(x => x.courseId === 'atls-acs' && x.region === 'IA') ? [{ name: 'Iowa hospital ATLS sites (University of Iowa Health Care CPSS; UnityPoint Health Iowa Methodist)', url: 'https://medicine.uiowa.edu/cpss/content/atls-information-page', verified: true }] : [])],
       countries: [...new Set(atlsUsed)].sort(), typicalLength: '2 days (India: 3 days; hybrid: online modules, then 1.5 days)',
@@ -377,7 +398,7 @@ module.exports = ({ lines, has, html, warn }) => {
   {
     const kacpr = require('./courses18-kacpr');
     const T = { AP: 'aha-acls', PP: 'aha-pals' };
-    for (const r of kacpr.rows({ html, lines, has, warn: () => {}, from: '2026-12-01', to: '2027-02-28' })) {
+    for (const r of kacpr.rows({ html, lines, has, warn: () => {}, from: '2026-12-01', to: '2027-05-31' })) {
       const id = T[r.code]; if (!id || !/Provider$/.test(r.name)) continue;
       const d = r.detail; if (!d || !kacpr.open(d.audience)) continue; /* closed groups (one hospital's staff, one college's students) and runs not naming doctors */
       const pm0 = d.period.match(/^(\d{4})\.(\d\d)\.(\d\d)(?: ~ (\d{4})\.(\d\d)\.(\d\d))?$/), pm = pm0 && (pm0[4] ? pm0 : [...pm0.slice(0, 4), pm0[1], pm0[2], pm0[3]]); if (!pm) continue;
@@ -388,6 +409,24 @@ module.exports = ({ lines, has, html, warn }) => {
         bookingUrlNote: 'KACPR course page (registration needs a KACPR account)',
         src: d.url, quote: d.quote, sourceKind: 'KACPR (AHA training center) course page: site, dates, audience', sourceRef: 'kacpr:' + r.ref,
         sessionNote: `Taught in Korean at a KACPR training site; KACPR is an AHA-authorised training center that oversees these training sites. ${kacpr.CITY[r.cityKo] ? `City from the site's tag [${r.cityKo}]` : 'City from the venue address'}` });
+    }
+  }
+
+  /* ================= Academy of Sciences (AOS), Saudi Arabia: AHA ACLS / PALS provider courses (courses wave 20) ================= */
+  {
+    const aos = require('./courses20-aos');
+    for (const [n, id] of [[83, 'aha-acls'], [84, 'aha-pals']]) {
+      const u = `https://www.aos-ksa.com/en/course/${n}`; if (!has(u)) continue;
+      const L = lines(u), M = aos.meta(L);
+      if (!M.accredited.includes('American Heart Association') || M.attendance !== 'On-Site Courses') { warn(`aos ${n}: not an AHA on-site course`); continue; }
+      for (const r of aos.rows(L)) {
+        if (!r.city) { warn(`aos ${n}: city not named: ${r.cell}`); continue; }
+        sess({ id: slug(id, 'sa', r.city, r.start, 'aos'), courseId: id, variant: 'full', provider: 'Academy of Sciences (AOS), Saudi Arabia (AHA training site)', city: r.city, region: 'SA', country: 'SA',
+          venueNote: 'the page names the city; the venue is sent to participants the day before', start: r.start, end: r.end, languages: ['English'],
+          src: u, quote: [M.title, r.quote].join(' | '), sourceKind: 'Academy of Sciences (AOS) course page (accreditation, audience, available dates and city)', sourceRef: `aos:${n}:${r.start}:${r.city}`,
+          sessionNote: id === 'aha-acls' ? 'Two-day classroom ACLS provider course (8 am to 5 pm); the page names doctors, paramedics and nurses' : 'Two-day classroom PALS provider course (8 am to 5 pm); the page names doctors and nurses specialising in paediatrics',
+          bookingUrlNote: 'book on the AOS course page' });
+      }
     }
   }
 

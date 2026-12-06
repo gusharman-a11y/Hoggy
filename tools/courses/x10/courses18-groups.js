@@ -161,7 +161,7 @@ module.exports = ({ has, html, lines, file, warn }) => {
       KEP: ['kals-ep', 'Korean Advanced Life Support Experienced Provider (KALS EP) course, Korean Association of CPR', INFO + '1269', '1 day'],
       KPP: ['kpals', 'Korean Pediatric Advanced Life Support (KPALS) provider course, Korean Association of CPR', INFO + '1270', '1 day'] };
     const aud = id => { const L = lines(T[id][2]), i = L.indexOf('인증 요건'); return i > 0 && /^의사, /.test(L[i + 1] || '') ? L[i + 1] : null; };
-    for (const r of kacpr.rows({ html, lines, has, warn, from: '2026-12-01', to: '2027-02-28' })) {
+    for (const r of kacpr.rows({ html, lines, has, warn, from: '2026-12-01', to: '2027-05-31' })) {
       const t = T[r.code]; if (!t) continue;
       const d = r.detail; if (!d) { warn(`kacpr ${r.ref}: course page not cached`); continue; }
       if (!kacpr.open(d.audience)) { warn(`kacpr ${r.ref}: audience does not name doctors or is a closed group: ${d.audience.slice(0, 60)}`); continue; }
