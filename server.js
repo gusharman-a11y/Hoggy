@@ -311,7 +311,7 @@ function confView(req, res, cc, view, ids) {
   }
   /* part=anz: the Australian and NZ rows (about 15 KB, so Home's first shelf draws early); part=rest: every other row.
      The two parts are the list split, never a row twice; no part: the whole list */
-  return sendPacked(req, res, slimPack(cc, PART.has(req.part) ? req.part : 'all'), 'no-cache', fb);
+  return sendPacked(req, res, slimPack(cc, PART.has(req.part) ? req.part : 'all'), 'no-cache', { ...fb, ...(cc.fallback ? {} : { 'Vercel-CDN-Cache-Control': 'public, max-age=60, stale-while-revalidate=600' }) }); /* r4: the edge keeps the list a minute */
 }
 /* The conference list bundled with the deploy (data/conferences.js): served when the database cannot answer, so the app's
    public pages keep working. Organiser listings approved at the admin desk live only in the database and are missing then. */
@@ -1008,13 +1008,18 @@ function encoded(pk, enc) {
   if (!pk.text || !enc || pk.body.length < 1024) return null;
   /* a large body (the conference list): quality 6 at once, quality 11 worked out off the main thread and used once ready */
   const q = n => ({ params: { [zlib.constants.BROTLI_PARAM_QUALITY]: n, [zlib.constants.BROTLI_PARAM_SIZE_HINT]: pk.body.length } });
-  if (enc === 'br' && !pk.br && pk.body.length > 256e3) { pk.br = zlib.brotliCompressSync(pk.body, q(6)); if (!pk.br11) { pk.br11 = true; zlib.brotliCompress(pk.body, q(11), (e, z) => { if (!e && z.length < pk.br.length) pk.br = z; }); } }
+  if (enc === 'br' && !pk.br && pk.body.length > 256e3) { pk.br = zlib.brotliCompressSync(pk.body, q(6)); if (!pk.br11) { pk.br11 = true; zlib.brotliCompress(pk.body, q(11), (e, z) => { if (!e && z.length < pk.br.length) pk.br = z; pk.q11 = true; }); } }
   if (enc === 'br') return pk.br || (pk.br = zlib.brotliCompressSync(pk.body, q(11)));
   return pk.gz || (pk.gz = zlib.gzipSync(pk.body, { level: 9 }));
 }
 /* send a packed body: 304 when the ETag matches, else the body in the smallest encoding the client takes */
+/* r4 (live h1): Server-Timing says how long the app spent on a response, so a slow first byte can be told apart from the
+   network. Vercel's edge caches what it is allowed to: a hashed, immutable asset only once its smallest brotli (quality 11) is
+   ready (until then "no-store" at the edge, so the edge never keeps the quick quality-6 copy for a year) */
+const appMs = req => req.t0 ? Number(process.hrtime.bigint() - req.t0) / 1e6 : 0;
 function sendPacked(req, res, pk, cache, extra = {}) {
-  const h = { 'Cache-Control': cache, ETag: pk.etag, Vary: 'Accept-Encoding', ...extra };
+  const big = pk.text && pk.body.length > 256e3 && !pk.q11, edge = /immutable/.test(cache) && big ? { 'Vercel-CDN-Cache-Control': 'no-store' } : {};
+  const h = { 'Cache-Control': cache, ETag: pk.etag, Vary: 'Accept-Encoding', ...edge, ...extra, 'Server-Timing': `app;dur=${appMs(req).toFixed(1)}` };
   if (String(req.headers['if-none-match'] || '').split(/\s*,\s*/).includes(pk.etag)) { res.writeHead(304, h); return res.end(); }
   const enc = pickEnc(req), z = encoded(pk, enc), out = z || pk.body;
   res.writeHead(200, { ...h, 'Content-Type': pk.type, 'Content-Length': out.length, ...(z ? { 'Content-Encoding': enc } : {}) });
@@ -1047,7 +1052,7 @@ function stripLineComments(src) {
   }
   return out.join('\n');
 }
-let INDEX_SRC = null;
+let INDEX_SRC = null; const INDEX_PACK = { t: null, pk: null };
 function indexSource() {
   if (INDEX_SRC) return INDEX_SRC;
   let t = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');
@@ -1087,7 +1092,7 @@ function serveStatic(req, res, url) {
   if (!PUBLIC.has(rel) && !ICONS.has(rel) && !(rel === 'bundle.js' && ASSETS.get(rel))) return html(req, res, 404, PAGES.notFound(req));
   if (rel === 'index.html') {
     let t = indexSource().replace(/%ORIGIN%/g, PAGES.originOf(req)); if (DEMO) t = t.replace('<body>', DEMO_BODY); if (SW_OFF()) t = t.replace('</head>', '<meta name="hoggy-sw" content="off">\n</head>');
-    return sendPacked(req, res, packBody(t, MIME['.html']), 'no-cache');
+    return sendPacked(req, res, INDEX_PACK.t === t ? INDEX_PACK.pk : Object.assign(INDEX_PACK, { t, pk: packBody(t, MIME['.html']) }).pk, 'no-cache', { 'Vercel-CDN-Cache-Control': 'public, max-age=300, stale-while-revalidate=86400' }); /* r4: the edge answers the page (a deploy purges it), no function round trip */
   }
   const a = asset(rel); if (!a) return html(req, res, 404, PAGES.notFound(req));
   return sendPacked(req, res, a, assetCache(rel, url.searchParams.get('v'), a));
@@ -1124,6 +1129,7 @@ async function pages(req, res, url) {
   return false;
 }
 async function handler(req, res) {
+  req.t0 = process.hrtime.bigint(); /* Server-Timing app;dur (r4: tell our time from the network's) */
   secHeaders(res);
   let url = null;
   try {
