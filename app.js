@@ -422,10 +422,11 @@ function expWhen(e) {
   if (e.dateType === 'fixed-event') return HT.shortRange(d.start, d.end) + ' ' + d.end.slice(0, 4);
   const len = HC.daysBetween(d.start, d.end);
   if (len >= 359) return 'All year';
+  if (HT.singleMonth(e)) return fmtD(d.start, { month: 'long' }) + ', dates to come'; /* r4 item 5 */
   const mo = s => fmtD(s, { month: 'short' });
   return mo(d.start) === mo(d.end) ? 'In ' + fmtD(d.start, { month: 'long' }) : `${mo(d.start)} to ${mo(d.end)}`;
 }
-const fitText = m => m.during ? 'During conference' : `+${plural(m.extraDaysNeeded, 'day')} ${m.extraDaysAfter ? 'after' : 'before'}`;
+const fitText = (m, e, c) => HT.fitLabel(e, c); /* r4 item 5: lib/trip.js says when it is truly during */
 /* destination fields (docs/research/destinations.md): organiser type, resort tags, the stated session pattern */
 const ORG_LABEL = { commercial: 'Commercial', college: 'College', society: 'Society', university: 'University', hospital: 'Hospital' };
 const orgPill = c => c.organiserType ? `<span class="pill ${c.organiserType === 'commercial' ? 'w' : ''}" title="${c.organiserType === 'commercial' ? 'Not a college or society' : 'Organiser'}">${esc(ORG_LABEL[c.organiserType])}</span>` : '';
@@ -446,12 +447,15 @@ function tripSection(c) {
   const chips = `<div class="chips mt-chips" role="group" aria-label="Extra days">${[0, 1, 2, 3].map(d => `<button type="button" class="chip" aria-pressed="${!TUI.pick && d === n}" data-act="tripdays" data-id="${esc(c.id)}" data-v="${d}">${d ? '+' + plural(d, 'day') : 'Conference only'}</button>`).join('')}<button type="button" class="chip" aria-pressed="${TUI.pick}" data-act="tripdays" data-id="${esc(c.id)}" data-v="pick">Pick dates</button></div>
     ${TUI.pick ? dateRange('mt', c, win, `data-sheet="${esc(c.id)}"`) : ''}
     <p class="mt-win">${wb || wa ? `${esc(sd(win.from))} – ${esc(sd(win.to))}` : `${esc(sd(c.start))}${c.end !== c.start ? ' – ' + esc(sd(c.end)) : ''}`}</p>`;
-  const shown = TUI.all ? list : list.slice(0, 4);
-  const items = shown.map(e => { const m = e.match, on = pinned.has(e.id);
-    return `<li class="xp"><span class="xp-ic" aria-hidden="true">${icon(catIcon(e.category))}</span><div class="xp-b"><p class="xp-when"><span>${esc(expWhen(e))}</span><span class="xp-fit ${m.during ? 'on' : ''}">${esc(fitText(m))}</span></p>
+  /* r4 item 5: what is within reach first; beyond 150 km under "Further out", with a rough drive time */
+  const near = list.filter(e => !HT.farOut(e)), far = list.filter(e => HT.farOut(e)), ordered = near.concat(far), shown = TUI.all ? ordered : ordered.slice(0, 4);
+  const item = e => { const m = e.match, on = pinned.has(e.id), fit = fitText(m, e, c);
+    return `<li class="xp"><span class="xp-ic" aria-hidden="true">${icon(catIcon(e.category))}</span><div class="xp-b"><p class="xp-when"><span>${esc(expWhen(e))}</span>${fit ? `<span class="xp-fit ${fit === 'During conference' ? 'on' : ''}">${esc(fit)}</span>` : ''}</p>
       <h4>${esc(e.title)}</h4><p class="xp-s">${esc(e.summary)}</p>${e.note ? `<p class="xp-note">${esc(e.note)}</p>` : ''}
-      <p class="xp-src"><span>${esc(HT.catLabel(e.category))}${m.distanceKm > 40 ? ` · ${esc(Math.round(m.distanceKm / 10) * 10)} km` : ''}</span> · <a class="u" target="_blank" rel="noopener noreferrer" href="${esc(safeUrl(e.sourceUrl))}">${esc(hostOf(e.sourceUrl))}${icon('ext', 'ico xs')}</a></p></div>
-      <button type="button" class="btn sm ${on ? '' : 'ghost'} xp-add" data-act="pinexp" data-id="${esc(c.id)}" data-v="${esc(e.id)}" aria-pressed="${on}" aria-label="${on ? 'Remove ' + esc(e.title) + ' from your trip' : 'Add ' + esc(e.title) + ' to your trip'}">${on ? icon('check') + ' In trip' : icon('plus') + ' Add'}</button></li>`; }).join('');
+      <p class="xp-src"><span>${esc(HT.catLabel(e.category))}${m.distanceKm > 40 ? ` · ${esc(Math.round(m.distanceKm / 10) * 10)} km${HT.farOut(e) ? ` · about ${esc(HT.driveHours(m.distanceKm))} h drive` : ''}` : ''}</span> · <a class="u" target="_blank" rel="noopener noreferrer" href="${esc(safeUrl(e.sourceUrl))}">${esc(hostOf(e.sourceUrl))}${icon('ext', 'ico xs')}</a></p></div>
+      <button type="button" class="btn sm ${on ? '' : 'ghost'} xp-add" data-act="pinexp" data-id="${esc(c.id)}" data-v="${esc(e.id)}" aria-pressed="${on}" aria-label="${on ? 'Remove ' + esc(e.title) + ' from your trip' : 'Add ' + esc(e.title) + ' to your trip'}">${on ? icon('check') + ' In trip' : icon('plus') + ' Add'}</button></li>`; };
+  const shNear = shown.filter(e => !HT.farOut(e)), shFar = shown.filter(e => HT.farOut(e));
+  const items = shNear.map(item).join('') + (shFar.length ? `</ul><h4 class="mt-far">Further out</h4><ul class="xps">${shFar.map(item).join('')}` : '');
   return head + chips + (list.length ? `<ul class="xps">${items}</ul>${list.length > 4 ? `<button type="button" class="btn sm ghost mt-all" data-act="tripall" data-id="${esc(c.id)}" aria-expanded="${TUI.all}">${TUI.all ? 'Show fewer' : 'See all ' + list.length}</button>` : ''}` : '<p class="mt-empty">Nothing on these dates.</p>')
     + `<p class="note mt-foot">Check dates with each source before booking.</p></section>`;
 }
@@ -528,7 +532,7 @@ function tripPlan(t) {
   /* ideas: what is on in the trip's own window (the dates chosen above) that is not pinned */
   const pins = new Set(p.pins.map(x => x.id)), ideas = EXP.list ? expFor(c, p.before, p.after).filter(e => !pins.has(e.id)).slice(0, 3) : [];
   if (!EXP.list) loadExp().then(ok => { if (ok && route() === 'trips') bgRender(); });
-  const idea = e => `<li class="idea">${icon(catIcon(e.category))}<div><b>${esc(e.title)}</b><span>${esc(expWhen(e))} · ${esc(fitText(e.match))}</span></div><button type="button" class="btn sm ghost" data-act="pinexp" data-id="${esc(c.id)}" data-v="${esc(e.id)}" data-trip="1">${icon('plus')} Add</button></li>`;
+  const idea = e => `<li class="idea">${icon(catIcon(e.category))}<div><b>${esc(e.title)}</b><span>${esc([expWhen(e), fitText(e.match, e, c)].filter(Boolean).join(' · '))}</span></div><button type="button" class="btn sm ghost" data-act="pinexp" data-id="${esc(c.id)}" data-v="${esc(e.id)}" data-trip="1">${icon('plus')} Add</button></li>`;
   const sum = `${plural(ds.length, 'day')}: ${n.work} work${n.personal ? ', ' + n.personal + ' personal' : ''}${n.travel ? ', ' + n.travel + ' travel' : ''}`;
   return `<details class="tplan" data-trip="${esc(t.id)}" ${open ? 'open' : ''}><summary><span class="tp-t">Make a trip of it</span><span class="tp-s">${esc(sum)}</span></summary>
     ${tripDates(t, c, p)}

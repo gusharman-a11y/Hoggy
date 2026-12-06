@@ -62,3 +62,26 @@ test('item 4: Add receipt folds the rest under More; certificate type-ahead; Sho
   assert.match(app, /if \(a === 'pwshow'\)/);
   assert.match(css, /#main \.btn,#main \.segc button,#main \.segc a,#main \.seg a,#main \.subnav a\{min-height:44px\}/);
 });
+
+test('item 5a: "During conference" only when the dates truly overlap; one month alone is "dates to come"; beyond 150 km is further out', () => {
+  const HT = require('../lib/trip.js'), HX = require('../lib/experiences.js'), vm = require('node:vm'), ctx = { window: {} };
+  vm.runInNewContext(read('data/conferences.js'), ctx);
+  const confs = ctx.window.HOGGY_CONFERENCES.filter(c => c.end >= '2026-12-06' && ['AU', 'NZ'].includes(c.countryCode) && c.datesConfirmed !== false);
+  let during = 0, checked = 0;
+  for (const c of confs) for (const e of HX.experiencesFor(c, { extraDays: 2 })) {
+    checked++; const d = e.match.dates, label = HT.fitLabel(e, c);
+    if (label !== 'During conference') continue; during++;
+    assert.ok(d.start <= c.end && d.end >= c.start, `${c.id} · ${e.id}: labelled during but ${d.start}–${d.end}`);
+    if (HT.monthOnly(e)) assert.ok(!HT.singleMonth(e) && d.start < c.start && d.end > c.end, `${c.id} · ${e.id}: a month-precision season must run on both sides`);
+  }
+  assert.ok(checked > 300 && during > 50, `${during} during of ${checked}`);
+  /* the audit's cases: ANZCA ASM, Adelaide, 30 Apr to 4 May 2027 */
+  const anzca = confs.find(c => c.id === 'anzca-asm'), items = HX.experiencesFor(anzca, { extraDays: 2 }), by = t => items.find(e => e.title.startsWith(t));
+  if (by('McLaren Vale harvest')) assert.notEqual(HT.fitLabel(by('McLaren Vale harvest'), anzca), 'During conference', 'a season that ends as the meeting starts');
+  if (by('Clare Valley Gourmet Week')) { assert.ok(HT.singleMonth(by('Clare Valley Gourmet Week'))); assert.notEqual(HT.fitLabel(by('Clare Valley Gourmet Week'), anzca), 'During conference'); }
+  if (by('Flinders Ranges')) assert.ok(HT.farOut(by('Flinders Ranges')), 'Flinders Ranges is further out');
+  const app = read('app.js');
+  assert.match(app, /const near = list\.filter\(e => !HT\.farOut\(e\)\), far = list\.filter\(e => HT\.farOut\(e\)\), ordered = near\.concat\(far\)/, 'nothing over 150 km in the first list');
+  assert.match(app, /if \(HT\.singleMonth\(e\)\) return fmtD\(d\.start, \{ month: 'long' \}\) \+ ', dates to come';/);
+  assert.equal(HT.FAR_KM, 150); assert.equal(HT.driveHours(380), 6);
+});

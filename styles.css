@@ -1257,3 +1257,4 @@ div.it-main{cursor:default}
   #main a.u,#main .linkbtn,#main .spill-sub{display:inline-flex;align-items:center;min-height:44px;margin-top:-14px;margin-bottom:-14px}
   #main .spill-sub{margin-top:-12px;margin-bottom:-12px}
 }
+.mt-far{margin:16px 0 4px;font:var(--t-meta-b);color:var(--muted)}
