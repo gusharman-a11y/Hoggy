@@ -1017,9 +1017,6 @@ function encoded(pk, enc) {
    network. (Vercel's edge re-encodes what it serves, so the brotli level here does not reach the wire there.) */
 const appMs = req => req.t0 ? Number(process.hrtime.bigint() - req.t0) / 1e6 : 0;
 function sendPacked(req, res, pk, cache, extra = {}) {
-  /* a hashed, immutable script or stylesheet: its smallest brotli (quality 11) at once, then kept for the process; with
-     no-transform the edge keeps these bytes instead of re-encoding them (live, the edge's own pass was 168 KB for 133) */
-  if (/no-transform/.test(cache) && pk.text && pk.body.length > 1024 && pickEnc(req) === 'br' && !pk.q11) { pk.br = zlib.brotliCompressSync(pk.body, { params: { [zlib.constants.BROTLI_PARAM_QUALITY]: 11, [zlib.constants.BROTLI_PARAM_SIZE_HINT]: pk.body.length } }); pk.q11 = true; }
   const h = { 'Cache-Control': cache, ETag: pk.etag, Vary: 'Accept-Encoding', ...extra, 'Server-Timing': `app;dur=${appMs(req).toFixed(1)}` };
   if (String(req.headers['if-none-match'] || '').split(/\s*,\s*/).includes(pk.etag)) { res.writeHead(304, h); return res.end(); }
   const enc = pickEnc(req), z = encoded(pk, enc), out = z || pk.body;
@@ -1065,7 +1062,7 @@ function indexSource() {
   }
   return (INDEX_SRC = t.replace(/(href)="\/?([a-z0-9/._-]+\.css)"/g, (m, attr, rel) => { const a = PUBLIC.has(rel) && asset(rel); return a ? `${attr}="/${rel}?v=${a.hash}"` : m; }));
 }
-const assetCache = (rel, v, a) => v && v === a.hash ? 'public, max-age=31536000, immutable, no-transform' : rel.startsWith('fonts/') ? 'public, max-age=31536000, immutable' : ICONS.has(rel) ? 'public, max-age=86400' : 'no-cache';
+const assetCache = (rel, v, a) => v && v === a.hash ? 'public, max-age=31536000, immutable' : rel.startsWith('fonts/') ? 'public, max-age=31536000, immutable' : ICONS.has(rel) ? 'public, max-age=86400' : 'no-cache';
 
 /* the bundled course files (the app's fallback on a static host): served without the curator notes, built once */
 const COURSE_FILES = new Map();
