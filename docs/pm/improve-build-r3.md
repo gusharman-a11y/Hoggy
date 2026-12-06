@@ -50,3 +50,22 @@ s1`); unit checks: `tests/improve-r3.test.js`; the weight gate: `tests/budget.te
 - A doctor who goes to Discover still downloads the rest of the world there (the weight moved, it did not vanish).
 - Course-session sheets: "View trip" replaced "In trips"; the course page's session rows too.
 - Not done: Settings in sections (15), no browser pop-ups (16), tap targets (23), S6/S7 (desks).
+
+## Go-live conditions (docs/pm/improve-review-r3.md G1, G2), `e9cb262`
+
+`origin/data-combined` merged (`9d61fc8`: the offline worker, slice 7, and the decisions log), clean. `/about` now counts
+course dates as Home and Courses do (6,418: catalogue sessions plus listed dates). `perf.js` judges the budget rule with
+the worker's bytes counted: `--budget 400,4000,2500` (Gate A, which also fails on any rest-of-world request from the page
+or the worker) and `--budget-b 600` (Gate B, Home then Discover). `budget.test.js` (no worker) is at 385.
+
+| Check (merged, worker on) | Result |
+|---|---|
+| Gate A, Home cold, 5 runs (median) | **297 KB** (worker 11 KB in 8 requests) · first card **3,049 ms** · h1 **2,311 ms** · rest-of-world requests **0** · PASS |
+| Gate B, Home then Discover, 5 runs (median) | **503 KB** (Home 297 + Discover 206) · PASS |
+| Second visit | 3 KB · first card 309 ms |
+| `npm test` | `# tests 275` · `# pass 273` · `# fail 0` · `# skipped 2`; budget 303 KB of 385 |
+| Postgres 16, throwaway `/var/tmp/pg-imp3b`, deleted | `# tests 262` · `# pass 261` · `# fail 0` · `# skipped 1` |
+| `tests/e2e/offline.js` | `offline chromium: pass` · `offline webkit: pass` |
+| `improve-r3.js` / `improve-r2.js` / `improve-r1.js` (scratch shots) | PASS 118 (item 5 now also reads `/about`'s course dates) / PASS 262 / PASS 97 |
+| `itinerary-trip.js`, `courses-flow.js`, `client-ready.js` | pass, ok, passed |
+| `a11y.js` | `{}` · PASS 0 serious/critical |
