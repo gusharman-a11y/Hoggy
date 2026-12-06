@@ -86,11 +86,10 @@ test('item 5a: "During conference" only when the dates truly overlap; one month 
   assert.equal(HT.FAR_KM, 150); assert.equal(HT.driveHours(380), 6);
 });
 
-test('live h1 (r4): Server-Timing on responses; the page and the AU/NZ list cached at the edge; the bundle only at quality 11', () => {
+test('live h1 (r4): Server-Timing on responses; the page and the AU/NZ list cached at the edge; the bundle always cacheable', () => {
   const srv = read('server.js');
   assert.match(srv, /'Server-Timing': `app;dur=\$\{appMs\(req\)\.toFixed\(1\)\}`/);
   assert.match(srv, /'Vercel-CDN-Cache-Control': 'public, max-age=300, stale-while-revalidate=86400'/, 'index.html at the edge (a deploy purges it)');
   assert.match(srv, /'Vercel-CDN-Cache-Control': 'public, max-age=60, stale-while-revalidate=600'/, 'the list part a minute at the edge');
-  assert.match(srv, /\/immutable\/\.test\(cache\) && big \? \{ 'Vercel-CDN-Cache-Control': 'no-store' \} : \{\}/, 'the edge never keeps the quality-6 bundle');
-  assert.match(srv, /pk\.q11 = true;/);
+  assert.doesNotMatch(srv, /'Vercel-CDN-Cache-Control': 'no-store'/, 'the immutable bundle is always cacheable at the edge (Vercel re-encodes it anyway)');
 });
