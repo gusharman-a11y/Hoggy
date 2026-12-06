@@ -1242,3 +1242,18 @@ div.it-main{cursor:default}
 /* r4 item 3: the doctor's state or all states, beside the session count */
 .st-chip{display:inline-flex;margin-left:auto}
 .st-chip button{min-height:44px;padding:0 14px}
+/* r4 item 4: Add receipt's "More", the certificate type-ahead, Show on passwords */
+.rmore{margin:4px 0 12px}
+.rmore>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font:var(--t-body-b)}
+.ce-sugg{margin-top:6px}
+.ce-sugg button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;min-height:44px;padding:6px 10px;border:0;border-radius:10px;background:none;text-align:left;color:var(--text)}
+.ce-sugg button:hover,.ce-sugg button[aria-selected=true]{background:var(--card-2)}
+.ce-sugg small{font:var(--t-meta);color:var(--muted)}
+.pw-show{align-self:flex-end;min-height:44px;padding:0 4px}
+/* r4 item 4 (backlog 23): 44 px hit areas on phones, made with padding, not bigger type. Inline links and link buttons
+   take the height with a negative margin, so lines do not move; buttons and segmented controls are simply 44 high */
+@media (max-width:640px){
+  #main .btn,#main .segc button,#main .segc a,#main .seg a,#main .subnav a{min-height:44px}
+  #main a.u,#main .linkbtn,#main .spill-sub{display:inline-flex;align-items:center;min-height:44px;margin-top:-14px;margin-bottom:-14px}
+  #main .spill-sub{margin-top:-12px;margin-bottom:-12px}
+}

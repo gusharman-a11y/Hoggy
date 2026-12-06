@@ -1498,13 +1498,15 @@ const CERT_TYPES = ['application/pdf', 'image/png', 'image/jpeg', 'image/webp'];
 function certDialog(opts = {}) {
   if (!COURSES.cat) return toast('Still loading. Try again');
   const ed = opts.edit ? S.certs.find(x => x.id === opts.edit) : null, v = ed || opts.prefill || {}, cs = COURSES.cat.courses;
-  simpleDialog(ed ? 'Edit certificate' : 'Add certificate', `${field('ce1', 'Course', `<select id="ce1" name="courseId" required>${cs.map(c => `<option value="${esc(c.id)}" ${c.id === v.courseId ? 'selected' : ''}>${esc(HC.shortName(c))} · ${esc(c.name)}</option>`).join('')}</select>`)}
+  /* r4 item 4: type to find the course (life support first), not a select of 300 */
+  const cLabel = c => c ? `${HC.shortName(c)} · ${c.name}` : '';
+  simpleDialog(ed ? 'Edit certificate' : 'Add certificate', `${field('ce1q', 'Course', `<input id="ce1q" type="search" autocomplete="off" placeholder="APLS, ALS, EMST…" aria-controls="ce1l" value="${esc(cLabel(courseOf(v.courseId)))}"><input type="hidden" id="ce1" name="courseId" value="${esc(v.courseId || '')}"><ul class="sugg ce-sugg" id="ce1l" role="listbox" aria-label="Courses"></ul>`)}
     <div class="two">${field('ce2', 'Completed on', `<input id="ce2" type="date" name="completed" required max="${today()}" value="${esc(v.completed || '')}">`)}${field('ce3', 'Certificate number (optional)', `<input id="ce3" type="text" name="number" maxlength="40" value="${esc(v.number || '')}">`)}</div>
     <div class="field" id="ceExpWrap"><label for="ce4">Expiry date</label><input id="ce4" type="date" name="expiresEntered" value="${esc(v.expiresEntered || '')}"></div>
     <p class="note" id="ceNote" style="margin:-4px 0 12px"></p>
     ${field('ce5', ed && ed.fileKey ? 'Replace file (optional)' : 'File (optional)', '<input id="ce5" type="file" name="file" accept="application/pdf,image/jpeg,image/png,image/webp">')}`, async f => {
     const c = courseOf(String(f.get('courseId'))), completed = String(f.get('completed') || ''), entered = String(f.get('expiresEntered') || ''), file = f.get('file');
-    if (!c) return toast('Pick a course');
+    if (!c) { toast('Pick a course'); const q = $('#ce1q'); if (q) q.focus(); return; }
     if (!/^\d{4}-\d{2}-\d{2}$/.test(completed) || completed > today()) return toast('Enter a completion date, not in the future');
     const x = HC.expiryFor({ completed, expiresEntered: entered }, c);
     if (!x.expires) return toast('Enter the expiry date');
@@ -1524,6 +1526,12 @@ function certDialog(opts = {}) {
     $('#ceNote').innerHTML = val ? `Valid ${esc(val.years)} years · ${srcLink(val.source)}` : 'Enter the expiry on your certificate.';
   };
   sel.addEventListener('change', upd); upd();
+  const qi = $('#ce1q'), list = $('#ce1l'), fam = [].concat(...HC.FAMILIES.map(f => f.members.map(m => m[0])));
+  const draw = () => { const q = qi.value.trim().toLowerCase(), rank = c => { const i = fam.indexOf(c.id); return i < 0 ? 999 : i; };
+    const hits = cs.filter(c => !q || cLabel(c).toLowerCase().includes(q)).sort((a, b) => (HC.shortName(b).toLowerCase().startsWith(q) - HC.shortName(a).toLowerCase().startsWith(q)) || rank(a) - rank(b) || cLabel(a).localeCompare(cLabel(b))).slice(0, 8);
+    list.innerHTML = hits.map(c => `<li><button type="button" role="option" data-ce="${esc(c.id)}" aria-selected="${c.id === sel.value}"><b>${esc(HC.shortName(c))}</b><small>${esc(c.name)}</small></button></li>`).join('') || '<li class="note">No match</li>'; };
+  qi.addEventListener('input', () => { sel.value = ''; draw(); }); qi.addEventListener('focus', draw);
+  list.addEventListener('click', e => { const b = e.target.closest('[data-ce]'); if (!b) return; sel.value = b.dataset.ce; qi.value = cLabel(courseOf(sel.value)); list.innerHTML = ''; upd(); });
 }
 function certItem(x) {
   const ok = COURSES.loaded && haveSessions(x.courseId), near = ok ? HC.nearSessions(COURSES.sessions, x.courseId, myRegion(), today(), 3, homePlace()) : null, reg = myRegion();
@@ -2074,6 +2082,9 @@ function ask(text, ok = 'OK', danger = false, no = 'Cancel') {
     openOverlay(`<div class="sheet center ask" role="alertdialog" aria-modal="true" aria-labelledby="askH" aria-describedby="askD"><div style="padding:22px"><h2 id="askH" style="font-size:20px;margin:0 0 8px">${esc(t)}</h2><p class="note" id="askD" style="margin:0 0 18px">${esc(more.join(' '))}</p><div class="row" style="justify-content:flex-end;gap:8px"><button type="button" class="btn" data-act="askno">${esc(no)}</button><button type="button" class="btn ${danger ? 'danger' : 'primary'}" data-act="askok" autofocus>${esc(ok)}</button></div></div></div>`, true); });
 }
 function answer(v) { const r = ASK.res; ASK.res = null; closeOverlay(); if (r) r(v); }
+/* r4 item 4: every password field gets a Show toggle (wired once, by delegation) */
+const pwShow = () => document.querySelectorAll('input[type=password]:not([data-shown]), input[data-pw]:not([data-shown])').forEach(i => { i.dataset.shown = '1'; i.dataset.pw = '1'; const b = document.createElement('button'); b.type = 'button'; b.className = 'linkbtn pw-show'; b.dataset.act = 'pwshow'; b.textContent = 'Show'; b.setAttribute('aria-pressed', 'false'); b.setAttribute('aria-label', 'Show password'); i.insertAdjacentElement('afterend', b); });
+{ const mo = new MutationObserver(pwShow); for (const el of [document.getElementById('overlay'), document.getElementById('main')]) if (el) mo.observe(el, { childList: true, subtree: true }); }
 function closeOverlay(keepHash) {
   if (ASK.res) { const r = ASK.res; ASK.res = null; setTimeout(() => r(null), 0); }
   if (MODAL.kind && MODAL.kind !== 'filters') { if (history.state && history.state.hoggySheet === MODAL.kind) history.replaceState(null, '', location.href); MODAL.kind = null; }
@@ -2251,22 +2262,29 @@ function receiptDialog(opts = {}) {
   const ed = opts.edit ? S.receipts.find(r => r.id === opts.edit) : null, v = ed || {}, files = opts.files || [];
   const tripOpts = `<option value="">Choose trip</option>` + S.trips.map(t => `<option value="${esc(t.id)}" ${(v.tripId || opts.tripId) === t.id ? 'selected' : ''}>${esc(ofTrip(t).name)}</option>`).join('');
   openOverlay(`<div class="sheet center" role="dialog" aria-modal="true" aria-label="Receipt"><form id="rf" style="padding:22px"><div class="row" style="justify-content:space-between;margin-bottom:14px"><h2 style="font-size:24px;margin:0">${ed ? 'Edit receipt' : 'Add receipt'}</h2><button type="button" class="icon-btn close" style="position:static;background:var(--card-2);color:inherit" data-act="close" aria-label="Close">${icon('x')}</button></div>
-  ${ed ? '' : `<div class="field"><label for="rfile">File</label><input id="rfile" type="file" accept="image/*,application/pdf" multiple></div><div class="field"><label for="rtext">Or paste an email</label><textarea id="rtext"></textarea><p style="margin-top:8px"><button type="button" class="btn sm" id="parse">Read email</button> <span class="note" id="pmsg"></span></p></div>`}
-  <div class="two">${field('rv1', 'Vendor', `<input id="rv1" type="text" name="vendor" required maxlength="80" value="${esc(v.vendor || '')}">`)}${field('rv2', 'Category', `<select id="rv2" name="category">${CATS.map(k => `<option ${k === (v.category || 'Other') ? 'selected' : ''}>${k}</option>`).join('')}</select>`)}</div>
-  <div class="two">${field('rv3', 'Amount', `<input id="rv3" type="number" step="0.01" min="0" name="amount" required value="${esc(v.amount ?? '')}">`)}${field('rv4', 'Currency', `<input id="rv4" type="text" name="currency" maxlength="3" value="${esc(v.currency || S.profile.currency)}">`)}</div>
-  <div class="two">${field('rv5', 'Date', `<input id="rv5" type="date" name="date" required value="${esc(v.date || '')}">`)}${field('rv6', 'Trip', `<select id="rv6" name="tripId">${tripOpts}</select>`)}</div>
-  <div class="two">${field('rv12', 'Supplier ABN', `<input id="rv12" type="text" name="abn" inputmode="numeric" maxlength="20" autocomplete="off" value="${esc(v.abn ? HP().fmtAbn(v.abn) : '')}">`)}${field('rv13', 'GST included', `<input id="rv13" type="number" step="0.01" min="0" name="gst" value="${esc(v.gst ?? '')}">`)}</div>
-  <label class="tick"><input type="checkbox" name="taxInvoice" ${v.taxInvoice ? 'checked' : ''}> Says “Tax invoice”</label>
+  ${ed ? '' : `<div class="field"><label for="rfile">File</label><input id="rfile" type="file" accept="image/*,application/pdf" multiple></div>`}
+  <div class="two">${field('rv1', 'Vendor', `<input id="rv1" type="text" name="vendor" required maxlength="80" value="${esc(v.vendor || '')}">`)}${field('rv3', 'Amount', `<input id="rv3" type="number" step="0.01" min="0" name="amount" required value="${esc(v.amount ?? '')}">`)}</div>
+  <div class="two">${field('rv5', 'Date', `<input id="rv5" type="date" name="date" required value="${esc(v.date || '')}">`)}${field('rv2', 'Category', `<select id="rv2" name="category">${CATS.map(k => `<option ${k === (v.category || 'Other') ? 'selected' : ''}>${k}</option>`).join('')}</select>`)}</div>
+  ${field('rv6', 'Trip', `<select id="rv6" name="tripId">${tripOpts}</select>`)}
+  <details class="rmore" id="rmore" ${ed && (v.currency && v.currency !== S.profile.currency || v.abn || v.gst != null || v.nights || v.personal || v.excuse || v.note) ? 'open' : ''}><summary>More</summary>
+  ${ed ? '' : `<div class="field"><label for="rtext">Or paste an email</label><textarea id="rtext"></textarea><p style="margin-top:8px"><button type="button" class="btn sm" id="parse">Read email</button> <span class="note" id="pmsg"></span></p></div>`}
+  ${field('rv4', 'Currency', `<input id="rv4" type="text" name="currency" maxlength="3" value="${esc(v.currency || S.profile.currency)}">`)}
+  <div class="two rtax">${field('rv12', 'Supplier ABN', `<input id="rv12" type="text" name="abn" inputmode="numeric" maxlength="20" autocomplete="off" value="${esc(v.abn ? HP().fmtAbn(v.abn) : '')}">`)}${field('rv13', 'GST included', `<input id="rv13" type="number" step="0.01" min="0" name="gst" value="${esc(v.gst ?? '')}">`)}</div>
+  <label class="tick rtax"><input type="checkbox" name="taxInvoice" ${v.taxInvoice ? 'checked' : ''}> Says “Tax invoice”</label>
   ${field('rv8', 'Rate to ' + S.profile.currency + ' (foreign only)', `<input id="rv8" type="number" step="0.0001" min="0" name="fxRate" value="${esc(v.fxRate || '')}">`)}
-  <div class="two">${field('rv9', 'Nights (accommodation)', `<input id="rv9" type="number" min="0" step="1" name="nights" value="${esc(v.nights || '')}">`)}${field('rv10', 'Personal portion', `<input id="rv10" type="number" min="0" step="0.01" name="personal" value="${esc(v.personal || '')}">`)}</div>
+  <div class="two">${field('rv9', 'Nights (accommodation)', `<input id="rv9" type="number" min="0" step="1" name="nights" value="${esc(v.nights || '')}">`).replace('class="field"', 'class="field rnights"')}${field('rv10', 'Personal portion', `<input id="rv10" type="number" min="0" step="0.01" name="personal" value="${esc(v.personal || '')}">`)}</div>
   ${field('rv11', 'Reason if over limit', `<input id="rv11" type="text" name="excuse" maxlength="200" value="${esc(v.excuse || '')}">`)}
-  ${field('rv7', 'Note (optional)', `<input id="rv7" type="text" name="note" maxlength="200" value="${esc(v.note || '')}">`)}
+  ${field('rv7', 'Note (optional)', `<input id="rv7" type="text" name="note" maxlength="200" value="${esc(v.note || '')}">`)}</details>
   ${files.length ? `<p class="note">${files.length} file${files.length > 1 ? 's' : ''} ready: ${esc(files.map(f => f.name).join(', '))}</p>` : ''}
   <div class="row" style="justify-content:space-between;margin:6px 0 20px"><span>${ed ? `<button type="button" class="btn danger" data-act="rmreceipt" data-id="${esc(ed.id)}">Delete</button>` : ''}</span><button class="btn primary" type="submit" autofocus>Save receipt</button></div></form></div>`, true);
   const form = $('#rf'); let pending = files.slice();
+  /* r4 item 4 (backlog 24): tax fields only for AUD, nights only for accommodation */
+  const fit = () => { const aud = String(form.currency.value || '').toUpperCase() === 'AUD', acc = form.category.value === 'Accommodation';
+    form.querySelectorAll('.rtax').forEach(x => { x.hidden = !aud; }); form.querySelectorAll('.rnights').forEach(x => { x.hidden = !acc; }); };
+  form.currency.addEventListener('input', fit); form.category.addEventListener('change', fit); fit();
   if (!ed) {
     const fi = $('#rfile'); fi.addEventListener('change', () => { pending = [...fi.files]; });
-    $('#parse').addEventListener('click', () => { const p = parseReceipt($('#rtext').value); if (!p.amount && !p.vendor) return $('#pmsg').textContent = 'Nothing found. Fill in by hand.'; if (p.vendor) form.vendor.value = p.vendor; if (p.amount) form.amount.value = p.amount; if (p.currency) form.currency.value = p.currency; if (p.date) form.date.value = p.date; form.category.value = p.category; if (p.abn) form.abn.value = HP().fmtAbn(p.abn); if (p.gst != null) form.gst.value = p.gst; form.taxInvoice.checked = !!p.taxInvoice; $('#pmsg').textContent = 'Filled in. Check it.'; });
+    $('#parse').addEventListener('click', () => { const p = parseReceipt($('#rtext').value); setTimeout(fit, 0); if (!p.amount && !p.vendor) return $('#pmsg').textContent = 'Nothing found. Fill in by hand.'; if (p.vendor) form.vendor.value = p.vendor; if (p.amount) form.amount.value = p.amount; if (p.currency) form.currency.value = p.currency; if (p.date) form.date.value = p.date; form.category.value = p.category; if (p.abn) form.abn.value = HP().fmtAbn(p.abn); if (p.gst != null) form.gst.value = p.gst; form.taxInvoice.checked = !!p.taxInvoice; $('#pmsg').textContent = 'Filled in. Check it.'; });
     if (files.length) { const n = files[0].name.replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' '); form.vendor.value = n.slice(0, 60); form.date.value = today(); }
   }
   form.addEventListener('submit', async e => { e.preventDefault(); const f = new FormData(form), base = { vendor: String(f.get('vendor')).trim().slice(0, 80), category: f.get('category'), amount: Math.round((+f.get('amount') || 0) * 100) / 100, currency: String(f.get('currency') || S.profile.currency).toUpperCase().slice(0, 3), fxRate: +f.get('fxRate') || 0, excuse: String(f.get('excuse') || '').trim().slice(0, 200), nights: Math.max(0, Math.round(+f.get('nights') || 0)), personal: Math.max(0, +f.get('personal') || 0), date: f.get('date'), tripId: f.get('tripId'), note: String(f.get('note') || '').slice(0, 200), ...taxFields(f) };
@@ -2826,6 +2844,7 @@ document.addEventListener('click', async e => {
   if (a === 'view') { setListView(el.dataset.v); document.querySelectorAll('[data-act=view]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === listView()))); const R = $('#results'); if (R) R.classList.toggle('rows', listView() === 'rows'); return; }
   if (a === 'anytime') { Object.assign(UI, { when: '', from: '', to: '', q: HSR.dateQuery(UI.q, today()).rest, limit: 48 }); const qi = $('#q'); if (qi) qi.value = UI.q; syncFilters(); results(); return; }
   if (a === 'theme') { S.profile.theme = ['auto', 'light', 'dark'].includes(el.dataset.v) ? el.dataset.v : 'auto'; save(); applyTheme(); document.querySelectorAll('[data-act=theme]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === S.profile.theme))); return; }
+  if (a === 'pwshow') { const i = el.previousElementSibling; if (i && i.dataset.pw) { const on = i.type === 'password'; i.type = on ? 'text' : 'password'; el.textContent = on ? 'Hide' : 'Show'; el.setAttribute('aria-pressed', String(on)); } return; }
   if (a === 'restretry') { ensureRest().then(ok => { if (route() === 'discover') results(); }); results(); return; }
   if (a === 'anywhere') { Object.assign(UI, { region: '', country: '', city: '', limit: 48 }); syncFilters(); results(); return; }
   if (a === 'fset') { setFilter(el.dataset.k, el.dataset.v); if (el.classList.contains('tile')) { const h = $('#resH'); if (h) { h.setAttribute('tabindex', '-1'); h.focus(); } } return; }

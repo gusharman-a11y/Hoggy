@@ -53,3 +53,12 @@ test('item 3: a course page starts in the doctor\'s state; places before waitlis
   assert.match(app, /\[\[my, my\], \['', 'All states'\]\]/);
   assert.match(app, /cards \|\| !\(q && fams\) \?/);
 });
+
+test('item 4: Add receipt folds the rest under More; certificate type-ahead; Show on passwords; 44 px on phones', () => {
+  const app = read('app.js'), css = read('styles.css');
+  assert.match(app, /<details class="rmore" id="rmore"/);
+  assert.match(app, /form\.querySelectorAll\('\.rtax'\)\.forEach\(x => \{ x\.hidden = !aud; \}\); form\.querySelectorAll\('\.rnights'\)\.forEach\(x => \{ x\.hidden = !acc; \}\);/);
+  assert.match(app, /<input id="ce1q" type="search"/); assert.doesNotMatch(app, /<select id="ce1" name="courseId"/);
+  assert.match(app, /if \(a === 'pwshow'\)/);
+  assert.match(css, /#main \.btn,#main \.segc button,#main \.segc a,#main \.seg a,#main \.subnav a\{min-height:44px\}/);
+});

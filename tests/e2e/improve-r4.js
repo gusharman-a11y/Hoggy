@@ -129,6 +129,44 @@ const check = (item, tag, name, ok, detail = '') => { results.push({ item, tag, 
         await ctx.close();
       }
 
+      if (want('4')) {
+        /* item 4: Add receipt shows at most 6 fields before "More"; tax fields for AUD only, nights for accommodation only;
+           "apl" in Add certificate lists APLS first; a Show toggle on passwords; 44 px targets on phones */
+        const { ctx, p } = await open();
+        await p.goto(B + '/#/receipts'); await p.waitForSelector('.page-head [data-act=addreceipt]'); await p.click('.page-head [data-act=addreceipt]'); await p.waitForSelector('#rf');
+        const vis = await p.evaluate(() => [...document.querySelectorAll('#rf input, #rf select, #rf textarea')].filter(e => e.type !== 'hidden' && !e.closest('details:not([open])') && e.offsetParent).map(e => e.name || e.id));
+        check('4', tag, `Add receipt: ${vis.length} fields before "More" (6 or fewer)`, vis.length <= 6 && await p.locator('#rmore > summary').count() === 1, vis.join(','));
+        await shot(p, '4-receipt'); await axe(p, 'add receipt');
+        await p.click('#rmore > summary'); await p.fill('#rv4', 'USD'); await p.waitForTimeout(100);
+        const usd = await p.evaluate(() => ({ abn: !document.querySelector('#rv12').closest('.rtax').hidden, nights: !document.querySelector('#rv9').closest('.rnights').hidden }));
+        await p.fill('#rv4', 'AUD'); await p.selectOption('#rv2', 'Accommodation'); await p.waitForTimeout(100);
+        const aud = await p.evaluate(() => ({ abn: !document.querySelector('#rv12').closest('.rtax').hidden, nights: !document.querySelector('#rv9').closest('.rnights').hidden }));
+        check('4', tag, 'tax fields only for AUD; nights only for accommodation', !usd.abn && !usd.nights && aud.abn && aud.nights, JSON.stringify({ usd, aud }));
+        await p.keyboard.press('Escape'); await p.waitForTimeout(300);
+        await p.evaluate(() => { location.hash = '#/certs'; }); await p.waitForSelector('.page-head [data-act=addcert]'); await p.waitForTimeout(800); await p.click('.page-head [data-act=addcert]'); await p.waitForSelector('#ce1q');
+        await p.fill('#ce1q', 'apl'); await p.waitForTimeout(200);
+        const firstC = await p.evaluate(() => (document.querySelector('#ce1l [data-ce]') || {}).dataset ? document.querySelector('#ce1l [data-ce]').dataset.ce : '');
+        await p.click('#ce1l [data-ce] >> nth=0'); const hid = await p.inputValue('#ce1');
+        check('4', tag, '"apl" in Add certificate lists APLS first, and picking it fills the course', firstC === 'apls' && hid === 'apls', firstC);
+        await shot(p, '4-certificate'); await axe(p, 'add certificate'); await p.keyboard.press('Escape'); await p.waitForTimeout(300);
+        await p.evaluate(() => { location.hash = '#/settings'; }); await p.click('.acct-panel [data-act=signin]'); await p.waitForSelector('#au3');
+        await p.fill('#au3', 'secret-words'); await p.click('#af [data-act=pwshow]'); const t1 = await p.getAttribute('#au3', 'type'); await p.click('#af [data-act=pwshow]'); const t2 = await p.getAttribute('#au3', 'type');
+        check('4', tag, 'sign-in: "Show" reveals the password and "Hide" masks it again', t1 === 'text' && t2 === 'password'); await p.keyboard.press('Escape'); await p.waitForTimeout(300);
+        if (vp.width < 641) {
+          const small = [];
+          for (const h of ['#/home', '#/discover', '#/trips', '#/cpd']) {
+            await p.goto(B + '/' + h); await p.waitForSelector('#main h1'); await p.waitForTimeout(1800);
+            const s = await p.evaluate(() => [...document.querySelectorAll('#main a, #main button, #main summary, #main [role=button]')].filter(e => { const r = e.getBoundingClientRect(); if (!r.width || !r.height || getComputedStyle(e).visibility === 'hidden') return false;
+              /* a card's link covers the whole card (its ::after): the card is the target */
+              const hit = e.classList.contains('card-link') ? e.closest('.card').getBoundingClientRect() : r; return hit.height < 44; }).map(e => `${e.tagName.toLowerCase()}[${(e.textContent || '').trim().slice(0, 16)}] ${Math.round(e.getBoundingClientRect().height)}`));
+            for (const x of s) small.push(h + ' ' + x);
+            if (h === '#/home') await shot(p, '4-home-targets');
+          }
+          check('4', tag, 'phone: no link or button under 44 px on Home, Discover, Trips, CPD', !small.length, small.slice(0, 6).join(' | '));
+        }
+        await ctx.close();
+      }
+
       check(0, tag, 'no sideways scroll', !sideways.length, sideways.join(', '));
       check(0, tag, 'axe serious/critical 0', !axeHits.length, axeHits.slice(0, 4).join(' || '));
       check(0, tag, '0 console errors', !errors.length, errors.slice(0, 3).join(' | '));
