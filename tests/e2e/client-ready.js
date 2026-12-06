@@ -129,7 +129,7 @@ async function run(browser, B, vp, tag) {
   await p.click('#results .card .save'); await p.click('#results .card-link'); await p.click('#overlay [data-act="plan"]'); await p.waitForSelector('#main h1:text("Trips")');
   await S.go('#/home'); assert.match(await p.textContent('.getstarted'), /3 of 5 done/);
   await S.go('#/courses'); await p.waitForSelector('#cPlace', { state: 'attached' }); /* on phones the selects sit in the filter sheet */ assert.equal(await p.inputValue('#cPlace'), 'AU', 'Courses default to the sign-up country');
-  await S.go('#/settings'); assert.equal(await p.inputValue('#prg'), 'QLD', 'state from sign-up'); assert.equal(await p.inputValue('#ps'), 'Emergency Medicine');
+  await S.go('#/settings/profile'); assert.equal(await p.inputValue('#prg'), 'QLD', 'state from sign-up'); assert.equal(await p.inputValue('#ps'), 'Emergency Medicine');
   for (const h of ['#/trips', '#/receipts', '#/claims', '#/cpd', '#/settings', '#/certs', '#/courses/als2']) { await S.go(h); await p.waitForSelector('#main h1'); await S.check(h); }
   assert.ok(await p.locator('[data-act="report"][data-kind="course"]').count(), 'course page: report a problem');
   await S.go('#/home'); await p.click('[data-act="dismissonboard"]'); await p.waitForSelector('.getstarted', { state: 'detached' });

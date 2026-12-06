@@ -847,6 +847,17 @@ async function api(req, res, url) {
     res.writeHead(200, { 'Content-Type': f.type, 'Content-Disposition': `attachment; filename="${String(f.name || 'receipt').replace(/[^\w.\- ]/g, '_')}"`, 'Cache-Control': 'private, no-store' });
     return res.end(Buffer.from(f.data));
   }
+  /* r4 item 2: change password. The current one is checked (403 when wrong, rate-limited like sign-in); every other
+     session of this account is signed out; this one stays */
+  if (p === '/api/password' && m === 'POST') {
+    if (await tooMany('pw:' + u.id, 10, 900e3)) return err(res, 429, MSG.loginLimit);
+    const b = await readJson(req, 4e3), nw = String(b.password || ''), row = await db.get('SELECT pass FROM users WHERE id=?', u.id);
+    if (!(await checkPw(String(b.current || ''), row.pass))) { await hit('pw:' + u.id); return err(res, 403, 'Wrong password'); }
+    if (nw.length < PW_MIN || nw.length > 200) return err(res, 400, nw.length > 200 ? 'Use at most 200 characters for your password.' : MSG.pwLen);
+    await db.run('UPDATE users SET pass=? WHERE id=?', await hashPw(nw), u.id);
+    const sid = cookies(req).hoggy_sid; await db.run('DELETE FROM sessions WHERE user_id=? AND sid<>?', u.id, sha(sid || ''));
+    return json(res, 200, { ok: true });
+  }
   if (p === '/api/account' && m === 'DELETE') {
     const b = await readJson(req, 2e3), row = await db.get('SELECT pass FROM users WHERE id=?', u.id);
     if (!(await checkPw(String(b.password || ''), row.pass))) return err(res, 403, MSG.pwBad);

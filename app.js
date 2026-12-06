@@ -314,7 +314,7 @@ const reviewHash = () => { const m = location.hash.match(/^#\/review\/([a-z0-9-]
 /* while a conference sheet is open (#/conference/<id>, item 5) the page underneath is still the route */
 const curHash = () => SHEET.hash && location.hash === SHEET.hash && SHEET.under ? SHEET.under : location.hash;
 const hashParts = () => { const [path, qs] = curHash().replace(/^#\/?/, '').split('?'); return { parts: path.split('/'), q: new URLSearchParams(qs || '') }; };
-const knownRoute = () => { const { parts } = hashParts(), r = parts[0] || 'home'; return Object.prototype.hasOwnProperty.call(ROUTES, r) && (parts.length === 1 || (r === 'courses' && parts.length === 2 && /^[a-z0-9-]{1,40}$/.test(parts[1])) || (r === 'trips' && /^[A-Za-z0-9_-]{1,40}$/.test(parts[1] || '') && (parts.length === 2 || (parts.length === 3 && parts[2] === 'plan')))); };
+const knownRoute = () => { const { parts } = hashParts(), r = parts[0] || 'home'; return Object.prototype.hasOwnProperty.call(ROUTES, r) && (parts.length === 1 || (r === 'courses' && parts.length === 2 && /^[a-z0-9-]{1,40}$/.test(parts[1])) || (r === 'settings' && parts.length === 2 && SETTINGS_SECTIONS.includes(parts[1])) || (r === 'trips' && /^[A-Za-z0-9_-]{1,40}$/.test(parts[1] || '') && (parts.length === 2 || (parts.length === 3 && parts[2] === 'plan')))); };
 const route = () => { if (reviewHash()) return 'discover'; return knownRoute() ? hashParts().parts[0] || 'home' : 'home'; };
 /* share links (#/review/<seriesKey>) open the review form straight away, after sign-in if needed */
 function openReviewLink() { const k = reviewHash(); if (!k || !NET.booted) return; if (!startReview(k)) history.replaceState(null, '', '#/discover'); }
@@ -977,7 +977,7 @@ async function itAct(a, el) {
   if (a === 'it-hide') { const r = await patch(id, { hideShared: el.checked }); if (!r.item) el.checked = !el.checked; return true; }
   if (a === 'it-move') { const v = $('#itMove').value; if (!v) return true; const r = await patch(id, { tripId: v === '-' ? null : v }); if (r.item) { closeOverlay(); toast(v === '-' ? 'Moved out of this trip' : 'Moved'); render(); } return true; }
   if (a === 'it-rm') {
-    if (!confirm('Remove this booking?')) return true;
+    if (!(await ask('Remove this booking?', 'Remove', true))) return true;
     if (findItem(id).local) { const loc = localItems().filter(x => x.id !== id); itWrite(IT_LOCAL, loc); IT.items = loc; }
     else { const r = await api('/api/itinerary/items/' + id, { method: 'DELETE' }); if (r.error && r.status !== 404) { toast(r.error === 'offline' ? 'Offline' : 'Not removed'); return true; } IT.items = IT.items.filter(x => x.id !== id); itWrite(IT_SAVED, { uid: NET.user.id, items: IT.items, at: Date.now() }); }
     closeOverlay(); toast('Removed'); render(); return true;
@@ -1235,20 +1235,61 @@ const VIEWS = {
       + `<p class="note">In-app reminders only. No email yet.</p>`;
   },
   settings() {
-    const p = S.profile, specs = [...new Set(CONFS.map(c => c.specialty))].sort();
+    /* r4 item 2 (backlog 15): Apple-style sections. The index has the theme (applies at once), a row per section, the
+       hospital, the account and your data; each section is its own short page whose fields save as they change */
+    const p = S.profile, sec = hashParts().parts[1] || '', specs = [...new Set(CONFS.map(c => c.specialty))].sort();
+    if (sec) return settingsPage(sec, p, specs);
+    const row = (k, t, v) => `<a class="srow" href="#/settings/${k}"><span class="srow-t">${t}</span><span class="srow-v">${esc(v || '')}</span>${CHEV}</a>`;
+    const goal = cpdGoal();
     return `<div class="page-head"><div><h1>You</h1></div></div>
-    <div class="cols"><div class="panel"><h2>Profile</h2><form id="pf"><div class="two"><div class="field"><label for="pn">Name</label><input id="pn" type="text" name="name" value="${esc(p.name)}"></div><div class="field"><label for="ps">Specialty</label><select id="ps" name="specialty">${specs.map(s => `<option ${s === p.specialty ? 'selected' : ''}>${esc(s)}</option>`).join('')}</select></div></div>
-      <div class="two"><div class="field"><label for="pc">Home country</label><input id="pc" type="text" name="country" value="${esc(p.country)}"></div><div class="field"><label for="pci">Home city / airport code</label><input id="pci" type="text" name="homeAirport" value="${esc(p.homeAirport)}"></div></div>
-      <div class="two"><div class="field"><label for="pcu">Currency</label><select id="pcu" name="currency">${['AUD', 'NZD', 'USD', 'GBP', 'EUR', 'CAD', 'SGD'].map(s => `<option ${s === p.currency ? 'selected' : ''}>${s}</option>`).join('')}</select></div><div class="field"><label for="pth">Theme</label><select id="pth" name="theme">${['auto', 'dark', 'light'].map(s => `<option value="${s}" ${s === p.theme ? 'selected' : ''}>${s[0].toUpperCase() + s.slice(1)}</option>`).join('')}</select></div></div>
-      <div class="two"><div class="field"><label for="pct">Annual CPD target (hours)</label><input id="pct" type="number" min="1" max="500" name="cpdTarget" value="${esc(p.cpdTarget)}"></div><div class="field"><label for="pcb">CPD body</label><input id="pcb" type="text" name="cpdBody" value="${esc(p.cpdBody)}"></div></div>
-      <div class="two"><div class="field"><label for="prg">State or region</label><select id="prg" name="region"><option value="">From home city${HC.regionOf({ ...p, region: '' }) ? ' (' + esc(HC.regionOf({ ...p, region: '' })) + ')' : ''}</option>${[...HC.STATES_AU, 'Auckland', 'Wellington', 'Nelson', 'Canterbury', 'Otago', 'Waikato'].map(r => `<option ${r === p.region ? 'selected' : ''}>${esc(r)}</option>`).join('')}</select></div>
-      <div class="field"><label for="pcy">CPD year</label><input id="pcy" type="number" name="cpdYear" value="${esc(p.cpdYear)}"></div></div>
-      <h2 class="sub-h">Your employer</h2><p class="note sub-note">Stays on this device.</p><div class="two">${[['name','Employer / health service','text'],['adminEmail',"Claims admin's email",'email'],['approverName',"Approver's name",'text'],['approverEmail',"Approver's email",'email'],['employeeId','Employee ID','text'],['costCentre','Cost centre','text'],['claimDays','Claim within (days)','number'],['hotelPerNight','Hotel limit per night (' + S.profile.currency + ')','number'],['mealsPerDay','Meals limit per day (' + S.profile.currency + ')','number'],['clause','Policy clause','text']].map(([k, l, ty]) => `<div class="field"><label for="emp-${k}">${l}</label><input id="emp-${k}" type="${ty}" data-emp="${k}" ${ty === 'number' ? 'min="0" step="any"' : 'maxlength="120"'} value="${esc((p.employer || {})[k] || '')}"${k === 'adminEmail' && inHosp() && HOSP.org.claimsEmail ? ` placeholder="${esc(HOSP.org.claimsEmail)} (your hospital)"` : ''}></div>`).join('')}</div><h2 class="sub-h">Caps per receipt (optional)</h2><div class="two">${CATS.map(k => `<div class="field"><label for="cap-${esc(k)}">${esc(k)}</label><input id="cap-${esc(k)}" type="number" min="0" data-cap="${esc(k)}" value="${esc(p.caps[k] || '')}"></div>`).join('')}</div>
-      <button class="btn primary" type="submit">Save</button></form></div>
+    <div class="cols"><div><div class="panel"><h2>Appearance</h2><div class="segc theme-seg" role="group" aria-label="Theme">${[['auto', 'Automatic'], ['light', 'Light'], ['dark', 'Dark']].map(([k, l]) => `<button type="button" data-act="theme" data-v="${k}" aria-pressed="${p.theme === k}">${l}</button>`).join('')}</div></div>
+      <nav class="panel srows" aria-label="Settings">${row('profile', 'Profile', [p.specialty, p.cpdBody || 'set your college'].filter(Boolean).join(' · '))}${row('cpd', 'CPD', (goal ? goal + ' h a year' : 'No target') + ' · ' + p.cpdYear)}${row('travel', 'Travel', [p.currency, p.homeAirport || p.city].filter(Boolean).join(' · '))}${row('claims', 'Claims and employer', (p.employer || {}).name || 'Not set')}${NET.user ? row('password', 'Password', 'Change') : ''}</nav></div>
     <div>${document.body.dataset.demo ? '<p class="demo-line">Preview · accounts and receipts reset sometimes.</p>' : ''}${hospPanel()}${NET.trouble ? `<div class="panel acct-panel"><h2>Account</h2><p style="color:var(--muted)">${TROUBLE}</p><p style="margin-top:12px"><button class="btn" data-act="retry">Try again</button></p></div>` : ''}${NET.online ? `<div class="panel acct-panel"><h2>Account</h2>${NET.user ? `<p style="color:var(--muted);margin-bottom:12px">Signed in as ${esc(NET.user.email || NET.user.name)}</p><button class="btn" data-act="signout">Sign out</button>` : '<p style="color:var(--muted);margin-bottom:12px">Sync across devices.</p><button class="btn primary" data-act="signin">Sign in</button>'}</div>` : ''}${NET.user ? '<div class="panel" id="itShares" aria-live="polite"></div>' : ''}<div class="panel"><h2>Your data</h2><div class="row"><button class="btn" data-act="backup">Download backup</button><button class="btn danger" data-act="wipe">Erase this device</button>${NET.user ? '<button class="btn danger" data-act="delaccount">Delete account</button>' : ''}</div></div></div></div>`;
   }
 };
 
+/* ---------- Settings sections (r4 item 2) ---------- */
+const SETTINGS_SECTIONS = ['profile', 'cpd', 'travel', 'claims', 'password'];
+const SETTINGS_TITLE = { profile: 'Profile', cpd: 'CPD', travel: 'Travel', claims: 'Claims and employer', password: 'Password' };
+function settingsPage(sec, p, specs) {
+  const head = `<div class="page-head"><div><a class="u back-link" href="#/settings">You</a><h1>${esc(SETTINGS_TITLE[sec] || 'You')}</h1></div></div>`;
+  const f = (id, label, html) => `<div class="field"><label for="${id}">${label}</label>${html}</div>`;
+  if (sec === 'profile') return head + `<div class="panel narrow">${f('pn', 'Name', `<input id="pn" type="text" data-pf="name" value="${esc(p.name)}" autocomplete="name">`)}
+    ${f('ps', 'Specialty', `<select id="ps" data-pf="specialty">${specs.map(x => `<option ${x === p.specialty ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select>`)}
+    ${f('pc', 'Home country', `<input id="pc" type="text" data-pf="country" value="${esc(p.country)}">`)}
+    ${f('prg', 'State or region', `<select id="prg" data-pf="region"><option value="">From home city${HC.regionOf({ ...p, region: '' }) ? ' (' + esc(HC.regionOf({ ...p, region: '' })) + ')' : ''}</option>${[...HC.STATES_AU, 'Auckland', 'Wellington', 'Nelson', 'Canterbury', 'Otago', 'Waikato'].map(r => `<option ${r === p.region ? 'selected' : ''}>${esc(r)}</option>`).join('')}</select>`)}
+    ${f('pcb', 'College (CPD home)', `<input id="pcb" type="text" data-pf="cpdBody" value="${esc(p.cpdBody)}">`)}
+    ${f('pci', 'Home city or airport code', `<input id="pci" type="text" data-pf="homeAirport" value="${esc(p.homeAirport)}">`)}</div>`;
+  if (sec === 'cpd') return head + `<div class="panel narrow">${f('pct', 'Annual CPD target (hours)', `<input id="pct" type="number" min="1" max="500" data-pf="cpdTarget" value="${esc(p.cpdTarget)}">`)}${f('pcy', 'CPD year', `<input id="pcy" type="number" data-pf="cpdYear" value="${esc(p.cpdYear)}">`)}</div>`;
+  if (sec === 'travel') return head + `<div class="panel narrow">${f('pcu', 'Currency', `<select id="pcu" data-pf="currency">${['AUD', 'NZD', 'USD', 'GBP', 'EUR', 'CAD', 'SGD'].map(x => `<option ${x === p.currency ? 'selected' : ''}>${x}</option>`).join('')}</select>`)}${f('pci2', 'Flying from', `<input id="pci2" type="text" data-pf="homeAirport" value="${esc(p.homeAirport)}" placeholder="City or airport">`)}</div>`;
+  if (sec === 'claims') return head + `<div class="panel narrow"><h2>Your employer</h2><p class="note sub-note">Stays on this device.</p><div class="two">${[['name','Employer / health service','text'],['adminEmail',"Claims admin's email",'email'],['approverName',"Approver's name",'text'],['approverEmail',"Approver's email",'email'],['employeeId','Employee ID','text'],['costCentre','Cost centre','text'],['claimDays','Claim within (days)','number'],['hotelPerNight','Hotel limit per night (' + S.profile.currency + ')','number'],['mealsPerDay','Meals limit per day (' + S.profile.currency + ')','number'],['clause','Policy clause','text']].map(([k, l, ty]) => `<div class="field"><label for="emp-${k}">${l}</label><input id="emp-${k}" type="${ty}" data-pf="emp" data-emp="${k}" ${ty === 'number' ? 'min="0" step="any"' : 'maxlength="120"'} value="${esc((p.employer || {})[k] || '')}"${k === 'adminEmail' && inHosp() && HOSP.org.claimsEmail ? ` placeholder="${esc(HOSP.org.claimsEmail)} (your hospital)"` : ''}></div>`).join('')}</div><details class="caps"><summary><h2 class="sub-h">Caps per receipt (optional)</h2></summary><div class="two">${CATS.map(k => `<div class="field"><label for="cap-${esc(k)}">${esc(k)}</label><input id="cap-${esc(k)}" type="number" min="0" data-pf="cap" data-cap="${esc(k)}" value="${esc(p.caps[k] || '')}"></div>`).join('')}</div></details></div>`;
+  if (sec === 'password' && NET.user) return head + `<form class="panel narrow" id="pwf" novalidate>${f('pw1', 'Current password', `<input id="pw1" type="password" name="current" autocomplete="current-password" required>`)}${f('pw2', 'New password', `<input id="pw2" type="password" name="password" autocomplete="new-password" minlength="${PW_MIN}" required aria-describedby="pw2h"><p class="note field-hint" id="pw2h">At least ${PW_MIN} characters</p>`)}<p class="note" id="pwerr" role="alert" style="color:var(--bad);min-height:18px"></p><button class="btn primary" type="submit">Change password</button></form>`;
+  return head + '<div class="empty"><h2>Sign in first</h2><p style="margin-top:16px"><button class="btn primary" data-act="signin">Sign in</button></p></div>';
+}
+function delAccountSheet() {
+  openOverlay(`<div class="sheet center" role="dialog" aria-modal="true" aria-labelledby="daH"><form id="daf" novalidate style="padding:22px"><div class="row" style="justify-content:space-between;margin-bottom:8px"><h2 id="daH" style="font-size:22px;margin:0">Delete account</h2><button type="button" class="icon-btn" data-act="close" aria-label="Close">${icon('x')}</button></div>
+    <p class="note" style="margin:0 0 14px">Your account, synced data and reviews. This device keeps its copy until erased.</p>
+    <div class="field"><label for="dap">Password</label><input id="dap" type="password" name="password" autocomplete="current-password" required autofocus></div>
+    <p class="note" id="daerr" role="alert" style="color:var(--bad);min-height:18px"></p><div class="row" style="justify-content:flex-end;gap:8px"><button type="button" class="btn" data-act="close">Cancel</button><button class="btn danger" type="submit" id="dasub">Delete</button></div></form></div>`, true);
+  $('#daf').addEventListener('submit', async e => { e.preventDefault(); const pw = String(new FormData(e.target).get('password') || ''), say = t => { $('#daerr').textContent = t; };
+    if (!pw) { say('Enter your password.'); return $('#dap').focus(); }
+    $('#dasub').disabled = true; const r = await api('/api/account', { method: 'DELETE', body: { password: pw } }); if ($('#dasub')) $('#dasub').disabled = false;
+    if (r.error) { say(r.status === 403 ? 'Wrong password' : r.error === 'offline' ? 'Can\u2019t connect. Try again shortly.' : r.error); const f = $('#dap'); if (f) { f.value = ''; f.focus(); } return; }
+    closeOverlay(); NET.user = null; resetHosp(); toast('Account deleted'); render(); });
+}
+/* a Settings field changed: saved at once; a specialty or country change moves a college Hoggy set (M2) */
+function profileField(t) {
+  const p = S.profile, k = t.dataset.pf, was = { specialty: p.specialty, country: p.country, cpdBody: p.cpdBody };
+  if (k === 'emp') { p.employer = p.employer || {}; p.employer[t.dataset.emp] = t.type === 'number' ? Math.max(0, +t.value || 0) : String(t.value || '').trim().slice(0, 120); }
+  else if (k === 'cap') p.caps[t.dataset.cap] = Math.max(0, +t.value || 0);
+  else if (k === 'cpdTarget') { const tg = Math.max(1, +t.value || 50); if (tg !== +p.cpdTarget) p.cpdTargetSet = true; p.cpdTarget = tg; }
+  else if (k === 'cpdYear') p.cpdYear = +t.value || p.cpdYear;
+  else p[k] = String(t.value || '').slice(0, 80);
+  const col = collegeFollows(was, p);
+  if (S.onboard) S.onboard.checked = col == null; /* ticked once the college and airport were seen after the last change */
+  save(); renderNav(); if (col != null) { const b = $('#pcb'); if (b) b.value = col; }
+  toast(col != null ? (col ? 'Saved · College: ' + col : 'Saved · College: none set') : 'Saved');
+}
 /* ---------- courses: catalogue, course pages, sessions, certificates ---------- */
 /* x10 (18 Nov 2026): ~3,300 sessions in 45 countries. /api/courses gives the catalogue and per-course counts; a course's sessions
    load when its page (or a certificate's "near you") needs them. Offline or on a static host the bundled files load whole. */
@@ -1762,12 +1803,11 @@ const AFTER = {
   },
   settings() {
     if (NET.user && $('#itShares')) shareMod().then(m => m.youPanel()).catch(() => { });
-    $('#pf').addEventListener('submit', e => { e.preventDefault(); const f = new FormData(e.target); const p = S.profile;
-      const was = { specialty: p.specialty, country: p.country, cpdBody: p.cpdBody };
-      ['name', 'specialty', 'country', 'homeAirport', 'currency', 'theme', 'cpdBody', 'region'].forEach(k => p[k] = String(f.get(k) || '').slice(0, 80));
-      const col = collegeFollows(was, p); { const tg = Math.max(1, +f.get('cpdTarget') || 50); if (tg !== +p.cpdTarget) p.cpdTargetSet = true; p.cpdTarget = tg; } p.cpdYear = +f.get('cpdYear') || p.cpdYear;
-      document.querySelectorAll('[data-cap]').forEach(i => p.caps[i.dataset.cap] = Math.max(0, +i.value || 0)); if (S.onboard) S.onboard.checked = col == null; /* ticked once the college and airport were seen after the last change */
-      p.employer = p.employer || {}; document.querySelectorAll('[data-emp]').forEach(i => { const v = i.type === 'number' ? Math.max(0, +i.value || 0) : String(i.value || '').trim().slice(0, 120); p.employer[i.dataset.emp] = v; }); save(); applyTheme(); toast(col != null ? (col ? 'Saved · College: ' + col : 'Saved · College: none set') : 'Saved'); renderNav(); if (col != null) render(); });
+    const pw = $('#pwf'); if (pw) pw.addEventListener('submit', async e => { e.preventDefault(); const f = new FormData(pw), cur = String(f.get('current') || ''), nw = String(f.get('password') || ''), say = t => { $('#pwerr').textContent = t; };
+      if (!cur) return say('Enter your current password.'); if (nw.length < PW_MIN) return say(`New password: at least ${PW_MIN} characters.`);
+      const b = pw.querySelector('button[type=submit]'); b.disabled = true; const r = await api('/api/password', { method: 'POST', body: { current: cur, password: nw } }); b.disabled = false;
+      if (r.error) return say(r.status === 403 ? 'Wrong password' : r.error === 'offline' ? 'Can\u2019t connect. Try again.' : r.error);
+      pw.reset(); say(''); toast('Password changed'); });
     wireHospSettings();
   }
 };
@@ -1944,8 +1984,8 @@ Object.assign(ROUTES, { approvals: ['Approvals', 'check', true], team: ['Team', 
 async function hospAct(a, el, id) {
   if (a === 'reqapproval') return approvalDialog(id);
   if (a === 'hnotesread') { await api('/api/notifications/read', { method: 'POST' }); await loadHosp(); render(); return; }
-  if (a === 'hcode') { if (!confirm('New join code? The old one stops working.')) return; const r = await api('/api/org/code', { method: 'POST' }); if (r.error) return toast(hErr(r)); HOSP.org = r.org; render(); toast('New join code ready'); return; }
-  if (a === 'hleave') { if (!confirm(`Leave ${HOSP.org.name}? Requests and claims stay with the hospital.`)) return; const r = await api('/api/org/leave', { method: 'POST' }); if (r.error) return toast(hErr(r)); resetHosp(); await loadHosp(); render(); toast(r.deleted ? 'Hospital removed (last member)' : 'Left hospital'); return; }
+  if (a === 'hcode') { if (!(await ask('New join code?\n\nThe old one stops working.', 'New code'))) return; const r = await api('/api/org/code', { method: 'POST' }); if (r.error) return toast(hErr(r)); HOSP.org = r.org; render(); toast('New join code ready'); return; }
+  if (a === 'hleave') { if (!(await ask(`Leave ${HOSP.org.name}? Requests and claims stay with the hospital.`, 'Leave', true))) return; const r = await api('/api/org/leave', { method: 'POST' }); if (r.error) return toast(hErr(r)); resetHosp(); await loadHosp(); render(); toast(r.deleted ? 'Hospital removed (last member)' : 'Left hospital'); return; }
   if (a === 'apdecide') {
     const v = el.dataset.v, ta = $('#apc-' + id), comment = ta ? ta.value.trim() : '';
     if (v === 'reject' && !comment) { toast('Add a comment to reject'); if (ta) ta.focus(); return; }
@@ -1961,8 +2001,8 @@ async function hospAct(a, el, id) {
     const r = await api('/api/org/allowance', { method: 'POST', body: { userId: +id, year: HOSP.teamYear, allowanceCents: v } }); if (r.error) return toast(hErr(r));
     HOSP.team = null; HOSP.budget = {}; render(); toast(v === null ? 'Using default' : 'Allowance saved'); return;
   }
-  if (a === 'rmmember') { if (!confirm(`Remove ${el.dataset.v} from ${HOSP.org.name}?`)) return; const r = await api('/api/org/members/' + id, { method: 'POST', body: { action: 'remove' } }); if (r.error) return toast(hErr(r)); HOSP.team = null; render(); toast('Removed'); return; }
-  if (a === 'markpaid') { if (!confirm(`Mark ${el.dataset.v}'s claim paid?`)) return; el.disabled = true; const r = await api('/api/claims/' + id + '/paid', { method: 'POST' }); if (r.error) { el.disabled = false; return toast(hErr(r)); } HOSP.finance = null; await loadHosp(); render(); toast('Marked paid'); return; }
+  if (a === 'rmmember') { if (!(await ask(`Remove ${el.dataset.v} from ${HOSP.org.name}?`, 'Remove', true))) return; const r = await api('/api/org/members/' + id, { method: 'POST', body: { action: 'remove' } }); if (r.error) return toast(hErr(r)); HOSP.team = null; render(); toast('Removed'); return; }
+  if (a === 'markpaid') { if (!(await ask(`Mark ${el.dataset.v}'s claim paid?`, 'Mark paid'))) return; el.disabled = true; const r = await api('/api/claims/' + id + '/paid', { method: 'POST' }); if (r.error) { el.disabled = false; return toast(hErr(r)); } HOSP.finance = null; await loadHosp(); render(); toast('Marked paid'); return; }
 }
 function wireHospSettings() {
   const on = (sel, fn) => { const f = $(sel); if (f) f.addEventListener('submit', async e => { e.preventDefault(); const b = f.querySelector('button[type=submit]'); b.disabled = true; try { await fn(new FormData(f)); } finally { if (b.isConnected) b.disabled = false; } }); };
@@ -2017,7 +2057,17 @@ window.addEventListener('popstate', () => {
   const k = MODAL.kind; MODAL.kind = null; if (k === 'filters') filterSheet(false, true); else closeOverlay(true);
   if (location.href === MODAL.base && route() === 'discover' && /^#\/discover(\?|$)/.test(location.hash)) history.replaceState(null, '', discHash()); /* Back closed it: the filters chosen in it stay (N3); a new address is left alone */
 });
+/* r4 item 2 (backlog 16): no browser pop-ups. ask() is a Hoggy sheet: true for the main button, false for the other,
+   null when closed (X, Escape, the scrim) */
+const ASK = { res: null };
+function ask(text, ok = 'OK', danger = false, no = 'Cancel') {
+  const [t, ...more] = String(text).split('\n\n');
+  return new Promise(res => { if (ASK.res) ASK.res(null); ASK.res = res;
+    openOverlay(`<div class="sheet center ask" role="alertdialog" aria-modal="true" aria-labelledby="askH" aria-describedby="askD"><div style="padding:22px"><h2 id="askH" style="font-size:20px;margin:0 0 8px">${esc(t)}</h2><p class="note" id="askD" style="margin:0 0 18px">${esc(more.join(' '))}</p><div class="row" style="justify-content:flex-end;gap:8px"><button type="button" class="btn" data-act="askno">${esc(no)}</button><button type="button" class="btn ${danger ? 'danger' : 'primary'}" data-act="askok" autofocus>${esc(ok)}</button></div></div></div>`, true); });
+}
+function answer(v) { const r = ASK.res; ASK.res = null; closeOverlay(); if (r) r(v); }
 function closeOverlay(keepHash) {
+  if (ASK.res) { const r = ASK.res; ASK.res = null; setTimeout(() => r(null), 0); }
   if (MODAL.kind && MODAL.kind !== 'filters') { if (history.state && history.state.hoggySheet === MODAL.kind) history.replaceState(null, '', location.href); MODAL.kind = null; }
   if (SHEET.hash && location.hash === SHEET.hash && SHEET.under != null) history.replaceState(null, '', underUrl());
   SHEET.hash = null; delete $('#overlay').dataset.conf;
@@ -2422,7 +2472,7 @@ async function pullState(force) {
     setOwner(me); NET.rev = r.rev; render(); return;
   }
   if (!owner && hasLocal && r.state && !force) { /* guest data made before signing in: ask, do not assume */
-    if (confirm('This device has trips or receipts from before you signed in.\n\nOK: add them to your account.\nCancel: remove them from this device.')) { S = mergeState(r.state, S); S.trips = S.trips.filter(keepTrip); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { } NET.rev = r.rev; setOwner(me); await pushState(); render(); return; }
+    if ((await ask('Keep trips from this device?\n\nTrips or receipts from before you signed in.', 'Add to account', false, 'Remove')) !== false) { S = mergeState(r.state, S); S.trips = S.trips.filter(keepTrip); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { } NET.rev = r.rev; setOwner(me); await pushState(); render(); return; }
     await DB.wipe(); FILES.clear(); adopt(r.state); setOwner(me); NET.rev = r.rev; render(); return;
   }
   if (r.state && (force || !hasLocal)) { adopt(r.state); setOwner(me); NET.rev = r.rev; render(); return; }
@@ -2734,6 +2784,7 @@ document.addEventListener('change', e => {
 /* Discover filters: toggles, selects, and the type-to-narrow lists in the sheets */
 document.addEventListener('change', e => {
   const t = e.target; if (!t || !t.matches) return;
+  if (t.matches('[data-pf]')) { profileField(t); return; }
   if (t.matches('input[data-lang]')) { setLangAll(!t.checked); UI.limit = 48; results(); return; }
   if (t.matches('input[data-fk]')) { const k = t.dataset.fk; UI[k] = k === 'cpd' ? (t.checked ? 1 : 0) : t.checked ? 'ANZ' : ''; UI.limit = 48; syncFilters(); results(); }
   else if (t.matches('select[data-fsel]')) { const k = t.dataset.fsel; UI[k] = t.value; if (k === 'country') Object.assign(UI, { region: '', city: '' }); if (k === 'from' || k === 'to') { UI.when = ''; if (UI.from && UI.to && UI.to < UI.from) UI[k === 'from' ? 'to' : 'from'] = t.value; } UI.limit = 48; syncFilters(); results(); }
@@ -2766,6 +2817,7 @@ document.addEventListener('click', async e => {
   if (a === 'langall') { setLangAll(true); const s = $('#fLang'); if (s) s.checked = false; UI.limit = 48; results(); return; }
   if (a === 'view') { setListView(el.dataset.v); document.querySelectorAll('[data-act=view]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === listView()))); const R = $('#results'); if (R) R.classList.toggle('rows', listView() === 'rows'); return; }
   if (a === 'anytime') { Object.assign(UI, { when: '', from: '', to: '', q: HSR.dateQuery(UI.q, today()).rest, limit: 48 }); const qi = $('#q'); if (qi) qi.value = UI.q; syncFilters(); results(); return; }
+  if (a === 'theme') { S.profile.theme = ['auto', 'light', 'dark'].includes(el.dataset.v) ? el.dataset.v : 'auto'; save(); applyTheme(); document.querySelectorAll('[data-act=theme]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === S.profile.theme))); return; }
   if (a === 'restretry') { ensureRest().then(ok => { if (route() === 'discover') results(); }); results(); return; }
   if (a === 'anywhere') { Object.assign(UI, { region: '', country: '', city: '', limit: 48 }); syncFilters(); results(); return; }
   if (a === 'fset') { setFilter(el.dataset.k, el.dataset.v); if (el.classList.contains('tile')) { const h = $('#resH'); if (h) { h.setAttribute('tabindex', '-1'); h.focus(); } } return; }
@@ -2786,10 +2838,10 @@ document.addEventListener('click', async e => {
     const c = byId(el.dataset.conf), v = c && reviewsFor(c).find(x => String(x.id) === String(id)); if (!v) return;
     if (a === 'rvedit') return reviewForm(skey(c), { edit: v, conf: c.id });
     if (a === 'rvproof') return proofDialog([v], { conf: c.id });
-    if (confirm(`Delete your review for ${v.editionYear}?`)) { const r = await api('/api/reviews/' + encodeURIComponent(id), { method: 'DELETE' }); if (r.error) return toast(r.error); await refreshReviews(c.id); toast('Review deleted'); detail(c.id, false); }
+    if (await ask(`Delete your review for ${v.editionYear}?`, 'Delete', true)) { const r = await api('/api/reviews/' + encodeURIComponent(id), { method: 'DELETE' }); if (r.error) return toast(r.error); await refreshReviews(c.id); toast('Review deleted'); detail(c.id, false); }
     return;
   }
-  if (a === 'rvreport') { if (!confirm('Report this review for moderation?')) return; const r = await api('/api/reviews/' + encodeURIComponent(id) + '/report', { method: 'POST' }); toast(r.error ? r.error : 'Reported'); return; }
+  if (a === 'rvreport') { if (!(await ask('Report this review for moderation?', 'Report'))) return; const r = await api('/api/reviews/' + encodeURIComponent(id) + '/report', { method: 'POST' }); toast(r.error ? r.error : 'Reported'); return; }
   if (a === 'more') { UI.limit += 48; return results(); }
   if (a === 'toplist') { e.preventDefault(); UI.sort = 'rating'; UI.limit = 48; location.hash = '#/discover'; if (route() === 'discover') render(); return; }
   if (a === 'topfind') { UI.sort = 'date'; render(); const q = $('#q'); if (q) q.focus(); toast('Find a conference you attended, then Write review'); return; }
@@ -2804,12 +2856,14 @@ document.addEventListener('click', async e => {
   if (a === 'addcert') return certDialog();
   if (a === 'editcert') return certDialog({ edit: id });
   if (a === 'opencert') { const c = S.certs.find(x => x.id === id); return c && openFile(c); }
-  if (a === 'rmcert') { const c = S.certs.find(x => x.id === id); if (c && confirm(`Delete your ${c.short || ''} certificate?`)) { if (c.fileKey) delFile(c.fileKey); S.certs = S.certs.filter(x => x.id !== id); save(); render(); toast('Certificate deleted'); } return; }
+  if (a === 'rmcert') { const c = S.certs.find(x => x.id === id); if (c && await ask(`Delete your ${c.short || ''} certificate?`, 'Delete', true)) { if (c.fileKey) delFile(c.fileKey); S.certs = S.certs.filter(x => x.id !== id); save(); render(); toast('Certificate deleted'); } return; }
   if (a === 'ics') { const c = byId(id); if (c) download(c.id + '.ics', ics(c), 'text/calendar'); return; }
   if (a === 'signin') return authDialog();
-  if (a === 'signout') { await pushState(); await api('/api/logout', { method: 'POST' }); NET.user = null; IT.items = null; IT.at = 0; try { localStorage.removeItem(IT_SAVED); } catch (e) { } if (window.caches) caches.open('hoggy-data-v1').then(c => c.keys().then(ks => Promise.all(ks.filter(k => /[?&]ids=/.test(k.url)).map(k => c.delete(k))))).catch(() => { }); /* the conferences opened (review r14 fix 7) */ NET.rev = 0; resetHosp(); if (confirm('Signed out. Remove your data from this device too?\n\nOK: remove (shared computers). Your account copy stays.\nCancel: keep it.')) { await DB.wipe(); FILES.clear(); UNSAVED.clear(); const th = S.profile.theme; S = defaults(); if (th) S.profile.theme = th; try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { } setOwner(''); } toast('Signed out'); render(); return; }
+  if (a === 'signout') { await pushState(); await api('/api/logout', { method: 'POST' }); NET.user = null; IT.items = null; IT.at = 0; try { localStorage.removeItem(IT_SAVED); } catch (e) { } if (window.caches) caches.open('hoggy-data-v1').then(c => c.keys().then(ks => Promise.all(ks.filter(k => /[?&]ids=/.test(k.url)).map(k => c.delete(k))))).catch(() => { }); /* the conferences opened (review r14 fix 7) */ NET.rev = 0; resetHosp(); if (await ask('Signed out. Remove your data from this device too?\n\nOK: remove (shared computers). Your account copy stays.\nCancel: keep it.', 'OK')) { await DB.wipe(); FILES.clear(); UNSAVED.clear(); const th = S.profile.theme; S = defaults(); if (th) S.profile.theme = th; try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { } setOwner(''); } toast('Signed out'); render(); return; }
   if (a === 'checkinbox') return pullInbox(true);
-  if (a === 'delaccount') { if (confirm('Delete your account, synced data and reviews? This device keeps its copy until erased.')) { const pw = prompt('Password'); if (!pw) return; const r = await api('/api/account', { method: 'DELETE', body: { password: pw } }); if (r.error) return toast(r.error === 'offline' ? 'Can\u2019t connect. Try again shortly.' : r.error); NET.user = null; resetHosp(); toast('Account deleted'); render(); } return; }
+  if (a === 'delaccount') { return delAccountSheet(); }
+  if (a === 'askok') return answer(true);
+  if (a === 'askno') return answer(false);
   if (a === 'tripdays' || a === 'tripall' || (a === 'pinexp' && !el.dataset.trip)) {
     const c = byId(id); if (!c || !HT) return;
     if (a === 'pinexp') { pinExp(c, el.dataset.v); if (c.kind === 'course') sessionSheet(c.sessionId, c); else detail(c.id, false); }
@@ -2847,7 +2901,7 @@ document.addEventListener('click', async e => {
     const t0 = S.trips.find(x => x.id === id); if (!t0) return;
     if (HI && !IT.items) await itLoad();
     const its = HI ? tripItems(t0) : [], n = its.length;
-    if (!confirm(n ? `Remove this trip and its ${plural(n, 'booking')}? Receipts stay, unlinked.` : 'Remove this trip? Receipts stay, unlinked.')) return;
+    if (!(await ask(n ? `Remove this trip and its ${plural(n, 'booking')}?\n\nReceipts stay, unlinked.` : 'Remove this trip?\n\nReceipts stay, unlinked.', 'Remove', true))) return;
     if (n) {
       const loc = localItems(), mine = its.filter(x => !x.local);
       if (loc.some(x => x.tripId === id)) itWrite(IT_LOCAL, loc.filter(x => x.tripId !== id));
@@ -2865,7 +2919,7 @@ document.addEventListener('click', async e => {
   if (a === 'addreceipt') { if (location.hash.includes('receipts') || true) { const inp = document.createElement('input'); } return receiptDialog({ tripId: id && S.trips.some(t => t.id === id) ? id : '' }); }
   if (a === 'openfile') { const r = S.receipts.find(x => x.id === id); return r && openFile(r); }
   if (a === 'editreceipt') { e.preventDefault(); return receiptDialog({ edit: id }); }
-  if (a === 'rmreceipt') { if (confirm('Delete this receipt?')) { const r = S.receipts.find(x => x.id === id); if (r?.fileKey) delFile(r.fileKey); S.receipts = S.receipts.filter(x => x.id !== id); save(); closeOverlay(); render(); } return; }
+  if (a === 'rmreceipt') { if (await ask('Delete this receipt?', 'Delete', true)) { const r = S.receipts.find(x => x.id === id); if (r?.fileKey) delFile(r.fileKey); S.receipts = S.receipts.filter(x => x.id !== id); save(); closeOverlay(); render(); } return; }
   if (a === 'copy') { try { await navigator.clipboard.writeText(el.dataset.v); toast('Copied'); } catch (er) { toast('Copy failed'); } return; }
   if (a === 'exportcsv') { const t = S.trips.find(x => x.id === id); download(`claim-${ofTrip(t).id}.csv`, scheduleCsv(t, false)); return; }
   if (a === 'printpack') return printPack(S.trips.find(x => x.id === id));
@@ -2888,7 +2942,7 @@ document.addEventListener('click', async e => {
   if (a === 'rmcpd') { S.cpd = S.cpd.filter(x => x.id !== id); save(); render(); return; }
   if (a === 'exportcpd') return download('cpd-log.csv', csv([['Date', 'Activity', 'Type', 'Source', 'Hours'], ...S.cpd.map(e => [e.date, e.title, cpdTypeLabel(e.type), e.source, e.hours])]));
   if (a === 'backup') return download('hoggy-backup.json', JSON.stringify(S, null, 2), 'application/json');
-  if (a === 'wipe') { if (confirm('Erase Hoggy data on this device?' + (NET.user ? '\n\nYour account copy stays and reloads.' : '\n\nThis can\u2019t be undone.'))) { await DB.wipe(); FILES.clear(); UNSAVED.clear(); S = defaults(); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { } setOwner(''); if (NET.user) { await pullState(true); await syncFiles(); } render(); toast('Erased on this device'); } return; }
+  if (a === 'wipe') { if (await ask('Erase Hoggy data on this device?' + (NET.user ? '\n\nYour account copy stays and reloads.' : '\n\nThis can\u2019t be undone.'), 'Erase', true)) { await DB.wipe(); FILES.clear(); UNSAVED.clear(); S = defaults(); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { } setOwner(''); if (NET.user) { await pullState(true); await syncFiles(); } render(); toast('Erased on this device'); } return; }
 });
 document.addEventListener('submit', e => { if (e.target && e.target.id === 'heroSearch') { e.preventDefault(); UI.q = String(new FormData(e.target).get('q') || '').trim(); UI.limit = 48; location.hash = '#/discover'; } });
 document.addEventListener('keydown', e => {

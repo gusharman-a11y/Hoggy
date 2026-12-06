@@ -143,10 +143,10 @@ const check = (item, tag, name, ok, detail = '') => { results.push({ item, tag, 
         const fl = await p.evaluate(() => [...document.querySelectorAll('#overlay a[href*="google.com/travel/flights"]')].map(a => decodeURIComponent(a.href)));
         check('6', tag, 'the flights link searches "from BNE"', fl.length > 0 && fl.every(u => /from BNE/.test(u)), fl[0] || 'no link');
         await p.keyboard.press('Escape'); await p.waitForTimeout(300);
-        await p.evaluate(() => { location.hash = '#/settings'; }); await p.waitForSelector('#pcb');
+        await p.evaluate(() => { location.hash = '#/settings/profile'; }); await p.waitForSelector('#pcb'); /* Settings in sections since r4 */
         const st = await p.evaluate(() => ({ body: document.querySelector('#pcb').value, air: document.querySelector('#pci').value, reg: document.querySelector('#prg').value }));
         check('6', tag, 'Settings: CPD body ACEM, home airport BNE, state QLD', st.body === 'ACEM' && st.air === 'BNE' && st.reg === 'QLD', JSON.stringify(st));
-        await p.click('#pf button[type=submit]'); await p.waitForTimeout(300); await p.evaluate(() => { location.hash = '#/home'; }); await p.waitForSelector('.getstarted');
+        await p.fill('#pn', 'Dr Em Q.'); await p.press('#pn', 'Tab'); await p.waitForTimeout(300); await p.evaluate(() => { location.hash = '#/home'; }); await p.waitForSelector('.getstarted');
         check('6', tag, 'saving Settings ticks "Check college and home airport"', await p.locator('.getstarted li.ok:has-text("Check college and home airport")').count() === 1);
         await p.evaluate(() => { location.hash = '#/settings'; }); await p.click('.acct-panel [data-act=signout]'); await p.waitForTimeout(800);
         await signup('Dr Kiwi', 'General Practice', 'New Zealand', 'Canterbury');
@@ -312,16 +312,16 @@ const check = (item, tag, name, ok, detail = '') => { results.push({ item, tag, 
         await p.fill('#au1', 'Dr Change'); await p.fill('#au2', `m2-${tag}-${Date.now()}@example.com`); await p.fill('#au3', 'correct-horse-battery-2');
         await p.selectOption('#au4', 'Emergency Medicine'); await p.waitForSelector('#au6 option:text("QLD")', { state: 'attached' }); await p.selectOption('#au6', 'QLD'); await p.click('#asub'); await p.waitForSelector('.getstarted');
         const tick = () => p.locator('.getstarted li.ok:has-text("Check college and home airport")').count();
-        await p.evaluate(() => { location.hash = '#/settings'; }); await p.waitForSelector('#ps'); await p.selectOption('#ps', 'Anaesthesia'); await p.click('#pf button[type=submit]');
+        await p.evaluate(() => { location.hash = '#/settings/profile'; }); await p.waitForSelector('#ps'); await p.selectOption('#ps', 'Anaesthesia'); /* saves on change (r4) */
         const toast = await p.waitForSelector('.toast:has-text("Saved")').then(t => t.textContent()); await p.waitForTimeout(300);
         const body1 = await p.inputValue('#pcb');
         await p.evaluate(() => { location.hash = '#/home'; }); await p.waitForSelector('.getstarted'); const t1 = await tick(), dash = await p.textContent('.dash-cpd .lbl');
         check('m2', tag, 'EM -> Anaesthesia, Save: the college is ANZCA ("College: ANZCA"); the checklist is not ticked yet', body1 === 'ANZCA' && /College: ANZCA/.test(toast) && /ANZCA/.test(dash) && t1 === 0, `${body1} · ${toast} · ticked ${t1}`);
-        await p.evaluate(() => { location.hash = '#/settings'; }); await p.waitForSelector('#pcb'); await p.click('#pf button[type=submit]'); await p.waitForTimeout(400);
+        await p.evaluate(() => { location.hash = '#/settings/profile'; }); await p.waitForSelector('#pcb'); await p.fill('#pn', 'Dr Change.'); await p.press('#pn', 'Tab'); await p.waitForTimeout(400);
         await p.evaluate(() => { location.hash = '#/home'; }); await p.waitForSelector('.getstarted');
         check('m2', tag, 'saved again with the new college in view: the checklist ticks', await tick() === 1);
-        await p.evaluate(() => { location.hash = '#/settings'; }); await p.waitForSelector('#pcb'); await p.fill('#pcb', 'ACRRM'); await p.click('#pf button[type=submit]'); await p.waitForTimeout(400);
-        await p.selectOption('#ps', 'General Practice'); await p.click('#pf button[type=submit]'); await p.waitForTimeout(400);
+        await p.evaluate(() => { location.hash = '#/settings/profile'; }); await p.waitForSelector('#pcb'); await p.fill('#pcb', 'ACRRM'); await p.press('#pcb', 'Tab'); await p.waitForTimeout(400);
+        await p.selectOption('#ps', 'General Practice'); await p.waitForTimeout(400);
         check('m2', tag, 'a typed college (ACRRM) survives a specialty change', await p.inputValue('#pcb') === 'ACRRM');
         await side(p, 'm2'); await ctx.close();
       }

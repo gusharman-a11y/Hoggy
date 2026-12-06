@@ -12,3 +12,35 @@ test('item 1: the AU/NZ list draws without the rest of the world; Anywhere waits
   assert.match(app, /\|\| \(scope\(\) !== 'ANZ' && !haveRest\(\)\) \? skelShelf\('Coming up', 'exH'\)/);
   assert.match(css, /#results\.rows>article\.card>\.art\{position:static\}/);
 });
+
+test('item 2: Settings in sections that save on change; change password on the server; no confirm() or prompt() anywhere', () => {
+  const app = read('app.js'), srv = read('server.js');
+  assert.equal((app.match(/(?<![\w.])(confirm|prompt)\(/g) || []).length, 0, 'no browser pop-ups (backlog 16 done-check)');
+  assert.match(app, /const SETTINGS_SECTIONS = \['profile', 'cpd', 'travel', 'claims', 'password'\];/);
+  assert.match(app, /if \(t\.matches\('\[data-pf\]'\)\) \{ profileField\(t\); return; \}/, 'a field saves as it changes');
+  assert.match(app, /if \(a === 'theme'\) \{ S\.profile\.theme = /, 'the theme applies at once');
+  assert.match(app, /function ask\(text, ok = 'OK', danger = false, no = 'Cancel'\)/);
+  assert.match(app, /'Keep trips from this device\?\\n\\nTrips or receipts from before you signed in\.', 'Add to account', false, 'Remove'\)\) !== false/, 'closing the sheet keeps the data');
+  assert.match(app, /say\(r\.status === 403 \? 'Wrong password'/);
+  assert.match(srv, /if \(p === '\/api\/password' && m === 'POST'\) \{/);
+  assert.match(srv, /DELETE FROM sessions WHERE user_id=\? AND sid<>\?/, 'other sessions are signed out');
+});
+
+test('item 2: POST /api/password: wrong current 403, short new 400, then the new one signs in and other sessions end', async (t) => {
+  const { spawn } = require('node:child_process'), os = require('node:os'), TDB = require('./_db.js');
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'hoggy-pw-')), port = require('./_port.js').freePort();
+  const srv = spawn(process.execPath, [path.join(ROOT, 'server.js')], { env: { ...process.env, PORT: String(port), HOGGY_DATA: dir, HOST: '127.0.0.1', ...TDB.isolate(t) }, stdio: 'ignore' });
+  t.after(() => srv.kill());
+  const B = `http://127.0.0.1:${port}`;
+  for (let i = 0; i < 150; i++) { try { if ((await fetch(B + '/healthz')).ok) break; } catch (e) { } await new Promise(r => setTimeout(r, 100)); }
+  const call = async (p, body, cookie) => { const r = await fetch(B + p, { method: 'POST', headers: { 'X-Requested-With': 'hoggy', 'Content-Type': 'application/json', ...(cookie ? { Cookie: cookie } : {}) }, body: JSON.stringify(body) }); return { status: r.status, cookie: (r.headers.get('set-cookie') || '').split(';')[0], body: await r.json().catch(() => ({})) }; };
+  const email = `pw-${Date.now()}@example.com`, a = await call('/api/register', { email, password: 'first-password-1', name: 'P' });
+  assert.equal(a.status, 201); const b = await call('/api/login', { email, password: 'first-password-1' });
+  assert.equal((await call('/api/password', { current: 'nope-nope-nope', password: 'second-password-2' }, a.cookie)).status, 403);
+  assert.equal((await call('/api/password', { current: 'first-password-1', password: 'short' }, a.cookie)).status, 400);
+  assert.equal((await call('/api/password', { current: 'first-password-1', password: 'second-password-2' }, a.cookie)).status, 200);
+  assert.equal((await call('/api/login', { email, password: 'first-password-1' })).status, 401);
+  assert.equal((await call('/api/login', { email, password: 'second-password-2' })).status, 200);
+  const me = async c => (await (await fetch(B + '/api/me', { headers: { Cookie: c } })).json()).user;
+  assert.ok(await me(a.cookie), 'this session stays'); assert.equal(await me(b.cookie), null, 'the other session ended');
+});

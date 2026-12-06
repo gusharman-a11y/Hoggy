@@ -71,6 +71,45 @@ const check = (item, tag, name, ok, detail = '') => { results.push({ item, tag, 
         await h.ctx.close();
       }
 
+      if (want('2')) {
+        /* item 2: Settings in sections that save on change, no page over two phone screens, the theme at once, change
+           password, and no browser pop-up anywhere (delete account: "Wrong password" in the sheet) */
+        const { ctx, p } = await open({}, /status of 40[13] /); let dialogs = 0; /* the wrong passwords are meant to fail */ p.on('dialog', d => { dialogs++; d.dismiss().catch(() => { }); });
+        const PW = 'correct-horse-battery-4', PW2 = 'staple-battery-horse-5', email = `r4-${tag}-${Date.now()}@example.com`;
+        await p.goto(B + '/#/home'); await p.waitForSelector('.hero-intro [data-act="register"]'); await p.click('.hero-intro [data-act="register"]'); await p.waitForSelector('#au4');
+        await p.fill('#au1', 'Dr Sections'); await p.fill('#au2', email); await p.fill('#au3', PW); await p.selectOption('#au4', 'Emergency Medicine'); await p.waitForSelector('#au6 option:text("QLD")', { state: 'attached' }); await p.selectOption('#au6', 'QLD'); await p.click('#asub'); await p.waitForSelector('.getstarted');
+        const tall = [];
+        for (const h of ['#/settings', '#/settings/profile', '#/settings/cpd', '#/settings/travel', '#/settings/claims', '#/settings/password']) {
+          await p.evaluate(x => { location.hash = x; }, h); await p.waitForSelector('#main h1'); await p.waitForTimeout(250);
+          const ht = await p.evaluate(() => document.documentElement.scrollHeight); if (vp.width < 641 && ht > 2 * 844) tall.push(`${h} ${ht}`);
+          await side(p, 'settings ' + h); if (h === '#/settings' || h === '#/settings/profile') { await axe(p, h); await shot(p, '2-' + h.slice(2).replace('/', '-')); }
+        }
+        check('2', tag, 'Settings: an index and five short pages, none taller than two phone screens', !tall.length, tall.join(', '));
+        await p.evaluate(() => { location.hash = '#/settings'; }); await p.waitForSelector('[data-act=theme][data-v=dark]'); await p.click('[data-act=theme][data-v=dark]');
+        const th = await p.evaluate(() => document.documentElement.getAttribute('data-theme')); await p.click('[data-act=theme][data-v=auto]');
+        check('2', tag, 'the theme applies at once, no Save', th === 'dark' && await p.evaluate(() => !document.documentElement.hasAttribute('data-theme')));
+        await p.evaluate(() => { location.hash = '#/settings/profile'; }); await p.waitForSelector('#pci'); await p.fill('#pci', 'OOL'); await p.press('#pci', 'Tab'); await p.waitForTimeout(300);
+        check('2', tag, 'a field saves on change', await p.evaluate(() => JSON.parse(localStorage.getItem('hoggy.v1')).profile.homeAirport) === 'OOL');
+        await p.evaluate(() => { location.hash = '#/settings/password'; }); await p.waitForSelector('#pwf');
+        await p.fill('#pw1', 'not-my-password-x'); await p.fill('#pw2', PW2); await p.click('#pwf button[type=submit]'); await p.waitForFunction(() => document.querySelector('#pwerr').textContent);
+        const e1 = await p.textContent('#pwerr');
+        await p.fill('#pw1', PW); await p.fill('#pw2', PW2); await p.click('#pwf button[type=submit]'); const t2 = await p.waitForSelector('.toast:has-text("Password")').then(t => t.textContent());
+        const login = pw => p.evaluate(async ([e, w]) => (await fetch('/api/login', { method: 'POST', headers: { 'X-Requested-With': 'hoggy', 'Content-Type': 'application/json' }, body: JSON.stringify({ email: e, password: w }) })).status, [email, pw]);
+        const [old, neu] = [await login(PW), await login(PW2)];
+        check('2', tag, 'change password: a wrong current one says "Wrong password"; the new one signs in, the old one does not', e1 === 'Wrong password' && /Password changed/.test(t2) && old === 401 && neu === 200, `${e1} · ${t2} · ${old}/${neu}`);
+        await shot(p, '2-password');
+        await p.evaluate(() => { location.hash = '#/settings'; }); await p.click('[data-act=delaccount]'); await p.waitForSelector('#daf');
+        await p.fill('#dap', 'wrong-password-here'); await p.click('#dasub'); await p.waitForFunction(() => document.querySelector('#daerr') && document.querySelector('#daerr').textContent);
+        const e2 = await p.textContent('#daerr'), masked = await p.getAttribute('#dap', 'type'); await axe(p, 'delete account sheet'); await shot(p, '2-delete-account');
+        await p.fill('#dap', PW2); await p.click('#dasub'); await p.waitForSelector('.toast:has-text("Account deleted")');
+        check('2', tag, 'delete account: a masked password, "Wrong password" inline, then deleted; no browser pop-up at any step', e2 === 'Wrong password' && masked === 'password' && dialogs === 0 && await login(PW2) === 401, `${e2} · dialogs ${dialogs}`);
+        /* a Hoggy sheet instead of confirm(): remove a trip */
+        await p.goto(B + '/#/conference/anzca-asm'); await p.waitForSelector('#overlay [data-act=plan]'); await p.click('#overlay [data-act=plan]'); await p.waitForSelector('#main h1:text("Trips")');
+        await p.click('[data-act=rmtrip]'); await p.waitForSelector('#overlay [data-act=askok]'); const askTxt = await p.textContent('#overlay'); await p.click('#overlay [data-act=askok]'); await p.waitForTimeout(400);
+        check('2', tag, 'Remove trip asks in a Hoggy sheet ("Remove this trip?"), not the browser', /Remove this trip\?/.test(askTxt) && dialogs === 0 && await p.evaluate(() => JSON.parse(localStorage.getItem('hoggy.v1')).trips.length) === 0, askTxt.slice(0, 40));
+        await ctx.close();
+      }
+
       check(0, tag, 'no sideways scroll', !sideways.length, sideways.join(', '));
       check(0, tag, 'axe serious/critical 0', !axeHits.length, axeHits.slice(0, 4).join(' || '));
       check(0, tag, '0 console errors', !errors.length, errors.slice(0, 3).join(' | '));

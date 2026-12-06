@@ -1226,3 +1226,16 @@ div.it-main{cursor:default}
   body[data-route="trips"] [data-act="it-venue"]{display:none!important}
   @page{size:A4;margin:14mm}
 }
+/* r4 item 2: Settings in sections (Apple-style rows), each a short page */
+.srows{padding:0;overflow:hidden}
+.srow{display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 20px;color:var(--text);text-decoration:none;border-top:1px solid var(--line)}
+.srow:first-child{border-top:0}
+.srow-t{font:var(--t-body-b);flex:none}
+.srow-v{flex:1;min-width:0;text-align:right;font:var(--t-meta);color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.srow .chev{flex:none;width:16px;height:16px;stroke:var(--muted);fill:none;stroke-width:2}
+.panel.narrow{max-width:560px}
+.back-link{display:inline-flex;align-items:center;min-height:44px;font:var(--t-meta-b)}
+.theme-seg{max-width:360px}
+.theme-seg button{flex:1;min-height:44px}
+.caps>summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
+.caps>summary h2{display:inline;margin:0}

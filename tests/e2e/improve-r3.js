@@ -127,7 +127,7 @@ const check = (item, tag, name, ok, detail = '') => { results.push({ item, tag, 
         await p.goto(B + '/#/home'); await p.waitForSelector('.hero-intro [data-act="register"]'); await p.click('.hero-intro [data-act="register"]'); await p.waitForSelector('#au4');
         await p.fill('#au1', 'Dr Kiwi'); await p.fill('#au2', `r3-${tag}-${Date.now()}@example.com`); await p.fill('#au3', 'correct-horse-battery-3'); await p.selectOption('#au4', 'General Practice');
         await p.selectOption('#au5', 'New Zealand'); await p.waitForSelector('#au6 option:text("Canterbury")', { state: 'attached' }); await p.selectOption('#au6', 'Canterbury'); await p.click('#asub'); await p.waitForSelector('.getstarted');
-        const tile = await p.textContent('.dash-cpd'); await p.evaluate(() => { location.hash = '#/settings'; }); await p.waitForSelector('#pcu');
+        const tile = await p.textContent('.dash-cpd'); await p.evaluate(() => { location.hash = '#/settings/travel'; }); await p.waitForSelector('#pcu');
         check('4', tag, 'an NZ GP: currency NZD, no hour target on Home', await p.inputValue('#pcu') === 'NZD' && /h this year/.test(tile) && !/of 50/.test(tile), tile.replace(/\s+/g, ' '));
         await ctx.close();
       }
