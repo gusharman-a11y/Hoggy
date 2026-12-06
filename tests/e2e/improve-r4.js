@@ -110,6 +110,25 @@ const check = (item, tag, name, ok, detail = '') => { results.push({ item, tag, 
         await ctx.close();
       }
 
+      if (want('3')) {
+        /* item 3: a course page starts in the doctor's state (here the time zone's, Brisbane: QLD), places before waitlists,
+           a "QLD · All states" switch; a course search that matched a family has no "0 courses" */
+        const SES = (await (await fetch(B + '/api/courses?course=apls')).json()).sessions || [];
+        const { ctx, p } = await open({ timezoneId: 'Australia/Brisbane' });
+        await p.goto(B + '/#/courses/apls'); await p.waitForSelector('#sessList .sess', { timeout: 15000 }); await p.waitForTimeout(400);
+        const first = await p.evaluate(() => (document.querySelector('#sessList .sess [data-act=session]') || {}).dataset.id || document.querySelector('#sessList .sess').dataset.id);
+        const s0 = SES.find(x => x.id === first) || {}, chip = await p.evaluate(() => [...document.querySelectorAll('.st-chip button')].map(b => b.textContent + ':' + b.getAttribute('aria-pressed')).join(' '));
+        check('3', tag, '#/courses/apls in Brisbane: the first session is in QLD and has places; "QLD · All states" shows QLD', s0.region === 'QLD' && !['waitlist', 'full', 'closed'].includes(s0.seatsStatus) && chip === 'QLD:true All states:false', `${s0.start} ${s0.city} ${s0.region} ${s0.seatsStatus} · ${chip}`);
+        await side(p, '3 course'); await axe(p, 'course page, state'); await shot(p, '3-apls-qld');
+        await p.click('.st-chip [data-v=""]'); await p.waitForTimeout(500);
+        const all = await p.evaluate(() => [...document.querySelectorAll('#sessList .sess')].length), cnt = await p.textContent('#sessCount');
+        check('3', tag, '"All states" lists every state', all > 0 && /\d+ sessions?/.test(cnt) && /state=(&|$)/.test(await p.evaluate(() => location.hash)), cnt);
+        await p.evaluate(() => { location.hash = '#/courses'; }); await p.waitForSelector('#cq'); await p.fill('#cq', 'APLS'); await p.waitForTimeout(700);
+        const tx = await p.textContent('#main');
+        check('3', tag, 'Courses, "APLS": no "0 courses" block after the family matched', /APLS/.test(tx) && !/\b0 courses\b/.test(tx) && !/No other courses here/.test(tx));
+        await ctx.close();
+      }
+
       check(0, tag, 'no sideways scroll', !sideways.length, sideways.join(', '));
       check(0, tag, 'axe serious/critical 0', !axeHits.length, axeHits.slice(0, 4).join(' || '));
       check(0, tag, '0 console errors', !errors.length, errors.slice(0, 3).join(' | '));

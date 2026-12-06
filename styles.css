@@ -1239,3 +1239,6 @@ div.it-main{cursor:default}
 .theme-seg button{flex:1;min-height:44px}
 .caps>summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
 .caps>summary h2{display:inline;margin:0}
+/* r4 item 3: the doctor's state or all states, beside the session count */
+.st-chip{display:inline-flex;margin-left:auto}
+.st-chip button{min-height:44px;padding:0 14px}

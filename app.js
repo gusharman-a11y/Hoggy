@@ -1214,7 +1214,10 @@ const VIEWS = {
     if (parts[1]) {
       if (CUI.course !== parts[1] || q.toString()) {
         const c0 = q.get('country') != null ? q.get('country') : listPlace();
-        Object.assign(CUI, { course: parts[1], country: c0 && !c0.startsWith('w:') ? c0 : '', state: q.get('state') || '', city: q.get('city') || '', month: q.get('month') || '', lang: q.get('lang') || CUI.listLang || 'en', limit: 25 });
+        /* r4 item 3 (backlog 18): a course page starts in the doctor's state when the address names none (CUI.stateAuto;
+           a state with no session of this course falls back to all states) */
+        const st0 = q.has('state') ? q.get('state') || '' : (c0 === homePlace() && myRegion()) || '';
+        Object.assign(CUI, { course: parts[1], country: c0 && !c0.startsWith('w:') ? c0 : '', state: st0, stateAuto: !q.has('state') && !!st0, city: q.get('city') || '', month: q.get('month') || '', lang: q.get('lang') || CUI.listLang || 'en', limit: 25 });
         /* a country with no session of this course: show all countries rather than an empty list */
         if (CUI.country && COURSES.loaded && !HC.countFor(COURSES.summary[parts[1]], CUI.country, 'any').n) CUI.country = '';
         /* the same for a language carried over from the list (e.g. "Taught in German" on an RCUK course): English, then any */
@@ -1353,8 +1356,12 @@ function sessionRow(s) {
     <div class="sess-acts">${extA(s.bookingUrl, esc(bookLabel(s)))}${planned ? `<a class="btn sm primary" href="#/trips/${esc((S.trips.find(t => t.confId === 'crs-' + s.id) || {}).id || '')}">View trip</a>` : `<button class="btn sm primary" data-act="plancourse" data-id="${esc(s.id)}">Plan trip</button>`}</div></div>`;
 }
 const sessFilter = () => ({ courseId: CUI.course, country: CUI.country, lang: CUI.lang, state: CUI.state, city: CUI.city, month: CUI.month });
+const SEAT_RANK = { waitlist: 1, full: 2, closed: 3 };
 function sessionList() {
-  const L = HC.filterSessions(COURSES.sessions, sessFilter(), today());
+  let L = HC.filterSessions(COURSES.sessions, sessFilter(), today());
+  if (!L.length && CUI.stateAuto && CUI.state && haveSessions(CUI.course)) { CUI.state = ''; CUI.stateAuto = false; const f = $('.sess-filters'); if (f) { f.outerHTML = courseFilters(); AFTER.courses(); } return; }
+  /* places before waitlists on the same day */
+  L = L.map((s, i) => [s, i]).sort((a, b) => a[0].start.localeCompare(b[0].start) || (SEAT_RANK[a[0].seatsStatus] || 0) - (SEAT_RANK[b[0].seatsStatus] || 0) || a[1] - b[1]).map(x => x[0]);
   const cnt = $('#sessCount'), box = $('#sessList'); if (!box) return;
   cnt.textContent = plural(L.length, 'session');
   box.innerHTML = L.length ? L.slice(0, CUI.limit).map(sessionRow).join('') + (L.length > CUI.limit ? `<div class="more-row"><button class="btn" data-act="moresess">Show ${L.length - CUI.limit} more</button></div>` : '') : `<div class="empty"><h2>No sessions match</h2><p>Try fewer filters.</p></div>`;
@@ -1363,7 +1370,8 @@ function courseFilters() {
   const o = HC.filterOptions(COURSES.sessions, sessFilter(), today());
   const langs = o.langs.filter(l => l !== 'English');
   const sel = (id, label, opts) => `<label class="sel"><span class="sel-l">${label}</span><select id="${id}" aria-label="${label}">${opts}</select></label>`;
-  return `<div class="sess-filters"><div class="filter-top"><span class="count" id="sessCount" role="status"></span><button type="button" class="btn filt-btn" data-act="filters" aria-expanded="${FS.open}" aria-controls="fsheet">${icon('sliders')} Filters</button></div>
+  const my = myRegion(), stChip = my && CUI.country === homePlace() ? `<div class="segc st-chip" role="group" aria-label="Where">${[[my, my], ['', 'All states']].map(([v, l]) => `<button type="button" data-act="sstate" data-v="${esc(v)}" aria-pressed="${CUI.state === v}">${esc(l)}</button>`).join('')}</div>` : '';
+  return `<div class="sess-filters"><div class="filter-top"><span class="count" id="sessCount" role="status"></span>${stChip}<button type="button" class="btn filt-btn" data-act="filters" aria-expanded="${FS.open}" aria-controls="fsheet">${icon('sliders')} Filters</button></div>
     <div class="fsheet" id="fsheet" role="group" aria-label="Filter sessions"><div class="fsheet-head"><span class="grab" aria-hidden="true"></span><h2>Filter sessions</h2><button type="button" class="icon-btn" data-act="filtersclose" aria-label="Close filters">${icon('x')}</button></div><div class="selects">
     ${sel('cCountry', 'Country', `<option value="">All countries</option>${o.countries.map(x => `<option value="${esc(x)}" ${x === CUI.country ? 'selected' : ''}>${esc(HC.countryName(x))}</option>`).join('')}`)}
     ${sel('cLang', 'Language', `<option value="en" ${CUI.lang === 'en' ? 'selected' : ''}>English (or not stated)</option><option value="any" ${CUI.lang === 'any' ? 'selected' : ''}>Any language</option>${langs.map(x => `<option value="${esc(x)}" ${x === CUI.lang ? 'selected' : ''}>Taught in ${esc(x)}</option>`).join('')}`)}
@@ -1474,8 +1482,8 @@ function courseListView() {
   const cdRows = q ? (r => r.exact ? r.rows : [])(HSR.search(cdAll, q, { country: homeCountry() })) : cdAll, cdG = courseDateGroups(cdRows, null, []).cards;
   const cards = rest.slice(0, CUI.lim).map(c => courseCard(c, place, lang)).join('') + (rest.length > CUI.lim ? `<div class="more-row"><button class="btn" data-act="morecourses">Show ${rest.length - CUI.lim} more</button></div>` : '');
   return filters + (fams ? `<div class="section"><h2>Life support and trauma</h2></div><div class="fam-grid">${fams}</div>` : '')
-    + `<div class="section"><h2>${q ? 'Courses matching “' + esc(CUI.q) + '”' : 'Other courses'}${place ? ' · ' + esc(HC.placeLabel(place)) : ''}</h2><span class="count">${plural(rest.length, 'course')}</span></div>`
-    + (cards ? `<div class="grid">${cards}</div>` : '<div class="empty"><h2>No other courses here</h2><p style="margin-top:16px"><a class="btn ghost" href="#/list-event">List a session</a></p></div>')
+    + (cards || !(q && fams) ? `<div class="section"><h2>${q ? 'Courses matching “' + esc(CUI.q) + '”' : 'Other courses'}${place ? ' · ' + esc(HC.placeLabel(place)) : ''}</h2><span class="count">${plural(rest.length, 'course')}</span></div>`
+    + (cards ? `<div class="grid">${cards}</div>` : '<div class="empty"><h2>No other courses here</h2><p style="margin-top:16px"><a class="btn ghost" href="#/list-event">List a session</a></p></div>') : '') /* r4: no "0 courses" after a family matched */
     + (cdG.length ? `<div class="section"><h2 id="cdH2">Listed course dates${place ? ' · ' + esc(HC.placeLabel(place)) : ''}</h2><span class="count">${plural(cdG.length, 'course')} · ${plural(cdRows.length, 'date')}</span></div><div class="grid" aria-labelledby="cdH2">${cdG.slice(0, CUI.lim).map(x => x.html).join('')}</div>` : '')
     + `<p class="note">${n0(tot.sessions + cdN)} course dates · ${n0(tot.types)} course types · ${n0(tot.countries)} countries · checked ${esc(fmtD(COURSES.cat.generated))}</p>`;
 }
@@ -2852,6 +2860,7 @@ document.addEventListener('click', async e => {
   if (a === 'session') return sessionSheet(id);
   if (a === 'plancourse') return planCourse(id);
   if (a === 'moresess') { CUI.limit += 25; return sessionList(); }
+  if (a === 'sstate') { const u = new URLSearchParams(); if (CUI.country) u.set('country', CUI.country); u.set('state', el.dataset.v); if (CUI.lang !== 'en') u.set('lang', CUI.lang); history.replaceState(null, '', '#/courses/' + CUI.course + '?' + u); render(); return; }
   if (a === 'morecourses') { CUI.lim += 24; return bgRender(); }
   if (a === 'addcert') return certDialog();
   if (a === 'editcert') return certDialog({ edit: id });

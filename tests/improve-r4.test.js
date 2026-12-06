@@ -44,3 +44,12 @@ test('item 2: POST /api/password: wrong current 403, short new 400, then the new
   const me = async c => (await (await fetch(B + '/api/me', { headers: { Cookie: c } })).json()).user;
   assert.ok(await me(a.cookie), 'this session stays'); assert.equal(await me(b.cookie), null, 'the other session ended');
 });
+
+test('item 3: a course page starts in the doctor\'s state; places before waitlists on a day; no "0 courses" after a family', () => {
+  const app = read('app.js');
+  assert.match(app, /const st0 = q\.has\('state'\) \? q\.get\('state'\) \|\| '' : \(c0 === homePlace\(\) && myRegion\(\)\) \|\| '';/);
+  assert.match(app, /if \(!L\.length && CUI\.stateAuto && CUI\.state && haveSessions\(CUI\.course\)\) \{ CUI\.state = '';/, 'a state with no session falls back to all states');
+  assert.match(app, /const SEAT_RANK = \{ waitlist: 1, full: 2, closed: 3 \};/);
+  assert.match(app, /\[\[my, my\], \['', 'All states'\]\]/);
+  assert.match(app, /cards \|\| !\(q && fams\) \?/);
+});
